@@ -247,13 +247,11 @@
     if (sel) sel.onchange = () => { const o = LS.get(K.sup) || {}; o[m.ev.id] = sel.value; LS.set(K.sup, o); PART.forEach(x => { if (x.ev.id === m.ev.id) x._an = null; }); pintarJuegos(); const g = document.querySelector('#juegos .game[data-id="' + m.id + '"]'); if (g) { g.classList.add('open'); pintarCuerpo(g.querySelector('.body'), m, tab); } };
     const inp = pane.querySelector('.cuotaIn');
     if (inp) inp.oninput = () => {
-      const out = pane.querySelector('.rvVal'), v = +inp.value, p = parseFloat(inp.dataset.p), fm = inp.dataset.m === '1';
+      const out = pane.querySelector('.rvVal'), v = +inp.value;
       if (!v || isNaN(v)) { out.className = 'rvVal'; out.textContent = ''; return; }
       const am = Math.abs(v) < 100 ? (q => q >= 0.5 ? Math.round(-(q / (1 - q)) * 100) : Math.round(((1 - q) / q) * 100))(Math.abs(v) / 100) : v;   // 55 = 55¢
-      const dec = am > 0 ? am / 100 + 1 : 100 / (-am) + 1, ev = p * dec - 1, imp = am > 0 ? 100 / (am + 100) : -am / (-am + 100), dif = (p - imp) * 100, jt = amer(p);
-      if (ev > 0 && ev < 0.02) { out.className = 'rvVal'; out.innerHTML = `≈ <b>Valor mínimo:</b> paga un poco más que la cuota justa (${jt}), pero +${(ev * 100).toFixed(1)}% está dentro del margen de error del precio de referencia. No cuenta como pick; busca +2% o más.`; }
-      else if (ev > 0) { out.className = 'rvVal ok'; out.innerHTML = `✓ <b>Hay valor:</b> te pagan más que la cuota justa (${jt}). Ganancia esperada: +${(ev * 100).toFixed(1)}% por cada $1 (${dif.toFixed(1)} pts de ventaja).` + (fm ? '' : ' Ojo: sale del modelo, que no le gana al mercado; desconfía.'); }
-      else { out.className = 'rvVal no'; out.innerHTML = `✗ <b>No hay valor:</b> la cuota justa es ${jt} y esta paga menos. Pérdida esperada: ${(ev * 100).toFixed(1)}% por cada $1.`; }
+      const dec = am > 0 ? am / 100 + 1 : 100 / (-am) + 1;
+      out.className = 'rvVal'; out.innerHTML = `Con <b>${am > 0 ? '+' + am : am}</b>, si gana cobras <b>$${((dec - 1) * 100).toFixed(0)}</b> por cada $100.`;
     };
   }
   /* Veredicto con la misma forma que NBA, NHL y NFL (usdeporte.js): aro, barra, Pronóstico y pick, ¿Hay pick?,
@@ -284,7 +282,7 @@
           `<span class="rvSig bad">✗ Discrepan ${gap.toFixed(0)} pts de probabilidad${pctNf} · créele al mercado</span>`)) +
       (k && !favModIgual ? `<div class="rvP" style="margin-top:7px">Modelo solo: <b>${esc(riv.nombre)}</b> (${Math.round((1 - modF) * 100)}%). Mercado: <b>${esc(fav.nombre)}</b> (${Math.round(pf * 100)}%).</div>` : '');
     const acH = h ? `<div class="rvP rvAc" style="margin-top:9px">📊 <b>Cuántas veces acierta este %:</b> cuando ${h.mer ? 'Kalshi' : 'el modelo'} le dio ${Math.round(h.de * 100)}-${Math.round(Math.min(h.a, 1) * 100)}% al favorito, ganó <b>${Math.round(h.gano * h.n).toLocaleString('es')} de ${h.n.toLocaleString('es')}</b> partidos (${Math.round(h.gano * 100)}%).</div>` : '';
-    const umbral = 0.6;
+    const umbral = 0.55;   /* el mismo corte de «parejo» que usa El análisis (analista.js) */
     let anH = '';   /* 🧠 El análisis (analista.js) */
     try {
       if (window.OVAAnalista) {
@@ -292,15 +290,15 @@
         if (cF0) al.push([1.1, `<b class="anN">${esc(fav.nombre.split(' ').slice(1).join(' ') || fav.nombre)}</b> viene de un partido largo (${cF0.g} games)`, 'largo']);
         if (cR0) af.push([0.9, `<b class="anN">${esc(riv.nombre.split(' ').slice(1).join(' ') || riv.nombre)}</b> viene de un partido largo (${cR0.g} games)`, 'largo']);
         if (/qualif/i.test(m.ronda)) al.push([0.8, 'es clasificación, donde el modelo más se equivoca']);
-        anH = window.OVAAnalista.html({ dep: 'tenis', fav: fav.nombre, riv: riv.nombre, favLocal: null, favIzq: !!an.favA, p: pf, merc: !!k, pMod: k ? modF : null, vivo: false,
+        anH = window.OVAAnalista.html({ dep: 'tenis', fav: fav.nombre, riv: riv.nombre, favLocal: null, favIzq: !!an.favA, p: pf, merc: !!k, pMod: k ? modF : null, vivo: false, coincideAparte: !!(k && gap <= 3 && favModIgual),
           ac: h ? { pct: h.gano, n: h.n } : null, fF: an.favA ? tA : tB, fR: an.favA ? tB : tA, mov: null, alertas: al, aFavor: af, poco: !!an.poco,
           memFav: window.OVAMemEquipo ? window.OVAMemEquipo.deTenis((an.favA ? an.A : an.B).mem) : null, memRiv: window.OVAMemEquipo ? window.OVAMemEquipo.deTenis((an.favA ? an.B : an.A).mem) : null,
           nota: an.bestOf === 5 ? 'A 5 sets el favorito cumple más seguido (ya está contado en el %).' : '' });
       }
     } catch (e) { }
     o += `<div class="rv">${anH}<h4>Pronóstico y pick</h4><div class="rvMain"><div class="rvT">Pronóstico</div><div class="rvH">${pf >= umbral ? esc(fav.nombre) + ' gana · ' + Math.round(pf * 100) + '%' : 'Partido parejo'}</div>
-     <div class="rvP">${pf >= umbral ? 'Es el favorito' + (k ? ' según el mercado (Kalshi, sin margen).' : ' según el modelo.') : 'Ninguno pasa del 60%. Lo más probable: ' + esc(fav.nombre) + ' ' + Math.round(pf * 100) + '%.'}${an.bestOf === 5 ? ' Grand Slam a 5 sets.' : ''}</div>${sig}${acH}
-     <div class="rvP" style="margin-top:9px"><b>¿Hay pick?</b> Solo si te pagan más de <b>${amer(pf)}</b> por ${esc(fav.nombre)}${k ? '' : ' (cuota del modelo, menos confiable)'}. Escribe la que te dan:</div><div class="rvIn"><label>Cuota que te pagan por ${esc(fav.nombre)}</label><input type="number" inputmode="decimal" class="cuotaIn" placeholder="-150 ó 55¢" data-p="${pf}" data-m="${k ? 1 : 0}"><div class="rvVal"></div></div></div>`;
+     <div class="rvP">${pf >= umbral ? 'Es el favorito' + (k ? ' según el mercado (Kalshi, sin margen).' : ' según el modelo.') : 'Ninguno pasa del 55%. Lo más probable: ' + esc(fav.nombre) + ' ' + Math.round(pf * 100) + '%.'}${an.bestOf === 5 ? ' Grand Slam a 5 sets.' : ''}</div>${sig}${anH.indexOf('de cada 100</b>') < 0 ? acH : ''}
+     <div class="rvP" style="margin-top:9px"><b>¿Lo juegas?</b> Escribe la cuota que te dan por ${esc(fav.nombre)} para ver cuánto cobras. Lo que dijo la app ya se guarda solo en Mis picks para medir los aciertos.</div><div class="rvIn"><label>Cuota que te pagan por ${esc(fav.nombre)}</label><input type="number" inputmode="decimal" class="cuotaIn" placeholder="-150 ó 55¢" data-p="${pf}"><div class="rvVal"></div></div></div>`;   /* se mide en aciertos, no contra la casa (📊 solo si El análisis no lo dice ya) */
     // modelo contra mercado
     const row = (n, mo, mk) => `<div class="nm">${esc(n)} gana</div><div class="n md">${pct(mo, 1)}</div><div class="n mk">${mk === null ? '—' : pct(mk, 1)}</div><div class="n">${amer(mk === null ? mo : mk)}</div>`;
     if (!(k && gap <= 3 && favModIgual)) {   /* si coinciden, la tabla repite los % de arriba */

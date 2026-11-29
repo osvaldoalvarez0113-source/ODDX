@@ -84,7 +84,7 @@
     if (ctx.merc && ctx.pMod > 0 && !ctx.vivo) {
       var gap = (p - ctx.pMod) * 100, mismo = dep === 'fut' ? ctx.modMismo !== false : ctx.pMod >= 0.5;
       if (!mismo) { s2 = 'Ojo: el modelo se va con ' + R + '. Cuando no se ponen de acuerdo, el lado del mercado gana más veces, pero acierta menos de lo normal.'; nivel -= 1; porque.push('modelo y mercado no coinciden'); }
-      else if (Math.abs(gap) <= 3) s2 = 'El modelo y el mercado lo ven igual (' + p0(ctx.pMod) + ' y ' + p0(p) + ').';
+      else if (Math.abs(gap) <= 3) s2 = ctx.coincideAparte ? '' : 'El modelo y el mercado lo ven igual (' + p0(ctx.pMod) + ' y ' + p0(p) + ').';   /* coincideAparte: la app ya lo dice con el ✓ verde del Pronóstico */
       else if (gap > 7) { s2 = 'El modelo lo ve menos claro (' + p0(ctx.pMod) + '): el precio sabe algo que los números no ven, normalmente lesiones o alineaciones.'; nivel -= 1; porque.push('el modelo lo ve bastante menos claro'); }
       else if (gap > 0) s2 = 'El modelo lo ve un poco menos claro (' + p0(ctx.pMod) + '), pero va con el mismo.';
       else if (gap < -7) { s2 = 'El modelo le da ' + p0(ctx.pMod) + ' y el mercado ' + p0(p) + '. Una diferencia así casi siempre es por algo que el modelo no ve, normalmente bajas' +
@@ -114,7 +114,7 @@
     }
     if ((ctx.bajasFav || []).length) cFav.push([1.0 + 0.15 * Math.min(ctx.bajasFav.length, 4), F + ' tiene fuera a ' + lista3(ctx.bajasFav)]);
     if ((ctx.bajasRiv || []).length) aFav.push([0.9 + 0.15 * Math.min(ctx.bajasRiv.length, 4), R + ' tiene fuera a ' + lista3(ctx.bajasRiv)]);
-    if (ctx.mov >= 2) aFav.push([1.0, 'la línea se movió ' + ctx.mov.toFixed(0) + ' pts hacia ' + F + ' desde que abrió']);
+    if (ctx.mov >= 2) aFav.push([1.0, 'la línea se movió ' + ctx.mov.toFixed(0) + ' pts hacia ' + F + ' desde que abrió' + (ctx.volteo ? ' y cambió el favorito: cuando pasa, el de ahora gana 54 de cada 100' : '')]);   /* docs/MEDICION-MOVIMIENTO-2026-11.md */
     if (ctx.mov <= -2) cFav.push([1.2, 'la línea se movió ' + Math.abs(ctx.mov).toFixed(0) + ' pts hacia ' + R + ' desde que abrió: algo pasó (casi siempre una baja), y el ' + p0(p) + ' de ahora ya lo cuenta']);
     var orden = function (l) { return l.sort(function (x, y) { return y[0] - x[0]; }).slice(0, 3).map(function (x) { return x[1]; }); };
     var A = orden(aFav), C = orden(cFav);
@@ -186,15 +186,15 @@
   /* NBA, NHL y NFL: arma el ctx con lo que tiene cada juego.
      o = { dep, g, games, H, A (equipos con .n), pHMod (modelo, local), pMk (mercado sin margen, local, o null), vivo, alertas, nota } */
   function ctxUS(o) {
-    var g = o.g, merc = o.pMk !== null && o.pMk !== undefined, pH = merc ? o.pMk : o.pHMod, favH = pH >= 0.5, F = root.OVAForma, ac = null, fH = null, fA = null, mov = null;
+    var g = o.g, merc = o.pMk !== null && o.pMk !== undefined, pH = merc ? o.pMk : o.pHMod, favH = pH >= 0.5, F = root.OVAForma, ac = null, fH = null, fA = null, mov = null, volteo = false;
     try { if (F) { fH = F.calc(o.games || [], g.h, g.ts, true, o.dep); fA = F.calc(o.games || [], g.a, g.ts, false, o.dep); } } catch (e) { }
     var mem = null; try { if (root.OVAMemEquipo) mem = root.OVAMemEquipo.calc(o.games || [], g.ts, o.dep); } catch (e) { }
     try { if (root.OVAAciertos) ac = root.OVAAciertos.fila(o.dep, Math.max(pH, 1 - pH), favH, merc); } catch (e) { }
     var od = g.odds; if (od && od.mlH && od.mlA && od.mlHo && od.mlAo && !o.vivo) {
-      var nv = function (x, y) { var a = impP(x), b = impP(y); return a / (a + b); }, d = (nv(od.mlH, od.mlA) - nv(od.mlHo, od.mlAo)) * 100; mov = favH ? d : -d;
+      var nv = function (x, y) { var a = impP(x), b = impP(y); return a / (a + b); }, p0 = nv(od.mlHo, od.mlAo), d = (nv(od.mlH, od.mlA) - p0) * 100; mov = favH ? d : -d; volteo = (p0 >= 0.5) !== favH;
     }
     return { dep: o.dep, fav: favH ? o.H.n : o.A.n, riv: favH ? o.A.n : o.H.n, favLocal: g.neutral ? null : favH, p: Math.max(pH, 1 - pH), merc: merc,
-      pMod: merc && isFinite(o.pHMod) ? (favH ? o.pHMod : 1 - o.pHMod) : null, vivo: !!o.vivo, ac: ac, fF: favH ? fH : fA, fR: favH ? fA : fH, mov: mov,
+      pMod: merc && isFinite(o.pHMod) ? (favH ? o.pHMod : 1 - o.pHMod) : null, vivo: !!o.vivo, ac: ac, fF: favH ? fH : fA, fR: favH ? fA : fH, mov: mov, volteo: volteo, coincideAparte: !!o.coincideAparte,
       alertas: o.alertas || [], aFavor: o.aFavor || [], pre: !!g.pre, nota: o.nota || '', bajasFav: (favH ? o.bajasH : o.bajasA) || [], bajasRiv: (favH ? o.bajasA : o.bajasH) || [], memFav: mem ? mem[favH ? g.h : g.a] : null, memRiv: mem ? mem[favH ? g.a : g.h] : null };
   }
   /* si la página que cargó este archivo es de una versión vieja (sin <script src="memoria.js">), la trae sola */

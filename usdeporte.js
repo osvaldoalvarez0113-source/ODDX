@@ -523,6 +523,12 @@
   function kalshiN(g, mk, H, A) {
     try { if (!window.OVAKalshi || !mk || mk.live || g.ts < Date.now()) return ''; return window.OVAKalshi.html(window.OVAKalshi.buscar(window.OVAKalshi.arch(DEP), H.ab, A.ab, g.ts), H.n, A.n, mk.p); } catch (e) { return ''; }
   }
+  /* «¿Lo juegas?»: se mide en aciertos, no contra la casa. La cuota solo sirve para guardar el pick en Mis picks (y ver cuánto cobras); el 💾 está siempre */
+  function pickBox(pf, nf, side, ab) {
+    return `<div class="rvP" style="margin-top:9px"><b>¿Lo juegas?</b> Escribe la cuota que te dan por ${esc(nf)} y guárdalo: así Mis picks mide tus aciertos.</div>` +
+      `<div class="rvIn"><label>Cuota que te pagan por ${esc(nf)}</label><input type="number" inputmode="decimal" data-vl="o" placeholder="-150 ó 55¢" data-p="${pf}" data-side="${side}" data-sel="${esc(ab)} gana"><div class="rvVal" data-vl="r"></div>` +
+      `<button class="btnChico" data-vl="g" style="margin-top:8px">💾 Guardar en Mis picks</button></div>`;
+  }
   function resumenN(g, pr, H, A) {
     const favH = pr.pH >= 0.5, mk = pr.mk, hit = mk ? mk.p : null;
     const pH = (hit !== null) ? hit : pr.pH, favM = pH >= 0.5, pf = Math.max(pH, 1 - pH), nf = favM ? H.n : A.n;
@@ -533,12 +539,15 @@
         (gap <= 7 && favMod === favM ? `<span class="rvSig mid">≈ Diferencia de ${gap.toFixed(0)} pts de probabilidad${pctNf} · confía más en el mercado</span>` :
           `<span class="rvSig bad">✗ Discrepan ${gap.toFixed(0)} pts de probabilidad${pctNf} · créele al mercado</span>`)) +
       (favMod !== favM ? `<div class="rvP" style="margin-top:7px">Modelo solo: <b>${esc(favMod ? H.n : A.n)}</b> (${Math.round((favMod ? pr.pHMod : 1 - pr.pHMod) * 100)}%). Mercado: <b>${esc(nf)}</b> (${Math.round(pf * 100)}%).</div>` : '');
-    const umbral = DEP === 'nhl' ? 0.55 : 0.6;
-    let acH = ''; try { if (window.OVAAciertos && !(mk && mk.live)) acH = window.OVAAciertos.html(DEP, pf, favM, hit !== null); } catch (e) { }   /* cuántas veces acierta este % (aciertos.js) */
+    const umbral = 0.55;   /* el mismo corte de «parejo» que usa El análisis (analista.js): así no dice «favorito» arriba y «parejo» abajo */
+    const coincide = hit !== null && !(mk && mk.live) && gap <= 3 && favMod === favM;
+    let anH = ''; try { if (window.OVAAnalista) { g._an = { dep: DEP, g, games: GAMES, H, A, pHMod: pr.pHMod, pMk: hit, vivo: !!(mk && mk.live), alertas: alertasAn(g, H, A, favM), nota: DEP === 'nhl' ? 'El % incluye tiempo extra y shootout.' : '', coincideAparte: coincide }; anH = '<div data-an>' + window.OVAAnalista.html(window.OVAAnalista.ctxUS(g._an)) + '</div>'; } } catch (e) { }   /* 🧠 El análisis (analista.js); se repinta con los lesionados */
+    /* cuántas veces acierta este % (aciertos.js): si El análisis ya lo dice («de cada 100»), no se repite aquí */
+    let acH = ''; try { if (window.OVAAciertos && !(mk && mk.live) && anH.indexOf('de cada 100</b>') < 0) acH = window.OVAAciertos.html(DEP, pf, favM, hit !== null); } catch (e) { }
     const fuente = mk ? (mk.src === 'pin' ? 'Pinnacle, sin margen' : (mk.src === 'pred' ? 'mercado de predicción (Polymarket)' + (mk.live ? ', en vivo' : '') : 'ESPN (DraftKings), sin margen')) : '';
     const main = `<div class="rvMain"><div class="rvT">Pronóstico</div><div class="rvH">${pf >= umbral ? esc(nf) + ' gana · ' + Math.round(pf * 100) + '%' : 'Juego parejo'}</div>
      <div class="rvP">${pf >= umbral ? 'Es el favorito' + (hit !== null ? ' según el mercado (' + fuente + ').' : ' según el modelo.') : 'Ninguno pasa del ' + Math.round(umbral * 100) + '%. Lo más probable: ' + esc(nf) + ' ' + Math.round(pf * 100) + '%.'}${DEP === 'nhl' ? ' Incluye tiempo extra y shootout.' : ''}</div>${sig}${acH}
-     <div class="rvP" style="margin-top:9px"><b>¿Hay pick?</b> Solo si te pagan más de <b>${amTxt(pf)}</b> por ${esc(nf)}${hit !== null ? '' : ' (cuota del modelo, menos confiable)'}. Escribe la que te dan:</div><div class="rvIn"><label>Cuota que te pagan por ${esc(nf)}</label><input type="number" inputmode="decimal" data-vl="o" placeholder="-150 ó 55¢" data-p="${pf}" data-m="${hit !== null ? 1 : 0}" data-side="${favM ? 'H' : 'A'}" data-sel="${esc((favM ? H : A).ab)} gana"><div class="rvVal" data-vl="r"></div></div></div>`;
+     ${pickBox(pf, nf, favM ? 'H' : 'A', (favM ? H : A).ab)}</div>`;
     const row = (n, m, k) => `<div class="nm">${esc(n)} gana</div><div class="n md">${pct1(m)}</div><div class="n mk">${k === null ? '—' : pct1(k)}</div><div class="n">${amTxt(k === null ? m : k)}</div>`;
     const tab = `<div class="rvTab"><div class="th">Resultado</div><div class="th n">${pr.conEspn ? 'Modelo + ESPN' : 'Modelo'}</div><div class="th n">Mercado</div><div class="th n">Cuota justa</div>${row(A.n, 1 - pr.pHMod, hit === null ? null : 1 - hit)}${row(H.n, pr.pHMod, hit)}</div>
      <div class="nota" style="margin-top:6px">Mercado = ${mk ? fuente : 'sin precio todavía'}.</div>`;
@@ -553,12 +562,10 @@
     if (pr.conEspn) li.push(L('ok', `Modelo nutrido con el pronóstico de ESPN (FPI): el modelo solo daba ${esc(H.ab)} ${pct1(pr.pHSolo)}, ESPN ${pct1(pr.pEspn)}; juntos ${pct1(pr.pHMod)}. Medido: juntos aciertan más (65.2% contra 63.9%).`));
     if (mk && !mk.live && mk.src !== 'pred' && g.pred) { const d = Math.abs(g.pred.pH - mk.p) * 100; li.push(L(d <= 3 ? 'ok' : 'w', `Mercado de predicción (Polymarket): ${esc(H.ab)} ${pct1(g.pred.pH)}${d <= 3 ? ', coincide con el precio principal.' : ' (' + d.toFixed(0) + ' pts de diferencia con el precio principal; el principal suele tener razón).'}`)); }
     descansoTxt(g, pr, H, A).forEach(x => li.push(L(x[0], x[1])));
-    if (!(mk && mk.live)) { const mv = movidaTxt(g, H, A); if (mv) li.push(L(mv[0], mv[1])); bajasTxt(g, H, A).forEach(x => li.push(L(x[0], x[1]))); }
+    if (!(mk && mk.live)) { const mv = movidaTxt(g, H, A); if (mv && (mv[0] === 'ok' || !anH)) li.push(L(mv[0], mv[1])); bajasTxt(g, H, A).forEach(x => li.push(L(x[0], x[1]))); }   /* si se movió 2+ pts ya lo dice El análisis (con el cambio de favorito): aquí solo si no hay análisis */
     if (g.pre) li.push(L('w', 'Pretemporada: los equipos rotan jugadores; toma estos números con mucha cautela.'));
     li.push(`<div data-inj><i class="w">!</i><span>Lesionados: toca «Cargar lesionados» abajo (archivo grande).</span></div>`);
-    let anH = ''; try { if (window.OVAAnalista) { g._an = { dep: DEP, g, games: GAMES, H, A, pHMod: pr.pHMod, pMk: hit, vivo: !!(mk && mk.live), alertas: alertasAn(g, H, A, favM), nota: DEP === 'nhl' ? 'El % incluye tiempo extra y shootout.' : '' }; anH = '<div data-an>' + window.OVAAnalista.html(window.OVAAnalista.ctxUS(g._an)) + '</div>'; } } catch (e) { }   /* 🧠 El análisis (analista.js); se repinta con los lesionados */
     /* si modelo y mercado coinciden, la tabla repite los % de arriba: se quita (la cuota justa del otro lado va en el aviso ✓) */
-    const coincide = hit !== null && !(mk && mk.live) && gap <= 3 && favMod === favM;
     return `<div class="rv">${anH}<h4>Pronóstico y pick</h4>${main}${guiaNhl(g, pr, pf)}${kalshiN(g, mk, H, A)}${coincide ? '' : '<h4>Modelo contra mercado</h4>' + tab}<h4>Qué tan confiable es</h4><div class="rvLs">${li.join('')}</div></div>`;
   }
 
@@ -602,7 +609,7 @@
      <button class="btnAncho sec" data-a="adj" style="margin-top:0">Aplicar ajuste</button>
      <div class="nota">Resta ${SP.u} al equipo al que le falta el jugador (ejemplo: ${DEP === 'nhl' ? '−0.3 si falta el portero titular' : '−4 si falta el mariscal titular'}).</div></details>
      <details class="comoLee"><summary>¿Cómo se lee y qué tan confiable es?</summary><div class="nota">
-      <b>Los dos porcentajes de arriba</b> son la probabilidad de que gane cada equipo${DEP === 'nhl' ? ' (con tiempo extra y shootout)' : ''}. <b>Margen esperado</b> es por cuántos ${SP.u} se espera que gane el favorito. <b>${DEP === 'nfl' ? 'Hándicap justo' : 'Línea de gol justa'}</b> y <b>Total justo</b> son las líneas que pondría el modelo: si la casa pone otra muy distinta, desconfía del modelo, no de la casa. <b>Cuota justa</b> es lo que tendría que pagar la casa para que apostar ahí no gane ni pierda a la larga: si paga más, hay valor; si paga menos, no.<br><br>
+      <b>Los dos porcentajes de arriba</b> son la probabilidad de que gane cada equipo${DEP === 'nhl' ? ' (con tiempo extra y shootout)' : ''}. <b>Margen esperado</b> es por cuántos ${SP.u} se espera que gane el favorito. <b>${DEP === 'nfl' ? 'Hándicap justo' : 'Línea de gol justa'}</b> y <b>Total justo</b> son las líneas que pondría el modelo: si la casa pone otra muy distinta, desconfía del modelo, no de la casa. <b>Cuota justa</b> es la cuota que corresponde a ese % (sin la ganancia de la casa).<br><br>
       <b>Qué tan confiable es:</b> ${DEP === 'nfl' ? 'en 1,449 juegos de 7 temporadas (2019–2025) la línea de cierre acertó mucho más que el modelo (pérdida 0.598 contra 0.642); la NFL es el deporte donde el mercado sabe más (mariscal titular, lesionados, clima).' : 'en 4,577 juegos de 4 temporadas (2022–2025) la línea de cierre acertó más que el modelo en ganador y margen; solo en el total de goles el modelo aportó algo (pesa ' + Math.round(LAM_T * 100) + '%).'} Por eso la app se apoya en la línea cuando existe. Es una referencia, no una ventaja.<br><br>
       <b>Detalles técnicos:</b> ${DEP === 'nfl' ? 'Ratings en puntos con arrastre entre temporadas' : 'Ratings en goles y en tiros a puerta (los tiros pesan ' + (PARAMS.Ws || 0) + ' goles por tiro de diferencia; datos de la API oficial de la NHL) con arrastre entre temporadas y goles Poisson (con tiempo extra decidido casi a moneda)'} (parámetros ${PARAMS.calibrado ? 'calibrados con datos reales' : 'de arranque, sin calibrar: Backtest → Calibrar'}). ${DEP === 'nfl' ? 'Ventaja de local ' + PARAMS.H + ' pts; semana corta −' + PARAMS.Rs + ' pts; bye +' + PARAMS.Bb + ' pts. Desviación típica del margen ' + pr.sM.toFixed(1) + ' pts, del total ' + pr.sT.toFixed(1) + '.' : 'Ventaja de local ' + PARAMS.H + ' goles; back-to-back ' + PARAMS.R + '.'} ${pr.conLinea ? 'Base: la línea del mercado (el modelo pesa ' + Math.round(LAM_M * 100) + '% en el ganador' + (LAM_T !== LAM_M ? ' y ' + Math.round(LAM_T * 100) + '% en el total' : '') + '); tus ajustes de lesiones se suman encima.' : 'Sin línea todavía: aquí es el modelo solo (referencia; cuando salga la línea, ella manda).'}</div></details>`;
 
@@ -689,19 +696,19 @@
     });
     (() => {
       const vi = body.querySelector('input[data-vl="o"]'), vr = body.querySelector('[data-vl="r"]'); if (!vi || !vr) return;
+      const bG = body.querySelector('button[data-vl="g"]');
       vi.addEventListener('input', () => {
-        const odd = normCuota(vi.value), p = parseFloat(vi.dataset.p), fm = vi.dataset.m === '1';
+        const odd = normCuota(vi.value);
+        if (bG && bG.disabled) { bG.disabled = false; bG.textContent = '💾 Guardar en Mis picks'; }
         if (odd === null) { vr.textContent = ''; vr.className = 'rvVal'; return; }
-        const dec = decAm(odd), ev = p * dec - 1, dif2 = (p - impProb(odd)) * 100, jt = amTxt(p);
-        /* +2% mínimo: por debajo cabe el error del precio de referencia (auditoría 30-oct-2026, C4) */
-        if (ev > 0 && ev < 0.02) { vr.className = 'rvVal'; vr.innerHTML = `≈ <b>Valor mínimo:</b> paga un poco más que la cuota justa (${jt}), pero +${(ev * 100).toFixed(1)}% está dentro del margen de error del precio de referencia. No cuenta como pick; busca +2% o más.`; }
-        else if (ev > 0) { vr.className = 'rvVal ok'; vr.innerHTML = `✓ <b>Hay valor:</b> te pagan más que la cuota justa (${jt}). Ganancia esperada: +${(ev * 100).toFixed(1)}% por cada $1 (${dif2.toFixed(1)} pts de ventaja).` + (fm ? '' : ' Ojo: sale del modelo, que no le gana al mercado; desconfía.'); }
-        else { vr.className = 'rvVal no'; vr.innerHTML = `✗ <b>No hay valor:</b> la cuota justa es ${jt} y esta paga menos. Pérdida esperada: ${(ev * 100).toFixed(1)}% por cada $1.`; }
-        /* 💾 guardar en Mis picks (antes estaba en la pestaña Cuotas) */
-        const bG = document.createElement('button'); bG.className = 'btnChico'; bG.style.marginTop = '8px'; bG.textContent = '💾 Guardar en Mis picks';
-        bG.onclick = e => { e.stopPropagation(); guardarPick({ hId: g.h, aId: g.a, hN: T(g.h).n, aN: T(g.a).n, ts: g.ts, mercado: 'ML', side: vi.dataset.side, seleccion: vi.dataset.sel, cuota: odd, prob: p }); bG.textContent = '✓ Guardado'; bG.disabled = true; };
-        vr.appendChild(document.createElement('br')); vr.appendChild(bG);
+        vr.className = 'rvVal'; vr.innerHTML = `Con <b>${odd > 0 ? '+' + odd : odd}</b>, si gana cobras <b>$${((decAm(odd) - 1) * 100).toFixed(0)}</b> por cada $100.`;
       });
+      /* 💾 guardar en Mis picks: siempre a la vista; pide la cuota porque Mis picks la usa para la cuenta */
+      if (bG) bG.onclick = e => {
+        e.stopPropagation(); const odd = normCuota(vi.value), p = parseFloat(vi.dataset.p);
+        if (odd === null) { vr.className = 'rvVal no'; vr.textContent = 'Escribe primero la cuota que te dan.'; vi.focus(); return; }
+        guardarPick({ hId: g.h, aId: g.a, hN: T(g.h).n, aN: T(g.a).n, ts: g.ts, mercado: 'ML', side: vi.dataset.side, seleccion: vi.dataset.sel, cuota: odd, prob: p }); bG.textContent = '✓ Guardado'; bG.disabled = true;
+      };
     })();
     const q = k => body.querySelector('[data-k="' + k + '"]');
     body.querySelector('[data-a="adj"]').onclick = () => { g.adjA = parseFloat(q('adjA').value) || 0; g.adjH = parseFloat(q('adjH').value) || 0; pintarCuerpo(body, g); };

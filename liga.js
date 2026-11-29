@@ -3,7 +3,7 @@
    (OVA, el modelo propio y sus variantes, el mercado, ESPN, Polymarket, el consenso), los califica con ESPN, sube de titular
    al que más acierte cuando escogen distinto y arma el mapa de confianza. Deja todo en la rama «liga» (liga.json).
    Aquí solo se LEE:
-     1) debajo de «🧠 El análisis» de cada juego sale la línea de la liga: quién es el titular, qué escoge y cuánto viene
+     1) debajo del Pronóstico de cada juego sale la línea de la liga: quién es el titular, qué escoge y cuánto viene
         acertando en juegos así (si todavía no hay 30 juegos en esa zona, lo dice: no inventa confianza);
      2) Herramientas → 🏆 Liga: la tabla de cada deporte, los duelos contra el titular, el mapa y los cambios de titular.
      📚 HISTORIA (desde el 22-nov-2026): liga.json → historia (scripts/historia_liga.js) trae cuánto acertó el favorito por zona con
@@ -129,7 +129,7 @@
     return PROMESA;
   }
 
-  /* ---------- debajo de «El análisis» ---------- */
+  /* ---------- debajo del Pronóstico (la escribe El análisis y se pasa abajo) ---------- */
   function llenar() {
     if (!root.document) return;
     var huecos = root.document.querySelectorAll('.ovaLiga:not([data-ok])'); if (!huecos.length) return;
@@ -139,9 +139,20 @@
         var q; try { q = JSON.parse(h.getAttribute('data-q') || '{}'); } catch (e) { return; }
         var x = buscar(d, q.d, q.f, q.r); if (!x) return;
         h.innerHTML = htmlLinea(lectura(d, x, q.f));
+        mover(h);
         anotar(x, q, Date.now());
       });
     });
+  }
+  /* la 🏆 va debajo del Pronóstico (pesa poco mientras la liga tenga pocos juegos en vivo): si el bloque del Veredicto tiene «Pronóstico»
+     (.rvMain), se pasa justo después. Si El análisis se repinta (lesionados), sale una nueva y la vieja se quita. Si no hay .rvMain, se queda donde está. */
+  function mover(h) {
+    try {
+      var rv = h.closest && h.closest('.rv'), pm = rv && rv.querySelector('.rvMain'); if (!pm || !pm.parentNode) return;
+      Array.prototype.forEach.call(rv.querySelectorAll('.ovaLiga[data-mov]'), function (v) { if (v !== h && v.parentNode) v.parentNode.removeChild(v); });
+      h.setAttribute('data-mov', '1'); pm.parentNode.insertBefore(h, pm.nextSibling);
+      var b = h.firstChild; if (b && b.style) b.style.margin = '10px 0 4px';
+    } catch (e) { }
   }
   function envolver() {
     var A = root.OVAAnalista; if (!A || !A.html || A.html._liga) return !!(A && A.html && A.html._liga);
@@ -311,7 +322,7 @@
     cargar(true).then(function (d) { cont.innerHTML = pantallaHtml(d); });
   }
 
-  var API = { historiaDe: historiaDe, historiaTabla: historiaTabla, robotPara: robotPara, anotar: anotar, resumenCmp: resumenCmp, buscar: buscar, lectura: lectura, htmlLinea: htmlLinea, pantallaHtml: pantallaHtml, pantalla: pantalla, cargar: cargar, envolver: envolver, mismo: mismo, URL: URL };
+  var API = { mover: mover, historiaDe: historiaDe, historiaTabla: historiaTabla, robotPara: robotPara, anotar: anotar, resumenCmp: resumenCmp, buscar: buscar, lectura: lectura, htmlLinea: htmlLinea, pantallaHtml: pantallaHtml, pantalla: pantalla, cargar: cargar, envolver: envolver, mismo: mismo, URL: URL };
   root.OVALiga = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (!root.document) return;
