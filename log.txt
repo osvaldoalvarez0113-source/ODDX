@@ -1,23 +1,23 @@
-archivo: nba 2940 · eng.1 880 · esp.1 898 · ita.1 888 · ger.1 711 · fra.1 719 · uefa.champions 468 · uefa.europa 468 · uefa.europa.conf 378 · eng.fa 286 · eng.league_cup 270 · esp.copa_del_rey 339 · ita.coppa_italia 116 · ger.dfb_pokal 174 · fra.coupe_de_france 263 · pedidos 60
+archivo: nba 2942 · eng.1 880 · esp.1 898 · ita.1 888 · ger.1 711 · fra.1 719 · uefa.champions 468 · uefa.europa 468 · uefa.europa.conf 378 · eng.fa 286 · eng.league_cup 270 · esp.copa_del_rey 339 · ita.coppa_italia 116 · ger.dfb_pokal 174 · fra.coupe_de_france 263 · pedidos 60
 nba bajas: 84 jugadores «Out»
-nba viajes: {"pesos":{"altura":-0.24,"kmVisita":-0.893,"kmLocal":-0.863,"husoVisita":1.537,"descanso":0.418,"tres4":0.434},"pruebas":[{"ajuste":2024,"medido":2025,"juegos":1322,"aciertosSin":67.78,"aciertosCon":68.68,"perdidaSin":0.6,"perdidaCon":0.5998},{"ajuste":2024,"medido":2026,"juegos":290,"aciertosSin":64.48,"aciertosCon":65.52,"perdidaSin":0.6195,"perdidaCon":0.6184},{"ajuste":2025,"medido":2024,"juegos":920,"aciertosSin":66.85,"aciertosCon":66.3,"perdidaSin":0.6069,"perdidaCon":0.6048},{"ajuste":2025,"medido":2026,"juegos":290,"aciertosSin":64.48,"aciertosCon":66.21,"perdidaSin":0.6195,"perdidaCon":0.615}],"entra":true}
+nba viajes: {"pesos":{"altura":-0.248,"kmVisita":-0.896,"kmLocal":-0.866,"husoVisita":1.554,"descanso":0.418,"tres4":0.434},"pruebas":[{"ajuste":2024,"medido":2025,"juegos":1322,"aciertosSin":67.78,"aciertosCon":68.68,"perdidaSin":0.6,"perdidaCon":0.5998},{"ajuste":2024,"medido":2026,"juegos":292,"aciertosSin":64.04,"aciertosCon":65.41,"perdidaSin":0.6218,"perdidaCon":0.6206},{"ajuste":2025,"medido":2024,"juegos":920,"aciertosSin":66.85,"aciertosCon":66.3,"perdidaSin":0.6069,"perdidaCon":0.6048},{"ajuste":2025,"medido":2026,"juegos":292,"aciertosSin":64.04,"aciertosCon":66.1,"perdidaSin":0.6218,"perdidaCon":0.6172}],"entra":true}
 futbol descanso: {"peso":0,"partidos":3382,"pruebas":[{"ajuste":2024,"medido":2025,"peso":0,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.51,"perdidaSin":1.0018,"perdidaCon":1.0018},{"ajuste":2024,"medido":2026,"peso":0,"juegos":593,"aciertosSin":54.64,"aciertosCon":54.64,"perdidaSin":0.9767,"perdidaCon":0.9767},{"ajuste":2025,"medido":2024,"peso":0,"juegos":1038,"aciertosSin":51.16,"aciertosCon":51.16,"perdidaSin":0.9991,"perdidaCon":0.9991},{"ajuste":2025,"medido":2026,"peso":0,"juegos":593,"aciertosSin":54.64,"aciertosCon":54.64,"perdidaSin":0.9767,"perdidaCon":0.9767},{"ajuste":2026,"medido":2024,"peso":-0.03,"juegos":1038,"aciertosSin":51.16,"aciertosCon":50.87,"perdidaSin":0.9991,"perdidaCon":1.0027},{"ajuste":2026,"medido":2025,"peso":-0.03,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.8,"perdidaSin":1.0018,"perdidaCon":1.005}],"entra":false}
 nfl epa: entra false · peso 1.05
 afuera: nfelo 16 juegos · ClubElo 50 partidos · Tennis Abstract 543/497 jugadores
 nba: mezcla esperando (54 de 150 calificados)
 nhl: mezcla esperando (70 de 150 calificados)
-nfl: mezcla esperando (23 de 150 calificados)
+nfl: mezcla esperando (26 de 150 calificados)
 mlb: mezcla esperando (0 de 150 calificados)
 futbol: mezcla {"mercado":0.348,"polymarket":0.28,"modelo":0.181,"clubelo":0.191}
 tenis: mezcla esperando (37 de 150 calificados)
-nba: 25 partidos vistos · 9 guardados/refrescados antes de empezar · ESPN 9
+nba: 25 partidos vistos · 8 guardados/refrescados antes de empezar · ESPN 8
 nhl: 17 partidos vistos · 6 guardados/refrescados antes de empezar · ESPN 0
 nfl: con modelo de afuera 16
-nfl: 16 partidos vistos · 2 guardados/refrescados antes de empezar · ESPN 2
+nfl: 16 partidos vistos · 1 guardados/refrescados antes de empezar · ESPN 1
 mlb: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
 futbol: con modelo de afuera 21
 futbol: 50 partidos vistos · 3 guardados/refrescados antes de empezar · ESPN 0
 tenis: con modelo de afuera 41
 tenis: 67 partidos vistos · 32 guardados/refrescados antes de empezar · ESPN 0
 avisos: tema privado sí · pendientes 1 · problemas del vigilante 1 · detective 0 grupos
-calificados ahora: 3 · ascensos: 0 · total guardados: 437
+calificados ahora: 2 · ascensos: 0 · total guardados: 437
