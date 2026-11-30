@@ -2231,6 +2231,7 @@ window.OVAAnFutLes = function(bodyEl, p, lesL, lesV){
   var favL = p._an.fav === p.local;
   p._an.bajasFav = fuera(favL ? lesL : lesV); p._an.bajasRiv = fuera(favL ? lesV : lesL);
   an.innerHTML = window.OVAAnalista.html(p._an);
+  var cx = bodyEl.querySelector('[data-an-ctx]'); if(cx && window.OVAAnalista.contexto) cx.innerHTML = window.OVAAnalista.contexto(p._an);
 };
 function resumenVeredictoF(p, base, id){
   var escR = function(t){ return String(t==null?'':t).replace(/[<>&"']/g,function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]; }); };
@@ -2295,6 +2296,38 @@ function resumenVeredictoF(p, base, id){
   var conf = '<div class="rvLs">'+li.join('')+'</div>';
 
   var anH = ''; try{ if(window.OVAAnalista){ p._an = ctxAnF(p, r, mod, f, m); anH = '<div data-an>'+window.OVAAnalista.html(p._an)+'</div>'; } }catch(e){}   /* 🧠 El análisis (analista.js); mejoras.js lo repinta con las bajas */
+  /* Veredicto en 4 pasos (veredicto4.js), todo abierto y cada dato una sola vez. Si la pieza no cargó, queda el de antes (abajo) */
+  try{ if(window.OVAVer4 && window.OVAAnalista && p._an){
+    var V4 = window.OVAVer4, pd = function(a,b){ var d = Math.round((a-b)*1000)/10; return d===0 ? '0.0' : (d>0?'+':'−')+Math.abs(d).toFixed(1); };
+    /* conclusión: El análisis en modo 4 pasos + ¿Lo juegas? */
+    p._an._modo4 = true; p._an._titulo = escR(fuente[best] >= 0.45 ? txtRes(best) : 'Partido parejo');
+    var an4 = window.OVAAnalista.html(p._an);
+    var ac4 = an4.indexOf('de cada 100</b>') < 0 ? acH : '';
+    var concl = '<div class="rvMain v4Caja v4Concl"><div data-an>'+an4+'</div>'+ac4+pick+
+      '<div class="rvLs" style="margin-top:10px">'+L('x','No sabe de lesiones ni alineaciones: revisa las noticias antes de jugarlo.')+'</div></div>';
+    /* 1 · mercado: el aro de arriba ya enseña los tres %; aquí va de dónde salen, la cuota justa y los goles */
+    var mk1 = '';
+    if(f){
+      mk1 += '<div class="rvP">Es el aro de arriba: '+(m.src==='pred' ? 'Polymarket'+(m.vivo?' en vivo':'')+' (precios en centavos, llevados a 100%)' : 'Pinnacle sin su margen')+'.</div>';
+      mk1 += '<div class="rvLs" style="margin-top:8px">'+li.filter(function(x){ return /Pinnacle|Polymarket/.test(x); }).join('')+'</div>';
+      mk1 += '<div class="rvChips" style="margin-top:9px"><div>Cuota justa</div><div>'+escR(p.local)+'<small>'+cj(f[0])+'</small></div><div>Empate<small>'+cj(f[1])+'</small></div><div>'+escR(p.visita)+'<small>'+cj(f[2])+'</small></div></div>';
+      if(ou) mk1 += '<div class="rvTab c3" style="margin-top:10px"><div class="th">Goles</div><div class="th n">Mercado</div><div class="th n">Cuota justa</div>'+
+        '<div class="nm">Más de 2.5</div><div class="n mk">'+pc(ou[0])+'</div><div class="n">'+cj(ou[0])+'</div><div class="nm">Menos de 2.5</div><div class="n mk">'+pc(ou[1])+'</div><div class="n">'+cj(ou[1])+'</div></div>';
+    } else mk1 = '<div class="rvP">Sin precio de Pinnacle ni de Polymarket para este partido: el aro de arriba es solo del modelo, que acierta menos que el mercado.</div>';
+    /* 2 · modelo: lo que dice, cuánto se aparta del mercado y sus goles */
+    var fm = function(t, vm, vk){ return '<div class="nm">'+escR(t)+'</div><div class="n" style="font-weight:700">'+pc(vm)+'</div><div class="n md">'+(vk===null||vk===undefined ? 'sin precio' : pd(vm, vk))+'</div>'; };
+    var md2 = sig.replace('margin-top:9px','margin-top:0') +
+      '<div class="rvTab c3" style="margin-top:10px"><div class="th">Resultado</div><div class="th n">Modelo</div><div class="th n">vs mercado</div>'+
+      fm(p.local+' gana', r.pL, f?f[0]:null)+fm('Empate', r.pD, f?f[1]:null)+fm(p.visita+' gana', r.pV, f?f[2]:null)+
+      fm('Más de 2.5', r.overLin[2.5], ou?ou[0]:null)+fm('Ambos anotan', r.pBtts, null)+fm('Gol en el 1er tiempo', gol1T(r.overLin[2.5]), null)+'</div>'+
+      '<div class="v4Ctx" style="border:0;padding-top:0"><div class="v4Et">Goles del modelo</div>'+chips+'</div>'+
+      '<div class="nota" style="margin-top:6px">Salen de lo que cada equipo mete y recibe (esta temporada y las dos anteriores). Los del aro salen de la cuota de la casa: por eso pueden no ser iguales.</div>'+
+      '<div class="rvLs" style="margin-top:8px">'+li.filter(function(x){ return !/Pinnacle|Polymarket|lesiones ni alineaciones/.test(x); }).join('')+'</div>';
+    /* 3 · señales: en fútbol todavía ninguna pasó la medición; lo demás es contexto */
+    var cx3 = '<div data-an-ctx>'+window.OVAAnalista.contexto(p._an)+'</div>'+formaF(p, base)+'<div data-v4-obs></div>';   /* torneos.js mete las Observaciones en data-v4-obs */
+    return V4.armar({ conclusion: concl, mercado: mk1, modelo: md2,
+      senales: '<div class="v4Nada">En fútbol todavía ninguna señal pasó la medición: lo de abajo es contexto y no cambia la conclusión.</div>', contexto: cx3 });
+  } }catch(e){ if(window.console) console.error('veredicto 4 pasos', e); }
   return '<div class="rv">'+anH+'<h4>Pronóstico y pick</h4>'+main+'<h4>Modelo contra mercado</h4>'+tab+'<h4>Goles del modelo de OVA</h4>'+chips+'<div class="nota" style="margin-top:6px">Salen de lo que cada equipo mete y recibe (esta temporada y las dos anteriores). Los del aro de arriba salen de la cuota de la casa: por eso pueden no ser iguales. En Paso a paso están los dos lado a lado.</div>'+'<h4>Qué tan confiable es</h4>'+conf+'</div>';
 }
 function pintarGameBody(bodyEl, p, eL, eV){
@@ -2321,7 +2354,7 @@ function pintarGameBody(bodyEl, p, eL, eV){
       '<button class="tb" data-t="paso">Paso a paso</button>' +
       '<button class="tb" data-t="for">Forma</button>' +
     '</div>' +
-    '<div class="pane on" id="'+id+'ver">' + base.veredictoHtml + resumenVeredictoF(p, base, id) + formaF(p, base) +
+    '<div class="pane on" id="'+id+'ver">' + base.veredictoHtml + (function(){ var h = resumenVeredictoF(p, base, id); return h + (h.indexOf('rv v4')>=0 ? '' : formaF(p, base)); })() +
       '<details class="comoLee"><summary>¿Cómo se lee y qué tan confiable es?</summary><div class="nota">'+
         '<b>Los tres porcentajes de arriba</b> son la probabilidad de que gane el local, empaten o gane la visita; suman 100%. '+
         '<b>Goles esp.</b> (en el aro) son los goles que espera la casa, sacados del mismo precio que los porcentajes; si no hay precio, son los del modelo. Los del modelo de OVA salen más abajo en «Goles del modelo de OVA» y la diferencia se explica en Paso a paso. '+
@@ -3660,6 +3693,7 @@ h3{display:flex;align-items:center;gap:6px}
 <script src="forma.js"></script>
 <script src="memoria.js"></script>
 <script src="analista.js"></script>
+<script src="veredicto4.js"></script>
 <script src="pasoapaso.js"></script>
 <script src="liga.js"></script>
 <script src="sello.js"></script>

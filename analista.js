@@ -137,7 +137,7 @@
     if (!ctx.vivo && ex) s5 += ' Algo más probable en este juego: <b>' + esc(ex.t) + '</b> (' + p0(ex.p) + ').';
     if (ctx.nota) s5 += ' ' + ctx.nota;
     var s4 = neutro.trim() + ((!A.length && !C.length && !ctx.vivo) ? ' Ninguno de los dos llega con algo especial (rachas, descanso, bajas): manda el %.' : '');
-    return { k: k, etq: ETQ[k], intro: [s1, s2, s3, s4].filter(Boolean).join(' '), aFavor: A, enContra: C, porque: porque, cierre: s5, mem: memL };
+    return { k: k, etq: ETQ[k], s1: s1, s2: s2, s3: s3, s4: s4, intro: [s1, s2, s3, s4].filter(Boolean).join(' '), aFavor: A, enContra: C, porque: porque, cierre: s5, mem: memL };
   }
 
   /* las razones repartidas por lado: cada una va con el equipo al que ayuda (visitante a la izquierda y local a la derecha, como el aro de arriba).
@@ -173,6 +173,13 @@
     /* el estilo va una sola vez en <head>: si fuera dentro del bloque, al repintarlo (lesionados) se perdía */
     var css = CSS;
     try { if (typeof document !== 'undefined' && document.head) { if (!document.getElementById('anCss')) { var st = document.createElement('style'); st.id = 'anCss'; st.textContent = CSS.replace(/^<style[^>]*>|<\/style>$/g, ''); document.head.appendChild(st); } css = ''; } } catch (e) { }
+    /* Veredicto en 4 pasos (veredicto4.js): aquí va solo la CONCLUSIÓN. Lo del modelo (s2) lo dice el paso 2 y lo de a favor / memoria va en «Contexto» (contexto()) */
+    if (ctx._modo4) {
+      return css + '<div class="anBox v4An"><div class="anHd"><b>✅ Conclusión</b><span class="anChip">' + r.etq + '</span></div>' +
+        (ctx._titulo ? '<div class="v4Tit">' + ctx._titulo + '</div>' : '') +
+        '<div class="anP">' + [r.s1, r.s3, r.s4].filter(Boolean).join(' ') + '</div>' +
+        '<div class="anC"><b>Qué haría:</b> ' + r.cierre + (r.porque.length ? ' <span style="color:var(--mut)">(Baja la confianza: ' + r.porque.join('; ') + '.)</span>' : '') + '</div></div>';
+    }
     return css + '<div class="anBox"><div class="anHd"><b>🧠 El análisis</b><span class="anChip">' + r.etq + '</span></div>' +
       '<div class="anP">' + r.intro + '</div>' + lados(ctx, r) +
       (r.mem ? '<div class="anL"><div class="anT" style="color:var(--mut2)">🗂️ Memoria ' + (ctx.dep === 'tenis' ? 'de los últimos 12 meses' : 'de la temporada') + '</div>' + r.mem.map(function (x) { return '<div class="anI">' + x + '</div>'; }).join('') + '</div>' : '') +
@@ -199,7 +206,15 @@
   }
   /* si la página que cargó este archivo es de una versión vieja (sin <script src="memoria.js">), la trae sola */
   try { if (!root.OVAMemEquipo && typeof document !== 'undefined' && document.head && !document.querySelector('script[src*="memoria.js"]')) { var sm = document.createElement('script'); sm.src = 'memoria.js?v=' + Date.now(); document.head.appendChild(sm); } } catch (e) { }
-  var API = { analizar: analizar, html: html, razonesForma: razonesForma, ctxUS: ctxUS, CORTE: CORTE, corto: corto };
+  /* Veredicto en 4 pasos: lo que es contexto (no mueve el %): las razones de cada lado y la memoria de la temporada */
+  function contexto(ctx) {
+    var r; try { r = analizar(ctx); } catch (e) { return ''; }
+    if (!r) return '';
+    var ld = lados(ctx, r);
+    var mem = r.mem ? '<div class="anL"><div class="anT" style="color:var(--mut2)">🗂️ Memoria ' + (ctx.dep === 'tenis' ? 'de los últimos 12 meses' : 'de la temporada') + '</div>' + r.mem.map(function (x) { return '<div class="anI">' + x + '</div>'; }).join('') + '</div>' : '';
+    return ld + mem;
+  }
+  var API = { analizar: analizar, html: html, contexto: contexto, razonesForma: razonesForma, ctxUS: ctxUS, CORTE: CORTE, corto: corto };
   root.OVAAnalista = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

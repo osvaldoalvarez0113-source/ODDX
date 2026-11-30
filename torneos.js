@@ -322,8 +322,8 @@
       .map(function(m){ var L = mismoEquipo(m.local, n); return {f:L?m.golesLocal:m.golesVisita, c:L?m.golesVisita:m.golesLocal, ts:tsPartido(m)||0, casa:L}; })
       .filter(function(m){ return m.f!=null && m.c!=null; }).sort(function(a,b){ return b.ts-a.ts; }); };
      var ver = bodyEl.querySelector('.pane');
-     var antesDe = ver && ver.querySelector('details.comoLee');
-     if(ver && term.length) (antesDe || ver).insertAdjacentHTML(antesDe ? 'beforebegin' : 'beforeend', '<h3>Observaciones</h3>'+observacionesHtml([{nombre:p.local, escudo:p.escudoLocal, js:de(p.local)}, {nombre:p.visita, escudo:p.escudoVisita, js:de(p.visita)}])+
+     var antesDe = ver && ver.querySelector('details.comoLee'), v4 = ver && ver.querySelector('[data-v4-obs]');   /* Veredicto en 4 pasos: van dentro de «Contexto · no mueve el %» */
+     if(ver && term.length) (v4 || antesDe || ver).insertAdjacentHTML(v4 ? 'beforeend' : (antesDe ? 'beforebegin' : 'beforeend'), '<h3>Observaciones</h3>'+observacionesHtml([{nombre:p.local, escudo:p.escudoLocal, js:de(p.local)}, {nombre:p.visita, escudo:p.escudoVisita, js:de(p.visita)}])+
       '<div class="nota">Rachas en esta competencia.</div>');
     }catch(e){}
     return r;

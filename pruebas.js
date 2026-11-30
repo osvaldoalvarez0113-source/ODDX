@@ -10,7 +10,7 @@ function sec(t){console.log('\n== '+t);}
 const rd=f=>fs.readFileSync(D+f,'utf8');
 function scriptsInline(f){const h=rd(f),out=[],re=/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;let m;while((m=re.exec(h)))out.push(m[1]);return out;}
 const APPS=['hub.html','panel.html','index.html','futbol.html','nba.html','nhl.html','nfl.html'];
-const JS=['ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js'].filter(f=>fs.existsSync(D+f));
+const JS=['veredicto4.js','ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js'].filter(f=>fs.existsSync(D+f));
 
 /* ---------------- 1. sintaxis ---------------- */
 sec('Sintaxis');
@@ -1563,6 +1563,22 @@ sec('Huecos del modelo: selecciones y clima de NFL');
  ok('hay coordenadas para los 32 equipos de NFL',(us.match(/CLIMA_NFL = \{[^}]*\}/)[0].match(/[A-Z]{2,3}: \[/g)||[]).length===32);
 }
 
+sec('📋 Veredicto en 4 pasos (veredicto4.js)');
+{
+ const V4=require(path.join(__dirname,'veredicto4.js')), AN4=require(path.join(__dirname,'analista.js'));
+ const h=V4.armar({conclusion:'<div class="rvMain">C</div>',mercado:'M',modelo:'O',contexto:'X'});
+ ok('arma Conclusión → 1 Mercado → 2 Tu modelo → 3 Señales medidas, en ese orden y todo abierto (sin botón ni details)',/class="rv v4"/.test(h)&&h.indexOf('C</div>')<h.indexOf('El mercado da el %')&&h.indexOf('El mercado da el %')<h.indexOf('Tu modelo: segunda opinión')&&h.indexOf('Tu modelo: segunda opinión')<h.indexOf('Señales medidas')&&!/<details|<button/.test(h));
+ ok('sin señales dice «Ninguna aplica hoy» y el contexto va rotulado «no mueve el %»',/Ninguna aplica hoy/.test(h)&&/Contexto · no mueve el %/.test(h)&&!/Contexto/.test(V4.armar({mercado:'m'})));
+ const cx={dep:'fut',fav:'Coventry City',riv:'Ipswich Town',favLocal:true,favIzq:false,p:.399,merc:true,pMod:.46,modMismo:true,vivo:false,ac:{n:1380,pct:.37},pE:.279,pDoble:.678,extras:[],alertas:[],aFavor:[{0:1}].slice(0,0)};
+ const sinCss=t=>t.replace(/<style[\s\S]*?<\/style>/g,''), c4=sinCss(AN4.html(Object.assign({},cx,{_modo4:true,_titulo:'Partido parejo'}))), cN=sinCss(AN4.html(cx));
+ ok('El análisis en 4 pasos: es la Conclusión (título, de cada 100, Qué haría) y NO repite lo del modelo ni las columnas «A favor de»',/✅ Conclusión/.test(c4)&&/Partido parejo/.test(c4)&&/37 de cada 100/.test(c4)&&/Qué haría:/.test(c4)&&!/le da un poco más/.test(c4)&&!/anLados/.test(c4)&&/le da un poco más/.test(cN));
+ ok('El análisis normal (las demás apps) no cambia',/🧠 El análisis/.test(cN)&&!/✅ Conclusión/.test(cN));
+ const f=rd('futbol.html');
+ ok('fútbol usa los 4 pasos: carga veredicto4.js, la Conclusión lleva ¿Lo juegas?, el modelo va con «vs mercado» y Forma/memoria/Observaciones van en Contexto',/<script src="veredicto4.js"><\/script>/.test(f)&&/V4\.armar\(\{ conclusion: concl, mercado: mk1, modelo: md2/.test(f)&&/vs mercado/.test(f)&&/data-an-ctx/.test(f)&&/data-v4-obs/.test(f)&&/\[data-v4-obs\]/.test(rd('torneos.js')));
+ ok('fútbol: el % del mercado no se repite en el paso 1 (está en el aro): ahí van fuente, cuota justa y Más/Menos',/Es el aro de arriba/.test(f)&&/<div>Cuota justa<\/div>/.test(f));
+ ok('fútbol: si veredicto4.js no carga, queda el Veredicto de antes (no pantalla vacía)',/if\(window\.OVAVer4 && window\.OVAAnalista && p\._an\)/.test(f)&&/<h4>Pronóstico y pick<\/h4>/.test(f));
+ ok('fútbol: al llegar los lesionados se repintan la Conclusión y el Contexto',/cx\.innerHTML = window\.OVAAnalista\.contexto\(p\._an\)/.test(f));
+}
 sec('Al gane');
 {
  ok('fase 1 (30-nov-2026): MLB también en aciertos — «¿Lo juegas?» dice cuánto cobras, sin «¿Hay pick?», «Hay valor», «Pérdida esperada» ni el «compra hasta» de Kalshi en el Veredicto',(()=>{const k=rd('pinnacle.js');return /<b>¿Lo juegas\?<\/b>/.test(k)&&/si gana cobras/.test(k)&&!/¿Hay pick\?|Hay valor:|Pérdida esperada|var kal=|hay valor\./.test(k);})());
@@ -1891,7 +1907,7 @@ sec('Jugadores y forma en NHL, NFL, fútbol y tenis');
  const Gf=[]; for(let i=0;i<8;i++){ Gf.push({ts:d(7,10+i*7),h:i%2?'#L':'R'+i,a:i%2?'R'+i:'#L',hs:i%2?2:(i<4?1:0),as:i%2?(i===1?2:0):(i<4?1:2)}); Gf.push({ts:d(7,11+i*7),h:'#V',a:'Q'+i,hs:0,as:i%3?1:0}); }
  const hf=F.html(Gf,{h:'#L',a:'#V',ts:d(9,10)},{n:'Local FC'},{n:'Visita FC'},0.7,'fut',0.55);
  ok('fútbol: récord ganados-empatados-perdidos, invicto y el % del favorito es el del 1X2',/ganados-empatados-perdidos/.test(hf)&&/sin perder/.test(hf)&&/\(55%\)/.test(hf)&&/La forma respalda al favorito/.test(hf)&&/class="E"/.test(hf));
- ok('futbol.html pinta la forma en el Veredicto con los partidos terminados',/resumenVeredictoF\(p, base, id\) \+ formaF\(p, base\)/.test(rd('futbol.html'))&&/window\.OVAForma\.html\(G, \{h:'#L', a:'#V', ts:ts\}/.test(rd('futbol.html'))&&rd('futbol.html').indexOf('<script src="forma.js"></script>')>0);
+ ok('futbol.html pinta la forma en el Veredicto con los partidos terminados',/h \+ \(h\.indexOf\('rv v4'\)>=0 \? '' : formaF\(p, base\)\)/.test(rd('futbol.html'))&&/formaF\(p, base\)\+'<div data-v4-obs>/.test(rd('futbol.html'))&&/window\.OVAForma\.html\(G, \{h:'#L', a:'#V', ts:ts\}/.test(rd('futbol.html'))&&rd('futbol.html').indexOf('<script src="forma.js"></script>')>0);
  const t=F.tira('DDVVDVVVVV');
  ok('tenis: la tira viene del más viejo al más nuevo',t.w===7&&t.racha.res==='V'&&t.racha.n===5&&t.ult[0]==='V'&&t.etq==='caliente'&&F.tira('')===null);
  const ht=F.tenis('DDVVDVVVVV','VVDDDDDDVD','<A>','B',0.3);
