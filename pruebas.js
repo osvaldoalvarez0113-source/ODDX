@@ -1584,6 +1584,15 @@ sec('Al gane');
  ok('registro viejo de NBA: usa el mercado y no finge tener modelo',L[1].modelo===null&&L[1].alerta===false&&L[1].conMercado===true);
  ok('una derrota borra p/(1−p) victorias y el precio justo es la americana',Math.abs(G.borra(.8)-4)<1e-9&&G.americana(.8)==='−400'&&G.americana(.4)==='+150');
  ok('trae el historial del tramo de aciertos.js',L[0].hist&&L[0].hist.n>100);
+ ok('fútbol: si el mejor del día no pasa de 50% no hay ⭐ y sale con aviso',(()=>{
+   const f=[{id:'u',app:'fut',fecha:'2026-12-01',ts:AH+H,local:'Coventry City',visita:'Ipswich Town',k1:{L:.423,A:.312,D:.265}},
+            {id:'v',app:'fut',fecha:'2026-12-02',ts:AH+30*H,local:'Arsenal',visita:'Luton',k1:{L:.7,A:.1,D:.2}}];
+   const Lf=G.lista(f,'fut',AH,null);
+   return Lf[0].top!==true&&Lf[0].flojo===true&&Lf[1].top===true&&!Lf[1].flojo; })());
+ ok('fútbol: el día sin ⭐ no cuenta en «El ⭐ de cada día»',(()=>{
+   const m=G.marcadorLista([{app:'fut',fecha:'2026-11-01',res:'A',k1:{L:.42,A:.31,D:.27}},{app:'fut',fecha:'2026-11-02',res:'L',k1:{L:.6,A:.2,D:.2}}],'fut','2026-11');
+   return m.g===1&&m.p===0; })());
+ ok('la fila sin ⭐ explica que es más fácil que no gane',/Hoy no hay ⭐: ninguno pasa de 50%/.test(gj)&&/solo sale si pasa de 50%/.test(gj));
  const res=[{app:'nba',fecha:'2026-11-01',res:'L',k1:{L:.7,A:.3}},{app:'nba',fecha:'2026-11-01',res:'A',k1:{L:.6,A:.4}},{app:'nba',fecha:'2026-11-02',res:'A',k1:{L:.8,A:.2}},{app:'nba',fecha:'2026-10-02',res:'L',k1:{L:.8,A:.2}}];
  const ml=G.marcadorLista(res,'nba','2026-11');
  ok('marcador de la lista: un solo ⭐ por día, solo el mes pedido y una derrota es −1',ml.g===1&&ml.p===1&&Math.abs(ml.u-((1/.7/1.03-1)-1))<1e-9);

@@ -77,7 +77,8 @@ function lista(items,app,ahora,aciertos){
   out.push(o);
  });
  out.sort(function(a,b){ if(a.dia!==b.dia) return a.dia<b.dia?-1:1; if(a.conMercado!==b.conMercado) return a.conMercado?-1:1; return b.p-a.p; });
- var visto={}; out.forEach(function(o){ if(o.conMercado&&!visto[o.dia]){ visto[o.dia]=1; o.top=true; } });
+ /* ⭐ = el más probable del día con mercado, solo si pasa de 50%. Si el mejor no llega (pasa en fútbol, con el empate), sale sin ⭐ y con aviso (flojo). */
+ var visto={}; out.forEach(function(o){ if(o.conMercado&&!visto[o.dia]){ visto[o.dia]=1; if(o.p>=0.5) o.top=true; else o.flojo=true; } });
  return out;
 }
 /* cómo le fue a la lista: el más seguro de cada día, 1 unidad con el margen de una casa */
@@ -89,7 +90,8 @@ function marcadorLista(items,app,mes){
   var f=favDe(k); if(!porDia[r.fecha]||k[f]>porDia[r.fecha].p) porDia[r.fecha]={p:k[f],gana:r.res===f};
  });
  var o={g:0,p:0,u:0};
- Object.keys(porDia).forEach(function(d){ var x=porDia[d], dec=(1/x.p)/(1+MARGEN); if(x.gana){ o.g++; o.u+=dec-1; } else { o.p++; o.u-=1; } });
+ Object.keys(porDia).forEach(function(d){ var x=porDia[d]; if(x.p<0.5) return; /* ese día no hubo ⭐ */
+  var dec=(1/x.p)/(1+MARGEN); if(x.gana){ o.g++; o.u+=dec-1; } else { o.p++; o.u-=1; } });
  return o;
 }
 function ganancia(p,app){
@@ -231,6 +233,7 @@ function fila(x,i){
  d.appendChild(doc.createTextNode('Una derrota borra ')); d.appendChild(mk('b','',x.borra.toFixed(1)+' victorias')); d.appendChild(doc.createTextNode('. Precio justo: ')); d.appendChild(mk('b','',x.justa+' · '+x.centavos+'¢')); d.appendChild(doc.createTextNode(', sin comisión.'));
  f.appendChild(d);
  if(x.alerta) f.appendChild(mk('div','gnAl','⚠️ Tu modelo le da '+Math.round(x.modelo*100)+'%, '+Math.abs(x.dif).toFixed(0)+' puntos '+(x.dif<0?'menos':'más')+'. Revisa bajas y alineaciones antes de jugar.'));
+ if(x.flojo){ var no=100-Math.round(x.p*100); f.appendChild(mk('div','gnAl','⚠️ Hoy no hay ⭐: ninguno pasa de 50%. Este es el más probable, pero es más fácil que no gane: '+(x.empate!=null?'pierde o empata ':'pierde ')+no+' de cada 100.')); }
  if(!x.conMercado) f.appendChild(mk('div','gnAl','Sin precio del mercado todavía: este % es solo de tu modelo.'));
  var rs=rachaFila(x); if(rs){ var R=root.OVAForma.RACHA_NBA, rr=mk('div','gnHc'); rr.appendChild(mk('b','','📊 La racha engaña: ')); rr.appendChild(doc.createTextNode(x.rival+' viene '+rs.no.w+'-'+rs.no.l+' en sus últimos 10 y '+x.fav+' '+rs.fav.w+'-'+rs.fav.l+'. Medido en '+R.n+' juegos así: el favorito ganó '+R.fav+'% cuando su precio decía '+R.precio+'%. Es más seguro de lo que parece.')); f.appendChild(rr); }
  var hc=hcpDe(APP,x.p); if(hc&&x.conMercado){ var h=mk('div','gnHc'); h.appendChild(doc.createTextNode('🏒 Hándicap en este tramo: ')); h.appendChild(mk('b','',x.rival+' +1.5 pegó '+Math.round(hc.dog*100)+'%')); h.appendChild(doc.createTextNode(' · '+x.fav+' −1.5 pegó '+Math.round(hc.fav*100)+'% ('+hc.n.toLocaleString('en-US')+' juegos).')); f.appendChild(h); }
@@ -264,7 +267,7 @@ function pintar(){
   if(con.length) cab.appendChild(mk('span','','se esperan '+esperados(con).toFixed(1)+' ganadores de '+con.length));
   cuerpo.appendChild(cab); v.forEach(function(x,i){ cuerpo.appendChild(fila(x,i)); });
  });
- var n=mk('div','gnNota'); n.appendChild(mk('b','','Cómo se lee. ')); n.appendChild(doc.createTextNode('El orden sale del % del mercado, que es lo que mejor separa ganadores. Que tu modelo esté de acuerdo casi no sube los aciertos. Acertar mucho no es lo mismo que ganar dinero: a cuota de cierre, los favoritos de 60% o más rindieron entre −2.8% y −4.4% en MLB, NBA, NHL y NFL, y +0.5% (±2.4) en fútbol con cuota de Pinnacle. Mira tu marcador del mes, no solo los aciertos.'));
+ var n=mk('div','gnNota'); n.appendChild(mk('b','','Cómo se lee. ')); n.appendChild(doc.createTextNode('El orden sale del % del mercado, que es lo que mejor separa ganadores. El ⭐ es el más probable del día y solo sale si pasa de 50%. Que tu modelo esté de acuerdo casi no sube los aciertos. Acertar mucho no es lo mismo que ganar dinero: a cuota de cierre, los favoritos de 60% o más rindieron entre −2.8% y −4.4% en MLB, NBA, NHL y NFL, y +0.5% (±2.4) en fútbol con cuota de Pinnacle. Mira tu marcador del mes, no solo los aciertos.'));
  cuerpo.appendChild(n);
  var pr=PROPS[APP]; if(pr){
   var dp=mk('details','gnProps'); dp.appendChild(mk('summary','','🎯 Props de juego: cuántas veces pasan'));
