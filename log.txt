@@ -20,4 +20,4 @@ futbol: 19 partidos vistos · 18 guardados/refrescados antes de empezar · ESPN 
 tenis: con modelo de afuera 19
 tenis: 34 partidos vistos · 22 guardados/refrescados antes de empezar · ESPN 0
 avisos: tema privado sí · pendientes 2 · problemas del vigilante 2 · detective 0 grupos
-calificados ahora: 0 · ascensos: 0 · total guardados: 472
+calificados ahora: 3 · ascensos: 0 · total guardados: 472
