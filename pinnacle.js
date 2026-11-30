@@ -200,7 +200,7 @@
       var XT=window.OVAMlbExtra, sig=String(Math.round(c.pH*100))+'|'+VER+'|'+(mk?'m'+Math.round(mk.pH*1000):'o')+'|'+(ab?'b':'')+'|'+(XT&&XT.listo()?'x':'');
       var ya=tab.querySelector('.rvM');
       if(ya&&ya.getAttribute('data-sig')===sig) return;
-      if(ya) ya.parentNode.removeChild(ya);
+      if(ya){ var pbV=ya.querySelector('.pickbox'); if(pbV) ya.parentNode.insertBefore(pbV,ya); ya.parentNode.removeChild(ya); }   /* 4 pasos: el pick de la fórmula OVA vivía dentro; se devuelve antes de quitar la caja */
       var ovaA=+c.pA/100, ovaH=+c.pH/100, nomA=c.nomA, nomH=c.nomH;
       var fA=mk?mk.pA:ovaA, fH=mk?mk.pH:ovaH;
       var favA=fA>=fH, pf=favA?fA:fH, nf=favA?nomA:nomH;
@@ -236,8 +236,32 @@
       var box=document.createElement('div'); box.className='rvM rv'; box.setAttribute('data-sig',sig);
       var anH='', bloq=''; try{ if(XT){ anH=XT.analisis(el,mk,!!ab); bloq=XT.bloques(el,mk); } }catch(e){}   /* 🧠 El análisis, Cómo vienen jugando y Observaciones (mlbextra.js) */
       box.innerHTML=anH+'<h4>Pronóstico y pick</h4>'+main+'<h4>OVA contra mercado</h4>'+tabla+'<h4>Qué tan confiable es</h4>'+conf+bloq;
+      /* Veredicto en 4 pasos (veredicto4.js): todo abierto y cada dato una vez; el pick de la fórmula OVA va en «Tu modelo». Si la pieza no está, queda el de arriba */
+      var v4=false;
+      try{
+        var cx4=(XT&&XT.ctx&&window.OVAAnalista&&window.OVAVer4)?XT.ctx(el,mk,!!ab):null;
+        if(cx4){
+          cx4._modo4=true; cx4._titulo=pf>=0.55?esc(nf)+' gana':'Juego parejo';
+          var an4=window.OVAAnalista.html(cx4);
+          var pick4='<div class="rvP" style="margin-top:9px"><b>¿Lo juegas?</b> Escribe la cuota que te dan y te digo cuánto cobras. Guárdalo en Mis picks para medir tus aciertos.</div>'+inp('a',nomA,fA)+inp('h',nomH,fH);
+          var concl='<div class="rvMain v4Caja v4Concl"><div data-an>'+an4+'</div>'+(an4.indexOf('de cada 100</b>')<0?acH:'')+pick4+
+            '<div class="rvLs" style="margin-top:10px">'+L('x','No sabe de lesiones ni cambios de última hora: revisa la alineación.')+'</div></div>';
+          var mk1=mk?'<div class="rvP">Es el aro de arriba: '+fuenteM+'. Cuota justa: '+esc(nomA)+' <b>'+am(fA)+'</b> · '+esc(nomH)+' <b>'+am(fH)+'</b>.</div><div class="rvLs" style="margin-top:8px">'+li[0]+'</div>'
+            :'<div class="rvP">Sin precio del mercado para este juego: el aro de arriba es solo de OVA, que acierta menos que el mercado.</div>';
+          var pd=function(a,b){ var dd=Math.round((a-b)*1000)/10; return dd===0?'0.0':(dd>0?'+':'−')+Math.abs(dd).toFixed(1); };
+          var fm=function(nm,o,m){ return '<div class="nm">'+esc(nm)+' gana</div><div class="n" style="font-weight:700">'+cell(o)+'</div><div class="n md">'+(m==null?'sin precio':pd(o,m))+'</div>'; };
+          var md2=pill.replace(/<div class="rvP" style="margin-top:7px">OVA: <b>[\s\S]*?<\/div>/,'')+
+            '<div class="rvTab c3" style="margin-top:10px"><div class="th">Resultado</div><div class="th n">OVA</div><div class="th n">vs mercado</div>'+fm(nomA,ovaA,mk?mk.pA:null)+fm(nomH,ovaH,mk?mk.pH:null)+'</div>'+
+            (ab?'<div class="rvLs" style="margin-top:8px">'+L('w','Juego de bullpen: el número de OVA depende de un abridor que casi no lanzará.')+'</div>':'')+
+            '<div class="v4Ctx" style="border:0;padding-top:0"><div class="v4Et">Tu fórmula OVA (ventaja en carreras)</div><div data-v4-ova></div></div>';
+          var cx='<div data-an-ctx>'+window.OVAAnalista.contexto(cx4)+'</div>'+bloq;
+          box.innerHTML=window.OVAVer4.armar({conclusion:concl,mercado:mk1,modelo:md2,senales:'',contexto:cx}).replace(/^<div class="rv v4">|<\/div>$/g,'');
+          box.className='rvM rv v4'; v4=true;
+        }
+      }catch(e4){ if(window.console) console.error('veredicto 4 pasos',e4); }
       var pb=tab.querySelector('.pickbox');
       if(pb&&pb.parentNode) pb.parentNode.insertBefore(box,pb.nextSibling); else tab.insertBefore(box,tab.firstChild);
+      if(v4&&pb){ var hueco=box.querySelector('[data-v4-ova]'); if(hueco) hueco.appendChild(pb); }
       [].slice.call(box.querySelectorAll('input[data-k]')).forEach(function(inp){
         inp.addEventListener('input',function(){
           var r=box.querySelector('[data-r="'+inp.getAttribute('data-k')+'"]'), v=valorTxt(inp.value,parseFloat(inp.getAttribute('data-p')));

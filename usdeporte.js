@@ -587,7 +587,7 @@
           (li2.length ? `<div class="rvLs" style="margin-top:8px">${li2.join('')}</div>` : '') +
           ((g.odds || pinDe(g)) ? mercadoHtml(g, pr, H, A) : '');
         const F = window.OVAForma, pS = hit !== null ? hit : pr.pH;
-        const sen = (F && F.senal ? F.senal(GAMES, g, H, A, pS, DEP) : '') + guiaNhl(g, pr, pf);
+        const sen = F && F.senal ? F.senal(GAMES, g, H, A, pS, DEP) : '';   /* «Qué apostar y qué no» (guiaNhl) no entra: habla en ganancia contra la casa, y aquí se mide en aciertos (decisión de Osvaldo); queda en el Veredicto viejo */
         const cx = `<div data-an-ctx>${window.OVAAnalista.contexto(window.OVAAnalista.ctxUS(g._an))}</div>` +
           (li3.length ? `<div class="rvLs" style="margin-top:8px">${li3.join('')}</div>` : '') +
           (F && F.html4 ? F.html4(GAMES, g, H, A, pS, DEP) : '') + (window.OVAObs ? window.OVAObs.html(GAMES, g, H, A, DEP) : '');
