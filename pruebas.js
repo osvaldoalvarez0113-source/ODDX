@@ -1589,6 +1589,7 @@ sec('📋 Veredicto en 4 pasos: NBA, NHL y NFL');
  ok('los porteros sin confirmar no van al paso del mercado (van a contexto)',/!\/Lesionados\|Modelo nutrido\|\[Pp\]ortero\//.test(us));
  ok('al llegar los lesionados se repinta también el Contexto (NHL/NFL y NBA)',/cx\.innerHTML = window\.OVAAnalista\.contexto/.test(us)&&/cx\.innerHTML=window\.OVAAnalista\.contexto/.test(nb));
  ok('ctxUS pasa el modo 4 pasos y el título (si no, al repintar volvía El análisis viejo)',/_modo4: !!o\._modo4, _titulo: o\._titulo/.test(rd('analista.js')));
+ ok('tenis también con los 4 pasos: carga veredicto4.js, Kalshi en el paso 1, sets y games del modelo en el 2 y cansancio/retiros/forma en Contexto',(()=>{const t=rd('tenis.js');return /<script src="veredicto4.js"><\/script>/.test(rd('tenis.html'))&&/window\.OVAVer4\.armar\(\{ conclusion: concl, mercado: mk1, modelo: md2, senales: '', contexto: cx \}\)/.test(t)&&/Sets y games \(del modelo\)/.test(t)&&/li\.slice\(1\)\.join\(''\)\}<\/div>\$\{formaH\}/.test(t)&&/o = o\.slice\(0, o0\) \+ window\.OVAVer4\.armar/.test(t);})());
  ok('la barra de % debajo del aro se esconde con los 4 pasos (repetía el aro)',/\.bar:has\(~ \.v4\)\{display:none\}/.test(rd('veredicto4.js')));
 }
 sec('Al gane');

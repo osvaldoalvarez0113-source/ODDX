@@ -283,19 +283,21 @@
       (k && !favModIgual ? `<div class="rvP" style="margin-top:7px">Modelo solo: <b>${esc(riv.nombre)}</b> (${Math.round((1 - modF) * 100)}%). Mercado: <b>${esc(fav.nombre)}</b> (${Math.round(pf * 100)}%).</div>` : '');
     const acH = h ? `<div class="rvP rvAc" style="margin-top:9px">📊 <b>Cuántas veces acierta este %:</b> cuando ${h.mer ? 'Kalshi' : 'el modelo'} le dio ${Math.round(h.de * 100)}-${Math.round(Math.min(h.a, 1) * 100)}% al favorito, ganó <b>${Math.round(h.gano * h.n).toLocaleString('es')} de ${h.n.toLocaleString('es')}</b> partidos (${Math.round(h.gano * 100)}%).</div>` : '';
     const umbral = 0.55;   /* el mismo corte de «parejo» que usa El análisis (analista.js) */
-    let anH = '';   /* 🧠 El análisis (analista.js) */
+    let anH = '', anCtx = null, setsH = '', formaH = '';   /* 🧠 El análisis (analista.js); setsH/formaH los usa el Veredicto en 4 pasos */
     try {
       if (window.OVAAnalista) {
         const Fm = window.OVAForma, tA = Fm ? Fm.tira(an.A.forma) : null, tB = Fm ? Fm.tira(an.B.forma) : null, cF0 = cansado(m, fav), cR0 = cansado(m, riv), al = [], af = [];
         if (cF0) al.push([1.1, `<b class="anN">${esc(fav.nombre.split(' ').slice(1).join(' ') || fav.nombre)}</b> viene de un partido largo (${cF0.g} games)`, 'largo']);
         if (cR0) af.push([0.9, `<b class="anN">${esc(riv.nombre.split(' ').slice(1).join(' ') || riv.nombre)}</b> viene de un partido largo (${cR0.g} games)`, 'largo']);
         if (/qualif/i.test(m.ronda)) al.push([0.8, 'es clasificación, donde el modelo más se equivoca']);
-        anH = window.OVAAnalista.html({ dep: 'tenis', fav: fav.nombre, riv: riv.nombre, favLocal: null, favIzq: !!an.favA, p: pf, merc: !!k, pMod: k ? modF : null, vivo: false, coincideAparte: !!(k && gap <= 3 && favModIgual),
+        anCtx = { dep: 'tenis', fav: fav.nombre, riv: riv.nombre, favLocal: null, favIzq: !!an.favA, p: pf, merc: !!k, pMod: k ? modF : null, vivo: false, coincideAparte: !!(k && gap <= 3 && favModIgual),
           ac: h ? { pct: h.gano, n: h.n } : null, fF: an.favA ? tA : tB, fR: an.favA ? tB : tA, mov: null, alertas: al, aFavor: af, poco: !!an.poco,
           memFav: window.OVAMemEquipo ? window.OVAMemEquipo.deTenis((an.favA ? an.A : an.B).mem) : null, memRiv: window.OVAMemEquipo ? window.OVAMemEquipo.deTenis((an.favA ? an.B : an.A).mem) : null,
-          nota: an.bestOf === 5 ? 'A 5 sets el favorito cumple más seguido (ya está contado en el %).' : '' });
+          nota: an.bestOf === 5 ? 'A 5 sets el favorito cumple más seguido (ya está contado en el %).' : '' };
+        anH = window.OVAAnalista.html(anCtx);
       }
     } catch (e) { }
+    const o0 = o.length;
     o += `<div class="rv">${anH}<h4>Pronóstico y pick</h4><div class="rvMain"><div class="rvT">Pronóstico</div><div class="rvH">${pf >= umbral ? esc(fav.nombre) + ' gana · ' + Math.round(pf * 100) + '%' : 'Partido parejo'}</div>
      <div class="rvP">${pf >= umbral ? 'Es el favorito' + (k ? ' según el mercado (Kalshi, sin margen).' : ' según el modelo.') : 'Ninguno pasa del 55%. Lo más probable: ' + esc(fav.nombre) + ' ' + Math.round(pf * 100) + '%.'}${an.bestOf === 5 ? ' Grand Slam a 5 sets.' : ''}</div>${sig}${anH.indexOf('de cada 100</b>') < 0 ? acH : ''}
      <div class="rvP" style="margin-top:9px"><b>¿Lo juegas?</b> Escribe la cuota que te dan por ${esc(fav.nombre)} para ver cuánto cobras. Lo que dijo la app ya se guarda solo en Mis picks para medir los aciertos.</div><div class="rvIn"><label>Cuota que te pagan por ${esc(fav.nombre)}</label><input type="number" inputmode="decimal" class="cuotaIn" placeholder="-150 ó 55¢" data-p="${pf}"><div class="rvVal"></div></div></div>`;   /* se mide en aciertos, no contra la casa (📊 solo si El análisis no lo dice ya) */
@@ -323,10 +325,30 @@
       const lT = t.mediana + 0.5, Rv = esc(riv.nombre), F = esc(fav.nombre);
       const lado = (p, si, no) => p >= 0.5 ? [p, si] : [1 - p, no];
       const items = [lado(t.set1, F + ' gana el 1er set', Rv + ' gana el 1er set'), lado(t.sinSet, F + ' gana sin perder set', Rv + ' gana al menos un set'), lado(t.cubre(-3.5), F + ' −3.5 games', Rv + ' +3.5 games')];
-      o += `<h4>Sets y games (medido)</h4><div class="rvLs">${items.map(([p, txt]) => L(p >= 0.6 ? 'ok' : 'w', txt + ': ' + pct(p))).join('')}${L('x', `Total: lo normal son ${t.mediana} games (más de ${lT}: ${pct(t.masDe(lT))}). Sin ventaja medida: solo referencia.`)}</div>`;
+      setsH = `<div class="rvLs">${items.map(([p, txt]) => L(p >= 0.6 ? 'ok' : 'w', txt + ': ' + pct(p))).join('')}${L('x', `Total: lo normal son ${t.mediana} games (más de ${lT}: ${pct(t.masDe(lT))}). Sin ventaja medida: solo referencia.`)}</div>`;
+      o += '<h4>Sets y games (medido)</h4>' + setsH;
     }
     o += `</div>`;
-    try { if (window.OVAForma) o += window.OVAForma.tenis(an.A.forma, an.B.forma, an.A.nombre, an.B.nombre, pA); } catch (e) {}
+    try { if (window.OVAForma) formaH = window.OVAForma.tenis(an.A.forma, an.B.forma, an.A.nombre, an.B.nombre, pA); } catch (e) {}
+    o += formaH;
+    /* Veredicto en 4 pasos (veredicto4.js): reemplaza lo de arriba; si la pieza no está, queda como estaba */
+    try {
+      if (window.OVAVer4 && window.OVAAnalista && anCtx) {
+        const an4 = window.OVAAnalista.html(Object.assign({}, anCtx, { _modo4: true, _titulo: pf >= umbral ? esc(fav.nombre) + ' gana' : 'Partido parejo' }));
+        const viejo = o.slice(o0), iP = viejo.indexOf('<div class="rvP" style="margin-top:9px"><b>¿Lo juegas?</b>'), fP = viejo.indexOf('<div class="rvVal"></div></div>', iP);
+        const pick = iP >= 0 && fP > iP ? viejo.slice(iP, fP + '<div class="rvVal"></div></div>'.length) : '';
+        const concl = `<div class="rvMain v4Caja v4Concl"><div data-an>${an4}</div>${an4.indexOf('de cada 100</b>') < 0 ? acH : ''}${pick}</div>`;
+        const mk1 = k ? `<div class="rvP">Es el aro de arriba: Kalshi sin margen (${esc(corto(m.a))} ${k.cA}¢ · ${esc(corto(m.b))} ${k.cB}¢), más 5% del modelo. Cuota justa: ${esc(fav.nombre)} <b>${amer(pf)}</b> · ${esc(riv.nombre)} <b>${amer(1 - pf)}</b>.</div><div class="rvLs" style="margin-top:8px">${li[0]}</div>`
+          : '<div class="rvP">Sin precio del mercado para este partido: el aro de arriba es solo del modelo, que acierta menos que el mercado.</div>';
+        const pd = (a, b) => { const d = Math.round((a - b) * 1000) / 10; return d === 0 ? '0.0' : (d > 0 ? '+' : '−') + Math.abs(d).toFixed(1); };
+        const fm = (n, mo, mk) => `<div class="nm">${esc(n)} gana</div><div class="n" style="font-weight:700">${pct(mo, 1)}</div><div class="n md">${mk === null ? 'sin precio' : pd(mo, mk)}</div>`;
+        const md2 = sig.replace(/<div class="rvP" style="margin-top:6px">Cuota justa de [\s\S]*?<\/div>/, '') +
+          `<div class="rvTab c3" style="margin-top:10px"><div class="th">Resultado</div><div class="th n">Modelo</div><div class="th n">vs mercado</div>${fm(m.a.nombre, an.pMod, k ? k.pA : null)}${fm(m.b.nombre, 1 - an.pMod, k ? 1 - k.pA : null)}</div>` +
+          (setsH ? `<div class="v4Ctx" style="border:0;padding-top:0"><div class="v4Et">Sets y games (del modelo)</div>${setsH}</div>` : '');
+        const cx = `<div data-an-ctx>${window.OVAAnalista.contexto(anCtx)}</div><div class="rvLs" style="margin-top:8px">${li.slice(1).join('')}</div>${formaH}`;
+        o = o.slice(0, o0) + window.OVAVer4.armar({ conclusion: concl, mercado: mk1, modelo: md2, senales: '', contexto: cx });
+      }
+    } catch (e) { if (window.console) console.error('veredicto 4 pasos', e); }
     o += `<details class="comoLee"><summary>Superficie</summary><div class="ajuste" style="margin-top:8px"><div><label>Si ESPN no la dice bien, cámbiala</label><select class="supSel">${['H', 'C', 'G'].map(x => `<option value="${x}"${x === an.sup ? ' selected' : ''}>${T.SUP_TXT[x]}</option>`).join('')}</select></div></div></details>`;
     o += `<details class="comoLee"><summary>¿Cómo se lee y qué tan confiable es?</summary><div class="nota"><b>Los dos porcentajes de arriba</b> son la probabilidad de que gane cada jugador. <b>Cuota justa</b> es lo que tendría que pagar la casa para que apostar ahí no gane ni pierda. <b>Qué tan confiable es:</b> en 7,506 partidos con precio de Kalshi el mercado acertó 69.1% contra 65.6% del modelo, por eso si hay precio manda el mercado (95%). <b>El modelo:</b> Elo general + ${R && R.params && R.params[m.tour] ? Math.round(R.params[m.tour].w * 100) : 25}% superficie con todos los partidos ATP/WTA desde 2023, corregido por dos cosas medidas (pocos partidos en la base y lejos de su mejor nivel). Sets y games salen de lo que pasó en miles de partidos con un favorito de ese mismo %.</div></details>`;
     return o;
