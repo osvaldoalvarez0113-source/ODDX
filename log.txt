@@ -3,7 +3,7 @@ nba bajas: 84 jugadores «Out»
 nba viajes: {"pesos":{"altura":-0.242,"kmVisita":-0.917,"kmLocal":-0.857,"husoVisita":1.569,"descanso":0.398,"tres4":0.447},"pruebas":[{"ajuste":2024,"medido":2025,"juegos":1322,"aciertosSin":67.78,"aciertosCon":68.68,"perdidaSin":0.6,"perdidaCon":0.5998},{"ajuste":2024,"medido":2026,"juegos":296,"aciertosSin":64.19,"aciertosCon":65.54,"perdidaSin":0.6214,"perdidaCon":0.6209},{"ajuste":2025,"medido":2024,"juegos":920,"aciertosSin":66.85,"aciertosCon":66.3,"perdidaSin":0.6069,"perdidaCon":0.6048},{"ajuste":2025,"medido":2026,"juegos":296,"aciertosSin":64.19,"aciertosCon":66.22,"perdidaSin":0.6214,"perdidaCon":0.617}],"entra":true}
 futbol descanso: {"peso":0,"partidos":3382,"pruebas":[{"ajuste":2024,"medido":2025,"peso":0,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.51,"perdidaSin":1.0018,"perdidaCon":1.0018},{"ajuste":2024,"medido":2026,"peso":0,"juegos":593,"aciertosSin":54.64,"aciertosCon":54.64,"perdidaSin":0.9767,"perdidaCon":0.9767},{"ajuste":2025,"medido":2024,"peso":0,"juegos":1038,"aciertosSin":51.16,"aciertosCon":51.16,"perdidaSin":0.9991,"perdidaCon":0.9991},{"ajuste":2025,"medido":2026,"peso":0,"juegos":593,"aciertosSin":54.64,"aciertosCon":54.64,"perdidaSin":0.9767,"perdidaCon":0.9767},{"ajuste":2026,"medido":2024,"peso":-0.03,"juegos":1038,"aciertosSin":51.16,"aciertosCon":50.87,"perdidaSin":0.9991,"perdidaCon":1.0027},{"ajuste":2026,"medido":2025,"peso":-0.03,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.8,"perdidaSin":1.0018,"perdidaCon":1.005}],"entra":false}
 nfl epa: entra false · peso 1.05
-afuera: nfelo 16 juegos · ClubElo 50 partidos · Tennis Abstract 556/497 jugadores
+afuera: nfelo 16 juegos · ClubElo 50 partidos · Tennis Abstract 556/498 jugadores
 nba: mezcla esperando (61 de 150 calificados)
 nhl: mezcla esperando (71 de 150 calificados)
 nfl: mezcla esperando (27 de 150 calificados)
@@ -18,6 +18,6 @@ mlb: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
 futbol: con modelo de afuera 4
 futbol: 19 partidos vistos · 19 guardados/refrescados antes de empezar · ESPN 0
 tenis: con modelo de afuera 18
-tenis: 32 partidos vistos · 31 guardados/refrescados antes de empezar · ESPN 0
+tenis: 32 partidos vistos · 30 guardados/refrescados antes de empezar · ESPN 0
 avisos: tema privado sí · pendientes 1 · problemas del vigilante 1 · detective 0 grupos
 calificados ahora: 0 · ascensos: 0 · total guardados: 453
