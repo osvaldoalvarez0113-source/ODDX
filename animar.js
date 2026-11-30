@@ -33,7 +33,7 @@
   function panelDe(el) { while (el && el !== doc.body) { if (el.classList && (el.classList.contains('pane') || (el.classList.contains('tab') && el.tagName !== 'BUTTON'))) return el; el = el.parentNode; } return null; }
   function veredicto(hero) {
     var cont = panelDe(hero) || hero.parentNode; if (!cont) return;
-    var propio = hero.classList.contains('ovaHero');            /* MLB y fútbol: su anillo ya se anima solo */
+    var propio = hero.classList.contains('ovaHero') && !hero.classList.contains('hero');   /* MLB y fútbol: su anillo ya se anima solo (NBA/NHL/NFL/tenis llevan las dos clases y su anillo lo anima esto) */
     var lados = hero.querySelectorAll('.side');
     if (lados[0]) anim(lados[0], [{ opacity: 0, transform: 'translateX(-46px) scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 650, easing: RESORTE });
     if (lados[1]) anim(lados[1], [{ opacity: 0, transform: 'translateX(46px) scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 650, easing: RESORTE, delay: 60 });

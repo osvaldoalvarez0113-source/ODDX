@@ -619,7 +619,7 @@
     const pS = pr.mk ? pr.mk.p : pr.pH;
     const favH = pS >= 0.5, pmAbs = Math.abs(pr.pm), dd = SP.dec;
     const ver = `
-     <div class="hero">
+     <div class="hero ovaHero">
       <div class="side${favH ? '' : ' fav'}"><img src="${esc(A.logo)}" alt="" onerror="this.style.display='none'"><span class="ab">${esc(A.ab)}</span><span class="pc">${pct1(1 - pS)}</span></div>
       <div class="mid"><div class="gz">${ringSvg(1 - pS, pS)}<div class="cx"><b>${esc(pr.pH >= 0.5 ? H.ab : A.ab)} −${pmAbs.toFixed(dd)}</b><small>total ${pr.pt.toFixed(1)}</small></div></div></div>
       <div class="side${favH ? ' fav' : ''}"><img src="${esc(H.logo)}" alt="" onerror="this.style.display='none'"><span class="ab">${esc(H.ab)}</span><span class="pc">${pct1(pS)}</span></div>

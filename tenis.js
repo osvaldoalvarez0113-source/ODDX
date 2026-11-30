@@ -266,7 +266,7 @@
     const fav = an.fav, riv = an.rival, k = an.k, pf = an.pFav, h = an.hist;
     const pB = 1 - an.pGana, pA = an.pGana;   // en el aro: A a la izquierda, B a la derecha
     const imgA = m.a.pais || an.A.pais, imgB = m.b.pais || an.B.pais;
-    let o = `<div class="hero">
+    let o = `<div class="hero ovaHero">
       <div class="side${an.favA ? ' fav' : ''}">${imgA ? `<img src="${flagUrl(imgA)}" alt="" onerror="this.style.display='none'">` : ''}<span class="ab">${esc(corto(m.a))}</span><span class="pc">${pct(pA, 1)}</span></div>
       <div class="mid"><div class="gz">${ringSvg(pA, pB)}<div class="cx"><b>${amer(pf)}</b><small>${esc(apellido(fav.nombre).replace(/^./, c => c.toUpperCase()))}</small></div></div></div>
       <div class="side${!an.favA ? ' fav' : ''}">${imgB ? `<img src="${flagUrl(imgB)}" alt="" onerror="this.style.display='none'">` : ''}<span class="ab">${esc(corto(m.b))}</span><span class="pc">${pct(pB, 1)}</span></div>
