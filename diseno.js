@@ -197,7 +197,7 @@ function diagEnEncabezado(){
  if(!dg||!top||dg.classList.contains('dsDiag')) return;
  dg.classList.add('dsDiag'); dg.textContent='🔍'; dg.setAttribute('aria-label','Diagnóstico'); dg.removeAttribute('style');
  dg.style.cssText='';
- var tema=$('#btnTema');
+ var tema=$('#btnTema')||$('#ovaSkBtn');   /* fútbol pone su 🎨 con id ovaSkBtn: el 🔍 va antes del 🎨 en las 6 apps */
  if(tema && tema.parentNode===top) top.insertBefore(dg,tema); else top.appendChild(dg);
  var est=$('#estado');
  if(est && !est.__dsTap){
