@@ -202,7 +202,7 @@
     }
     return { dep: o.dep, fav: favH ? o.H.n : o.A.n, riv: favH ? o.A.n : o.H.n, favLocal: g.neutral ? null : favH, p: Math.max(pH, 1 - pH), merc: merc,
       pMod: merc && isFinite(o.pHMod) ? (favH ? o.pHMod : 1 - o.pHMod) : null, vivo: !!o.vivo, ac: ac, fF: favH ? fH : fA, fR: favH ? fA : fH, mov: mov, volteo: volteo, coincideAparte: !!o.coincideAparte,
-      alertas: o.alertas || [], aFavor: o.aFavor || [], pre: !!g.pre, nota: o.nota || '', bajasFav: (favH ? o.bajasH : o.bajasA) || [], bajasRiv: (favH ? o.bajasA : o.bajasH) || [], memFav: mem ? mem[favH ? g.h : g.a] : null, memRiv: mem ? mem[favH ? g.a : g.h] : null };
+      alertas: o.alertas || [], aFavor: o.aFavor || [], pre: !!g.pre, nota: o.nota || '', bajasFav: (favH ? o.bajasH : o.bajasA) || [], bajasRiv: (favH ? o.bajasA : o.bajasH) || [], memFav: mem ? mem[favH ? g.h : g.a] : null, memRiv: mem ? mem[favH ? g.a : g.h] : null, _modo4: !!o._modo4, _titulo: o._titulo || '' };
   }
   /* si la página que cargó este archivo es de una versión vieja (sin <script src="memoria.js">), la trae sola */
   try { if (!root.OVAMemEquipo && typeof document !== 'undefined' && document.head && !document.querySelector('script[src*="memoria.js"]')) { var sm = document.createElement('script'); sm.src = 'memoria.js?v=' + Date.now(); document.head.appendChild(sm); } } catch (e) { }

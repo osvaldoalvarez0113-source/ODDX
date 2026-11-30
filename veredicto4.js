@@ -15,6 +15,7 @@
     '.v4Nada{font-size:13px;line-height:1.5;color:var(--mut)}' +
     '.rvTab.c3{grid-template-columns:1.6fr 1fr 1fr}.rvTab.c3>div:nth-last-child(-n+4){border-bottom:1px solid var(--line)}.rvTab.c3>div:nth-last-child(-n+3){border-bottom:0}' +
     '.v4Caja .rvChips div{background:var(--bg1,rgba(127,127,127,.12))}.v4 .rvChips div:first-child:not(:has(small)){background:none;padding-left:0;color:var(--mut2)}' +
+    '.bar:has(~ .v4){display:none}' +   /* la barra repetía los % del aro de arriba */
     '.v4Ctx h3{font-size:12px;margin:12px 0 6px}.v4Ctx>div>.rv,.v4Ctx .anLados{margin-top:4px}';
   function estilo() {
     try { if (typeof document !== 'undefined' && document.head && !document.getElementById('v4Css')) { var st = document.createElement('style'); st.id = 'v4Css'; st.textContent = CSS; document.head.appendChild(st); } } catch (e) { }

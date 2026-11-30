@@ -487,6 +487,7 @@
       const an = body.querySelector('[data-an]'); if (!an || !g._an || !window.OVAAnalista || !m) return;
       const out = id => { const t = T(id); return (m[id] || m[(t.n || '').toLowerCase()] || []).filter(x => /^out/i.test(x.s)).map(x => x.n); };
       g._an.bajasH = out(g.h); g._an.bajasA = out(g.a); an.innerHTML = window.OVAAnalista.html(window.OVAAnalista.ctxUS(g._an));
+      const cx = body.querySelector('[data-an-ctx]'); if (cx && window.OVAAnalista.contexto) cx.innerHTML = window.OVAAnalista.contexto(window.OVAAnalista.ctxUS(g._an));
     } catch (e) { }
   }
   /* bajas que pesan contra el favorito, para «El análisis»: mariscal en duda (NFL) o cambio de portero (NHL) */
@@ -565,6 +566,34 @@
     if (!(mk && mk.live)) { const mv = movidaTxt(g, H, A); if (mv && (mv[0] === 'ok' || !anH)) li.push(L(mv[0], mv[1])); bajasTxt(g, H, A).forEach(x => li.push(L(x[0], x[1]))); }   /* si se movió 2+ pts ya lo dice El análisis (con el cambio de favorito): aquí solo si no hay análisis */
     if (g.pre) li.push(L('w', 'Pretemporada: los equipos rotan jugadores; toma estos números con mucha cautela.'));
     li.push(`<div data-inj><i class="w">!</i><span>Lesionados: toca «Cargar lesionados» abajo (archivo grande).</span></div>`);
+    /* Veredicto en 4 pasos (veredicto4.js): todo abierto, cada dato una vez. Si la pieza no está, queda el de antes (abajo) */
+    try {
+      if (window.OVAVer4 && window.OVAAnalista && g._an) {
+        g._an._modo4 = true; g._an._titulo = pf >= umbral ? esc(nf) + ' gana' : 'Juego parejo';
+        const an4 = window.OVAAnalista.html(window.OVAAnalista.ctxUS(g._an));
+        const ac4 = an4.indexOf('de cada 100</b>') < 0 ? acH : '';
+        const concl = `<div class="rvMain v4Caja v4Concl"><div data-an>${an4}</div>${ac4}${pickBox(pf, nf, favM ? 'H' : 'A', (favM ? H : A).ab)}</div>`;
+        const esP = x => /Precio|Sin precio|Polymarket|precio principal|se movió/.test(x) && !/Lesionados|Modelo nutrido|[Pp]ortero/.test(x);
+        const li1 = li.filter(esP), li2 = li.filter(x => /Modelo nutrido/.test(x)), li3 = li.filter(x => !esP(x) && !/Modelo nutrido/.test(x));
+        const pin = pinDe(g) || {};
+        let mk1 = hit === null ? '<div class="rvP">Sin precio del mercado para este juego: el aro de arriba es solo del modelo, que acierta menos que el mercado.</div>'
+          : `<div class="rvP">Es el aro de arriba: ${fuente}. Cuota justa: ${esc(H.ab)} <b>${amTxt(hit)}</b> · ${esc(A.ab)} <b>${amTxt(1 - hit)}</b>.${DEP === 'nhl' ? ' Incluye tiempo extra y shootout.' : ''}</div>`;
+        if (DEP === 'nhl' && pin.r60 && !(mk && mk.live)) mk1 += `<div class="rvP" style="margin-top:6px">A los 60 minutos (sin tiempo extra): ${esc(H.ab)} ${pct1(pin.r60[0])} · empate ${pct1(pin.r60[1])} · ${esc(A.ab)} ${pct1(pin.r60[2])}.</div>`;
+        mk1 += (li1.length ? `<div class="rvLs" style="margin-top:8px">${li1.join('')}</div>` : '') + kalshiN(g, mk, H, A);
+        const pd = (a, b) => { const d = Math.round((a - b) * 1000) / 10; return d === 0 ? '0.0' : (d > 0 ? '+' : '−') + Math.abs(d).toFixed(1); };
+        const fm = (n, m, k) => `<div class="nm">${esc(n)} gana</div><div class="n" style="font-weight:700">${pct1(m)}</div><div class="n md">${k === null ? 'sin precio' : pd(m, k)}</div>`;
+        const md2 = sig.replace('margin-top:9px', 'margin-top:0').replace(/<div class="rvP" style="margin-top:6px">Cuota justa de [\s\S]*?<\/div>/, '') +   /* la cuota justa ya está en el paso 1 */
+          `<div class="rvTab c3" style="margin-top:10px"><div class="th">Resultado</div><div class="th n">${pr.conEspn ? 'Modelo + ESPN' : 'Modelo'}</div><div class="th n">vs mercado</div>${fm(A.n, 1 - pr.pHMod, hit === null ? null : 1 - hit)}${fm(H.n, pr.pHMod, hit)}</div>` +
+          (li2.length ? `<div class="rvLs" style="margin-top:8px">${li2.join('')}</div>` : '') +
+          ((g.odds || pinDe(g)) ? mercadoHtml(g, pr, H, A) : '');
+        const F = window.OVAForma, pS = hit !== null ? hit : pr.pH;
+        const sen = (F && F.senal ? F.senal(GAMES, g, H, A, pS, DEP) : '') + guiaNhl(g, pr, pf);
+        const cx = `<div data-an-ctx>${window.OVAAnalista.contexto(window.OVAAnalista.ctxUS(g._an))}</div>` +
+          (li3.length ? `<div class="rvLs" style="margin-top:8px">${li3.join('')}</div>` : '') +
+          (F && F.html4 ? F.html4(GAMES, g, H, A, pS, DEP) : '') + (window.OVAObs ? window.OVAObs.html(GAMES, g, H, A, DEP) : '');
+        return window.OVAVer4.armar({ conclusion: concl, mercado: mk1, modelo: md2, senales: sen, contexto: cx });
+      }
+    } catch (e) { if (window.console) console.error('veredicto 4 pasos', e); }
     /* si modelo y mercado coinciden, la tabla repite los % de arriba: se quita (la cuota justa del otro lado va en el aviso ✓) */
     return `<div class="rv">${anH}<h4>Pronóstico y pick</h4>${main}${guiaNhl(g, pr, pf)}${kalshiN(g, mk, H, A)}${coincide ? '' : '<h4>Modelo contra mercado</h4>' + tab}<h4>Qué tan confiable es</h4><div class="rvLs">${li.join('')}</div></div>`;
   }
@@ -597,11 +626,10 @@
      </div>
      <div class="bar"><span class="a" style="flex-grow:${Math.max(1 - pS, 0.08)}">${pct1(1 - pS)}</span><span class="h" style="flex-grow:${Math.max(pS, 0.08)}">${pct1(pS)}</span></div>
      <div class="nota" style="margin:6px 0 0;text-align:center">${pr.mk ? 'Probabilidades del mercado' + (pr.mk.src === 'pin' ? ' (Pinnacle)' : (pr.mk.src === 'pred' ? (pr.mk.live ? ' (Polymarket, en vivo)' : ' (Polymarket)') : ' (ESPN)')) : 'Probabilidades del modelo (sin precio de mercado)'}${DEP === 'nhl' ? ' · incluye tiempo extra' : ''}</div>
-     ${resumenN(g, pr, H, A)}
-     ${window.OVAForma ? window.OVAForma.html(GAMES, g, H, A, pS, DEP) : ''}
-     ${window.OVAObs ? window.OVAObs.html(GAMES, g, H, A, DEP) : ''}
-     ${(g.odds || pinDe(g)) ? mercadoHtml(g, pr, H, A) : ''}
-     ${pinNba(g, pr)}
+     ${(rv4 => rv4.indexOf('rv v4') >= 0 ? rv4 : rv4 +
+       (window.OVAForma ? window.OVAForma.html(GAMES, g, H, A, pS, DEP) : '') +
+       (window.OVAObs ? window.OVAObs.html(GAMES, g, H, A, DEP) : '') +
+       ((g.odds || pinDe(g)) ? mercadoHtml(g, pr, H, A) : '') + pinNba(g, pr))(resumenN(g, pr, H, A))}
      ${g.pre ? '<div class="aviso">🧪 Pretemporada: los equipos rotan jugadores y no cuentan para los ratings; toma estos números con mucha cautela.</div>' : ''}
      <details class="comoLee"><summary>Ajuste manual por lesiones (opcional)</summary>
      <div class="nota" style="margin-top:8px">Si hay línea del mercado, <b>ya trae las lesiones incluidas</b> (${Math.round((1 - LAM_M) * 100)}% del número final): normalmente no hace falta tocar nada. Úsalo solo si falta una estrella y no hay línea, o si la noticia es de última hora.</div>

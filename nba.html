@@ -21,6 +21,7 @@
 <script src="memoria.js"></script>
 <script src="observaciones.js"></script>
 <script src="analista.js"></script>
+<script src="veredicto4.js"></script>
 <script src="pasoapaso.js"></script>
 <script src="liga.js"></script>
 <script src="sello.js"></script>
@@ -779,6 +780,30 @@ function resumenN(g,pr,H,A){
   /* el back-to-back ya sale en El análisis, en Forma y en la barra de descanso: aquí no se repite */
   if(g.pre) li.push(L('w','Pretemporada: los equipos rotan jugadores; toma estos números con mucha cautela.'));
   li.push(`<div data-inj><i class="w">!</i><span>Buscando lesionados…</span></div>`);
+  /* Veredicto en 4 pasos (veredicto4.js): todo abierto, cada dato una vez. Si la pieza no está, queda el de antes (abajo) */
+  try{ if(window.OVAVer4&&window.OVAAnalista&&g._an){
+    g._an._modo4=true; g._an._titulo=pf>=0.55?esc(nf)+' gana':'Juego parejo';
+    const an4=window.OVAAnalista.html(window.OVAAnalista.ctxUS(g._an));
+    const ac4=an4.indexOf('de cada 100</b>')<0?acN(pf,favM,hit!==null&&!(mk&&mk.live),mk&&mk.live):'';
+    const iP=main.indexOf('<div class="rvP" style="margin-top:9px"><b>¿Lo juegas?</b>'), pick=iP>=0?main.slice(iP,main.lastIndexOf('</div>')):'';
+    const concl=`<div class="rvMain v4Caja v4Concl"><div data-an>${an4}</div>${ac4}${pick}</div>`;
+    const esP=x=>/Precio|Sin precio|Polymarket|precio principal|se movió|casi no se ha movido/.test(x)&&!/Lesionados|lesionados|Modelo nutrido|Bajas contadas/.test(x);
+    const esM=x=>/Modelo nutrido|Bajas contadas/.test(x);
+    const li1=li.filter(esP), li2=li.filter(esM), li3=li.filter(x=>!esP(x)&&!esM(x));
+    let mk1=hit===null?'<div class="rvP">Sin precio del mercado para este juego: el aro de arriba es solo del modelo, que acierta menos que el mercado.</div>'
+      :`<div class="rvP">Es el aro de arriba: ${fuente}. Cuota justa: ${esc(H.ab)} <b>${amTxt(hit)}</b> · ${esc(A.ab)} <b>${amTxt(1-hit)}</b>.</div>`;
+    mk1+=(li1.length?`<div class="rvLs" style="margin-top:8px">${li1.join('')}</div>`:'')+kalshiN(g,mk,H,A);
+    const pd=(a,b)=>{ const d=Math.round((a-b)*1000)/10; return d===0?'0.0':(d>0?'+':'−')+Math.abs(d).toFixed(1); };
+    const fm=(n,m,k)=>`<div class="nm">${esc(n)} gana</div><div class="n" style="font-weight:700">${pct1(m)}</div><div class="n md">${k===null?'sin precio':pd(m,k)}</div>`;
+    const md2=sig.replace('margin-top:9px','margin-top:0').replace(/<div class="rvP" style="margin-top:6px">Cuota justa de [\s\S]*?<\/div>/,'')+   /* la cuota justa ya está en el paso 1 */
+      `<div class="rvTab c3" style="margin-top:10px"><div class="th">Resultado</div><div class="th n">${pr.conEspn?'Modelo + ESPN':'Modelo solo'}</div><div class="th n">vs mercado</div>${fm(A.n,1-pr.pHMod,hit===null?null:1-hit)}${fm(H.n,pr.pHMod,hit)}</div>`+
+      (li2.length?`<div class="rvLs" style="margin-top:8px">${li2.join('')}</div>`:'')+(g.odds?mercadoHtml(g,pr,H,A):'');
+    const F=window.OVAForma;
+    const sen=F&&F.senal?F.senal(GAMES,g,H,A,pH,'nba'):'';
+    const cx=`<div data-an-ctx>${window.OVAAnalista.contexto(window.OVAAnalista.ctxUS(g._an))}</div>`+(li3.length?`<div class="rvLs" style="margin-top:8px">${li3.join('')}</div>`:'')+
+      (F&&F.html4?F.html4(GAMES,g,H,A,pH,'nba'):'')+(window.OVAObs?window.OVAObs.html(GAMES,g,H,A,'nba'):'');
+    return window.OVAVer4.armar({conclusion:concl,mercado:mk1,modelo:md2,senales:sen,contexto:cx});
+  } }catch(e){ if(window.console) console.error('veredicto 4 pasos',e); }
   return `<div class="rv">${anH}<h4>Pronóstico y pick</h4>${main}${kalshiN(g,mk,H,A)}${coincide?'':'<h4>Modelo contra mercado</h4>'+tab}<h4>Qué tan confiable es</h4><div class="rvLs">${li.join('')}</div></div>`;
 }
 function pintarCuerpo(body,g){
@@ -793,10 +818,7 @@ function pintarCuerpo(body,g){
    </div>
    <div class="bar"><span class="a" style="flex-grow:${Math.max(1-pS,0.08)}">${pct1(1-pS)}</span><span class="h" style="flex-grow:${Math.max(pS,0.08)}">${pct1(pS)}</span></div>
    <div class="nota" style="margin:6px 0 0;text-align:center">${pmk!==null?'Probabilidades del mercado ('+(mkH.src==='pin'?'Pinnacle':(mkH.src==='pred'?(mkH.live?'Polymarket, en vivo':'Polymarket'):'ESPN'))+')':'Probabilidades del modelo (sin precio de mercado)'}</div>
-   ${resumenN(g,pr,H,A)}
-   ${window.OVAForma?window.OVAForma.html(GAMES,g,H,A,pS):''}
-   ${window.OVAObs?window.OVAObs.html(GAMES,g,H,A,'nba'):''}
-   ${g.odds?mercadoHtml(g,pr,H,A):''}
+   ${(rv4=>rv4.indexOf('rv v4')>=0?rv4:rv4+(window.OVAForma?window.OVAForma.html(GAMES,g,H,A,pS):'')+(window.OVAObs?window.OVAObs.html(GAMES,g,H,A,'nba'):'')+(g.odds?mercadoHtml(g,pr,H,A):''))(resumenN(g,pr,H,A))}
    ${g.pre?'<div class="aviso">🧪 Pretemporada: los equipos rotan jugadores y no cuentan para los ratings; toma estos números con mucha cautela.</div>':''}
    <details class="comoLee"><summary>Ajuste manual por lesiones (opcional)</summary>
    <div class="nota" style="margin-top:8px">Si hay línea del mercado, <b>ya trae las lesiones incluidas</b> (95% del número final): normalmente no hace falta tocar nada. Úsalo solo si falta una estrella y no hay línea, o si la noticia es de última hora.</div>
@@ -891,7 +913,8 @@ function pintarCuerpo(body,g){
       if(g._lesSig!==sig){ g._lesSig=sig; g.lesV=nv; pintarCuerpo(body,g); return; } } }catch(e){}
     try{ const an=body.querySelector('[data-an]'); if(an&&g._an&&window.OVAAnalista){
       const conV=(id,lado)=>{ const val={}; ((g.lesV&&g.lesV[lado]&&g.lesV[lado].l)||[]).forEach(x=>{ val[normN(x[0])]=x[1]; }); return outN(id).map(n=>val[normN(n)]?n+' (vale ~'+val[normN(n)].toFixed(1)+' pts)':n); };
-      g._an.bajasH=conV(g.h,'h'); g._an.bajasA=conV(g.a,'a'); an.innerHTML=window.OVAAnalista.html(window.OVAAnalista.ctxUS(g._an)); } }catch(e){}   /* El análisis con los que están fuera y lo que vale cada uno */
+      g._an.bajasH=conV(g.h,'h'); g._an.bajasA=conV(g.a,'a'); an.innerHTML=window.OVAAnalista.html(window.OVAAnalista.ctxUS(g._an));
+      const cx=body.querySelector('[data-an-ctx]'); if(cx&&window.OVAAnalista.contexto) cx.innerHTML=window.OVAAnalista.contexto(window.OVAAnalista.ctxUS(g._an)); } }catch(e){}   /* El análisis con los que están fuera y lo que vale cada uno */
     const el=q('les'); if(!el) return;
     const f=id=>{ const t=T(id); return m[id]||m[(t.n||'').toLowerCase()]||[]; };
     const fila=(id)=>{ const l=f(id).filter(x=>/out|doubt|quest|day/i.test(x.s)||!x.s).slice(0,6); return `<div class="observ"><b>${esc(T(id).n)}</b>: ${l.length?l.map(x=>esc(x.n)+(x.s?' ('+esc(x.s)+')':'')).join(', '):'sin lesionados listados'}</div>`; };

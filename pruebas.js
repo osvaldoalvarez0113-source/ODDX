@@ -814,7 +814,7 @@ sec('En vivo (envivo.js): lista de juegos, cancha de la NBA, zona de strike de M
  ok('MLB: la bola bateada solo se anima cuando trae datos del golpe o la jugada terminó',/d\.isInPlay&&!hd&&!fin/.test(se));
  ok('cancha: la animación respeta reduce-motion',/prefers-reduced-motion:reduce\)\{\.evAro,\.evPlus,\.evAct,\.evBola/.test(se));
 ok('fútbol: el Veredicto trae pronóstico, modelo contra mercado, goles, qué tan confiable es y forma, y las pestañas se abren desde ahí',(()=>{const f=rd('futbol.html');return /function resumenVeredictoF/.test(f)&&/resumenVeredictoF\(p, base, id\)/.test(f)&&/Modelo contra mercado/.test(f)&&/Qué tan confiable es/.test(f)&&!/data-go="cuo"/.test(f)&&/Según el modelo, favorito/.test(f);})());
-ok('NBA: el Veredicto trae pronóstico con el precio de Pinnacle, modelo contra mercado, líneas justas, qué tan confiable es y forma',(()=>{const f=rd('nba.html');return /function resumenN\(/.test(f)&&/\$\{resumenN\(g,pr,H,A\)\}/.test(f)&&/Modelo contra mercado/.test(f)&&!/data-go="num"/.test(f);})());
+ok('NBA: el Veredicto trae pronóstico con el precio de Pinnacle, modelo contra mercado, líneas justas, qué tan confiable es y forma',(()=>{const f=rd('nba.html');return /function resumenN\(/.test(f)&&/\(resumenN\(g,pr,H,A\)\)\}/.test(f)&&/Modelo contra mercado/.test(f)&&!/data-go="num"/.test(f);})());
 ok('archivo propio: el script guarda partidos terminados de fútbol y NBA en la rama historial-espn, sin repetir y sin tocar main',(()=>{const a=rd('scripts/archivar_espn.js'),w=rd('.github/workflows/archivo-espn.yml');return /terminado\(ev\)/.test(a)&&/fs\.existsSync\(ruta\)/.test(a)&&/historial-espn/.test(w)&&/schedule:/.test(w)&&!/push -q origin (HEAD:)?main/.test(w);})());
 ok('Veredicto: se puede escribir la cuota que te pagan (fútbol y NBA en aciertos: «¿Lo juegas?», cuánto cobras y 💾 siempre a la vista)',(()=>{const f=rd('futbol.html'),n=rd('nba.html');return /id="'\+id\+'vlO"/.test(f)&&/<b>¿Lo juegas\?<\/b>/.test(f)&&/si gana cobras/.test(f)&&/id="'\+id\+'vlG"/.test(f)&&/Escribe primero la cuota que te dan/.test(f)&&!/Hay valor:|Pérdida esperada|¿Hay pick\?|solo hay valor/.test(f)&&/data-vl="o"/.test(n)&&/<b>¿Lo juegas\?<\/b>/.test(n)&&/si gana cobras/.test(n)&&/data-vl="g"/.test(n)&&!/Hay valor:/.test(n)&&!/Pérdida esperada/.test(n);})());
 ok('Veredicto de fútbol avisa cuando un equipo tiene pocos partidos en la liga (recién ascendido): el ajuste guarda cuántos partidos tiene cada equipo',/eq\[nombres\[i\]\] = \{att:att\[i\], def:def\[i\], n:cnt\[i\]\}/.test(rd('futbol.html'))&&/pocos partidos en esta liga/.test(rd('futbol.html')));
@@ -1578,6 +1578,18 @@ sec('📋 Veredicto en 4 pasos (veredicto4.js)');
  ok('fútbol: el % del mercado no se repite en el paso 1 (está en el aro): ahí van fuente, cuota justa y Más/Menos',/Es el aro de arriba/.test(f)&&/<div>Cuota justa<\/div>/.test(f));
  ok('fútbol: si veredicto4.js no carga, queda el Veredicto de antes (no pantalla vacía)',/if\(window\.OVAVer4 && window\.OVAAnalista && p\._an\)/.test(f)&&/<h4>Pronóstico y pick<\/h4>/.test(f));
  ok('fútbol: al llegar los lesionados se repintan la Conclusión y el Contexto',/cx\.innerHTML = window\.OVAAnalista\.contexto\(p\._an\)/.test(f));
+}
+sec('📋 Veredicto en 4 pasos: NBA, NHL y NFL');
+{
+ const us=rd('usdeporte.js'), nb=rd('nba.html'), fo=require(path.join(__dirname,'forma.js'));
+ ok('NHL, NFL y NBA cargan veredicto4.js y arman los 4 pasos',['nhl.html','nfl.html','nba.html'].every(f=>/<script src="veredicto4.js"><\/script>/.test(rd(f)))&&/window\.OVAVer4\.armar\(\{ conclusion: concl, mercado: mk1, modelo: md2, senales: sen, contexto: cx \}\)/.test(us)&&/window\.OVAVer4\.armar\(\{conclusion:concl,mercado:mk1,modelo:md2,senales:sen,contexto:cx\}\)/.test(nb));
+ ok('la Forma, las Observaciones y la Línea del mercado no salen dos veces (van dentro de los 4 pasos)',/rv4\.indexOf\('rv v4'\) >= 0 \? rv4 : rv4 \+/.test(us)&&/rv4\.indexOf\('rv v4'\)>=0\?rv4:rv4\+/.test(nb));
+ ok('«La racha engaña» (señal medida) va en el paso 3 y no se repite en el contexto',typeof fo.senal==='function'&&typeof fo.html4==='function'&&/F\.senal\(GAMES,g,H,A,pH,'nba'\)/.test(nb)&&!/rvSig ok">📊 La racha engaña/.test(fo.html4.toString()));
+ ok('la cuota justa sale una vez (paso 1): se quita del ✓ del paso 2',/Cuota justa de \[\\s\\S\]\*\?/.test(us)&&/Cuota justa de \[\\s\\S\]\*\?/.test(nb));
+ ok('los porteros sin confirmar no van al paso del mercado (van a contexto)',/!\/Lesionados\|Modelo nutrido\|\[Pp\]ortero\//.test(us));
+ ok('al llegar los lesionados se repinta también el Contexto (NHL/NFL y NBA)',/cx\.innerHTML = window\.OVAAnalista\.contexto/.test(us)&&/cx\.innerHTML=window\.OVAAnalista\.contexto/.test(nb));
+ ok('ctxUS pasa el modo 4 pasos y el título (si no, al repintar volvía El análisis viejo)',/_modo4: !!o\._modo4, _titulo: o\._titulo/.test(rd('analista.js')));
+ ok('la barra de % debajo del aro se esconde con los 4 pasos (repetía el aro)',/\.bar:has\(~ \.v4\)\{display:none\}/.test(rd('veredicto4.js')));
 }
 sec('Al gane');
 {

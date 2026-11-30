@@ -169,6 +169,20 @@
     return '<div class="rv"><h4>Cómo vienen jugando</h4>' + (rs ? '<span class="rvSig ok">📊 La racha engaña</span>' + rachaHtml(rs, fav.n, no.n) : lecturaHtml(L.k, fav.n, no.n, pf, dep === 'fut' ? 55 : 65)) + frente(nomC(A, dep), nomC(H, dep), filasEquipo(fA, fH, dep)) +
       '<div style="margin-top:9px">' + tarjeta(A, fA, false, dep) + tarjeta(H, fH, true, dep) + '</div>' + pie(dep) + '</div>';
   }
+  /* Veredicto en 4 pasos (veredicto4.js): la señal medida va en el paso 3 («Señales medidas») y lo demás de la forma en «Contexto · no mueve el %» */
+  function senal(games, g, H, A, pH, dep) {
+    var fH, fA; try { fH = calc(games, g.h, g.ts, true, dep); fA = calc(games, g.a, g.ts, false, dep); } catch (e) { return ''; }
+    var favH = pH >= 0.5, rs = rachaEngana(fH, fA, favH, dep);
+    return rs ? rachaHtml(rs, (favH ? H : A).n, (favH ? A : H).n).replace('margin:9px 0 0', 'margin:0') : '';
+  }
+  function html4(games, g, H, A, pH, dep, pfVer) {
+    var fH, fA; try { fH = calc(games, g.h, g.ts, true, dep); fA = calc(games, g.a, g.ts, false, dep); } catch (e) { return ''; }
+    if (!fH && !fA) return '';
+    var favH = pH >= 0.5, L = lectura(fH, fA, favH, dep), fav = favH ? H : A, no = favH ? A : H, pf = Math.round((pfVer > 0 ? pfVer : (favH ? pH : 1 - pH)) * 100);
+    var rs = rachaEngana(fH, fA, favH, dep);
+    return '<div class="rv"><h3>Cómo vienen jugando</h3>' + (rs ? '' : lecturaHtml(L.k, fav.n, no.n, pf, dep === 'fut' ? 55 : 65)) + frente(nomC(A, dep), nomC(H, dep), filasEquipo(fA, fH, dep)) +
+      '<div style="margin-top:9px">' + tarjeta(A, fA, false, dep) + tarjeta(H, fH, true, dep) + '</div>' + pie(dep) + '</div>';
+  }
   /* tenis: solo hay la tira de los últimos 10 (V/D, el más viejo primero) de cada jugador */
   function tira(s) {
     var l = String(s || '').split('').filter(function (x) { return x === 'V' || x === 'D'; }).reverse(); if (!l.length) return null;
@@ -190,7 +204,7 @@
     return '<div class="rv"><h4>Cómo vienen jugando</h4>' + lecturaHtml(k, favA ? nA : nB, favA ? nB : nA, Math.round((favA ? pA : 1 - pA) * 100), 70) + frente(ap(nA), ap(nB), ft) + '<div style="margin-top:9px">' + tj(nA, a) + tj(nB, b) + '</div>' +
       '<details class="nota" style="margin-top:6px"><summary style="cursor:pointer;font-weight:700">¿Cómo se lee y cuánto pesa?</summary>Cuadritos: últimos 10 partidos del jugador en cualquier torneo y superficie, el más reciente primero. No dice contra quién fueron ni en qué cancha. <b>Ojo:</b> no cambia el % de arriba; el Elo ya sube y baja con cada resultado. Es contexto, no una ventaja segura.</details></div>';
   }
-  var API = { rachaEngana: rachaEngana, RACHA_NBA: RACHA_NBA, calc: calc, lectura: lectura, html: html, tenis: tenis, tira: tira, inicioTemp: inicioTemp, CFG: CFG, filasEquipo: filasEquipo, frente: frente };
+  var API = { rachaEngana: rachaEngana, RACHA_NBA: RACHA_NBA, calc: calc, lectura: lectura, html: html, html4: html4, senal: senal, tenis: tenis, tira: tira, inicioTemp: inicioTemp, CFG: CFG, filasEquipo: filasEquipo, frente: frente };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.OVAForma = API;
 })(typeof window !== 'undefined' ? window : globalThis);
