@@ -145,7 +145,8 @@ function armarAjustes(a,cfg){
  var v=el('div','vista'); v.id='dsAjustes';
  var tarj=tarjetaVersion(a); v.appendChild(tarj);
  var rb=cfg.respaldoRango();
- if(rb) moverRango(rb[0],rb[1],v);
+ /* el respaldo va en su propio desplegable (como las ventanas de Ajustes de MLB): antes el cuadro de texto quedaba a la vista */
+ if(rb){ var resp=el('details','dsAv dsResp','<summary>💾 Respaldo del registro</summary>'); var cuerpo=el('div','dsLista'); resp.appendChild(cuerpo); moverRango(rb[0],rb[1],cuerpo); v.appendChild(resp); }
  /* Apariencia: abre la misma hoja del botón 🎨 (pestañas Diseño de adentro / Tema de color) */
  var apar=el('div','dsItem dsApar','<span>🎨 Apariencia</span><small>Diseño de adentro y tema de color</small>'); apar.setAttribute('role','button'); apar.tabIndex=0;
  function abrirApar(){
@@ -250,7 +251,8 @@ function mezclaElo(vista){
  if(!$('option[value="'+v+'"]',sel)) v='0';
  sel.value=v;
  sel.addEventListener('change',function(){ try{ localStorage.setItem('ova_futbol_elo_mix',sel.value); }catch(e){} });
- var ref=$('.dsAv',vista); vista.insertBefore(b,ref||null);
+ var lista=$('.dsAv:not(.dsResp) .dsLista',vista);   /* va dentro de Avanzado: es técnico y no cambia nada medible */
+ if(lista) lista.insertBefore(b,lista.children[1]||null); else { var ref=$('.dsAv:not(.dsResp)',vista); vista.insertBefore(b,ref||null); }
 }
 
 function unificarFut(){
