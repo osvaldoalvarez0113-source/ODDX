@@ -919,7 +919,7 @@
   }
   function pintarRegistro() {
     const cont = $('registro'), arr = regGet().slice().reverse();
-    if (!arr.length) { cont.innerHTML = '<div class="estado">Todavía no has guardado ningún pick. Guárdalos con el botón 💾 de «¿Hay pick?» en el Veredicto de cada juego (escribe la cuota que te dan). (La app también guarda sola cada juego con su pronóstico: míralo en Herramientas → 🤖 Auto.)</div>'; return; }
+    if (!arr.length) { cont.innerHTML = '<div class="estado">Todavía no has guardado ningún pick. Guárdalos con el botón 💾 de «¿Lo juegas?» en el Veredicto de cada juego (escribe la cuota que te dan). (La app también guarda sola cada juego con su pronóstico: míralo en Herramientas → 🤖 Auto.)</div>'; return; }
     let g = 0, pe = 0, pu = 0, pn = 0, net = 0;
     arr.forEach(p => { if (p.estado === 'ganado') { g++; const d = decAm(p.cuota); if (d) net += d - 1; } else if (p.estado === 'perdido') { pe++; net -= 1; } else if (p.estado === 'push') pu++; else pn++; });
     cont.innerHTML = `<div class="kpi"><div><b>${g}-${pe}${pu ? '-' + pu : ''}</b><small>Récord (G-P${pu ? '-push' : ''})</small></div><div><b>${pn}</b><small>Pendientes</small></div><div><b>${net >= 0 ? '+' : ''}${net.toFixed(2)}u</b><small>Neto (1u plano)</small></div></div>

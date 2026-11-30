@@ -90,7 +90,7 @@
       else if (gap < -7) { s2 = 'El modelo le da ' + p0(ctx.pMod) + ' y el mercado ' + p0(p) + '. Una diferencia así casi siempre es por algo que el modelo no ve, normalmente bajas' +
         ((ctx.bajasFav || []).length ? ': a ' + F + ' le faltan ' + ctx.bajasFav.length + (ctx.bajasFav.length === 1 ? ' jugador' : ' jugadores') + ' (los nombres están del lado de ' + R + ').' : '. Revisa los lesionados antes de jugarlo.'); nivel -= 1; porque.push('el mercado lo ve bastante menos claro que el modelo'); }
       else if (gap < -3 && ((ctx.bajasFav || []).length || ctx.mov <= -2)) s2 = 'El modelo le da un poco más (' + p0(ctx.pMod) + '), pero el modelo no ve ' + ((ctx.bajasFav || []).length ? 'las bajas de ' + F : 'por qué se movió la línea') + ': créele al ' + p0(p) + ' del mercado.';
-      else s2 = 'El modelo lo ve todavía más claro (' + p0(ctx.pMod) + ').';
+      else s2 = 'El modelo le da un poco más (' + p0(ctx.pMod) + '), pero el que manda es el ' + p0(p) + ' del mercado.';   /* antes decía que lo veía «más claro»: confundía cuando el % ni llegaba a 50 */
     }
     /* 3. cuántas veces se cumple */
     var s3 = (ctx.ac && ctx.ac.n >= 50 && !ctx.vivo) ? 'Cuando el favorito tenía un % así, ganó <b>' + Math.round(ctx.ac.pct * 100) + ' de cada 100</b> ' + QUE[dep] + ' en temporadas pasadas.' : '';

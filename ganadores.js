@@ -163,7 +163,7 @@ function appActual(){ var a=doc.documentElement.getAttribute('data-app')||''; if
 function etiquetaDia(d,ahora){ var h=diaDe(ahora), m=diaDe(ahora+864e5); if(d===h) return 'Hoy'; if(d===m) return 'Mañana'; try{ var s=new Date(d+'T12:00:00').toLocaleDateString('es-US',{weekday:'long',day:'numeric',month:'short'}); return s.charAt(0).toUpperCase()+s.slice(1); }catch(e){ return d; } }
 function hora(ts){ try{ return new Date(ts).toLocaleTimeString('es-US',{hour:'numeric',minute:'2-digit',hour12:true}); }catch(e){ return ''; } }
 function sg(u){ return (u>=0?'+':'−')+Math.abs(u).toFixed(1)+' u'; }
-var CSS=['#gane_zona,#algane,#vAlgane>.nota,#algane_btn,#pane-gane>.controls{display:none!important}',
+var CSS=['#gane_zona,#algane,#vAlgane>.nota,#algane_btn,#pane-gane>.controls,#pane-gane>.vacio,#vistaAlgane>.vacio{display:none!important}',   /* .vacio: el «Sin ranking todavía» del ranking viejo; Al gane ya dice lo suyo cuando no hay juegos */
  '.gnPanel{margin:12px 0 0;color:var(--txt,#fff);padding-bottom:18px;font-family:system-ui,-apple-system,sans-serif}',
  '.gnTit{margin:0 2px 10px;font-size:13px;line-height:1.4;color:var(--mut,#9aa)}',
  '.gnMarc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.gnMarc div{background:var(--bg1,#0d1420);border:1px solid var(--line2,#2a3340);border-radius:12px;padding:10px 12px;font-size:11.5px;color:var(--mut,#9aa);min-width:0}',

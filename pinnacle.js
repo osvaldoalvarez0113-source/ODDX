@@ -185,12 +185,12 @@
     var iA=lado(g,d.a.team.name); if(iA<0) return null;
     return {g:g,iA:iA,pA:g.fair[iA],pH:g.fair[1-iA]};
   }
+  /* «¿Lo juegas?»: se mide en aciertos, no contra la casa. Con la cuota solo dice cuánto cobras (Kalshi en centavos, sin comisión) */
   function valorTxt(odd,p){
     var v=parseFloat(String(odd).replace(',','.')); if(!isFinite(v)||v===0) return null;
-    var cents=Math.abs(v)<100, dec=cents?100/v:(v>0?v/100+1:100/(-v)+1), imp=1/dec, ev=p*dec-1;
-    var just=am(p);
-    if(ev>0) return {ok:true,t:'✓ <b>Hay valor:</b> te pagan más que la cuota justa ('+just+'). Ganancia esperada: +'+(ev*100).toFixed(1)+'% por cada $1 ('+((p-imp)*100).toFixed(1)+' pts de ventaja).'+(cents?' (sin comisión de Kalshi)':'')};
-    return {ok:false,t:'✗ <b>No hay valor:</b> la cuota justa es '+just+' y esta paga menos. Pérdida esperada: '+(ev*100).toFixed(1)+'% por cada $1.'+(cents?' (sin comisión de Kalshi)':'')};
+    var cents=Math.abs(v)<100; if(cents&&(v<=0||v>=100)) return null;
+    var dec=cents?100/v:(v>0?v/100+1:100/(-v)+1);
+    return {ok:true,t:'Con <b>'+(cents?v+'¢':(v>0?'+'+v:v))+'</b>, si gana cobras <b>$'+((dec-1)*100).toFixed(0)+'</b> por cada $100'+(cents?' (sin comisión de Kalshi)':'')+'.'};
   }
   function aplicarVeredicto(el){
     try{
@@ -215,11 +215,10 @@
         else pill='<span class="rvSig bad">✗ Discrepan '+dif.toFixed(0)+' pts · créele al mercado</span>';
         pill+='<div class="rvP" style="margin-top:7px">OVA: <b>'+esc(ovaFavA?nomA:nomH)+'</b> ('+Math.round((ovaFavA?ovaA:ovaH)*100)+'%). Mercado: <b>'+esc(nf)+'</b> ('+Math.round(pf*100)+'%).</div>';
       } else pill='<span class="rvSig mid">! Sin precio del mercado para este juego: pronóstico solo de OVA</span>';
-      var kal=(mk&&mk.g&&mk.g.tope)?' <span style="opacity:.8">Kalshi: compra hasta '+mk.g.tope[favA?mk.iA:1-mk.iA]+'¢ por '+esc(nf)+'.</span>':'';
       var inp=function(k,nm,p){ return '<div class="rvIn"><label>Cuota que te pagan por '+esc(nm)+'</label><input type="text" inputmode="decimal" data-k="'+k+'" data-p="'+p+'" placeholder="-150 ó 55¢"><div class="rvVal" data-r="'+k+'"></div></div>'; };
       var acH=''; try{ if(window.OVAAciertos) acH=window.OVAAciertos.html('mlb',pf,!favA,!!mk); }catch(e){}   /* cuántas veces acierta este % (aciertos.js) */
       var main='<div class="rvMain"><div class="rvT">Pronóstico</div><div class="rvH">'+head+'</div><div class="rvP">'+sub+'</div>'+pill+acH+
-        '<div class="rvP" style="margin-top:9px"><b>¿Hay pick?</b> Solo si te pagan más de <b>'+am(pf)+'</b> por '+esc(nf)+(mk?'':' (cuota de OVA, menos confiable)')+'.'+kal+' Escribe la que te dan:</div>'+
+        '<div class="rvP" style="margin-top:9px"><b>¿Lo juegas?</b> Escribe la cuota que te dan y te digo cuánto cobras. Guárdalo en Mis picks para medir tus aciertos.</div>'+
         inp('a',nomA,fA)+inp('h',nomH,fH)+'</div>';
       var cell=function(v){ return v==null?'—':(v*100).toFixed(1)+'%'; };
       var fila=function(nm,o,m){ return '<div class="nm">'+esc(nm)+' gana</div><div class="n md">'+cell(o)+'</div><div class="n mk">'+cell(m)+'</div><div class="n">'+am(m==null?o:m)+'</div>'; };
@@ -233,7 +232,7 @@
       if(ab) li.push(L('w','Juego de bullpen: el número de OVA depende de un abridor que casi no lanzará.'));
       li.push(L('x','No sabe de lesiones ni cambios de última hora: revisa la alineación.'));
       var conf='<div class="rvLs">'+li.join('')+'</div>'+
-        '<details class="comoLee"><summary>¿Cómo se lee y qué tan confiable es?</summary><div class="nota"><b>Los dos porcentajes</b> son la probabilidad de que gane cada equipo. <b>Cuota justa</b> es lo que tendría que pagar la casa para que apostar ahí no gane ni pierda a la larga: si paga más, hay valor. <b>Qué tan confiable es:</b> probado en unos 6,200 juegos (2024 a 2026) contra el cierre de DraftKings, OVA no le gana al mercado (error 0.6821 contra 0.6744) y apostar donde OVA ve ventaja dio retorno negativo en todos los umbrales. Sirve para leer el juego (abridor, ofensiva, bullpen, total); para decidir, guía por el mercado y por el CLV de tus picks.</div></details>';
+        '<details class="comoLee"><summary>¿Cómo se lee y qué tan confiable es?</summary><div class="nota"><b>Los dos porcentajes</b> son la probabilidad de que gane cada equipo. <b>Cuota justa</b> es el mismo % escrito como cuota, sin la comisión de la casa. <b>Qué tan confiable es:</b> probado en unos 6,200 juegos (2024 a 2026) contra el cierre de DraftKings, OVA no le gana al mercado (error 0.6821 contra 0.6744) y apostar donde OVA ve ventaja dio retorno negativo en todos los umbrales. Sirve para leer el juego (abridor, ofensiva, bullpen, total); para decidir, guía por el mercado y por el CLV de tus picks.</div></details>';
       var box=document.createElement('div'); box.className='rvM rv'; box.setAttribute('data-sig',sig);
       var anH='', bloq=''; try{ if(XT){ anH=XT.analisis(el,mk,!!ab); bloq=XT.bloques(el,mk); } }catch(e){}   /* 🧠 El análisis, Cómo vienen jugando y Observaciones (mlbextra.js) */
       box.innerHTML=anH+'<h4>Pronóstico y pick</h4>'+main+'<h4>OVA contra mercado</h4>'+tabla+'<h4>Qué tan confiable es</h4>'+conf+bloq;
@@ -243,7 +242,7 @@
         inp.addEventListener('input',function(){
           var r=box.querySelector('[data-r="'+inp.getAttribute('data-k')+'"]'), v=valorTxt(inp.value,parseFloat(inp.getAttribute('data-p')));
           if(!v){ r.innerHTML=''; r.className='rvVal'; return; }
-          r.className='rvVal '+(v.ok?'ok':'no'); r.innerHTML=v.t;
+          r.className='rvVal'; r.innerHTML=v.t;
         });
       });
       try{ if(typeof window.ovaHeroMlb==='function') window.ovaHeroMlb(el); }catch(e){}
