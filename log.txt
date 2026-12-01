@@ -3,14 +3,14 @@ nba bajas: 78 jugadores «Out»
 nba viajes: {"pesos":{"altura":-0.241,"kmVisita":-0.885,"kmLocal":-0.879,"husoVisita":1.54,"descanso":0.394,"tres4":0.413},"pruebas":[{"ajuste":2024,"medido":2025,"juegos":1322,"aciertosSin":67.78,"aciertosCon":68.68,"perdidaSin":0.6,"perdidaCon":0.5998},{"ajuste":2024,"medido":2026,"juegos":303,"aciertosSin":64.69,"aciertosCon":66.01,"perdidaSin":0.6215,"perdidaCon":0.621},{"ajuste":2025,"medido":2024,"juegos":920,"aciertosSin":66.85,"aciertosCon":66.3,"perdidaSin":0.6069,"perdidaCon":0.6048},{"ajuste":2025,"medido":2026,"juegos":303,"aciertosSin":64.69,"aciertosCon":66.67,"perdidaSin":0.6215,"perdidaCon":0.6174},{"ajuste":2026,"medido":2024,"juegos":920,"aciertosSin":66.85,"aciertosCon":66.41,"perdidaSin":0.6069,"perdidaCon":0.6042},{"ajuste":2026,"medido":2025,"juegos":1322,"aciertosSin":67.78,"aciertosCon":68.38,"perdidaSin":0.6,"perdidaCon":0.5986}],"entra":true}
 futbol descanso: {"peso":0,"partidos":3385,"pruebas":[{"ajuste":2024,"medido":2025,"peso":0,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.51,"perdidaSin":1.0018,"perdidaCon":1.0018},{"ajuste":2024,"medido":2026,"peso":0,"juegos":596,"aciertosSin":54.7,"aciertosCon":54.7,"perdidaSin":0.9757,"perdidaCon":0.9757},{"ajuste":2025,"medido":2024,"peso":0,"juegos":1038,"aciertosSin":51.16,"aciertosCon":51.16,"perdidaSin":0.9991,"perdidaCon":0.9991},{"ajuste":2025,"medido":2026,"peso":0,"juegos":596,"aciertosSin":54.7,"aciertosCon":54.7,"perdidaSin":0.9757,"perdidaCon":0.9757},{"ajuste":2026,"medido":2024,"peso":-0.03,"juegos":1038,"aciertosSin":51.16,"aciertosCon":50.87,"perdidaSin":0.9991,"perdidaCon":1.0027},{"ajuste":2026,"medido":2025,"peso":-0.03,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.8,"perdidaSin":1.0018,"perdidaCon":1.005}],"entra":false}
 nfl epa: entra false · peso 1.14
-afuera: nfelo 16 juegos · ClubElo 50 partidos · Tennis Abstract 556/498 jugadores
+afuera: nfelo 14 juegos · ClubElo 50 partidos · Tennis Abstract 556/498 jugadores
 nba: mezcla esperando (68 de 150 calificados)
 nhl: mezcla esperando (77 de 150 calificados)
 nfl: mezcla esperando (28 de 150 calificados)
 mlb: mezcla esperando (0 de 150 calificados)
 futbol: mezcla {"mercado":0.346,"polymarket":0.279,"modelo":0.184,"clubelo":0.191}
 tenis: mezcla esperando (53 de 150 calificados)
-nba: 19 partidos vistos · 17 guardados/refrescados antes de empezar · ESPN 17
+nba: 19 partidos vistos · 18 guardados/refrescados antes de empezar · ESPN 18
 nhl: 12 partidos vistos · 11 guardados/refrescados antes de empezar · ESPN 0
 nfl: con modelo de afuera 16
 nfl: 16 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
@@ -18,6 +18,6 @@ mlb: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
 futbol: con modelo de afuera 10
 futbol: 43 partidos vistos · 43 guardados/refrescados antes de empezar · ESPN 0
 tenis: con modelo de afuera 21
-tenis: 40 partidos vistos · 22 guardados/refrescados antes de empezar · ESPN 0
+tenis: 40 partidos vistos · 21 guardados/refrescados antes de empezar · ESPN 0
 avisos: tema privado sí · pendientes 0 · problemas del vigilante 0 · detective 0 grupos
-calificados ahora: 0 · ascensos: 0 · total guardados: 516
+calificados ahora: 0 · ascensos: 0 · total guardados: 517
