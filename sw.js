@@ -4,7 +4,10 @@
    y la proxima vez abre con lo nuevo (1-dic-2026: antes esperaba 4 s por archivo con mala senal).
    Las letras de Google (fonts.googleapis / fonts.gstatic) van COPIA PRIMERO: casi nunca cambian y frenaban el inicio.
    No toca las APIs (MLB, ESPN, Kalshi, Railway...): solo archivos de este mismo sitio y las letras. */
-var CACHE = 'ova-shell-v42';
+var CACHE = 'ova-shell-v43';
+/* 1-dic-2026: lo que pinta la pantalla de inicio (el hub) abre AL MOMENTO desde la copia del telefono
+   y se actualiza por detras: el cambio nuevo del hub se ve en la siguiente apertura. Las apps siguen red primero. */
+var RAPIDO = ['hub.html','acceso.js','hubestilos.js','banca.js','ovaextra.js','manifest.json','icon-180.png','icon-192.png','icon-512.png'];
 var FUENTES = 'ova-fuentes-v1';
 var ESPERA = 1500;
 var SHELL = ['veredicto4.js','hub.html','panel.html','index.html','futbol.html','nba.html','nhl.html','nfl.html','tenis.html','tenis.js','modelo-tenis.js','modelo-nhl.js','modelo-nfl.js','usdeporte.js','prediccion.js','periodos.js','publico.js','jugadores.js','posiciones.js','animar.js','forma.js','memoria.js','observaciones.js','analista.js','pasoapaso.js','liga.js','mlbextra.js','sello.js','ovaextra.js','ovaedge.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','autoregistro.js','aciertos.js','ganadores.js','top5.js','todas.html','envivo.js','cierre.js','banca.js','herramientas.html','herramientas.js','obsidiana.js','mejoras.js','selecciones.js','torneos.js',
@@ -45,6 +48,18 @@ self.addEventListener('fetch', function(e){
     return;
   }
   if(url.origin !== self.location.origin) return;   /* APIs: pasan directo */
+  var nombre = url.pathname.split('/').pop() || 'hub.html';
+  if(RAPIDO.indexOf(nombre) >= 0){
+    var bajar = fetch(req, {cache:'no-cache'}).then(function(r){
+      if(r && r.ok){ var c2 = r.clone(); return caches.open(CACHE).then(function(c){ return c.put(req, c2); }).then(function(){ return r; }, function(){ return r; }); }
+      return r;
+    });
+    if(e.waitUntil) e.waitUntil(bajar.catch(function(){}));
+    e.respondWith(
+      caches.match(req, {ignoreSearch:true}).then(function(m){ return m || bajar; })
+    );
+    return;
+  }
   e.respondWith(
     new Promise(function(resolve, reject){
       var listo = false;

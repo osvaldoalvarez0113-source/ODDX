@@ -317,6 +317,14 @@ const t_sw=async()=>{
  p=pedir('https://x.github.io/futbol.html');await Promise.race([p.catch(()=>{}),new Promise(r=>setTimeout(r,200))]);ok('sin internet y sin copia falla limpio (no se cuelga)',true);
  ok('no toca APIs de otros sitios',pedir('https://statsapi.mlb.com/api/v1/schedule')===null);
  ok('pide siempre la versión nueva al servidor (la app de la pantalla de inicio no se queda 10 min con la vieja)',/fetch\(req,\s*\{cache:'no-cache'\}\)/.test(rd('sw.js')));
+ {red=true;store.set('hub.html',mk('hub.html','copia'));const h1=await pedir('https://x.github.io/hub.html');
+  ok('el hub abre al momento con la copia del teléfono (sin pantalla blanca esperando la red)',h1.body==='copia');
+  await new Promise(r=>setTimeout(r,20));
+  ok('y por detrás guarda la versión nueva para la próxima apertura',store.get('hub.html')&&store.get('hub.html').body==='nuevo');
+  red=false;store.delete('acceso.js');const a1=pedir('https://x.github.io/acceso.js');let fallo=false;await a1.catch(()=>{fallo=true;});
+  ok('el hub sin copia y sin red falla limpio',fallo);
+  ok('el hub pinta fondo oscuro antes que nada (no blanco al abrir)',/<head>\n<style>html\{background:#0A0908\}<\/style>\n<script src="acceso\.js">/.test(rd('hub.html')));
+  ok('las apps siguen red primero (no están en la lista del hub)',!/'(index|nba|futbol|nhl|nfl|tenis)\.html'/.test(rd('sw.js').split('var RAPIDO')[1].split(']')[0]));red=true;}
  ok('con mala señal no espera más de 1.5 s por archivo: sale la copia y la nueva se guarda por detrás',/var ESPERA = 1500;/.test(rd('sw.js'))&&/\}, ESPERA\);/.test(rd('sw.js')));
  {const fu=new Map();ctx.caches.open=n=>Promise.resolve(n==='ova-fuentes-v1'?{match:r=>Promise.resolve(fu.get(r.url)),put:(r,c)=>{fu.set(r.url,c);return Promise.resolve();}}:{add:()=>Promise.resolve(),put:()=>Promise.resolve()});
   red=true;const u='https://fonts.googleapis.com/css2?family=Inter';await pedir(u);red=false;const f2=await pedir(u);
@@ -355,7 +363,7 @@ sec('Hub limpio (solo las 5 tarjetas) y Panel aparte');
 /* ---------------- 11. ganchos conectados ---------------- */
 sec('Presentaciones del hub (6 diseños)');
 {
- const hub=rd('hub.html'),i1=hub.indexOf('hubestilos.js'),i2=hub.indexOf('<style>');
+ const hub=rd('hub.html'),i1=hub.indexOf('hubestilos.js'),i2=hub.indexOf('<style>\n:root');
  ok('el hub carga hubestilos.js en la cabecera (antes que sus estilos, así no parpadea)',i1>0&&i1<i2);
  const el=()=>{const a={};return {id:'',className:'',innerHTML:'',textContent:'',style:{setProperty(){},cssText:''},children:[],parentNode:null,
   classList:{_s:new Set(),add(c){this._s.add(c);},remove(c){this._s.delete(c);},toggle(c,f){f?this._s.add(c):this._s.delete(c);},contains(c){return this._s.has(c);}},
