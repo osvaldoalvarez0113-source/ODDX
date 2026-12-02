@@ -317,6 +317,11 @@ const t_sw=async()=>{
  p=pedir('https://x.github.io/futbol.html');await Promise.race([p.catch(()=>{}),new Promise(r=>setTimeout(r,200))]);ok('sin internet y sin copia falla limpio (no se cuelga)',true);
  ok('no toca APIs de otros sitios',pedir('https://statsapi.mlb.com/api/v1/schedule')===null);
  ok('pide siempre la versión nueva al servidor (la app de la pantalla de inicio no se queda 10 min con la vieja)',/fetch\(req,\s*\{cache:'no-cache'\}\)/.test(rd('sw.js')));
+ ok('con mala señal no espera más de 1.5 s por archivo: sale la copia y la nueva se guarda por detrás',/var ESPERA = 1500;/.test(rd('sw.js'))&&/\}, ESPERA\);/.test(rd('sw.js')));
+ {const fu=new Map();ctx.caches.open=n=>Promise.resolve(n==='ova-fuentes-v1'?{match:r=>Promise.resolve(fu.get(r.url)),put:(r,c)=>{fu.set(r.url,c);return Promise.resolve();}}:{add:()=>Promise.resolve(),put:()=>Promise.resolve()});
+  red=true;const u='https://fonts.googleapis.com/css2?family=Inter';await pedir(u);red=false;const f2=await pedir(u);
+  ok('las letras de Google van copia primero: sin red abren igual (no frenan el inicio)',f2&&f2.body==='nuevo');
+  ok('las letras se guardan aparte (no se borran al cambiar de versión)',/k\.indexOf\('ova-shell-'\)===0/.test(rd('sw.js'))&&/'ova-fuentes-v1'/.test(rd('sw.js')));}
  ok('no toca POST',(()=>{let t=false;L.fetch({request:{method:'POST',url:'https://x.github.io/a'},respondWith:()=>{t=true;}});return !t;})());
 };
 

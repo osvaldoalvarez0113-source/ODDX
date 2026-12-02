@@ -1,8 +1,12 @@
 /* OVA · service worker v1
    RED PRIMERO: con internet siempre baja la version nueva (nunca te quedas con un archivo viejo).
-   Solo si no hay red (o tarda mas de 4 s) responde con la copia guardada.
-   No toca las APIs (MLB, ESPN, Kalshi, Railway...): solo archivos de este mismo sitio. */
-var CACHE = 'ova-shell-v41';
+   Solo si no hay red (o tarda mas de 1.5 s) responde con la copia guardada; la descarga sigue por detras
+   y la proxima vez abre con lo nuevo (1-dic-2026: antes esperaba 4 s por archivo con mala senal).
+   Las letras de Google (fonts.googleapis / fonts.gstatic) van COPIA PRIMERO: casi nunca cambian y frenaban el inicio.
+   No toca las APIs (MLB, ESPN, Kalshi, Railway...): solo archivos de este mismo sitio y las letras. */
+var CACHE = 'ova-shell-v42';
+var FUENTES = 'ova-fuentes-v1';
+var ESPERA = 1500;
 var SHELL = ['veredicto4.js','hub.html','panel.html','index.html','futbol.html','nba.html','nhl.html','nfl.html','tenis.html','tenis.js','modelo-tenis.js','modelo-nhl.js','modelo-nfl.js','usdeporte.js','prediccion.js','periodos.js','publico.js','jugadores.js','posiciones.js','animar.js','forma.js','memoria.js','observaciones.js','analista.js','pasoapaso.js','liga.js','mlbextra.js','sello.js','ovaextra.js','ovaedge.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','autoregistro.js','aciertos.js','ganadores.js','top5.js','todas.html','envivo.js','cierre.js','banca.js','herramientas.html','herramientas.js','obsidiana.js','mejoras.js','selecciones.js','torneos.js',
   'pinnacle.js','diseno.js','acceso.js','manifest.json','icon-180.png','icon-192.png','icon-512.png'];
 
@@ -28,13 +32,25 @@ self.addEventListener('fetch', function(e){
   if(req.method !== 'GET') return;
   var url;
   try{ url = new URL(req.url); }catch(err){ return; }
-  if(url.origin !== self.location.origin) return;   /* APIs y fuentes: pasan directo */
+  if(url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com'){
+    /* letras: copia primero; si no hay copia, se baja una vez y se guarda */
+    e.respondWith(
+      caches.open(FUENTES).then(function(c){
+        return c.match(req).then(function(m){
+          if(m) return m;
+          return fetch(req).then(function(r){ if(r && (r.ok || r.type === 'opaque')) c.put(req, r.clone()).catch(function(){}); return r; });
+        });
+      })
+    );
+    return;
+  }
+  if(url.origin !== self.location.origin) return;   /* APIs: pasan directo */
   e.respondWith(
     new Promise(function(resolve, reject){
       var listo = false;
       var t = setTimeout(function(){
         caches.match(req, {ignoreSearch:true}).then(function(m){ if(m && !listo){ listo = true; resolve(m); } });
-      }, 4000);
+      }, ESPERA);
       fetch(req, {cache:'no-cache'}).then(function(r){
         clearTimeout(t);
         if(r && r.ok){
