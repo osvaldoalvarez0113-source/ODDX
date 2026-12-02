@@ -1,8 +1,8 @@
 name: Resumen de la manana
 
-# Un solo aviso por ntfy cada manana (8:41 a. m. de Chicago) con los juegos donde coinciden el mercado, el Modelo OVA y la ficha
-# de TIGRE (sin bajas que pesan), los que hay que evitar, la senal «La racha engana» de la NBA y las bajas que pesan.
-# Solo lee (TIGRE, la liga, lesionados y cierres): no toca la app ni los otros robots.
+# Un solo aviso por ntfy cada manana (8:41 a. m. de Chicago) con los juegos donde coinciden el mercado y el Modelo OVA
+# (sin bajas que pesan), la senal «La racha engana» de la NBA y las bajas que pesan.
+# Solo lee (la liga, lesionados y cierres): no toca la app ni los otros robots. TIGRE se elimino el 1-dic-2026.
 on:
   workflow_dispatch:
   schedule:

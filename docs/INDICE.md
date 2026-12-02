@@ -63,3 +63,4 @@ Auditorías, mediciones y rondas de diseño de OVA, por tema.
 - [MEDICION-MEMORIA-EQUIPO-2026-11.md](MEDICION-MEMORIA-EQUIPO-2026-11.md): memoria por equipo (de favorito / de no favorito) en NHL, NFL y MLB; no cambia lo que acierta el modelo, entra como contexto.
 - [MEDICION-VALOR-JUGADOR-NBA-2026-11.md](MEDICION-VALOR-JUGADOR-NBA-2026-11.md): valor de cada jugador y bajas en NBA; el modelo solo pasa de 66.0% a 66.7% de aciertos; aplicado en la app.
 - [MEDICION-VALOR-JUGADOR-NHL-NFL-2026-11.md](MEDICION-VALOR-JUGADOR-NHL-NFL-2026-11.md): mariscal titular y ataque en NFL, portero que abre en NHL; ninguno pasa, no se aplican al %.
+- [MEDICION-TIGRE-2026-12.md](MEDICION-TIGRE-2026-12.md): TIGRE (señales por movimiento de línea, 22 nov–1 dic): aciertan lo mismo que la cuota y, para aciertos, peor que coger al favorito; eliminado y el resumen de la mañana ya no lo usa.

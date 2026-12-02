@@ -1822,26 +1822,29 @@ sec('Resumen de la mañana (scripts/resumen.js) e investigador de patrones');
 (()=>{
  const R=require(path.join(__dirname,'scripts','resumen.js'));
  const T=1.8e12, H=36e5;
- const j=(id,dep,pH,pA,quien,punt,extra)=>Object.assign({id,dep,st:'pre',ts:T+5*H,h:{ab:'H'+id,n:'Local'+id},a:{ab:'A'+id,n:'Visita'+id},m:{ml:{p:[pH,pA]}},ficha:{ml:{quien,puntaje:punt}}},extra||{});
- const tigre={juegos:[
-  j('1','nba',0.7,0.3,'Local1',1),                       /* coincide: mercado, modelo y ficha con el local */
-  j('2','nba',0.3,0.7,'Local2',2),                       /* evita: la ficha va con el no favorito */
-  j('3','nhl',0.62,0.38,'Local3',1),                     /* sin modelo de acuerdo: no sale en coinciden */
-  j('4','nba',0.66,0.34,'Local4',1),                     /* tiene baja que pesa: no sale */
-  j('5','nba',0.52,0.48,'Local5',3),                     /* favorito chico (<55%): no cuenta */
-  j('6','tenis',0.8,0.2,'Local6',2),                     /* tenis fuera */
-  Object.assign(j('7','nba',0.75,0.25,'Local7',1),{st:'post'}),
-  j('8','ucl',0.6,0.25,'Local8',1,{m:{ml:{p:[0.6,0.25,0.15]}}})]};
- const reg={items:{'nba|1':{ext:'1',local:'Local1 Full',visita:'V',p:{modelo:[0.66,0.34,0]}},'nhl|3':{ext:'3',p:{modelo:[0.45,0.55,0]}},'nba|4':{ext:'4',local:'Ciudad Local4',visita:'V',p:{modelo:[0.7,0.3,0]}},'futbol|8':{ext:'8',p:{modelo:[0.5,0.2,0.3]}}}};
+ const it=(id,dep,merc,mod,extra)=>Object.assign({id:dep+'|'+id,dep,ext:id,ts:T+5*H,local:'Local'+id,visita:'Visita'+id,p:Object.assign(merc?{mercado:merc}:{},mod?{modelo:mod}:{})},extra||{});
+ const reg={items:{}};
+ [it('1','nba',[0.7,0.3,0],[0.66,0.34,0]),                      /* coincide: mercado y modelo con el local */
+  it('2','nba',[0.3,0.7,0],[0.6,0.4,0]),                        /* el modelo va con el no favorito: no sale */
+  it('3','nhl',[0.62,0.38,0],null),                             /* sin modelo: no sale */
+  it('4','nba',[0.66,0.34,0],[0.7,0.3,0],{local:'Ciudad Local4'}),/* tiene baja que pesa: no sale */
+  it('5','nba',[0.52,0.48,0],[0.6,0.4,0]),                      /* favorito chico (<55%): no cuenta */
+  it('6','tenis',[0.8,0.2,0],[0.8,0.2,0]),                      /* tenis fuera */
+  it('7','nba',[0.75,0.25,0],[0.7,0.3,0],{ts:T-H}),             /* ya empezó: fuera */
+  it('8','futbol',[0.6,0.15,0.25],[0.5,0.2,0.3]),               /* fútbol con empate: coincide */
+  it('9','nba',null,[0.7,0.3,0])                                /* sin mercado todavía: no cuenta */
+ ].forEach(x=>{reg.items[x.id]=x;});
  const bajas=[{eq:'Ciudad Local4',n:'Estrella',s:'Out',pesa:true,linea:{abre:70,ahora:62}},{eq:'Otro',n:'Banca',s:'Out',pesa:false}];
- const r=R.armar(tigre,reg,bajas,{H1:4,A1:7,H4:5,A4:5},T);
- ok('resumen: coinciden = favorito 55%+ con Modelo OVA y ficha 💪 a favor, sin baja que pesa (fútbol de 3 resultados también)',r.coinciden.map(x=>x.fav).join()==='Local1,Local8');
- ok('resumen: evita cuando la ficha de TIGRE va con el no favorito',r.evita.length===1&&r.evita[0].fav==='Visita2'&&r.evita[0].contra===2);
- ok('resumen: La racha engaña solo en NBA con el no favorito 2+ victorias mejor en los últimos 10',r.racha.length===1&&r.racha[0].fav==='Local1'&&r.racha[0].uf===4&&r.racha[0].ur===7);
- ok('resumen: bajas = solo las que pesan; tenis, ya jugados y favoritos chicos fuera',r.bajas.length===1&&r.juegos===6);
+ const abrev={'1':{h:'H1',a:'A1'},'4':{h:'H4',a:'A4'}};
+ const r=R.armar(reg,bajas,{H1:4,A1:7,H4:5,A4:5},T,abrev);
+ ok('resumen: coinciden = favorito 55%+ del mercado con el Modelo OVA a favor, sin baja que pesa (fútbol de 3 resultados también)',r.coinciden.map(x=>x.fav).join()==='Local1,Local8');
+ ok('resumen: ya no lee TIGRE (eliminado 1-dic-2026) ni trae la parte «Evita»',!/TIGRE\/datos|ficha/.test(rd('scripts/resumen.js').split('*/')[1])&&r.evita===undefined);
+ ok('resumen: La racha engaña solo en NBA con el no favorito 2+ victorias mejor en los últimos 10 (abreviaturas por id de ESPN)',r.racha.length===1&&r.racha[0].fav==='Local1'&&r.racha[0].uf===4&&r.racha[0].ur===7);
+ ok('resumen: bajas = solo las que pesan; tenis y ya empezados fuera',r.bajas.length===1&&r.juegos===7);
  const m=R.mensaje(r,T);
- ok('resumen: el mensaje trae las cuatro partes y el recordatorio de lo medido',/✅ COINCIDEN/.test(m.cuerpo)&&/📊 LA RACHA ENGAÑA/.test(m.cuerpo)&&/👎 EVITA/.test(m.cuerpo)&&/🚑 BAJAS QUE PESAN/.test(m.cuerpo)&&/Ciudad Local4: Estrella Out · línea 70% → 62%/.test(m.cuerpo)&&/Nada es seguro/.test(m.cuerpo));
- ok('resumen: sin nada a favor lo dice y no fuerza',/ningún favorito tiene todo a favor/.test(R.mensaje(R.armar({juegos:[]},null,[],{},T),T).cuerpo));
+ ok('resumen: el mensaje trae las tres partes y el recordatorio honesto',/✅ COINCIDEN \(mercado \+ Modelo OVA/.test(m.cuerpo)&&/📊 LA RACHA ENGAÑA/.test(m.cuerpo)&&/🚑 BAJAS QUE PESAN/.test(m.cuerpo)&&/Ciudad Local4: Estrella Out · línea 70% → 62%/.test(m.cuerpo)&&/Nada es seguro/.test(m.cuerpo)&&!/TIGRE|👎/.test(m.cuerpo+m.titulo));
+ ok('resumen: sin nada a favor lo dice y no fuerza',/ningún favorito tiene todo a favor/.test(R.mensaje(R.armar({items:{}},[],{},T,{}),T).cuerpo));
+ ok('resumen: abreviaturas por id desde cierres-nba',R.abreviaturas({temps:{'2026':{juegos:[{id:'9',abH:'BOS',abA:'MIA'}]}}})['9'].h==='BOS');
  const ci={temps:{'2025':{juegos:[]},'2026':{juegos:Array.from({length:12},(_,i)=>({done:true,ty:2,ts:i,abH:'BOS',abA:i<9?'NYK':'MIA',hs:i<8?110:90,as:100}))}}};
  const u=R.ultimos10(ci,100);
  ok('resumen: últimos 10 de la temporada más nueva con cierres de ESPN',u.BOS===6&&u.NYK===undefined&&R.ultimos10(ci,5).BOS===undefined);
