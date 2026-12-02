@@ -4,7 +4,7 @@ nba viajes: {"pesos":{"altura":-0.236,"kmVisita":-0.866,"kmLocal":-0.878,"husoVi
 futbol descanso: {"peso":0,"partidos":3386,"pruebas":[{"ajuste":2024,"medido":2025,"peso":0,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.51,"perdidaSin":1.0018,"perdidaCon":1.0018},{"ajuste":2024,"medido":2026,"peso":0,"juegos":597,"aciertosSin":54.77,"aciertosCon":54.77,"perdidaSin":0.9754,"perdidaCon":0.9754},{"ajuste":2025,"medido":2024,"peso":0,"juegos":1038,"aciertosSin":51.16,"aciertosCon":51.16,"perdidaSin":0.9991,"perdidaCon":0.9991},{"ajuste":2025,"medido":2026,"peso":0,"juegos":597,"aciertosSin":54.77,"aciertosCon":54.77,"perdidaSin":0.9754,"perdidaCon":0.9754},{"ajuste":2026,"medido":2024,"peso":-0.03,"juegos":1038,"aciertosSin":51.16,"aciertosCon":50.87,"perdidaSin":0.9991,"perdidaCon":1.0027},{"ajuste":2026,"medido":2025,"peso":-0.03,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.8,"perdidaSin":1.0018,"perdidaCon":1.005}],"entra":false}
 nfl epa: entra false · peso 1.14
 afuera: nfelo 14 juegos · ClubElo 50 partidos · Tennis Abstract 556/498 jugadores
-nba: mezcla esperando (72 de 150 calificados)
+nba: mezcla esperando (73 de 150 calificados)
 nhl: mezcla esperando (83 de 150 calificados)
 nfl: mezcla esperando (28 de 150 calificados)
 mlb: mezcla esperando (0 de 150 calificados)
@@ -12,12 +12,12 @@ futbol: mezcla {"mercado":0.362,"polymarket":0.271,"modelo":0.174,"clubelo":0.19
 tenis: mezcla esperando (70 de 150 calificados)
 nba: 22 partidos vistos · 11 guardados/refrescados antes de empezar · ESPN 11
 nhl: 24 partidos vistos · 3 guardados/refrescados antes de empezar · ESPN 0
-nfl: con modelo de afuera 17
-nfl: 17 partidos vistos · 1 guardados/refrescados antes de empezar · ESPN 1
+nfl: con modelo de afuera 14
+nfl: 14 partidos vistos · 14 guardados/refrescados antes de empezar · ESPN 14
 mlb: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
 futbol: con modelo de afuera 10
 futbol: 51 partidos vistos · 27 guardados/refrescados antes de empezar · ESPN 0
 tenis: con modelo de afuera 29
 tenis: 50 partidos vistos · 16 guardados/refrescados antes de empezar · ESPN 0
 avisos: tema privado sí · pendientes 2 · problemas del vigilante 2 · detective 0 grupos
-calificados ahora: 1 · ascensos: 0 · total guardados: 530
+calificados ahora: 1 · ascensos: 0 · total guardados: 543
