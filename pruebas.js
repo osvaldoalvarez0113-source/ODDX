@@ -10,7 +10,7 @@ function sec(t){console.log('\n== '+t);}
 const rd=f=>fs.readFileSync(D+f,'utf8');
 function scriptsInline(f){const h=rd(f),out=[],re=/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;let m;while((m=re.exec(h)))out.push(m[1]);return out;}
 const APPS=['hub.html','panel.html','index.html','futbol.html','nba.html','nhl.html','nfl.html'];
-const JS=['veredicto4.js','ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js'].filter(f=>fs.existsSync(D+f));
+const JS=['veredicto4.js','ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js','masprobable.js','scripts/jugadas.js'].filter(f=>fs.existsSync(D+f));
 
 /* ---------------- 1. sintaxis ---------------- */
 sec('Sintaxis');
@@ -2477,6 +2477,56 @@ sec('Liga de modelos');
     if(!yaW) delete global.window;
   }
   ok('paso a paso: las 5 páginas cargan pasoapaso.js y el service worker lo guarda',['futbol.html','nba.html','nhl.html','nfl.html','tenis.html'].every(f=>/<script src="pasoapaso\.js"><\/script>/.test(rd3(f)))&&/'pasoapaso\.js'/.test(rd3('sw.js')));
+}
+/* ---------------- 📋 Lo más probable (scripts/jugadas.js + masprobable.js + liga) ---------------- */
+sec('Lo más probable');
+{
+ const J=require(D+'scripts/jugadas.js'), LG=require(D+'scripts/liga.js'), MP=require(D+'masprobable.js'), LC=require(D+'liga.js'), H=3600e3, t0=Date.parse('2026-12-02T12:00:00Z');
+ // Liverpool–Sunderland del 2-dic: el 1X2 de la liga y el Más 2.5 del mercado al 59.4 %
+ const ps={mercado:[0.747,0.087,0.166],modelo:[0.619,0.149,0.233],consenso:[0.705,0.107,0.188],mezcla:[0.723,0.095,0.182]};
+ const jg=J.calcular('futbol',{local:'Liverpool',visita:'Sunderland',lineas:{total:2.5,toO:-150,toU:125}},ps,null,J.distFut(1.86,0.80,-0.06),-0.06), T=t=>jg.find(j=>j.t===t);
+ ok('fútbol: gane, favorito o empate, Más/Menos 1.5-2.5-3.5 y ambos anotan (6 jugadas, un lado de cada una)',jg.length===6&&!!T('Gana Liverpool')&&!!T('Liverpool o empate')&&!!T('Más de 1.5 goles')&&!!T('Menos de 3.5 goles'));
+ ok('el gane sale de la mezcla y el «o empate» suma el empate',T('Gana Liverpool').p===0.723&&T('Liverpool o empate').p===0.905&&T('Liverpool o empate').o===0.852&&T('Liverpool o empate').m===0.913);
+ const m15=T('Más de 1.5 goles');
+ ok('goles: 65% mercado + 35% OVA, y el mercado reproduce su 1X2 y su Más 2.5',Math.abs(m15.p-(0.65*m15.m+0.35*m15.o))<0.002&&Math.abs(T('Más de 2.5 goles').m-0.575)<0.01);
+ const aj=J.ajustarGoles([0.68,0.144,0.176],3.5,0.516,-0.06), dd=J.distFut(aj.lamL,aj.lamV,-0.06);
+ ok('el ajuste de goles del mercado cuadra con el 1X2 al punto (Barça–Atlético)',Math.abs(dd.pL-0.68)<0.006&&Math.abs(dd.pV-0.144)<0.006&&Math.abs(dd.o35-0.516)<0.006);
+ ok('se califica con el marcador: 2-1 pega «Más de 2.5», falla «No anotan los dos»; línea exacta no cuenta',J.calificarJugada({x:'tot',l:2.5,s:'O'},'L',2,1)===1&&J.calificarJugada({x:'btts',s:'N'},'L',2,1)===0&&J.calificarJugada({x:'tot',l:3,s:'O'},'L',2,1)===null&&J.calificarJugada({x:'res',s:'LD'},'D',1,1)===1&&J.calificarJugada({x:'res',s:'L'},'X',1,1)===null);
+ ok('hándicap: Knicks +5.5 pega si pierden por 3; −5.5 del local no',J.calificarJugada({x:'han',l:-5.5,s:'A'},'L',115,112)===1&&J.calificarJugada({x:'han',l:-5.5,s:'H'},'L',115,112)===0);
+ const N={pm:5,sM:12.5,pt:226,sT:18}, pc=(mu,s,t)=>1-J.Phi((t-mu)/s), lm={over:L=>pc(N.pt,N.sT,L),cubre:l=>pc(N.pm,N.sM,-l),normal:N};
+ const jn=J.calcular('nba',{local:'Celtics',visita:'Knicks',lineas:{total:224.5,toO:-110,toU:-110,spread:-5.5,spH:-110,spA:-110}},{ova:[0.68,0.32,0],mercado:[0.67,0.33,0],modelo:[0.66,0.34,0]},lm,null);
+ ok('NBA: gane (lo que enseña la app), total y hándicap de la casa y las dos alternas',jn.length===5&&jn[0].t==='Gana Celtics'&&jn[0].p===0.68&&jn.some(j=>j.t==='Knicks +11.5 (alterna)'&&j.p>0.6)&&jn.some(j=>/^Más de 217\.5 puntos \(alterna\)$/.test(j.t)));
+ ok('la normal del mercado queda pareja en su línea (−110/−110 → 50%)',jn.find(j=>j.t==='Knicks +5.5').m===0.5&&Math.abs(J.probit(0.975)-1.96)<0.001);
+ ok('tenis: solo el gane; sin nada calculado, lista vacía',J.calcular('tenis',{local:'A',visita:'B'},{modelo:[0.7,0.3,0]},null,null).length===1&&J.calcular('nba',{local:'A',visita:'B'},{},null,null).length===0);
+ // el robot: guarda las jugadas antes del juego, las califica y arma «¿Pega lo que dice?»
+ const ev=(id,ts,o)=>({id,date:new Date(ts).toISOString(),competitions:[{id,date:new Date(ts).toISOString(),status:{type:{state:o.state||'pre',completed:!!o.fin,name:o.fin?'STATUS_FULL_TIME':'STATUS_SCHEDULED'}},
+  odds:[{moneyline:{home:{close:{odds:'-300'}},away:{close:{odds:'+800'}},draw:{close:{odds:'+450'}}},total:{over:{close:{line:'o2.5',odds:'-150'}},under:{close:{line:'u2.5',odds:'+125'}}}}],
+  competitors:[{homeAway:'home',team:{id:'364',displayName:'Liverpool'},score:o.hs},{homeAway:'away',team:{id:'366',displayName:'Sunderland'},score:o.as}]}]});
+ const reg={v:1,items:{}}, pf=LG.partidosDe({events:[ev('9',t0+6*H,{})]},'futbol','soccer/eng.1');
+ const modF=p=>({modelo:[0.619,0.149,0.233],_lin:{tipo:'fut',over:L=>({1.5:0.75,2.5:0.495,3.5:0.276})[L],cubre:()=>null},_dist:{o15:0.75,o25:0.495,o35:0.276,btts:0.472,rho:-0.06}});
+ LG.registrar(reg,'futbol',pf,()=>({modelo:modF}),t0);
+ const it=reg.items['futbol|9'];
+ ok('el robot guarda las jugadas de cada juego antes de empezar, con su forma de calificar',!!(it&&it.jg&&it.jg.length===6&&it.jg.every(j=>j.e&&j.p>=0.5)));
+ LG.calificar(reg,{'soccer/eng.1':LG.partidosDe({events:[ev('9',t0+6*H,{state:'post',fin:true,hs:'2',as:'1'})]},'futbol','soccer/eng.1')},t0+12*H);
+ ok('al terminar 2-1 las califica todas (ambos anotan «no» falla)',it.res==='L'&&it.jg.every(j=>j.r===0||j.r===1)&&it.jg.find(j=>j.e.x==='btts').r===(it.jg.find(j=>j.e.x==='btts').e.s==='S'?1:0));
+ const R=J.resumen(Object.values(reg.items));
+ ok('¿Pega lo que dice?: por deporte y todas juntas, por tramos y por grupo',R.futbol&&R.todos&&R.futbol.n===6&&R.futbol.tramos.reduce((a,t)=>a+t.n,0)===6&&R.futbol.grupos.res.n===2&&R.futbol.grupos.gol.n===4);
+ const reg2={v:1,items:{}}; LG.registrar(reg2,'futbol',pf,()=>({modelo:modF}),t0);
+ const tb=LG.resumen(reg2,{titular:{},cambios:[]},t0), px=LG.proximos(reg2,tb,t0);
+ ok('liga.json → proximos lleva la ruta y las jugadas en corto [texto, grupo, p, o, m]',px[0].ruta==='soccer/eng.1'&&Array.isArray(px[0].jg)&&px[0].jg[0].length===5&&typeof px[0].jg[0][2]==='number');
+ // la pantalla
+ const d={proximos:px.concat([{dep:'futbol',ruta:'soccer/esp.1',ext:'7',ts:t0+5*H,local:'Barcelona',visita:'Atlético',jg:[['Barcelona o empate','res',0.85,0.83,0.86],['Más de 1.5 goles','gol',0.89,0.89,0.89]]},
+  {dep:'futbol',ruta:'soccer/eng.1',ext:'8',ts:t0-H,local:'Ya',visita:'Empezó',jg:[['x','res',0.99,null,null]]},{dep:'nba',ext:'1',ts:t0+2*H,local:'A',visita:'B',jg:[['Gana A','res',0.95,null,null]]}])};
+ const F=MP.filas, L1=F(d,'fut',t0,null), L2=F(d,'fut',t0,'soccer/esp.1');
+ ok('Lo más probable: solo este deporte, sin juegos empezados, de mayor a menor',L1.length===8&&L1[0].p>=L1[1].p&&L1.every(x=>x.ts>t0)&&!L1.some(x=>x.local==='Ya'));
+ ok('en fútbol, solo la liga abierta',L2.length===2&&L2.every(x=>x.local==='Barcelona'));
+ const al=F({proximos:[{dep:'futbol',ext:'5',ts:t0+H,local:'Hull',visita:'Forest',jg:[['Hull o empate','res',0.56,0.74,0.50]]}]},'fut',t0,null);
+ ok('⚠️ cuando OVA y el mercado se separan 12 puntos o más',al[0].alerta===true&&L2.every(x=>!x.alerta));
+ const cb=MP.combinada([{juego:'a',p:0.9},{juego:'b',p:0.85},{juego:'c',p:0.85}]);
+ ok('combinada: multiplica los % (90 × 85 × 85 → 65 de cada 100) y avisa si dos son del mismo juego',Math.round(cb.p*100)===65&&!cb.mismoJuego&&MP.combinada([{juego:'a',p:.9},{juego:'a',p:.8}]).mismoJuego===true);
+ ok('Herramientas → Liga enseña «¿Pega lo que dice?» y dice cuando todavía no hay datos',/pega lo que dice/i.test(LC.pantallaHtml({v:1,deportes:{},proximos:[],probables:{todos:R.todos,futbol:R.futbol}}))&&/6 jugadas calificadas/.test(LC.probablesHtml({probables:{futbol:R.futbol},deportes:{}},'fut'))&&/Todavía no hay jugadas calificadas/.test(LC.probablesHtml({},'nba')));
+ ok('las 6 apps cargan masprobable.js (después de ganadores.js o de tenis.js) y el service worker lo guarda',['index.html','futbol.html','nba.html','nhl.html','nfl.html'].every(h=>rd(h).indexOf('<script src="masprobable.js">')>rd(h).indexOf('<script src="ganadores.js">')&&rd(h).indexOf('<script src="ganadores.js">')>0)&&rd('tenis.html').indexOf('<script src="masprobable.js">')>rd('tenis.html').indexOf('<script src="tenis.js">')&&/'masprobable\.js'/.test(rd('sw.js')));
+ ok('masprobable.js solo lee: no guarda picks ni toca registros',!/ova_auto_v1|setItem\('ova_(?!gane_vista)/.test(rd('masprobable.js')));
 }
 (async()=>{ await t_envivo(); await t_cierre(); await t_respaldo(); await t_sw(); await t_publico(); })().then(()=>{
  console.log('\n'+(fallas?'✗ '+fallas+' FALLAS de '+total+' pruebas':'✓ TODO BIEN: '+total+' pruebas pasaron'));

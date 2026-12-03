@@ -11,6 +11,7 @@ on:
     paths:
       - "scripts/liga.js"
       - "scripts/liga-extras.js"
+      - "scripts/jugadas.js"
       - "scripts/fabrica.js"
       - ".github/workflows/liga.yml"
 

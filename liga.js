@@ -188,6 +188,33 @@
     return h + '</table></details>';
   }
   function pct(x) { return x == null ? '—' : x.toFixed(1) + '%'; }
+  /* ---------- 📋 Lo más probable: ¿pega lo que dice? (lo arma scripts/jugadas.js en el robot; liga.json → probables) ---------- */
+  var NOMG = { res: 'Gane y doble oportunidad', gol: 'Goles y ambos anotan', lin: 'Totales y hándicap' };
+  function pctDe(w, n) { return n ? Math.round(100 * w / n) + '%' : '—'; }
+  function probablesHtml(d, solo) {
+    var P = (d && d.probables) || {}, ks = solo ? [DEP[solo] || solo] : ['todos'].concat(ORDEN), h = '', hay = false;
+    ks.forEach(function (k) {
+      var R = P[k]; if (!R || !R.n) return; hay = true;
+      var nom = k === 'todos' ? 'Todas las apps' : ((d.deportes && d.deportes[k] && d.deportes[k].nombre) || ({ futbol: 'Fútbol', nba: 'NBA', nhl: 'NHL', nfl: 'NFL', mlb: 'MLB', tenis: 'Tenis' })[k] || k);
+      h += '<div class="caja" style="padding:10px 12px;margin-bottom:8px;font-size:13px"><b>' + esc(nom) + '</b> · ' + R.n + ' jugadas calificadas · pegó ' + pctDe(R.w, R.n) + ' (decía ' + pctDe(R.e, R.n) + ')' +
+        '<table class="tab" style="margin-top:6px"><tr><th>Decía</th><th>Pegó</th><th>Real</th><th></th></tr>';
+      (R.tramos || []).forEach(function (t) {
+        if (!t.n) return;
+        var real = 100 * t.w / t.n, dice = 100 * t.e / t.n, dif = real - dice, col = t.n < 30 ? 'var(--mut2)' : (Math.abs(dif) <= 5 ? 'var(--good,#6FD39A)' : (dif < 0 ? 'var(--bad,#F08A78)' : 'var(--good,#6FD39A)'));
+        h += '<tr' + (t.n < 30 ? ' style="color:var(--mut2)"' : '') + '><td>' + (t.b > 1 ? Math.round(t.a * 100) + '%+' : Math.round(t.a * 100) + '-' + Math.round(t.b * 100) + '%') + '</td><td class="n">' + t.w + '/' + t.n +
+          '</td><td class="n" style="color:' + col + '"><b>' + Math.round(real) + '%</b></td><td class="n" style="font-size:11.5px">' + (t.n < 30 ? 'pocos' : (Math.abs(dif) <= 5 ? '✅ dice la verdad' : (dif < 0 ? '⚠️ pega menos de lo que dice' : 'pega más de lo que dice'))) + '</td></tr>';
+      });
+      h += '</table>';
+      var g = R.grupos || {}, gl = Object.keys(NOMG).filter(function (q) { return g[q] && g[q].n; }).map(function (q) { return NOMG[q] + ' ' + g[q].w + '/' + g[q].n + ' (' + pctDe(g[q].w, g[q].n) + ', decía ' + pctDe(g[q].e, g[q].n) + ')'; });
+      if (gl.length) h += '<div style="color:var(--mut2);margin-top:6px;font-size:12px;line-height:1.5">' + esc(gl.join(' · ')) + '</div>';
+      var c = R.choque;
+      if (c && c.n) h += '<div style="margin-top:6px;font-size:12px;line-height:1.5">⚠️ Cuando OVA y el mercado chocaron (12+ puntos): pasó <b>' + pctDe(c.w, c.n) + '</b> de ' + c.n + '. OVA decía ' + pctDe(c.so, c.n) + ', el mercado ' + pctDe(c.sm, c.n) +
+        (c.n >= 30 ? ' → más cerca: <b>' + (Math.abs(c.so - c.w) < Math.abs(c.sm - c.w) ? 'OVA' : 'el mercado') + '</b>.' : ' (faltan juegos para saber quién tiene la razón).') + '</div>';
+      h += '</div>';
+    });
+    if (!hay) h += '<div class="vacio" style="padding:12px;font-size:13px">Todavía no hay jugadas calificadas: empezó el 3-dic-2026. Cada juego que termine suma sus 4 a 7 jugadas.</div>';
+    return h;
+  }
   function pantallaHtml(d) {
     if (!d) return '<div class="vacio" style="padding:16px">No se pudo leer la liga. Revisa la conexión y vuelve a abrir esta pestaña.</div>';
     var R = d.reglas || {}, h = '';
@@ -228,6 +255,7 @@
       }
       h += historiaTabla(d, k, R.CONF_MIN || 30);
     });
+    h += '<h3 style="margin:18px 2px 8px;font-size:16px">📋 Lo más probable: ¿pega lo que dice?</h3><div style="font-size:12px;color:var(--mut2);margin:0 2px 6px">Todas las jugadas de cada juego (gane, doble oportunidad, goles, totales, hándicap), guardadas antes de empezar. Si cuando dice 80-90% pega 80-90 de cada 100, el % dice la verdad. Con menos de 30 jugadas en un tramo todavía no dice nada.</div>' + probablesHtml(d);
     var mm = d.mercados || {}, mmk = ORDEN.filter(function (k) { return mm[k]; });
     h += '<h3 style="margin:18px 2px 8px;font-size:16px">🎯 Totales y hándicap</h3><div style="font-size:12px;color:var(--mut2);margin:0 2px 6px">Con la línea de ESPN de cada juego, antes de empezar: ¿acierta más el Modelo OVA o el mercado en el Más/Menos y en el hándicap? «Duelos»: solo los juegos donde escogieron distinto.</div>';
     if (!mmk.length) h += '<div class="vacio" style="padding:12px;font-size:13px">Todavía no hay juegos calificados con línea (empezó el 21-nov-2026).</div>';
@@ -322,7 +350,7 @@
     cargar(true).then(function (d) { cont.innerHTML = pantallaHtml(d); });
   }
 
-  var API = { mover: mover, historiaDe: historiaDe, historiaTabla: historiaTabla, robotPara: robotPara, anotar: anotar, resumenCmp: resumenCmp, buscar: buscar, lectura: lectura, htmlLinea: htmlLinea, pantallaHtml: pantallaHtml, pantalla: pantalla, cargar: cargar, envolver: envolver, mismo: mismo, URL: URL };
+  var API = { probablesHtml: probablesHtml, mover: mover, historiaDe: historiaDe, historiaTabla: historiaTabla, robotPara: robotPara, anotar: anotar, resumenCmp: resumenCmp, buscar: buscar, lectura: lectura, htmlLinea: htmlLinea, pantallaHtml: pantallaHtml, pantalla: pantalla, cargar: cargar, envolver: envolver, mismo: mismo, URL: URL };
   root.OVALiga = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (!root.document) return;

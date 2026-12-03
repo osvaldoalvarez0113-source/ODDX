@@ -55,7 +55,8 @@ const fs = require('fs'), path = require('path');
 const RAIZ = path.join(__dirname, '..');
 const AR = require('../autoregistro.js');
 const US = require('../usdeporte.js');            // parseOdds: total y hándicap de ESPN, igual que las apps
-const PUB = require('../publico.js');            // margenDe: el margen que da una probabilidad (mezcla con ESPN)           // lineaEspn, trio, norm: las mismas funciones que usa el teléfono
+const PUB = require('../publico.js');
+const J = require('./jugadas.js');                // 📋 Lo más probable: todas las jugadas de cada juego y si pegan lo que dicen            // margenDe: el margen que da una probabilidad (mezcla con ESPN)           // lineaEspn, trio, norm: las mismas funciones que usa el teléfono
 
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/';
 const CORE = 'https://sports.core.api.espn.com/v2/sports/';
@@ -538,6 +539,7 @@ function modeloFutbol(arch, ahora) {
       const pr = F.DC_CFG.promo ? { att: 0.85, def: 1.15 } : { att: 1, def: 1 }, xl = xl0 || pr, xv = xv0 || pr;
       const lamL = f.c * xl.att * xv.def * f.gam, lamV = f.c * xv.att * xl.def, d = F.distribucion(lamL, lamV, F.DC_CFG.rho, false), o = { modelo: [d.pL, d.pV, d.pD] };
       o._lin = { tipo: 'fut', over: L => (L === 1.5 ? d.o15 : L === 2.5 ? d.o25 : L === 3.5 ? d.o35 : null), cubre: () => null };
+      o._dist = { o15: d.o15, o25: d.o25, o35: d.o35, btts: d.btts, rho: F.DC_CFG.rho };   // 📋 Lo más probable (goles y ambos anotan)
       if (f.afinado) {
         const A2 = f.afinado, pr2 = A2.cfg.promo ? { att: 0.85, def: 1.15 } : { att: 1, def: 1 }, al = F.buscarEnMapa(A2.eq, p.local) || pr2, av = F.buscarEnMapa(A2.eq, p.visita) || pr2;
         const d3 = F.distribucion(A2.c * al.att * av.def * A2.gam, A2.c * av.att * al.def, A2.cfg.rho, false); o['modelo-afinado'] = [d3.pL, d3.pV, d3.pD];
@@ -735,27 +737,31 @@ function competidores(dep, p, extra) {
 /* ---------- totales y hándicap: mercado contra Modelo OVA ---------- */
 function imp(a) { return a > 0 ? 100 / (a + 100) : -a / (-a + 100); }
 function sinMargen(a, b) { if (!a || !b) return 0.5; const x = imp(a), y = imp(b); return x / (x + y); }   // sin precio: la línea es la mediana del mercado
-function mercadosExtra(dep, p, m, espn) {
-  const ln = p.lineas, lin = m && m._lin, out = {};
-  if (!ln) return out;
+/* las líneas del Modelo OVA de un juego: P(Más de L), P(el local cubre su línea l) y la normal (NBA y NFL) */
+function lineasModelo(dep, m, espn) {
+  const lin = m && m._lin; if (!lin) return null;
   const W = dep === 'nba' ? W_BPI : (dep === 'nfl' ? W_FPI : null);
   const nPush = r => (r && r.p < 1 ? r.w / (1 - r.p) : null);
+  if (lin.tipo === 'normal') {
+    let pmU = lin.pm;
+    if (W !== null && espn != null) { const mx = sig((1 - W) * logit(lin.pML(lin.pm, lin.sM)) + W * logit(espn)); pmU = PUB.margenDe(mx, x => lin.pML(x, lin.sM)); }
+    return { over: L => nPush(lin.pCover(lin.pt, lin.sT, L)), cubre: l => nPush(lin.pCover(pmU, lin.sM, -l)),   // el local cubre si su margen + línea > 0
+      normal: { pm: pmU, sM: lin.sM, pt: lin.pt, sT: lin.sT } };
+  }
+  return { over: L => (lin.over ? lin.over(L) : null), cubre: l => (lin.cubre ? lin.cubre(l) : null), normal: null };
+}
+function mercadosExtra(dep, p, m, espn) {
+  const ln = p.lineas, lm = lineasModelo(dep, m, espn), out = {};
+  if (!ln) return out;
   if (isFinite(ln.total) && ln.total > 0) {
     const t = { l: ln.total, p: { mercado: r3(sinMargen(ln.toO, ln.toU)) } };
-    let pm = null;
-    if (lin && lin.tipo === 'normal') pm = nPush(lin.pCover(lin.pt, lin.sT, ln.total));
-    else if (lin && lin.over) pm = lin.over(ln.total);
+    const pm = lm ? lm.over(ln.total) : null;
     if (valido(pm)) t.p.modelo = r3(pm);
     out.tot = t;
   }
   if (isFinite(ln.spread) && dep !== 'futbol') {
     const h = { l: ln.spread, p: { mercado: r3(sinMargen(ln.spH, ln.spA)) } };
-    let pc = null;
-    if (lin && lin.tipo === 'normal') {
-      let pmU = lin.pm;
-      if (W !== null && espn != null) { const mx = sig((1 - W) * logit(lin.pML(lin.pm, lin.sM)) + W * logit(espn)); pmU = PUB.margenDe(mx, x => lin.pML(x, lin.sM)); }
-      pc = nPush(lin.pCover(pmU, lin.sM, -ln.spread));          // el local cubre si su margen + línea > 0
-    } else if (lin && lin.cubre) pc = lin.cubre(ln.spread);
+    const pc = lm ? lm.cubre(ln.spread) : null;
     if (valido(pc)) h.p.modelo = r3(pc);
     out.han = h;
   }
@@ -800,12 +806,15 @@ function registrar(reg, dep, partidos, extraDe, ahora) {
     if (it && it.res) return;
     const ex = extraDe(p), comp = competidores(dep, p, ex);
     if (!Object.keys(comp).length) return;
-    let mx = null; try { mx = mercadosExtra(dep, p, ex.modelo ? ex.modelo(p) : null, ex.espn); } catch (e) { }
+    let mx = null, jg = null, mo = null; try { mo = ex.modelo ? ex.modelo(p) : null; } catch (e) { mo = null; }
+    try { mx = mercadosExtra(dep, p, mo, ex.espn); } catch (e) { }
+    try { jg = J.calcular(dep, p, comp, lineasModelo(dep, mo, ex.espn), mo && mo._dist, mo && mo._dist ? mo._dist.rho : null); } catch (e) { jg = null; }
     if (!it) it = reg.items[id] = { id: id, dep: dep, ruta: p.ruta, ext: p.ext, ts: p.ts, local: p.local, visita: p.visita, p: {}, t: {} };
     it.ts = p.ts; it.local = p.local; it.visita = p.visita;
     Object.keys(comp).forEach(k => { it.p[k] = comp[k]; it.t[k] = ahora; });
     if (comp.mercado && !it.m0) it.m0 = comp.mercado;   // el mercado la primera vez que se vio: si se mueve fuerte antes del juego, hubo noticia (lo usa la autopsia)
     if (mx && Object.keys(mx).length) { it.mk = mx; it.mk.t = ahora; }
+    if (jg && jg.length) { it.jg = jg; it.jgt = ahora; }
     n++;
   });
   return n;
@@ -823,6 +832,7 @@ function calificar(reg, porRuta, ahora) {
     if (r === null) return;
     it.res = r; it.tr = ahora; if (p && p.hs != null) { it.gl = p.hs; it.gv = p.as; }
     if (it.mk && p && r !== 'X') ['tot', 'han'].forEach(tp => { if (it.mk[tp]) it.mk[tp].res = resultadoMercado(tp, it.mk[tp].l, p.hs, p.as); });
+    if (it.jg) it.jg.forEach(j => { j.r = J.calificarJugada(j.e, r, it.gl, it.gv); });
     n++;
   });
   return n;
@@ -901,14 +911,16 @@ function proximos(reg, tabla, ahora) {
     const T = tabla[it.dep], tit = it.p[T.titular] ? T.titular : (it.p.consenso ? 'consenso' : Object.keys(it.p)[0]);
     const pk = pickDe(it.p[tit]), zona = zonaDe(pk), c = tit === T.titular ? ((T.confianza || {})[zona] || null) : null;
     const ps = {}; Object.keys(it.p).forEach(k => { ps[k] = it.p[k]; });
-    return { dep: it.dep, ext: it.ext, ts: it.ts, local: it.local, visita: it.visita, tit: tit, pick: pk.lado, p: r3(pk.p), zona: zona,
+    const o = { dep: it.dep, ruta: it.ruta, ext: it.ext, ts: it.ts, local: it.local, visita: it.visita, tit: tit, pick: pk.lado, p: r3(pk.p), zona: zona,
       zn: c ? c.juegos : 0, zw: c ? c.aciertos : 0, ps: ps };
+    if (it.jg && it.jg.length) o.jg = J.compacta(it.jg);
+    return o;
   });
 }
 
 module.exports = { DEPS, REGLAS, NOMBRES, arr, pickDe, zonaDe, mismo, consenso, partidosDe, resultadoDe, competidores, registrar, calificar,
   pendientes, resumen, duelos, ascensos, mapa, proximos, prediccionPolymarket, modelosUS, modeloTenis, ymdUTC,
-  ARCHIVO, mesesDesde, finalesDe, ajustarMezcla, mezclar, MEZCLA_MIN, rasgosViaje, mco, calendarioFut, descansoDe, medirDescanso, epaDeCSV, modeloEPA, pasa, ponerFabrica: f => { FAB = f; }, ponerLesiones: l => { LES_NBA = l; }, ajusteBajas, mercadosExtra, resultadoMercado, resumenMercados, modeloNBA, motorFutbol, modeloFutbol, nfeloMapa, clubeloLista, clubeloWeb, clubeloPara, taElo, taBuscar, probTA, mismoClub };
+  ARCHIVO, mesesDesde, finalesDe, ajustarMezcla, mezclar, MEZCLA_MIN, rasgosViaje, mco, calendarioFut, descansoDe, medirDescanso, epaDeCSV, modeloEPA, pasa, ponerFabrica: f => { FAB = f; }, ponerLesiones: l => { LES_NBA = l; }, ajusteBajas, mercadosExtra, lineasModelo, resultadoMercado, resumenMercados, modeloNBA, motorFutbol, modeloFutbol, nfeloMapa, clubeloLista, clubeloWeb, clubeloPara, taElo, taBuscar, probTA, mismoClub };
 if (require.main !== module) return;
 
 /* ---------- corrida ---------- */
@@ -1076,7 +1088,7 @@ async function predictorESPN(core, ext) {
   mapa(reg, tabla);
   const salida = { v: 1, generado: new Date(ahora).toISOString(), reglas: REGLAS, nombres: NOMBRES, titular: estado.titular, cambios: estado.cambios, pesos: pesos, mediciones: mediciones,
     fabrica: FAB ? { generado: FAB.generado, regla: FAB.regla, deportes: Object.fromEntries(Object.keys(FAB.deportes || {}).map(k => { const x = FAB.deportes[k]; return [k, { probadas: x.probadas, pasaron: x.pasaron, zExigido: x.zExigido, mejor: x.mejor ? { cambios: x.mejor.cambios, z: x.mejor.z } : null, casi: x.top5 && x.top5[0] ? { cambios: x.top5[0].cambios, z: x.top5[0].z } : null }]; })) } : null,
-    deportes: tabla, proximos: proximos(reg, tabla, ahora), mercados: resumenMercados(reg),
+    deportes: tabla, proximos: proximos(reg, tabla, ahora), mercados: resumenMercados(reg), probables: J.resumen(Object.values(reg.items)),
     historia: HIST && HIST.v === 1 ? HIST : null,
     totales: { guardados: Object.keys(reg.items).length, calificados: Object.values(reg.items).filter(i => i.res && i.res !== 'X').length, anulados: Object.values(reg.items).filter(i => i.res === 'X').length } };
   // vigilante, detective y avisos al teléfono (scripts/liga-extras.js)
