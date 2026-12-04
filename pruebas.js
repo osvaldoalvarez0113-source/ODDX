@@ -412,6 +412,21 @@ sec('Presentaciones del hub (6 diseños)');
   ok('Cartas: al volver con «atrás» las cartas regresan (pageshow) y con «reducir movimiento» el toque abre directo',/addEventListener\('pageshow',ps\)/.test(hs2)&&/if\(!a\|\|reduce\) return;/.test(hs2));}
  delete globalThis.addEventListener;delete globalThis.removeEventListener;delete globalThis.document;delete globalThis.localStorage;delete globalThis.sessionStorage;delete globalThis.location;
 }
+sec('Hub: avisos de las tarjetas y portada con el robot de la liga');
+{
+ const HB=require(D+'hubestilos.js'), T=Date.parse('2026-12-03T15:00:00Z'), H=3600e3;
+ const d={v:1,proximos:[{dep:'futbol',ts:T+3*H,pick:'L',p:0.82,local:'Bayern Munich',visita:'Union'},{dep:'futbol',ts:T+5*H,pick:'A',p:0.6,local:'X',visita:'Y'},{dep:'nfl',ts:T+4*864e5,pick:'L',p:0.7,local:'A',visita:'B'},{dep:'nba',ts:T-6*H,pick:'L',p:0.9,local:'Ya',visita:'Jugó'},{dep:'nhl',ts:T+2*H,pick:'D',p:0.3,local:'C',visita:'D'}]};
+ const J=HB._liga.juegos;
+ ok('cuenta los juegos de hoy por app y, si no hay, dice el próximo día',J(d,'fut',T).hoy===2&&J(d,'nfl',T).hoy===0&&J(d,'nfl',T).prox===T+4*864e5&&J(d,'nba',T).hoy===0&&J(d,'mlb',T).hoy===0);
+ const st={}; globalThis.localStorage={getItem:k=>st[k]||null,setItem:(k,v)=>{st[k]=String(v);}};
+ st.ova_liga_v1=JSON.stringify({t:T,d:d});
+ ok('las tarjetas: «2 juegos hoy», «Próximo: …» en gris y MLB «Sin temporada»',HB._liga.txt('fut',T).t==='2 juegos hoy'&&HB._liga.txt('fut',T).on===true&&/^Próximo: /.test(HB._liga.txt('nfl',T).t)&&HB._liga.txt('nfl',T).gris===true&&HB._liga.txt('mlb',T).t==='Sin temporada');
+ const tp=HB._liga.tops(T);
+ ok('la portada sin apps abiertas usa el pick del robot: solo de hoy, sin empates ni lo ya empezado, de mayor a menor',tp.length===2&&tp[0].f==='Bayern Munich'&&tp[0].p===82&&tp[0].r==='Union'&&tp[1].f==='Y');
+ delete globalThis.localStorage;
+ const hs=rd('hubestilos.js');
+ ok('Deportiva: nombra los seis deportes, sombra detrás de las letras y sin la copia de «deportes»',/MLB · Fútbol · NBA · NHL · NFL · Tenis/.test(hs)&&/\.L-deportiva \.dp-cv::after\{/.test(hs)&&/small\.w\{[^}]*text-shadow:0 2px 10px/.test(hs));
+}
 sec('Diseño interior de las apps (Clásico · Cristal · Broadcast · Pro · Boleto · Prensa · Radar)');
 {
  const UI=require(path.join(__dirname,'interior.js'));

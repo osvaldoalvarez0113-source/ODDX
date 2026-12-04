@@ -64,6 +64,8 @@ html[data-hub]:not([data-hub="oro"]),html[data-hub]:not([data-hub="oro"]) body{o
 #hubLay .liv i{width:6px;height:6px;border-radius:50%;background:var(--c);animation:hlLive 1.4s ease-in-out infinite}
 #hubLay .liv em{font-style:normal}
 #hubLay .liv.off i{animation:none;opacity:.4}
+#hubLay .liv:not(.off) i{background:#3DDC84;box-shadow:0 0 6px #3DDC84}
+#hubLay .liv.gris{opacity:.5}
 
 /* ============================ CARRUSEL 3D ============================ */
 html[data-hub="carrusel"] body{background:#06070d}
@@ -271,7 +273,8 @@ html[data-hub="retro"] body{background:#F2E1BF}
 #hubLay.L-deportiva{background:#000;color:#fff}
 .L-deportiva .dp-cv{position:absolute;inset:0;background:radial-gradient(ellipse at 72% 38%,#2257a8,#0b1e3f 60%,#050d1d)}
 .L-deportiva .dp-mo{position:absolute;right:40%;top:34%;width:44vw;height:30vh;background:repeating-linear-gradient(-28deg,transparent 0 14px,rgba(255,255,255,.1) 14px 16px);-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000)}
-.L-deportiva .dp-ball{position:absolute;width:min(118vw,520px);aspect-ratio:1/1;right:calc(min(118vw,520px) * -.33);top:24%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6));pointer-events:none}
+.L-deportiva .dp-cv::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,13,29,.82) 0%,rgba(5,13,29,.55) 42%,rgba(5,13,29,0) 72%),linear-gradient(0deg,rgba(5,13,29,.55) 0%,rgba(5,13,29,0) 38%)}
+.L-deportiva .dp-ball{position:absolute;width:min(118vw,520px);aspect-ratio:1/1;right:calc(min(118vw,520px) * -.33);top:13%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6));pointer-events:none}
 .L-deportiva .dp-ball svg{display:block;width:100%;height:100%;animation:hlDpRueda 50s linear infinite}
 #hubLay.L-deportiva .hl-brand{transform:skewX(-8deg);align-self:flex-start;display:inline-flex;align-items:baseline;gap:6px;padding:4px 12px 2px;background:#E21B23;color:#fff}
 .L-deportiva .hl-brand b{font:italic 900 64px/.9 "Avenir Next Condensed","DIN Condensed",Futura,Impact,sans-serif;letter-spacing:-.02em}
@@ -279,11 +282,11 @@ html[data-hub="retro"] body{background:#F2E1BF}
 .L-deportiva .dp-fe{margin-top:10px;font:700 10px/1.4 "Avenir Next",Inter,sans-serif;letter-spacing:.16em;color:#c9d6f0;text-transform:uppercase}
 .L-deportiva .dp-n{margin-top:auto;padding-top:18px;font:900 clamp(92px,30vw,130px)/.85 "DIN Condensed","Avenir Next Condensed",Impact,sans-serif;color:#FFD400;letter-spacing:-.02em;text-shadow:0 8px 0 rgba(0,0,0,.25)}
 .L-deportiva .dp-n small{font-size:.46em}
-.L-deportiva .dp-n small.w{font-size:.3em;letter-spacing:0}
+.L-deportiva .dp-n small.w{font-size:.3em;letter-spacing:0;text-shadow:0 2px 10px rgba(0,0,0,.55)}
 .L-deportiva .dp-h{max-width:68%;margin-top:4px;font:800 29px/.95 "Avenir Next Condensed","DIN Condensed",Impact,sans-serif;text-transform:uppercase;text-shadow:0 3px 12px rgba(0,0,0,.6)}
-.L-deportiva .dp-s{max-width:70%;margin-top:6px;font:600 12.5px/1.35 "Avenir Next",Inter,sans-serif;color:#dbe6ff;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.L-deportiva .dp-s{max-width:70%;margin-top:6px;font:600 12.5px/1.35 "Avenir Next",Inter,sans-serif;color:#e8efff;text-shadow:0 1px 2px rgba(0,0,0,.9),0 2px 10px rgba(0,0,0,.8)}
 .L-deportiva .dp-cl{max-width:62%;margin-top:14px}
-.L-deportiva .dp-cl div{padding:7px 0;border-top:1px solid rgba(255,255,255,.25);font:700 13.5px/1.25 "Avenir Next",Inter,sans-serif;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.L-deportiva .dp-cl div{padding:7px 0;border-top:1px solid rgba(255,255,255,.25);font:700 13.5px/1.25 "Avenir Next",Inter,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.9),0 2px 10px rgba(0,0,0,.8)}
 .L-deportiva .dp-cl div b{display:block;font-size:9.5px;letter-spacing:.16em;color:#FFD400}
 #hubLay.L-deportiva .dp-btn{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding:14px 16px;background:#FFD400;color:#0b1e3f;font:800 20px/1 "Avenir Next Condensed","DIN Condensed",Impact,sans-serif;text-transform:uppercase;transform:skewX(-6deg);box-shadow:0 10px 24px rgba(0,0,0,.45)}
 .L-deportiva .dp-ch{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
@@ -387,9 +390,45 @@ var ARTS={
  ten:'<rect x="10" y="6" width="100" height="108" rx="2"/><path d="M22 6 V114M98 6 V114M10 60 H110M22 32 H98M22 88 H98M60 32 V88"/>',
  nba:'<rect x="8" y="12" width="104" height="96" rx="4"/><rect x="40" y="12" width="40" height="44"/><circle cx="60" cy="56" r="16"/><path d="M20 12 V34 A40 40 0 0 0 100 34 V12"/><circle cx="60" cy="22" r="4"/><path d="M52 12 H68"/>'
 };
+/* 3-dic-2026: si hoy no has abierto la app, la tarjeta dice cuántos juegos tiene hoy (lo que el robot de la liga ya vio:
+   liga.json, el mismo que guarda liga.js en ova_liga_v1). Sin juegos hoy: el próximo día; sin nada: «Sin temporada» (MLB) o «Sin juegos». */
+var LIGA_URL='https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/liga/liga.json', LIGA_KEY='ova_liga_v1', LIGA_FRESCO=10*60e3;
+var LIGA_DEP={mlb:'mlb',fut:'futbol',nba:'nba',nhl:'nhl',nfl:'nfl',ten:'tenis'}, LIGA_APP={mlb:'mlb',futbol:'fut',nba:'nba',nhl:'nhl',nfl:'nfl',tenis:'ten'};
+function ligaDatos(){ try{ var c=JSON.parse(root.localStorage.getItem(LIGA_KEY)||'null'); return c&&c.d&&c.d.v===1?c:null; }catch(e){ return null; } }
+function mismoDia(a,b){ var x=new Date(a),y=new Date(b); return x.getFullYear()===y.getFullYear()&&x.getMonth()===y.getMonth()&&x.getDate()===y.getDate(); }
+function diaCorto(ts,ahora){ if(mismoDia(ts,ahora+864e5)) return 'mañana'; return ['dom','lun','mar','mié','jue','vie','sáb'][new Date(ts).getDay()]; }
+function juegosDe(d,k,ahora){
+  var dep=LIGA_DEP[k], hoy=0, prox=null;
+  ((d&&d.proximos)||[]).forEach(function(x){ if(!x||x.dep!==dep||!(x.ts>ahora-3*3600e3)) return; if(mismoDia(x.ts,ahora)) hoy++; else if(x.ts>ahora&&(prox===null||x.ts<prox)) prox=x.ts; });
+  return {hoy:hoy,prox:prox};
+}
+function ligaTxt(k,ahora){
+  var c=ligaDatos(); if(!c) return null; ahora=ahora||Date.now();
+  var j=juegosDe(c.d,k,ahora);
+  if(j.hoy) return {t:j.hoy+(j.hoy===1?' juego hoy':' juegos hoy'),on:true};
+  if(j.prox) return {t:'Próximo: '+diaCorto(j.prox,ahora),on:false,gris:true};
+  return {t:k==='mlb'?'Sin temporada':'Sin juegos',on:false,gris:true};
+}
+/* el pick más claro de hoy según el robot, para la portada cuando todavía no has abierto ninguna app */
+function ligaTops(ahora){
+  var c=ligaDatos(); if(!c) return []; ahora=ahora||Date.now();
+  return ((c.d.proximos)||[]).filter(function(x){ return x&&LIGA_APP[x.dep]&&x.ts>ahora&&mismoDia(x.ts,ahora)&&(x.pick==='L'||x.pick==='A')&&x.p>=0.5&&x.p<1; })
+    .sort(function(a,b){ return b.p-a.p; })
+    .map(function(x){ var h=''; try{ h=new Date(x.ts).toLocaleTimeString('es-US',{hour:'numeric',minute:'2-digit',hour12:true}); }catch(e){}
+      return {app:LIGA_APP[x.dep],f:x.pick==='L'?x.local:x.visita,r:x.pick==='L'?x.visita:x.local,p:Math.round(x.p*100),sub:h?'Hoy · '+h:''}; });
+}
+function cargarLiga(){
+  try{
+    var c=ligaDatos(); if(c&&Date.now()-c.t<LIGA_FRESCO) return;
+    if(!root.fetch) return;
+    root.fetch(LIGA_URL+'?t='+Math.floor(Date.now()/60e3),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+      if(!j||j.v!==1) return; try{ root.localStorage.setItem(LIGA_KEY,JSON.stringify({t:Date.now(),d:j})); }catch(e){} actualizarLiv();
+    }).catch(function(){});
+  }catch(e){}
+}
 function livTxt(k){
   try{
-    var H=root.OVAHoy; if(!H||!root.localStorage) return null;
+    var H=root.OVAHoy; if(!H||!root.localStorage) return root.localStorage?ligaTxt(k):null;
     var r=H.resumen(root.localStorage), ap=r.apps&&r.apps[k], pend=0;
     (r.pend||[]).forEach(function(x){ if(x.app===k) pend++; });
     if(ap&&ap.vigente&&ap.items&&ap.items.length){
@@ -398,7 +437,7 @@ function livTxt(k){
       return {t:'Al gane listo',on:true};
     }
     if(pend) return {t:pend+(pend===1?' pendiente':' pendientes'),on:true};
-    return {t:'Abrir',on:false};
+    return ligaTxt(k)||{t:'Abrir',on:false};
   }catch(e){ return null; }
 }
 function livHtml(k,st){ return '<span class="liv off" data-k="'+k+'"'+(st?' style="'+st+'"':'')+'><i></i><em>Abrir</em></span>'; }
@@ -406,10 +445,10 @@ function actualizarLiv(raiz){
   [].forEach.call((raiz||doc).querySelectorAll('.liv[data-k]'),function(e){
     var v=livTxt(e.getAttribute('data-k')); if(!v) return;
     var em=e.querySelector('em'); if(em) em.textContent=v.t;
-    e.classList.toggle('off',!v.on);
+    e.classList.toggle('off',!v.on); e.classList.toggle('gris',!!v.gris);
   });
 }
-try{ root.addEventListener('load',function(){ actualizarLiv(); }); }catch(e){}
+try{ root.addEventListener('load',function(){ actualizarLiv(); cargarLiga(); }); }catch(e){}
 function art(k){ return '<div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">'+ARTS[k].replace(/<(path|rect|circle) /g,'<$1 pathLength="1" ')+'</svg></div>'; }
 function brand(){ return '<div class="hl-brand">OVA <span>·</span></div>'; }
 function pad(s,n){ s=String(s); while(s.length<n) s+=' '; return s; }
@@ -690,7 +729,8 @@ function initCartas(lay){
    si hoy no has abierto ninguna, dice cómo llenarla. La entrada animada sale solo la primera vez de cada día (tocar la salta). */
 var APPN={mlb:'MLB',fut:'Fútbol',nba:'NBA',nhl:'NHL',nfl:'NFL',ten:'Tenis'};
 function rvEsc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-function rvTops(){
+function rvTops(){ var T=rvTopsApps(); if(T.length) return T; try{ return root.localStorage?ligaTops():[]; }catch(e){ return []; } }
+function rvTopsApps(){
   try{
     var H=root.OVAHoy; if(!H||!root.localStorage) return [];
     return (H.resumen(root.localStorage).tops||[]).map(function(t){
@@ -711,7 +751,7 @@ function htmlDeportiva(){
   if(t) o+='<div class="dp-n rv-e" style="--i:2">'+t.p+'<small>%</small></div><div class="dp-h rv-e" style="--i:3">'+rvEsc(rvCorto(t.f,t.app))+', el más probable de hoy</div><div class="dp-s rv-e" style="--i:4">'+rvEsc(APPN[t.app]+(t.r?' · ante '+t.r:'')+(t.sub?' · '+t.sub:''))+'</div>';
   else o+='<div class="dp-n rv-e" style="--i:2">6<small class="w"> deportes</small></div><div class="dp-h rv-e" style="--i:3">Un modelo para los seis</div><div class="dp-s rv-e" style="--i:4">Abre una app y aquí sale el pick más claro del día.</div>';
   var cl=T.slice(1,4);
-  o+='<div class="dp-cl rv-e" style="--i:5">'+(cl.length?cl.map(function(x){ return '<div><b>'+APPN[x.app].toUpperCase()+'</b>'+rvEsc(rvCorto(x.f,x.app)+' '+x.p+'%')+'</div>'; }).join(''):DEP.slice(0,3).map(function(d){ return '<div><b>'+d.n.toUpperCase()+'</b>'+rvEsc(d.d)+'</div>'; }).join(''))+'</div>';
+  o+='<div class="dp-cl rv-e" style="--i:5">'+(cl.length?cl.map(function(x){ return '<div><b>'+APPN[x.app].toUpperCase()+'</b>'+rvEsc(rvCorto(x.f,x.app)+' '+x.p+'%')+'</div>'; }).join(''):'<div><b>LOS SEIS</b>MLB · Fútbol · NBA · NHL · NFL · Tenis</div><div><b>LO MÁS PROBABLE</b>Todas las jugadas de cada juego, en Al gane</div>')+'</div>';
   o+='<a class="dp-btn rv-e" style="--i:6" href="'+TOP.href+'">Lo mejor de hoy <span>→</span></a>';
   o+='<div class="dp-ch rv-e" style="--i:7">'+DEP.map(function(d){ return '<a href="'+d.href+'">'+d.n+livHtml(d.k)+'</a>'; }).join('')+'</div></div></div><div class="dp-fl"></div>';
   return o;
@@ -852,7 +892,7 @@ function arrancar(){
   if(doc.readyState==='loading') doc.addEventListener('DOMContentLoaded',listo); else listo();
 }
 
-var API={TOP:TOP,VIS:VIS,ESTILOS:ESTILOS,DEP:DEP,css:CSS,_html:{carrusel:htmlCarrusel,orbita:htmlOrbita,paneles:htmlPaneles,mazo:htmlMazo,tablero:htmlTablero,cartas:htmlCartas,deportiva:htmlDeportiva,lujo:htmlLujo,retro:htmlRetro},aplicar:aplicar,abrirHoja:abrirHoja,cerrarHoja:cerrarHoja,actual:function(){ return ST.id; },leer:leer,_arrancar:arrancar};
+var API={TOP:TOP,VIS:VIS,ESTILOS:ESTILOS,DEP:DEP,css:CSS,_liga:{txt:ligaTxt,tops:ligaTops,juegos:juegosDe},_html:{carrusel:htmlCarrusel,orbita:htmlOrbita,paneles:htmlPaneles,mazo:htmlMazo,tablero:htmlTablero,cartas:htmlCartas,deportiva:htmlDeportiva,lujo:htmlLujo,retro:htmlRetro},aplicar:aplicar,abrirHoja:abrirHoja,cerrarHoja:cerrarHoja,actual:function(){ return ST.id; },leer:leer,_arrancar:arrancar};
 root.OVAHub=API;
 if(typeof module!=='undefined'&&module.exports){ module.exports=API; }
 else if(doc&&html){ try{ arrancar(); }catch(e){} }
