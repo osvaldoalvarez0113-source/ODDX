@@ -4,7 +4,7 @@
    y la proxima vez abre con lo nuevo (1-dic-2026: antes esperaba 4 s por archivo con mala senal).
    Las letras de Google (fonts.googleapis / fonts.gstatic) van COPIA PRIMERO: casi nunca cambian y frenaban el inicio.
    No toca las APIs (MLB, ESPN, Kalshi, Railway...): solo archivos de este mismo sitio y las letras. */
-var CACHE = 'ova-shell-v44';
+var CACHE = 'ova-shell-v45';
 /* 1-dic-2026: lo que pinta la pantalla de inicio (el hub) abre AL MOMENTO desde la copia del telefono
    y se actualiza por detras: el cambio nuevo del hub se ve en la siguiente apertura. Las apps siguen red primero. */
 var RAPIDO = ['hub.html','acceso.js','hubestilos.js','banca.js','ovaextra.js','manifest.json','icon-180.png','icon-192.png','icon-512.png'];

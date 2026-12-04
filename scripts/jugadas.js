@@ -168,7 +168,7 @@ function calificarJugada(e, res, gl, gv) {
 }
 
 /* ---------- ¿Pega lo que dice? por tramos ---------- */
-const TRAMOS = [[0.5, 0.6], [0.6, 0.7], [0.7, 0.8], [0.8, 0.9], [0.9, 1.01]];
+const TRAMOS = [[0, 0.5], [0.5, 0.6], [0.6, 0.7], [0.7, 0.8], [0.8, 0.9], [0.9, 1.01]];
 function caja() { return { n: 0, w: 0, e: 0 }; }
 function sumar(c, p, r) { c.n++; c.w += r; c.e += p; }
 function resumen(items) {

@@ -201,7 +201,7 @@
       (R.tramos || []).forEach(function (t) {
         if (!t.n) return;
         var real = 100 * t.w / t.n, dice = 100 * t.e / t.n, dif = real - dice, col = t.n < 30 ? 'var(--mut2)' : (Math.abs(dif) <= 5 ? 'var(--good,#6FD39A)' : (dif < 0 ? 'var(--bad,#F08A78)' : 'var(--good,#6FD39A)'));
-        h += '<tr' + (t.n < 30 ? ' style="color:var(--mut2)"' : '') + '><td>' + (t.b > 1 ? Math.round(t.a * 100) + '%+' : Math.round(t.a * 100) + '-' + Math.round(t.b * 100) + '%') + '</td><td class="n">' + t.w + '/' + t.n +
+        h += '<tr' + (t.n < 30 ? ' style="color:var(--mut2)"' : '') + '><td>' + (t.b > 1 ? Math.round(t.a * 100) + '%+' : (t.a === 0 ? 'menos de 50%' : Math.round(t.a * 100) + '-' + Math.round(t.b * 100) + '%')) + '</td><td class="n">' + t.w + '/' + t.n +
           '</td><td class="n" style="color:' + col + '"><b>' + Math.round(real) + '%</b></td><td class="n" style="font-size:11.5px">' + (t.n < 30 ? 'pocos' : (Math.abs(dif) <= 5 ? '✅ dice la verdad' : (dif < 0 ? '⚠️ pega menos de lo que dice' : 'pega más de lo que dice'))) + '</td></tr>';
       });
       h += '</table>';
