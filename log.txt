@@ -3,7 +3,7 @@ nba bajas: 75 jugadores «Out»
 nba viajes: {"pesos":{"altura":-0.219,"kmVisita":-0.876,"kmLocal":-0.888,"husoVisita":1.498,"descanso":0.412,"tres4":0.457},"pruebas":[{"ajuste":2024,"medido":2025,"juegos":1322,"aciertosSin":67.78,"aciertosCon":68.68,"perdidaSin":0.6,"perdidaCon":0.5998},{"ajuste":2024,"medido":2026,"juegos":325,"aciertosSin":64,"aciertosCon":64.62,"perdidaSin":0.6274,"perdidaCon":0.6261},{"ajuste":2025,"medido":2024,"juegos":920,"aciertosSin":66.85,"aciertosCon":66.3,"perdidaSin":0.6069,"perdidaCon":0.6048},{"ajuste":2025,"medido":2026,"juegos":325,"aciertosSin":64,"aciertosCon":65.23,"perdidaSin":0.6274,"perdidaCon":0.6234},{"ajuste":2026,"medido":2024,"juegos":920,"aciertosSin":66.85,"aciertosCon":66.2,"perdidaSin":0.6069,"perdidaCon":0.6033},{"ajuste":2026,"medido":2025,"juegos":1322,"aciertosSin":67.78,"aciertosCon":68.08,"perdidaSin":0.6,"perdidaCon":0.5987}],"entra":true}
 futbol descanso: {"peso":0,"partidos":3397,"pruebas":[{"ajuste":2024,"medido":2025,"peso":0,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.51,"perdidaSin":1.0018,"perdidaCon":1.0018},{"ajuste":2024,"medido":2026,"peso":0,"juegos":608,"aciertosSin":54.93,"aciertosCon":54.93,"perdidaSin":0.9728,"perdidaCon":0.9728},{"ajuste":2025,"medido":2024,"peso":0,"juegos":1038,"aciertosSin":51.16,"aciertosCon":51.16,"perdidaSin":0.9991,"perdidaCon":0.9991},{"ajuste":2025,"medido":2026,"peso":0,"juegos":608,"aciertosSin":54.93,"aciertosCon":54.93,"perdidaSin":0.9728,"perdidaCon":0.9728},{"ajuste":2026,"medido":2024,"peso":-0.03,"juegos":1038,"aciertosSin":51.16,"aciertosCon":50.87,"perdidaSin":0.9991,"perdidaCon":1.0027},{"ajuste":2026,"medido":2025,"peso":-0.03,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.8,"perdidaSin":1.0018,"perdidaCon":1.005}],"entra":false}
 nfl epa: entra false · peso 1.13
-afuera: nfelo 14 juegos · ClubElo 50 partidos · Tennis Abstract 556/498 jugadores
+afuera: nfelo 14 juegos · ClubElo 50 partidos · Tennis Abstract NO/NO jugadores
 nba: mezcla esperando (90 de 150 calificados)
 nhl: mezcla esperando (101 de 150 calificados)
 nfl: mezcla esperando (29 de 150 calificados)
@@ -19,5 +19,5 @@ futbol: con modelo de afuera 15
 futbol: 44 partidos vistos · 44 guardados/refrescados antes de empezar · ESPN 0
 tenis: con modelo de afuera 38
 tenis: 60 partidos vistos · 8 guardados/refrescados antes de empezar · ESPN 0
-avisos: tema privado sí · pendientes 0 · problemas del vigilante 0 · detective 0 grupos
+avisos: tema privado sí · pendientes 1 · problemas del vigilante 1 · detective 0 grupos
 calificados ahora: 0 · ascensos: 0 · total guardados: 631
