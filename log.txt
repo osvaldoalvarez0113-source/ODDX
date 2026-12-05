@@ -1,5 +1,5 @@
 archivo: nba 2977 · eng.1 897 · esp.1 906 · ita.1 894 · ger.1 718 · fra.1 725 · uefa.champions 468 · uefa.europa 468 · uefa.europa.conf 378 · eng.fa 301 · eng.league_cup 270 · esp.copa_del_rey 367 · ita.coppa_italia 119 · ger.dfb_pokal 182 · fra.coupe_de_france 263 · pedidos 75
-nba bajas: 75 jugadores «Out»
+nba bajas: 76 jugadores «Out»
 nba viajes: {"pesos":{"altura":-0.22,"kmVisita":-0.869,"kmLocal":-0.89,"husoVisita":1.49,"descanso":0.411,"tres4":0.457},"pruebas":[{"ajuste":2024,"medido":2025,"juegos":1322,"aciertosSin":67.78,"aciertosCon":68.68,"perdidaSin":0.6,"perdidaCon":0.5998},{"ajuste":2024,"medido":2026,"juegos":327,"aciertosSin":64.22,"aciertosCon":64.83,"perdidaSin":0.6264,"perdidaCon":0.6252},{"ajuste":2025,"medido":2024,"juegos":920,"aciertosSin":66.85,"aciertosCon":66.3,"perdidaSin":0.6069,"perdidaCon":0.6048},{"ajuste":2025,"medido":2026,"juegos":327,"aciertosSin":64.22,"aciertosCon":65.44,"perdidaSin":0.6264,"perdidaCon":0.6225},{"ajuste":2026,"medido":2024,"juegos":920,"aciertosSin":66.85,"aciertosCon":66.2,"perdidaSin":0.6069,"perdidaCon":0.6033},{"ajuste":2026,"medido":2025,"juegos":1322,"aciertosSin":67.78,"aciertosCon":68.15,"perdidaSin":0.6,"perdidaCon":0.5986}],"entra":true}
 futbol descanso: {"peso":0,"partidos":3426,"pruebas":[{"ajuste":2024,"medido":2025,"peso":0,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.51,"perdidaSin":1.0018,"perdidaCon":1.0018},{"ajuste":2024,"medido":2026,"peso":0,"juegos":637,"aciertosSin":54.16,"aciertosCon":54.16,"perdidaSin":0.9793,"perdidaCon":0.9793},{"ajuste":2025,"medido":2024,"peso":0,"juegos":1038,"aciertosSin":51.16,"aciertosCon":51.16,"perdidaSin":0.9991,"perdidaCon":0.9991},{"ajuste":2025,"medido":2026,"peso":0,"juegos":637,"aciertosSin":54.16,"aciertosCon":54.16,"perdidaSin":0.9793,"perdidaCon":0.9793},{"ajuste":2026,"medido":2024,"peso":-0.03,"juegos":1038,"aciertosSin":51.16,"aciertosCon":50.87,"perdidaSin":0.9991,"perdidaCon":1.0027},{"ajuste":2026,"medido":2025,"peso":-0.03,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.8,"perdidaSin":1.0018,"perdidaCon":1.005}],"entra":false}
 nfl epa: entra false · peso 1.13
@@ -20,4 +20,4 @@ futbol: 58 partidos vistos · 20 guardados/refrescados antes de empezar · ESPN 
 tenis: con modelo de afuera 43
 tenis: 66 partidos vistos · 2 guardados/refrescados antes de empezar · ESPN 0
 avisos: tema privado sí · pendientes 2 · problemas del vigilante 2 · detective 0 grupos
-calificados ahora: 0 · ascensos: 0 · total guardados: 679
+calificados ahora: 9 · ascensos: 0 · total guardados: 679
