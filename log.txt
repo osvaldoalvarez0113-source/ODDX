@@ -5,7 +5,7 @@ futbol descanso: {"peso":0,"partidos":3401,"pruebas":[{"ajuste":2024,"medido":20
 nfl epa: entra false · peso 1.13
 afuera: nfelo 14 juegos · ClubElo 50 partidos · Tennis Abstract 556/498 jugadores
 nba: mezcla esperando (91 de 150 calificados)
-nhl: mezcla esperando (103 de 150 calificados)
+nhl: mezcla esperando (104 de 150 calificados)
 nfl: mezcla esperando (29 de 150 calificados)
 mlb: mezcla esperando (0 de 150 calificados)
 futbol: mezcla {"mercado":0.343,"polymarket":0.262,"modelo":0.174,"clubelo":0.221}
