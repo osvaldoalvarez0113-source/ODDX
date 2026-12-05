@@ -1,0 +1,17 @@
+nfl: 66 eventos · 22 juegos con precio · ejemplo nfl-det-atl-2026-12-06 Lions 74% / Falcons 27%
+  slugs: nfl-det-atl-2026-12-06 nfl-jax-chi-2026-12-06 nfl-cin-cle-2026-12-06 nfl-gb-no-2026-12-06 nfl-sf-nyg-2026-12-06 nfl-lac-tb-2026-12-06 nfl-was-ten-2026-12-06 nfl-phi-ari-2026-12-06 nfl-mia-den-2026-12-06 nfl-car-min-2026-12-06 nfl-buf-ne-2026-12-06 nfl-hou-pit-2026-12-07 nfl-dal-sea-2026-12-08 nfl-min-ne-2026-12-11 nfl-tb-bal-2026-12-13 nfl-no-car-2026-12-13 nfl-atl-cle-2026-12-13 nfl-ten-det-2026-12-13 nfl-chi-mia-2026-12-13 nfl-den-nyj-2026-12-13 nfl-ind-phi-2026-12-13 nfl-hou-was-2026-12-13
+  diag nfl-kc-sea-2026-10-25: sin respuesta
+nba: 34 eventos · 31 juegos con precio · ejemplo nba-mem-por-2026-12-05 Grizzlies 37% / Trail Blazers 64%
+  slugs: nba-mem-por-2026-12-05 nba-phx-hou-2026-12-06 nba-mil-uta-2026-12-06 nba-orl-cle-2026-12-06 nba-was-nyk-2026-12-06 nba-lac-min-2026-12-06 nba-lal-okc-2026-12-06 nba-sac-den-2026-12-06 nba-mia-ind-2026-12-07 nba-cha-tor-2026-12-07 nba-bkn-chi-2026-12-07 nba-gsw-nop-2026-12-07 nba-nyk-cha-2026-12-10 nba-chi-orl-2026-12-10 nba-ind-was-2026-12-10 nba-nop-bkn-2026-12-10 nba-cle-mia-2026-12-10 nba-tor-mil-2026-12-10 nba-okc-phx-2026-12-10 nba-den-gsw-2026-12-10 nba-uta-lal-2026-12-10 nba-min-sac-2026-12-10 nba-hou-lac-2026-12-10 nba-mil-mem-2026-12-12 nba-cha-was-2026-12-12 nba-orl-phi-2026-12-12 nba-gsw-cle-2026-12-12 nba-nyk-mia-2026-12-12 nba-min-phx-2026-12-12 nba-den-uta-2026-12-12 nba-atl-por-2026-12-12
+nhl: 35 eventos · 35 juegos con precio · ejemplo nhl-fla-mon-2026-12-05 Panthers 66% / Canadiens 35%
+  slugs: nhl-fla-mon-2026-12-05[live] nhl-det-bos-2026-12-05[live] nhl-cbj-nsh-2026-12-05 nhl-nj-pit-2026-12-05 nhl-wsh-cal-2026-12-05 nhl-wpg-las-2026-12-05 nhl-tb-ott-2026-12-05 nhl-col-nyr-2026-12-05 nhl-tor-car-2026-12-05 nhl-phi-min-2026-12-05 nhl-dal-van-2026-12-05 nhl-utah-lak-2026-12-05 nhl-sj-pit-2026-12-06 nhl-nsh-stl-2026-12-06 nhl-ott-mon-2026-12-06 nhl-edm-chi-2026-12-06 nhl-buf-sea-2026-12-06 nhl-wpg-ana-2026-12-06 nhl-col-nyi-2026-12-07 nhl-cbj-tb-2026-12-07 nhl-nj-nyr-2026-12-07 nhl-wsh-van-2026-12-07 nhl-bos-fla-2026-12-08 nhl-ana-ott-2026-12-08 nhl-las-mon-2026-12-08 nhl-nyr-car-2026-12-08 nhl-phi-wpg-2026-12-08 nhl-chi-pit-2026-12-08 nhl-col-stl-2026-12-08 nhl-nsh-cal-2026-12-08 nhl-edm-min-2026-12-08 nhl-sea-sj-2026-12-08 nhl-det-nj-2026-12-09 nhl-tor-dal-2026-12-09 nhl-sj-lak-2026-12-09
+mlb: 0 eventos · 0 juegos con precio
+  slugs: 
+epl: 42 mercados · 14 partidos con 1X2 · ejemplo Manchester United FC 100% / empate 0% / Coventry City FC 0%
+lal: 48 mercados · 15 partidos con 1X2 · ejemplo Villarreal CF 44% / empate 33% / Real Sociedad de Fútbol 24%
+bun: 33 mercados · 11 partidos con 1X2 · ejemplo Eintracht Frankfurt 46% / empate 31% / SV Werder Bremen 22%
+  sea: la etiqueta 101962 sí trae partidos
+sea: 45 mercados · 15 partidos con 1X2 · ejemplo Frosinone Calcio 93% / empate 5% / FC Internazionale Milano 2%
+fl1: 48 mercados · 16 partidos con 1X2 · ejemplo Lille OSC 0% / empate 100% / AJ Auxerre 0%
+  ucl: la etiqueta 100977 sí trae partidos
+ucl: 54 mercados · 18 partidos con 1X2 · ejemplo Villarreal CF 83% / empate 10% / Sabah FK 6%
