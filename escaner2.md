@@ -1,0 +1,9 @@
+Futbol: OddsPapi devolvio 67 partidos
+Futbol usable: 19 · descartados {"lejos":48,"empezado":0,"sinPin":0,"sinPrecio":0}
+Muestra nombres: Serie A: Genoa CFC vs Torino FC 0.424/0.3116/0.2644 | La Liga: CA Osasuna vs Elche CF 0.4808/0.2715/0.2477 | Premier League: Everton FC vs Fulham FC 0.4061/0.2811/0.3128 | Premier League: Newcastle United vs Sunderland AFC 0.5468/0.2569/0.1963 | Serie A: Lazio Rome vs Atalanta BC 0.4808/0.2413/0.2779 | Ligue 1: ESTAC Troyes vs Olympique Lyon 0.2567/0.2575/0.4858 | Bundesliga: Schalke 04 vs Borussia Dortmund 0.1768/0.2128/0.6104 | La Liga: Athletic Bilbao vs Real Madrid 0.1647/0.1941/0.6411 | Ligue 1: Stade Rennais FC vs Stade Brest 29 0.4715/0.2512/0.2773 | Premier League: Tottenham Hotspur vs Arsenal FC 0.232/0.2681/0.4999 | Bundesliga: SV 07 Elversberg vs VfB Stuttgart 0.2687/0.2155/0.5158 | Serie A: Juventus Turin vs Udinese Calcio 0.6722/0.2022/0.1257
+Campos de un partido: fixtureId,participant1Id,participant2Id,sportId,tournamentId,seasonId,statusId,hasOdds,startTime,trueStartTime,trueEndTime,updatedAt,bookmakerOdds
+Mercado NBA: {"id":"111","a":"111","b":"112","nombre":"Winner (incl. overtime)","orden":["112=2","111=1"]}
+NBA: OddsPapi devolvio 7 partidos
+NBA usable: 7 · descartados {"lejos":0,"empezado":0,"sinPin":0,"sinPrecio":0}
+Muestra NBA: Houston Rockets vs Phoenix Suns 0.7835/0.2165 | Utah Jazz vs Milwaukee Bucks 0.5779/0.4221 | Cleveland Cavaliers vs Orlando Magic 0.5418/0.4582 | New York Knicks vs Washington Wizards 0.8087/0.1913 | Minnesota Timberwolves vs LA Clippers 0.7255/0.2745 | Oklahoma City Thunder vs Los Angeles Lakers 0.4436/0.5564 | Denver Nuggets vs Sacramento Kings 0.8743/0.1257
+Llamadas este mes (este escaner): 14 de 80
