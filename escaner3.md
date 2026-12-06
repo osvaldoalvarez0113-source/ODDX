@@ -1,0 +1,7 @@
+NHL: OddsPapi devolvio 6 partidos
+NHL usable: 6 · descartados {"lejos":0,"empezado":0,"sinPin":0,"sinPrecio":0}
+Muestra: Pittsburgh Penguins (local) vs San Jose Sharks ml 0.5644/0.4356 sp -1.5 tot 6.5 | St. Louis Blues (local) vs Nashville Predators ml 0.5834/0.4166 sp -1.5 tot 6 | Montreal Canadiens (local) vs Ottawa Senators ml 0.54/0.46 sp -1.5 tot 6 | Chicago Blackhawks (local) vs Edmonton Oilers ml 0.343/0.657 sp 1.5 tot 6 | Anaheim Ducks (local) vs Winnipeg Jets ml 0.5568/0.4432 sp -1.5 tot 6.5 | Seattle Kraken (local) vs Buffalo Sabres ml 0.4148/0.5852 sp 1.5 tot 6.5
+NFL: OddsPapi devolvio 13 partidos
+NFL usable: 13 · descartados {"lejos":0,"empezado":0,"sinPin":0,"sinPrecio":0}
+Muestra: Atlanta Falcons (local) vs Detroit Lions ml 0.2808/0.7192 sp 6.5 tot 54 | Chicago Bears (local) vs Jacksonville Jaguars ml 0.6086/0.3914 sp -3 tot 43 | Cleveland Browns (local) vs Cincinnati Bengals ml 0.2466/0.7534 sp 7.5 tot 41 | New Orleans Saints (local) vs Green Bay Packers ml 0.2886/0.7114 sp 6 tot 43.5 | New York Giants (local) vs San Francisco 49ers ml 0.256/0.744 sp 7.5 tot 46.5 | Tampa Bay Buccaneers (local) vs Los Angeles Chargers ml 0.7068/0.2932 sp -6 tot 41.5
+Llamadas este mes (este escaner): 13 de 70
