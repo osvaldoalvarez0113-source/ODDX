@@ -6,7 +6,7 @@ nfl epa: entra false · peso 0.96
 afuera: nfelo 14 juegos · ClubElo 50 partidos · Tennis Abstract 571/569 jugadores
 nba: mezcla esperando (105 de 150 calificados)
 nhl: mezcla esperando (126 de 150 calificados)
-nfl: mezcla esperando (41 de 150 calificados)
+nfl: mezcla esperando (42 de 150 calificados)
 mlb: mezcla esperando (0 de 150 calificados)
 futbol: mezcla {"mercado":0.395,"polymarket":0.232,"modelo":0.159,"clubelo":0.213}
 tenis: mezcla esperando (101 de 150 calificados)
