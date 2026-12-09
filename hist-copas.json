@@ -1576,4 +1576,13 @@
 {"id":"401915805","sl":"uefa.europa.conf","d":1795723200000,"h":"Hajduk Split","a":"Sint-Truidense","gh":0,"ga":2},
 {"id":"401915738","sl":"uefa.europa.conf","d":1795723200000,"h":"Inter D'Escaldes","a":"F.C. København","gh":2,"ga":0},
 {"id":"401915804","sl":"uefa.europa.conf","d":1795723200000,"h":"KAA Gent","a":"Red Star Belgrade","gh":1,"ga":1},
-{"id":"401915801","sl":"uefa.europa.conf","d":1795723200000,"h":"SC Freiburg","a":"FC Twente","gh":2,"ga":1}]
+{"id":"401915801","sl":"uefa.europa.conf","d":1795723200000,"h":"SC Freiburg","a":"FC Twente","gh":2,"ga":1},
+{"id":"401915290","sl":"uefa.champions","d":1796751900000,"h":"Viking FK","a":"Feyenoord Rotterdam","gh":3,"ga":2},
+{"id":"401915372","sl":"uefa.champions","d":1796751900000,"h":"Villarreal","a":"Sabah FK","gh":4,"ga":2},
+{"id":"401915289","sl":"uefa.champions","d":1796760000000,"h":"AEK Athens","a":"Galatasaray","gh":3,"ga":3},
+{"id":"401915288","sl":"uefa.champions","d":1796760000000,"h":"AS Roma","a":"Sporting CP","gh":0,"ga":0},
+{"id":"401915286","sl":"uefa.champions","d":1796760000000,"h":"Aston Villa","a":"Paris Saint-Germain","gh":1,"ga":1},
+{"id":"401915285","sl":"uefa.champions","d":1796760000000,"h":"Barcelona","a":"Manchester City","gh":2,"ga":1},
+{"id":"401915284","sl":"uefa.champions","d":1796760000000,"h":"Bayern Munich","a":"Slavia Prague","gh":3,"ga":5},
+{"id":"401915371","sl":"uefa.champions","d":1796760000000,"h":"Manchester United","a":"RB Leipzig","gh":1,"ga":1},
+{"id":"401915287","sl":"uefa.champions","d":1796760000000,"h":"Napoli","a":"Club Brugge","gh":2,"ga":1}]
