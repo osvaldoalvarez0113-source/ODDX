@@ -4,8 +4,8 @@ nba viajes: {"pesos":{"altura":-0.056,"kmVisita":-0.853,"kmLocal":-0.888,"husoVi
 futbol descanso: {"peso":0,"partidos":3445,"pruebas":[{"ajuste":2024,"medido":2025,"peso":0,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.51,"perdidaSin":1.0018,"perdidaCon":1.0018},{"ajuste":2024,"medido":2026,"peso":0,"juegos":656,"aciertosSin":53.96,"aciertosCon":53.96,"perdidaSin":0.9797,"perdidaCon":0.9797},{"ajuste":2025,"medido":2024,"peso":0,"juegos":1038,"aciertosSin":51.16,"aciertosCon":51.16,"perdidaSin":0.9991,"perdidaCon":0.9991},{"ajuste":2025,"medido":2026,"peso":0,"juegos":656,"aciertosSin":53.96,"aciertosCon":53.96,"perdidaSin":0.9797,"perdidaCon":0.9797},{"ajuste":2026,"medido":2024,"peso":-0.02,"juegos":1038,"aciertosSin":51.16,"aciertosCon":50.87,"perdidaSin":0.9991,"perdidaCon":1.0008},{"ajuste":2026,"medido":2025,"peso":-0.02,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.8,"perdidaSin":1.0018,"perdidaCon":1.0033}],"entra":false}
 nfl epa: entra false · peso 0.99
 afuera: nfelo 15 juegos · ClubElo 50 partidos · Tennis Abstract 571/569 jugadores
-nba: mezcla esperando (105 de 150 calificados)
-nhl: mezcla esperando (127 de 150 calificados)
+nba: mezcla esperando (106 de 150 calificados)
+nhl: mezcla esperando (132 de 150 calificados)
 nfl: mezcla esperando (42 de 150 calificados)
 mlb: mezcla esperando (0 de 150 calificados)
 futbol: mezcla {"mercado":0.399,"polymarket":0.226,"modelo":0.146,"clubelo":0.229}
@@ -20,4 +20,4 @@ futbol: 55 partidos vistos · 11 guardados/refrescados antes de empezar · ESPN 
 tenis: con modelo de afuera 12
 tenis: 12 partidos vistos · 12 guardados/refrescados antes de empezar · ESPN 0
 avisos: tema privado sí · pendientes 0 · problemas del vigilante 0 · detective 0 grupos
-calificados ahora: 6 · ascensos: 0 · total guardados: 739
+calificados ahora: 1 · ascensos: 0 · total guardados: 739
