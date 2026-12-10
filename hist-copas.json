@@ -1585,4 +1585,13 @@
 {"id":"401915285","sl":"uefa.champions","d":1796760000000,"h":"Barcelona","a":"Manchester City","gh":2,"ga":1},
 {"id":"401915284","sl":"uefa.champions","d":1796760000000,"h":"Bayern Munich","a":"Slavia Prague","gh":3,"ga":5},
 {"id":"401915371","sl":"uefa.champions","d":1796760000000,"h":"Manchester United","a":"RB Leipzig","gh":1,"ga":1},
-{"id":"401915287","sl":"uefa.champions","d":1796760000000,"h":"Napoli","a":"Club Brugge","gh":2,"ga":1}]
+{"id":"401915287","sl":"uefa.champions","d":1796760000000,"h":"Napoli","a":"Club Brugge","gh":2,"ga":1},
+{"id":"401915283","sl":"uefa.champions","d":1796838300000,"h":"Real Betis","a":"Como","gh":0,"ga":0},
+{"id":"401915282","sl":"uefa.champions","d":1796838300000,"h":"Slovan Bratislava","a":"Shakhtar Donetsk","gh":0,"ga":3},
+{"id":"401915367","sl":"uefa.champions","d":1796846400000,"h":"Arsenal","a":"Real Madrid","gh":2,"ga":4},
+{"id":"401915368","sl":"uefa.champions","d":1796846400000,"h":"Borussia Dortmund","a":"Internazionale","gh":2,"ga":1},
+{"id":"401915281","sl":"uefa.champions","d":1796846400000,"h":"LASK Linz","a":"Fenerbahce","gh":2,"ga":2},
+{"id":"401915370","sl":"uefa.champions","d":1796846400000,"h":"Lens","a":"Bodo/Glimt","gh":4,"ga":0},
+{"id":"401915369","sl":"uefa.champions","d":1796846400000,"h":"Liverpool","a":"FC Porto","gh":1,"ga":2},
+{"id":"401915366","sl":"uefa.champions","d":1796846400000,"h":"PSV Eindhoven","a":"Atlético Madrid","gh":1,"ga":1},
+{"id":"401915365","sl":"uefa.champions","d":1796846400000,"h":"VfB Stuttgart","a":"Lille","gh":0,"ga":1}]
