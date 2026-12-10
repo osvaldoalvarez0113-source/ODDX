@@ -15,9 +15,9 @@ nhl: 18 partidos vistos · 11 guardados/refrescados antes de empezar · ESPN 0
 nfl: con modelo de afuera 15
 nfl: 15 partidos vistos · 15 guardados/refrescados antes de empezar · ESPN 15
 mlb: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
-futbol: con modelo de afuera 23
-futbol: 50 partidos vistos · 36 guardados/refrescados antes de empezar · ESPN 0
+futbol: con modelo de afuera 26
+futbol: 50 partidos vistos · 39 guardados/refrescados antes de empezar · ESPN 0
 tenis: con modelo de afuera 12
 tenis: 12 partidos vistos · 8 guardados/refrescados antes de empezar · ESPN 0
 avisos: tema privado sí · pendientes 1 · problemas del vigilante 1 · detective 0 grupos
-calificados ahora: 0 · ascensos: 0 · total guardados: 812
+calificados ahora: 0 · ascensos: 0 · total guardados: 815
