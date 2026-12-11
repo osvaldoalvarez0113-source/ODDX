@@ -1,12 +1,12 @@
-archivo: nba 3001 · eng.1 900 · esp.1 912 · ita.1 900 · ger.1 720 · fra.1 728 · uefa.champions 486 · uefa.europa 486 · uefa.europa.conf 396 · eng.fa 306 · eng.league_cup 270 · esp.copa_del_rey 367 · ita.coppa_italia 119 · ger.dfb_pokal 182 · fra.coupe_de_france 263 · pedidos 75
+archivo: nba 3002 · eng.1 900 · esp.1 912 · ita.1 900 · ger.1 720 · fra.1 728 · uefa.champions 486 · uefa.europa 486 · uefa.europa.conf 396 · eng.fa 306 · eng.league_cup 270 · esp.copa_del_rey 367 · ita.coppa_italia 119 · ger.dfb_pokal 182 · fra.coupe_de_france 263 · pedidos 75
 nba bajas: 74 jugadores «Out»
-nba viajes: {"pesos":{"altura":-0.052,"kmVisita":-0.79,"kmLocal":-0.903,"husoVisita":1.34,"descanso":0.366,"tres4":0.479},"pruebas":[{"ajuste":2024,"medido":2025,"juegos":1322,"aciertosSin":67.78,"aciertosCon":68.68,"perdidaSin":0.6,"perdidaCon":0.5998},{"ajuste":2024,"medido":2026,"juegos":351,"aciertosSin":62.96,"aciertosCon":63.53,"perdidaSin":0.6329,"perdidaCon":0.6316},{"ajuste":2025,"medido":2024,"juegos":920,"aciertosSin":66.85,"aciertosCon":66.3,"perdidaSin":0.6069,"perdidaCon":0.6048},{"ajuste":2025,"medido":2026,"juegos":351,"aciertosSin":62.96,"aciertosCon":64.39,"perdidaSin":0.6329,"perdidaCon":0.6287},{"ajuste":2026,"medido":2024,"juegos":920,"aciertosSin":66.85,"aciertosCon":65.98,"perdidaSin":0.6069,"perdidaCon":0.6038},{"ajuste":2026,"medido":2025,"juegos":1322,"aciertosSin":67.78,"aciertosCon":68.53,"perdidaSin":0.6,"perdidaCon":0.5986}],"entra":true}
+nba viajes: {"pesos":{"altura":-0.068,"kmVisita":-0.801,"kmLocal":-0.865,"husoVisita":1.351,"descanso":0.344,"tres4":0.492},"pruebas":[{"ajuste":2024,"medido":2025,"juegos":1322,"aciertosSin":67.78,"aciertosCon":68.68,"perdidaSin":0.6,"perdidaCon":0.5998},{"ajuste":2024,"medido":2026,"juegos":352,"aciertosSin":62.78,"aciertosCon":63.35,"perdidaSin":0.6332,"perdidaCon":0.6326},{"ajuste":2025,"medido":2024,"juegos":920,"aciertosSin":66.85,"aciertosCon":66.3,"perdidaSin":0.6069,"perdidaCon":0.6048},{"ajuste":2025,"medido":2026,"juegos":352,"aciertosSin":62.78,"aciertosCon":64.2,"perdidaSin":0.6332,"perdidaCon":0.6295},{"ajuste":2026,"medido":2024,"juegos":920,"aciertosSin":66.85,"aciertosCon":66.2,"perdidaSin":0.6069,"perdidaCon":0.6042},{"ajuste":2026,"medido":2025,"juegos":1322,"aciertosSin":67.78,"aciertosCon":68.23,"perdidaSin":0.6,"perdidaCon":0.5984}],"entra":true}
 futbol descanso: {"peso":0,"partidos":3446,"pruebas":[{"ajuste":2024,"medido":2025,"peso":0,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.51,"perdidaSin":1.0018,"perdidaCon":1.0018},{"ajuste":2024,"medido":2026,"peso":0,"juegos":657,"aciertosSin":53.88,"aciertosCon":53.88,"perdidaSin":0.98,"perdidaCon":0.98},{"ajuste":2025,"medido":2024,"peso":0,"juegos":1038,"aciertosSin":51.16,"aciertosCon":51.16,"perdidaSin":0.9991,"perdidaCon":0.9991},{"ajuste":2025,"medido":2026,"peso":0,"juegos":657,"aciertosSin":53.88,"aciertosCon":53.88,"perdidaSin":0.98,"perdidaCon":0.98},{"ajuste":2026,"medido":2024,"peso":-0.02,"juegos":1038,"aciertosSin":51.16,"aciertosCon":50.87,"perdidaSin":0.9991,"perdidaCon":1.0008},{"ajuste":2026,"medido":2025,"peso":-0.02,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.8,"perdidaSin":1.0018,"perdidaCon":1.0033}],"entra":false}
 nfl epa: entra false · peso 0.99
 afuera: nfelo 15 juegos · ClubElo 50 partidos · Tennis Abstract 571/569 jugadores
 nba: mezcla esperando (115 de 150 calificados)
 nhl: mezcla esperando (148 de 150 calificados)
-nfl: mezcla esperando (42 de 150 calificados)
+nfl: mezcla esperando (43 de 150 calificados)
 mlb: mezcla esperando (0 de 150 calificados)
 futbol: mezcla {"mercado":0.427,"polymarket":0.228,"modelo":0.14,"clubelo":0.205}
 tenis: mezcla esperando (109 de 150 calificados)
@@ -15,9 +15,9 @@ nhl: 28 partidos vistos · 4 guardados/refrescados antes de empezar · ESPN 0
 nfl: con modelo de afuera 15
 nfl: 15 partidos vistos · 14 guardados/refrescados antes de empezar · ESPN 14
 mlb: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
-futbol: con modelo de afuera 19
-futbol: 61 partidos vistos · 16 guardados/refrescados antes de empezar · ESPN 0
+futbol: con modelo de afuera 20
+futbol: 61 partidos vistos · 19 guardados/refrescados antes de empezar · ESPN 0
 tenis: con modelo de afuera 12
 tenis: 12 partidos vistos · 4 guardados/refrescados antes de empezar · ESPN 0
 avisos: tema privado sí · pendientes 1 · problemas del vigilante 1 · detective 0 grupos
-calificados ahora: 1 · ascensos: 0 · total guardados: 832
+calificados ahora: 3 · ascensos: 0 · total guardados: 835
