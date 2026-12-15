@@ -1,14 +1,16 @@
 name: Pinnacle NHL y NFL
+run-name: "Pinnacle NHL y NFL [${{ inputs.solo || 'auto' }}]"   # la liga cuenta por este nombre que deportes ya corrieron hoy
 
 # Guarda pinnacle-nhl.json y pinnacle-nfl.json (precio justo de Pinnacle sin margen: ganador, handicap y total principal).
-# Gasta pocas llamadas de OddsPapi: una corrida al dia, NHL los dias con juego y NFL solo jueves, domingo y lunes (tope propio de 70 al mes; el plan da 250 en total).
-# SIN horario propio (desde el 15-dic-2026): GitHub lo atrasaba hasta 18 h. Lo dispara la liga (liga.yml, cada 30 min por cron-job.org)
-# una vez al dia a las 4:30 pm de Chicago, o 2 h antes del primer juego si es mas temprano (scripts/disparo-pinnacle.js).
+# Gasta pocas llamadas de OddsPapi (tope propio de 70 al mes; el plan da 250 en total): NHL los dias con juego, NFL jueves, sabado,
+# domingo, lunes y Navidad si hay juego. SIN horario propio (desde el 15-dic-2026): GitHub lo atrasaba hasta 18 h. Lo dispara la liga
+# (liga.yml, cada 30 min por cron-job.org) a las 4:30 pm de Chicago, o 2 h antes del primer juego si es de tarde; esos dias, una 2.a
+# corrida solo de NHL a las 4:30 pm si quedan juegos de noche y alcanza el tope. Reglas en scripts/disparo-pinnacle.js.
 on:
   workflow_dispatch:
     inputs:
       solo:
-        description: "Deportes (nhl, nfl o nhl,nfl). Vacio = NHL, y NFL si hoy es jueves, domingo o lunes."
+        description: "Deportes (nhl, nfl o nhl,nfl). Vacio = NHL, y NFL si hoy es jueves, sabado, domingo o lunes."
         required: false
         default: ""
 
@@ -40,7 +42,7 @@ jobs:
           DOW=$(date -u +%u)   # 1=lunes ... 7=domingo
           SOLO="nhl"
           # NFL: solo jueves, domingo y lunes (la ventana de la NFL es de 150 h, una corrida cubre la semana). El plan de OddsPapi es de 250 llamadas al mes para TODOS los escaneres.
-          if [ "$DOW" = "7" ] || [ "$DOW" = "4" ] || [ "$DOW" = "1" ]; then SOLO="nhl,nfl"; fi
+          if [ "$DOW" = "7" ] || [ "$DOW" = "4" ] || [ "$DOW" = "6" ] || [ "$DOW" = "1" ]; then SOLO="nhl,nfl"; fi
           case "$PEDIDO" in nhl|nfl|nhl,nfl|nfl,nhl) SOLO="$PEDIDO";; esac
           echo "SOLO=$SOLO" >> "$GITHUB_ENV"
           echo "Deportes de esta corrida: $SOLO"

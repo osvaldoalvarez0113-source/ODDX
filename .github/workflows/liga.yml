@@ -18,7 +18,7 @@ on:
 
 permissions:
   contents: write
-  actions: write   # para disparar Pinnacle NHL/NFL (valor-nhl-nfl.yml) una vez al dia
+  actions: write   # para disparar los escaneres de Pinnacle (valor-nhl-nfl.yml y valor-futbol-nba.yml)
 
 concurrency:
   group: liga
@@ -49,18 +49,22 @@ jobs:
           git config user.name "liga-ova" && git config user.email "liga-ova@users.noreply.github.com"
           git add -A && git commit -q -m "liga $(date -u +%FT%TZ)" || exit 0
           for i in 1 2 3 4; do git push -q "$URL" HEAD:liga && exit 0; sleep 5; git pull -q --rebase "$URL" liga || true; done; exit 1
-      - name: Disparar Pinnacle NHL/NFL (una vez al dia)
-        # GitHub atrasaba los horarios propios de valor-nhl-nfl.yml hasta 18 h. La liga corre a su hora (cron-job.org),
-        # asi que ella lo dispara: 4:30 pm de Chicago, o 2 h antes del primer juego si es mas temprano. Reglas en scripts/disparo-pinnacle.js.
+      - name: Disparar los escaneres de Pinnacle (NHL/NFL y futbol/NBA)
+        # GitHub atrasaba sus horarios propios hasta 18 h. La liga corre a su hora (cron-job.org), asi que ella los dispara:
+        # NHL/NBA 4:30 pm de Chicago (o 2 h antes si juegan de tarde), NFL jueves/sabado/domingo/lunes/Navidad, futbol 2 h antes
+        # del primer partido. Antes pregunta que corrio hoy (por el nombre de cada corrida). Reglas en scripts/disparo-pinnacle.js.
         if: always()
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          node scripts/disparo-pinnacle.js /tmp/liga/liga-registro.json
-          . <(grep -E '^(disparar|solo|desde)=' "$GITHUB_OUTPUT" | tail -3)
-          [ "$disparar" = "si" ] || exit 0
-          YA=$(gh api -X GET "repos/${{ github.repository }}/actions/workflows/valor-nhl-nfl.yml/runs" -f created=">=$desde" -f per_page=5 --jq '.total_count')
-          if [ "${YA:-1}" != "0" ]; then echo "Pinnacle NHL/NFL ya corrio hoy ($YA desde $desde): no se gasta otra llamada"; exit 0; fi
-          gh api -X POST "repos/${{ github.repository }}/actions/workflows/valor-nhl-nfl.yml/dispatches" -f ref=main -f "inputs[solo]=$solo"
-          echo "Disparado Pinnacle NHL/NFL: $solo"
+          DESDE=$(node scripts/disparo-pinnacle.js desde)
+          for W in valor-nhl-nfl valor-futbol-nba; do
+            gh api -X GET "repos/${{ github.repository }}/actions/workflows/$W.yml/runs" -f created=">=$DESDE" -f per_page=50 --jq '[.workflow_runs[].display_title]' > "/tmp/hechas-$W.json"
+          done
+          node scripts/disparo-pinnacle.js /tmp/liga/liga-registro.json /tmp/hechas-valor-nhl-nfl.json /tmp/hechas-valor-futbol-nba.json > /tmp/disparos.txt
+          while read -r WF SOLO; do
+            [ -n "$WF" ] || continue
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/$WF/dispatches" -f ref=main -f "inputs[solo]=$SOLO"
+            echo "Disparado $WF: $SOLO"
+          done < /tmp/disparos.txt

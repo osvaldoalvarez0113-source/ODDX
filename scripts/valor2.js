@@ -14,6 +14,8 @@ const CHAMPIONS={id:'7',nombre:'Champions League'};
 /* la Champions va en su propia llamada y solo la vispera y los dias de jornada (lunes a miercoles, UTC), para no gastar las otras semanas */
 function diaChampions(d){ const n=d.getUTCDay(); return n>=1&&n<=3; }
 const NBA_ID='132';
+/* SOLO (lo pone la liga al disparar): futbol, champions, nba. Sin SOLO = todo, con la Champions de lunes a miercoles (UTC). */
+const SOLO=/^[a-z,]+$/.test(ENV.SOLO||'')?ENV.SOLO.split(','):null; const quiere=d=>!SOLO||SOLO.includes(d);
 const CDIR='.cache', CF=CDIR+'/valor2.json';
 const out=[]; const P=(...a)=>{ const s=a.join(' '); out.push(s); console.log(s); };
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -86,9 +88,11 @@ async function mercadoNba(){
   const ahora=Date.now(); let salio=0;
   try{
     /* ---- futbol ---- */
+   if(!quiere('futbol')) P('Futbol: omitido en esta corrida');
+   else{
     await nombres(10);
     const fx=await pinnacle(Object.keys(LIGAS));
-    if(diaChampions(new Date())){
+    if(SOLO?quiere('champions'):diaChampions(new Date())){
       LIGAS[CHAMPIONS.id]=CHAMPIONS.nombre;
       const cl=await pinnacle([CHAMPIONS.id]);
       P('Champions: OddsPapi devolvio '+cl.length+' partidos');
@@ -113,10 +117,12 @@ async function mercadoNba(){
     P('Muestra nombres: '+fut.slice(0,12).map(x=>x.liga+': '+x.n.join(' vs ')+' '+x.r.join('/')).join(' | '));
     if(fx[0]) P('Campos de un partido: '+Object.keys(fx[0]).join(','));
     /* si OddsPapi no devolvio nada (cuota agotada, tope mensual o error) NO se pisa el archivo bueno con uno vacio: la app prefiere precios de hace unas horas a ninguno */
-    if(fx.length) { fs.writeFileSync('pinnacle-futbol.json',JSON.stringify({generado:new Date().toISOString(),ventanaH:HORAS_F,juegos:fut})); salio++; }
+    if(fx.length) { fs.writeFileSync('pinnacle-futbol.json',JSON.stringify({generado:new Date().toISOString(),ventanaH:HORAS_F,uso:{mes:mes,n:cache.uso[mes]||0,max:MAX_MES},juegos:fut})); salio++; }
     else P('Futbol: OddsPapi no devolvio partidos -> se conserva pinnacle-futbol.json anterior');
+   }
     /* ---- NBA ---- */
-    try{
+    if(!quiere('nba')) P('NBA: omitido en esta corrida');
+    else try{
       await nombres(11);
       const mk=await mercadoNba(); P('Mercado NBA: '+JSON.stringify(mk));
       const nx=await pinnacle([NBA_ID]);
@@ -131,7 +137,7 @@ async function mercadoNba(){
       });
       P('NBA usable: '+nba.length+' · descartados '+JSON.stringify(rz));
       P('Muestra NBA: '+nba.slice(0,8).map(x=>x.n.join(' vs ')+' '+x.ml.join('/')).join(' | '));
-      if(nx.length) { fs.writeFileSync('pinnacle-nba.json',JSON.stringify({generado:new Date().toISOString(),ventanaH:HORAS_N,juegos:nba})); salio++; }
+      if(nx.length) { fs.writeFileSync('pinnacle-nba.json',JSON.stringify({generado:new Date().toISOString(),ventanaH:HORAS_N,uso:{mes:mes,n:cache.uso[mes]||0,max:MAX_MES},juegos:nba})); salio++; }
       else P('NBA: OddsPapi no devolvio partidos -> se conserva pinnacle-nba.json anterior');
     }catch(e){ P('NBA ERROR: '+String(e.message).replace(KEY,'***')); }
   }catch(e){ P('ERROR: '+String(e.message).replace(KEY,'***')); process.exitCode=1; }

@@ -101,7 +101,7 @@ const nm = (f, i) => f['participant' + i + 'Name'] || (cache.nom && cache.nom[f[
       juegos.sort((p, q) => Date.parse(p.t) - Date.parse(q.t));
       P(dep.toUpperCase() + ' usable: ' + juegos.length + ' · descartados ' + JSON.stringify(rz));
       P('Muestra: ' + juegos.slice(0, 6).map(x => x.n.join(' (local) vs ') + ' ml ' + x.ml.join('/') + (x.sp ? ' sp ' + x.sp.l : '') + (x.tot ? ' tot ' + x.tot.l : '')).join(' | '));
-      if (juegos.length) { fs.writeFileSync('pinnacle-' + dep + '.json', JSON.stringify({ generado: new Date().toISOString(), ventanaH: DEP[dep].horas, juegos })); salio++; }
+      if (juegos.length) { fs.writeFileSync('pinnacle-' + dep + '.json', JSON.stringify({ generado: new Date().toISOString(), ventanaH: DEP[dep].horas, uso: { mes: mes, n: cache.uso[mes] || 0, max: MAX_MES }, juegos })); salio++; }
       else P('Sin juegos: se deja el archivo anterior (si lo hay).');
     } catch (e) { P(dep.toUpperCase() + ' ERROR: ' + String(e.message).replace(KEY, '***')); }
   }

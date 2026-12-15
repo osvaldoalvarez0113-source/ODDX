@@ -1,10 +1,17 @@
 name: Pinnacle futbol y NBA
+run-name: "Pinnacle futbol y NBA [${{ inputs.solo || 'auto' }}]"   # la liga cuenta por este nombre que deportes ya corrieron hoy
 
-# Dos corridas al dia (hora UTC). Guarda pinnacle-futbol.json y pinnacle-nba.json (precio justo de Pinnacle sin margen).
+# Guarda pinnacle-futbol.json y pinnacle-nba.json (precio justo de Pinnacle sin margen). Tope propio de 80 llamadas al mes.
+# SIN horario propio (desde el 15-dic-2026): GitHub lo atrasaba hasta 18 h. Lo dispara la liga (liga.yml, cada 30 min por cron-job.org):
+# futbol 2 h antes del primer partido del dia de las 5 ligas o la Champions; NBA a las 4:30 pm de Chicago (o 2 h antes si juega de tarde).
+# Reglas en scripts/disparo-pinnacle.js.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "10 22 * * *"
+    inputs:
+      solo:
+        description: "Deportes (futbol, champions, nba, separados por coma). Vacio = todo (Champions de lunes a miercoles)."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -30,6 +37,7 @@ jobs:
       - name: Traer precios de Pinnacle
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          SOLO: ${{ inputs.solo }}
         run: node scripts/valor2.js
       - name: Guardar los datos en la app
         if: always()
