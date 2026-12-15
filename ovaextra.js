@@ -282,8 +282,8 @@ function resumen(ls, ahora){
   });
   (jparse(ls.getItem(REG_KEYS.fut))||[]).forEach(function(p){
     if(!p) return;
-    var res=p.estado==='ganado'?'G':(p.estado==='perdido'?'P':null), u=null;
-    if(res==='G'){ var b=decB(p.cuota); u=b==null?null:b; } else if(res==='P') u=-1;
+    var res=p.estado==='ganado'?'G':(p.estado==='perdido'?'P':(p.estado==='push'?'E':null)), u=null;
+    if(res==='G'){ var b=decB(p.cuota); u=b==null?null:b; } else if(res==='P') u=p.cuota==='sin precio'?null:-1; else if(res==='E') u=0;
     cuenta('fut',res,u);
     if(!res) out.pend.push({app:'fut',juego:(p.local||'')+' vs '+(p.visita||''),sel:p.seleccion||'',cuota:p.cuota!=null?String(p.cuota):'',cuando:p.fecha||''});
   });

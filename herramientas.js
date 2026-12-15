@@ -102,8 +102,8 @@ function normalizar(leerClave){
       cuota:p.am!=null?(p.plat==='kalshi'?p.am+'¢':String(p.am)):'',mio:p.org==='mio'});
   });
   J('ova_futbol_registro_v1').forEach(function(p){
-    if(!p) return; var res=p.estado==='ganado'?'G':(p.estado==='perdido'?'P':null), u=null;
-    if(res==='G'){ u=decAm(p.cuota); } else if(res==='P') u=-1;
+    if(!p) return; var res=p.estado==='ganado'?'G':(p.estado==='perdido'?'P':(p.estado==='push'?'E':null)), u=null;
+    if(res==='G'){ u=decAm(p.cuota); } else if(res==='P') u=p.cuota==='sin precio'?null:-1; else if(res==='E') u=0;
     out.push({app:'fut',t:fechaDe(p.fecha)||p.ts||tsDeId(p.id)||0,res:res,u:u,clv:clvDe(p.cuota,p.cierre),
       juego:(p.local||'')+' vs '+(p.visita||''),sel:p.seleccion||'',cuota:p.cuota!=null?String(p.cuota):'',mio:false});
   });

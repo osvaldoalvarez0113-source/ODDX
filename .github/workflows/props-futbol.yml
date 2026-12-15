@@ -1,0 +1,41 @@
+name: Jugadores de fútbol (precios)
+
+# Precios de jugador (anota y tiros a puerta) de las 5 ligas grandes, de The Odds API (plan gratis: 500 créditos al mes).
+# Cada partido se lee una sola vez (2 créditos). Necesita el secreto ODDS_API_KEY; sin él no hace nada. Deja props-futbol.json en la rama «datos».
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 10 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lesiones   # el mismo grupo que Lesionados: los dos escriben la rama «datos» y así no se pisan
+  cancel-in-progress: false
+
+jobs:
+  props:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Leer los precios
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          git fetch -q --depth 1 origin datos && git show FETCH_HEAD:props-futbol.json > anterior.json 2>/dev/null || rm -f anterior.json
+          node scripts/props_futbol.js
+      - name: Guardar en la rama datos
+        run: |
+          ls salida/*.json >/dev/null 2>&1 || { echo "Nada que guardar"; exit 0; }
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          mkdir -p /tmp/datos && cd /tmp/datos && git init -q -b datos
+          git fetch -q --depth 1 "$URL" datos && git checkout -q FETCH_HEAD -- .
+          cp "$GITHUB_WORKSPACE"/salida/*.json .
+          git config user.name "props-ova" && git config user.email "props-ova@users.noreply.github.com"
+          git add -A && git commit -q -m "props futbol $(date -u +%FT%TZ)" || exit 0
+          git push -q -f "$URL" datos

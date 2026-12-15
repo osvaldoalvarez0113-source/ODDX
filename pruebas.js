@@ -10,7 +10,7 @@ function sec(t){console.log('\n== '+t);}
 const rd=f=>fs.readFileSync(D+f,'utf8');
 function scriptsInline(f){const h=rd(f),out=[],re=/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;let m;while((m=re.exec(h)))out.push(m[1]);return out;}
 const APPS=['hub.html','panel.html','index.html','futbol.html','nba.html','nhl.html','nfl.html'];
-const JS=['veredicto4.js','ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js','masprobable.js','scripts/jugadas.js'].filter(f=>fs.existsSync(D+f));
+const JS=['veredicto4.js','ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','jugfutbol.js','scripts/props_futbol.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js','masprobable.js','scripts/jugadas.js'].filter(f=>fs.existsSync(D+f));
 
 /* ---------------- 1. sintaxis ---------------- */
 sec('Sintaxis');
@@ -2494,6 +2494,40 @@ sec('Liga de modelos');
   ok('paso a paso: las 5 páginas cargan pasoapaso.js y el service worker lo guarda',['futbol.html','nba.html','nhl.html','nfl.html','tenis.html'].every(f=>/<script src="pasoapaso\.js"><\/script>/.test(rd3(f)))&&/'pasoapaso\.js'/.test(rd3('sw.js')));
 }
 /* ---------------- 📋 Lo más probable (scripts/jugadas.js + masprobable.js + liga) ---------------- */
+sec('Jugadores de fútbol (jugfutbol.js y props_futbol.js)');
+(()=>{
+ const J=require(D+'jugfutbol.js'), R=require(D+'scripts/props_futbol.js');
+ const st=(g,a,s)=>[{name:'totalGoals',value:g},{name:'goalAssists',value:a},{name:'shotsOnTarget',value:s}];
+ const jug=(id,n,tit,g,a,s,sub)=>({athlete:{id:id,displayName:n},position:{abbreviation:id==='1'?'G':'F'},starter:tit,subbedIn:!!sub,stats:st(g,a,s)});
+ const rel=k=>Array.from({length:10},(_,i)=>jug(k+i,'Relleno '+k+i,true,0,0,0));
+ const sum=(x,fin)=>({header:{competitions:[{status:{type:{completed:fin!==false}}}]},rosters:[{homeAway:'home',team:{id:'9',displayName:'City'},roster:rel('h').concat([x,jug('1','Portero Uno',false,0,0,0)])},{homeAway:'away',team:{id:'8',displayName:'Roma'},roster:rel('a').concat([jug('77','Otro Mas',true,0,0,1)])}]});
+ const E=J.leerResumen(sum(jug('5','Erling Haaland',true,2,0,3)));
+ ok('lee goles, asistencias y tiros a puerta de la alineación de ESPN',E[0].nombre==='City'&&E[0].jug.length===12&&JSON.stringify([E[0].jug[10].g,E[0].jug[10].a,E[0].jug[10].sog])==='[2,0,3]');
+ ok('el suplente que no entró no cuenta como partido jugado',E[0].jug[11].jugo===false&&J.leerResumen({})===null);
+ const part=[[true,1,0,2],[true,0,1,1],[false,0,0,0],[true,2,0,4],[true,0,0,1],[true,1,0,1]].map(x=>J.leerResumen(sum(jug('5','Erling Haaland',x[0],x[1],x[2],x[3])))[0].jug), acc=J.acumular(part);
+ ok('«lo hizo en X de Y» cuenta solo los partidos que jugó',acc['5'].log.length===5&&acc['5'].eq===6&&JSON.stringify(J.tasa(acc['5'].log,'sog'))==='{"h":5,"n":5}'&&J.tasa(acc['5'].log,'sog2').h===2&&J.tasa(acc['5'].log,'gol').h===3&&J.tasa(acc['5'].log,'ga').h===4);
+ ok('los más peligrosos: sin porteros y primero el que más produce',J.principales(acc,{},3)[0]==='5'&&J.principales(acc,{},30).indexOf('1')<0);
+ ok('un dato que ESPN no trae queda vacío, no en cero',J.tasa([{g:1,a:null,sog:null}],'sog')===null&&J.tasa([{g:1,a:null,sog:null}],'ga')===null);
+ ok('nombres: acentos y nombre corto sí; otro con el mismo apellido no',J.mismoJug('Martin Odegaard','Martin Ødegaard')===3&&J.mismoJug('Vinicius Junior','Vinícius Júnior')===3&&J.mismoJug('Kylian Mbappe','Kylian Mbappé Lottin')===2&&J.mismoJug('Bruno Fernandes','Mateus Fernandes')===0);
+ const b=(k,m)=>({key:k,markets:m}), oc=(n,d,p,pt)=>({name:n,description:d,price:p,point:pt});
+ const L=R.leerJuego({bookmakers:[b('dk',[{key:'player_goal_scorer_anytime',outcomes:[oc('Yes','Erling Haaland',-110)]},{key:'player_shots_on_target',outcomes:[oc('Over','Erling Haaland',-150,1.5),oc('Under','Erling Haaland',120,1.5),oc('Over','Erling Haaland',-500,.5)]}]),b('fd',[{key:'player_goal_scorer_anytime',outcomes:[oc('Yes','Erling Haaland',100)]}])]});
+ const q=L['Erling Haaland'];
+ ok('robot: «anota» es el precio del medio y avisa que el margen va adentro',Math.abs(q.gol.p-.512)<.002&&q.gol.justo===false&&q.gol.n===2);
+ ok('robot: con Más y Menos quita el margen',q.sog2.justo===true&&Math.abs(q.sog2.p-.6/(.6+100/220))<.001&&q.sog.justo===false);
+ const ah=1e12,ev=(id,h)=>({id:id,ts:ah+h*36e5});
+ ok('robot: no vuelve a gastar en un partido ya leído, ni en los empezados o lejanos',R.elegir([ev('a',2),ev('b',1),ev('c',-1),ev('d',40),ev('e',3)],[{id:'e'}],ah).map(x=>x.id).join()==='b,a');
+ const juego={id:'x',lg:'eng.1',ts:ah+36e5,local:'City',visita:'Roma',j:L}, eq=(x,y)=>x===y, pp={local:'City',visita:'Roma',ts:ah+36e5};
+ ok('cruza el precio con su partido y no usa un archivo viejo',J.buscarJuego({act:ah,juegos:[juego]},pp,'eng.1',eq,ah)===juego&&J.buscarJuego({act:ah-40*36e5,juegos:[juego]},pp,'eng.1',eq,ah)===null&&J.buscarJuego({act:ah,juegos:[juego]},pp,'esp.1',eq,ah)===null);
+ const pr=J.cruzarPrecios(juego,acc), top=J.jugadas(['5'],acc,pr);
+ ok('las jugadas: con precio respeta el tope de 72% y una sola por jugador',pr['5'].gol.p===q.gol.p&&top.length===1&&top[0].k==='sog2'&&top[0].p<=J.TOPE);
+ ok('sin precio salen del historial y no inventan un %',J.jugadas(['5'],acc,{})[0].p===null&&J.jugadas(['5'],acc,{})[0].k==='sog');
+ const pk=k=>({ath:'5',st:k});
+ ok('cierra el pick: ganado, perdido, devuelto si no jugó y nada si no ha terminado',J.resolverUno(pk('sog2'),sum(jug('5','E H',true,0,0,2)))==='ganado'&&J.resolverUno(pk('gol'),sum(jug('5','E H',true,0,0,2)))==='perdido'&&J.resolverUno(pk('gol'),sum(jug('5','E H',false,0,0,0)))==='push'&&J.resolverUno(pk('gol'),sum(jug('5','E H',true,1,0,1),false))===null);
+ const fu=rd('futbol.html'), wf=rd('.github/workflows/props-futbol.yml');
+ ok('futbol.html: pestaña Jugadores al tocarla y los PROP no pasan por el resolver de equipos',fu.indexOf('<script src="jugfutbol.js"></script>')>0&&/data-t="jug">Jugadores</.test(fu)&&/p\.mercado!=="PROP"/.test(fu)&&rd('sw.js').indexOf("'jugfutbol.js'")>0);
+ ok('la clave vive solo en el secreto: ni en la app ni en el registro del robot',!/apiKey|ODDS_API_KEY/.test(rd('jugfutbol.js'))&&/secrets\.ODDS_API_KEY/.test(wf)&&!/console\.log\([^)]*(key|apiKey)\b/.test(rd('scripts/props_futbol.js')));
+})();
+
 sec('Lo más probable');
 {
  const J=require(D+'scripts/jugadas.js'), LG=require(D+'scripts/liga.js'), MP=require(D+'masprobable.js'), LC=require(D+'liga.js'), H=3600e3, t0=Date.parse('2026-12-02T12:00:00Z');

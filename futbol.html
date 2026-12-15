@@ -2332,7 +2332,7 @@ function resumenVeredictoF(p, base, id){
 }
 function pintarGameBody(bodyEl, p, eL, eV){
   var base = bloqueBase(eL, eV, p.local, p.visita);
-  var id = 'g'+Math.random().toString(36).slice(2);
+  var id = 'g'+Math.random().toString(36).slice(2), ligaJ = LIGA_ACTUAL;
   var estadoParams = PARAMS.calibrado ? 'calibrados con datos reales' : 'valores de arranque, aún sin calibrar (ve a Backtest)';
   /* texto de «Cómo se lee»: el modelo de las 5 ligas grandes está medido; el básico (Champions, Europa, Conference o si faltan datos) no */
   var comoCalc = (base.r.dc && DCFIT && DCFIT.copa) ?
@@ -2353,6 +2353,7 @@ function pintarGameBody(bodyEl, p, eL, eV){
       '<button class="tb on" data-t="ver">Veredicto</button>' +
       '<button class="tb" data-t="paso">Paso a paso</button>' +
       '<button class="tb" data-t="for">Forma</button>' +
+      (window.OVAJugFutbol && ESPN_SLUG[LIGA_ACTUAL] ? '<button class="tb" data-t="jug">Jugadores</button>' : '') +
     '</div>' +
     '<div class="pane on" id="'+id+'ver">' + base.veredictoHtml + (function(){ var h = resumenVeredictoF(p, base, id); return h + (h.indexOf('rv v4')>=0 ? '' : formaF(p, base)); })() +
       '<details class="comoLee"><summary>¿Cómo se lee y qué tan confiable es?</summary><div class="nota">'+
@@ -2362,6 +2363,7 @@ function pintarGameBody(bodyEl, p, eL, eV){
         comoCalc+'</div></details>' +
     '</div>' +
     '<div class="pane" id="'+id+'paso"><div class="nota">Toca la pestaña para armarlo.</div></div>' +
+    '<div class="pane" id="'+id+'jug"></div>' +
     '<div class="pane" id="'+id+'for">' +
       '<h3>Forma reciente</h3>' +
       '<div class="fcard"><div class="ft" id="'+id+'ftL"></div><div class="forma" id="'+id+'formaL"></div><div id="'+id+'cvL"></div></div>' +
@@ -2379,7 +2381,8 @@ function pintarGameBody(bodyEl, p, eL, eV){
       btn.classList.add('on');
       bodyEl.querySelectorAll('.pane').forEach(function(pn){ pn.classList.remove('on'); });
       document.getElementById(id+btn.dataset.t).classList.add('on');
-      if(btn.dataset.t==='paso'){ var pnP = document.getElementById(id+'paso'); pnP.innerHTML = pasoF(p, base, tablaPosicionesHtml(eL, eV)); if(window.OVAPaso) window.OVAPaso.enlazar(pnP); }   /* 📐 se arma cada vez que se toca (así trae las bajas si ya llegaron) */
+      if(btn.dataset.t==='paso'){ var pnP = document.getElementById(id+'paso'); pnP.innerHTML = pasoF(p, base, tablaPosicionesHtml(eL, eV)); if(window.OVAPaso) window.OVAPaso.enlazar(pnP); }
+      if(btn.dataset.t==='jug' && window.OVAJugFutbol){ var pnJ = document.getElementById(id+'jug'); if(!pnJ.dataset.c){ pnJ.dataset.c='1'; window.OVAJugFutbol.pintar(pnJ, {p:p, slug:ESPN_SLUG[ligaJ], liga:ligaJ, terminados:TERMINADOS, mismoEquipo:mismoEquipo, parseESPN:parseESPN, base:ESPN_BASE, guardar:guardarPick}); } }   /* jugfutbol.js: se baja al tocarla */   /* 📐 se arma cada vez que se toca (así trae las bajas si ya llegaron) */
     });
   });
 
@@ -3030,18 +3033,19 @@ function pintarRegistro(){
     cont.innerHTML = '<div class="estado">Todavía no has guardado ningún pick. Guárdalos con el botón 💾 de «¿Lo juegas?» en el Veredicto de cada partido (escribe la cuota que te dan).</div>';
     return;
   }
-  var ganados=0, perdidos=0, unidadesNeto=0, pendientes=0;
+  var ganados=0, perdidos=0, unidadesNeto=0, pendientes=0, devueltos=0;
   arr.forEach(function(p){
     if(p.estado==='ganado'){
       ganados++;
       var dec = decimalDeAmericana(p.cuota);
       if(dec) unidadesNeto += (dec-1);
-    } else if(p.estado==='perdido'){ perdidos++; unidadesNeto -= 1; }
+    } else if(p.estado==='perdido'){ perdidos++; if(decimalDeAmericana(p.cuota)) unidadesNeto -= 1; }   /* un pick de jugador sin precio cuenta en el récord, no en las unidades */
+    else if(p.estado==='push') devueltos++;
     else pendientes++;
   });
   var resumen = '<div class="kpi">'+
     '<div><b>'+ganados+'-'+perdidos+'</b><small>Récord (G-P)</small></div>'+
-    '<div><b>'+pendientes+'</b><small>Pendientes</small></div>'+
+    '<div><b>'+pendientes+'</b><small>Pendientes'+(devueltos?' · '+devueltos+' devueltos':'')+'</small></div>'+
     '<div><b>'+(unidadesNeto>=0?'+':'')+unidadesNeto.toFixed(2)+'u</b><small>Neto (stake plano 1u)</small></div>'+
   '</div>';
   var filas = arr.map(function(p){
@@ -3504,7 +3508,7 @@ document.getElementById('ligaSel').addEventListener('change', function(){
  function verificarTodasLigas(){
   if(CORRIENDO) return Promise.resolve(0);
   CORRIENDO=true;
-  var arr=cargarRegistro(), pend=arr.filter(function(p){ return p.estado==="pendiente"&&ESPN_SLUG[p.liga]; });
+  var arr=cargarRegistro(), pend=arr.filter(function(p){ return p.estado==="pendiente"&&p.mercado!=="PROP"&&ESPN_SLUG[p.liga]; });
   if(!pend.length){ CORRIENDO=false; return Promise.resolve(0); }
   var cambios=0, cadena=Promise.resolve();
   pend.forEach(function(pick){
@@ -3524,6 +3528,9 @@ document.getElementById('ligaSel').addEventListener('change', function(){
    return cambios;
   }).catch(function(){ CORRIENDO=false; return 0; });
  }
+ /* los picks de jugador (PROP) los cierra jugfutbol.js con la alineación final; va después para no escribir el registro a la vez */
+ var _vTodas=verificarTodasLigas;
+ verificarTodasLigas=function(){ return _vTodas().then(function(n){ if(!window.OVAJugFutbol) return n; return window.OVAJugFutbol.resolver(cargarRegistro,guardarRegistroArr,ESPN_BASE,ESPN_SLUG).then(function(m){ return n+m; },function(){ return n; }); }); };
  function engancharBoton(){
   var rb=document.querySelector(".tabbar .tbar-btn[data-vista=\"registro\"]");
   if(!rb||rb.__ovaAuto) return;
@@ -3700,6 +3707,7 @@ h3{display:flex;align-items:center;gap:6px}
 <script src="mejoras.js"></script>
 <script src="selecciones.js"></script>
 <script src="torneos.js"></script>
+<script src="jugfutbol.js"></script>
 
 <script src="prediccion.js"></script>
 <script src="banca.js"></script>
