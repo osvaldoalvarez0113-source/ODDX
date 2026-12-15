@@ -30,6 +30,7 @@ Auditorías, mediciones y rondas de diseño de OVA, por tema.
 | [`MEDICION-MLB-RIVAL-2026-11.md`](MEDICION-MLB-RIVAL-2026-11.md) | **MLB ajustado por rival y con curva**: no mejora; la fórmula queda igual |
 | [`MEDICION-PERIODOS-2026-11.md`](MEDICION-PERIODOS-2026-11.md) | **Por tramos**: 1er cuarto, 1a mitad y 1er periodo juego por juego en NBA, NFL y NHL (`periodos.js`) |
 | [`MEDICION-PROPS-JUGADOR-2026-11.md`](MEDICION-PROPS-JUGADOR-2026-11.md) | **Props de jugador** con líneas de apertura de ESPN: NBA, NHL, MLB y NFL |
+| [`MEDICION-PROPS-FUTBOL-2026-12.md`](MEDICION-PROPS-FUTBOL-2026-12.md) | **Props de jugador en fútbol**: ESPN sí las publica; el precio exagera («65%» de tiro a puerta fue 50%) y la corrección medida pega en las dos temporadas |
 | [`MEDICION-PICKS-GANADORES-2026-11.md`](MEDICION-PICKS-GANADORES-2026-11.md) | **Picks ganadores**: cuánto acierta cada tramo, qué ayuda a encontrar ganadores y la pantalla nueva |
 | [`MEDICION-KALSHI-JUGADORES-2026-11.md`](MEDICION-KALSHI-JUGADORES-2026-11.md) | **Kalshi contra las casas y Pinnacle**, y cambios de jugadores en NBA (regresos, traspasos, continuidad) |
 | [`MEDICION-HUECOS-2026-11.md`](MEDICION-HUECOS-2026-11.md) | **Lo que el modelo no lee**: clima, viaje, mariscal, copas entre semana y selecciones |

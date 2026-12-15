@@ -9,7 +9,7 @@
    NFL: yardas de pase / carrera / recepción, pases de TD y recepciones. En la NFL ESPN trae la línea pero NO el precio:
    ahí la jugada sale solo del historial del jugador y se avisa.
    MLB: hits+carreras+impulsadas, hits, bases totales, carreras, impulsadas y ponches del abridor (mlbextra.js la conecta).
-   Fútbol va aparte (jugfutbol.js): ESPN/DraftKings no publica líneas por jugador, solo de equipo.
+   Fútbol va aparte (jugfutbol.js): ahí la casa solo da el precio del Sí y el % se corrige con lo medido.
    Medición: docs/MEDICION-PROPS-JUGADOR-2026-11.md (NBA 109,977 props · NHL 120,768 · NFL 12,232): lo que dice el precio
    pasa casi exacto y apostar a ciegas pierde por el margen. Aquí NO hay un modelo propio: es el mercado bien leído.
    Los picks guardados (mercado 'PROP') se resuelven solos con el boxscore de ESPN (resolver()).
