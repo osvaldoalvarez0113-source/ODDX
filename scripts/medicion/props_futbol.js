@@ -14,13 +14,15 @@ const ymd = t => new Date(t).toISOString().slice(0, 10).replace(/-/g, '');
   const dias = []; const hoy = Date.now();
   for (const [t, a, b] of [['2025-26', Date.UTC(2025, 7, 10), Date.UTC(2026, 4, 28)], ['2026-27', Date.UTC(2026, 7, 10), hoy - 12 * 36e5]]) for (let d = a; d <= b; d += 864e5) for (const lg of LIGAS) dias.push({ t, lg, d });
   const ev = {}; await pool(dias, 8, async x => { const j = await g(S + x.lg + '/scoreboard?dates=' + ymd(x.d)); for (const e of (j && j.events) || []) if (e.status.type.completed) ev[e.id] = { id: e.id, lg: x.lg, t: x.t, ts: Date.parse(e.date) }; });
-  const L = Object.values(ev); console.log('partidos terminados', L.length); const filas = []; let con = 0, sin = 0, noal = 0; const CL = {};
+  const L = Object.values(ev); console.log('partidos terminados', L.length); const filas = []; let con = 0, sin = 0, noal = 0; const CL = {}, DIAG = [];
   await pool(L, 6, async e => {
     const b = C + e.lg + '/events/' + e.id + '/competitions/' + e.id + '/odds/100/propBets?limit=1000&page=', a = await g(b + 1); let it = (a && a.items) || [];
     for (let p = 2; p <= ((a && a.pageCount) || 1); p++) it = it.concat(((await g(b + p)) || {}).items || []);
     it = it.filter(x => x.athlete && TIPO[x.type && x.type.name] && x.open && x.open.over && x.open.over.decimal > 1); if (!it.length) { sin++; return; }
     const r = J.leerResumen(await g(S + e.lg + '/summary?event=' + e.id)); if (!r) { noal++; return; } con++; CL[e.t] = (CL[e.t] || 0) + 1;
     const por = {}; r.forEach(q => q.jug.forEach(x => { por[x.id] = x; }));
+    const G = {}, O = {}; for (const x of it) { const id = (/athletes\/(\d+)/.exec(x.athlete.$ref) || [])[1]; if (TIPO[x.type.name] === 'gol') G[id] = 1 / x.open.over.decimal; if (TIPO[x.type.name] === 'sog') O[id] = [x.open.target && +x.open.target.value, x.current && x.current.target && +x.current.target.value, 1 / x.open.over.decimal]; }
+    for (const id in G) if (por[id] && por[id].tit && por[id].sog !== null) DIAG.push({ g: G[id], o: O[id] || [0, 0, 0], s: por[id].sog });
     for (const x of it) {
       const id = (/athletes\/(\d+)/.exec(x.athlete.$ref) || [])[1], q = por[id]; if (!q || !q.jugo) continue;
       const k = TIPO[x.type.name], m = k === 'gol' ? 1 : x.open.target && +x.open.target.value; if (!m) continue;
@@ -29,10 +31,12 @@ const ymd = t => new Date(t).toISOString().slice(0, 10).replace(/-/g, '');
     }
   });
   console.log('con líneas', con, JSON.stringify(CL), 'sin líneas', sin, 'sin alineación', noal, 'filas', filas.length);
+  for (const [x, y] of [[.05, .1], [.1, .15], [.15, .2], [.2, .25], [.25, .3], [.3, .35], [.35, .45]]) { const l = DIAG.filter(r => r.g >= x && r.g < y), f = z => z.length + ' → 1+:' + (100 * z.filter(r => r.s >= 1).length / (z.length || 1)).toFixed(1) + ' 2+:' + (100 * z.filter(r => r.s >= 2).length / (z.length || 1)).toFixed(1);
+    console.log('DIAG gol', x, '| todos', f(l), '| línea 1+', f(l.filter(r => r.o[0] === 1)), 'precio', (100 * l.filter(r => r.o[0] === 1).reduce((s, r) => s + r.o[2], 0) / (l.filter(r => r.o[0] === 1).length || 1)).toFixed(1), '| línea 2+', f(l.filter(r => r.o[0] === 2)), '| otra', f(l.filter(r => r.o[0] !== 1 && r.o[0] !== 2)), '| actual 1', f(l.filter(r => r.o[1] === 1)), '| actual 2', f(l.filter(r => r.o[1] === 2))); }
   const lg = p => Math.log(p / (1 - p)), sg = z => 1 / (1 + Math.exp(-z));
   const ajusta = l => { let a = 1, b = 0; for (let i = 0; i < 40; i++) { let ga = 0, gb = 0, haa = 1e-6, hab = 0, hbb = 1e-6; for (const r of l) { const x = lg(r.p), q = sg(a * x + b), w = q * (1 - q), e = r.y - q; ga += e * x; gb += e; haa += w * x * x; hab += w * x; hbb += w; } const D = haa * hbb - hab * hab; a += (hbb * ga - hab * gb) / D; b += (haa * gb - hab * ga) / D; } return [a, b]; };
   const ll = (l, f) => l.reduce((s, r) => { const q = f(r.p); return s - (r.y ? Math.log(q) : Math.log(1 - q)); }, 0) / l.length;
-  for (const grupo of ['todos', 'titulares']) for (const k of ['gol', 'sog1', 'sog2', 'sog3', 'ast1']) {
+  if (!process.env.DIAG) for (const grupo of ['todos', 'titulares']) for (const k of ['gol', 'sog1', 'sog2', 'sog3', 'ast1']) {
     const l = filas.filter(r => r.k === k && (grupo === 'todos' || r.tit)); if (l.length < 200) { console.log(grupo, k, 'n', l.length, '(pocos)'); continue; }
     console.log('\n' + grupo, k, 'n', l.length, 'dice', (100 * l.reduce((s, r) => s + r.p, 0) / l.length).toFixed(1), 'pasó', (100 * l.reduce((s, r) => s + r.y, 0) / l.length).toFixed(1));
     for (const [x, y] of [[0, .1], [.1, .2], [.2, .3], [.3, .4], [.4, .5], [.5, .6], [.6, .7], [.7, .8], [.8, 1]]) { const z = l.filter(r => r.p >= x && r.p < y); if (z.length >= 30) console.log('  ', x + '-' + y, 'n', z.length, 'dice', (100 * z.reduce((s, r) => s + r.p, 0) / z.length).toFixed(1), 'pasó', (100 * z.reduce((s, r) => s + r.y, 0) / z.length).toFixed(1)); }

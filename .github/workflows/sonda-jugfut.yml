@@ -14,4 +14,4 @@ jobs:
         with: { node-version: "22" }
       - run: node scripts/medicion/props_futbol.js
         env:
-          HAY: ${{ secrets.ODDS_API_KEY != '' }}
+          DIAG: '1'
