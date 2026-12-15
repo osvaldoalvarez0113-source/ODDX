@@ -1,0 +1,20 @@
+name: Sonda jugadores de futbol
+on:
+  push:
+    branches: [sonda-jugfut]
+permissions:
+  contents: read
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: |
+          mkdir -p fotos && npm i --no-save playwright-core@1.49.0 >/dev/null 2>&1
+          (python3 -m http.server 8123 >/dev/null 2>&1 &) ; sleep 2
+          node sonda/real.js
+      - uses: actions/upload-artifact@v4
+        with: { name: fotos, path: fotos/ }
