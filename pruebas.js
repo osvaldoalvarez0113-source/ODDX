@@ -1000,7 +1000,17 @@ sec('Cierre automático (cierre.js): CLV sin escribir la cuota a mano');
   }
   ok('adelante: el workflow no usa OddsPapi',!/ODDSPAPI/.test(rd('.github/workflows/adelante-nhl.yml')));
  }
- ok('escáneres: MLB descansa en invierno, Champions solo lunes a miércoles y NHL corre 2 veces',/\* 3-10 \*/.test(rd('.github/workflows/valor-pinnacle.yml'))&&/n>=1&&n<=3/.test(rd('scripts/valor2.js'))&&(rd('.github/workflows/valor-nhl-nfl.yml').match(/- cron: "\d/g)||[]).length===3);
+ ok('escáneres: MLB descansa en invierno, Champions solo lunes a miércoles y Pinnacle NHL/NFL sin horario propio (lo dispara la liga)',/\* 3-10 \*/.test(rd('.github/workflows/valor-pinnacle.yml'))&&/n>=1&&n<=3/.test(rd('scripts/valor2.js'))&&!/- cron:/.test(rd('.github/workflows/valor-nhl-nfl.yml')));
+ { const DP=require(path.join(__dirname,'scripts','disparo-pinnacle.js')), t=Date.parse, g=(dep,ts)=>({dep,ts:t(ts)}), ly=rd('.github/workflows/liga.yml'), vy=rd('.github/workflows/valor-nhl-nfl.yml');
+   const mar=[g('nhl','2026-12-16T00:00:00Z'),g('nfl','2026-12-16T01:00:00Z')];   // martes 15-dic: NHL 6 pm y un NFL que no cuenta
+   const dom=[g('nfl','2026-12-20T18:00:00Z'),g('nhl','2026-12-20T20:00:00Z'),g('nfl','2026-12-21T01:20:00Z')];   // domingo 20-dic: NFL al mediodía
+   ok('Pinnacle NHL/NFL: un día normal dispara a las 4:30 pm de Chicago, solo NHL (NFL solo jueves, domingo y lunes)',!DP.decidir(mar,t('2026-12-15T22:00:10Z')).disparar&&DP.decidir(mar,t('2026-12-15T22:30:10Z')).disparar&&DP.decidir(mar,t('2026-12-15T22:30:10Z')).solo==='nhl');
+   ok('Pinnacle NHL/NFL: con juegos de tarde (domingo de NFL) se adelanta a 2 h antes del primero y lleva NHL y NFL',!DP.decidir(dom,t('2026-12-20T15:30:10Z')).disparar&&DP.decidir(dom,t('2026-12-20T16:00:10Z')).disparar&&DP.decidir(dom,t('2026-12-20T16:00:10Z')).solo==='nhl,nfl');
+   ok('Pinnacle NHL/NFL: sin juegos hoy o con todos empezados no gasta llamada',!DP.decidir([],t('2026-12-24T22:30:00Z')).disparar&&!DP.decidir(mar,t('2026-12-16T01:30:00Z')).disparar&&!DP.decidir([g('nhl','2026-12-17T00:00:00Z')],t('2026-12-15T22:30:00Z')).disparar);
+   ok('Pinnacle NHL/NFL: «hoy» es el día de Chicago (con horario de verano) y la liga revisa que no haya corrido hoy antes de disparar',DP.inicioDia(t('2026-12-16T03:10:00Z'))==='2026-12-15T06:00:00Z'&&DP.inicioDia(t('2026-07-01T12:00:00Z'))==='2026-07-01T05:00:00Z'&&/node scripts\/disparo-pinnacle\.js/.test(ly)&&/created=">=\$desde"/.test(ly)&&/valor-nhl-nfl\.yml\/dispatches/.test(ly)&&/actions: write/.test(ly)&&/inputs:\s+solo:/.test(vy));
+   const llam=(()=>{let n=0;for(let d=1;d<=31;d++){const dow=new Date(Date.UTC(2026,11,d)).getUTCDay();n+=1+((dow===4||dow===0||dow===1)?1:0);}return n;})();
+   ok('Pinnacle NHL/NFL: un mes en el peor caso (NHL los 31 días + NFL jueves, domingo y lunes) cabe en el tope de 70 llamadas',llam<=70&&/MAX_MES \|\| '70'/.test(rd('scripts/valor3.js')));
+ }
  ok('cierre NHL: el texto del panel dice qué cubre y avisa la línea movida',/línea movida/.test(C.notaTxt(eN))&&/total y hándicap/.test(C.notaTxt(eN)));
  globalThis.fetch=finNhl;
  globalThis.fetch=async()=>{ throw new Error('sin red'); };
