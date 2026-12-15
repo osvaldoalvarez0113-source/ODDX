@@ -2,7 +2,7 @@
 
 **Corrección a lo dicho en noviembre:** ESPN **sí** publica líneas de DraftKings por jugador en fútbol (`core.api` → `odds/100/propBets`).
 Salen pocos días antes del partido: el 14-dic, a 85-135 h del partido, ya estaban los 10 de Italia y ninguno de Inglaterra, España ni Alemania.
-Todos los partidos ya jugados de las 5 ligas y 3 de Champions que se miraron las tenían. La casa solo da el precio del Sí (`over`).
+Todos los partidos jugados en los 4 días anteriores en las 5 ligas y 3 de Champions que se miraron las tenían. La casa solo da el precio del Sí (`over`).
 
 ## Qué se midió
 
