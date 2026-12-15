@@ -7,11 +7,11 @@ permissions:
 jobs:
   s:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - run: node sonda/s.js
+      - run: node scripts/medicion/props_futbol.js
         env:
           HAY: ${{ secrets.ODDS_API_KEY != '' }}
