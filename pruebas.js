@@ -2516,6 +2516,8 @@ sec('Jugadores de fútbol (jugfutbol.js)');
  ok('partido empezado: usa la línea de apertura, no la de en vivo',J.leerPrecios([ml('5','Anytime Goalscorer',0,2.5,3)],true)['5'].gol.c===200);
  const top=J.jugadas(['5'],acc,pr);
  ok('las jugadas: con precio, la más probable hasta 72% y una sola por jugador',top.length===1&&top[0].k==='sog'&&top[0].p<=J.TOPE);
+ const ac2={A:{id:'A',n:'Suplente',pos:'F',log:[{g:1,a:0,sog:2}],eq:6,tit:0},B:{id:'B',n:'Titular',pos:'F',log:[{g:0,a:0,sog:1},{g:0,a:0,sog:1},{g:0,a:0,sog:0}],eq:6,tit:3}},p2={A:{gol:{p:.4}},B:{gol:{p:.2}}};
+ ok('primero los que arrancan: un suplente con buen precio no pasa delante (salvo que hoy salga de titular)',J.principales(ac2,p2,3).join()==='B,A'&&J.principales(ac2,p2,3,{A:2,B:1}).join()==='A,B'&&!J.arranca(ac2.A)&&J.arranca(ac2.B)&&!J.arranca(ac2.B,{A:2,B:1}));
  ok('sin precio salen del historial y no inventan un %',J.jugadas(['5'],acc,{})[0].p===null&&J.jugadas(['5'],acc,{})[0].k==='sog');
  const pk=k=>({ath:'5',st:k});
  ok('cierra el pick: ganado, perdido, devuelto si no jugó y nada si no ha terminado',J.resolverUno(pk('sog2'),sum(jug('5','E H',true,0,0,2)))==='ganado'&&J.resolverUno(pk('gol'),sum(jug('5','E H',true,0,0,2)))==='perdido'&&J.resolverUno(pk('gol'),sum(jug('5','E H',false,0,0,0)))==='push'&&J.resolverUno(pk('gol'),sum(jug('5','E H',true,1,0,1),false))===null);

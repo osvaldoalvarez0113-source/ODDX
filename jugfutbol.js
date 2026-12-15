@@ -58,12 +58,14 @@
   }
   function suma(log, f) { return (log || []).reduce(function (s, x) { return s + (f(x) || 0); }, 0); }
   function esPortero(r) { return /^(G|GK)$/i.test(r.pos || ''); }
-  /* los más peligrosos: con precio manda el precio de «anota»; sin precio, lo que producen por partido del EQUIPO (así el que casi no juega baja) */
-  function principales(acc, precios, n) {
+  /* ¿arranca? con alineación, el que sale hoy; sin ella, el que fue titular en la mitad o más de los últimos partidos */
+  function arranca(r, hoy) { return hoy ? hoy[r.id] === 2 : r.tit * 2 >= r.eq; }
+  /* los más peligrosos: primero los que arrancan (el precio de un suplente es «si juega» y engaña); entre ellos, con precio manda el precio de «anota»; sin precio, lo que producen por partido del EQUIPO (así el que casi no juega baja) */
+  function principales(acc, precios, n, hoy) {
     var pts = function (r) { return (3 * suma(r.log, function (x) { return x.g; }) + 1.5 * suma(r.log, function (x) { return x.a; }) + suma(r.log, function (x) { return x.sog; })) / Math.max(1, r.eq); };
     var pg = function (r) { var q = precios && precios[r.id]; return q && q.gol ? q.gol.p : -1; };
     return Object.keys(acc).map(function (i) { return acc[i]; }).filter(function (r) { return !esPortero(r) && r.log.length && (pg(r) >= 0 || r.log.length * 2 >= r.eq); })
-      .sort(function (a, b) { return (pg(b) - pg(a)) || (pts(b) - pts(a)) || (b.tit - a.tit); }).slice(0, n || 3).map(function (r) { return r.id; });
+      .sort(function (a, b) { return (arranca(b, hoy) - arranca(a, hoy)) || (pg(b) - pg(a)) || (pts(b) - pts(a)) || (b.tit - a.tit); }).slice(0, n || 3).map(function (r) { return r.id; });
   }
   function corregir(k, q) { var c = COR[k]; if (!c || !(q > 0 && q < 1)) return null; return 1 / (1 + Math.exp(-(c[0] * Math.log(q / (1 - q)) + c[1]))); }
   function amer(d) { return d >= 2 ? Math.round((d - 1) * 100) : -Math.round(100 / (d - 1)); }
@@ -119,6 +121,7 @@
 
   function pct(p) { return Math.round(p * 100) + '%'; }
   function cTxt(c) { return c > 0 ? '+' + c : '' + c; }
+  function cu(n, uno, mas) { return n + ' ' + (n === 1 ? uno : mas); }
   function tTxt(t) { return t ? t.h + ' de ' + t.n : '—'; }
   function nota(hay) {
     return '<details class="nota" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">¿De dónde sale y qué tan confiable es?</summary>' +
@@ -154,12 +157,12 @@
       if (salio) d.hoy.forEach(function (e) { e.jug.forEach(function (x) { hoy[x.id] = x.tit ? 2 : 1; }); });
       var acc = {}; [H.acc, A.acc].forEach(function (a) { Object.keys(a).forEach(function (i) { if (!salio || hoy[i]) acc[i] = a[i]; }); });   /* con alineación: fuera el que ni está convocado */
       var sub = function (a) { var s = {}; Object.keys(a).forEach(function (i) { if (acc[i]) s[i] = a[i]; }); return s; };
-      var pr = d.pr, idsH = principales(sub(H.acc), pr, 3), idsA = principales(sub(A.acc), pr, 3), todos = idsH.concat(idsA);
-      var hay = todos.some(function (i) { return pr[i]; }), top = jugadas(salio ? todos.filter(function (i) { return hoy[i] === 2; }) : todos, acc, pr);
+      var pr = d.pr, hh = salio ? hoy : null, idsH = principales(sub(H.acc), pr, 3, hh), idsA = principales(sub(A.acc), pr, 3, hh), todos = idsH.concat(idsA);
+      var hay = todos.some(function (i) { return pr[i]; }), top = jugadas(todos.filter(function (i) { return arranca(acc[i], hh); }), acc, pr);
       var h = '<h3 style="margin-top:0">⭐ Las 2 jugadas del partido</h3>';
       if (!hay) h += '<div class="aviso">Todavía no hay líneas de la casa (salen pocos días antes). Por ahora, solo lo que cada jugador hizo en sus últimos partidos.</div>';
       else if (!salio) h += '<div class="nota">Los % son <b>si sale de titular</b>. La alineación sale cerca de 1 hora antes: vuelve a mirar.</div>';
-      if (!top.length) h += '<div class="pick no"><b>Nada claro aquí</b>Ningún jugador lo viene haciendo en más de la mitad de sus partidos.</div>';
+      if (!top.length) h += '<div class="pick no"><b>Nada claro aquí</b>Ningún titular fijo da una jugada clara.</div>';
       top.forEach(function (x, i) {
         h += '<div class="pick' + (x.respaldo ? '' : ' no') + '"><b>' + esc(acc[x.id].n) + ' · ' + x.n + '</b>' + (x.p !== null ? pct(x.p) + ' · cuota ' + cTxt(x.c) + ' · ' : '') +
           'lo hizo en ' + tTxt(x.t) + (x.respaldo ? ' 💪' : '') + (d.ev ? ' <button class="btnChico" data-jf="' + i + '" style="margin-left:6px">💾</button>' : '') + '</div>';
@@ -170,7 +173,7 @@
         q[1].forEach(function (id) {
           var a = acc[id], lg = a.log;
           h += '<div class="nota" style="margin:8px 0 4px"><b style="color:var(--txt)">' + esc(a.n) + '</b>' + (salio ? (hoy[id] === 2 ? ' · ✅ titular hoy' : ' · 🪑 banca hoy') : ' · titular en ' + a.tit + ' de ' + a.eq) +
-            '<br>' + suma(lg, function (x) { return x.g; }) + ' goles · ' + suma(lg, function (x) { return x.a; }) + ' asistencias · ' + suma(lg, function (x) { return x.sog; }) + ' tiros a puerta en ' + lg.length + '</div><div class="lineas">';
+            '<br>' + cu(suma(lg, function (x) { return x.g; }), 'gol', 'goles') + ' · ' + cu(suma(lg, function (x) { return x.a; }), 'asistencia', 'asistencias') + ' · ' + cu(suma(lg, function (x) { return x.sog; }), 'tiro a puerta', 'tiros a puerta') + ' en ' + lg.length + (lg.length === 1 ? ' partido' : ' partidos') + '</div><div class="lineas">';
           TIPOS.forEach(function (T) {
             var t = tasa(lg, T.k), z = !(salio && hoy[id] !== 2) && pr[id] && pr[id][T.k]; if (!t && !z) return;
             h += '<div class="linea"><span>' + T.n + (z ? '<br><small style="color:var(--mut2,var(--mut))">cuota ' + cTxt(z.c) + '</small>' : '') + '</span><b style="text-align:right">' +
@@ -198,7 +201,7 @@
       if (n) escribir(a); return n;
     });
   }
-  var API = { TIPOS: TIPOS, TOPE: TOPE, leerResumen: leerResumen, acumular: acumular, tasa: tasa, principales: principales, leerPrecios: leerPrecios, corregir: corregir, jugadas: jugadas, resolverUno: resolverUno, resolver: resolver, pintar: pintar };
+  var API = { TIPOS: TIPOS, TOPE: TOPE, leerResumen: leerResumen, acumular: acumular, tasa: tasa, principales: principales, arranca: arranca, leerPrecios: leerPrecios, corregir: corregir, jugadas: jugadas, resolverUno: resolverUno, resolver: resolver, pintar: pintar };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.OVAJugFutbol = API;
 })(typeof window !== 'undefined' ? window : globalThis);
