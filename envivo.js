@@ -500,7 +500,8 @@ function canchaSVG(tiros,flt,home,away,nuevos){
 function renderNBA(g){
  var j=S.det, nb=!!(j&&j.src==='nba'), H=nb?cabeceraNba(j,g):cabeceraEspn(j,g), A=H.away, Hm=H.home, pl=nb?nbaComJugadas(j.pbp):nbaJugadas(j), tiros=nbaTiros(pl), nuevos=marcarNuevos('p'+g.key,pl.map(function(p){ return p.id; }));
  var s=cabecera(g,H,A,Hm);
- s+='<div class="evTabs"><div role="button" tabindex="0" class="evTab'+(S.tab==='cancha'?' on':'')+'" data-a="tab" data-v="cancha">Cancha</div><div role="button" tabindex="0" class="evTab'+(S.tab==='jugadas'?' on':'')+'" data-a="tab" data-v="jugadas">Jugadas</div><div role="button" tabindex="0" class="evTab'+(S.tab==='stats'?' on':'')+'" data-a="tab" data-v="stats">Estadísticas</div></div>';
+ s+='<div class="evTabs"><div role="button" tabindex="0" class="evTab'+(S.tab==='cancha'?' on':'')+'" data-a="tab" data-v="cancha">Cancha</div>'+(hayReloj()?'<div role="button" tabindex="0" class="evTab'+(S.tab==='reloj'?' on':'')+'" data-a="tab" data-v="reloj">⏱️ Reloj</div>':'')+'<div role="button" tabindex="0" class="evTab'+(S.tab==='jugadas'?' on':'')+'" data-a="tab" data-v="jugadas">Jugadas</div><div role="button" tabindex="0" class="evTab'+(S.tab==='stats'?' on':'')+'" data-a="tab" data-v="stats">Estadísticas</div></div>';
+ if(S.tab==='reloj'&&hayReloj()) return s+relojNbaHtml(g,H,pl)+nota(nb?'NBA':'ESPN',APP);
  if(S.tab==='cancha'){
   FEED[g.key]={g:g,estado:H.state,pl:pl,box:nb?j.box:null,hid:String(Hm.id),hab:Hm.ab,aab:A.ab};
   if(H.state!=='pre'&&tiros.length) s+='<div class="evCard"><h3>Jugada en vivo</h3><div class="evLiveHost" data-t="nba" data-k="'+esc(g.key)+'"></div></div>';
@@ -585,18 +586,31 @@ function renderUS(g){
  return s+nota('ESPN',APP);
 }
 
-/* ---------- fútbol: ⏱️ Reloj (reloj.js). La línea de antes y la de en vivo salen de ESPN; se piden solo con la pestaña a la vista ---------- */
-var LIN={};                                   /* por juego: {t: última vez, lin: OVAReloj.leerLineas, error, yendo} */
+/* ---------- ⏱️ Reloj: fútbol (reloj.js), NBA y MLB (relojus.js). La línea de antes y la de en vivo salen de ESPN; se piden solo con el Reloj a la vista ---------- */
+var LIN={};                                   /* por juego: {t: última vez, lin, error, yendo, id: el de ESPN} */
+var COREUS='https://sports.core.api.espn.com/v2/sports/';
+function hayReloj(){ var R=root.OVAReloj; return !!(R&&(APP==='fut'||(APP==='nba'&&R.htmlNba)||(APP==='mlb'&&R.htmlMlb))); }
+/* fecha de un juego en Nueva York, como la pide ESPN (los juegos de la costa oeste terminan después de medianoche) */
+function ymdNY(ms){ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms)).replace(/-/g,''); }catch(e){ return ymd(new Date(ms)); } }
+/* la MLB y NBA.com usan otros ids: el juego de ESPN se busca por los dos equipos y la hora más cercana (dobles carteleras) */
+function mismoEq(a,b){ var x=normTxt(a).split(' '), y=normTxt(b).split(' '); return x[x.length-1]===y[y.length-1]&&(x[x.length-1]!=='sox'||x[x.length-2]===y[y.length-2]); }
+function idEspn(g,c){
+ if(APP==='fut'||(APP==='nba'&&g.src!=='nba')) return Promise.resolve(g.id);
+ if(c.id) return Promise.resolve(c.id);
+ return getJSON(ESPN+(APP==='nba'?'basketball/nba':'baseball/mlb')+'/scoreboard?limit=100&dates='+ymdNY(g.start)).then(function(j){
+  var m=null; parseEspnEventos(j,'','').forEach(function(e){ if(mismoEq(e.home.n,g.home.n)&&mismoEq(e.away.n,g.away.n)&&Math.abs(e.start-g.start)<8*36e5&&(!m||Math.abs(e.start-g.start)<Math.abs(m.start-g.start))) m=e; });
+  if(!m) throw new Error('sin juego en ESPN'); c.id=m.id; return c.id; });
+}
 function pedirLinea(g,state){
- var c=LIN[g.key]||(LIN[g.key]={t:0,lin:null,error:false,yendo:false}), cada=state==='in'?25000:(state==='pre'?300000:36e5);
+ var c=LIN[g.key]||(LIN[g.key]={t:0,lin:null,error:false,yendo:false,id:''}), cada=state==='in'?25000:(state==='pre'?300000:36e5);
  if(c.yendo||Date.now()-c.t<(c.error?15000:cada)) return c;
  c.yendo=true;
- getJSON(CORE+g.slug+'/events/'+g.id+'/competitions/'+g.id+'/odds?limit=25').then(function(j){
-  var l=root.OVAReloj.leerLineas(j); if(c.lin&&c.lin.pre&&!l.pre) l.pre=c.lin.pre;
+ idEspn(g,c).then(function(id){ return getJSON((APP==='fut'?CORE+g.slug:COREUS+(APP==='nba'?'basketball/leagues/nba':'baseball/leagues/mlb'))+'/events/'+id+'/competitions/'+id+'/odds?limit=25'); }).then(function(j){
+  var l=APP==='fut'?root.OVAReloj.leerLineas(j):root.OVAReloj.leer2(j); if(c.lin&&c.lin.pre&&!l.pre) l.pre=c.lin.pre;
   c.lin=l; c.error=false; },function(){ c.error=true; }).then(function(){
   c.t=Date.now(); c.yendo=false;
-  if(S.open&&S.view==='game'&&S.cur&&S.cur.key===g.key&&S.tab==='reloj') pintar();
-  if(I&&I.key===g.key&&I.tab==='reloj'&&I.pane.classList.contains('on')) pintarInline();
+  if(S.open&&S.view==='game'&&S.cur&&S.cur.key===g.key&&(APP==='mlb'||S.tab==='reloj')) pintar();
+  if(I&&I.key===g.key&&(APP==='mlb'||I.tab==='reloj')&&I.pane.classList.contains('on')) pintarInline();
  });
  return c;
 }
@@ -604,6 +618,18 @@ function relojHtml(g,H,ev){
  var c=pedirLinea(g,H.state), R=root.OVAReloj, rojas=ev.filter(function(e){ return /red card/i.test(e.ty); });
  return R.html({state:H.state,home:H.home.n,away:H.away.n,lin:c.lin,error:c.error,gl:num(H.home.score,0),gv:num(H.away.score,0),mi:R.minuto(H.clock,H.det),
   rl:rojas.filter(function(e){ return e.tid===H.home.id; }).length,rv:rojas.filter(function(e){ return e.tid===H.away.id; }).length});
+}
+function corto(t){ var w=String((t&&t.n)||'?').split(' '), u=w[w.length-1]; return (/^(Sox|Jays|Blazers)$/.test(u)&&w.length>1)?w[w.length-2]+' '+u:u; }
+function relojNbaHtml(g,H,pl){
+ var c=pedirLinea(g,H.state), u=pl.length?pl[pl.length-1]:null, d=/(\d+(?::\d\d)?(?:\.\d+)?)\s*·\s*(\d)º/.exec(H.det||''), per=u?u.per:0, clk=u?u.clk:'';
+ if(d&&+d[2]>=per){ per=+d[2]; clk=d[1].indexOf(':')<0&&d[1].indexOf('.')<0?d[1]+'.0':d[1]; }
+ else if(/medio tiempo/i.test(H.det||'')){ per=2; clk='0:00'; } else if((d=/Fin del (\d)º/i.exec(H.det||''))){ per=+d[1]; clk='0:00'; }
+ return root.OVAReloj.htmlNba({state:H.state,home:corto(H.home),away:corto(H.away),lin:c.lin,error:c.error,h:num(H.home.score,0),a:num(H.away.score,0),per:per||1,clk:clk||'12:00'});
+}
+function relojMlbHtml(g,st,j,ls,home,away){
+ var c=pedirLinea(g,st), off=ls.offense||{}, inn=num(ls.currentInning,0), baja=ls.isTopInning?0:1, outs=num(ls.outs,0), b=(off.first?1:0)+(off.second?2:0)+(off.third?4:0), gt=(((j||{}).gameData||{}).game||{}).type;
+ if(outs>=3||/^(middle|end)$/i.test(ls.inningState||'')){ if(baja){ inn++; baja=0; } else baja=1; outs=0; b=(inn>9&&(!gt||gt==='R'))?2:0; }
+ return root.OVAReloj.htmlMlb({state:st,home:corto(home),away:corto(away),lin:c.lin,error:c.error,h:num(home.score,0),a:num(away.score,0),inn:inn,baja:baja,outs:outs,b:b,post:!!gt&&gt!=='R'});
 }
 
 /* ---------- fútbol ---------- */
@@ -658,11 +684,13 @@ function renderMLB(g){
  if(st==='pre'){
   var pp=gd.probablePitchers||{};
   s+='<div class="evCard"><h3>Todavía no empieza</h3><div class="evMatch"><div><small>Abridor probable</small>'+esc((pp.away&&pp.away.fullName)||'por confirmar')+'</div><div><small>Abridor probable</small>'+esc((pp.home&&pp.home.fullName)||'por confirmar')+'</div></div></div>';
+  if(hayReloj()) s+=relojMlbHtml(g,st,j,ls,home,away);
   return s+nota('MLB',APP);
  }
  var jug=mlbJugadas(j), nuevos=marcarNuevos('m'+g.key,jug.map(function(p){ return p.id; }));
  FEED[g.key]={g:g,estado:st,j:j,away:away,home:home};
  if(jug.length){ var u=jug[0]; s+='<div class="evBanner'+(u.sc?' g':'')+'"><b>Última jugada · '+(u.top?'▲':'▼')+u.inn+'</b><br>'+esc(tr(u.txt))+'</div>'; }
+ if(st==='in'&&hayReloj()) s+=relojMlbHtml(g,st,j,ls,home,away);
  if(st==='in'){
   var off=ls.offense||{}, df=ls.defense||{}, mu=(play&&play.matchup)||{}, cnt=(play&&play.count)||{balls:ls.balls,strikes:ls.strikes,outs:ls.outs};
   s+='<div class="evCard"><h3>Campo en vivo</h3><div class="evLiveHost" data-t="mlb" data-k="'+esc(g.key)+'"></div></div>';

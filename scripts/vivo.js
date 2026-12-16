@@ -1,8 +1,10 @@
 'use strict';
 /* ===================================================================
-   OVA · GRABADORA DE PRECIOS EN VIVO (fútbol) — GitHub Actions: .github/workflows/vivo.yml
+   OVA · GRABADORA DE PRECIOS EN VIVO (fútbol, NBA y MLB) — GitHub Actions: .github/workflows/vivo.yml
    Mientras se juegan partidos de fútbol guarda, cada minuto: minuto, marcador, rojas, el precio de Kalshi (compra y venta de
    local / empate / visita y de Más de 0.5…5.5) y la línea en vivo de DraftKings que publica ESPN. También la línea de antes del juego.
+   NBA y MLB: igual, en nba/… y mlb/…; m = [t, estado, reloj («Q2 7:12», «▲5 1o 3»: entrada, outs y bases 1+2+4), local, visita, 0, 0, [[compra, venta] local, [c, v] visita],
+     totales por línea, dk = [% local, total, over, hándicap del local]] y pre = lo mismo con la línea de cierre.
    Sirve para medir si después de un gol o una roja el precio en vivo se pasa o se queda corto contra el Reloj (reloj.js).
    Solo LEE (API pública de Kalshi, sin llave, y ESPN). No apuesta, no toca la app ni main. Todo queda en la rama «vivo»:
      AAAA-MM-DD/<id de ESPN>.json.gz  → {v, id, liga, h, a, ts, pre, k: {game, total}, fin: [gl, gv], m: [[t, estado, minuto, gl, gv, rl, rv, kalshi1x2, kalshiGoles, dk], …]}
@@ -11,14 +13,17 @@
         node scripts/vivo.js grabar <carpeta> → graba hasta que no quede ninguno (máximo 5 h 20 min) y va subiendo cada 20 min
    =================================================================== */
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), { execSync } = require('child_process');
-const R = require('../reloj.js'), K = require('./kalshi.js');
-const SITE = 'https://site.api.espn.com/apis/site/v2/sports/soccer/', CORE = 'https://sports.core.api.espn.com/v2/sports/soccer/leagues/', KAPI = K.API || 'https://api.elections.kalshi.com/trade-api/v2';
+const R = require('../relojus.js'), K = require('./kalshi.js'), { kalshi: { sigla: siglaK } } = require('../prediccion.js');
+const SPORTS = 'https://site.api.espn.com/apis/site/v2/sports/', CSP = 'https://sports.core.api.espn.com/v2/sports/', SITE = SPORTS + 'soccer/', CORE = 'https://sports.core.api.espn.com/v2/sports/soccer/leagues/', KAPI = K.API || 'https://api.elections.kalshi.com/trade-api/v2';
 /* liga de ESPN → series de Kalshi (las de 90 minutos: «Regulation Time») */
 const SERIES = {
   'eng.1': 'KXEPL', 'esp.1': 'KXLALIGA', 'ita.1': 'KXSERIEA', 'ger.1': 'KXBUNDESLIGA', 'fra.1': 'KXLIGUE1', 'uefa.champions': 'KXUCL', 'uefa.europa': 'KXUEL', 'uefa.europa.conf': 'KXUECL',
   'esp.copa_del_rey': 'KXCOPADELREY', 'eng.league_cup': 'KXEFLCUP', 'eng.fa': 'KXFACUP', 'ita.coppa_italia': 'KXCOPPAITALIA', 'ger.dfb_pokal': 'KXDFBPOKAL', 'fra.coupe_de_france': 'KXCOUPEDEFRANCE',
   'mex.1': 'KXLIGAMX', 'usa.1': 'KXMLS'
 };
+/* dos lados (sin empate): ESPN y Kalshi se cruzan por siglas y fecha */
+const US = { nba: { sitio: 'basketball/nba', core: 'basketball/leagues/nba', serie: 'KXNBA' }, mlb: { sitio: 'baseball/mlb', core: 'baseball/leagues/mlb', serie: 'KXMLB' } };
+const TODAS = Object.keys(SERIES).concat(Object.keys(US));
 const MIN = 60e3, ANTES = 70 * MIN, MAX = 320 * MIN, CADA = parseInt(process.env.VIVO_CADA, 10) || 60e3, SUBIR = 20 * MIN;
 const espera = ms => new Promise(r => setTimeout(r, ms));
 
@@ -70,10 +75,27 @@ function partidos(j, liga) {
       gl: parseInt(h.score, 10) || 0, gv: parseInt(a.score, 10) || 0, rl: roja((h.team || {}).id), rv: roja((a.team || {}).id) };
   }).filter(Boolean);
 }
+const SIG2 = { CWS: 'CHW', AZ: 'ARI', OAK: 'ATH', WSN: 'WSH', SDP: 'SD', SFG: 'SF', TBR: 'TB', KCR: 'KC' };
+function sig(x) { const s = siglaK(x); return SIG2[s] || s; }
+/* juegos de NBA y MLB de un scoreboard de ESPN */
+function juegosUS(j, dep) {
+  return ((j && j.events) || []).map(e => {
+    const c = (e.competitions || [])[0] || {}, x = c.competitors || [], h = x.find(y => y.homeAway === 'home'), a = x.find(y => y.homeAway === 'away'); if (!h || !a) return null;
+    const st = e.status || c.status || {}, ty = st.type || {}, q = c.situation || {}, per = st.period || 0;
+    const rel = dep === 'nba' ? 'Q' + per + ' ' + (st.displayClock || '') : (/^(top|bot|mid|end)/i.exec(ty.shortDetail || ty.detail || '') || [''])[0] + per + ' ' + (q.outs || 0) + 'o ' + ((q.onFirst ? 1 : 0) + (q.onSecond ? 2 : 0) + (q.onThird ? 4 : 0));
+    return { id: String(e.id), liga: dep, ts: Date.parse(e.date), st: ty.state || 'pre', det: ty.name || '', min: rel, m90: 0, h: (h.team || {}).displayName || '', a: (a.team || {}).displayName || '', sh: (h.team || {}).abbreviation || '', sa: (a.team || {}).abbreviation || '', gl: parseInt(h.score, 10) || 0, gv: parseInt(a.score, 10) || 0, rl: 0, rv: 0 };
+  }).filter(Boolean);
+}
+function buscarUS(eventos, p) {
+  const l = (eventos || []).filter(ev => { const d = K.fechaTicker(ev.event_ticker), m = (ev.markets || []).map(x => sig(K.siglaTicker(x.ticker))); return d && Math.abs(Date.parse(d + 'T22:00:00Z') - p.ts) < 16 * 36e5 && m.length === 2 && m.includes(sig(p.sh)) && m.includes(sig(p.sa)); });
+  return l.length === 1 ? l[0] : null;                               // doble cartelera de MLB: dos iguales, ninguno
+}
+function leerUS(ms, p) { const o = [null, null]; (ms || []).forEach(m => { const s = sig(K.siglaTicker(m.ticker)); if (s === sig(p.sh)) o[0] = par(m); else if (s === sig(p.sa)) o[1] = par(m); }); return o[0] || o[1] ? o : null; }
+function dk2(t) { return t ? [t.L != null ? r3(t.L) : null, t.T || null, t.over != null ? r3(t.over) : null, t.sp != null ? t.sp : null] : null; }
 /* ¿interesa ahora? en vivo (hasta los 90), o empieza en menos de 70 min y no está pospuesto */
 function activo(p, ahora) { return p.st === 'in' || (p.st === 'pre' && p.ts - ahora < ANTES && p.ts - ahora > -90 * MIN && !/POSTPONED|CANCEL/i.test(p.det)); }
 
-module.exports = { palabras, parecido, equiposTitulo, buscarEvento, leer1x2, leerGoles, partidos, activo, SERIES, dk };
+module.exports = { palabras, parecido, equiposTitulo, buscarEvento, leer1x2, leerGoles, partidos, activo, SERIES, dk, US, juegosUS, buscarUS, leerUS, dk2, sig };
 if (require.main !== module) return;
 
 /* ---------- red ---------- */
@@ -88,15 +110,17 @@ async function pedir(u) {
 async function tandas(l, n, f) { for (let i = 0; i < l.length; i += n) await Promise.all(l.slice(i, i + n).map(f)); }
 /* ESPN agrupa los partidos por día de Nueva York: se pide ese día escrito (y el siguiente, solo al probar) */
 function diaNY(ts) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(ts)).replace(/-/g, ''); }
-async function lista(ligas, ts) { const out = [], d = diaNY(ts || Date.now()); await tandas(ligas, 6, async l => { partidos(await pedir(SITE + l + '/scoreboard?limit=200&dates=' + d), l).forEach(p => out.push(p)); }); return out; }
+async function lista(ligas, ts) { const out = [], d = diaNY(ts || Date.now()); await tandas(ligas, 6, async l => { (US[l] ? juegosUS(await pedir(SPORTS + US[l].sitio + '/scoreboard?limit=100&dates=' + d), l) : partidos(await pedir(SITE + l + '/scoreboard?limit=200&dates=' + d), l)).forEach(p => out.push(p)); }); return out; }
+const coreOdds = p => (US[p.liga] ? CSP + US[p.liga].core : CORE + p.liga) + '/events/' + p.id + '/competitions/' + p.id + '/odds?limit=25';
+async function eventosDe(p) { const u = US[p.liga]; return ((await pedir(KAPI + '/events?series_ticker=' + (u ? u.serie : SERIES[p.liga]) + 'GAME&status=open&limit=200' + (u ? '&with_nested_markets=true' : ''))) || {}).events || []; }
 
 async function grabar(dir) {
-  const ini = Date.now(), J = new Map(), eventos = {}; let subido = Date.now(), ligas = Object.keys(SERIES), revisado = 0;
-  const guardar = () => { J.forEach(g => { if (!g.m.length) return; const d = path.join(dir, new Date(g.ts).toISOString().slice(0, 10)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, g.id + '.json.gz'), zlib.gzipSync(JSON.stringify(g, (k, v) => (k[0] === '_' ? undefined : v)))); }); };
+  const ini = Date.now(), J = new Map(), eventos = {}; let subido = Date.now(), ligas = TODAS, revisado = 0;
+  const guardar = () => { J.forEach(g => { if (!g.m.length) return; const d = path.join(dir, US[g.liga] ? g.liga : '', new Date(g.ts).toISOString().slice(0, 10)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, g.id + '.json.gz'), zlib.gzipSync(JSON.stringify(g, (k, v) => (k[0] === '_' ? undefined : v)))); }); };
   const subir = txt => { guardar(); try { execSync('git add -A && (git diff --cached --quiet || git commit -q -m "vivo ' + txt + ' ' + new Date().toISOString().slice(0, 16) + 'Z") && git push -q origin HEAD:vivo', { cwd: dir, stdio: 'pipe' }); } catch (e) { console.log('no se pudo subir: ' + String(e.stderr || e.message).slice(0, 200)); } subido = Date.now(); };
   while (Date.now() - ini < MAX) {
     const t0 = Date.now(), todas = t0 - revisado > 15 * MIN; if (todas) revisado = t0;
-    const L = await lista(todas ? Object.keys(SERIES) : ligas), vivos = L.filter(p => activo(p, t0));
+    const L = await lista(todas ? TODAS : ligas), vivos = L.filter(p => activo(p, t0));
     if (!L.length) { console.log('ESPN no contestó; sigo'); await espera(CADA); continue; }
     if (todas) ligas = [...new Set(vivos.map(p => p.liga))];
     for (const p of L) {                                             // los que grababa y ya terminaron: marcador final
@@ -107,17 +131,21 @@ async function grabar(dir) {
       let g = J.get(p.id);
       if (!g) {
         g = { v: 1, id: p.id, liga: p.liga, h: p.h, a: p.a, ts: p.ts, pre: null, k: null, fin: null, m: [], _busco: 0 };
-        try { const f = path.join(dir, new Date(p.ts).toISOString().slice(0, 10), p.id + '.json.gz'); if (fs.existsSync(f)) g = Object.assign(g, JSON.parse(zlib.gunzipSync(fs.readFileSync(f)))); } catch (e) { }
+        try { const f = path.join(dir, US[p.liga] ? p.liga : '', new Date(p.ts).toISOString().slice(0, 10), p.id + '.json.gz'); if (fs.existsSync(f)) g = Object.assign(g, JSON.parse(zlib.gunzipSync(fs.readFileSync(f)))); } catch (e) { }
         J.set(p.id, g);
       }
-      const se = SERIES[p.liga];
+      const u = US[p.liga], se = u ? u.serie : SERIES[p.liga];
       if (!g.k && Date.now() - g._busco > 10 * MIN) {
         g._busco = Date.now();
-        if (!eventos[se] || Date.now() - eventos[se].t > 9 * MIN) eventos[se] = { t: Date.now(), l: ((await pedir(KAPI + '/events?series_ticker=' + se + 'GAME&status=open&limit=200')) || {}).events || [] };
-        const ev = buscarEvento(eventos[se].l, p); if (ev) { const n = equiposTitulo(ev.title); g.k = { game: ev.event_ticker, total: ev.event_ticker.replace(se + 'GAME-', se + 'TOTAL-'), h: n[0], a: n[1] }; }
+        if (!eventos[se] || Date.now() - eventos[se].t > 9 * MIN) eventos[se] = { t: Date.now(), l: await eventosDe(p) };
+        const ev = u ? buscarUS(eventos[se].l, p) : buscarEvento(eventos[se].l, p); if (ev) { const n = u ? [p.sh, p.sa] : equiposTitulo(ev.title); g.k = { game: ev.event_ticker, total: ev.event_ticker.replace(se + 'GAME-', se + 'TOTAL-'), h: n[0], a: n[1] }; }
       }
       if (p.st === 'in' && p.m90 > 90) return;                       // prórroga: estos mercados ya se decidieron
-      const [od, kg, kt] = await Promise.all([pedir(CORE + p.liga + '/events/' + p.id + '/competitions/' + p.id + '/odds?limit=25'), g.k ? pedir(KAPI + '/markets?limit=20&event_ticker=' + g.k.game) : null, g.k ? pedir(KAPI + '/markets?limit=20&event_ticker=' + g.k.total) : null]);
+      const [od, kg, kt] = await Promise.all([pedir(coreOdds(p)), g.k ? pedir(KAPI + '/markets?limit=20&event_ticker=' + g.k.game) : null, g.k ? pedir(KAPI + '/markets?limit=100&event_ticker=' + g.k.total) : null]);
+      if (u) {
+        const l2 = od ? R.leer2(od) : { pre: null, vivo: null }; if (l2.pre && (p.st === 'pre' || !g.pre)) g.pre = dk2(l2.pre);
+        g.m.push([Math.round((Date.now() - p.ts) / 1000), p.st, p.min, p.gl, p.gv, 0, 0, kg ? leerUS(kg.markets, p) : null, kt ? leerGoles(kt.markets) : null, p.st === 'in' ? dk2(l2.vivo) : null]); return;
+      }
       const li = od ? R.leerLineas(od) : { pre: null, vivo: null }; if (li.pre && (p.st === 'pre' || !g.pre)) g.pre = dk(li.pre);
       g.m.push([Math.round((Date.now() - p.ts) / 1000), p.st, p.min, p.gl, p.gv, p.rl, p.rv, kg ? leer1x2(kg.markets, g.k) : null, kt ? leerGoles(kt.markets) : null, p.st === 'in' ? dk(li.vivo) : null]);
     });
@@ -130,12 +158,13 @@ async function grabar(dir) {
   console.log('Partidos ' + J.size + ' · muestras ' + n);
 }
 (async () => {
-  if (process.argv[2] === 'hay') { const t = Date.now(), v = (await lista(Object.keys(SERIES))).filter(p => activo(p, t)); console.error(v.length ? v.map(p => p.h + ' - ' + p.a + ' ' + p.st).join(' | ') : 'sin partidos ahora'); console.log(v.length ? 'si' : 'no'); return; }
+  if (process.argv[2] === 'hay') { const t = Date.now(), v = (await lista(TODAS)).filter(p => activo(p, t)); console.error(v.length ? v.map(p => p.h + ' - ' + p.a + ' ' + p.st).join(' | ') : 'sin partidos ahora'); console.log(v.length ? 'si' : 'no'); return; }
   if (process.argv[2] === 'probar') {                               // revisa con los partidos de hoy/mañana que se encuentren en Kalshi y que se lean los precios (no guarda nada)
-    const t = Date.now(), L = (await lista(Object.keys(SERIES), t)).concat(await lista(Object.keys(SERIES), t + 864e5)), prox = L.filter(p => p.st !== 'post' && p.ts - t < 48 * 36e5), ev = {}; let ok = 0;
+    const t = Date.now(), L = (await lista(TODAS, t)).concat(await lista(TODAS, t + 864e5)), prox = L.filter(p => p.st !== 'post' && p.ts - t < 48 * 36e5), ev = {}; let ok = 0;
     for (const p of prox) {
-      const se = SERIES[p.liga]; if (!ev[se]) ev[se] = ((await pedir(KAPI + '/events?series_ticker=' + se + 'GAME&status=open&limit=200')) || {}).events || [];
-      const e = buscarEvento(ev[se], p), g = e && await pedir(KAPI + '/markets?limit=20&event_ticker=' + e.event_ticker), o = e && await pedir(KAPI + '/markets?limit=20&event_ticker=' + e.event_ticker.replace(se + 'GAME-', se + 'TOTAL-')), od = await pedir(CORE + p.liga + '/events/' + p.id + '/competitions/' + p.id + '/odds?limit=25'), li = od ? R.leerLineas(od) : {};
+      const u = US[p.liga], se = u ? u.serie : SERIES[p.liga]; if (!ev[se]) ev[se] = await eventosDe(p);
+      if (u) { const e = buscarUS(ev[se], p), g = e && await pedir(KAPI + '/markets?limit=20&event_ticker=' + e.event_ticker), o = e && await pedir(KAPI + '/markets?limit=100&event_ticker=' + e.event_ticker.replace(se + 'GAME-', se + 'TOTAL-')), od = await pedir(coreOdds(p)), li = od ? R.leer2(od) : {}; if (e) ok++; console.log(p.liga + ' ' + p.h + ' - ' + p.a + ' ' + p.st + ' ' + p.min + ' ' + p.gl + '-' + p.gv + ' | ' + (e ? e.event_ticker : 'SIN KALSHI (' + ev[se].length + ')') + ' | ' + JSON.stringify(g && leerUS(g.markets, p)) + ' | ' + Object.keys((o && leerGoles(o.markets)) || {}).length + ' totales | antes ' + JSON.stringify(dk2(li.pre)) + ' | en vivo ' + JSON.stringify(dk2(li.vivo))); continue; }
+      const e = buscarEvento(ev[se], p), g = e && await pedir(KAPI + '/markets?limit=20&event_ticker=' + e.event_ticker), o = e && await pedir(KAPI + '/markets?limit=20&event_ticker=' + e.event_ticker.replace(se + 'GAME-', se + 'TOTAL-')), od = await pedir(coreOdds(p)), li = od ? R.leerLineas(od) : {};
       if (e) ok++; console.log(p.liga + ' ' + p.h + ' - ' + p.a + ' ' + p.st + ' ' + p.min + ' | ' + (e ? e.event_ticker : 'SIN KALSHI (' + ev[se].length + ' eventos)') + ' | 1X2 ' + JSON.stringify(g && leer1x2(g.markets, { h: equiposTitulo(e.title)[0], a: equiposTitulo(e.title)[1] })) + ' | goles ' + JSON.stringify(o && leerGoles(o.markets)) + ' | antes ' + JSON.stringify(dk(li.pre)) + ' | en vivo ' + JSON.stringify(dk(li.vivo)));
     }
     Object.keys(ev).forEach(se => console.log('Títulos ' + se + ': ' + ev[se].map(e => e.title.replace(/:.*/, '')).join(' · ').slice(0, 1200)));

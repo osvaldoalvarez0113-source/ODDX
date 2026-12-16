@@ -101,7 +101,7 @@ function leerLineas(j){
 
 /* ---------- lo que se enseña ---------- */
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-var CSS='.rjT{width:100%;border-collapse:collapse;font-size:13.5px}.rjT th{color:var(--mut,#9db2c8);font-size:11px;font-weight:700;text-align:right;padding:4px 3px}.rjT td{padding:9px 3px;text-align:right;border-top:1px solid var(--line,#1c2838);white-space:nowrap}.rjT th:first-child,.rjT td:first-child{text-align:left;white-space:normal;font-weight:700}.rjT td.p{font-weight:800;font-size:16px}.rjT td.m{color:var(--mut,#9db2c8)}.rjT tr.on td{background:rgba(251,191,36,.10)}.rjP{font-size:13px;line-height:1.5;color:var(--mut,#9db2c8);margin:8px 2px 0}.rjA{border-left:3px solid var(--hot,#fbbf24);padding:6px 10px;margin:8px 0 0;font-size:13.5px;line-height:1.45;background:var(--bg2,#131d2c);border-radius:0 10px 10px 0}';
+var CSS='.rjT{width:100%;border-collapse:collapse;font-size:13.5px}.rjT th{color:var(--mut,#9db2c8);font-size:11px;font-weight:700;text-align:right;padding:4px 3px}.rjT td{padding:9px 3px;text-align:right;border-top:1px solid var(--line,#1c2838);white-space:nowrap}.rjT th:first-child,.rjT td:first-child{text-align:left;white-space:normal;font-weight:700}.rjT td.p{font-weight:800;font-size:16px}.rjT td.m{color:var(--mut,#9db2c8)}.rjT tr.on td{background:rgba(251,191,36,.10)}.rjQ{font-size:11px;font-weight:600;color:var(--mut,#9db2c8)}.rjP{font-size:13px;line-height:1.5;color:var(--mut,#9db2c8);margin:8px 2px 0}.rjA{border-left:3px solid var(--hot,#fbbf24);padding:6px 10px;margin:8px 0 0;font-size:13.5px;line-height:1.45;background:var(--bg2,#131d2c);border-radius:0 10px 10px 0}';
 function fila(n,p,a,casa,on){ return '<tr'+(on?' class="on"':'')+'><td>'+esc(n)+'</td><td class="p">'+pct(p)+'</td><td>'+esc(cuota(p)||'—')+'</td><td class="m">'+(a==null?'':pct(a))+'</td>'+(casa===undefined?'':'<td class="m">'+(casa==null?'—':pct(casa))+'</td>')+'</tr>'; }
 /* x = {state, home, away (nombres), lin: leerLineas(), gl, gv, mi, rl, rv} */
 function html(x){
@@ -134,7 +134,7 @@ function html(x){
  }
  return s+'<div class="evNota">Todo a 90 minutos, sin prórroga. Sale de la línea de antes del juego (DraftKings por ESPN), el marcador, el minuto y las rojas. Los tiros y el «peligro» no mueven el %: en 725 partidos casi no adelantaron goles antes del 70. ESPN llega unos 30 segundos tarde.</div>';
 }
-var API={minuto:minuto,falta:falta,antes:antes,goles:goles,calcular:calcular,cuota:cuota,leerLineas:leerLineas,html:html,reparto:reparto,masDe:masDe};
+var API={esc:esc,pct:pct,fila:fila,CSS:CSS,minuto:minuto,falta:falta,antes:antes,goles:goles,calcular:calcular,cuota:cuota,leerLineas:leerLineas,html:html,reparto:reparto,masDe:masDe};
 root.OVAReloj=API;
 if(typeof module!=='undefined'&&module.exports) module.exports=API;
 })(typeof window!=='undefined'?window:globalThis);
