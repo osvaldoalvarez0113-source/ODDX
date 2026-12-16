@@ -605,7 +605,7 @@ function pedirLinea(g,state){
  var c=LIN[g.key]||(LIN[g.key]={t:0,lin:null,error:false,yendo:false,id:''}), cada=state==='in'?25000:(state==='pre'?300000:36e5);
  if(c.yendo||Date.now()-c.t<(c.error?15000:cada)) return c;
  c.yendo=true;
- idEspn(g,c).then(function(id){ return getJSON((APP==='fut'?CORE+g.slug:COREUS+(APP==='nba'?'basketball/leagues/nba':'baseball/leagues/mlb'))+'/events/'+id+'/competitions/'+id+'/odds?limit=25'); }).then(function(j){
+ idEspn(g,c).then(function(id){ return getJSON((APP==='fut'?CORE+g.slug:COREUS+(APP==='nba'?'basketball/leagues/nba':'baseball/leagues/mlb'))+'/events/'+id+'/competitions/'+id+'/odds?limit=25&_='+Date.now()); }).then(function(j){
   var l=APP==='fut'?root.OVAReloj.leerLineas(j):root.OVAReloj.leer2(j); if(c.lin&&c.lin.pre&&!l.pre) l.pre=c.lin.pre;
   c.lin=l; c.error=false; },function(){ c.error=true; }).then(function(){
   c.t=Date.now(); c.yendo=false;

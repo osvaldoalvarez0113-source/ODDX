@@ -110,8 +110,12 @@ async function pedir(u) {
 async function tandas(l, n, f) { for (let i = 0; i < l.length; i += n) await Promise.all(l.slice(i, i + n).map(f)); }
 /* ESPN agrupa los partidos por día de Nueva York: se pide ese día escrito (y el siguiente, solo al probar) */
 function diaNY(ts) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(ts)).replace(/-/g, ''); }
-async function lista(ligas, ts) { const out = [], d = diaNY(ts || Date.now()); await tandas(ligas, 6, async l => { (US[l] ? juegosUS(await pedir(SPORTS + US[l].sitio + '/scoreboard?limit=100&dates=' + d), l) : partidos(await pedir(SITE + l + '/scoreboard?limit=200&dates=' + d), l)).forEach(p => out.push(p)); }); return out; }
-const coreOdds = p => (US[p.liga] ? CSP + US[p.liga].core : CORE + p.liga) + '/events/' + p.id + '/competitions/' + p.id + '/odds?limit=25';
+/* el día de ESPN es el de Nueva York, pero un juego del oeste sigue vivo pasada la medianoche: hasta las 5 a. m. cuenta el día anterior */
+const diaJuego = ms => diaNY(ms - 5 * 36e5);
+/* ESPN guarda copias viejas de la misma dirección (la línea en vivo se quedaba congelada 12 minutos): cada pedido va con su hora */
+const fresco = () => '&_=' + Date.now();
+async function lista(ligas, ts) { const out = [], d = diaJuego(ts || Date.now()); await tandas(ligas, 6, async l => { (US[l] ? juegosUS(await pedir(SPORTS + US[l].sitio + '/scoreboard?limit=100&dates=' + d + fresco()), l) : partidos(await pedir(SITE + l + '/scoreboard?limit=200&dates=' + d + fresco()), l)).forEach(p => out.push(p)); }); return out; }
+const coreOdds = p => (US[p.liga] ? CSP + US[p.liga].core : CORE + p.liga) + '/events/' + p.id + '/competitions/' + p.id + '/odds?limit=25' + fresco();
 async function eventosDe(p) { const u = US[p.liga]; return ((await pedir(KAPI + '/events?series_ticker=' + (u ? u.serie : SERIES[p.liga]) + 'GAME&status=open&limit=200' + (u ? '&with_nested_markets=true' : ''))) || {}).events || []; }
 
 async function grabar(dir) {
