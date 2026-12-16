@@ -2,7 +2,7 @@
  "name": "Tiempo de Ganar",
  "short_name": "Tiempo de Ganar",
  "id": "./tiempo.html",
- "description": "Lo que se está jugando ahora: cuánto le queda a cada jugada y su cuota justa",
+ "description": "Lo que se está jugando ahora: cuánto vale cada jugada y a cómo la vende Kalshi",
  "start_url": "tiempo.html",
  "scope": "./",
  "display": "standalone",

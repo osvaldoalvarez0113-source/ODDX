@@ -4,10 +4,12 @@
      · En vivo: cada juego con su reloj, lo que le queda a cada lado y la jugada más probable.
      · Mejores: las más probables ahora y los favoritos a los que les mejoró la cuota (van perdiendo o empatados).
      · Mis picks: lo que se anota con ＋, calificado solo al terminar, y si acierta lo que el reloj decía.
-   Fuente: ESPN (marcador, línea de cierre y línea en vivo de DraftKings). Solo lee. No cambia nada de OVA: guarda aparte (ova_tiempo_*). */
+   Osvaldo juega en Kalshi: todo va en centavos (un «Sí» a 64¢ paga $1; el % del reloj es el precio justo) con el precio real de compra (kalshivivo.js).
+   Fuentes: ESPN (marcador, línea de cierre y línea en vivo de DraftKings) y Kalshi por el Worker kalshi-ova. Solo lee. No cambia nada de OVA: guarda aparte (ova_tiempo_*). */
 (function(root){
 "use strict";
 var R=root.OVAReloj; if(!R&&typeof require!=='undefined') R=require('./relojus.js');
+var K=root.OVAKalshiVivo; if(!K&&typeof require!=='undefined') K=require('./kalshivivo.js');
 var SITIO='https://site.api.espn.com/apis/site/v2/sports/', CORE='https://sports.core.api.espn.com/v2/sports/';
 var LIGAS=[['nba','','NBA'],['mlb','','MLB'],['fut','eng.1','Premier League'],['fut','esp.1','LaLiga'],['fut','ita.1','Serie A'],['fut','ger.1','Bundesliga'],['fut','fra.1','Ligue 1'],
  ['fut','uefa.champions','Champions'],['fut','uefa.europa','Europa League'],['fut','uefa.europa.conf','Conference'],['fut','mex.1','Liga MX'],['fut','usa.1','MLS'],
@@ -16,13 +18,17 @@ var LIGAS=[['nba','','NBA'],['mlb','','MLB'],['fut','eng.1','Premier League'],['
 var RUTA={nba:'basketball/nba',mlb:'baseball/mlb'}, RUTAC={nba:'basketball/leagues/nba',mlb:'baseball/leagues/mlb'};
 
 /* =============== funciones puras (pruebas.js) =============== */
-var esc=R.esc, pct=R.pct, cuota=R.cuota;
+var esc=R.esc, pct=R.pct;
+/* el precio justo en Kalshi es el mismo % en centavos */
+function cen(p){ return Math.max(1,Math.min(99,Math.round(p*100)))+'¢'; }
+function serie(g){ return g.dep==='fut'?K.SERIES[g.slug]:(g.dep==='nba'?'KXNBA':'KXMLB'); }
+function paraKalshi(g){ return {us:g.dep!=='fut',h:g.h.n,a:g.a.n,sh:g.h.ab,sa:g.a.ab,ts:g.ts}; }
 function num(v){ var n=parseInt(v,10); return isFinite(n)?n:0; }
 /* el día de ESPN es el de Nueva York; hasta las 5 a. m. cuenta el anterior (juegos del oeste) */
 function diaJuego(ms){ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms-18e6)).replace(/-/g,''); }
 function urlDia(l,dia,ahora){ return SITIO+(l.dep==='fut'?'soccer/'+l.slug:RUTA[l.dep])+'/scoreboard?limit=200&dates='+dia+'&_='+ahora; }
 function urlLinea(g,ahora){ return CORE+(g.dep==='fut'?'soccer/leagues/'+g.slug:RUTAC[g.dep])+'/events/'+g.id+'/competitions/'+g.id+'/odds?limit=25&_='+ahora; }
-function equipo(c){ var t=c.team||{}, u=String(t.logo||''); return {id:String(t.id||''),n:t.displayName||'?',c:t.shortDisplayName||t.displayName||'?',logo:/^https:\/\//.test(u)?u:'',sc:num(c.score)}; }
+function equipo(c){ var t=c.team||{}, u=String(t.logo||''); return {id:String(t.id||''),n:t.displayName||'?',c:t.shortDisplayName||t.displayName||'?',ab:String(t.abbreviation||''),logo:/^https:\/\//.test(u)?u:'',sc:num(c.score)}; }
 /* marcador a los 90 de una copa que siguió en prórroga o penales: ESPN no lo da, se cuentan los goles con minuto 90 o menos (90'+4' vale).
    Solo si todos los goles de la lista cuadran con el marcador final; si no, null y ese pick no se califica */
 function a90(ds,h,a){
@@ -55,11 +61,11 @@ function reloj(g){
  return {f:Math.min(1,((g.inn-1)*6+g.baja*3+g.outs)/54),a:(g.baja?'▼':'▲')+g.inn,b:g.outs+(g.outs===1?' out':' outs')};
 }
 var GOL={}, FZA={};
-/* todo lo que se sabe de un juego con su línea: % de cada lado, antes y ahora, y la lista de jugadas [{t, k, p, antes, casa, lado, l}] */
-function calcular(g,lin){
+/* todo lo que se sabe de un juego con su línea: % de cada lado, antes y ahora, y la lista de jugadas [{t, k, p, antes, casa, lado, l, kal: precio en Kalshi}] */
+function calcular(g,lin,kal){
  var P=lin&&lin.pre, v=(lin&&lin.vivo)||null; if(!P||P.L==null) return null;
  var vivo=g.st==='in', o={ops:[]}, h=g.h.c, a=g.a.c, T=g.h.sc+g.a.sc, k, r, A;
- function ag(t,kind,p,antes,casa,lado,l){ if(p>0.03&&p<0.97) o.ops.push({t:t,k:kind,p:p,antes:antes,casa:vivo&&casa!=null?casa:null,lado:lado,l:l==null?null:l}); }
+ function ag(t,kind,p,antes,casa,lado,l){ if(p>0.03&&p<0.97) o.ops.push({t:t,k:kind,p:p,antes:antes,casa:vivo&&casa!=null?casa:null,lado:lado,l:l==null?null:l,kal:K.precio(kal,lado,l)}); }
  if(g.dep==='fut'){
   k=[P.L,P.V,P.linea,P.over].join(); var go=GOL[k]||(GOL[k]=R.goles(P.L,P.V,P.linea,P.over)); if(!go) return null;
   A=R.antes(go.l,go.v); if(vivo&&(g.extra||!g.mi)) return null;
@@ -69,7 +75,8 @@ function calcular(g,lin){
   ag(h+' o empate','doble',r.L+r.E,A.L+A.E,v&&v.L+v.E,'LE'); ag(a+' o empate','doble',r.V+r.E,A.V+A.E,v&&v.V+v.E,'VE');
   [0,1,2,3].forEach(function(i){ var l=T+i+0.5, m=r.mas(l), am=A.masde(l), c=v&&v.linea===l?v.over:null; ag('Más de '+l+' goles','total',m,am,c,'M',l); ag('Menos de '+l+' goles','total',1-m,1-am,c==null?null:1-c,'N',l); });
  } else {
-  if(!P.T) return null; var l=v&&v.T?v.T:P.T, uni=g.dep==='nba'?' puntos':' carreras'; if(l%1===0) l+=0.5;
+  if(!P.T) return null; var l=v&&v.T?v.T:P.T, uni=g.dep==='nba'?' puntos':' carreras', ks=Object.keys((kal&&kal.t)||{}).map(Number); if(l%1===0) l+=0.5;
+  if(ks.length&&ks.indexOf(l)<0) l=ks.reduce(function(a,b){ return Math.abs(b-l)<Math.abs(a-l)?b:a; });   /* la línea que sí vende Kalshi */
   if(g.dep==='nba'){ A=R.nba({p:P.L,T:P.T,t:0,h:0,a:0}); r=vivo?R.nba({p:P.L,T:P.T,t:R.segundos(g.per||1,g.clk)||0,h:g.h.sc,a:g.a.sc}):A; }
   else { k=[P.L.toFixed(3),P.T,(P.over||0.5).toFixed(2)].join(); var F=FZA[k]||(FZA[k]=R.fuerzaMlb(P.L,P.T,P.over||0.5)), en=function(i,b,u,bs,x,y){ return R.mlb({mh:F.mh,ma:F.ma,inn:i,baja:b,outs:u,b:bs,h:x,a:y,post:g.post}); }; A=en(1,0,0,0,0,0); r=vivo?en(g.inn,g.baja,g.outs,g.b,g.h.sc,g.a.sc):A; }
   o.L=r.L; o.E=0; o.V=r.V; o.aL=P.L; o.aE=0; o.aV=1-P.L; o.cL=v&&v.L; o.cV=v&&v.L!=null?1-v.L:null; o.total=r.total;
@@ -85,7 +92,7 @@ function mejor(c){ return c?c.ops.filter(function(x){ return x.p>=0.55&&x.p<=0.9
 function mejoro(g,c){
  if(!c||g.st!=='in') return null; var L=c.aL>=c.aV, antes=L?c.aL:c.aV, ya=L?c.L:c.V, d=L?g.h.sc-g.a.sc:g.a.sc-g.h.sc, casa=L?c.cL:c.cV;
  if(antes<0.55||ya>antes-0.05||ya<0.2||d>0) return null;
- return {eq:L?g.h:g.a,lado:L?'L':'V',antes:antes,p:ya,casa:casa==null?null:casa,d:d,noPierde:g.dep==='fut'?ya+c.E:null,op:c.ops.filter(function(x){ return x.k==='gana'&&x.lado===(L?'L':'V'); })[0]||null};
+ return {eq:L?g.h:g.a,lado:L?'L':'V',antes:antes,p:ya,casa:casa==null?null:casa,d:d,noPierde:g.dep==='fut'?ya+c.E:null,op:c.ops.filter(function(x){ return x.k==='gana'&&x.lado===(L?'L':'V'); })[0]||null,np:c.ops.filter(function(x){ return x.lado===(L?'LE':'VE'); })[0]||null};
 }
 /* lo que pasó de verdad con favoritos así, solo donde se midió; si no hay caso parecido, nada */
 function historia(g,m){
@@ -97,8 +104,12 @@ function historia(g,m){
  }
  var q={4:[45,37,24],6:[41,24,16],8:[30,15,10]}[g.baja||g.outs?0:g.inn]; return q&&m.antes>=0.6&&d>=1&&d<=3?'Favoritos de 60%+ perdiendo por '+d+' tras la '+(g.inn-1)+'.ª: ganaron '+q[d-1]+' de cada 100.':'';
 }
-/* americana → % que hace falta */
-function necesita(am){ return am>0?100/(am+100):-am/(-am+100); }
+/* lo que se paga de verdad: Kalshi si vende, si no la línea en vivo sin margen, si no el reloj */
+function cuesta(c,lado){ var o=c.ops.filter(function(x){ return x.k==='gana'&&x.lado===lado; })[0]; if(!o) return null; return o.kal?o.kal.c:Math.round(100*(o.casa!=null?o.casa:o.p)); }
+/* ¿el reloj y el mercado están lejos? 8 puntos o más */
+function lejos(o){ var m=o.kal&&o.kal.m!=null?o.kal.m:o.casa; return m!=null&&Math.abs(o.p-m)>=0.08; }
+/* cómo se compra en Kalshi: «Gana o empata» es el No del rival y el Menos es el No del Más */
+function comoNo(g,o){ return o.lado==='LE'?'No de '+g.a.c:(o.lado==='VE'?'No de '+g.h.c:(o.lado==='N'?'No de Más de '+o.l:'')); }
 /* califica un pick con el juego terminado: 1 acertó, 0 falló, null todavía no termina, 'x' no cuenta (suspendido o sin marcador de los 90). El fútbol se cuenta a 90 minutos */
 function calificar(p,g){
  if(!g||g.st!=='post') return null; if(g.anulado) return 'x';
@@ -107,14 +118,14 @@ function calificar(p,g){
 }
 function resumen(l){ var f=l.filter(function(p){ return p.res===0||p.res===1; }), s=0, e=0; f.forEach(function(p){ s+=p.res; e+=p.p; }); return {n:f.length,si:s,esperado:e,abiertos:l.filter(function(p){ return p.res==null; }).length}; }
 
-var API={LIGAS:LIGAS,diaJuego:diaJuego,urlDia:urlDia,urlLinea:urlLinea,leerJuegos:leerJuegos,reloj:reloj,calcular:calcular,mejor:mejor,mejoro:mejoro,historia:historia,necesita:necesita,calificar:calificar,resumen:resumen};
+var API={LIGAS:LIGAS,diaJuego:diaJuego,urlDia:urlDia,urlLinea:urlLinea,leerJuegos:leerJuegos,reloj:reloj,calcular:calcular,mejor:mejor,mejoro:mejoro,historia:historia,cen:cen,serie:serie,paraKalshi:paraKalshi,cuesta:cuesta,lejos:lejos,comoNo:comoNo,calificar:calificar,resumen:resumen};
 root.OVATiempo=API;
 if(typeof module!=='undefined'&&module.exports) module.exports=API;
 if(!root.document||!root.document.getElementById('tg')) return;
 
 /* =============== pantalla =============== */
-var doc=root.document, KP='ova_tiempo_picks_v1', KA='ova_tiempo_avisos_v1', TICK=15000;
-var S={v:'vivo',abre:null,js:{},lin:{},serie:{},barrido:0,upd:0,error:false,ocupado:false,picks:leer(KP,[]),avisos:leer(KA,{})};
+var doc=root.document, KP='ova_tiempo_picks_v1', KA='ova_tiempo_avisos_v2', TICK=15000;
+var S={v:'vivo',abre:null,js:{},lin:{},serie:{},kev:{},kt:{},kMal:false,barrido:0,upd:0,error:false,ocupado:false,picks:leer(KP,[]),avisos:leer(KA,{})};
 function leer(k,d){ try{ var j=JSON.parse(root.localStorage.getItem(k)); return j&&typeof j==='object'&&Array.isArray(j)===Array.isArray(d)?j:d; }catch(e){ return d; } }
 function guardar(k,v){ try{ root.localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
 function pedir(u){ var c=new AbortController(), t=setTimeout(function(){ c.abort(); },9000); return fetch(u,{signal:c.signal}).then(function(r){ clearTimeout(t); if(!r.ok) throw new Error(r.status); return r.json(); },function(e){ clearTimeout(t); throw e; }); }
@@ -122,7 +133,8 @@ function tandas(l,n,f){ var i=0; function uno(){ if(i>=l.length) return Promise.
 function lista(){ return Object.keys(S.js).map(function(k){ return S.js[k]; }); }
 function vivos(){ return lista().filter(function(g){ return g.st==='in'; }).sort(function(a,b){ return a.ts-b.ts||(a.key<b.key?-1:1); }); }
 function proximos(){ var t=Date.now(); return lista().filter(function(g){ return g.st==='pre'&&!g.anulado&&g.ts>t-54e5; }).sort(function(a,b){ return a.ts-b.ts||(a.key<b.key?-1:1); }); }
-function calc(g){ var c=S.lin[g.key]; return c?calcular(g,c.lin):null; }
+function kalshi(g){ var e=S.kev[serie(g)], j=e&&e.l&&K.juego(e.l,paraKalshi(g),serie(g)), t=S.kt[g.key]; return j?{g:j.g,total:j.total,t:t?t.t:null}:null; }
+function calc(g){ var c=S.lin[g.key]; return c?calcular(g,c.lin,kalshi(g)):null; }
 
 function bajarDias(ls,dia){
  var bien=0; return tandas(ls,6,function(l){ return pedir(urlDia(l,dia,Date.now())).then(function(j){ bien++; leerJuegos(j,l).forEach(function(g){ S.js[g.key]=g; }); }); }).then(function(){ return bien; });
@@ -133,6 +145,14 @@ function bajarLineas(gs){
    function(){ var c=S.lin[g.key]; S.lin[g.key]={t:Date.now(),mal:true,lin:c?c.lin:null}; });
  });
 }
+/* Kalshi: una llamada por liga trae todos los ganadores; los goles o puntos, una por juego en vivo (o el que está abierto) */
+function bajarKalshi(vs,ps){
+ var t=Date.now(), ss={}; ps.forEach(function(g){ var k=serie(g); if(k&&!ss[k]) ss[k]=12e4; }); vs.forEach(function(g){ var k=serie(g); if(k) ss[k]=3e4; });
+ var l=Object.keys(ss).filter(function(k){ var e=S.kev[k]; return !e||t-e.t>ss[k]; }), mal=0;
+ return tandas(l,4,function(k){ return pedir(K.PUENTE+'/events?series_ticker='+k+'GAME&status=open&with_nested_markets=true&limit=200').then(function(j){ S.kev[k]={t:Date.now(),l:(j&&j.events)||[],ok:Date.now()}; },function(){ mal++; var e=S.kev[k]; S.kev[k]={t:Date.now(),l:e&&Date.now()-e.ok<18e4?e.l:null,ok:e?e.ok:0}; }); })
+ .then(function(){ if(l.length) S.kMal=mal===l.length; var ab=S.abre&&S.js[S.abre], gs=ab&&ab.st==='pre'?vs.concat([ab]):vs;
+  return tandas(gs.filter(function(g){ var e=S.kt[g.key]; return !e||Date.now()-e.c>3e4; }),4,function(g){ var k=kalshi(g); if(!k) return; return pedir(K.PUENTE+'/markets?limit=100&event_ticker='+k.total).then(function(j){ S.kt[g.key]={c:Date.now(),ok:Date.now(),t:K.leerGoles(j&&j.markets)}; },function(){ var e=S.kt[g.key]; S.kt[g.key]={c:Date.now(),ok:e?e.ok:0,t:e&&Date.now()-e.ok<18e4?e.t:null}; }); }); });
+}
 function ciclo(){
  if(S.ocupado||doc.hidden) return; S.ocupado=true;
  var t=Date.now(), dia=diaJuego(t), todo=t-S.barrido>24e4||S.dia!==dia, ls=todo?LIGAS:LIGAS.filter(function(l){ return lista().some(function(g){ return g.key.indexOf(l.k+'/')===0&&(g.st==='in'||(g.st==='pre'&&g.ts-t<6e5)); }); });
@@ -140,7 +160,7 @@ function ciclo(){
  (ls.length?bajarDias(ls,dia):Promise.resolve(1)).then(function(n){
   S.error=ls.length>0&&!n; if(n){ S.upd=Date.now(); if(todo) S.barrido=t; }
   if(todo&&n&&!vivos().length&&!proximos().length) return bajarDias(LIGAS,diaJuego(t+864e5));        /* no queda nada hoy: lo de mañana */
- }).then(function(){ pintar(); return bajarLineas(vivos().concat(proximos().slice(0,24))); }).then(function(){
+ }).then(function(){ pintar(); var v=vivos(), p=proximos().slice(0,24); return Promise.all([bajarLineas(v.concat(p)),bajarKalshi(v,p)]); }).then(function(){
   vivos().forEach(function(g){ var c=calc(g); if(!c) return; var s=S.serie[g.key]||(S.serie[g.key]=[]), f=reloj(g).f; if(!s.length||s[s.length-1][0]!==f||s[s.length-1][1]!==c.L) s.push([f,c.L]); if(s.length>400) s.shift(); });
   revisarAvisos(); return cerrarPicks();
  }).catch(function(){}).then(function(){ S.ocupado=false; pintar(); });
@@ -149,7 +169,7 @@ function ciclo(){
 function anotar(g,lado,l){
  var c=calc(g), o=c&&c.ops.filter(function(x){ return x.lado===lado&&x.l===l; })[0]; if(!o) return;
  var id=g.key+'|'+lado+(l==null?'':l); if(S.picks.some(function(p){ return p.id===id&&p.res==null; })){ S.picks=S.picks.filter(function(p){ return !(p.id===id&&p.res==null); }); guardar(KP,S.picks); aviso('Quitado de Mis picks'); return pintar(); }
- var r=reloj(g); S.picks.unshift({id:id,key:g.key,dep:g.dep,slug:g.slug,gid:g.id,ts:g.ts,liga:g.liga,par:nombres(g),t:o.t,lado:lado,l:l,p:Math.round(o.p*1000)/1000,casa:o.casa==null?null:Math.round(o.casa*1000)/1000,
+ var r=reloj(g); S.picks.unshift({id:id,key:g.key,dep:g.dep,slug:g.slug,gid:g.id,ts:g.ts,liga:g.liga,par:nombres(g),t:o.t,lado:lado,l:l,p:Math.round(o.p*1000)/1000,kal:o.kal?o.kal.c:null,
   cuando:g.st==='in'?(r.a+' '+r.b).trim()+' · '+tanteo(g):'antes',anot:Date.now(),res:null});
  S.picks=S.picks.slice(0,500); aviso(guardar(KP,S.picks)?'Anotado: '+o.t:'No se pudo guardar en este teléfono'); pintar();
 }
@@ -162,12 +182,11 @@ function cerrarPicks(){
 /* ---------- avisos de cuota (solo con la app abierta) ---------- */
 function revisarAvisos(){
  Object.keys(S.avisos).forEach(function(k){ var w=S.avisos[k], g=S.js[k]; if(w.ts<Date.now()-864e5||(g&&g.st==='post')){ delete S.avisos[k]; guardar(KA,S.avisos); return; }
-  if(!g||g.st!=='in'||w.ya) return; var c=calc(g); if(!c) return; var q=w.lado==='L'?(c.cL!=null?c.cL:c.L):(c.cV!=null?c.cV:c.V); if(q>necesita(w.meta)||q<0.03) return;
-  w.ya=true; guardar(KA,S.avisos); var t='🎯 '+w.n+' ya llegó a '+signo(w.meta)+' ('+conMarcador(g)+')'; aviso(t,9000);
+  if(!g||g.st!=='in'||w.ya) return; var c=calc(g); if(!c) return; var q=cuesta(c,w.lado); if(q==null||q>w.meta||q<3) return;
+  w.ya=true; guardar(KA,S.avisos); var t='🎯 '+w.n+' bajó a '+q+'¢ ('+conMarcador(g)+')'; aviso(t,9000);
   try{ if(root.Notification&&Notification.permission==='granted') navigator.serviceWorker.ready.then(function(r){ return r.showNotification('Tiempo de Ganar',{body:t,icon:'tiempo-192.png',tag:k}); }).catch(function(){}); }catch(e){}
  });
 }
-function signo(a){ return a>0?'+'+a:'−'+Math.abs(a); }
 var tAv=0; function aviso(t,ms){ var e=doc.getElementById('tgAviso'); e.textContent=t; e.className='on'; clearTimeout(tAv); tAv=setTimeout(function(){ e.className=''; },ms||2600); }
 
 /* ---------- piezas ---------- */
@@ -186,16 +205,17 @@ function tarjeta(g){
  function eq(e,k,p){ return '<div class="eq'+(gana===k?' on':'')+'">'+logo(e)+'<span>'+esc(e.c)+'</span><em>'+e.sc+'</em><u>'+(p==null?'':pct(p))+'</u></div>'; }
  return '<button type="button" class="cd" data-a="abre" data-k="'+esc(g.key)+'"><div class="lg"><span class="pt"></span>'+esc(g.liga)+'</div><div class="cu">'+aro(g)+'<div class="eqs">'+(g.dep==='fut'?eq(g.h,'h',c&&c.L)+eq(g.a,'a',c&&c.V):eq(g.a,'a',c&&c.V)+eq(g.h,'h',c&&c.L))+'</div></div>'+
   (c?barra(g,c)+(c.E>0.005?'<div class="em">Empate '+pct(c.E)+'</div>':''):'<div class="em">'+(g.extra?'Prórroga: los 90 minutos ya se acabaron.':(L&&L.lin&&!L.lin.pre?'ESPN no publicó la línea: sin ella no hay reloj.':'Buscando la línea…'))+'</div>')+
-  (m?'<div class="mj">💵 <b>'+esc(m.eq.c)+'</b> era '+pct(m.antes)+' ('+cuota(m.antes)+') y ahora es '+pct(m.p)+' (<b>'+cuota(m.p)+'</b>)</div>':(b?'<div class="mp">Más probable: <b>'+esc(b.t)+'</b> '+pct(b.p)+' <s>'+cuota(b.p)+'</s></div>':''))+'</button>';
+  (m?'<div class="mj">💵 <b>'+esc(m.eq.c)+'</b> valía '+cen(m.antes)+' y ahora <b>'+cen(m.p)+'</b>'+(m.op&&m.op.kal?' · en Kalshi a <b>'+m.op.kal.c+'¢</b>':'')+'</div>':(b?'<div class="mp">Más probable: <b>'+esc(b.t)+'</b> '+pct(b.p)+(b.kal?' <s>· Kalshi '+b.kal.c+'¢</s>':'')+'</div>':''))+'</button>';
 }
 function filaOp(g,o,par){
- var ya=S.picks.some(function(p){ return p.id===g.key+'|'+o.lado+(o.l==null?'':o.l)&&p.res==null; }), r=reloj(g), lejos=o.casa!=null&&Math.abs(o.p-o.casa)>=0.08;
- return '<div class="op"><div class="x"'+(par?' data-a="abre" data-k="'+esc(g.key)+'" role="button" tabindex="0"':'')+'><b>'+esc(o.t)+'</b>'+(par?'<span>'+esc(conMarcador(g))+' · '+esc((r.a+' '+r.b).trim())+'</span>':'')+
-  (o.casa!=null||!par?'<span>'+(o.antes!=null?'antes '+pct(o.antes):'')+(o.casa!=null?(o.antes!=null?' · ':'')+'la casa '+pct(o.casa)+(lejos?' ⚠️':''):'')+'</span>':'')+'</div><div class="n"><b>'+pct(o.p)+'</b><span>'+(cuota(o.p)||'—')+'</span></div>'+
+ var ya=S.picks.some(function(p){ return p.id===g.key+'|'+o.lado+(o.l==null?'':o.l)&&p.res==null; }), r=reloj(g), no=o.kal&&o.kal.no?comoNo(g,o):'';
+ var d=[o.antes!=null?'antes '+pct(o.antes):'',!o.kal&&o.casa!=null?'DraftKings '+pct(o.casa):'',lejos(o)?'⚠️':''].filter(Boolean).join(' · ');
+ return '<div class="op"><div class="x"'+(par?' data-a="abre" data-k="'+esc(g.key)+'" role="button" tabindex="0"':'')+'><b>'+esc(o.t)+'</b>'+(no?'<span class="no">Kalshi: '+esc(no)+'</span>':'')+(par?'<span>'+esc(conMarcador(g))+' · '+esc((r.a+' '+r.b).trim())+'</span>':'')+(d?'<span>'+d+'</span>':'')+
+  '</div><div class="n"><b>'+pct(o.p)+'</b><span>'+(o.kal?'Kalshi <em>'+o.kal.c+'¢</em>':'justo '+cen(o.p))+'</span></div>'+
   '<button type="button" class="mas'+(ya?' ya':'')+'" data-a="anota" data-k="'+esc(g.key)+'" data-l="'+o.lado+'" data-n="'+(o.l==null?'':o.l)+'" aria-label="'+(ya?'Quitar de':'Anotar en')+' Mis picks">'+(ya?'✓':'＋')+'</button></div>';
 }
 function vacio(t,s){ return '<div class="va"><b>'+t+'</b>'+(s?'<span>'+s+'</span>':'')+'</div>'; }
-function filaProx(g){ var c=calc(g); return '<button type="button" class="px" data-a="abre" data-k="'+esc(g.key)+'"><time>'+esc(hora(g.ts))+'</time><div><b>'+esc(nombres(g))+'</b><span>'+esc(g.liga)+(c?' · '+esc((c.aL>=c.aV?g.h:g.a).c)+' '+pct(Math.max(c.aL,c.aV)):'')+'</span></div><i>›</i></button>'; }
+function filaProx(g){ var c=calc(g); return '<button type="button" class="px" data-a="abre" data-k="'+esc(g.key)+'"><time>'+esc(hora(g.ts))+'</time><div><b>'+esc(nombres(g))+'</b><span>'+esc(g.liga)+(c?' · '+esc((c.aL>=c.aV?g.h:g.a).c)+' '+pct(Math.max(c.aL,c.aV))+(function(o){ return o?' · Kalshi '+o.kal.c+'¢':''; })(c.ops.filter(function(o){ return o.k==='gana'&&o.kal&&o.lado===(c.aL>=c.aV?'L':'V'); })[0]):'')+'</span></div><i>›</i></button>'; }
 function vistaVivo(){
  var v=vivos(), p=proximos(), s='';
  if(v.length) s+='<h2>Ahora <em>'+v.length+'</em></h2>'+v.map(tarjeta).join('');
@@ -206,40 +226,43 @@ function vistaVivo(){
 function vistaMejores(){
  var v=vivos().map(function(g){ return {g:g,c:calc(g)}; }), top=v.map(function(x){ return {g:x.g,o:mejor(x.c)}; }).filter(function(x){ return x.o; }).sort(function(a,b){ return b.o.p-a.o.p; }),
   mj=v.map(function(x){ return {g:x.g,m:mejoro(x.g,x.c)}; }).filter(function(x){ return x.m&&x.m.op; }).sort(function(a,b){ return b.m.p-a.m.p; });
- var s='<h2>🏆 Más probables ahora</h2><p class="nt">Una por juego, entre 55 y 90%. Debajo del %, la cuota justa: si te pagan menos que eso, estás pagando de más.</p>';
+ var s='<h2>🏆 Más probables ahora</h2><p class="nt">Una por juego, entre 55 y 90%. El % es también el precio justo: si dice 64%, en Kalshi vale 64¢. Debajo, a cómo lo venden ahora.</p>';
  s+=top.length?'<div class="ls">'+top.slice(0,12).map(function(x){ return filaOp(x.g,x.o,true); }).join('')+'</div>':vacio('Nada por ahora','Sale cuando hay juegos en vivo con su línea.');
- s+='<h2>💵 Les mejoró la cuota</h2><p class="nt">Eran favoritos y van perdiendo o empatados. Paga más porque ganan menos veces: mira el % de ahora, no el de antes.</p>';
- s+=mj.length?mj.map(function(x){ var m=x.m, h=historia(x.g,m); return '<div class="ls mjr"><div class="cmb"><span>Antes <b>'+pct(m.antes)+'</b> '+cuota(m.antes)+'</span><i>→</i><span>Ahora <b>'+pct(m.p)+'</b> '+cuota(m.p)+'</span></div>'+filaOp(x.g,m.op,true)+(m.noPierde?'<p>No pierde (gana o empata): <b>'+pct(m.noPierde)+'</b> '+cuota(m.noPierde)+'</p>':'')+(h?'<p>📊 '+esc(h)+'</p>':'')+'</div>'; }).join(''):vacio('Ningún favorito en apuros','Aquí sale cuando uno de 55% o más empieza perdiendo o se le complica.');
- return s+'<p class="nt">⚠️ = el reloj y la casa se separan 8 puntos o más. Casi siempre es que la casa sabe algo que el reloj no ve: una lesión, faltas, un cambio de lanzador. No es una ganga.</p>';
+ s+='<h2>💵 Favoritos que bajaron de precio</h2><p class="nt">Van perdiendo o empatados. Cuestan menos porque ganan menos veces: mira el % de ahora, no el de antes.</p>';
+ s+=mj.length?mj.map(function(x){ var m=x.m, h=historia(x.g,m); return '<div class="ls mjr"><div class="cmb"><span>Antes <b>'+cen(m.antes)+'</b></span><i>→</i><span>Ahora vale <b>'+cen(m.p)+'</b></span></div>'+filaOp(x.g,m.op,true)+(m.noPierde?'<p>Gana o empata: <b>'+pct(m.noPierde)+'</b>'+(m.np&&m.np.kal?' · Kalshi, No de '+esc((m.lado==='L'?x.g.a:x.g.h).c)+' a <b>'+m.np.kal.c+'¢</b>':'')+'</p>':'')+(h?'<p>📊 '+esc(h)+'</p>':'')+'</div>'; }).join(''):vacio('Ningún favorito en apuros','Aquí sale cuando uno de 55% o más empieza perdiendo o se le complica.');
+ return s+'<p class="nt">⚠️ = el reloj y el mercado se separan 8 puntos o más. Casi siempre el mercado sabe algo que el reloj no ve: una lesión, faltas, un cambio de lanzador. No es una ganga.</p>'+pieK();
 }
+function pieK(){ return '<p class="nt">'+(S.kMal?'Kalshi no contesta ahora mismo: donde dice «justo» es el precio que saca el reloj.':'Kalshi se lee cada medio minuto y puede venir hasta un minuto atrás: confirma el precio antes de comprar. La comisión va aparte, hasta unos 2¢ por contrato.')+'</p>'; }
 function vistaPicks(){
  var r=resumen(S.picks), s='<h2>Mis picks</h2>';
  if(!S.picks.length) return s+vacio('Todavía no has anotado ninguno','Toca ＋ al lado de una jugada. Se califica sola cuando termina el juego.');
  s+='<div class="rs"><div><b>'+(r.n?r.si+' de '+r.n:'—')+'</b><span>acertados</span></div><div><b>'+(r.n?r.esperado.toFixed(1):'—')+'</b><span>esperaba el reloj</span></div><div><b>'+r.abiertos+'</b><span>por terminar</span></div></div>';
  if(r.n&&r.n<30) s+='<p class="nt">Con menos de 30 todavía manda la suerte.</p>';
- return s+'<div class="ls">'+S.picks.slice(0,120).map(function(p,i){ var g=S.js[p.key], e=p.res===1?'✅':(p.res===0?'❌':(p.res==='x'?'➖':'⏳')); return '<div class="op"><div class="x"><b>'+e+' '+esc(p.t)+'</b><span>'+esc(p.par)+(p.fin?' · final '+esc(p.fin):(g&&g.st==='in'?' · va '+tanteo(g):''))+'</span><span>Anotado: '+esc(p.cuando)+(p.res==='x'?' · no cuenta: se suspendió o no hay marcador de los 90':'')+'</span></div><div class="n"><b>'+pct(p.p)+'</b><span>'+cuota(p.p)+'</span></div><button type="button" class="mas" data-a="borra" data-i="'+i+'" aria-label="Borrar">×</button></div>'; }).join('')+'</div><p class="nt">Fútbol a 90 minutos. NBA y MLB con tiempo extra. Se guardan en este teléfono.</p>';
+ return s+'<div class="ls">'+S.picks.slice(0,120).map(function(p,i){ var g=S.js[p.key], e=p.res===1?'✅':(p.res===0?'❌':(p.res==='x'?'➖':'⏳')); return '<div class="op"><div class="x"><b>'+e+' '+esc(p.t)+'</b><span>'+esc(p.par)+(p.fin?' · final '+esc(p.fin):(g&&g.st==='in'?' · va '+tanteo(g):''))+'</span><span>Anotado: '+esc(p.cuando)+(p.res==='x'?' · no cuenta: se suspendió o no hay marcador de los 90':'')+'</span></div><div class="n"><b>'+pct(p.p)+'</b><span>'+(p.kal?'a '+p.kal+'¢':'justo '+cen(p.p))+'</span></div><button type="button" class="mas" data-a="borra" data-i="'+i+'" aria-label="Borrar">×</button></div>'; }).join('')+'</div><p class="nt">Fútbol a 90 minutos. NBA y MLB con tiempo extra. Se guardan en este teléfono.</p>';
 }
 function linea(g,c){
  var s=S.serie[g.key]||[]; if(s.length<4) return ''; var p=s.map(function(x){ return (x[0]*300).toFixed(1)+','+(70-x[1]*70).toFixed(1); }).join(' ');
  return '<div class="sk"><svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="300" y1="35" y2="35"/><polyline points="'+p+'"/></svg><span>'+esc(g.h.c)+' arriba ↑ · desde que abriste la app</span></div>';
 }
+/* las tablas del reloj vienen de OVA con cuota americana: aquí sobra, el % ya es el precio */
+function enCentavos(h){ return h.replace(/<th>Cuota justa<\/th>/g,'').replace(/<td class="m">[+−]\d+<\/td>/g,'').replace(/<td class="m"><\/td>/g,'').replace(/<div class="rjQ">[^<]*<\/div>/g,'').replace(/Debajo de cada %, la cuota justa\./g,'El % es el precio justo: 43% = 43¢.'); }
 function vistaJuego(g){
  var c=calc(g), L=S.lin[g.key], lin=L&&L.lin, s='<button type="button" class="vl" data-a="cierra">‹ Volver</button>';
  function eq(e){ return '<div class="te">'+logo(e)+'<b>'+esc(e.c)+'</b></div>'; }
  s+='<div class="lg ct">'+(g.st==='in'?'<span class="pt"></span>':'')+esc(g.liga)+'</div><div class="hd">'+eq(par(g)[0])+'<div class="md">'+(g.st==='pre'?'<strong class="hr">'+esc(hora(g.ts))+'</strong>':'<strong>'+par(g)[0].sc+'<i>–</i>'+par(g)[1].sc+'</strong>')+(g.st==='in'?aro(g,true):(g.st==='post'?'<span>'+(g.anulado?'No se jugó':'Final')+'</span>':''))+'</div>'+eq(par(g)[1])+'</div>';
  if(g.st==='post') return s+vacio('El juego terminó','Si lo anotaste, ya está calificado en Mis picks.');
  var fl=c?c.aL>=c.aV:true, f=fl?g.h:g.a, w=S.avisos[g.key];
- var av=c?'<div class="bx"><h3>🎯 Avísame cuando '+esc(f.c)+' pague</h3><div class="ch">'+[-150,-110,100,150,200,300].map(function(q){ return '<button type="button" class="'+(w&&w.meta===q?'on':'')+'" data-a="meta" data-k="'+esc(g.key)+'" data-q="'+q+'">'+signo(q)+'</button>'; }).join('')+'</div><p>'+(w&&w.ya?'Ya llegó a '+signo(w.meta)+'. ':'')+'Antes del juego: '+cuota(fl?c.aL:c.aV)+'. Avisa solo con la app abierta en pantalla.</p></div>':'';
+ var av=c?'<div class="bx"><h3>🎯 Avísame cuando '+esc(f.c)+' baje a</h3><div class="ch">'+[60,50,40,30,25,20].map(function(q){ return '<button type="button" class="'+(w&&w.meta===q?'on':'')+'" data-a="meta" data-k="'+esc(g.key)+'" data-q="'+q+'">'+q+'¢</button>'; }).join('')+'</div><p>'+(w&&w.ya?'Ya bajó a '+w.meta+'¢. ':'')+(g.st==='pre'?'Ahora: ':'Antes del juego valía ')+(g.st==='pre'?cuesta(c,fl?'L':'V')+'¢':cen(fl?c.aL:c.aV))+'. Avisa solo con la app abierta en pantalla.</p></div>':'';
  if(g.st==='pre'){
-  var x={state:'pre',home:g.h.c,away:g.a.c,lin:lin,error:L&&L.mal}; s+=av+(g.dep==='fut'?R.html(x):(g.dep==='nba'?R.htmlNba(x):R.htmlMlb(x)));
+  var x={state:'pre',home:g.h.c,away:g.a.c,lin:lin,error:L&&L.mal}; s+=av+enCentavos(g.dep==='fut'?R.html(x):(g.dep==='nba'?R.htmlNba(x):R.htmlMlb(x)));
   return s;
  }
  if(!c) return s+vacio(g.extra?'Prórroga':'Sin reloj',g.extra?'Los 90 minutos ya se acabaron y estas jugadas ya se decidieron.':(lin&&!lin.pre?'ESPN no publicó la línea de este juego y sin ella no hay de dónde partir.':'Buscando la línea de antes…'));
  var m=mejoro(g,c), hi=historia(g,m);
  s+=barra(g,c)+'<div class="le"><span>'+pct(g.dep==='fut'?c.L:c.V)+'</span>'+(c.E>0.005?'<span>Empate '+pct(c.E)+'</span>':'')+'<span>'+pct(g.dep==='fut'?c.V:c.L)+'</span></div>'+linea(g,c);
- if(m) s+='<div class="mj">💵 <b>'+esc(m.eq.c)+'</b> era '+pct(m.antes)+' ('+cuota(m.antes)+') y ahora es '+pct(m.p)+' (<b>'+cuota(m.p)+'</b>)'+(hi?'<br>📊 '+esc(hi):'')+'</div>';
+ if(m) s+='<div class="mj">💵 <b>'+esc(m.eq.c)+'</b> valía '+cen(m.antes)+' y ahora <b>'+cen(m.p)+'</b>'+(m.op&&m.op.kal?' · en Kalshi a <b>'+m.op.kal.c+'¢</b>':'')+''+(hi?'<br>📊 '+esc(hi):'')+'</div>';
  s+='<h2>Lo que queda</h2><div class="ls">'+c.ops.filter(function(o){ return o.k!=='total'||g.dep!=='fut'||o.p>=0.5; }).map(function(o){ return filaOp(g,o,false); }).join('')+'</div>'+av;
- return s+'<p class="nt">'+{fut:'A 90 minutos. Cuenta la línea de antes, el marcador, el minuto y las rojas. Los tiros y el «peligro» no: en 725 partidos no ayudaron.',nba:'Cuenta la línea de antes, el marcador y el tiempo. Las rachas no: en 3,705 juegos no siguieron. No ve lesiones ni faltas.',mlb:'Cuenta la línea de antes, el marcador, la entrada, los outs y los corredores, medido con 9,889 juegos. No ve quién está lanzando.'}[g.dep]+' ESPN llega unos segundos tarde.</p>';
+ return s+'<p class="nt">'+{fut:'A 90 minutos. Cuenta la línea de antes, el marcador, el minuto y las rojas. Los tiros y el «peligro» no: en 725 partidos no ayudaron.',nba:'Cuenta la línea de antes, el marcador y el tiempo. Las rachas no: en 3,705 juegos no siguieron. No ve lesiones ni faltas.',mlb:'Cuenta la línea de antes, el marcador, la entrada, los outs y los corredores, medido con 9,889 juegos. No ve quién está lanzando.'}[g.dep]+' ESPN llega unos segundos tarde.</p>'+pieK();
 }
 var ult='';
 function pintar(){
@@ -252,13 +275,13 @@ function pintar(){
 var subir=0;
 function tocar(ev){
  var b=ev.target.closest&&ev.target.closest('[data-a]'); if(!b) return; var a=b.getAttribute('data-a'), k=b.getAttribute('data-k'), g=k&&S.js[k];
- if(a==='abre'){ subir=root.scrollY; S.abre=k; pintar(); root.scrollTo(0,0); if(g&&!S.lin[k]) bajarLineas([g]).then(pintar); }
+ if(a==='abre'){ subir=root.scrollY; S.abre=k; pintar(); root.scrollTo(0,0); if(g) Promise.all([S.lin[k]?null:bajarLineas([g]),bajarKalshi(vivos(),[g])]).then(pintar,pintar); }
  else if(a==='cierra'){ S.abre=null; pintar(); root.scrollTo(0,subir); }
  else if(a==='vista'){ S.v=b.getAttribute('data-v'); S.abre=null; pintar(); root.scrollTo(0,0); }
  else if(a==='anota'&&g){ var l=b.getAttribute('data-n'); anotar(g,b.getAttribute('data-l'),l===''?null:parseFloat(l)); }
  else if(a==='borra'){ S.picks.splice(+b.getAttribute('data-i'),1); guardar(KP,S.picks); pintar(); }
  else if(a==='meta'&&g){ var q=+b.getAttribute('data-q'), c=calc(g); if(!c) return; if(S.avisos[k]&&S.avisos[k].meta===q) delete S.avisos[k]; else { var fl=c.aL>=c.aV; S.avisos[k]={meta:q,lado:fl?'L':'V',n:(fl?g.h:g.a).c,ts:g.ts};
-   try{ if(root.Notification&&Notification.permission==='default') Notification.requestPermission(); }catch(e){} aviso('Te aviso cuando llegue a '+signo(q)); } guardar(KA,S.avisos); revisarAvisos(); pintar(); }
+   try{ if(root.Notification&&Notification.permission==='default') Notification.requestPermission(); }catch(e){} aviso('Te aviso cuando baje a '+q+'¢'); } guardar(KA,S.avisos); revisarAvisos(); pintar(); }
 }
 doc.addEventListener('click',tocar);
 doc.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.getAttribute&&e.target.getAttribute('role')==='button'){ e.preventDefault(); tocar(e); } });

@@ -13,14 +13,9 @@
         node scripts/vivo.js grabar <carpeta> → graba hasta que no quede ninguno (máximo 5 h 20 min) y va subiendo cada 20 min
    =================================================================== */
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), { execSync } = require('child_process');
-const R = require('../relojus.js'), K = require('./kalshi.js'), { kalshi: { sigla: siglaK } } = require('../prediccion.js');
+const R = require('../relojus.js'), K = require('./kalshi.js'), KV = require('../kalshivivo.js');
+const { SERIES, palabras, parecido, equiposTitulo, buscarEvento, leer1x2, leerGoles, sig, buscarUS, leerUS } = KV;   // el cruce con Kalshi lo comparten la grabadora y Tiempo de Ganar
 const SPORTS = 'https://site.api.espn.com/apis/site/v2/sports/', CSP = 'https://sports.core.api.espn.com/v2/sports/', SITE = SPORTS + 'soccer/', CORE = 'https://sports.core.api.espn.com/v2/sports/soccer/leagues/', KAPI = K.API || 'https://api.elections.kalshi.com/trade-api/v2';
-/* liga de ESPN → series de Kalshi (las de 90 minutos: «Regulation Time») */
-const SERIES = {
-  'eng.1': 'KXEPL', 'esp.1': 'KXLALIGA', 'ita.1': 'KXSERIEA', 'ger.1': 'KXBUNDESLIGA', 'fra.1': 'KXLIGUE1', 'uefa.champions': 'KXUCL', 'uefa.europa': 'KXUEL', 'uefa.europa.conf': 'KXUECL',
-  'esp.copa_del_rey': 'KXCOPADELREY', 'eng.league_cup': 'KXEFLCUP', 'eng.fa': 'KXFACUP', 'ita.coppa_italia': 'KXCOPPAITALIA', 'ger.dfb_pokal': 'KXDFBPOKAL', 'fra.coupe_de_france': 'KXCOUPEDEFRANCE',
-  'mex.1': 'KXLIGAMX', 'usa.1': 'KXMLS'
-};
 /* dos lados (sin empate): ESPN y Kalshi se cruzan por siglas y fecha */
 const US = { nba: { sitio: 'basketball/nba', core: 'basketball/leagues/nba', serie: 'KXNBA' }, mlb: { sitio: 'baseball/mlb', core: 'baseball/leagues/mlb', serie: 'KXMLB' } };
 const TODAS = Object.keys(SERIES).concat(Object.keys(US));
@@ -28,42 +23,6 @@ const MIN = 60e3, ANTES = 70 * MIN, MAX = 320 * MIN, CADA = parseInt(process.env
 const espera = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- funciones puras ---------- */
-const FUERA = { fc: 1, cf: 1, afc: 1, sc: 1, ac: 1, as: 1, ss: 1, ssc: 1, cd: 1, ud: 1, sd: 1, rc: 1, ca: 1, de: 1, the: 1, club: 1, and: 1, la: 1, el: 1, le: 1 };
-const ALIAS = { agf: 'aarhus', kobenhavn: 'copenhagen', wolves: 'wolverhampton', munchen: 'munich', spurs: 'tottenham' };
-function palabras(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ø/g, 'o').replace(/ß/g, 'ss').split(/[^a-z0-9]+/).filter(w => w && !FUERA[w] && !/^\d+$/.test(w)).map(w => ALIAS[w] || w); }
-/* 0 a 1: cuánto se parecen dos nombres (palabra igual, o una es el comienzo de la otra con 4+ letras) */
-function parecido(a, b) {
-  const x = palabras(a), y = palabras(b); if (!x.length || !y.length) return 0;
-  const c = x.length <= y.length ? x : y, l = x.length <= y.length ? y : x;
-  return c.filter(w => l.some(z => z === w || (Math.min(z.length, w.length) >= 4 && (z.indexOf(w) === 0 || w.indexOf(z) === 0)))).length / c.length;
-}
-/* «Castellon vs Albacete: Regulation Time Moneyline» → ['Castellon','Albacete'] */
-function equiposTitulo(t) { const m = /^(.+?)\s+vs\.?\s+(.+?)(?::|$)/i.exec(String(t || '')); return m ? [m[1].trim(), m[2].trim()] : null; }
-/* el evento de Kalshi de un partido: los dos equipos y la fecha (±1 día, porque Kalshi la pone en hora de Nueva York). Si empatan dos, ninguno.
-   Si ningún evento tiene a los dos (Kalshi dice «Enschede» y ESPN «FC Twente»), vale el único donde uno de los dos calza completo en su lado: un equipo no juega dos veces ese día. */
-function buscarEvento(eventos, p) {
-  let mejor = null, mp = 0, empate = false; const solos = [];
-  (eventos || []).forEach(ev => {
-    const e = equiposTitulo(ev.title), d = K.fechaTicker(ev.event_ticker); if (!e || !d) return;
-    if (Math.abs(Date.parse(d + 'T18:00:00Z') - p.ts) > 30 * 36e5) return;
-    const a = parecido(e[0], p.h), b = parecido(e[1], p.a);
-    if (a < 0.5 || b < 0.5) { if (a === 1 || b === 1) solos.push(ev); return; }
-    if (a + b > mp) { mp = a + b; mejor = ev; empate = false; } else if (a + b === mp) empate = true;
-  });
-  return empate ? null : (mejor || (solos.length === 1 ? solos[0] : null));
-}
-function par(m) { const c = K.centavos(m, 'yes_ask'), v = K.centavos(m, 'yes_bid'); return [c, v]; }
-/* mercados del ganador → [[compra, venta] local, empate, visita] */
-function leer1x2(ms, p) {
-  const o = [null, null, null];
-  (ms || []).forEach(m => {
-    if (/-TIE$/i.test(m.ticker || '')) { o[1] = par(m); return; }
-    const n = String(m.yes_sub_title || '').replace(/^reg time:\s*/i, ''), a = parecido(n, p.h), b = parecido(n, p.a);
-    if (a >= 0.5 && a > b) o[0] = par(m); else if (b >= 0.5 && b > a) o[2] = par(m);
-  });
-  return o.some(x => x) ? o : null;
-}
-function leerGoles(ms) { const o = {}; (ms || []).forEach(m => { const l = parseFloat(m.floor_strike); if (isFinite(l) && l % 1 === 0.5) o[l] = par(m); }); return Object.keys(o).length ? o : null; }
 const r3 = x => Math.round(x * 1000) / 1000;
 function dk(t) { return t ? [r3(t.L), r3(t.E), r3(t.V), t.linea || null, t.over != null ? r3(t.over) : null] : null; }
 function partidos(j, liga) {
@@ -75,8 +34,6 @@ function partidos(j, liga) {
       gl: parseInt(h.score, 10) || 0, gv: parseInt(a.score, 10) || 0, rl: roja((h.team || {}).id), rv: roja((a.team || {}).id) };
   }).filter(Boolean);
 }
-const SIG2 = { CWS: 'CHW', AZ: 'ARI', OAK: 'ATH', WSN: 'WSH', SDP: 'SD', SFG: 'SF', TBR: 'TB', KCR: 'KC' };
-function sig(x) { const s = siglaK(x); return SIG2[s] || s; }
 /* juegos de NBA y MLB de un scoreboard de ESPN */
 function juegosUS(j, dep) {
   return ((j && j.events) || []).map(e => {
@@ -86,11 +43,6 @@ function juegosUS(j, dep) {
     return { id: String(e.id), liga: dep, ts: Date.parse(e.date), st: ty.state || 'pre', det: ty.name || '', min: rel, m90: 0, h: (h.team || {}).displayName || '', a: (a.team || {}).displayName || '', sh: (h.team || {}).abbreviation || '', sa: (a.team || {}).abbreviation || '', gl: parseInt(h.score, 10) || 0, gv: parseInt(a.score, 10) || 0, rl: 0, rv: 0 };
   }).filter(Boolean);
 }
-function buscarUS(eventos, p) {
-  const l = (eventos || []).filter(ev => { const d = K.fechaTicker(ev.event_ticker), m = (ev.markets || []).map(x => sig(K.siglaTicker(x.ticker))); return d && Math.abs(Date.parse(d + 'T22:00:00Z') - p.ts) < 16 * 36e5 && m.length === 2 && m.includes(sig(p.sh)) && m.includes(sig(p.sa)); });
-  return l.length === 1 ? l[0] : null;                               // doble cartelera de MLB: dos iguales, ninguno
-}
-function leerUS(ms, p) { const o = [null, null]; (ms || []).forEach(m => { const s = sig(K.siglaTicker(m.ticker)); if (s === sig(p.sh)) o[0] = par(m); else if (s === sig(p.sa)) o[1] = par(m); }); return o[0] || o[1] ? o : null; }
 function dk2(t) { return t ? [t.L != null ? r3(t.L) : null, t.T || null, t.over != null ? r3(t.over) : null, t.sp != null ? t.sp : null] : null; }
 /* ¿interesa ahora? en vivo (hasta los 90), o empieza en menos de 70 min y no está pospuesto */
 function activo(p, ahora) { return p.st === 'in' || (p.st === 'pre' && p.ts - ahora < ANTES && p.ts - ahora > -90 * MIN && !/POSTPONED|CANCEL/i.test(p.det)); }
