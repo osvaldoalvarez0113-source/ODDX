@@ -264,8 +264,8 @@ function vistaJuego(g){
  function eq(e){ return '<div class="te">'+logo(e)+'<b>'+esc(e.c)+'</b></div>'; }
  s+='<div class="lg ct">'+(g.st==='in'?'<span class="pt"></span>':'')+esc(g.liga)+'</div><div class="hd">'+eq(par(g)[0])+'<div class="md">'+(g.st==='pre'?'<strong class="hr">'+esc(hora(g.ts))+'</strong>':'<strong>'+par(g)[0].sc+'<i>–</i>'+par(g)[1].sc+'</strong>')+(g.st==='in'?aro(g,true):(g.st==='post'?'<span>'+(g.anulado?'No se jugó':'Final')+'</span>':''))+'</div>'+eq(par(g)[1])+'</div>';
  if(g.st==='post') return s+vacio('El juego terminó','Si lo anotaste, ya está calificado en Mis picks.');
- var fl=c?c.aL>=c.aV:true, f=fl?g.h:g.a, w=S.avisos[g.key];
- var av=c?'<div class="bx"><h3>🎯 Avísame cuando '+esc(f.c)+' baje a</h3><div class="ch">'+[60,50,40,30,25,20].map(function(q){ return '<button type="button" class="'+(w&&w.meta===q?'on':'')+'" data-a="meta" data-k="'+esc(g.key)+'" data-q="'+q+'">'+q+'¢</button>'; }).join('')+'</div><p>'+(w&&w.ya?'Ya bajó a '+w.meta+'¢. ':'')+(g.st==='pre'?'Ahora: ':'Antes del juego valía ')+(g.st==='pre'?cuesta(c,fl?'L':'V')+'¢':cen(fl?c.aL:c.aV))+'. Avisa solo con la app abierta en pantalla.</p></div>':'';
+ var fl=c?c.aL>=c.aV:true, f=fl?g.h:g.a, w=S.avisos[g.key], pf=c?(fl?c.L:c.V):0, dec=c&&g.st==='in'&&Math.max(c.L,c.V)>=0.97;
+ var av=c&&!dec&&(g.st==='pre'||pf>=0.1)?'<div class="bx"><h3>🎯 Avísame cuando '+esc(f.c)+' baje a</h3><div class="ch">'+[60,50,40,30,25,20].map(function(q){ return '<button type="button" class="'+(w&&w.meta===q?'on':'')+'" data-a="meta" data-k="'+esc(g.key)+'" data-q="'+q+'">'+q+'¢</button>'; }).join('')+'</div><p>'+(w&&w.ya?'Ya bajó a '+w.meta+'¢. ':'')+(g.st==='pre'?'Ahora: ':'Antes del juego valía ')+(g.st==='pre'?cuesta(c,fl?'L':'V')+'¢':cen(fl?c.aL:c.aV))+'. Avisa solo con la app abierta en pantalla.</p></div>':'';
  if(g.st==='pre'){
   var x={state:'pre',home:g.h.c,away:g.a.c,lin:lin,error:L&&L.mal}; s+=av+enCentavos(g.dep==='fut'?R.html(x):(g.dep==='nba'?R.htmlNba(x):R.htmlMlb(x)));
   return s;
@@ -274,7 +274,9 @@ function vistaJuego(g){
  var m=mejoro(g,c), hi=historia(g,m);
  s+=barra(g,c)+'<div class="le"><span>'+pct(g.dep==='fut'?c.L:c.V)+'</span>'+(c.E>0.005?'<span>Empate '+pct(c.E)+'</span>':'')+'<span>'+pct(g.dep==='fut'?c.V:c.L)+'</span></div>'+linea(g,c);
  if(m) s+='<div class="mj">💵 <b>'+esc(m.eq.c)+'</b> valía '+cen(m.antes)+' y ahora <b>'+cen(m.p)+'</b>'+(m.op&&m.op.kal?' · en Kalshi a <b>'+m.op.kal.c+'¢</b>':'')+''+(hi?'<br>📊 '+esc(hi):'')+'</div>';
- s+='<h2>Lo que queda</h2><div class="ls">'+c.ops.filter(function(o){ return o.k!=='total'||g.dep!=='fut'||o.p>=0.5; }).map(function(o){ return filaOp(g,o,false); }).join('')+'</div>'+av;
+ if(dec&&!c.ops.length) return s+'<div class="dc">El ganador ya está casi decidido: <b>'+esc((c.L>c.V?g.h:g.a).c)+' '+pct(Math.max(c.L,c.V))+'</b>. No queda nada que escoger.</div>'+pieK();
+ if(dec) s+='<div class="dc">El ganador ya está casi decidido: <b>'+esc((c.L>c.V?g.h:g.a).c)+' '+pct(Math.max(c.L,c.V))+'</b>. Lo que sigue abierto es esto:</div>';
+ s+='<h2>Lo que queda</h2>'+(c.ops.some(lejos)?'<p class="nt"><b>Ojo</b>: el reloj y Kalshi no se ponen de acuerdo. Si no sabes por qué, mejor no entrar.</p>':'')+'<div class="ls">'+c.ops.filter(function(o){ return o.k!=='total'||g.dep!=='fut'||o.p>=0.5; }).map(function(o){ return filaOp(g,o,false); }).join('')+'</div>'+av;
  return s+'<p class="nt">'+{fut:'A 90 minutos. Cuenta la línea de antes, el marcador, el minuto y las rojas. Los tiros y el «peligro» no: en 725 partidos no ayudaron.',nba:'Cuenta la línea de antes, el marcador y el tiempo. Las rachas no: en 3,705 juegos no siguieron. No ve lesiones ni faltas.',mlb:'Cuenta la línea de antes, el marcador, la entrada, los outs y los corredores, medido con 9,889 juegos. No ve quién está lanzando.'}[g.dep]+' ESPN llega unos segundos tarde.</p>'+pieK();
 }
 var ult='';

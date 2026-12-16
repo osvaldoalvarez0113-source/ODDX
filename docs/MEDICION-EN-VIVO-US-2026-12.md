@@ -51,6 +51,21 @@ Bien medido también con 55,043 turnos sueltos (65 → 64, 75 → 76, 85 → 86)
 | Tras 5 | 41% | 24% | 16% |
 | Tras 7 | 30% | 15% | 10% |
 
+## Corrección del 16-dic-2026: los puntos que faltan dependen de la ventaja
+
+Osvaldo mandó una foto de Denver 115 – Portland 100 con 3:21 por jugar: el reloj daba 51% al Más de 232.5 y Kalshi 39-45¢. Tenía razón Kalshi: en 858 juegos con 12 a 19
+de ventaja a esa hora cayeron los 18 puntos que faltaban en el 35%. Con el juego decidido se baja el ritmo; apretado hay faltas y prórroga, y la campana de antes no lo veía.
+
+Ahora los puntos que faltan salen de una tabla por tiempo y ventaja (desde el 2.º cuarto). Ajustada con dos temporadas y probada en la otra, las tres veces, en los últimos 4 minutos:
+
+| Ventaja | Pérdida antes | Ahora | Ejemplo |
+|---|---|---|---|
+| 0-11 | 0.639 | 0.622 | decía 54, pasaba 47 → dice 55, pasa 56 |
+| 12-19 | 0.620 | **0.514** | decía 54, pasaba 32 → dice 45, pasa 41 |
+| 20 o más | 0.607 | 0.562 | decía 65, pasaba 75 → dice 65, pasa 66 |
+
+Antes de los últimos 4 minutos casi no cambia (0.609 → 0.608). Con 12-19 todavía queda 2 a 4 puntos alto. Quién gana no se tocó: ya cuadraba. Guion: `us_tot.js`.
+
 ## Qué entró
 
 - `relojus.js`: NBA (En vivo → ⏱️ Reloj) y MLB (tarjeta a la vista en En vivo). Antes del juego sale la tabla «si el favorito va abajo, le queda…».

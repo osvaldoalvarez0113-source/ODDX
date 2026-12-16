@@ -868,6 +868,7 @@ sec('⏱️ Reloj en vivo de NBA y MLB (relojus.js) y la grabadora con NBA y MLB
  ok('NBA: cada punto de ventaja sube el %, y al favorito que va abajo por 8 se le va apagando con el tiempo',m1&&m2);
  ok('NBA: lo medido en 3,705 juegos (favorito de 75% abajo por 1-5 al descanso gana cerca de 66%, abajo por 11-15 cerca de 33%)',c1(n(0.76,1440,50,53).L,0.66,0.06)&&c1(n(0.76,1440,50,63).L,0.33,0.07));
  ok('NBA: faltando segundos, una posesión abajo no es imposible pero 10 abajo sí',n(0.5,2871,100,101).L>0.15&&n(0.5,2871,100,110).L<0.01);
+ ok('NBA: con 12-19 de ventaja al final el ritmo baja (caso real Denver 115-100 a 3:21: el Más 232.5 sale ~35%, no 51%), y el Más siempre baja al subir la línea',(()=>{const r=n(0.466,2679,100,115,234.5);let b=true;for(let t=720;t<2880;t+=45)for(let d=0;d<30;d+=3){const q=n(0.5,t,100,100+d,228);let x=1.01;for(let l=200.5;l<300;l+=2){const y=q.mas(l);if(!(y>=0&&y<=1)||y>x+1e-9)b=false;x=y;}}return r.mas(232.5)>0.28&&r.mas(232.5)<0.42&&b;})());
  ok('NBA: el Más ya pasado es 100% y baja con la línea',n(0.5,2400,100,110).mas(209.5)===1&&n(0.5,1440,60,60).mas(220.5)>n(0.5,1440,60,60).mas(235.5));
  const F=R.fuerzaMlb(0.58,8.5,0.5),q=(inn,baja,outs,b,h,a,post)=>R.mlb({mh:F.mh,ma:F.ma,inn:inn,baja:baja,outs:outs,b:b,h:h,a:a,post:post}),z=q(1,0,0,0,0,0);
  ok('MLB: las carreras por entrada devuelven la línea de donde salieron',c1(z.L,0.58,0.015)&&c1(z.mas(8.5),0.5,0.02)&&z.total>8&&z.total<9.8);

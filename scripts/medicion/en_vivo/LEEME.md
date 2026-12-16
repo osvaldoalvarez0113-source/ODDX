@@ -11,5 +11,6 @@ Resultados en `docs/MEDICION-EN-VIVO-2026-12.md`.
    como `/tmp/viv/fnba.json`, y `cierres-nba.json` y `cierres-mlb.json` de `cierres` como `/tmp/viv/cnba.json` y `/tmp/viv/cmlb.json`.
 2. NBA: `python3 us_nba.py` (curvas, rachas, triples) y `python3 us_nba2.py` (tabla del reloj y prueba en otra temporada).
 3. MLB: `python3 us_mlb_tab.py` (tabla de outs y bases), `node us_mlb.js` y `node us_sen.js` (abridor, entrada anterior, favorito perdiendo).
+   Puntos que faltan según la ventaja: `TABLA=tabla.json node us_tot.js /tmp/us /tmp/viv/fnba.json` (la tabla es `QF` en `relojus.js`).
 4. Lo que usa la app: `node val_us.js /tmp/us /tmp/viv/fnba.json /tmp/viv/cmlb.json`. Son guiones de medición: las rutas van escritas adentro.
 Resultados en `docs/MEDICION-EN-VIVO-US-2026-12.md`.
