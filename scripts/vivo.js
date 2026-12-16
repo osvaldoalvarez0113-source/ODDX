@@ -19,7 +19,7 @@ const SERIES = {
   'esp.copa_del_rey': 'KXCOPADELREY', 'eng.league_cup': 'KXEFLCUP', 'eng.fa': 'KXFACUP', 'ita.coppa_italia': 'KXCOPPAITALIA', 'ger.dfb_pokal': 'KXDFBPOKAL', 'fra.coupe_de_france': 'KXCOUPEDEFRANCE',
   'mex.1': 'KXLIGAMX', 'usa.1': 'KXMLS'
 };
-const MIN = 60e3, ANTES = 70 * MIN, MAX = 320 * MIN, CADA = 60e3, SUBIR = 20 * MIN;
+const MIN = 60e3, ANTES = 70 * MIN, MAX = 320 * MIN, CADA = parseInt(process.env.VIVO_CADA, 10) || 60e3, SUBIR = 20 * MIN;
 const espera = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- funciones puras ---------- */
@@ -83,7 +83,9 @@ async function pedir(u) {
   return null;
 }
 async function tandas(l, n, f) { for (let i = 0; i < l.length; i += n) await Promise.all(l.slice(i, i + n).map(f)); }
-async function lista(ligas) { const out = []; await tandas(ligas, 6, async l => { partidos(await pedir(SITE + l + '/scoreboard'), l).forEach(p => out.push(p)); }); return out; }
+/* ESPN agrupa los partidos por día de Nueva York: se pide ese día escrito (y el siguiente, solo al probar) */
+function diaNY(ts) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(ts)).replace(/-/g, ''); }
+async function lista(ligas, ts) { const out = [], d = diaNY(ts || Date.now()); await tandas(ligas, 6, async l => { partidos(await pedir(SITE + l + '/scoreboard?limit=200&dates=' + d), l).forEach(p => out.push(p)); }); return out; }
 
 async function grabar(dir) {
   const ini = Date.now(), J = new Map(), eventos = {}; let subido = Date.now(), ligas = Object.keys(SERIES), revisado = 0;
@@ -127,12 +129,13 @@ async function grabar(dir) {
 (async () => {
   if (process.argv[2] === 'hay') { const t = Date.now(), v = (await lista(Object.keys(SERIES))).filter(p => activo(p, t)); console.error(v.length ? v.map(p => p.h + ' - ' + p.a + ' ' + p.st).join(' | ') : 'sin partidos ahora'); console.log(v.length ? 'si' : 'no'); return; }
   if (process.argv[2] === 'probar') {                               // revisa con los partidos de hoy/mañana que se encuentren en Kalshi y que se lean los precios (no guarda nada)
-    const L = await lista(Object.keys(SERIES)), t = Date.now(), prox = L.filter(p => p.st !== 'post' && p.ts - t < 48 * 36e5), ev = {}; let ok = 0;
+    const t = Date.now(), L = (await lista(Object.keys(SERIES), t)).concat(await lista(Object.keys(SERIES), t + 864e5)), prox = L.filter(p => p.st !== 'post' && p.ts - t < 48 * 36e5), ev = {}; let ok = 0;
     for (const p of prox) {
       const se = SERIES[p.liga]; if (!ev[se]) ev[se] = ((await pedir(KAPI + '/events?series_ticker=' + se + 'GAME&status=open&limit=200')) || {}).events || [];
       const e = buscarEvento(ev[se], p), g = e && await pedir(KAPI + '/markets?limit=20&event_ticker=' + e.event_ticker), o = e && await pedir(KAPI + '/markets?limit=20&event_ticker=' + e.event_ticker.replace(se + 'GAME-', se + 'TOTAL-')), od = await pedir(CORE + p.liga + '/events/' + p.id + '/competitions/' + p.id + '/odds?limit=25'), li = od ? R.leerLineas(od) : {};
       if (e) ok++; console.log(p.liga + ' ' + p.h + ' - ' + p.a + ' ' + p.st + ' ' + p.min + ' | ' + (e ? e.event_ticker : 'SIN KALSHI (' + ev[se].length + ' eventos)') + ' | 1X2 ' + JSON.stringify(g && leer1x2(g.markets, p)) + ' | goles ' + JSON.stringify(o && leerGoles(o.markets)) + ' | antes ' + JSON.stringify(dk(li.pre)) + ' | en vivo ' + JSON.stringify(dk(li.vivo)));
     }
+    Object.keys(ev).forEach(se => console.log('Títulos ' + se + ': ' + ev[se].map(e => e.title.replace(/:.*/, '')).join(' · ').slice(0, 1200)));
     console.log('Encontrados en Kalshi ' + ok + ' de ' + prox.length); return;
   }
   await grabar(process.argv[3] || 'vivo');
