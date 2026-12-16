@@ -29,7 +29,9 @@ jobs:
           node-version: "22"
       - name: Probar (no guarda nada)
         if: ${{ inputs.modo == 'probar' }}
-        run: node scripts/vivo.js probar
+        run: |
+          node scripts/vivo.js probar
+          node scripts/probar_tiempo.js
       - name: Traer la rama vivo (o crearla la primera vez)
         if: ${{ inputs.modo != 'probar' }}
         run: |
