@@ -56,6 +56,12 @@ Bien medido también con 55,043 turnos sueltos (65 → 64, 75 → 76, 85 → 86)
 - `relojus.js`: NBA (En vivo → ⏱️ Reloj) y MLB (tarjeta a la vista en En vivo). Antes del juego sale la tabla «si el favorito va abajo, le queda…».
 - `scripts/vivo.js` graba también NBA y MLB (Kalshi + DraftKings en vivo) en la rama `vivo`, carpetas `nba/` y `mlb/`.
 
+## Estreno con un juego real (Denver – Portland, 15-dic-2026)
+
+33 muestras del 2.º cuarto y el descanso: el reloj y Kalshi se separaron 2.3 puntos en promedio. Al descanso (45-56): reloj 21% para Portland, Kalshi 24%, DraftKings 25%.
+Ahí se vieron y se arreglaron dos fallas: ESPN repetía una copia vieja de la línea en vivo (ahora cada pedido va con su hora) y a la medianoche de Nueva York el robot
+dejaba de ver el juego (ahora hasta las 5 a. m. cuenta el día anterior). **Al medir con esa rama, no usar el `dk` grabado antes del 16-dic-2026 05:01 UTC: está congelado.**
+
 ## Qué falta y qué puede estar mal
 
 - Nada de esto dice si el **precio** en vivo se equivoca: para eso se graba. Revisar con 300 juegos de NBA o más.
