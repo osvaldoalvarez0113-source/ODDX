@@ -22,8 +22,14 @@ function num(v){ var n=parseInt(v,10); return isFinite(n)?n:0; }
 function diaJuego(ms){ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms-18e6)).replace(/-/g,''); }
 function urlDia(l,dia,ahora){ return SITIO+(l.dep==='fut'?'soccer/'+l.slug:RUTA[l.dep])+'/scoreboard?limit=200&dates='+dia+'&_='+ahora; }
 function urlLinea(g,ahora){ return CORE+(g.dep==='fut'?'soccer/leagues/'+g.slug:RUTAC[g.dep])+'/events/'+g.id+'/competitions/'+g.id+'/odds?limit=25&_='+ahora; }
-function equipo(c){ var t=c.team||{}, u=String(t.logo||''); return {id:String(t.id||''),n:t.displayName||'?',c:t.shortDisplayName||t.displayName||'?',logo:/^https:\/\//.test(u)?u:'',sc:num(c.score),
- p90:(c.linescores||[]).length>=2?num(c.linescores[0].value!=null?c.linescores[0].value:c.linescores[0].displayValue)+num(c.linescores[1].value!=null?c.linescores[1].value:c.linescores[1].displayValue):null}; }
+function equipo(c){ var t=c.team||{}, u=String(t.logo||''); return {id:String(t.id||''),n:t.displayName||'?',c:t.shortDisplayName||t.displayName||'?',logo:/^https:\/\//.test(u)?u:'',sc:num(c.score)}; }
+/* marcador a los 90 de una copa que siguió en prórroga o penales: ESPN no lo da, se cuentan los goles con minuto 90 o menos (90'+4' vale).
+   Solo si todos los goles de la lista cuadran con el marcador final; si no, null y ese pick no se califica */
+function a90(ds,h,a){
+ var t={}, o={}; t[h.id]=t[a.id]=o[h.id]=o[a.id]=0;
+ (ds||[]).forEach(function(d){ if(!d.scoringPlay||d.shootout) return; var q=String((d.team||{}).id), m=/^(\d+)/.exec(String((d.clock||{}).displayValue||'')); if(t[q]==null||!m) return; t[q]++; if(+m[1]<=90) o[q]++; });
+ return t[h.id]===h.sc&&t[a.id]===a.sc?[o[h.id],o[a.id]]:null;
+}
 function leerJuegos(j,l){
  return ((j&&j.events)||[]).map(function(e){
   var c=(e.competitions||[])[0]||{}, x=c.competitors||[], h=x.filter(function(y){ return y.homeAway==='home'; })[0], a=x.filter(function(y){ return y.homeAway==='away'; })[0]; if(!h||!a) return null;
@@ -32,7 +38,8 @@ function leerJuegos(j,l){
    anulado:/POSTPONED|CANCEL|SUSPEND|ABANDON|FORFEIT/.test(nom)};
   if(l.dep==='fut'){
    g.mi=R.minuto(s.displayClock,det); var roja=function(id){ return (c.details||[]).filter(function(d){ return d.redCard&&String((d.team||{}).id)===id; }).length; };
-   g.rl=roja(g.h.id); g.rv=roja(g.a.id); g.extra=/AET|PEN|EXTRA|SHOOTOUT|OVERTIME/.test(nom)||g.per>2||(g.mi&&g.mi.m>90);
+   g.rl=roja(g.h.id); g.rv=roja(g.a.id); g.extra=/AET|PEN|EXTRA|SHOOTOUT|OVERTIME/.test(nom)||g.per>2||!!(g.mi&&g.mi.m>90&&g.st==='in');
+   if(g.extra&&g.st==='post') g.p90=a90(c.details,g.h,g.a);
   } else if(l.dep==='mlb'){
    var m=/^(top|mid|bot|end)/i.exec(det), z=m?m[1].toLowerCase():'top'; g.inn=g.per||1; g.baja=z==='bot'||z==='mid'?1:0; g.outs=z==='top'||z==='bot'?num(q.outs):0; g.b=z==='top'||z==='bot'?(q.onFirst?1:0)+(q.onSecond?2:0)+(q.onThird?4:0):0;
    if(z==='end') g.inn++; if(g.outs>=3){ g.outs=0; g.b=0; if(g.baja){ g.baja=0; g.inn++; } else g.baja=1; }
@@ -92,10 +99,10 @@ function historia(g,m){
 }
 /* americana → % que hace falta */
 function necesita(am){ return am>0?100/(am+100):-am/(-am+100); }
-/* califica un pick con el juego terminado: 1 acertó, 0 falló, null todavía no se puede. El fútbol se cuenta a 90 minutos */
+/* califica un pick con el juego terminado: 1 acertó, 0 falló, null todavía no termina, 'x' no cuenta (suspendido o sin marcador de los 90). El fútbol se cuenta a 90 minutos */
 function calificar(p,g){
  if(!g||g.st!=='post') return null; if(g.anulado) return 'x';
- var h=g.h.sc, a=g.a.sc; if(g.dep==='fut'&&g.extra){ if(g.h.p90==null||g.a.p90==null) return null; h=g.h.p90; a=g.a.p90; }
+ var h=g.h.sc, a=g.a.sc; if(g.dep==='fut'&&g.extra){ if(!g.p90) return 'x'; h=g.p90[0]; a=g.p90[1]; }
  var s={L:h>a,V:a>h,E:h===a,LE:h>=a,VE:a>=h,M:h+a>p.l,N:h+a<p.l}[p.lado]; return s==null?null:(s?1:0);
 }
 function resumen(l){ var f=l.filter(function(p){ return p.res===0||p.res===1; }), s=0, e=0; f.forEach(function(p){ s+=p.res; e+=p.p; }); return {n:f.length,si:s,esperado:e,abiertos:l.filter(function(p){ return p.res==null; }).length}; }
@@ -210,7 +217,7 @@ function vistaPicks(){
  if(!S.picks.length) return s+vacio('Todavía no has anotado ninguno','Toca ＋ al lado de una jugada. Se califica sola cuando termina el juego.');
  s+='<div class="rs"><div><b>'+(r.n?r.si+' de '+r.n:'—')+'</b><span>acertados</span></div><div><b>'+(r.n?r.esperado.toFixed(1):'—')+'</b><span>esperaba el reloj</span></div><div><b>'+r.abiertos+'</b><span>por terminar</span></div></div>';
  if(r.n&&r.n<30) s+='<p class="nt">Con menos de 30 todavía manda la suerte.</p>';
- return s+'<div class="ls">'+S.picks.slice(0,120).map(function(p,i){ var g=S.js[p.key], e=p.res===1?'✅':(p.res===0?'❌':(p.res==='x'?'➖':'⏳')); return '<div class="op"><div class="x"><b>'+e+' '+esc(p.t)+'</b><span>'+esc(p.par)+(p.fin?' · final '+esc(p.fin):(g&&g.st==='in'?' · va '+tanteo(g):''))+'</span><span>Anotado: '+esc(p.cuando)+'</span></div><div class="n"><b>'+pct(p.p)+'</b><span>'+cuota(p.p)+'</span></div><button type="button" class="mas" data-a="borra" data-i="'+i+'" aria-label="Borrar">×</button></div>'; }).join('')+'</div><p class="nt">Fútbol a 90 minutos. NBA y MLB con tiempo extra. Se guardan en este teléfono.</p>';
+ return s+'<div class="ls">'+S.picks.slice(0,120).map(function(p,i){ var g=S.js[p.key], e=p.res===1?'✅':(p.res===0?'❌':(p.res==='x'?'➖':'⏳')); return '<div class="op"><div class="x"><b>'+e+' '+esc(p.t)+'</b><span>'+esc(p.par)+(p.fin?' · final '+esc(p.fin):(g&&g.st==='in'?' · va '+tanteo(g):''))+'</span><span>Anotado: '+esc(p.cuando)+(p.res==='x'?' · no cuenta: se suspendió o no hay marcador de los 90':'')+'</span></div><div class="n"><b>'+pct(p.p)+'</b><span>'+cuota(p.p)+'</span></div><button type="button" class="mas" data-a="borra" data-i="'+i+'" aria-label="Borrar">×</button></div>'; }).join('')+'</div><p class="nt">Fútbol a 90 minutos. NBA y MLB con tiempo extra. Se guardan en este teléfono.</p>';
 }
 function linea(g,c){
  var s=S.serie[g.key]||[]; if(s.length<4) return ''; var p=s.map(function(x){ return (x[0]*300).toFixed(1)+','+(70-x[1]*70).toFixed(1); }).join(' ');

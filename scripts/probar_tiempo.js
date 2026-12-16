@@ -12,6 +12,6 @@ const pedir = u => fetch(u, { signal: AbortSignal.timeout(9000), headers: { orig
     if (c) con++; const m = T.mejor(c), q = T.mejoro(g, c), z = T.reloj(g), p = x => Math.round(x * 100);
     console.log([g.liga, g.h.c + ' ' + g.h.sc + '-' + g.a.sc + ' ' + g.a.c, g.st, g.st === 'in' ? z.a + ' ' + z.b : '', g.h.logo ? 'logo' : 'SIN LOGO', c ? 'local ' + p(c.L) + ' empate ' + p(c.E) + ' visita ' + p(c.V) + (c.cL != null ? ' (casa ' + p(c.cL) + '/' + p(c.cV) + ')' : '') : 'sin línea', m ? m.t + ' ' + p(m.p) : '', q ? 'MEJORÓ ' + q.eq.c + ' ' + p(q.antes) + '→' + p(q.p) : ''].join(' | '));
   }
-  juegos.filter(g => g.st === 'post').slice(0, 12).forEach(g => console.log('final ' + g.liga + ' | ' + g.h.c + ' ' + g.h.sc + '-' + g.a.sc + ' ' + g.a.c + ' | ' + g.nom + ' | a los 90: ' + g.h.p90 + '-' + g.a.p90 + ' | gana local ' + T.calificar({ lado: 'L' }, g)));
+  juegos.filter(g => g.st === 'post').slice(0, 20).forEach(g => console.log('final ' + g.liga + ' | ' + g.h.c + ' ' + g.h.sc + '-' + g.a.sc + ' ' + g.a.c + ' | ' + g.nom + (g.extra ? ' | a los 90: ' + (g.p90 ? g.p90.join('-') : 'no se sabe') : '') + ' | gana local ' + T.calificar({ lado: 'L' }, g)));
   console.log('Juegos ' + juegos.length + ' · revisados ' + ver.length + ' · con reloj ' + con + ' · fallas ' + fallas + ' · permiso para la página: ' + JSON.stringify(cors));
 })();
