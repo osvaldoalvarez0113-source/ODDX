@@ -58,8 +58,8 @@ jobs:
           git add -f pinnacle-nhl.json pinnacle-nfl.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "Sin cambios que guardar"; exit 0; fi
           git commit -q -m "mercado: precios de Pinnacle (NHL y NFL)"
-          git pull --rebase -q || true
-          git push -q origin HEAD
+          # reintenta: la liga puede disparar los dos escaneres a la vez y chocan al subir (16-dic-2026 se perdio el de NBA)
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main || true; git push -q origin HEAD:main && exit 0; sleep $((i*4)); done; exit 1
       - name: Guardar la historia de precios (no pisa nada)
         if: always()
         continue-on-error: true

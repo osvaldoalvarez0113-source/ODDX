@@ -1120,6 +1120,7 @@ sec('Cierre automático (cierre.js): CLV sin escribir la cuota a mano');
        for(let m=0;m<48;m++){ const a=b+m*18e5, x=DP.planNhlNfl(it,a,hN,uN), y=DP.planFutNba(it,a,hF,uF);
          x.solo.forEach(k=>{hN[k]++;uN++;if(k==='nhl')nhl++;}); y.solo.forEach(k=>{hF[k]++;uF++;if(k==='nba')nba++;}); } }
      return {uN,uF,nba,nhl}; };
+   ok('Pinnacle: los dos escáneres reintentan subir a main (la liga los dispara a la vez y chocaban)',[vy,fy].every(y=>/for i in 1 2 3 4 5; do git pull --rebase -q origin main \|\| true; git push -q origin HEAD:main && exit 0/.test(y)));
    const S=sim();
    ok('Pinnacle: un mes en el peor caso no pasa de 70 (NHL/NFL) ni de 80 (fútbol/NBA), y la NBA corre todos los días ('+JSON.stringify(S)+')',S.uN<=70&&S.uF<=80&&S.nba===31&&S.nhl>=31&&/MAX_MES \|\| '70'/.test(rd('scripts/valor3.js'))&&/MAX_MES\|\|'80'/.test(rd('scripts/valor2.js')));
  }
