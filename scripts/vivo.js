@@ -24,7 +24,8 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- funciones puras ---------- */
 const FUERA = { fc: 1, cf: 1, afc: 1, sc: 1, ac: 1, as: 1, ss: 1, ssc: 1, cd: 1, ud: 1, sd: 1, rc: 1, ca: 1, de: 1, the: 1, club: 1, and: 1, la: 1, el: 1, le: 1 };
-function palabras(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ø/g, 'o').replace(/ß/g, 'ss').split(/[^a-z0-9]+/).filter(w => w && !FUERA[w] && !/^\d+$/.test(w)); }
+const ALIAS = { agf: 'aarhus', kobenhavn: 'copenhagen', wolves: 'wolverhampton', munchen: 'munich', spurs: 'tottenham' };
+function palabras(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ø/g, 'o').replace(/ß/g, 'ss').split(/[^a-z0-9]+/).filter(w => w && !FUERA[w] && !/^\d+$/.test(w)).map(w => ALIAS[w] || w); }
 /* 0 a 1: cuánto se parecen dos nombres (palabra igual, o una es el comienzo de la otra con 4+ letras) */
 function parecido(a, b) {
   const x = palabras(a), y = palabras(b); if (!x.length || !y.length) return 0;
@@ -33,16 +34,18 @@ function parecido(a, b) {
 }
 /* «Castellon vs Albacete: Regulation Time Moneyline» → ['Castellon','Albacete'] */
 function equiposTitulo(t) { const m = /^(.+?)\s+vs\.?\s+(.+?)(?::|$)/i.exec(String(t || '')); return m ? [m[1].trim(), m[2].trim()] : null; }
-/* el evento de Kalshi de un partido: los dos equipos y la fecha (±1 día, porque Kalshi la pone en hora de Nueva York). Si empatan dos, ninguno. */
+/* el evento de Kalshi de un partido: los dos equipos y la fecha (±1 día, porque Kalshi la pone en hora de Nueva York). Si empatan dos, ninguno.
+   Si ningún evento tiene a los dos (Kalshi dice «Enschede» y ESPN «FC Twente»), vale el único donde uno de los dos calza completo en su lado: un equipo no juega dos veces ese día. */
 function buscarEvento(eventos, p) {
-  let mejor = null, mp = 0, empate = false;
+  let mejor = null, mp = 0, empate = false; const solos = [];
   (eventos || []).forEach(ev => {
     const e = equiposTitulo(ev.title), d = K.fechaTicker(ev.event_ticker); if (!e || !d) return;
     if (Math.abs(Date.parse(d + 'T18:00:00Z') - p.ts) > 30 * 36e5) return;
-    const a = parecido(e[0], p.h), b = parecido(e[1], p.a); if (a < 0.5 || b < 0.5) return;
+    const a = parecido(e[0], p.h), b = parecido(e[1], p.a);
+    if (a < 0.5 || b < 0.5) { if (a === 1 || b === 1) solos.push(ev); return; }
     if (a + b > mp) { mp = a + b; mejor = ev; empate = false; } else if (a + b === mp) empate = true;
   });
-  return empate ? null : mejor;
+  return empate ? null : (mejor || (solos.length === 1 ? solos[0] : null));
 }
 function par(m) { const c = K.centavos(m, 'yes_ask'), v = K.centavos(m, 'yes_bid'); return [c, v]; }
 /* mercados del ganador → [[compra, venta] local, empate, visita] */
@@ -111,12 +114,12 @@ async function grabar(dir) {
       if (!g.k && Date.now() - g._busco > 10 * MIN) {
         g._busco = Date.now();
         if (!eventos[se] || Date.now() - eventos[se].t > 9 * MIN) eventos[se] = { t: Date.now(), l: ((await pedir(KAPI + '/events?series_ticker=' + se + 'GAME&status=open&limit=200')) || {}).events || [] };
-        const ev = buscarEvento(eventos[se].l, p); if (ev) g.k = { game: ev.event_ticker, total: ev.event_ticker.replace(se + 'GAME-', se + 'TOTAL-') };
+        const ev = buscarEvento(eventos[se].l, p); if (ev) { const n = equiposTitulo(ev.title); g.k = { game: ev.event_ticker, total: ev.event_ticker.replace(se + 'GAME-', se + 'TOTAL-'), h: n[0], a: n[1] }; }
       }
       if (p.st === 'in' && p.m90 > 90) return;                       // prórroga: estos mercados ya se decidieron
       const [od, kg, kt] = await Promise.all([pedir(CORE + p.liga + '/events/' + p.id + '/competitions/' + p.id + '/odds?limit=25'), g.k ? pedir(KAPI + '/markets?limit=20&event_ticker=' + g.k.game) : null, g.k ? pedir(KAPI + '/markets?limit=20&event_ticker=' + g.k.total) : null]);
       const li = od ? R.leerLineas(od) : { pre: null, vivo: null }; if (li.pre && (p.st === 'pre' || !g.pre)) g.pre = dk(li.pre);
-      g.m.push([Math.round((Date.now() - p.ts) / 1000), p.st, p.min, p.gl, p.gv, p.rl, p.rv, kg ? leer1x2(kg.markets, p) : null, kt ? leerGoles(kt.markets) : null, p.st === 'in' ? dk(li.vivo) : null]);
+      g.m.push([Math.round((Date.now() - p.ts) / 1000), p.st, p.min, p.gl, p.gv, p.rl, p.rv, kg ? leer1x2(kg.markets, g.k) : null, kt ? leerGoles(kt.markets) : null, p.st === 'in' ? dk(li.vivo) : null]);
     });
     console.log(new Date().toISOString().slice(11, 19) + ' ' + vivos.map(p => p.h + ' ' + p.gl + '-' + p.gv + ' ' + p.a + ' ' + (p.st === 'in' ? p.min + "'" : 'pre') + (J.get(p.id).k ? ' K' : '')).join(' | ').slice(0, 600));
     if (Date.now() - subido > SUBIR) subir('parcial');
@@ -133,7 +136,7 @@ async function grabar(dir) {
     for (const p of prox) {
       const se = SERIES[p.liga]; if (!ev[se]) ev[se] = ((await pedir(KAPI + '/events?series_ticker=' + se + 'GAME&status=open&limit=200')) || {}).events || [];
       const e = buscarEvento(ev[se], p), g = e && await pedir(KAPI + '/markets?limit=20&event_ticker=' + e.event_ticker), o = e && await pedir(KAPI + '/markets?limit=20&event_ticker=' + e.event_ticker.replace(se + 'GAME-', se + 'TOTAL-')), od = await pedir(CORE + p.liga + '/events/' + p.id + '/competitions/' + p.id + '/odds?limit=25'), li = od ? R.leerLineas(od) : {};
-      if (e) ok++; console.log(p.liga + ' ' + p.h + ' - ' + p.a + ' ' + p.st + ' ' + p.min + ' | ' + (e ? e.event_ticker : 'SIN KALSHI (' + ev[se].length + ' eventos)') + ' | 1X2 ' + JSON.stringify(g && leer1x2(g.markets, p)) + ' | goles ' + JSON.stringify(o && leerGoles(o.markets)) + ' | antes ' + JSON.stringify(dk(li.pre)) + ' | en vivo ' + JSON.stringify(dk(li.vivo)));
+      if (e) ok++; console.log(p.liga + ' ' + p.h + ' - ' + p.a + ' ' + p.st + ' ' + p.min + ' | ' + (e ? e.event_ticker : 'SIN KALSHI (' + ev[se].length + ' eventos)') + ' | 1X2 ' + JSON.stringify(g && leer1x2(g.markets, { h: equiposTitulo(e.title)[0], a: equiposTitulo(e.title)[1] })) + ' | goles ' + JSON.stringify(o && leerGoles(o.markets)) + ' | antes ' + JSON.stringify(dk(li.pre)) + ' | en vivo ' + JSON.stringify(dk(li.vivo)));
     }
     Object.keys(ev).forEach(se => console.log('Títulos ' + se + ': ' + ev[se].map(e => e.title.replace(/:.*/, '')).join(' · ').slice(0, 1200)));
     console.log('Encontrados en Kalshi ' + ok + ' de ' + prox.length); return;
