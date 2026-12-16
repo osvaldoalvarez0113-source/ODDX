@@ -60,12 +60,15 @@ function reloj(g){
  if(g.dep==='nba'){ var t=R.segundos(g.per||1,g.clk)||0, d=/HALFTIME/.test(g.nom), sinMin=g.clk.indexOf(':')<0; return g.per>4?{f:1,a:'TE'+(g.per>5?g.per-4:''),b:g.clk}:{f:t/2880,a:d?'½':'C'+(g.per||1),b:d?'descanso':(sinMin&&parseFloat(g.clk)===0?'fin':g.clk)}; }
  return {f:Math.min(1,((g.inn-1)*6+g.baja*3+g.outs)/54),a:(g.baja?'▼':'▲')+g.inn,b:g.outs+(g.outs===1?' out':' outs')};
 }
+/* ¿se está acabando? Ahí el precio cambia en segundos y la app llega tarde (visto con Denver–Portland a 1:01: cuando el dato llegó, quedaban segundos).
+   NBA: últimos 2 minutos del 4.º o de la prórroga; fútbol: del 85 en adelante; MLB: de la 9.ª en adelante */
+function alFinal(g){ return g.st==='in'&&(g.dep==='nba'?g.per>=4&&2880-(R.segundos(g.per,g.clk)||0)<=120:(g.dep==='fut'?!!g.mi&&g.mi.m>=85:g.inn>=9)); }
 var GOL={}, FZA={};
 /* todo lo que se sabe de un juego con su línea: % de cada lado, antes y ahora, y la lista de jugadas [{t, k, p, antes, casa, lado, l, kal: precio en Kalshi}] */
 function calcular(g,lin,kal){
  var P=lin&&lin.pre, v=(lin&&lin.vivo)||null; if(!P||P.L==null) return null;
- var vivo=g.st==='in', o={ops:[]}, h=g.h.c, a=g.a.c, T=g.h.sc+g.a.sc, k, r, A;
- function ag(t,kind,p,antes,casa,lado,l){ if(p>0.03&&p<0.97) o.ops.push({t:t,k:kind,p:p,antes:antes,casa:vivo&&casa!=null?casa:null,lado:lado,l:l==null?null:l,kal:K.precio(kal,lado,l)}); }
+ var vivo=g.st==='in', fin=alFinal(g), o={ops:[],fin:fin}, h=g.h.c, a=g.a.c, T=g.h.sc+g.a.sc, k, r, A;
+ function ag(t,kind,p,antes,casa,lado,l){ if(p>0.03&&p<0.97) o.ops.push({t:t,k:kind,p:p,antes:antes,casa:vivo&&casa!=null?casa:null,lado:lado,l:l==null?null:l,kal:K.precio(kal,lado,l),fin:fin}); }
  if(g.dep==='fut'){
   k=[P.L,P.V,P.linea,P.over].join(); var go=GOL[k]||(GOL[k]=R.goles(P.L,P.V,P.linea,P.over)); if(!go) return null;
   A=R.antes(go.l,go.v); if(vivo&&(g.extra||!g.mi)) return null;
@@ -86,8 +89,8 @@ function calcular(g,lin,kal){
  o.ops.sort(function(x,y){ return y.p-x.p; });
  return o;
 }
-/* la jugada más probable que todavía paga algo: entre 55 y 90% */
-function mejor(c){ return c?c.ops.filter(function(x){ return x.p>=0.55&&x.p<=0.90; })[0]||null:null; }
+/* la jugada más probable que todavía paga algo: entre 55 y 90%. No propone nada al final del juego ni donde el mercado está lejos (Ojo) */
+function mejor(c){ return c&&!c.fin?c.ops.filter(function(x){ return x.p>=0.55&&x.p<=0.90&&!lejos(x); })[0]||null:null; }
 /* el favorito de antes (55%+) que ahora vale menos: le mejoró la cuota. null si sigue igual o ya casi no le queda */
 function mejoro(g,c){
  if(!c||g.st!=='in') return null; var L=c.aL>=c.aV, antes=L?c.aL:c.aV, ya=L?c.L:c.V, d=L?g.h.sc-g.a.sc:g.a.sc-g.h.sc, casa=L?c.cL:c.cV;
@@ -111,6 +114,7 @@ function lejos(o){ var m=o.kal&&o.kal.m!=null?o.kal.m:o.casa; return m!=null&&Ma
 /* el semáforo: el precio de Kalshi (con su comisión) contra el % del reloj, en una palabra. Es según el reloj: todavía no se ha medido si lo «Barato» acierta más.
    ojo = 8 puntos o más de diferencia con el mercado; barato = 3¢ o más por debajo ya con comisión; caro = 4¢ o más por encima; si Kalshi no vende, '' */
 function semaforo(o){
+ if(o.fin) return {k:'fin',t:'Final'};
  if(lejos(o)) return {k:'ojo',t:'Ojo'}; if(!o.kal) return null;
  var d=o.p*100-o.kal.c, q=o.kal.c/100; return d-7*q*(1-q)>=3?{k:'bto',t:'Barato'}:(d<=-4?{k:'car',t:'Caro'}:{k:'nor',t:'Normal'});
 }
@@ -124,7 +128,7 @@ function calificar(p,g){
 }
 function resumen(l){ var f=l.filter(function(p){ return p.res===0||p.res===1; }), s=0, e=0; f.forEach(function(p){ s+=p.res; e+=p.p; }); return {n:f.length,si:s,esperado:e,abiertos:l.filter(function(p){ return p.res==null; }).length}; }
 
-var API={LIGAS:LIGAS,diaJuego:diaJuego,urlDia:urlDia,urlLinea:urlLinea,leerJuegos:leerJuegos,reloj:reloj,calcular:calcular,mejor:mejor,mejoro:mejoro,historia:historia,cen:cen,serie:serie,paraKalshi:paraKalshi,cuesta:cuesta,lejos:lejos,semaforo:semaforo,comoNo:comoNo,calificar:calificar,resumen:resumen};
+var API={LIGAS:LIGAS,diaJuego:diaJuego,urlDia:urlDia,urlLinea:urlLinea,leerJuegos:leerJuegos,reloj:reloj,calcular:calcular,mejor:mejor,mejoro:mejoro,historia:historia,cen:cen,serie:serie,paraKalshi:paraKalshi,cuesta:cuesta,lejos:lejos,alFinal:alFinal,semaforo:semaforo,comoNo:comoNo,calificar:calificar,resumen:resumen};
 root.OVATiempo=API;
 if(typeof module!=='undefined'&&module.exports) module.exports=API;
 if(!root.document||!root.document.getElementById('tg')) return;
@@ -226,7 +230,7 @@ function filaProx(g){ var c=calc(g); return '<button type="button" class="px" da
 function guia(){
  return '<section class="gu"><h2>Cómo se lee</h2><div class="ls"><div class="op"><div class="x"><b>Napoli o empate</b><span class="no">En Kalshi: No de Fiorentina</span><span class="pr"><em class="sm nor">Normal</em> pagas <b>60¢</b>, cobras $1</span></div><div class="n"><b>59%</b><span>acierta</span></div></div></div>'+
  '<ol><li><b>59% acierta</b>: de 100 juegos así, sale en unos 59. En 41 pierdes.</li><li><b>No de Fiorentina</b>: eso es lo que tocas en Kalshi. Si esa línea no sale, compras el Sí.</li><li><b>Pagas 60¢, cobras $1</b>: si falla, pierdes los 60¢.</li><li>La palabra te dice cómo está el precio:</li></ol>'+
- '<dl><dt><em class="sm bto">Barato</em></dt><dd>Cuesta menos de lo que calcula el reloj.</dd><dt><em class="sm nor">Normal</em></dt><dd>Cuesta lo que vale. Es lo que más verás.</dd><dt><em class="sm car">Caro</em></dt><dd>Espera a que baje o déjalo.</dd><dt><em class="sm ojo">Ojo</em></dt><dd>Muy lejos del mercado. Busca si hay una lesión antes de entrar.</dd></dl>'+
+ '<dl><dt><em class="sm bto">Barato</em></dt><dd>Cuesta menos de lo que calcula el reloj.</dd><dt><em class="sm nor">Normal</em></dt><dd>Cuesta lo que vale. Es lo que más verás.</dd><dt><em class="sm car">Caro</em></dt><dd>Espera a que baje o déjalo.</dd><dt><em class="sm ojo">Ojo</em></dt><dd>Muy lejos del mercado. Busca si hay una lesión antes de entrar.</dd><dt><em class="sm fin">Final</em></dt><dd>Se está acabando y la app llega tarde. No entres.</dd></dl>'+
  '<p class="nt">Barato no quiere decir seguro: mira siempre el % primero.</p><button type="button" class="ok" data-a="entendido">Entendido</button></section>';
 }
 function vistaVivo(){
@@ -238,12 +242,12 @@ function vistaVivo(){
 }
 function vistaMejores(){
  var v=vivos().map(function(g){ return {g:g,c:calc(g)}; }), top=v.map(function(x){ return {g:x.g,o:mejor(x.c)}; }).filter(function(x){ return x.o; }).sort(function(a,b){ return b.o.p-a.o.p; }),
-  mj=v.map(function(x){ return {g:x.g,m:mejoro(x.g,x.c)}; }).filter(function(x){ return x.m&&x.m.op; }).sort(function(a,b){ return b.m.p-a.m.p; });
+  mj=v.map(function(x){ return {g:x.g,m:mejoro(x.g,x.c),c:x.c}; }).filter(function(x){ return x.m&&x.m.op&&!x.c.fin; }).sort(function(a,b){ return b.m.p-a.m.p; });
  var s='<h2>🏆 Más probables ahora</h2><p class="nt">Una por juego. El % es de cada 100 veces, cuántas acierta.</p>';
- s+=top.length?'<div class="ls">'+top.slice(0,12).map(function(x){ return filaOp(x.g,x.o,true); }).join('')+'</div>':vacio('Nada por ahora','Sale cuando hay juegos en vivo con su línea.');
+ s+=top.length?'<div class="ls">'+top.slice(0,12).map(function(x){ return filaOp(x.g,x.o,true); }).join('')+'</div>':vacio('Nada claro ahora',v.length?'Los juegos de ahora están por acabar, muy parejos, o el reloj y Kalshi no se ponen de acuerdo.':'Sale cuando hay juegos en vivo.');
  s+='<h2>💵 Favoritos que bajaron de precio</h2><p class="nt">Van perdiendo o empatados. Cuestan menos porque ganan menos veces: mira el % de ahora, no el de antes.</p>';
  s+=mj.length?mj.map(function(x){ var m=x.m, h=historia(x.g,m); return '<div class="ls mjr"><div class="cmb"><span>Antes <b>'+cen(m.antes)+'</b></span><i>→</i><span>Ahora vale <b>'+cen(m.p)+'</b></span></div>'+filaOp(x.g,m.op,true)+(m.noPierde?'<p>Gana o empata: <b>'+pct(m.noPierde)+'</b>'+(m.np&&m.np.kal?' · Kalshi, No de '+esc((m.lado==='L'?x.g.a:x.g.h).c)+' a <b>'+m.np.kal.c+'¢</b>':'')+'</p>':'')+(h?'<p>📊 '+esc(h)+'</p>':'')+'</div>'; }).join(''):vacio('Ningún favorito en apuros','Aquí sale cuando uno de 55% o más empieza perdiendo o se le complica.');
- return s+'<p class="nt"><b>Ojo</b> sale cuando el reloj y el mercado se separan 8 puntos o más. Casi siempre el mercado sabe algo que el reloj no ve: una lesión, faltas, un cambio de lanzador.</p>'+pieK();
+ return s+'<p class="nt">Aquí no salen las jugadas con <b>Ojo</b> (el reloj y Kalshi no coinciden) ni los juegos que se están acabando. Las ves entrando al juego.</p>'+pieK();
 }
 function pieK(){ return '<p class="nt">'+(S.kMal?'Kalshi no contesta ahora mismo: donde dice «vale» es lo que calcula el reloj.':'Kalshi se lee cada medio minuto y puede venir hasta un minuto atrás: confirma el precio antes de comprar. La comisión va aparte, hasta unos 2¢ por contrato.')+'</p>'; }
 function vistaPicks(){
@@ -276,7 +280,7 @@ function vistaJuego(g){
  if(m) s+='<div class="mj">💵 <b>'+esc(m.eq.c)+'</b> valía '+cen(m.antes)+' y ahora <b>'+cen(m.p)+'</b>'+(m.op&&m.op.kal?' · en Kalshi a <b>'+m.op.kal.c+'¢</b>':'')+''+(hi?'<br>📊 '+esc(hi):'')+'</div>';
  if(dec&&!c.ops.length) return s+'<div class="dc">El ganador ya está casi decidido: <b>'+esc((c.L>c.V?g.h:g.a).c)+' '+pct(Math.max(c.L,c.V))+'</b>. No queda nada que escoger.</div>'+pieK();
  if(dec) s+='<div class="dc">El ganador ya está casi decidido: <b>'+esc((c.L>c.V?g.h:g.a).c)+' '+pct(Math.max(c.L,c.V))+'</b>. Lo que sigue abierto es esto:</div>';
- s+='<h2>Lo que queda</h2>'+(c.ops.some(lejos)?'<p class="nt"><b>Ojo</b>: el reloj y Kalshi no se ponen de acuerdo. Si no sabes por qué, mejor no entrar.</p>':'')+'<div class="ls">'+c.ops.filter(function(o){ return o.k!=='total'||g.dep!=='fut'||o.p>=0.5; }).map(function(o){ return filaOp(g,o,false); }).join('')+'</div>'+av;
+ s+='<h2>Lo que queda</h2>'+(c.fin?'<p class="nt"><b>Final</b>: se está acabando. El precio cambia en segundos y la app llega tarde, así que no entres guiándote por estos números.</p>':c.ops.some(lejos)?'<p class="nt"><b>Ojo</b>: el reloj y Kalshi no se ponen de acuerdo. Si no sabes por qué, mejor no entrar.</p>':'')+'<div class="ls">'+c.ops.filter(function(o){ return o.k!=='total'||g.dep!=='fut'||o.p>=0.5; }).map(function(o){ return filaOp(g,o,false); }).join('')+'</div>'+av;
  return s+'<p class="nt">'+{fut:'A 90 minutos. Cuenta la línea de antes, el marcador, el minuto y las rojas. Los tiros y el «peligro» no: en 725 partidos no ayudaron.',nba:'Cuenta la línea de antes, el marcador y el tiempo. Las rachas no: en 3,705 juegos no siguieron. No ve lesiones ni faltas.',mlb:'Cuenta la línea de antes, el marcador, la entrada, los outs y los corredores, medido con 9,889 juegos. No ve quién está lanzando.'}[g.dep]+' ESPN llega unos segundos tarde.</p>'+pieK();
 }
 var ult='';
