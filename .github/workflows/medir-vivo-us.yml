@@ -1,0 +1,30 @@
+name: Datos para medir en vivo (NBA y MLB)
+
+# A mano: baja como iba cada juego por dentro (MLB 2023-2026, NBA 2023-24 a 2025-26) y lo deja en la rama «datos-vivo-us». No toca la app.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Bajar
+        run: |
+          git fetch -q --depth 1 origin resultados-nba-6t && git show FETCH_HEAD:filas_nba.json > /tmp/filas_nba.json
+          node scripts/medicion/en_vivo/bajar_us.js /tmp/salida mlb &
+          node scripts/medicion/en_vivo/bajar_us.js /tmp/salida nba /tmp/filas_nba.json
+          wait
+          ls -la /tmp/salida
+      - name: Guardar
+        run: |
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          cd /tmp/salida && git init -q -b datos-vivo-us && git config user.name "medir-ova" && git config user.email "medir-ova@users.noreply.github.com"
+          git add -A && git commit -q -m "datos en vivo NBA y MLB $(date -u +%F)" && git push -q -f "$URL" datos-vivo-us
