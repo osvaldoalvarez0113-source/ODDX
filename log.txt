@@ -5,7 +5,7 @@ futbol descanso: {"peso":0,"partidos":3494,"pruebas":[{"ajuste":2024,"medido":20
 nfl epa: entra false · peso 0.9
 afuera: nfelo 16 juegos · ClubElo 50 partidos · Tennis Abstract 577/569 jugadores
 nba: mezcla esperando (147 de 150 calificados)
-nhl: mezcla {"mercado":0.258,"polymarket":0.285,"modelo":0.205,"ova":0.253}
+nhl: mezcla {"mercado":0.258,"polymarket":0.283,"modelo":0.207,"ova":0.253}
 nfl: mezcla esperando (57 de 150 calificados)
 mlb: mezcla esperando (0 de 150 calificados)
 futbol: mezcla {"mercado":0.412,"polymarket":0.217,"modelo":0.158,"clubelo":0.214}
@@ -20,4 +20,4 @@ futbol: 36 partidos vistos · 10 guardados/refrescados antes de empezar · ESPN 
 tenis: con modelo de afuera 18
 tenis: 25 partidos vistos · 9 guardados/refrescados antes de empezar · ESPN 0
 avisos: tema privado sí · pendientes 0 · problemas del vigilante 0 · detective 0 grupos
-calificados ahora: 1 · ascensos: 0 · total guardados: 1001
+calificados ahora: 0 · ascensos: 0 · total guardados: 1001
