@@ -30,7 +30,7 @@ function parsear(eventos) {
   });
   return out;
 }
-module.exports = { centavos, fechaTicker, siglaTicker, parsear, SERIES };
+module.exports = { centavos, fechaTicker, siglaTicker, parsear, SERIES, API };
 if (require.main !== module) return;
 
 (async () => {

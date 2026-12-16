@@ -1,0 +1,6 @@
+const R=require('../../../reloj.js'),P=JSON.parse(require('fs').readFileSync('p2.json')).filter(o=>o.mk);
+let tot={};for(const t of[15,30,'HT',60,75]){let ll=0,lb=0,ok=0,okb=0,n=0,bx={},o=0,on=0;for(const p of P){const tt=t==='HT'?45.005:t,mi=t==='HT'?{m:45,x:0,ht:1}:{m:t,x:0};const g=R.goles(p.mk[0],p.mk[2],2.5,p.ou||.55);const s=[0,0],r=[0,0];p.g.forEach(x=>{if(x[0]<=tt)s[x[1]]++});p.r.forEach(x=>{if(x[0]<=tt)r[x[1]]++});
+const q=R.calcular({l:g.l,v:g.v,gl:s[0],gv:s[1],mi,rl:r[0],rv:r[1]}),a=[q.L,q.E,q.V],v=p.f[0]-p.f[1],y=v>0?0:v===0?1:2;if(Math.abs(a[0]+a[1]+a[2]-1)>1e-9)throw 1;ll-=Math.log(a[y]);lb-=Math.log(p.mk[y]);const i=a.indexOf(Math.max(...a));ok+=i===y;okb+=p.mk.indexOf(Math.max(...p.mk))===y;n++;const k=Math.floor(a[i]*10);bx[k]=bx[k]||[0,0,0];bx[k][0]++;bx[k][1]+=i===y;bx[k][2]+=a[i];
+const T=p.f[0]+p.f[1];const m=q.mas(2.5);if(m<1){on++;o+=(m>.5)===(T>2)}}
+console.log(t,'n',n,'acierta',(100*ok/n).toFixed(0)+'% (antes '+(100*okb/n).toFixed(0)+'%)','perdida',(ll/n).toFixed(3),'antes',(lb/n).toFixed(3),'| Mas2.5 acierta',(100*o/on).toFixed(0)+'% de',on,'|',Object.entries(bx).map(([k,b])=>k*10+'s '+(100*b[2]/b[0]).toFixed(0)+'→'+(100*b[1]/b[0]).toFixed(0)+' ('+b[0]+')').join(' '))}
+console.log(R.minuto("45'+3'"),R.minuto("90'+2'"),R.minuto('','Medio tiempo'),R.minuto("63'"),R.falta({m:63}),R.falta({m:90,x:9}));

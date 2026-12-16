@@ -1,0 +1,45 @@
+name: Precios en vivo (futbol)
+
+# Mientras hay partidos de futbol graba cada minuto el marcador, el precio de Kalshi y la linea en vivo de DraftKings (scripts/vivo.js).
+# Solo lee: no apuesta ni toca la app. Todo queda en la rama «vivo». Lo dispara la liga (liga.yml, cada 30 min) cuando hay partido en vivo
+# o que empieza en 70 min; si ya hay una grabacion corriendo, no dispara otra. «probar» solo revisa que encuentre los partidos en Kalshi.
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "grabar o probar"
+        required: false
+        default: "grabar"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vivo-${{ inputs.modo }}
+  cancel-in-progress: false
+
+jobs:
+  vivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Probar (no guarda nada)
+        if: ${{ inputs.modo == 'probar' }}
+        run: node scripts/vivo.js probar
+      - name: Traer la rama vivo (o crearla la primera vez)
+        if: ${{ inputs.modo != 'probar' }}
+        run: |
+          if git ls-remote --exit-code --heads origin vivo >/dev/null 2>&1; then
+            git fetch --depth=1 origin vivo && git worktree add vivo FETCH_HEAD
+          else
+            git worktree add --detach vivo
+            ( cd vivo && git checkout -q --orphan vivo && git rm -rfq . && printf '# Precios en vivo (futbol)\n\nUn .json.gz por partido y dia. El formato esta explicado en scripts/vivo.js (rama main).\n' > LEEME.md )
+          fi
+          cd vivo && git config user.name "vivo-ova" && git config user.email "vivo-ova@users.noreply.github.com"
+      - name: Grabar
+        if: ${{ inputs.modo != 'probar' }}
+        run: node scripts/vivo.js grabar vivo

@@ -14,7 +14,8 @@ var doc=root.document;
 var ESPN='https://site.api.espn.com/apis/site/v2/sports/';
 var MLBAPI='https://statsapi.mlb.com/api/';
 var LIGAS=[['eng.1','Premier League'],['esp.1','LaLiga'],['ita.1','Serie A'],['ger.1','Bundesliga'],['fra.1','Ligue 1'],
- ['uefa.champions','Champions League'],['uefa.europa','Europa League'],['uefa.europa.conf','Conference League'],['mex.1','Liga MX'],['usa.1','MLS']];
+ ['uefa.champions','Champions League'],['uefa.europa','Europa League'],['uefa.europa.conf','Conference League'],['mex.1','Liga MX'],['usa.1','MLS'],
+ ['esp.copa_del_rey','Copa del Rey'],['eng.league_cup','Copa de la Liga (Inglaterra)'],['eng.fa','FA Cup'],['ita.coppa_italia','Coppa Italia'],['ger.dfb_pokal','DFB-Pokal'],['fra.coupe_de_france','Coupe de France']];
 
 /* ---------- funciones puras (se prueban en node) ---------- */
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -584,6 +585,27 @@ function renderUS(g){
  return s+nota('ESPN',APP);
 }
 
+/* ---------- fútbol: ⏱️ Reloj (reloj.js). La línea de antes y la de en vivo salen de ESPN; se piden solo con la pestaña a la vista ---------- */
+var LIN={};                                   /* por juego: {t: última vez, lin: OVAReloj.leerLineas, error, yendo} */
+function pedirLinea(g,state){
+ var c=LIN[g.key]||(LIN[g.key]={t:0,lin:null,error:false,yendo:false}), cada=state==='in'?25000:(state==='pre'?300000:36e5);
+ if(c.yendo||Date.now()-c.t<(c.error?15000:cada)) return c;
+ c.yendo=true;
+ getJSON(CORE+g.slug+'/events/'+g.id+'/competitions/'+g.id+'/odds?limit=25').then(function(j){
+  var l=root.OVAReloj.leerLineas(j); if(c.lin&&c.lin.pre&&!l.pre) l.pre=c.lin.pre;
+  c.lin=l; c.error=false; },function(){ c.error=true; }).then(function(){
+  c.t=Date.now(); c.yendo=false;
+  if(S.open&&S.view==='game'&&S.cur&&S.cur.key===g.key&&S.tab==='reloj') pintar();
+  if(I&&I.key===g.key&&I.tab==='reloj'&&I.pane.classList.contains('on')) pintarInline();
+ });
+ return c;
+}
+function relojHtml(g,H,ev){
+ var c=pedirLinea(g,H.state), R=root.OVAReloj, rojas=ev.filter(function(e){ return /red card/i.test(e.ty); });
+ return R.html({state:H.state,home:H.home.n,away:H.away.n,lin:c.lin,error:c.error,gl:num(H.home.score,0),gv:num(H.away.score,0),mi:R.minuto(H.clock,H.det),
+  rl:rojas.filter(function(e){ return e.tid===H.home.id; }).length,rv:rojas.filter(function(e){ return e.tid===H.away.id; }).length});
+}
+
 /* ---------- fútbol ---------- */
 function renderFut(g){
  var j=S.det, H=cabeceraEspn(j,g), Hm=H.home, A=H.away, ev=futEventos(j), com=futComentarios(j);
@@ -593,9 +615,11 @@ function renderFut(g){
  var gl=ev.filter(function(e){ return e.sc; }), lh=gl.filter(function(e){ return e.tid===Hm.id; }), la=gl.filter(function(e){ return e.tid===A.id; });
  function lista(l){ return l.map(function(e){ return esc((e.who||'Gol')+' '+e.clk); }).join('<br>'); }
  if(gl.length) s+='<div class="evGol"><div>'+lista(lh)+'</div><div>'+lista(la)+'</div></div>';
- s+='<div class="evTabs"><div role="button" tabindex="0" class="evTab'+(S.tab==='cancha'?' on':'')+'" data-a="tab" data-v="cancha">Cancha</div><div role="button" tabindex="0" class="evTab'+(S.tab==='com'?' on':'')+'" data-a="tab" data-v="com">Comentarios</div><div role="button" tabindex="0" class="evTab'+(S.tab==='eventos'?' on':'')+'" data-a="tab" data-v="eventos">Eventos</div><div role="button" tabindex="0" class="evTab'+(S.tab==='stats'?' on':'')+'" data-a="tab" data-v="stats">Estadísticas</div></div>';
+ s+='<div class="evTabs"><div role="button" tabindex="0" class="evTab'+(S.tab==='cancha'?' on':'')+'" data-a="tab" data-v="cancha">Cancha</div>'+(root.OVAReloj?'<div role="button" tabindex="0" class="evTab'+(S.tab==='reloj'?' on':'')+'" data-a="tab" data-v="reloj">⏱️ Reloj</div>':'')+'<div role="button" tabindex="0" class="evTab'+(S.tab==='com'?' on':'')+'" data-a="tab" data-v="com">Comentarios</div><div role="button" tabindex="0" class="evTab'+(S.tab==='eventos'?' on':'')+'" data-a="tab" data-v="eventos">Eventos</div><div role="button" tabindex="0" class="evTab'+(S.tab==='stats'?' on':'')+'" data-a="tab" data-v="stats">Estadísticas</div></div>';
  if(S.tab==='cancha'){
   s+='<div class="evCard"><div class="evPitchHost" data-k="'+esc(g.key)+'"></div><div class="evLeg"><span>● '+esc(Hm.ab)+' ataca →</span><span>● '+esc(A.ab)+' ataca ←</span></div></div>';
+ } else if(S.tab==='reloj'&&root.OVAReloj){
+  s+=relojHtml(g,H,ev);
  } else if(S.tab==='com'){
   s+='<div class="evCard"><h3>Minuto a minuto</h3>';
   s+=com.length?'<div class="evFeed">'+com.slice(0,80).map(function(c){

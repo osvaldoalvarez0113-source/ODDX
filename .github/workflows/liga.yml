@@ -68,3 +68,16 @@ jobs:
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/$WF/dispatches" -f ref=main -f "inputs[solo]=$SOLO"
             echo "Disparado $WF: $SOLO"
           done < /tmp/disparos.txt
+      - name: Disparar la grabadora de precios en vivo (futbol)
+        # vivo.yml graba Kalshi y DraftKings cada minuto mientras hay partido. Aqui solo se mira si hace falta y si ya hay una corriendo.
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(gh api -X GET "repos/${{ github.repository }}/actions/workflows/vivo.yml/runs" -f per_page=20 --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          if [ "$N" != "0" ]; then echo "Ya hay una grabacion corriendo ($N)"; exit 0; fi
+          if [ "$(node scripts/vivo.js hay)" = "si" ]; then
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/vivo.yml/dispatches" -f ref=main -f "inputs[modo]=grabar"
+            echo "Disparada la grabadora"
+          fi

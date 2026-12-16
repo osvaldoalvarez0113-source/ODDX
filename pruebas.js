@@ -10,7 +10,7 @@ function sec(t){console.log('\n== '+t);}
 const rd=f=>fs.readFileSync(D+f,'utf8');
 function scriptsInline(f){const h=rd(f),out=[],re=/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;let m;while((m=re.exec(h)))out.push(m[1]);return out;}
 const APPS=['hub.html','panel.html','index.html','futbol.html','nba.html','nhl.html','nfl.html'];
-const JS=['veredicto4.js','ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','jugfutbol.js','scripts/medicion/props_futbol.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js','masprobable.js','scripts/jugadas.js'].filter(f=>fs.existsSync(D+f));
+const JS=['veredicto4.js','ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','reloj.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','jugfutbol.js','scripts/medicion/props_futbol.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js','masprobable.js','scripts/jugadas.js'].filter(f=>fs.existsSync(D+f));
 
 /* ---------------- 1. sintaxis ---------------- */
 sec('Sintaxis');
@@ -826,6 +826,33 @@ sec('Auditoría 2: nombres de ESPN limpios en el origen, peticiones compartidas,
  ok('los botones del encabezado (🎨 y 🔍) y el selector de liga miden al menos 38 px de alto',/#ovaSkBtn\{min-width:38px;min-height:38px/.test(dj)&&/select#ligaSel\{min-height:38px/.test(dj)&&/#btnDiag\.dsDiag\{[^}]*padding:8px 10px/.test(dj));
  ok('sin funciones muertas conocidas (impDe)',!/function impDe\(/.test(rd('herramientas.js')));
  ok('pruebas.yml no se dispara cuando solo cambian los datos del mercado',['pinnacle-datos.json','pinnacle-futbol.json','pinnacle-nba.json'].every(f=>rd('.github/workflows/pruebas.yml').includes('- '+f)));
+}
+
+sec('⏱️ Reloj en vivo de fútbol (reloj.js) y grabadora de precios (scripts/vivo.js)');
+{
+ const R=require(path.join(__dirname,'reloj.js')),V=require(path.join(__dirname,'scripts/vivo.js')),se=rd('envivo.js'),c1=(a,b,t)=>Math.abs(a-b)<(t||0.01);
+ ok('reloj.js va antes de envivo.js en fútbol, el service worker lo guarda y la pestaña solo sale si la pieza cargó',(()=>{const f=rd('futbol.html');return f.indexOf('src="reloj.js"')>0&&f.indexOf('src="reloj.js"')<f.indexOf('src="envivo.js"')&&/'reloj\.js'/.test(rd('sw.js'))&&/root\.OVAReloj\?'<div role="button" tabindex="0" class="evTab/.test(se);})());
+ ok("minuto: 63', 45'+2', 90'+4' y el descanso",R.minuto("63'").m===63&&R.minuto("45'+2'").x===2&&R.minuto("90'+4'").m===90&&R.minuto("45'",'Medio tiempo').ht===1&&R.minuto('','')===null);
+ let baja=true;for(let m=1;m<=90;m++)if(R.falta({m:m,x:0})>R.falta({m:m-1,x:0}))baja=false;
+ ok('la parte de goles que falta siempre baja, empieza en 1 y casi no queda nada en el 90+6',baja&&R.falta({m:0,x:0})===1&&R.falta({m:90,x:6})<0.02);
+ const g=R.goles(0.6,0.17,2.5,0.55),A=R.antes(g.l,g.v);
+ ok('los goles esperados devuelven la línea de donde salieron',c1(A.L,0.6)&&c1(A.V,0.17)&&c1(A.masde(2.5),0.55,0.02));
+ const q=(gl,gv,m,x)=>R.calcular(Object.assign({l:g.l,v:g.v,gl:gl,gv:gv,mi:{m:m,x:0}},x||{}));
+ ok('los tres % suman 100 y 0-1 temprano le deja más al favorito que 0-1 tarde',c1(q(0,1,20).L+q(0,1,20).E+q(0,1,20).V,1,1e-9)&&q(0,1,10).L>q(0,1,30).L&&q(0,1,30).L>q(0,1,70).L&&q(0,1,20).L<0.5);
+ ok('la roja baja al que la recibe y sube al otro',q(0,0,30,{rl:1}).L<q(0,0,30).L&&q(0,0,30,{rl:1}).V>q(0,0,30).V&&q(0,0,30,{rv:1}).L>q(0,0,30).L);
+ ok('goles: con 3 ya metidos el Más 2.5 es 100%, y con un gol temprano sube contra el 0-0',q(2,1,50).mas(2.5)===1&&q(1,0,15).mas(2.5)>q(0,0,15).mas(2.5)&&c1(q(1,1,60).otro,q(1,1,60).mas(2.5),1e-9));
+ ok('cuota justa americana',R.cuota(0.6)==='−150'&&R.cuota(0.25)==='+300'&&R.cuota(1)==='');
+ const ml=v=>({moneyLine:{american:v}}),j={items:[{provider:{id:'200',name:'DraftKings - Live Odds'},homeTeamOdds:{current:ml('+260')},awayTeamOdds:{current:ml('+120')},current:{draw:{american:'+230'}}},{provider:{id:'2000',name:'Bet 365'},homeTeamOdds:{odds:{value:23}},awayTeamOdds:{odds:{value:11}},drawOdds:{value:1.04}},{provider:{id:'100',name:'DraftKings'},homeTeamOdds:{open:ml('-120'),close:ml('-130')},awayTeamOdds:{open:ml('+340'),close:ml('+340')},open:{draw:{american:'+280'}},close:{draw:{american:'+290'},total:{american:'2.5'},over:{american:'-140'},under:{american:'+115'}}}]},li=R.leerLineas(j);
+ ok('línea de ESPN: la de antes es el cierre de DraftKings (nunca la de en vivo ni la de Bet365 ya jugada) y la de en vivo va aparte, sin margen',c1(li.pre.L,0.537)&&li.pre.linea===2.5&&c1(li.vivo.V,0.437)&&c1(li.pre.L+li.pre.E+li.pre.V,1,1e-9));
+ ok('sin línea, el reloj lo dice y no inventa; los nombres van escapados',/no publicó la línea/.test(R.html({state:'in',home:'A',away:'B',lin:{pre:null,vivo:null},gl:0,gv:0,mi:{m:5,x:0}}))&&!/<b>x/.test(R.html({state:'in',home:'<b>x',away:'B',lin:li,gl:0,gv:1,mi:{m:20,x:0},rl:0,rv:0})));
+ ok('en la prórroga avisa que los 90 ya se acabaron',/Ya se acabaron los 90/.test(R.html({state:'in',home:'A',away:'B',lin:li,gl:1,gv:1,mi:{m:105,x:0}})));
+ const ev=[{title:'Castellon vs Albacete: Regulation Time Moneyline',event_ticker:'KXCOPADELREYGAME-26DEC16CASALB'},{title:'Arosa vs Atletico: Regulation Time Moneyline',event_ticker:'KXCOPADELREYGAME-26DEC16AROATM'},{title:'Reus vs Real Sociedad: Regulation Time Moneyline',event_ticker:'KXCOPADELREYGAME-26DEC16REURSO'}],ts=Date.parse('2026-12-16T20:00Z');
+ ok('Kalshi: encuentra el partido aunque el nombre venga distinto, y ninguno si es otra fecha u otros equipos',V.buscarEvento(ev,{h:'Arosa',a:'Atlético Madrid',ts}).event_ticker.endsWith('AROATM')&&V.buscarEvento(ev,{h:'Reus FC Reddis',a:'Real Sociedad',ts}).event_ticker.endsWith('REURSO')&&V.buscarEvento(ev,{h:'Arosa',a:'Atlético Madrid',ts:ts+9*864e5})===null&&V.buscarEvento(ev,{h:'Sant Andreu',a:'Valencia',ts})===null);
+ const mk=(t,n,b,a)=>({ticker:t,yes_sub_title:'Reg Time: '+n,yes_ask_dollars:a,yes_bid_dollars:b}),o=V.leer1x2([mk('X-RSO','Real Sociedad','0.77','0.78'),mk('X-TIE','Tie','0.14','0.15'),mk('X-REU','Reus','0.07','0.08')],{h:'Reus FC Reddis',a:'Real Sociedad'});
+ ok('Kalshi: local, empate y visita en su lugar, en centavos [compra, venta], y los goles por línea',JSON.stringify(o)==='[[8,7],[15,14],[78,77]]'&&JSON.stringify(V.leerGoles([{floor_strike:2.5,yes_ask_dollars:'0.75',yes_bid_dollars:'0.73'}]))==='{"2.5":[75,73]}');
+ const w=rd('.github/workflows/vivo.yml'),l=rd('.github/workflows/liga.yml'),vs=rd('scripts/vivo.js');
+ ok('la grabadora solo lee (sin claves ni pedidos que escriban), guarda en la rama vivo y la liga la dispara solo si no hay otra corriendo',!/secrets\.|method:\s*'(POST|PUT|DELETE)'/.test(w+vs)&&/HEAD:vivo/.test(vs)&&/select\(\.status != "completed"\)/.test(l)&&/vivo\.js hay/.test(l));
+ ok('los partidos de copa salen en En vivo',/'esp\.copa_del_rey','Copa del Rey'/.test(se)&&/'eng\.league_cup'/.test(se)&&/'ita\.coppa_italia'/.test(se));
 }
 
 sec('En vivo (envivo.js): lista de juegos, cancha de la NBA, zona de strike de MLB y comentarios de fútbol');
