@@ -108,6 +108,12 @@ function historia(g,m){
 function cuesta(c,lado){ var o=c.ops.filter(function(x){ return x.k==='gana'&&x.lado===lado; })[0]; if(!o) return null; return o.kal?o.kal.c:Math.round(100*(o.casa!=null?o.casa:o.p)); }
 /* ¿el reloj y el mercado están lejos? 8 puntos o más */
 function lejos(o){ var m=o.kal&&o.kal.m!=null?o.kal.m:o.casa; return m!=null&&Math.abs(o.p-m)>=0.08; }
+/* el semáforo: el precio de Kalshi (con su comisión) contra el % del reloj, en una palabra. Es según el reloj: todavía no se ha medido si lo «Barato» acierta más.
+   ojo = 8 puntos o más de diferencia con el mercado; barato = 3¢ o más por debajo ya con comisión; caro = 4¢ o más por encima; si Kalshi no vende, '' */
+function semaforo(o){
+ if(lejos(o)) return {k:'ojo',t:'Ojo'}; if(!o.kal) return null;
+ var d=o.p*100-o.kal.c, q=o.kal.c/100; return d-7*q*(1-q)>=3?{k:'bto',t:'Barato'}:(d<=-4?{k:'car',t:'Caro'}:{k:'nor',t:'Normal'});
+}
 /* cómo se compra en Kalshi: «Gana o empata» es el No del rival y el Menos es el No del Más */
 function comoNo(g,o){ return o.lado==='LE'?'No de '+g.a.c:(o.lado==='VE'?'No de '+g.h.c:(o.lado==='N'?'No de Más de '+o.l:'')); }
 /* califica un pick con el juego terminado: 1 acertó, 0 falló, null todavía no termina, 'x' no cuenta (suspendido o sin marcador de los 90). El fútbol se cuenta a 90 minutos */
@@ -118,14 +124,14 @@ function calificar(p,g){
 }
 function resumen(l){ var f=l.filter(function(p){ return p.res===0||p.res===1; }), s=0, e=0; f.forEach(function(p){ s+=p.res; e+=p.p; }); return {n:f.length,si:s,esperado:e,abiertos:l.filter(function(p){ return p.res==null; }).length}; }
 
-var API={LIGAS:LIGAS,diaJuego:diaJuego,urlDia:urlDia,urlLinea:urlLinea,leerJuegos:leerJuegos,reloj:reloj,calcular:calcular,mejor:mejor,mejoro:mejoro,historia:historia,cen:cen,serie:serie,paraKalshi:paraKalshi,cuesta:cuesta,lejos:lejos,comoNo:comoNo,calificar:calificar,resumen:resumen};
+var API={LIGAS:LIGAS,diaJuego:diaJuego,urlDia:urlDia,urlLinea:urlLinea,leerJuegos:leerJuegos,reloj:reloj,calcular:calcular,mejor:mejor,mejoro:mejoro,historia:historia,cen:cen,serie:serie,paraKalshi:paraKalshi,cuesta:cuesta,lejos:lejos,semaforo:semaforo,comoNo:comoNo,calificar:calificar,resumen:resumen};
 root.OVATiempo=API;
 if(typeof module!=='undefined'&&module.exports) module.exports=API;
 if(!root.document||!root.document.getElementById('tg')) return;
 
 /* =============== pantalla =============== */
-var doc=root.document, KP='ova_tiempo_picks_v1', KA='ova_tiempo_avisos_v2', TICK=15000;
-var S={v:'vivo',abre:null,js:{},lin:{},serie:{},kev:{},kt:{},kMal:false,barrido:0,upd:0,error:false,ocupado:false,picks:leer(KP,[]),avisos:leer(KA,{})};
+var doc=root.document, KP='ova_tiempo_picks_v1', KA='ova_tiempo_avisos_v2', KG='ova_tiempo_guia_v1', TICK=15000;
+var S={v:'vivo',abre:null,js:{},lin:{},serie:{},kev:{},kt:{},kMal:false,barrido:0,upd:0,error:false,ocupado:false,picks:leer(KP,[]),avisos:leer(KA,{}),guia:!leer(KG,{}).vista};
 function leer(k,d){ try{ var j=JSON.parse(root.localStorage.getItem(k)); return j&&typeof j==='object'&&Array.isArray(j)===Array.isArray(d)?j:d; }catch(e){ return d; } }
 function guardar(k,v){ try{ root.localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
 function pedir(u){ var c=new AbortController(), t=setTimeout(function(){ c.abort(); },9000); return fetch(u,{signal:c.signal}).then(function(r){ clearTimeout(t); if(!r.ok) throw new Error(r.status); return r.json(); },function(e){ clearTimeout(t); throw e; }); }
@@ -209,13 +215,20 @@ function tarjeta(g){
 }
 function filaOp(g,o,par){
  var ya=S.picks.some(function(p){ return p.id===g.key+'|'+o.lado+(o.l==null?'':o.l)&&p.res==null; }), r=reloj(g), no=o.kal&&o.kal.no?comoNo(g,o):'';
- var d=[o.antes!=null?'antes '+pct(o.antes):'',!o.kal&&o.casa!=null?'DraftKings '+pct(o.casa):'',lejos(o)?'⚠️':''].filter(Boolean).join(' · ');
- return '<div class="op"><div class="x"'+(par?' data-a="abre" data-k="'+esc(g.key)+'" role="button" tabindex="0"':'')+'><b>'+esc(o.t)+'</b>'+(no?'<span class="no">Kalshi: '+esc(no)+'</span>':'')+(par?'<span>'+esc(conMarcador(g))+' · '+esc((r.a+' '+r.b).trim())+'</span>':'')+(d?'<span>'+d+'</span>':'')+
-  '</div><div class="n"><b>'+pct(o.p)+'</b><span>'+(o.kal?'Kalshi <em>'+o.kal.c+'¢</em>':'justo '+cen(o.p))+'</span></div>'+
+ var z=semaforo(o), d=(z?'<em class="sm '+z.k+'">'+z.t+'</em> ':'')+(o.kal?'pagas <b>'+o.kal.c+'¢</b>, cobras $1':'sin precio en Kalshi · vale '+cen(o.p));
+ return '<div class="op"><div class="x"'+(par?' data-a="abre" data-k="'+esc(g.key)+'" role="button" tabindex="0"':'')+'><b>'+esc(o.t)+'</b>'+(par?'<span>'+esc(conMarcador(g))+' · '+esc((r.a+' '+r.b).trim())+'</span>':'')+(no?'<span class="no">En Kalshi: '+esc(no)+'</span>':'')+'<span class="pr">'+d+'</span>'+
+  '</div><div class="n"><b>'+pct(o.p)+'</b><span>acierta</span></div>'+
   '<button type="button" class="mas'+(ya?' ya':'')+'" data-a="anota" data-k="'+esc(g.key)+'" data-l="'+o.lado+'" data-n="'+(o.l==null?'':o.l)+'" aria-label="'+(ya?'Quitar de':'Anotar en')+' Mis picks">'+(ya?'✓':'＋')+'</button></div>';
 }
 function vacio(t,s){ return '<div class="va"><b>'+t+'</b>'+(s?'<span>'+s+'</span>':'')+'</div>'; }
 function filaProx(g){ var c=calc(g); return '<button type="button" class="px" data-a="abre" data-k="'+esc(g.key)+'"><time>'+esc(hora(g.ts))+'</time><div><b>'+esc(nombres(g))+'</b><span>'+esc(g.liga)+(c?' · '+esc((c.aL>=c.aV?g.h:g.a).c)+' '+pct(Math.max(c.aL,c.aV))+(function(o){ return o?' · Kalshi '+o.kal.c+'¢':''; })(c.ops.filter(function(o){ return o.k==='gana'&&o.kal&&o.lado===(c.aL>=c.aV?'L':'V'); })[0]):'')+'</span></div><i>›</i></button>'; }
+/* la guía: una jugada de ejemplo explicada; sale la primera vez y con el botón «?» */
+function guia(){
+ return '<section class="gu"><h2>Cómo se lee</h2><div class="ls"><div class="op"><div class="x"><b>Napoli o empate</b><span class="no">En Kalshi: No de Fiorentina</span><span class="pr"><em class="sm nor">Normal</em> pagas <b>60¢</b>, cobras $1</span></div><div class="n"><b>59%</b><span>acierta</span></div></div></div>'+
+ '<ol><li><b>59% acierta</b>: de 100 juegos así, sale en unos 59. En 41 pierdes.</li><li><b>No de Fiorentina</b>: eso es lo que tocas en Kalshi. Si esa línea no sale, compras el Sí.</li><li><b>Pagas 60¢, cobras $1</b>: si falla, pierdes los 60¢.</li><li>La palabra te dice cómo está el precio:</li></ol>'+
+ '<dl><dt><em class="sm bto">Barato</em></dt><dd>Cuesta menos de lo que calcula el reloj.</dd><dt><em class="sm nor">Normal</em></dt><dd>Cuesta lo que vale. Es lo que más verás.</dd><dt><em class="sm car">Caro</em></dt><dd>Espera a que baje o déjalo.</dd><dt><em class="sm ojo">Ojo</em></dt><dd>Muy lejos del mercado. Busca si hay una lesión antes de entrar.</dd></dl>'+
+ '<p class="nt">Barato no quiere decir seguro: mira siempre el % primero.</p><button type="button" class="ok" data-a="entendido">Entendido</button></section>';
+}
 function vistaVivo(){
  var v=vivos(), p=proximos(), s='';
  if(v.length) s+='<h2>Ahora <em>'+v.length+'</em></h2>'+v.map(tarjeta).join('');
@@ -226,13 +239,13 @@ function vistaVivo(){
 function vistaMejores(){
  var v=vivos().map(function(g){ return {g:g,c:calc(g)}; }), top=v.map(function(x){ return {g:x.g,o:mejor(x.c)}; }).filter(function(x){ return x.o; }).sort(function(a,b){ return b.o.p-a.o.p; }),
   mj=v.map(function(x){ return {g:x.g,m:mejoro(x.g,x.c)}; }).filter(function(x){ return x.m&&x.m.op; }).sort(function(a,b){ return b.m.p-a.m.p; });
- var s='<h2>🏆 Más probables ahora</h2><p class="nt">Una por juego, entre 55 y 90%. El % es también el precio justo: si dice 64%, en Kalshi vale 64¢. Debajo, a cómo lo venden ahora.</p>';
+ var s='<h2>🏆 Más probables ahora</h2><p class="nt">Una por juego. El % es de cada 100 veces, cuántas acierta.</p>';
  s+=top.length?'<div class="ls">'+top.slice(0,12).map(function(x){ return filaOp(x.g,x.o,true); }).join('')+'</div>':vacio('Nada por ahora','Sale cuando hay juegos en vivo con su línea.');
  s+='<h2>💵 Favoritos que bajaron de precio</h2><p class="nt">Van perdiendo o empatados. Cuestan menos porque ganan menos veces: mira el % de ahora, no el de antes.</p>';
  s+=mj.length?mj.map(function(x){ var m=x.m, h=historia(x.g,m); return '<div class="ls mjr"><div class="cmb"><span>Antes <b>'+cen(m.antes)+'</b></span><i>→</i><span>Ahora vale <b>'+cen(m.p)+'</b></span></div>'+filaOp(x.g,m.op,true)+(m.noPierde?'<p>Gana o empata: <b>'+pct(m.noPierde)+'</b>'+(m.np&&m.np.kal?' · Kalshi, No de '+esc((m.lado==='L'?x.g.a:x.g.h).c)+' a <b>'+m.np.kal.c+'¢</b>':'')+'</p>':'')+(h?'<p>📊 '+esc(h)+'</p>':'')+'</div>'; }).join(''):vacio('Ningún favorito en apuros','Aquí sale cuando uno de 55% o más empieza perdiendo o se le complica.');
- return s+'<p class="nt">⚠️ = el reloj y el mercado se separan 8 puntos o más. Casi siempre el mercado sabe algo que el reloj no ve: una lesión, faltas, un cambio de lanzador. No es una ganga.</p>'+pieK();
+ return s+'<p class="nt"><b>Ojo</b> sale cuando el reloj y el mercado se separan 8 puntos o más. Casi siempre el mercado sabe algo que el reloj no ve: una lesión, faltas, un cambio de lanzador.</p>'+pieK();
 }
-function pieK(){ return '<p class="nt">'+(S.kMal?'Kalshi no contesta ahora mismo: donde dice «justo» es el precio que saca el reloj.':'Kalshi se lee cada medio minuto y puede venir hasta un minuto atrás: confirma el precio antes de comprar. La comisión va aparte, hasta unos 2¢ por contrato.')+'</p>'; }
+function pieK(){ return '<p class="nt">'+(S.kMal?'Kalshi no contesta ahora mismo: donde dice «vale» es lo que calcula el reloj.':'Kalshi se lee cada medio minuto y puede venir hasta un minuto atrás: confirma el precio antes de comprar. La comisión va aparte, hasta unos 2¢ por contrato.')+'</p>'; }
 function vistaPicks(){
  var r=resumen(S.picks), s='<h2>Mis picks</h2>';
  if(!S.picks.length) return s+vacio('Todavía no has anotado ninguno','Toca ＋ al lado de una jugada. Se califica sola cuando termina el juego.');
@@ -267,6 +280,7 @@ function vistaJuego(g){
 var ult='';
 function pintar(){
  var g=S.abre&&S.js[S.abre], h=g?vistaJuego(g):(S.v==='mej'?vistaMejores():(S.v==='mis'?vistaPicks():vistaVivo())), n=vivos().length, e=doc.getElementById('tg');
+ if(S.guia&&!g) h=guia()+h;
  if(S.error) h='<div class="er">Sin conexión con ESPN. Lo intento otra vez solo.</div>'+h;
  if(h!==ult){ var foco=doc.activeElement&&doc.activeElement.getAttribute&&e.contains(doc.activeElement)?doc.activeElement.outerHTML:''; e.innerHTML=h; ult=h; if(foco) Array.prototype.some.call(e.querySelectorAll('button,[tabindex]'),function(b){ if(b.outerHTML===foco){ b.focus({preventScroll:true}); return true; } return false; }); }
  Array.prototype.forEach.call(doc.querySelectorAll('#tgNav button'),function(b){ var on=b.getAttribute('data-v')===S.v; b.className=on?'on':''; b.setAttribute('aria-current',on?'page':'false'); });
@@ -279,6 +293,8 @@ function tocar(ev){
  else if(a==='cierra'){ S.abre=null; pintar(); root.scrollTo(0,subir); }
  else if(a==='vista'){ S.v=b.getAttribute('data-v'); S.abre=null; pintar(); root.scrollTo(0,0); }
  else if(a==='anota'&&g){ var l=b.getAttribute('data-n'); anotar(g,b.getAttribute('data-l'),l===''?null:parseFloat(l)); }
+ else if(a==='guia'){ S.guia=!S.guia; S.abre=null; pintar(); root.scrollTo(0,0); }
+ else if(a==='entendido'){ S.guia=false; guardar(KG,{vista:1}); pintar(); root.scrollTo(0,0); }
  else if(a==='borra'){ S.picks.splice(+b.getAttribute('data-i'),1); guardar(KP,S.picks); pintar(); }
  else if(a==='meta'&&g){ var q=+b.getAttribute('data-q'), c=calc(g); if(!c) return; if(S.avisos[k]&&S.avisos[k].meta===q) delete S.avisos[k]; else { var fl=c.aL>=c.aV; S.avisos[k]={meta:q,lado:fl?'L':'V',n:(fl?g.h:g.a).c,ts:g.ts};
    try{ if(root.Notification&&Notification.permission==='default') Notification.requestPermission(); }catch(e){} aviso('Te aviso cuando baje a '+q+'¢'); } guardar(KA,S.avisos); revisarAvisos(); pintar(); }

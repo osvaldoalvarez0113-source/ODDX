@@ -26,6 +26,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--hot);ou
 header{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 0 14px}
 h1{margin:0;font:800 34px/.9 var(--cf);letter-spacing:-.005em}
 h1 b{color:var(--hot);font-weight:800}
+.hr2{display:flex;align-items:center;gap:10px}.hr2 button{width:44px;height:44px;border-radius:50%;background:var(--bg1);border:1px solid var(--line2);color:var(--hot);font-weight:800;font-size:18px;text-align:center}
 #tgUpd{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
 h2{display:flex;align-items:baseline;gap:8px;margin:24px 0 8px;font:700 23px/1.1 var(--cf)}#tg>h2:first-child{margin-top:0}
 h2 em{font-style:normal;color:var(--bad)}
@@ -56,7 +57,12 @@ h3{margin:0 0 10px;font-size:15px;font-weight:700}
 .ls{background:var(--bg1);border:1px solid var(--line);border-radius:16px;padding:2px 12px;margin:0 0 10px}
 .op{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.op:last-child{border-bottom:0}
 .op .x{flex:1;min-width:0}.op .x b{display:block;font-size:15.5px;font-weight:650}.op .x span{display:block;font-size:12.5px;color:var(--mut)}
-.op .x .no{color:var(--hot)}.op .n em{font-style:normal;color:var(--txt);font-weight:700}.op .n{text-align:right;flex:0 0 auto;min-width:70px}.op .n b{display:block;font:800 25px/1 var(--cf);font-variant-numeric:tabular-nums}.op .n span{font-size:12.5px;color:var(--mut)}
+.op .x .no{color:var(--hot)}
+.op .x .pr{margin-top:4px;font-size:13.5px}.op .x .pr b{display:inline;font-size:13.5px;color:var(--txt)}
+.sm{display:inline-block;font-style:normal;font-weight:700;font-size:12.5px;line-height:1;padding:4px 8px;border-radius:99px;margin-right:3px}.sm.bto{background:rgba(61,214,140,.17);color:var(--good)}.sm.nor{background:var(--bg2);color:var(--txt)}.sm.car{background:rgba(255,90,79,.17);color:#FF8B82}.sm.ojo{background:rgba(255,178,36,.2);color:var(--hot)}
+.gu{margin:0 0 22px;padding:16px 14px;border:1px solid var(--hot);border-radius:18px}.gu h2{margin-top:0}.gu .ls{background:var(--bg2)}.gu ol{margin:12px 0;padding-left:20px;font-size:14.5px;line-height:1.45}.gu li{margin:0 0 8px;padding-left:2px}.gu li::marker{color:var(--hot);font-weight:700}
+.gu dl{display:grid;grid-template-columns:auto 1fr;gap:9px 10px;align-items:baseline;margin:0 0 12px;font-size:14px}.gu dd{margin:0;color:var(--mut)}.gu .ok{width:100%;min-height:48px;border-radius:13px;background:var(--hot);color:var(--hotTx);font-weight:700;text-align:center}
+.op .n{text-align:right;flex:0 0 auto;min-width:70px}.op .n b{display:block;font:800 25px/1 var(--cf);font-variant-numeric:tabular-nums}.op .n span{font-size:12.5px;color:var(--mut)}
 .mas{flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:var(--bg2);text-align:center;font-size:20px;color:var(--hot)}.mas.ya{background:var(--hot);color:var(--hotTx);font-weight:800}
 .mjr p{margin:0;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}.mjr p b{color:var(--txt)}.mjr .op{border-bottom:0}
 .cmb{display:flex;align-items:center;gap:10px;padding:10px 0 0;font-size:13.5px;color:var(--mut)}.cmb b{color:var(--txt)}.cmb i{font-style:normal;color:var(--hot)}
@@ -78,7 +84,7 @@ h3{margin:0 0 10px;font-size:15px;font-weight:700}
 </style>
 </head>
 <body>
-<header><h1>Tiempo<br>de <b>Ganar</b></h1><span id="tgUpd"></span></header>
+<header><h1>Tiempo<br>de <b>Ganar</b></h1><div class="hr2"><span id="tgUpd"></span><button type="button" data-a="guia" aria-label="Cómo se lee">?</button></div></header>
 <main id="tg"></main>
 <nav id="tgNav" aria-label="Secciones">
  <button type="button" data-a="vista" data-v="vivo">En vivo <span id="tgN"></span></button>
