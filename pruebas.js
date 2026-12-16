@@ -857,6 +857,40 @@ sec('⏱️ Reloj en vivo de fútbol (reloj.js) y grabadora de precios (scripts/
  ok('los partidos de copa salen en En vivo',/'esp\.copa_del_rey','Copa del Rey'/.test(se)&&/'eng\.league_cup'/.test(se)&&/'ita\.coppa_italia'/.test(se));
 }
 
+sec('⏱️ Reloj en vivo de NBA y MLB (relojus.js) y la grabadora con NBA y MLB');
+{
+ const R=require(path.join(__dirname,'relojus.js')),V=require(path.join(__dirname,'scripts/vivo.js')),se=rd('envivo.js'),c1=(a,b,t)=>Math.abs(a-b)<(t||0.01);
+ ok('reloj.js, relojus.js y envivo.js van en ese orden en MLB y NBA, y el service worker guarda la pieza',['index.html','nba.html'].every(f=>{const x=rd(f),a=x.indexOf('src="reloj.js"'),b=x.indexOf('src="relojus.js"');return a>0&&a<b&&b<x.indexOf('src="envivo.js"');})&&/'relojus\.js'/.test(rd('sw.js')));
+ ok('NBA: segundos jugados por período, en prórroga cuenta como los últimos 5 minutos y sin período no hay reloj',R.segundos(1,'12:00')===0&&R.segundos(2,'0.0')===1440&&R.segundos(3,'7:12')===1728&&R.segundos(4,'8.3')===2871.7&&R.segundos(5,'2:00')===2760&&R.segundos(0,'')===null);
+ const n=(p,t,h,a,T)=>R.nba({p:p,T:T||227,t:t,h:h,a:a});
+ ok('NBA: al empezar devuelve la línea, los dos lados suman 100 y el espejo da lo mismo',c1(n(0.62,0,0,0).L,0.62,0.02)&&c1(n(0.62,0,0,0).total,227,3)&&c1(n(0.7,1440,50,58).L+n(0.7,1440,50,58).V,1,1e-9)&&c1(n(0.5,1440,50,58).L,n(0.5,1440,58,50).V,1e-9));
+ let m1=true,m2=true;for(let d=-20;d<20;d++)if(n(0.6,1800,80+d,80).L>=n(0.6,1800,81+d,80).L)m1=false;for(let t=720;t<2820;t+=60)if(n(0.7,t,50,58).L<=n(0.7,t+60,50,58).L)m2=false;
+ ok('NBA: cada punto de ventaja sube el %, y al favorito que va abajo por 8 se le va apagando con el tiempo',m1&&m2);
+ ok('NBA: lo medido en 3,705 juegos (favorito de 75% abajo por 1-5 al descanso gana cerca de 66%, abajo por 11-15 cerca de 33%)',c1(n(0.76,1440,50,53).L,0.66,0.06)&&c1(n(0.76,1440,50,63).L,0.33,0.07));
+ ok('NBA: faltando segundos, una posesión abajo no es imposible pero 10 abajo sí',n(0.5,2871,100,101).L>0.15&&n(0.5,2871,100,110).L<0.01);
+ ok('NBA: el Más ya pasado es 100% y baja con la línea',n(0.5,2400,100,110).mas(209.5)===1&&n(0.5,1440,60,60).mas(220.5)>n(0.5,1440,60,60).mas(235.5));
+ const F=R.fuerzaMlb(0.58,8.5,0.5),q=(inn,baja,outs,b,h,a,post)=>R.mlb({mh:F.mh,ma:F.ma,inn:inn,baja:baja,outs:outs,b:b,h:h,a:a,post:post}),z=q(1,0,0,0,0,0);
+ ok('MLB: las carreras por entrada devuelven la línea de donde salieron',c1(z.L,0.58,0.015)&&c1(z.mas(8.5),0.5,0.02)&&z.total>8&&z.total<9.8);
+ const su=[q(1,0,0,0,0,0),q(5,1,2,7,3,4),q(9,1,1,3,2,3),q(9,0,2,0,5,5),q(11,1,0,2,4,4)];
+ ok('MLB: los dos lados suman 100 y nada sale de 0 a 100, también en extras',su.every(r=>c1(r.L+r.V,1,1e-6)&&r.L>=0&&r.L<=1&&r.total>0&&r.otra>=0&&r.otra<=1));
+ ok('MLB: corredores suben, outs bajan, y perder por 2 tarde pesa más que temprano',q(7,1,0,7,2,4).L>q(7,1,0,0,2,4).L&&q(7,1,0,0,2,4).L>q(7,1,2,0,2,4).L&&q(3,0,0,0,0,2).L>q(8,0,0,0,0,2).L);
+ ok('MLB: en la baja de la 9.ª empatado con corredor en 3.ª sin outs el local gana casi siempre, y arriba por 4 con el visitante en 2 outs también',q(9,1,0,4,3,3).L>0.88&&q(9,0,2,0,6,2).L>0.99);
+ ok('MLB: lo medido en 9,889 juegos (favorito de 60%+ perdiendo por 1 tras la 5.ª ~41%, por 3 ~16%)',(()=>{const G=R.fuerzaMlb(0.64,8.5,0.5),y=d=>R.mlb({mh:G.mh,ma:G.ma,inn:6,baja:0,outs:0,b:0,h:2,a:2+d}).L;return c1(y(1),0.43,0.06)&&c1(y(3),0.18,0.06);})());
+ const ml=v=>({moneyLine:{american:v}}),it=(h,a,sp,t)=>({homeTeamOdds:Object.assign(ml(h),sp?{pointSpread:{american:sp}}:{}),awayTeamOdds:ml(a),c:{total:{american:t},over:{american:'-110'},under:{american:'-110'}}}),pk=(id,nom,k,o)=>({provider:{id:id,name:nom},homeTeamOdds:{[k]:o.homeTeamOdds},awayTeamOdds:{[k]:o.awayTeamOdds},[k]:o.c});
+ const li=R.leer2({items:[pk('200','DraftKings - Live Odds','current',it('+210','-260',null,'224.5')),pk('100','DraftKings','close',it('-150','+130','-3.5','227.5'))]});
+ ok('línea de ESPN con dos lados: la de antes es el cierre y la de en vivo va aparte, sin margen',c1(li.pre.L,0.58)&&li.pre.T===227.5&&li.pre.sp===-3.5&&c1(li.vivo.L,0.309)&&li.vivo.T===224.5&&R.leer2({items:[]}).pre===null);
+ const hn=x=>R.htmlNba(Object.assign({state:'in',home:'Blazers',away:'Nuggets',lin:li,h:50,a:58,per:3,clk:'7:12'},x)),hm=x=>R.htmlMlb(Object.assign({state:'in',home:'Astros',away:'Yankees',lin:{pre:{L:0.55,T:8.5,over:0.5},vivo:null},h:2,a:4,inn:6,baja:1,outs:1,b:3},x));
+ ok('pantalla NBA y MLB: en vivo dice lo que le queda al favorito, antes sale la tabla, sin línea no inventa y los nombres van escapados',/Blazers era favorito \(58%\) y va abajo por 8/.test(hn())&&/Casa vivo/.test(hn())&&!/Casa vivo/.test(hm())&&/Astros era favorito/.test(hm())&&/Tras la 5\.ª/.test(hm({state:'pre'}))&&/Descanso/.test(hn({state:'pre'}))&&/no publicó la línea/.test(hn({lin:{pre:null,vivo:null}}))&&!/<b>x|NaN|undefined/.test(hn({home:'<b>x'})+hm({away:'<b>x'})));
+ ok('la pieza solo calcula y pinta: no guarda ni pide nada',!/localStorage|fetch\(|XMLHttpRequest/.test(rd('relojus.js'))&&/relojNbaHtml/.test(se)&&/relojMlbHtml/.test(se));
+ /* grabadora */
+ const tm=(ha,n,ab,sc)=>({homeAway:ha,score:sc,team:{displayName:n,abbreviation:ab}}),G=V.juegosUS({events:[{id:1,date:'2026-12-16T04:00Z',status:{period:2,displayClock:'9:55',type:{state:'in'}},competitions:[{competitors:[tm('home','Portland Trail Blazers','POR','31'),tm('away','Denver Nuggets','DEN','31')]}]}]},'nba')[0];
+ const B=V.juegosUS({events:[{id:2,date:'2027-04-01T23:10Z',status:{period:5,type:{state:'in',shortDetail:'Bot 5th'}},competitions:[{situation:{outs:1,onFirst:true,onSecond:true},competitors:[tm('home','Chicago White Sox','CHW','1'),tm('away','Athletics','ATH','3')]}]}]},'mlb')[0];
+ ok('grabadora: NBA guarda cuarto y reloj, MLB entrada, outs y bases',G.min==='Q2 9:55'&&G.gl===31&&B.min==='Bot5 1o 3'&&B.gv===3);
+ const e=(t,x)=>({event_ticker:t,markets:x.map(y=>({ticker:t+'-'+y}))}),bt=V.buscarUS([e('KXNBAGAME-26DEC15DENPOR',['DEN','POR']),e('KXNBAGAME-26DEC17DENPOR',['DEN','POR'])],G),dd={sh:'CHW',sa:'ATH',ts:Date.parse('2027-04-01T23:10Z')};
+ ok('grabadora: cruza con Kalshi por siglas y fecha, y en doble cartelera no adivina',bt.event_ticker==='KXNBAGAME-26DEC15DENPOR'&&V.buscarUS([e('KXMLBGAME-27APR01ATHCWS',['ATH','CWS'])],dd).event_ticker.endsWith('ATHCWS')&&V.buscarUS([e('KXMLBGAME-27APR01ATHCWSG1',['ATH','CWS']),e('KXMLBGAME-27APR01ATHCWSG2',['ATH','CWS'])],dd)===null);
+ ok('grabadora: precio del local primero aunque Kalshi ponga primero al visitante',JSON.stringify(V.leerUS([{ticker:'K-DEN',yes_ask_dollars:'0.54',yes_bid_dollars:'0.53'},{ticker:'K-POR',yes_ask_dollars:'0.47',yes_bid_dollars:'0.46'}],G))==='[[47,46],[54,53]]');
+}
+
 sec('En vivo (envivo.js): lista de juegos, cancha de la NBA, zona de strike de MLB y comentarios de fútbol');
 {
  const E=require(path.join(__dirname,'envivo.js')), se=rd('envivo.js');
