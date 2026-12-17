@@ -2089,12 +2089,22 @@ function buscarPredF(p){
   });
   return res;
 }
-/* precio que manda: en vivo el de Polymarket; antes del partido Pinnacle y, si no hay, Polymarket */
+/* DraftKings (por ESPN) cuando no hay Pinnacle ni Polymarket: se pide al abrir el partido (Conference, copas…). Sin esto el aro salía solo con el modelo: Atalanta–Mjällby decía 49% y la cuota 83% (17-dic-2026) */
+var DK_F = {};
+function claveDK(p){ return claveEq(p.local)+'|'+claveEq(p.visita)+'|'+(p.fecha||''); }
+function pedirDK(p, listo){
+  var k = claveDK(p), ts = p.ts||tsJuegoF(p), slug = ESPN_SLUG[LIGA_ACTUAL];
+  if(DK_F[k]!==undefined || !window.OVALaJugada || !slug || !ts || ts < Date.now()-216e5 || ts > Date.now()+6048e5) return;
+  DK_F[k] = null;
+  window.OVALaJugada.cuota({dep:'fut', slug:slug, id:p.id||'', local:p.local, visita:p.visita, ts:ts}).then(function(c){ if(!c) return; DK_F[k] = {g:{r:c.r, ou25:c.ou25, n:[p.local,p.visita]}, inv:false, src:'dk'}; listo(); }, function(){ delete DK_F[k]; });
+}
+function nomMk(m){ return m && m.src==='dk' ? 'DraftKings' : 'Pinnacle'; }
+/* precio que manda: en vivo el de Polymarket; antes del partido Pinnacle, si no hay Polymarket y si tampoco DraftKings */
 function buscarMkF(p){
   var pr = buscarPredF(p);
   if(pr && pr.vivo) return pr;
   var pin = buscarPinF(p); if(pin){ pin.src = 'pin'; pin.pred = pr; return pin; }
-  return pr;
+  return pr || DK_F[claveDK(p)] || null;
 }
 function pintarFilasValor(filas, out, p){
   var conOdd = filas.filter(function(f){ return f.odd!==null && impProb(f.odd)!==null; });
@@ -2220,7 +2230,7 @@ function pasoF(p, base, tablaPos){
     }
     var xg = function(n){ var x = XLIVE && XLIVE.mapa ? buscarEnMapa(XLIVE.mapa, n) : null; return x && x.px >= 5 ? {f:x.xf*XLIVE.escala/x.px, c:x.xc*XLIVE.escala/x.px} : null; };
     return window.OVAPaso.html({ dep:'fut', nL:p.local, nV:p.visita, fL:fL, fV:fV, p: f || [r.pL, r.pD, r.pV], sinMercado: !f,
-      mkTxt: m ? (m.src==='pred' ? 'Polymarket'+(m.vivo?' (en vivo)':'') : 'Pinnacle') : '', pMas25: (m && m.g && m.g.ou25) ? m.g.ou25[0] : null,
+      mkTxt: m ? (m.src==='pred' ? 'Polymarket'+(m.vivo?' (en vivo)':'') : nomMk(m)) : '', pMas25: (m && m.g && m.g.ou25) ? m.g.ou25[0] : null,
       xgL: xg(p.local), xgV: xg(p.visita), modL: r.lamL, modV: r.lamV, tablaHtml: tablaPos ? '<h4 style="margin:10px 0 6px">Tabla de posiciones</h4>'+tablaPos : '',
       bajasL: (p._an && p._an.bajasFav) ? (p._an.fav===p.local ? p._an.bajasFav : p._an.bajasRiv) : null,
       bajasV: (p._an && p._an.bajasFav) ? (p._an.fav===p.local ? p._an.bajasRiv : p._an.bajasFav) : null });
@@ -2246,7 +2256,7 @@ function resumenVeredictoF(p, base, id){
   var fuente = f || mod, best = 0, bm = 0, i;
   for(i=1;i<3;i++){ if(fuente[i]>fuente[best]) best = i; if(mod[i]>mod[bm]) bm = i; }
   var h, sub;
-  if(fuente[best] >= 0.45){ h = txtRes(best)+' · '+pc0(fuente[best]); sub = 'Es el resultado más probable'+(f?' según el mercado ('+(m.src==='pred'?'Polymarket'+(m.vivo?', en vivo':''):'Pinnacle, sin margen')+').':' según el modelo.'); }
+  if(fuente[best] >= 0.45){ h = txtRes(best)+' · '+pc0(fuente[best]); sub = 'Es el resultado más probable'+(f?' según el mercado ('+(m.src==='pred'?'Polymarket'+(m.vivo?', en vivo':''):nomMk(m)+', sin margen')+').':' según el modelo.'); }
   else { var o = [0,1,2].sort(function(a,b){ return fuente[b]-fuente[a]; }); h = 'Partido parejo'; sub = 'Ninguno pasa del 45%. Lo más probable: '+txtRes(o[0])+' '+pc0(fuente[o[0]])+', luego '+txtRes(o[1])+' '+pc0(fuente[o[1]])+'.'; }
   var sig = '';
   if(f && m.vivo){ sig = '<span class="rvSig mid">● En vivo: el precio ya incluye el marcador, por eso no se compara con el modelo de antes del partido</span>'; }
@@ -2271,7 +2281,7 @@ function resumenVeredictoF(p, base, id){
     fila(p.local+' gana', r.pL, f?f[0]:null)+fila('Empate', r.pD, f?f[1]:null)+fila(p.visita+' gana', r.pV, f?f[2]:null)+
     fila('Más de 2.5', r.overLin[2.5], ou?ou[0]:null)+fila('Menos de 2.5', 1-r.overLin[2.5], ou?ou[1]:null)+
     fila('Ambos anotan', r.pBtts, null)+fila('Gol en el 1er tiempo', gol1T(r.overLin[2.5]), null)+'</div>'+
-    '<div class="nota" style="margin-top:6px">Mercado = '+(m&&m.src==='pred'?'Polymarket'+(m.vivo?' (en vivo)':'')+' (probabilidades de los precios en centavos, normalizadas a 100%)':'Pinnacle sin su margen')+'. Más/Menos 2.5, Ambos anotan y Gol en el 1er tiempo no tienen precio aquí.</div>';
+    '<div class="nota" style="margin-top:6px">Mercado = '+(m&&m.src==='pred'?'Polymarket'+(m.vivo?' (en vivo)':'')+' (probabilidades de los precios en centavos, normalizadas a 100%)':nomMk(m)+' sin su margen')+'. Más/Menos 2.5, Ambos anotan y Gol en el 1er tiempo no tienen precio aquí.</div>';
 
   var chips = '<div class="rvChips"><div>'+escR(p.local)+'<small>'+r.lamL.toFixed(2)+' goles</small></div><div>'+escR(p.visita)+'<small>'+r.lamV.toFixed(2)+' goles</small></div>';
   r.marcadores.slice(0,3).forEach(function(mm){ chips += '<div>'+mm.i+'-'+mm.j+'<small>'+(mm.p*100).toFixed(1)+'%</small></div>'; });
@@ -2281,6 +2291,7 @@ function resumenVeredictoF(p, base, id){
   var L = function(c, t){ return '<div><i class="'+c+'">'+(c==='ok'?'✓':(c==='w'?'!':'✗'))+'</i><span>'+t+'</span></div>'; };
   if(!r.dc) li.push(L('w','Modelo básico: en copas europeas (1,143 partidos) el mercado le gana por mucho, error 0.928 contra 0.998. Solo referencia, no valor.'));
   if(f && m.src==='pred'){ li.push(L(m.fino?'w':'ok', m.vivo ? 'Precio EN VIVO de Polymarket (se actualiza cada pocos minutos).'+(m.fino?' Ojo: hay poco dinero en este mercado.':'') : 'Precio de Polymarket: no hay Pinnacle para este partido.'+(m.fino?' Ojo: hay poco dinero en este mercado.':''))); }
+  else if(f && m.src==='dk') li.push(L('ok','Cuota de DraftKings por ESPN'+((p.ts||tsJuegoF(p))<Date.now()?', la de antes del partido':'')+': no hay Pinnacle ni Polymarket para este partido.'));
   else if(f){ var mn = Math.max(0, Math.round((Date.now()-Date.parse(PIN_F.generado))/60000)); li.push(L(mn>180?'w':'ok','Precios de Pinnacle de hace '+(mn<90?mn+' min':Math.round(mn/60)+' h')+'.')); }
   else li.push(L('w','Sin precios de Pinnacle ni de Polymarket para este partido.'));
   if(f && m.src==='pin' && m.pred){ var fp = m.pred.inv ? [m.pred.g.r[2], m.pred.g.r[1], m.pred.g.r[0]] : m.pred.g.r.slice(), dmx = 0; for(i=0;i<3;i++) dmx = Math.max(dmx, Math.abs(fp[i]-f[i])*100);
@@ -2310,8 +2321,8 @@ function resumenVeredictoF(p, base, id){
     /* 1 · mercado: el aro de arriba ya enseña los tres %; aquí va de dónde salen, la cuota justa y los goles */
     var mk1 = '';
     if(f){
-      mk1 += '<div class="rvP">Es el aro de arriba: '+(m.src==='pred' ? 'Polymarket'+(m.vivo?' en vivo':'')+' (precios en centavos, llevados a 100%)' : 'Pinnacle sin su margen')+'.</div>';
-      mk1 += '<div class="rvLs" style="margin-top:8px">'+li.filter(function(x){ return /Pinnacle|Polymarket/.test(x); }).join('')+'</div>';
+      mk1 += '<div class="rvP">Es el aro de arriba: '+(m.src==='pred' ? 'Polymarket'+(m.vivo?' en vivo':'')+' (precios en centavos, llevados a 100%)' : nomMk(m)+' sin su margen')+'.</div>';
+      mk1 += '<div class="rvLs" style="margin-top:8px">'+li.filter(function(x){ return /Pinnacle|Polymarket|DraftKings/.test(x); }).join('')+'</div>';
       mk1 += '<div class="rvChips" style="margin-top:9px"><div>Cuota justa</div><div>'+escR(p.local)+'<small>'+cj(f[0])+'</small></div><div>Empate<small>'+cj(f[1])+'</small></div><div>'+escR(p.visita)+'<small>'+cj(f[2])+'</small></div></div>';
       if(ou) mk1 += '<div class="rvTab c3" style="margin-top:10px"><div class="th">Goles</div><div class="th n">Mercado</div><div class="th n">Cuota justa</div>'+
         '<div class="nm">Más de 2.5</div><div class="n mk">'+pc(ou[0])+'</div><div class="n">'+cj(ou[0])+'</div><div class="nm">Menos de 2.5</div><div class="n mk">'+pc(ou[1])+'</div><div class="n">'+cj(ou[1])+'</div></div>';
@@ -2324,10 +2335,10 @@ function resumenVeredictoF(p, base, id){
       fm('Más de 2.5', r.overLin[2.5], ou?ou[0]:null)+fm('Ambos anotan', r.pBtts, null)+fm('Gol en el 1er tiempo', gol1T(r.overLin[2.5]), null)+'</div>'+
       '<div class="v4Ctx" style="border:0;padding-top:0"><div class="v4Et">Goles del modelo</div>'+chips+'</div>'+
       '<div class="nota" style="margin-top:6px">Salen de lo que cada equipo mete y recibe (esta temporada y las dos anteriores). Los del aro salen de la cuota de la casa: por eso pueden no ser iguales.</div>'+
-      '<div class="rvLs" style="margin-top:8px">'+li.filter(function(x){ return !/Pinnacle|Polymarket|lesiones ni alineaciones/.test(x); }).join('')+'</div>';
+      '<div class="rvLs" style="margin-top:8px">'+li.filter(function(x){ return !/Pinnacle|Polymarket|DraftKings|lesiones ni alineaciones/.test(x); }).join('')+'</div>';
     /* 3 · señales: en fútbol todavía ninguna pasó la medición; lo demás es contexto */
     var cx3 = '<div data-an-ctx>'+window.OVAAnalista.contexto(p._an)+'</div>'+formaF(p, base)+'<div data-v4-obs></div>';   /* torneos.js mete las Observaciones en data-v4-obs */
-    return V4.armar({ juego: { dep:'fut', slug:ESPN_SLUG[LIGA_ACTUAL]||'', id:p.id||'', local:p.local, visita:p.visita, ts:p.ts||tsJuegoF(p) }, conclusion: concl, mercado: mk1, modelo: md2,
+    return V4.armar({ juego: { dep:'fut', slug:ESPN_SLUG[LIGA_ACTUAL]||'', id:p.id||'', local:p.local, visita:p.visita, ts:p.terminado?0:(p.ts||tsJuegoF(p)) }, conclusion: concl, mercado: mk1, modelo: md2,
       senales: '<div class="v4Nada">En fútbol todavía ninguna señal pasó la medición: lo de abajo es contexto y no cambia la conclusión.</div>', contexto: cx3 });
   } }catch(e){ if(window.console) console.error('veredicto 4 pasos', e); }
   return '<div class="rv">'+anH+'<h4>Pronóstico y pick</h4>'+main+'<h4>Modelo contra mercado</h4>'+tab+'<h4>Goles del modelo de OVA</h4>'+chips+'<div class="nota" style="margin-top:6px">Salen de lo que cada equipo mete y recibe (esta temporada y las dos anteriores). Los del aro de arriba salen de la cuota de la casa: por eso pueden no ser iguales. En Paso a paso están los dos lado a lado.</div>'+'<h4>Qué tan confiable es</h4>'+conf+'</div>';
@@ -2407,6 +2418,8 @@ function pintarGameBody(bodyEl, p, eL, eV){
       bG.textContent = '✓ Guardado'; bG.disabled = true;
     });
   })();
+  /* sin precio del mercado: se pide el de DraftKings y, al llegar, se pinta otra vez (si no estás en otra pestaña ni escribiendo) */
+  if(!p.terminado && !buscarMkF(p)) pedirDK(p, function(){ var t = bodyEl.querySelector('#'+id+'tabs .tb.on'), a = document.activeElement; if(!t || t.dataset.t!=='ver' || (a && a.tagName==='INPUT' && bodyEl.contains(a))) return; pintarGameBody(bodyEl, p, eL, eV); });
   pintarEquipoForma(id, 'L', p.local, true);
   pintarEquipoForma(id, 'V', p.visita, false);
   pintarTendencias(id+'tend', p.local, p.visita, base.r);
@@ -3367,7 +3380,7 @@ document.getElementById('ligaSel').addEventListener('change', function(){
   hero.innerHTML='<div class="row3">'+side(p.escudoLocal,p.local,pL,pL===mx)+
    '<div class="gz">'+ring(pL,pD,pV)+'<div class="cx"><small>goles esp.'+(deMercado?'<br>de la casa':'')+'</small><b>'+gL.toFixed(1)+'–'+gV.toFixed(1)+'</b></div></div>'+
    side(p.escudoVisita,p.visita,pV,pV===mx)+'</div>'+
-   '<div class="cap">Empate <b>'+pct(pD)+'</b> · '+(deMercado?'probabilidades del mercado ('+((mk&&mk.src==='pred')?'Polymarket'+(mk.vivo?', en vivo':''):'Pinnacle')+')':'probabilidades del modelo (sin precio de mercado)')+'</div>';
+   '<div class="cap">Empate <b>'+pct(pD)+'</b> · '+(deMercado?'probabilidades del mercado ('+((mk&&mk.src==='pred')?'Polymarket'+(mk.vivo?', en vivo':''):(mk&&mk.src==='dk'?'DraftKings':'Pinnacle'))+')':'probabilidades del modelo (sin precio de mercado)')+'</div>';
   pane.insertBefore(hero,pane.firstChild);
   animar(hero);
 

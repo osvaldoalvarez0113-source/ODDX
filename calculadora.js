@@ -205,6 +205,11 @@ function buscarJuego(l,x){
  if(x.id){ const g=l.find(g=>g.id===String(x.id)); if(g) return g; }
  return l.map(g=>({g,a:K.parecido(g.h.n,x.local),b:K.parecido(g.a.n,x.visita),d:Math.abs(g.ts-x.ts)})).filter(z=>z.a>=0.5&&z.b>=0.5&&z.d<36e5*20).sort((p,q)=>(q.a+q.b)-(p.a+p.b)||p.d-q.d).map(z=>z.g)[0]||null;
 }
+/* la cuota de DraftKings de un partido de fútbol, en %: {r: [local, empate, visita], ou25: [más, menos]}; null si ESPN no la trae. Es la de ANTES del partido, también si ya empezó */
+async function cuotaDe(x){
+ const l={dep:x.dep,slug:x.slug||'',n:'',k:x.dep+'/'+(x.slug||'')}, g=buscarJuego(T.leerJuegos(await pedir(url.dia(l,T.diaJuego(x.ts))),l),x); if(!g||g.dep!=='fut') return null;
+ const q=cuotas(await pedir(url.linea(g))), us=v=>dec(v,'us'), c=q&&q.d!=null?partido([q.h,q.d,q.a].map(us),us(q.mas),us(q.menos),q.linea||2.5):null; if(!c||c.bad) return null; const o=prob(c,TODAS.find(z=>z[0]==='o25')); return {r:c.t.slice(),ou25:c.q?[o,1-o]:null};
+}
 /* x = {dep, slug, id, local, visita, ts} → la tarjeta hecha, o '' si ya empezó, no está en ESPN o no tiene cuotas. La usa OVA (lajugada.js) */
 async function jugadaDe(x){
  if(!(x.ts>Date.now()-3e5)) return ''; const l={dep:x.dep,slug:x.slug||'',n:'',k:x.dep+'/'+(x.slug||'')}, g=buscarJuego(T.leerJuegos(await pedir(url.dia(l,T.diaJuego(x.ts))),l),x); if(!g||g.st!=='pre'||g.anulado) return '';
@@ -215,7 +220,7 @@ async function jugadaDe(x){
  else js=candDos(dosLados(q,k,g),q.linea||null,us);
  return tarjeta(i,js);
 }
-const API={dec,show,maxCent,juega,mat,add,goals,PL,TODAS,partido,prob,LIGAS,DEPN,url,cuotas,serie,pagosKalshi,medioKalshi,plantel,dosLados,noticias,ultimos,gente,faltan,faltaTxt,estado,razones,ausentes,decide,tope,LADO,candDos,candFut,tarjeta,buscarJuego,jugadaDe};
+const API={dec,show,maxCent,juega,mat,add,goals,PL,TODAS,partido,prob,LIGAS,DEPN,url,cuotas,serie,pagosKalshi,medioKalshi,plantel,dosLados,noticias,ultimos,gente,faltan,faltaTxt,estado,razones,ausentes,decide,tope,LADO,candDos,candFut,tarjeta,buscarJuego,jugadaDe,cuotaDe};
 root.OVACalculadora=API; if(nodo) module.exports=API;
 if(!root.document||!root.document.getElementById('slip')) return;
 

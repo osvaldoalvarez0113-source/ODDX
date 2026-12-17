@@ -14,7 +14,10 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ ret
 function hay(n){ return n.split('.').reduce(function(o,k){ return o&&o[k]; },root); }
 /* ¿tiene sentido? solo antes del juego y hasta 7 días antes */
 function toca(x,ahora){ return !!(x&&x.dep&&x.ts>ahora-3e5&&x.ts<ahora+6048e5&&(x.dep!=='fut'||x.slug)&&(x.id||(x.local&&x.visita))); }
-function hueco(x){ if(!toca(x,Date.now())) return ''; if(root.setTimeout&&root.document) root.setTimeout(buscar,0); return '<div data-jugada="'+esc(JSON.stringify({dep:x.dep,slug:x.slug||'',id:x.id?String(x.id):'',local:x.local||'',visita:x.visita||'',ts:x.ts}))+'">'+(guardado(x)||espera())+'</div>'; }
+/* empezó hace menos de 3 horas y media: se dice, para que no parezca que la tarjeta falló */
+function empezo(x,ahora){ return !!(x&&x.dep&&x.ts&&x.ts<=ahora-3e5&&x.ts>ahora-126e5&&(x.dep!=='fut'||x.slug)); }
+var YA='<div class="rz nv"><h3>Este partido ya empezó</h3><p>La jugada se escoge antes, con la cuota de antes. Para jugar en vivo mira la pestaña <b>En vivo</b> o Tiempo de Ganar.</p></div>';
+function hueco(x){ if(empezo(x,Date.now())){ if(root.document) estilo(); return YA; } if(!toca(x,Date.now())) return ''; if(root.setTimeout&&root.document) root.setTimeout(buscar,0); return '<div data-jugada="'+esc(JSON.stringify({dep:x.dep,slug:x.slug||'',id:x.id?String(x.id):'',local:x.local||'',visita:x.visita||'',ts:x.ts}))+'">'+(guardado(x)||espera())+'</div>'; }
 function clave(x){ return [x.dep,x.slug||'',x.id||x.local+'-'+x.visita,x.ts].join('|'); }
 function guardado(x){ var m=MEM[clave(x)]; return m&&m.h!=null&&Date.now()-m.t<9e4?m.h:''; }
 function espera(){ return '<div class="rz"><h3>Pensando la jugada…</h3><p>Leyendo cómo llegan, quién falta y los precios.</p></div>'; }
@@ -23,8 +26,11 @@ function script(f){ return new Promise(function(si,no){ var s=root.document.crea
 function cargar(){ if(listo) return listo; listo=PIEZAS.reduce(function(p,z){ return p.then(function(){ return hay(z[0])?null:script(z[1]); }); },Promise.resolve()); listo.catch(function(){ listo=null; }); return listo; }
 function leer(x){ var k=clave(x), m=MEM[k]; if(m&&(m.p||(m.h!=null&&Date.now()-m.t<9e4))) return m.p||Promise.resolve(m.h);
  var p=cargar().then(function(){ return root.OVACalculadora.jugadaDe(x); }).then(function(h){ h=h?h.replace(/<\/div>$/,NOTA+'</div>'):''; MEM[k]={t:Date.now(),h:h}; return h; },function(e){ delete MEM[k]; throw e; }); MEM[k]={p:p}; return p; }
+function estilo(){ var d=root.document; if(!d.getElementById('rzCss')){ var st=d.createElement('style'); st.id='rzCss'; st.textContent=CSS; d.head.appendChild(st); } }
+/* la cuota de DraftKings para el aro de fútbol cuando no hay Pinnacle ni Polymarket */
+function cuota(x){ return cargar().then(function(){ return root.OVACalculadora.cuotaDe(x); }); }
 function buscar(){
- var d=root.document; if(!d.getElementById('rzCss')){ var st=d.createElement('style'); st.id='rzCss'; st.textContent=CSS; d.head.appendChild(st); }
+ var d=root.document; estilo();
  [].forEach.call(d.querySelectorAll('[data-jugada]:not([data-ya])'),function(el){ el.setAttribute('data-ya','1'); llenar(el); });
 }
 /* ¿la tarjeta da un consejo? «Todavía no hay cuotas» no cuenta */
@@ -33,6 +39,6 @@ function llenar(el){
  var x; try{ x=JSON.parse(el.getAttribute('data-jugada')); }catch(e){ el.innerHTML=''; return; }
  leer(x).then(function(h){ el.innerHTML=h||''; var v=el.closest&&el.closest('.v4'); if(v&&contesto(h)) v.setAttribute('data-rz','1'); },function(){ el.innerHTML='<div class="rz"><h3>No pude leer los precios</h3><p>Revisa la conexión.</p><button type="button">Probar otra vez</button></div>'; el.querySelector('button').onclick=function(e){ e.stopPropagation(); el.innerHTML=espera(); llenar(el); }; });
 }
-var API={contesto:contesto,hueco:hueco,toca:toca,buscar:buscar,clave:clave,PIEZAS:PIEZAS};
+var API={empezo:empezo,cuota:cuota,contesto:contesto,hueco:hueco,toca:toca,buscar:buscar,clave:clave,PIEZAS:PIEZAS};
 root.OVALaJugada=API; if(typeof module!=='undefined'&&module.exports) module.exports=API;
 })(typeof window!=='undefined'?window:globalThis);

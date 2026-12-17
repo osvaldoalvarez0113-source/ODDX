@@ -7,7 +7,7 @@ const VAL = require('../valores-nba.json'), sinPermiso = {}, callado = p => p.ca
 (async () => {
   const t = Date.now(); let gs = [];
   for (const l of C.LIGAS) for (const d of [t, t + 864e5]) { const j = await callado(pedir(C.url.dia(l, T.diaJuego(d)))); if (!j) { console.log('NO LEYÓ ' + l.n); continue; } gs = gs.concat(T.leerJuegos(j, l)); }
-  gs = gs.filter(g => g.st === 'pre' && !g.anulado).sort((a, b) => a.ts - b.ts); const cu = {}, EV = {}; let con = 0, kal = 0, once = 0, nn = 0, nb = 0, eqs = 0, conF = 0, jug = 0, va = 0;
+  const todos = gs; gs = gs.filter(g => g.st === 'pre' && !g.anulado).sort((a, b) => a.ts - b.ts); const cu = {}, EV = {}; let con = 0, kal = 0, once = 0, nn = 0, nb = 0, eqs = 0, conF = 0, jug = 0, va = 0;
   for (const g of gs.filter(g => (cu[g.dep] = (cu[g.dep] || 0) + 1) <= (g.dep === 'fut' ? 20 : 4))) {
     const s = C.serie(g), q = C.cuotas(await callado(pedir(C.url.linea(g)))), re = await callado(pedir(C.url.resumen(g))), pl = C.plantel(re, g);
     if (s && !EV[s]) EV[s] = ((await callado(pedir(K.PUENTE + '/events?series_ticker=' + s + 'GAME&status=open&with_nested_markets=true&limit=200'))) || {}).events || [];
@@ -24,6 +24,7 @@ const VAL = require('../valores-nba.json'), sinPermiso = {}, callado = p => p.ca
     console.log([g.liga, g.h.c + ' - ' + g.a.c, new Date(g.ts).toISOString(), q ? q.casa : '', x, pl.once ? 'CON ALINEACIÓN' : pl.news.length ? pl.news.length + ' con bajas' : ''].join(' | '));
   }
   /* lo mismo que pide OVA desde el Veredicto: buscando por nombres, sin id */
+  for (const g of todos.filter(g => g.dep === 'fut' && g.st === 'in').slice(0, 5)) { const c = await C.cuotaDe({ dep: 'fut', slug: g.slug, local: g.h.n, visita: g.a.n, ts: g.ts }).catch(e => ({ e: e.message })); console.log('   ARO en vivo ' + g.h.c + ' - ' + g.a.c + ': ' + (c && c.r ? c.r.map(p1).join('/') + ' más de 2.5 ' + (c.ou25 ? p1(c.ou25[0]) : 'sin línea') : JSON.stringify(c))); }
   let ova = 0; const vis = {}; for (const g of gs.filter(g => g.ts > Date.now() && (vis[g.dep] = (vis[g.dep] || 0) + 1) <= 4)) { const h = await C.jugadaDe({ dep: g.dep, slug: g.slug, local: g.h.n, visita: g.a.n, ts: g.ts }).catch(e => 'FALLÓ ' + e.message); if (h && !/^FALLÓ/.test(h)) ova++; console.log('   OVA ' + g.h.c + ' - ' + g.a.c + ': ' + String(h || 'vacío').replace(/<details[\s\S]*<\/details>/, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 420)); }
   console.log('Calculadora: por empezar ' + gs.length + ' ' + JSON.stringify(cu) + ' · con cuotas ' + con + ' · con Kalshi ' + kal + ' · con alineación ' + once + ' · noticias ' + nn + ' (' + nb + ' de bajas) · equipos comparados ' + conF + ' de ' + eqs + ' · con jugada ' + va + ' de ' + jug + ' · tarjetas de OVA ' + ova + ' · sin permiso para la página: ' + JSON.stringify(Object.keys(sinPermiso)));
 })();
