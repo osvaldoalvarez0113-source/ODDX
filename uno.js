@@ -25,6 +25,7 @@ function respuesta(j,i,casi,a){
  if(!j) return {k:'no',t:'No hay jugada aquí',s:'Ninguna sale 55% o más, a buen precio y con razones. Déjalo pasar.'};
  if(casi) return {k:'es',t:'Espera a que baje a '+j.tope+'¢',s:'Ahora cuesta '+Math.round(j.c)+'¢ y así está cara. Si baja, es Sí.'};
  if(j.d<=-5) return {k:'es',t:'Busca la noticia primero',s:'Kalshi la vende '+Math.round(-j.d)+'¢ más barata de lo que vale. Casi siempre es que pasó algo.'};
+ const cl=C.clave(j); if(cl) return {k:'es',t:'Confirma quién arranca',s:mas(cl.t)+'. Esa baja no está medida: entra solo si ya sabes quién juega y el precio sigue en '+j.tope+'¢ o menos.'};
  const va=i.ts-HORA; if(i.dep==='fut'&&!i.once) return va>a?{k:'es',t:'Espera hasta '+hasta(va,a),s:'Es la jugada de ahora. A esa hora sale la alineación: confírmala antes de entrar.'}:{k:'es',t:'Espera la alineación',s:'Debe salir en cualquier momento. Confírmala antes de entrar.'};
  if((i.dep==='nba'||i.dep==='nhl')&&i.ts-a>54e5) return {k:'es',t:'Espera hasta '+hasta(va,a),s:'Es la jugada de ahora. Todavía puede salir una baja: confírmala antes de entrar.'};
  return {k:'si',t:'Sí, esta es la jugada',s:j.d<=0?'Está a buen precio.':'El precio es decente: '+Math.max(1,Math.round(j.d))+'¢ más que su %.'};
@@ -66,7 +67,7 @@ root.OVAUno=API; if(nodo) module.exports=API;
 if(!root.document||!root.document.getElementById('uno')) return;
 
 /* =============== pantalla =============== */
-const $=i=>document.getElementById(i), LIGA='https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/liga/liga.json', FRESCO=15*6e4;
+const $=i=>document.getElementById(i), LIGA='https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/liga/liga.json', FRESCO=5*6e4;
 const leer=(k,d)=>{ try{ const j=JSON.parse(localStorage.getItem(k)); return j&&typeof j==='object'&&Array.isArray(j)===Array.isArray(d)?j:d; }catch(e){ return d; } };
 const poner=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } };
 const S={v:'hoy',abre:null,desde:0,scan:leer('uno_scan_v1',{}),busca:'',fallo:false,dia:0,dep:'',liga:'',dj:{},det:{},lg:null,lgT:0,picks:leer('uno_picks_v1',[]).filter(vale),guia:!leer('uno_guia_v1',{}).vista,comb:{},resp:false,
@@ -107,7 +108,7 @@ function vistaHoy(){
  let h=S.guia?guia():''; if(!x) return h+(S.busca?`<div class="cab"><div class="fi gr pen" aria-hidden="true"><div></div><i></i><div></div></div><h1>Pensando la jugada</h1>${act}<p>Leo los precios, cómo llega cada equipo y quién falta. Tarda cerca de medio minuto.</p></div>`:nada('No pude leer los juegos','Revisa la conexión y prueba otra vez.','<button type="button" class="bt pr" data-a="busca">Probar otra vez</button>'))+medida();
  if(!r) h+=`<div class="cab"><h1>Hoy no hay jugada</h1><p class="rs">${x.juegos?`Miré ${x.juegos===1?'1 juego':x.juegos+' juegos'} de las próximas 24 horas y no encontré una jugada que salga 55% o más, a buen precio y con razones. Dejarlo pasar también cuenta.`:'No hay juegos en las próximas 24 horas. Mira los otros días en Juegos.'}</p>${act}</div>`;
  else{ const m=r.mejor, j=m.j, q=respuesta(j,infoDe(m),false,Date.now()), ot=r.todas.filter(z=>z!==m).sort((a,b)=>b.j.p-a.j.p);
-  h+=`<article class="cab ${q.k}"><p class="su">La mejor de hoy</p>${ficha(j.p,j.c,q.k,1)}<h1>${j.n}</h1><p class="dq">${esc(quienes(m.g))}<br>${esc(m.g.liga)}, ${esc(cuando(m.g.ts,Date.now()))}</p><div class="re ${q.k}"><b>${esc(q.t)}</b><p>${esc(q.s)}</p></div>${dinero(j)}<div class="bts">${boton(m.g,j,true,1)}<button type="button" class="bt" data-a="abre" data-k="${esc(m.g.key)}">Ver el juego completo</button></div>${act}<div class="pq">${porque(j)}</div></article>`;
+  h+=`<article class="cab ${q.k}"><p class="su">La mejor de hoy</p>${ficha(j.p,j.c,q.k,1)}<h1>${j.n}</h1>${Date.now()-S.scan.t>FRESCO?`<p class="vi2">Precio de las ${esc(hora(S.scan.t))}. Puede haber cambiado: <button type="button" class="lk" data-a="busca">Actualizar</button></p>`:''}<p class="dq">${esc(quienes(m.g))}<br>${esc(m.g.liga)}, ${esc(cuando(m.g.ts,Date.now()))}</p><div class="re ${q.k}"><b>${esc(q.t)}</b><p>${esc(q.s)}</p></div>${dinero(j)}<div class="bts">${boton(m.g,j,true,1)}<button type="button" class="bt" data-a="abre" data-k="${esc(m.g.key)}">Ver el juego completo</button></div>${act}<div class="pq">${porque(j)}</div></article>`;
   if(ot.length) h+=`<section class="sec"><h2>Otras ${ot.length===1?'que se sostiene':ot.length+' que se sostienen'}</h2><p>De la más fácil de acertar a la menos. No hace falta jugarlas todas.</p><div class="ls">${ot.slice(0,12).map(z=>filaJ(z,z.g.key===r.facil.g.key?'La más fácil':z.g.key===r.precio.g.key?'La mejor pagada':'')).join('')}</div></section>`; }
  h+=`<p class="pie">${S.fallo?'No pude actualizar: revisa la conexión. ':''}Mirado a las ${esc(hora(S.scan.t))}: ${x.juegos} juegos, ${x.con} con cuota. <button type="button" class="lk" data-a="busca">Actualizar</button></p>`; return h+medida();
 }
@@ -138,9 +139,11 @@ function vistaJuegos(){
 
 /* ---------- un juego ---------- */
 const buscaG=k=>{ const z=vigentes().find(y=>y.g.key===k); let g=S.vj[k]; if(!g) for(const n in S.dj){ const y=S.dj[n].l.find(q=>q.key===k); if(y){ g=y; break; } } return g||(z&&z.g)||(S.det[k]&&S.det[k].g)||null; };
+/* lo leído al abrir un juego es más nuevo que lo de Hoy: se cambia ahí también (o se quita si ya no se sostiene) */
+function al(k,x){ const l=S.scan.x&&S.scan.x.todas, n=l?l.findIndex(z=>z.g.key===k):-1; if(n<0||!x.js) return; if(x.d&&x.d.va) l[n]=Object.assign({},l[n],{j:x.d.va,once:x.i.once}); else l.splice(n,1); poner('uno_scan_v1',S.scan); }
 async function cargarJuego(k,fuerza){
  const g=buscaG(k), d=S.det[k]; if(!g||g.st!=='pre'||(d&&(d.carga||(!fuerza&&Date.now()-d.t<9e4)))) return; const o=S.det[k]=Object.assign({},d,{g,carga:true,mal:false}); if(S.abre===k) pinta();
- try{ o.x=await C.juegoCompleto(g); o.t=Date.now(); }catch(e){ o.mal=true; o.t=0; } o.carga=false; if(S.abre===k) pinta(); await cargarLiga(); if(S.abre===k) pinta();
+ try{ o.x=await C.juegoCompleto(g); o.t=Date.now(); al(k,o.x); }catch(e){ o.mal=true; o.t=0; } o.carga=false; if(S.abre===k) pinta(); await cargarLiga(); if(S.abre===k) pinta();
  if(!o.no){ try{ o.no=await C.noticiasDe(g); }catch(e){} o.noT=true; if(S.abre===k) pinta(); }
 }
 const barra=(l)=>`<div class="ba" aria-hidden="true">${l.map((x,n)=>`<i class="b${n}" style="flex:${Math.max(0.01,x[1]).toFixed(3)}"></i>`).join('')}</div><div class="bl">${l.map(x=>`<span><b>${pct(x[1])}</b>${esc(x[0])}</span>`).join('')}</div>`;
@@ -249,6 +252,6 @@ const A={
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(b&&A[b.dataset.a]) A[b.dataset.a](b); });
 document.addEventListener('change',e=>{ if(e.target.id==='liga'){ S.liga=e.target.value; e.target.blur(); pinta(); } });
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) entrar(); });
-setInterval(()=>{ ciclo(); },2e4);
+setInterval(()=>{ ciclo(); if(S.v==='hoy'&&!S.abre&&!document.hidden) buscar(); },2e4);
 pinta(); entrar(); calificarTodo();
 })(typeof window!=='undefined'?window:globalThis);

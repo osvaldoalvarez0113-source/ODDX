@@ -131,7 +131,7 @@ function razones(x){
   if(n>=4){ if(g>=n-1) pon(yo,T.c+' ganó '+g+' de sus últimos '+n); else if(fut&&p===0&&g>=3) pon(yo,T.c+' no ha perdido en sus últimos '+n); else if(p>=3) pon(el,T.c+' perdió '+p+' de sus últimos '+n); }
   if(fut&&n>=4&&R.e.ult.length>=4){ const m=media(u,'gf'), r=media(R.e.ult,'gc'); if(m>=2&&r>=1.4) pon(yo,T.c+' mete '+f1(m)+' por partido y '+R.c+' recibe '+f1(r)); else if(m<=0.8) pon(el,T.c+' casi no mete: '+f1(m)+' por partido'); }
   if(T.falta){ const go=T.falta.filter(z=>z.g>=2), k=T.falta.length; if(go.length) pon(el,(go[0].q&&go[0].q!=='ultimo'?T.c+' no arranca con ':'a '+T.c+(go.length>1?' le faltan ':' le falta '))+y2(go.slice(0,2).map(z=>z.n+' ('+z.g+' goles en los últimos '+z.de+')'))); else if(k>=4) pon(el,T.c+' sale sin '+k+' de sus titulares fijos'); }
-  if(T.sin&&T.sin.length) pon(el,'a '+T.c+(T.sin.length>1?' le faltan ':' le falta ')+y2(T.sin.slice(0,3).map(z=>z.n)));
+  if(T.sin&&T.sin.length){ const pie=x.dep==='nhl'?' su portero ':x.dep==='nfl'?' su mariscal ':' '; o.push({a:el,t:'a '+T.c+(T.sin.length>1?' le faltan':' le falta')+(T.sin.length>1&&pie!==' '?pie.replace('su ','sus ').replace(/o $/,'os ').replace(/l $/,'les '):pie)+y2(T.sin.slice(0,3).map(z=>z.n)),clave:x.dep==='nhl'||x.dep==='nfl'}); }
   if(!fut&&x.dep!=='nfl'&&n&&R.e.ult.length){ const a=(x.ts-u[0].ts)/36e5, b=(x.ts-R.e.ult[0].ts)/36e5; if(a>0&&a<30&&b>=40) pon(el,T.c+' jugó ayer y '+R.c+' descansó'); }
  });
  const h=x.h.e, a=x.a.e;
@@ -173,7 +173,10 @@ function candFut(l,pk,pc,local,visita){
  return l.filter(x=>LADO[x.k]&&(pk[x.k]||pc[x.k])).map(x=>({id:x.k,n:x.n,a:LADO[x.k],p:x.p,c:cen(pk[x.k]||pc[x.k]),kal:!!pk[x.k],pierde:PI[x.k]}));
 }
 /* ¿hay que esperar? '' si ya se puede decidir. i = {dep, ts, once} */
-const avisoDe=(i,j)=>j.d<=-5?'Kalshi la vende '+Math.round(-j.d)+'¢ por debajo de su %. Algo pasó: busca la noticia antes.':i.dep==='fut'&&!i.once?'Falta la alineación. Sale como 1 hora antes: vuelve a mirar entonces, puede cambiar.':(i.dep==='nba'||i.dep==='nhl')&&(i.ts||0)-Date.now()>54e5?'Todavía puede salir una baja. Vuelve a mirar como 1 hora antes, puede cambiar.':'';
+/* si al lado de la jugada le falta el portero (NHL) o el mariscal (NFL), no se dice Sí: hay que confirmar quién arranca. Esa baja no está medida */
+const clave=j=>(j.k||[]).find(r=>r.clave)||null;
+const mas1=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const avisoDe=(i,j)=>clave(j)?mas1(clave(j).t)+'. Confirma quién arranca antes de entrar y que el precio siga igual.':j.d<=-5?'Kalshi la vende '+Math.round(-j.d)+'¢ por debajo de su %. Algo pasó: busca la noticia antes.':i.dep==='fut'&&!i.once?'Falta la alineación. Sale como 1 hora antes: vuelve a mirar entonces, puede cambiar.':(i.dep==='nba'||i.dep==='nhl')&&(i.ts||0)-Date.now()>54e5?'Todavía puede salir una baja. Vuelve a mirar como 1 hora antes, puede cambiar.':'';
 /* la tarjeta con la respuesta. i = {rz, dep, ts, once}; sin i, la de espera */
 function tarjeta(i,js){
  if(!i) return '<div class="rz"><h3>Pensando la jugada…</h3><p>Leyendo cómo llegan, quién falta y los precios.</p></div>';
@@ -228,10 +231,26 @@ function candDe(g,q,k){
 }
 async function razonar(g,r,q,k){ const js=candDe(g,q,k); if(!js) return null; const once=plantel(r,g).once, [f,val]=await Promise.all([leerFaltan(g,r,once),leerValores(g)]); return {js,i:{rz:razonesDe(g,r,q.linea||null,f,val),dep:g.dep,ts:g.ts,once:once}}; }
 /* todo lo de un juego para enseñarlo completo: {g, q cuota, k Kalshi, js jugadas, i, d decisión, r resumen de ESPN, falta, gana} ; js null si no hay cuota que sirva */
+/* NBA: los que no juegan, separando los que llegaron en un cambio (su producción es de otro equipo) y los que ya no están (salen en valores-nba.json con este equipo y no en su plantilla).
+   r = resumen de ESPN, val = valores-nba.json, ros = {id del equipo: [ids de la plantilla]} o null → [textos] */
+function bajasNba(r,g,val,ros){
+ const o=[], eq=(val&&val.eq)||{}, ya=n=>Object.keys(eq).find(t=>eq[t].some(z=>limpia(z[1])===limpia(n)));
+ [g.h,g.a].forEach(e=>{
+  const x=((r&&r.injuries)||[]).find(x=>String((x.team&&x.team.id)||'')===e.id), V=eq[e.id]||[], fu=[], ll=[];
+  ((x&&x.injuries)||[]).filter(i=>/^(out|injured reserve|doubtful)/i.test(String(i.status||''))).forEach(i=>{ const n=String((i.athlete&&i.athlete.displayName)||''); if(!n) return; const v=V.find(z=>limpia(z[1])===limpia(n)), t=v?null:ya(n); if(t&&t!==e.id) ll.push(n); else fu.push(n+(v&&v[2]>=10?' ('+v[2].toFixed(1)+' de producción)':'')); });
+  if(fu.length) o.push('No juegan con '+e.c+': '+fu.slice(0,10).join(', ')+'.');
+  if(ll.length) o.push('Llegaron a '+e.c+' en un cambio y todavía no juegan: '+ll.join(', ')+'. No es una baja: no habían jugado con ellos.');
+  const pl=ros&&ros[e.id]; if(pl&&pl.length>=8){ const se=V.filter(z=>z[2]>=10&&pl.indexOf(String(z[0]))<0).map(z=>z[1]); if(se.length) o.push('Ya no está con '+e.c+': '+se.join(', ')+'. Se fue en un cambio o lo dejaron ir.'); }
+ });
+ return o;
+}
+url.plantilla=(g,id)=>SITIO+RUTA[g.dep][0]+'/teams/'+id+'/roster?_='+Date.now();
+const idsPlantilla=j=>((j&&j.athletes)||[]).flatMap(a=>a&&a.items?a.items:[a]).map(a=>String((a&&a.id)||'')).filter(Boolean);
 async function juegoCompleto(g){
  const [li,r,k]=await Promise.all([callado(pedir(url.linea(g))),callado(pedir(url.resumen(g))),callado(kalshi(g))]); if(!li&&!r) throw new Error('ESPN');
  const q=cuotas(li), once=plantel(r,g).once, [falta,val]=await Promise.all([leerFaltan(g,r,once),leerValores(g)]), js=q&&!(g.dep==='fut'&&q.d==null)?candDe(g,q,k):null, i={rz:r?razonesDe(g,r,q&&q.linea||null,falta,val):[],dep:g.dep,ts:g.ts,once};
- return {g,q,k,js,i,d:js?decide(js,i.rz):null,falta,est:r?[estado(r,g.h.id),estado(r,g.a.id)]:null,fuera:r?plantel(r,g).news.map(x=>x.t):[]};
+ let fuera=r?plantel(r,g).news.map(x=>x.t):[]; if(r&&g.dep==='nba'){ const p=await Promise.all([g.h,g.a].map(e=>callado(pedir(url.plantilla(g,e.id))))), ros={}; [g.h,g.a].forEach((e,n)=>{ ros[e.id]=idsPlantilla(p[n]); }); fuera=bajasNba(r,g,val,ros); }
+ return {g,q,k,js,i,d:js?decide(js,i.rz):null,falta,est:r?[estado(r,g.h.id),estado(r,g.a.id)]:null,fuera};
 }
 async function noticiasDe(g){ const n=await Promise.all([[g.h,false],[g.a,false],[g.h,true],[g.a,true]].map(([e,en])=>callado(pedir(url.noticias(g,e.id,en))).then(j=>[j,en]))); return n.some(x=>x[0])?noticias(n,[g.h.id,g.a.id],Date.now()):null; }
 /* =============== la mejor de todas =============== */
@@ -261,10 +280,10 @@ function tarjetaMejor(x,horas){
  const r=x.r, pie=`<p class="rzN">Miré ${x.juegos} juegos de las próximas ${horas} horas: ${x.con} tienen cuota y ${r?r.todas.length:0} tienen una jugada que se sostiene.</p>`, vt=z=>(Math.floor(z.v*100+1e-9)/100).toFixed(2);
  const ve=x.ventaja.length?`<p><b>Con ventaja en el precio (1.05 o más):</b></p><ul>${x.ventaja.slice(0,4).map(z=>`<li>${z.j.n}, ${quienes(z.g)}: sale ${Math.round(100*z.j.p)}%, a ${Math.round(z.j.c)}¢, valor ${vt(z)}.${z.j.p<0.5?' Falla más de la mitad.':''}</li>`).join('')}</ul>`:'<p><b>Con ventaja en el precio:</b> ninguna ahora mismo.</p>';
  if(!r) return `<div class="rz nv"><h3>Ninguna, por ahora</h3><p>${x.con?'Ningún juego tiene una jugada de 55% o más, a buen precio y con razones. Dejarlo pasar también es buena decisión.':'Todavía no hay cuotas. Prueba más cerca de la hora.'}</p>${ve}${pie}</div>`;
- const m=r.mejor, j=m.j, espera=m.g.dep==='fut'&&!m.once?'Falta la alineación: confírmala 1 hora antes.':(m.g.dep==='nba'||m.g.dep==='nhl')&&m.g.ts-Date.now()>54e5?'Puede salir una baja: confírmala 1 hora antes.':'', otra=(t,z)=>z.g.key===m.g.key&&z.j.n===j.n?'':`<p><b>${t}:</b> ${z.j.n}, ${quienes(z.g)}. Sale ${Math.round(100*z.j.p)}% y cuesta ${Math.round(z.j.c)}¢.</p>`;
+ const m=r.mejor, j=m.j, espera=clave(j)?mas1(clave(j).t)+': confirma quién arranca.':m.g.dep==='fut'&&!m.once?'Falta la alineación: confírmala 1 hora antes.':(m.g.dep==='nba'||m.g.dep==='nhl')&&m.g.ts-Date.now()>54e5?'Puede salir una baja: confírmala 1 hora antes.':'', otra=(t,z)=>z.g.key===m.g.key&&z.j.n===j.n?'':`<p><b>${t}:</b> ${z.j.n}, ${quienes(z.g)}. Sale ${Math.round(100*z.j.p)}% y cuesta ${Math.round(z.j.c)}¢.</p>`;
  return `<div class="rz ${espera?'es':'si'}" data-mejor="${esc(m.g.key)}"><h3>La mejor: ${j.n}</h3><p>${quienes(m.g)}, ${cuando(m.g.ts)}</p>${espera?`<p>${espera}</p>`:''}<p>Sale <b>${Math.round(100*j.p)}%</b> y ${j.kal?'Kalshi la vende':'la casa la da'} a <b>${Math.round(j.c)}¢</b>. No pagues más de ${j.tope}¢. Valor ${vt(m)}${m.v<1?', precio normal sin ventaja':''}.</p><p><b>Por qué:</b></p><ul>${j.f.slice(0,4).map(z=>'<li>'+esc(z.t.charAt(0).toUpperCase()+z.t.slice(1))+'.</li>').join('')}</ul>${j.k.length?`<p><b>En contra:</b></p><ul>${j.k.slice(0,3).map(z=>'<li>'+esc(z.t.charAt(0).toUpperCase()+z.t.slice(1))+'.</li>').join('')}</ul>`:''}<p><b>Se pierde si</b> ${j.pierde}.</p>${r.facil===r.precio?otra('La más fácil de acertar y la mejor pagada',r.facil):otra('La más fácil de acertar',r.facil)+otra('La mejor pagada',r.precio)}${ve}${r.todas.length>1?`<details><summary>Las ${r.todas.length} que se sostienen</summary><ul>${r.todas.slice(0,15).map(z=>`<li><b>${z.j.n}</b>, ${quienes(z.g)}, ${cuando(z.g.ts)}: ${Math.round(100*z.j.p)}% a ${Math.round(z.j.c)}¢.</li>`).join('')}</ul></details>`:''}${pie}</div>`;
 }
-const API={dec,show,maxCent,juega,mat,add,goals,PL,TODAS,partido,prob,LIGAS,COPAS,DIAS,DEPN,url,cuotas,serie,pagosKalshi,medioKalshi,plantel,dosLados,noticias,ultimos,gente,faltan,faltaTxt,estado,razones,ausentes,decide,tope,LADO,candDos,candFut,tarjeta,buscarJuego,jugadaDe,cuotaDe,valorDe,escoger,entra,mejorDeTodas,tarjetaMejor,avisoDe,juegoCompleto,noticiasDe,kalshi,pedir,callado,enFila,esc};
+const API={dec,show,maxCent,juega,mat,add,goals,PL,TODAS,partido,prob,LIGAS,COPAS,DIAS,DEPN,url,cuotas,serie,pagosKalshi,medioKalshi,plantel,dosLados,noticias,ultimos,gente,faltan,faltaTxt,estado,razones,ausentes,decide,tope,LADO,candDos,candFut,tarjeta,buscarJuego,jugadaDe,cuotaDe,valorDe,escoger,entra,mejorDeTodas,tarjetaMejor,avisoDe,clave,bajasNba,idsPlantilla,juegoCompleto,noticiasDe,kalshi,pedir,callado,enFila,esc};
 root.OVACalculadora=API; if(nodo) module.exports=API;
 if(!root.document||!root.document.getElementById('slip')) return;
 
