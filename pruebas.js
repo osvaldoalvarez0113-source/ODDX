@@ -2703,7 +2703,7 @@ sec('Lo más probable');
  ok('fútbol: gane, favorito o empate, Más/Menos 1.5-2.5-3.5 y ambos anotan (6 jugadas, un lado de cada una)',jg.length===6&&!!T('Gana Liverpool')&&!!T('Liverpool o empate')&&!!T('Más de 1.5 goles')&&!!T('Menos de 3.5 goles'));
  ok('el gane sale de la mezcla y el «o empate» suma el empate',T('Gana Liverpool').p===0.723&&T('Liverpool o empate').p===0.905&&T('Liverpool o empate').o===0.852&&T('Liverpool o empate').m===0.913);
  const m15=T('Más de 1.5 goles');
- ok('goles: 65% mercado + 35% OVA, y el mercado reproduce su 1X2 y su Más 2.5',Math.abs(m15.p-(0.65*m15.m+0.35*m15.o))<0.002&&Math.abs(T('Más de 2.5 goles').m-0.575)<0.01);
+ ok('goles: solo el mercado (OVA va al lado), y el mercado reproduce su 1X2 y su Más 2.5',jg.filter(j=>j.g==='gol').every(j=>j.p===j.m&&j.o!==null)&&m15.o!==m15.m&&Math.abs(T('Más de 2.5 goles').m-0.575)<0.01);
  const aj=J.ajustarGoles([0.68,0.144,0.176],3.5,0.516,-0.06), dd=J.distFut(aj.lamL,aj.lamV,-0.06);
  ok('el ajuste de goles del mercado cuadra con el 1X2 al punto (Barça–Atlético)',Math.abs(dd.pL-0.68)<0.006&&Math.abs(dd.pV-0.144)<0.006&&Math.abs(dd.o35-0.516)<0.006);
  ok('se califica con el marcador: 2-1 pega «Más de 2.5», falla «No anotan los dos»; línea exacta no cuenta',J.calificarJugada({x:'tot',l:2.5,s:'O'},'L',2,1)===1&&J.calificarJugada({x:'btts',s:'N'},'L',2,1)===0&&J.calificarJugada({x:'tot',l:3,s:'O'},'L',2,1)===null&&J.calificarJugada({x:'res',s:'LD'},'D',1,1)===1&&J.calificarJugada({x:'res',s:'L'},'X',1,1)===null);
@@ -2713,9 +2713,15 @@ sec('Lo más probable');
  ok('NBA: gane (lo que enseña la app) y las dos alternas; las líneas de la casa justo en 50/50 no salen',jn.length===3&&jn[0].t==='Gana Celtics'&&jn[0].p===0.68&&jn.some(j=>j.t==='Knicks +11.5 (alterna)'&&j.p>0.6)&&jn.some(j=>/^Más de 217\.5 puntos \(alterna\)$/.test(j.t)));
  const jp=J.calcular('nba',{local:'Celtics',visita:'Knicks',lineas:{total:224.5,toO:-120,toU:100,spread:-5.5,spH:-105,spA:-115}},{ova:[0.68,0.32,0],mercado:[0.67,0.33,0],modelo:[0.66,0.34,0]},lm,null);
  ok('NBA: totales y hándicap salen SOLO del mercado (OVA va al lado, sin mover el %)',jp.length===5&&jp.filter(j=>j.g==='lin').every(j=>j.p===j.m&&j.o!==null&&j.p>.5)&&jp.some(j=>j.t==='Knicks +5.5'));
- const jf=J.calcular('nfl',{local:'A',visita:'B',lineas:{total:44.5,toO:-120,toU:100,spread:-5.5,spH:-105,spA:-115}},{ova:[0.68,0.32,0],mercado:[0.67,0.33,0],modelo:[0.66,0.34,0]},lm,null);
- ok('los demás deportes siguen con 65% mercado y 35% OVA en las líneas',jf.filter(j=>j.g==='lin').some(j=>Math.abs(j.p-(.65*j.m+.35*j.o))<.002&&Math.abs(j.p-j.m)>.002));
- ok('la normal del mercado queda pareja en su línea (−110/−110 → 50%)',J.calcular('nfl',{local:'Celtics',visita:'Knicks',lineas:{spread:-5.5,spH:-110,spA:-110}},{ova:[0.68,0.32,0]},lm,null).find(j=>j.e.x==='han'&&j.e.l===-5.5).m===0.5&&Math.abs(J.probit(0.975)-1.96)<0.001);
+ const sinP=J.calcular('futbol',{local:'A',visita:'B',lineas:{}},{modelo:[0.5,0.25,0.25]},null,J.distFut(1.5,1,-0.06),-0.06);
+ ok('fútbol sin precio (copas): los goles quedan con el Modelo OVA solo, no desaparecen',sinP.filter(j=>j.g==='gol').length===4&&sinP.filter(j=>j.g==='gol').every(j=>j.p===j.o&&j.m===null));
+ const L3={local:'A',visita:'B',lineas:{total:44.5,toO:-120,toU:100,spread:-5.5,spH:-105,spA:-115}}, P3={ova:[0.68,0.32,0],mercado:[0.67,0.33,0],modelo:[0.66,0.34,0]}, mz=j=>Math.abs(j.p-(.65*j.m+.35*j.o))<.002&&Math.abs(j.p-j.m)>.002;
+ ok('NFL: totales y hándicap (con las alternas) solo del mercado',J.calcular('nfl',L3,P3,lm,null).filter(j=>j.g==='lin').length===4&&J.calcular('nfl',L3,P3,lm,null).filter(j=>j.g==='lin').every(j=>j.p===j.m));
+ const jh=J.calcular('nhl',{local:'A',visita:'B',lineas:{total:6.5,toO:-120,toU:100,spread:-1.5,spH:150,spA:-180}},P3,{over:()=>0.62,cubre:()=>0.45,normal:null},null), de=x=>jh.find(j=>j.e.x===x);
+ ok('NHL: el Más/Menos solo del mercado; el hándicap sigue 65/35 (los tiros a puerta sí aportan)',de('tot').p===de('tot').m&&mz(de('han')));
+ const jf=J.calcular('mlb',{local:'A',visita:'B',lineas:{total:44.5,toO:-120,toU:100,spread:-5.5,spH:-105,spA:-115}},{ova:[0.68,0.32,0],mercado:[0.67,0.33,0],modelo:[0.66,0.34,0]},lm,null);
+ ok('MLB (sin medir) sigue con 65% mercado y 35% OVA en las líneas',jf.filter(j=>j.g==='lin').some(j=>Math.abs(j.p-(.65*j.m+.35*j.o))<.002&&Math.abs(j.p-j.m)>.002));
+ ok('la normal del mercado queda pareja en su línea (−110/−110 → 50%)',J.calcular('mlb',{local:'Celtics',visita:'Knicks',lineas:{spread:-5.5,spH:-110,spA:-110}},{ova:[0.68,0.32,0]},lm,null).find(j=>j.e.x==='han'&&j.e.l===-5.5).m===0.5&&Math.abs(J.probit(0.975)-1.96)<0.001);
  ok('tenis: solo el gane; sin nada calculado, lista vacía',J.calcular('tenis',{local:'A',visita:'B'},{modelo:[0.7,0.3,0]},null,null).length===1&&J.calcular('nba',{local:'A',visita:'B'},{},null,null).length===0);
  // el robot: guarda las jugadas antes del juego, las califica y arma «¿Pega lo que dice?»
  const ev=(id,ts,o)=>({id,date:new Date(ts).toISOString(),competitions:[{id,date:new Date(ts).toISOString(),status:{type:{state:o.state||'pre',completed:!!o.fin,name:o.fin?'STATUS_FULL_TIME':'STATUS_SCHEDULED'}},

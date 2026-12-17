@@ -2,7 +2,7 @@
    Arriba de Al gane salen dos botones: «🏆 El gane» (lo de siempre, sin cambios) y «📋 Lo más probable»: TODAS las jugadas de los
    juegos que vienen (gane, doble oportunidad, Más/Menos, ambos anotan, hándicap, líneas alternas), de mayor a menor.
    Los números los calcula el robot de la liga (scripts/jugadas.js) y los deja en liga.json → proximos[].jg: [texto, grupo, p, o, m].
-     p = el % grande (gane: la mezcla / lo que enseña la app; goles y líneas: 65 % mercado + 35 % Modelo OVA; en NBA las líneas son solo del mercado)
+     p = el % grande (gane: la mezcla / lo que enseña la app; goles y líneas: solo el mercado, salvo el hándicap de NHL y MLB: 65 % mercado + 35 % Modelo OVA)
      o = el Modelo OVA solo · m = el mercado solo. ⚠️ cuando o y m se separan 12+ puntos.
    Abajo dice si los % están diciendo la verdad («¿Pega lo que dice?», liga.json → probables) y deja armar una combinada
    (multiplica los %, una jugada por juego). Solo lee: no guarda picks ni toca ningún registro. */
@@ -45,6 +45,13 @@
   /* ---------- pantalla ---------- */
   function mk(t, c, x) { var e = doc.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function boton(c, x, fn) { var b = mk('div', c, x); b.setAttribute('role', 'button'); b.tabIndex = 0; b.addEventListener('click', function (e) { e.stopPropagation(); fn(e); }); b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(e); } }); return b; }
+  /* de dónde sale el % de las líneas en cada app (medido el 17-dic-2026, docs/MEDICION-LINEAS-MEZCLA-2026-12.md) */
+  function NOTA_LINEAS(app) {
+    if (app === 'fut') return 'en los goles manda solo el mercado (si el partido no tiene precio, tu modelo), porque en 7 temporadas meter a OVA ahí empeoró el %.';
+    if (app === 'nhl') return 'en el Más/Menos manda solo el mercado; en el hándicap pesa 65% el mercado y 35% OVA, porque ahí tus tiros a puerta sí ayudan.';
+    if (app === 'mlb') return 'en totales y hándicap pesa 65% el mercado y 35% OVA.';
+    return 'en totales y hándicap manda solo el mercado, porque en ' + (app === 'nfl' ? '7' : '6') + ' temporadas meter a OVA ahí empeoró el %.';
+  }
   function appActual() {
     var a = doc.documentElement.getAttribute('data-app') || ''; if (DEP[a]) return a;
     var p = (root.location && root.location.pathname) || '';
@@ -155,7 +162,7 @@
     V.slice(0, TODAS ? V.length : CORTE).forEach(function (x) { cuerpo.appendChild(fila(x)); });
     if (!TODAS && V.length > CORTE) cuerpo.appendChild(boton('mpVer', 'Ver las ' + V.length + ' jugadas', function () { TODAS = true; pintar(); }));
     var n = mk('div', 'mpNota'); n.appendChild(mk('b', '', 'Cómo se lee. '));
-    n.appendChild(doc.createTextNode('El % grande junta al mercado y a tu Modelo OVA: en el gane manda lo mismo que en Al gane; ' + (APP === 'nba' ? 'en totales y hándicap manda solo el mercado, porque en 6 temporadas OVA ahí fue una moneda al aire.' : 'en goles, totales y hándicap pesa 65% el mercado y 35% OVA, porque en la liga el mercado acierta más en totales.') + ' Debajo va cada uno por separado; ⚠️ = se separan 12 puntos o más, y ahí es donde se ve si OVA aporta. Que algo tenga 90% no es mérito del modelo: lo dice cualquiera. Para combinar, una jugada por juego; cinco de 85% juntas pegan solo 44 de cada 100.'));
+    n.appendChild(doc.createTextNode('El % grande junta al mercado y a tu Modelo OVA: en el gane manda lo mismo que en Al gane; ' + NOTA_LINEAS(APP) + ' Debajo va cada uno por separado; ⚠️ = se separan 12 puntos o más, y ahí es donde se ve si OVA aporta. Que algo tenga 90% no es mérito del modelo: lo dice cualquiera. Para combinar, una jugada por juego; cinco de 85% juntas pegan solo 44 de cada 100.'));
     cuerpo.appendChild(n);
     var med = mk('div', 'mpMed'); med.appendChild(mk('h4', '', '📏 ¿Pega lo que dice?'));
     var caja = mk('div');
