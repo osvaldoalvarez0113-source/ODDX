@@ -7,7 +7,7 @@
 var PIEZAS=[['OVAReloj','reloj.js'],['OVAReloj.mlb','relojus.js'],['OVAKalshiVivo','kalshivivo.js'],['OVATiempo','tiempo.js'],['OVACalculadora','calculadora.js']], MEM={}, listo=null;
 var CSS='.rz{border-left:6px solid var(--mut,#999);background:var(--bg2,rgba(127,127,127,.12));border-radius:12px;padding:12px 14px;margin:0 0 14px;color:var(--txt,inherit);font-size:14.5px;line-height:1.45;text-align:left}'+
  '.rz.si{border-color:var(--good,#3DD68C)}.rz.es{border-color:var(--hot,#FFB224)}.rz h3{font-size:20px;line-height:1.2;font-weight:800;margin:0 0 6px;letter-spacing:0;text-transform:none;color:var(--txt,inherit)}.rz.si h3{color:var(--good,#3DD68C)}.rz.es h3{color:var(--hot,#FFB224)}'+
- '.rz p{margin:6px 0}.rz ul{margin:0;padding-left:18px}.rz li{margin:4px 0}.rz summary{cursor:pointer;font-weight:700;padding:11px 0;min-height:44px;box-sizing:border-box}.rz .rzN{font-size:12.5px;color:var(--mut,inherit)}.rz button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line2,#888);background:none;color:inherit;font:inherit;font-weight:700}'+
+ '.rz p{margin:6px 0}.rz ul{margin:0;padding-left:18px}.rz li{margin:4px 0}.rz summary{cursor:pointer;font-weight:700;padding:11px 0;min-height:44px;box-sizing:border-box}.rz .rzN{font-size:12.5px;color:var(--mut,inherit)}.rz button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line2,#888);background:none;color:inherit;font:inherit;font-weight:700}.rzB{display:block;width:100%;min-height:52px;margin:0 0 14px;border-radius:14px;border:1px solid var(--hot,#F0CE6B);background:none;color:var(--hot,#F0CE6B);font:700 16px/1.2 inherit;font-family:inherit}.rzB:disabled{opacity:.6}'+
  /* un solo consejo: si la tarjeta ya contestó, la Conclusión de abajo se queda en decir quién es el favorito (sin «Qué haría», sin confianza y sin «ninguno llega con algo especial») */
  '.v4[data-rz] .v4An .anC,.v4[data-rz] .v4An .anChip,.v4[data-rz] .v4An .anS4,.v4[data-rz] .v4Concl>.rvLs{display:none}.v4[data-rz] .v4An .anHd b{font-size:0}.v4[data-rz] .v4An .anHd b:after{content:"Quién es el favorito";font-size:12px}';
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return '&#'+c.charCodeAt(0)+';'; }); }
@@ -29,6 +29,12 @@ function leer(x){ var k=clave(x), m=MEM[k]; if(m&&(m.p||(m.h!=null&&Date.now()-m
 function estilo(){ var d=root.document; if(!d.getElementById('rzCss')){ var st=d.createElement('style'); st.id='rzCss'; st.textContent=CSS; d.head.appendChild(st); } }
 /* la cuota de DraftKings para el aro de fútbol cuando no hay Pinnacle ni Polymarket */
 function cuota(x){ return cargar().then(function(){ return root.OVACalculadora.cuotaDe(x); }); }
+/* ⭐ la mejor de todas, para «Lo mejor de hoy»: un botón y debajo la respuesta */
+function mejor(caja){
+ estilo(); caja.innerHTML='<button type="button" class="rzB">⭐ Buscar la mejor de todas</button><div aria-live="polite"></div>'; var b=caja.firstChild, c=caja.lastChild;
+ b.onclick=function(){ b.disabled=true; c.innerHTML='<div class="rz"><h3>Mirando todos los juegos…</h3><p>Tarda como medio minuto.</p></div>';
+  cargar().then(function(){ return root.OVACalculadora.mejorDeTodas(24,function(t){ var p=c.querySelector('.rz p'); if(p) p.textContent=t; }); }).then(function(x){ c.innerHTML=root.OVACalculadora.tarjetaMejor(x,24); },function(){ c.innerHTML='<div class="rz"><h3>No pude leer los juegos</h3><p>Revisa la conexión y toca el botón otra vez.</p></div>'; }).then(function(){ b.disabled=false; b.textContent='Buscar otra vez'; }); };
+}
 function buscar(){
  var d=root.document; estilo();
  [].forEach.call(d.querySelectorAll('[data-jugada]:not([data-ya])'),function(el){ el.setAttribute('data-ya','1'); llenar(el); });
@@ -39,6 +45,6 @@ function llenar(el){
  var x; try{ x=JSON.parse(el.getAttribute('data-jugada')); }catch(e){ el.innerHTML=''; return; }
  leer(x).then(function(h){ el.innerHTML=h||''; var v=el.closest&&el.closest('.v4'); if(v&&contesto(h)) v.setAttribute('data-rz','1'); },function(){ el.innerHTML='<div class="rz"><h3>No pude leer los precios</h3><p>Revisa la conexión.</p><button type="button">Probar otra vez</button></div>'; el.querySelector('button').onclick=function(e){ e.stopPropagation(); el.innerHTML=espera(); llenar(el); }; });
 }
-var API={empezo:empezo,cuota:cuota,contesto:contesto,hueco:hueco,toca:toca,buscar:buscar,clave:clave,PIEZAS:PIEZAS};
+var API={mejor:mejor,empezo:empezo,cuota:cuota,contesto:contesto,hueco:hueco,toca:toca,buscar:buscar,clave:clave,PIEZAS:PIEZAS};
 root.OVALaJugada=API; if(typeof module!=='undefined'&&module.exports) module.exports=API;
 })(typeof window!=='undefined'?window:globalThis);

@@ -216,13 +216,44 @@ async function cuotaDe(x){
 async function jugadaDe(x){
  if(!(x.ts>Date.now()-3e5)) return ''; const l={dep:x.dep,slug:x.slug||'',n:'',k:x.dep+'/'+(x.slug||'')}, g=buscarJuego(T.leerJuegos(await pedir(url.dia(l,T.diaJuego(x.ts))),l),x); if(!g||g.st!=='pre'||g.anulado) return '';
  const [li,r,k]=await Promise.all([callado(pedir(url.linea(g))),callado(pedir(url.resumen(g))),callado(kalshi(g))]), q=cuotas(li); if(!r||!li) throw new Error('ESPN'); if(!q||(g.dep==='fut'&&q.d==null)) return '<div class="rz nv"><h3>Todavía no hay cuotas</h3><p>Sin precio no se puede escoger una jugada. Vuelve a mirar más cerca de la hora.</p></div>';
- const once=plantel(r,g).once, [f,val]=await Promise.all([leerFaltan(g,r,once),leerValores(g)]), us=v=>dec(v,'us'), i={rz:razonesDe(g,r,q.linea||null,f,val),dep:g.dep,ts:g.ts,once:once}; let js;
- if(g.dep==='fut'){ const c=partido([q.h,q.d,q.a].map(us),us(q.mas),us(q.menos),q.linea||2.5); if(!c||c.bad) return ''; const pk={}, h={L:us(q.h),V:us(q.a)}, p=k?pagosKalshi(k):{}; Object.keys(p).forEach(z=>{ pk[z]=us(p[z]); }); if([1.5,2.5,3.5].indexOf(q.linea)>=0){ const z=String(q.linea).replace('.',''); h['o'+z]=us(q.mas); h['u'+z]=us(q.menos); }
-  js=candFut(PL(esc(g.h.c),esc(g.a.c)).flatMap(z=>z[1]).map(z=>({k:z[0],n:z[1],p:prob(c,z)})),pk,h,g.h.c,g.a.c); }
- else js=candDos(dosLados(q,k,g),q.linea||null,us);
- return tarjeta(i,js);
+ const z=await razonar(g,r,q,k); return z?tarjeta(z.i,z.js):'';
 }
-const API={dec,show,maxCent,juega,mat,add,goals,PL,TODAS,partido,prob,LIGAS,COPAS,DIAS,DEPN,url,cuotas,serie,pagosKalshi,medioKalshi,plantel,dosLados,noticias,ultimos,gente,faltan,faltaTxt,estado,razones,ausentes,decide,tope,LADO,candDos,candFut,tarjeta,buscarJuego,jugadaDe,cuotaDe};
+/* las jugadas con precio de un partido, desde la cuota de ESPN y lo de Kalshi; null si la cuota no se puede usar */
+function candDe(g,q,k){
+ const us=v=>dec(v,'us'); if(g.dep!=='fut') return candDos(dosLados(q,k,g),q.linea||null,us);
+ const c=partido([q.h,q.d,q.a].map(us),us(q.mas),us(q.menos),q.linea||2.5); if(!c||c.bad) return null; const pk={}, h={L:us(q.h),V:us(q.a)}, p=k?pagosKalshi(k):{}; Object.keys(p).forEach(z=>{ pk[z]=us(p[z]); }); if([1.5,2.5,3.5].indexOf(q.linea)>=0){ const z=String(q.linea).replace('.',''); h['o'+z]=us(q.mas); h['u'+z]=us(q.menos); }
+ return candFut(PL(esc(g.h.c),esc(g.a.c)).flatMap(z=>z[1]).map(z=>({k:z[0],n:z[1],p:prob(c,z)})),pk,h,g.h.c,g.a.c);
+}
+async function razonar(g,r,q,k){ const js=candDe(g,q,k); if(!js) return null; const once=plantel(r,g).once, [f,val]=await Promise.all([leerFaltan(g,r,once),leerValores(g)]); return {js,i:{rz:razonesDe(g,r,q.linea||null,f,val),dep:g.dep,ts:g.ts,once:once}}; }
+/* =============== la mejor de todas =============== */
+/* valor con la comisión de Kalshi (si el precio es de la casa, sin comisión) */
+const valorDe=j=>j.p*(j.kal?dec(j.c+'¢','cent',true):100/j.c);
+/* l = [{g, j}] jugadas que ya pasaron la regla. Las tres respuestas: la más probable, la mejor pagada y la mejor de las dos = entre las mejor pagadas (a 2¢ o menos de la mejor), la más probable */
+function escoger(l){
+ if(!l.length) return null; const x=l.map(z=>Object.assign({v:valorDe(z.j)},z)), v=Math.max(...x.map(z=>z.v)), P=(a,b)=>b.j.p-a.j.p||b.v-a.v;
+ return {mejor:x.filter(z=>z.v>=v-0.02).sort(P)[0],facil:x.slice().sort(P)[0],precio:x.slice().sort((a,b)=>b.v-a.v||b.j.p-a.j.p)[0],todas:x.sort((a,b)=>b.v-a.v||P(a,b))};
+}
+const entra=j=>j.p>=0.55&&j.c<=75&&j.c-100*j.p<=3.05&&j.a!=='-2.5';
+const enFila=async(l,n,f)=>{ const c=l.slice(), o=[]; await Promise.all(Array.from({length:n},async()=>{ while(c.length){ const x=c.shift(); try{ o.push(await f(x)); }catch(e){} } })); return o; };
+/* lee todos los juegos que empiezan en las próximas horas: primero solo precios, y de los que tienen algo que pase la regla, las razones. aviso(texto) va diciendo por dónde va */
+async function mejorDeTodas(horas,aviso){
+ const t=Date.now(), fin=t+horas*36e5, di=aviso||(()=>{}), dias=[...new Set([t,t+864e5,fin].map(T.diaJuego))], m={}; di('Buscando los juegos…');
+ await enFila(dias.flatMap(d=>LIGAS.map(l=>[l,d])),6,async([l,d])=>{ T.leerJuegos(await pedir(url.dia(l,d)),l).forEach(g=>{ if(g.st==='pre'&&!g.anulado&&g.ts>t&&g.ts<fin) m[g.key]=g; }); });
+ const gs=Object.values(m); let n=0, con=0; const ser=[...new Set(gs.map(serie).filter(Boolean))]; await enFila(ser,4,s=>callado(kalshi(gs.find(g=>serie(g)===s))));
+ const ventaja=[], pasan=(await enFila(gs,5,async g=>{ const [li,k]=await Promise.all([callado(pedir(url.linea(g))),callado(kalshi(g))]); di('Leyendo precios: '+(++n)+' de '+gs.length); const q=cuotas(li); if(!q||(g.dep==='fut'&&q.d==null)) return null; const js=candDe(g,q,k); if(!js) return null; con++; js.forEach(j=>{ const v=valorDe(j); if(j.kal&&juega(j.p)&&v>=1.05&&v<=1.15) ventaja.push({g,j,v}); }); return js.some(entra)?{g,q,k}:null; })).filter(Boolean);
+ let a=0; const l=(await enFila(pasan,3,async({g,q,k})=>{ const r=await pedir(url.resumen(g)), z=await razonar(g,r,q,k); di('Buscando razones: '+(++a)+' de '+pasan.length); const d=z&&decide(z.js,z.i.rz); return d&&d.va?{g,j:d.va,once:z.i.once}:null; })).filter(Boolean);
+ return {juegos:gs.length,con,pasan:pasan.length,hora:Date.now(),r:escoger(l),ventaja:ventaja.sort((x,y)=>y.v-x.v)};
+}
+const cuando=ts=>{ const d=new Date(ts), h=new Date(), k=d.toLocaleTimeString('es-US',{hour:'numeric',minute:'2-digit'}); return (d.toDateString()===h.toDateString()?'hoy ':d.toDateString()===new Date(h.getTime()+864e5).toDateString()?'mañana ':d.toLocaleDateString('es-US',{weekday:'long'})+' ')+k; };
+const quienes=g=>esc(g.dep==='fut'?g.h.c+' – '+g.a.c:g.a.c+' – '+g.h.c);
+function tarjetaMejor(x,horas){
+ const r=x.r, pie=`<p class="rzN">Miré ${x.juegos} juegos de las próximas ${horas} horas: ${x.con} tienen cuota y ${r?r.todas.length:0} tienen una jugada que se sostiene.</p>`, vt=z=>(Math.floor(z.v*100+1e-9)/100).toFixed(2);
+ const ve=x.ventaja.length?`<p><b>Con ventaja en el precio (1.05 o más):</b></p><ul>${x.ventaja.slice(0,4).map(z=>`<li>${z.j.n}, ${quienes(z.g)}: sale ${Math.round(100*z.j.p)}%, a ${Math.round(z.j.c)}¢, valor ${vt(z)}.${z.j.p<0.5?' Falla más de la mitad.':''}</li>`).join('')}</ul>`:'<p><b>Con ventaja en el precio:</b> ninguna ahora mismo.</p>';
+ if(!r) return `<div class="rz nv"><h3>Ninguna, por ahora</h3><p>${x.con?'Ningún juego tiene una jugada de 55% o más, a buen precio y con razones. Dejarlo pasar también es buena decisión.':'Todavía no hay cuotas. Prueba más cerca de la hora.'}</p>${ve}${pie}</div>`;
+ const m=r.mejor, j=m.j, espera=m.g.dep==='fut'&&!m.once?'Falta la alineación: confírmala 1 hora antes.':(m.g.dep==='nba'||m.g.dep==='nhl')&&m.g.ts-Date.now()>54e5?'Puede salir una baja: confírmala 1 hora antes.':'', otra=(t,z)=>z.g.key===m.g.key&&z.j.n===j.n?'':`<p><b>${t}:</b> ${z.j.n}, ${quienes(z.g)}. Sale ${Math.round(100*z.j.p)}% y cuesta ${Math.round(z.j.c)}¢.</p>`;
+ return `<div class="rz ${espera?'es':'si'}" data-mejor="${esc(m.g.key)}"><h3>La mejor: ${j.n}</h3><p>${quienes(m.g)}, ${cuando(m.g.ts)}</p>${espera?`<p>${espera}</p>`:''}<p>Sale <b>${Math.round(100*j.p)}%</b> y ${j.kal?'Kalshi la vende':'la casa la da'} a <b>${Math.round(j.c)}¢</b>. No pagues más de ${j.tope}¢. Valor ${vt(m)}${m.v<1?', precio normal sin ventaja':''}.</p><p><b>Por qué:</b></p><ul>${j.f.slice(0,4).map(z=>'<li>'+esc(z.t.charAt(0).toUpperCase()+z.t.slice(1))+'.</li>').join('')}</ul>${j.k.length?`<p><b>En contra:</b></p><ul>${j.k.slice(0,3).map(z=>'<li>'+esc(z.t.charAt(0).toUpperCase()+z.t.slice(1))+'.</li>').join('')}</ul>`:''}<p><b>Se pierde si</b> ${j.pierde}.</p>${otra('La más fácil de acertar',r.facil)}${otra('La mejor pagada',r.precio)}${ve}${r.todas.length>1?`<details><summary>Las ${r.todas.length} que se sostienen</summary><ul>${r.todas.slice(0,15).map(z=>`<li><b>${z.j.n}</b>, ${quienes(z.g)}, ${cuando(z.g.ts)}: ${Math.round(100*z.j.p)}% a ${Math.round(z.j.c)}¢.</li>`).join('')}</ul></details>`:''}${pie}</div>`;
+}
+const API={dec,show,maxCent,juega,mat,add,goals,PL,TODAS,partido,prob,LIGAS,COPAS,DIAS,DEPN,url,cuotas,serie,pagosKalshi,medioKalshi,plantel,dosLados,noticias,ultimos,gente,faltan,faltaTxt,estado,razones,ausentes,decide,tope,LADO,candDos,candFut,tarjeta,buscarJuego,jugadaDe,cuotaDe,valorDe,escoger,entra,mejorDeTodas,tarjetaMejor};
 root.OVACalculadora=API; if(nodo) module.exports=API;
 if(!root.document||!root.document.getElementById('slip')) return;
 
@@ -331,6 +362,12 @@ $('deps').addEventListener('click',e=>{ const b=e.target.closest('[data-d]'); if
 $('cual').addEventListener('change',()=>{ cual=$('cual').value; $('cual').blur(); lista(); $('juegos').scrollTop=0; });
 $('juegos').addEventListener('click',e=>{ const b=e.target.closest('[data-g]'), g=b&&JS.find(x=>x.key===b.dataset.g); if(g) abrir(g); });
 $('res').addEventListener('click',e=>{ if(e.target.closest('[data-mano]')) $('clear').click(); });
+/* ⭐ la mejor de todas las de las próximas 24 horas */
+let busca=false;
+$('mejorB').addEventListener('click',async()=>{ if(busca) return; busca=true; const b=$('mejorB'), c=$('mejor'); b.disabled=true; c.hidden=false; c.innerHTML='<div class="rz"><h3>Mirando todos los juegos…</h3><p id="mejorT">Tarda como medio minuto.</p></div>';
+ try{ c.innerHTML=tarjetaMejor(await mejorDeTodas(24,t=>{ const e=$('mejorT'); if(e) e.textContent=t; }),24); const z=c.querySelector('[data-mejor]'); if(z) z.insertAdjacentHTML('beforeend','<button type="button" data-ir>Abrir este juego</button>'); }
+ catch(e){ c.innerHTML='<div class="rz"><h3>No pude leer los juegos</h3><p>Revisa la conexión y toca el botón otra vez.</p></div>'; } b.textContent='Buscar otra vez'; b.disabled=false; busca=false; });
+$('mejor').addEventListener('click',e=>{ if(!e.target.closest('[data-ir]')) return; const k=$('mejor').querySelector('[data-mejor]').dataset.mejor, g=JS.find(x=>x.key===k); if(g){ dep=g.dep; cual=''; abrir(g); } });
 $('upd').addEventListener('click',()=>{ cargar(); if(ult) abrir(ult); });
 start(null); lista(); cargar();
 })(typeof window!=='undefined'?window:globalThis);

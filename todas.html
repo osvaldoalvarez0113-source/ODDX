@@ -30,7 +30,10 @@ body{padding:calc(env(safe-area-inset-top,0px) + 8px) 14px calc(env(safe-area-in
 <body>
 <div class="top"><a href="hub.html" aria-label="Inicio">‹</a><h1>🎯 Lo mejor de hoy</h1><button type="button" id="t5Act">↻</button></div>
 <a class="tg" href="tiempo.html">⏱️ <b>Tiempo de Ganar</b><span>Lo que se está jugando ahora ›</span></a>
+<div id="mejorCaja"></div>
 <div id="t5Caja"></div>
+<script src="lajugada.js"></script>
+<script>if(window.OVALaJugada) OVALaJugada.mejor(document.getElementById('mejorCaja'));</script>
 <script src="top5.js"></script>
 <script>
 (function(){
