@@ -82,7 +82,7 @@ function plantel(j,g){
  return o;
 }
 /* ---- noticias y titulares que faltan ---- */
-const BAJA=/lesi[oó]n|lesionad|\bbajas?\b|\bduda\b|convocatoria|convocad|descartad|suspendid|sanci[oó]n|sancionad|rotaci|alineaci|once (inicial|probable|titular)|parte m[eé]dico|se pierde|se perder[aá]|fuera (de|por|ante|hasta)|no jugar[aá]|regresa de|operad|esguince|molestias|injur|ruled out|sidelined|suspended|line-?up|doubtful|questionable|to miss /i;
+const BAJA=/lesi[oó]n|lesionad|\bbajas?\b|\bduda\b|convocatoria|convocad|descartad|suspendid|sanci[oó]n|sancionad|rotaci|alineaci|once (inicial|probable|titular)|parte m[eé]dico|se pierde|se perder[aá]|fuera (de|por|ante|hasta)|no jugar[aá]|regresa de|operad|esguince|molestias|injur|ruled out|sidelined|suspended|line-?up|doubtful|questionable|to miss |soreness|inflammation|\bexits\b|hurts? (his |left |right )|without /i;
 url.noticias=(g,id,en)=>SITIO+(g.dep==='fut'?'soccer/'+g.slug:RUTA[g.dep][0])+'/news?team='+id+(en?'':'&lang=es&region=us')+'&limit=20&_='+Date.now();
 url.pasado=id=>SITIO+'soccer/all/summary?event='+id;
 /* js = [[respuesta de ESPN, true si es en inglés]], ids = los dos equipos. Solo artículos marcados con uno de los dos (si no tiene nada, ESPN manda cosas de otros), sin repetir:
@@ -90,7 +90,7 @@ url.pasado=id=>SITIO+'soccer/all/summary?event='+id;
 function noticias(js,ids,ahora){
  const v={}, o=[]; js.forEach(([j,en])=>((j&&j.articles)||[]).forEach(a=>{
   const t=String(a.headline||'').trim(), d=String(a.description||'').trim(), ts=Date.parse(a.published||''), k=t.toLowerCase(); if(!t||v[k]||!(ahora-ts<432e6)||ts>ahora+36e5) return;
-  const eq=(a.categories||[]).filter(c=>c&&c.type==='team').map(c=>String(c.teamId)), baja=BAJA.test(t+' '+d), w=a.links&&a.links.web&&a.links.web.href; if(eq.length>4||!eq.some(x=>ids.indexOf(x)>=0)||(/media|recap/i.test(a.type||'')&&!baja)) return;
+  const eq=(a.categories||[]).filter(c=>c&&c.type==='team').map(c=>String(c.teamId)), baja=BAJA.test(t+' '+d), w=a.links&&a.links.web&&a.links.web.href; if(eq.length>4||!eq.some(x=>ids.indexOf(x)>=0)||(/media|recap|preview/i.test(a.type||'')&&!baja)) return;
   v[k]=1; o.push({t:t,d:d===t?'':d.slice(0,220),ts:ts,url:/^https:\/\//.test(w||'')?w:'',baja:baja,en:!!en}); }));
  return o.sort((x,y)=>y.baja-x.baja||y.ts-x.ts).slice(0,8);
 }
