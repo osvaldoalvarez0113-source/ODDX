@@ -21,6 +21,7 @@
 <script src="memoria.js"></script>
 <script src="observaciones.js"></script>
 <script src="analista.js"></script>
+<script src="lajugada.js"></script>
 <script src="veredicto4.js"></script>
 <script src="pasoapaso.js"></script>
 <script src="liga.js"></script>
@@ -802,7 +803,7 @@ function resumenN(g,pr,H,A){
     const sen=F&&F.senal?F.senal(GAMES,g,H,A,pH,'nba'):'';
     const cx=`<div data-an-ctx>${window.OVAAnalista.contexto(window.OVAAnalista.ctxUS(g._an))}</div>`+(li3.length?`<div class="rvLs" style="margin-top:8px">${li3.join('')}</div>`:'')+
       (F&&F.html4?F.html4(GAMES,g,H,A,pH,'nba'):'')+(window.OVAObs?window.OVAObs.html(GAMES,g,H,A,'nba'):'');
-    return window.OVAVer4.armar({conclusion:concl,mercado:mk1,modelo:md2,senales:sen,contexto:cx});
+    return window.OVAVer4.armar({juego:{dep:'nba',id:g.id,local:H.n,visita:A.n,ts:g.done?0:g.ts},conclusion:concl,mercado:mk1,modelo:md2,senales:sen,contexto:cx});
   } }catch(e){ if(window.console) console.error('veredicto 4 pasos',e); }
   return `<div class="rv">${anH}<h4>Pronóstico y pick</h4>${main}${kalshiN(g,mk,H,A)}${coincide?'':'<h4>Modelo contra mercado</h4>'+tab}<h4>Qué tan confiable es</h4><div class="rvLs">${li.join('')}</div></div>`;
 }

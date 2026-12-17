@@ -23,5 +23,7 @@ const VAL = require('../valores-nba.json'), sinPermiso = {}, callado = p => p.ca
     fa.concat(no.map(x => (x.baja ? 'BAJA ' : 'nota ') + (x.en ? '(en) ' : '') + x.t)).forEach(x => console.log('      ' + x));
     console.log([g.liga, g.h.c + ' - ' + g.a.c, new Date(g.ts).toISOString(), q ? q.casa : '', x, pl.once ? 'CON ALINEACIÓN' : pl.news.length ? pl.news.length + ' con bajas' : ''].join(' | '));
   }
-  console.log('Calculadora: por empezar ' + gs.length + ' ' + JSON.stringify(cu) + ' · con cuotas ' + con + ' · con Kalshi ' + kal + ' · con alineación ' + once + ' · noticias ' + nn + ' (' + nb + ' de bajas) · equipos comparados ' + conF + ' de ' + eqs + ' · con jugada ' + va + ' de ' + jug + ' · sin permiso para la página: ' + JSON.stringify(Object.keys(sinPermiso)));
+  /* lo mismo que pide OVA desde el Veredicto: buscando por nombres, sin id */
+  let ova = 0; const vis = {}; for (const g of gs.filter(g => g.ts > Date.now() && (vis[g.dep] = (vis[g.dep] || 0) + 1) <= 4)) { const h = await C.jugadaDe({ dep: g.dep, slug: g.slug, local: g.h.n, visita: g.a.n, ts: g.ts }).catch(e => 'FALLÓ ' + e.message); if (h && !/^FALLÓ/.test(h)) ova++; console.log('   OVA ' + g.h.c + ' - ' + g.a.c + ': ' + String(h || 'vacío').replace(/<details[\s\S]*<\/details>/, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 420)); }
+  console.log('Calculadora: por empezar ' + gs.length + ' ' + JSON.stringify(cu) + ' · con cuotas ' + con + ' · con Kalshi ' + kal + ' · con alineación ' + once + ' · noticias ' + nn + ' (' + nb + ' de bajas) · equipos comparados ' + conF + ' de ' + eqs + ' · con jugada ' + va + ' de ' + jug + ' · tarjetas de OVA ' + ova + ' · sin permiso para la página: ' + JSON.stringify(Object.keys(sinPermiso)));
 })();

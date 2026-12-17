@@ -591,7 +591,7 @@
         const cx = `<div data-an-ctx>${window.OVAAnalista.contexto(window.OVAAnalista.ctxUS(g._an))}</div>` +
           (li3.length ? `<div class="rvLs" style="margin-top:8px">${li3.join('')}</div>` : '') +
           (F && F.html4 ? F.html4(GAMES, g, H, A, pS, DEP) : '') + (window.OVAObs ? window.OVAObs.html(GAMES, g, H, A, DEP) : '');
-        return window.OVAVer4.armar({ conclusion: concl, mercado: mk1, modelo: md2, senales: sen, contexto: cx });
+        return window.OVAVer4.armar({ juego: { dep: DEP, id: g.id, local: H.n, visita: A.n, ts: g.done ? 0 : g.ts }, conclusion: concl, mercado: mk1, modelo: md2, senales: sen, contexto: cx });
       }
     } catch (e) { if (window.console) console.error('veredicto 4 pasos', e); }
     /* si modelo y mercado coinciden, la tabla repite los % de arriba: se quita (la cuota justa del otro lado va en el aviso ✓) */

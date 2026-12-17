@@ -25,13 +25,14 @@
   }
   function paso(n, t) { return '<div class="v4Paso"><span class="v4N">' + n + '</span><b>' + t + '</b></div>'; }
   var TIT = { mercado: 'El mercado da el %', modelo: 'Tu modelo: segunda opinión', senales: 'Señales medidas' };
-  /* o = { conclusion, mercado, modelo, senales, contexto }  (todo HTML ya escapado por la app) */
+  /* o = { conclusion, mercado, modelo, senales, contexto, juego }  (todo HTML ya escapado por la app). juego = {dep, slug, id, local, visita, ts} → «qué juego» arriba (lajugada.js) */
   function armar(o) {
     estilo();
     o = o || {};
     var sen = o.senales || '<div class="v4Nada">Ninguna aplica hoy. Si saliera una, podría cambiar la conclusión.</div>';
     var ctx = o.contexto ? '<div class="v4Ctx"><div class="v4Et">Contexto · no mueve el %</div>' + o.contexto + '</div>' : '';
-    return '<div class="rv v4">' +
+    var jug = ''; try { if (o.juego && root.OVALaJugada) jug = root.OVALaJugada.hueco(o.juego); } catch (e) { }
+    return '<div class="rv v4">' + jug +
       (o.conclusion || '') +
       paso(1, TIT.mercado) + '<div class="v4Caja">' + (o.mercado || '') + '</div>' +
       paso(2, TIT.modelo) + '<div class="v4Caja">' + (o.modelo || '') + '</div>' +
