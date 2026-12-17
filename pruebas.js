@@ -2370,6 +2370,24 @@ sec('Liga de modelos');
  ok('califica 3.5 h después: visita gana → A, empate en fútbol → D',LG.calificar(reg,fin,t0+10*H)===2&&reg.items['nhl|n1'].res==='A'&&reg.items['futbol|f1'].res==='D');
  ok('pospuesto → no cuenta (X)',LG.resultadoDe({anulado:true},'nba')==='X'&&LG.resultadoDe({fin:true,hs:3,as:3},'nba')==='X');
  {
+  const mk=(id,pm,pv,res)=>({dep:'nba',ts:t0-90*H,res:'L',p:{ova:[.6,.4,0]},mk:{tot:{l:220,p:{modelo:pm,mercado:pv},res}}});
+  const Rm=LG.resumenMercados({items:{a:mk('a',.6,.5,'O'),b:mk('b',.4,.5,'U'),c:mk('c',.6,.55,'U'),d:mk('d',.4,.55,'O'),e:mk('e',.5,.45,'U')}}).nba.tot;
+  ok('totales y hándicap: una línea justo en 50/50 no cuenta como pick del Más (ni del mercado ni del modelo) y se dice cuántas son',Rm.comp.mercado.jugados===3&&Rm.comp.mercado.aciertos===2&&Rm.comp.mercado.parejas===2&&Rm.comp.modelo.jugados===4&&Rm.comp.modelo.parejas===1);
+  ok('totales y hándicap: los duelos solo cuentan si los dos escogieron lado',Rm.duelo.n===1&&Rm.duelo.pierde===1);
+  const hm=LC.pantallaHtml({v:1,deportes:{nba:{nombre:'NBA',titular:'ova',modelos:{}}},mercados:{nba:{tot:Rm}}}), h0=LC.pantallaHtml({v:1,deportes:{},mercados:{nba:{tot:{comp:{mercado:{jugados:0,aciertos:0,pct:0,parejas:2}},duelo:{n:0}}}}});
+  ok('Herramientas → Liga lo enseña y no se rompe si todas estaban en 50/50',/Mercado: 2\/3 \(66\.7%\)/.test(hm)&&/50\/50 en 2 líneas: no cuentan/.test(hm)&&/Mercado: —/.test(h0));
+  // récord: ova hasta el cambio, mercado después
+  const dia=n=>t0-n*24*H, Es={titular:{nba:'mercado'},cambios:[{fecha:new Date(dia(5)).toISOString(),dep:'nba',sale:'ova',entra:'mercado'},{fecha:new Date(dia(3)).toISOString(),dep:'nhl',sale:'ova',entra:'modelo'}]};
+  const Rs={items:{v:{dep:'nba',ts:dia(9)},n:{dep:'nba',ts:dia(2)},f:{dep:'nba',ts:t0+H}}}, Ts={nba:{titular:'mercado'}};
+  ok('récord sellado: cada juego queda con el titular que había cuando empezó; lo que no ha empezado no se sella',LG.sellarTitular(Rs,Ts,Es,t0)===2&&Rs.items.v.tit==='ova'&&Rs.items.n.tit==='mercado'&&!Rs.items.f.tit);
+  Ts.nba.titular='modelo'; Es.cambios.unshift({fecha:new Date(t0).toISOString(),dep:'nba',sale:'mercado',entra:'modelo'});
+  ok('récord sellado: si sube otro titular, los juegos viejos no cambian',LG.sellarTitular(Rs,Ts,Es,t0)===0&&Rs.items.v.tit==='ova'&&Rs.items.n.tit==='mercado');
+  ok('tenis: la zona es la franja sola (no hay local) y la historia 📚 la encuentra; los demás siguen con su lado',LG.zonaDe({p:.57,lado:'A'},'tenis')==='55-60%'&&LG.zonaDe({p:.57,lado:'A'},'nba')==='55-60% · visita'&&LC.historiaDe({historia:{deportes:{tenis:{bandas:{'55-60%':[200,114,57]}}}}},'tenis','55-60%').n===200);
+  const Rt={items:{}}; for(let i=0;i<30;i++) Rt.items['t'+i]={dep:'tenis',ts:t0-90*H,res:'L',p:{modelo:i%2?[.57,.43,0]:[.43,.57,0]}};
+  const Tt=LG.resumen(Rt,{titular:{},cambios:[]},t0); LG.mapa(Rt,Tt);
+  ok('tenis: los dos lados suman en la misma zona y llega a 30',Object.keys(Tt.tenis.confianza).join()==='55-60%'&&Tt.tenis.confianza['55-60%'].suficiente===true);
+ }
+ {
   // «facil» solo tiene 60 juegos fáciles (acierta 60 de 60); «bueno» los tiene todos: le gana en los mismos juegos aunque su % suelto sea más bajo
   const L1=[.7,.3,0], A1=[.3,.7,0], ig={items:{}};
   for(let i=0;i<100;i++) ig.items['nba|i'+i]={dep:'nba',ts:t0-90*H,res:'L',p:Object.assign({ova:i<60?L1:(i<85?A1:L1),bueno:i<58?L1:A1},i<60?{facil:i<57?L1:A1}:{},i<20?{poco:i<15?L1:A1}:{})};

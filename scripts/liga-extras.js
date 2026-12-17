@@ -111,7 +111,7 @@ function detective(items, tabla) {
     const hr = +d.toLocaleString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', hour12: false });
     const fr = pk.p >= 0.7 ? '70%+' : (pk.p >= 0.6 ? '60-70%' : 'menos de 60%');
     const base = it.dep + ' · ';
-    add(base + 'favorito ' + (pk.lado === 'L' ? 'local' : pk.lado === 'A' ? 'visita' : 'empate'), it, pk);
+    if (it.dep !== 'tenis') add(base + 'favorito ' + (pk.lado === 'L' ? 'local' : pk.lado === 'A' ? 'visita' : 'empate'), it, pk);
     add(base + 'favorito ' + fr, it, pk);
     add(base + 'los ' + dia, it, pk);
     add(base + (hr < 15 ? 'de día' : hr < 19 ? 'de tarde' : 'de noche'), it, pk);

@@ -275,9 +275,11 @@
     mmk.forEach(function (k) {
       [['tot', 'Total (Más/Menos)'], ['han', 'Hándicap']].forEach(function (tp) {
         var T = mm[k][tp[0]]; if (!T) return;
-        var fila = function (c) { var x = T.comp[c]; return x ? x.aciertos + '/' + x.jugados + ' (' + x.pct.toFixed(1) + '%)' : '—'; };
+        var fila = function (c) { var x = T.comp[c]; return x && x.jugados ? x.aciertos + '/' + x.jugados + ' (' + x.pct.toFixed(1) + '%)' : '—'; };
+        var pj = T.comp.mercado && T.comp.mercado.parejas;
         var du = T.duelo || {};
         h += '<div class="caja" style="padding:10px 12px;margin-bottom:6px;font-size:13px"><b>' + esc((d.deportes[k] && d.deportes[k].nombre) || k) + ' · ' + tp[1] + '</b><br>Modelo OVA: ' + fila('modelo') + ' · Mercado: ' + fila('mercado') +
+          (pj ? '<br><span style="color:var(--mut2)">El mercado estaba justo en 50/50 en ' + pj + (pj === 1 ? ' línea: no cuenta' : ' líneas: no cuentan') + ' como pick.</span>' : '') +
           (du.n ? '<br><span style="color:var(--mut2)">Duelos: el modelo ganó ' + du.gana + ' de ' + du.n + (du.n >= 20 ? ' (z ' + du.z + (du.z >= 1.645 ? ', le gana claro' : (du.z <= -1.645 ? ', pierde claro' : ', todavía parejo')) + ')' : ' (faltan ' + (20 - du.n) + ' para que diga algo)') + '</span>' : '') + '</div>';
       });
     });

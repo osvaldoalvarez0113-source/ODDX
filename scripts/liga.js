@@ -105,9 +105,11 @@ function arr(L, A, Dr) {
 const deLocal = p => valido(p) ? arr(p, 1 - p) : null;
 function pickDe(p) { const i = p[2] > p[0] && p[2] > p[1] ? 2 : (p[0] >= p[1] ? 0 : 1); return { i: i, lado: 'LAD'[i], p: p[i] }; }
 const LADO = { L: 'local', A: 'visita', D: 'empate' };
-function zonaDe(pk) {
+/* zona = franja de 5 puntos + de qué lado es el favorito. En TENIS no hay local: «L» es solo el que ESPN pone primero, así que va la franja
+   sola (partirla en dos hacía tardar el doble en llegar a 30 juegos). */
+function zonaDe(pk, dep) {
   const lo = Math.min(Math.floor(pk.p * 20 + 1e-9) * 5, 85);
-  return (lo >= 85 ? '85%+' : lo + '-' + (lo + 5) + '%') + ' · ' + LADO[pk.lado];
+  return (lo >= 85 ? '85%+' : lo + '-' + (lo + 5) + '%') + (dep === 'tenis' ? '' : ' · ' + LADO[pk.lado]);
 }
 /* mismo equipo aunque se escriba distinto («Nets» ≈ «Brooklyn Nets», «Manchester City FC» ≈ «Manchester City») */
 const PARAR = { fc: 1, cf: 1, afc: 1, sc: 1, de: 1, del: 1, la: 1, el: 1, the: 1, club: 1, ac: 1, as: 1, ud: 1, cd: 1 };
@@ -817,16 +819,18 @@ function resumenMercados(reg) {
       const D2 = out[it.dep] || (out[it.dep] = {}), T = D2[tipo] || (D2[tipo] = { comp: {}, duelo: { gana: 0, pierde: 0 } });
       const si = tipo === 'tot' ? 'O' : 'H', pick = {};
       Object.keys(x.p).forEach(k => {
-        const c = T.comp[k] || (T.comp[k] = { jugados: 0, aciertos: 0, brier: 0 }), q = x.p[k], ok = (q >= 0.5 ? si : (si === 'O' ? 'U' : 'A')) === x.res;
-        pick[k] = q >= 0.5; c.jugados++; if (ok) c.aciertos++; c.brier += (q - (x.res === si ? 1 : 0)) ** 2;
+        const c = T.comp[k] || (T.comp[k] = { jugados: 0, aciertos: 0, brier: 0, parejas: 0 }), q = x.p[k];
+        c.brier += (q - (x.res === si ? 1 : 0)) ** 2;
+        if (Math.abs(q - 0.5) < 1e-6) { c.parejas++; return; }   // justo en 50/50 no escogió ningún lado: no cuenta como pick (antes se anotaba el Más o el local)
+        pick[k] = q > 0.5; c.jugados++; if ((q > 0.5 ? si : (si === 'O' ? 'U' : 'A')) === x.res) c.aciertos++;
       });
-      if ('modelo' in pick && 'mercado' in pick && pick.modelo !== pick.mercado && Math.abs(x.p.mercado - 0.5) > 1e-6) {
+      if ('modelo' in pick && 'mercado' in pick && pick.modelo !== pick.mercado) {
         if ((pick.modelo ? si : (si === 'O' ? 'U' : 'A')) === x.res) T.duelo.gana++; else T.duelo.pierde++;
       }
     });
   });
   Object.values(out).forEach(D2 => Object.values(D2).forEach(T => {
-    Object.values(T.comp).forEach(c => { c.pct = +(100 * c.aciertos / c.jugados).toFixed(1); c.brier = +(c.brier / c.jugados).toFixed(4); });
+    Object.values(T.comp).forEach(c => { c.pct = c.jugados ? +(100 * c.aciertos / c.jugados).toFixed(1) : 0; c.brier = +(c.brier / (c.jugados + c.parejas)).toFixed(4); });
     const n = T.duelo.gana + T.duelo.pierde; T.duelo.n = n; T.duelo.z = n ? +((T.duelo.gana - n / 2) / Math.sqrt(n / 4)).toFixed(2) : 0;
   }));
   return out;
@@ -846,7 +850,7 @@ function registrar(reg, dep, partidos, extraDe, ahora) {
     try { mx = mercadosExtra(dep, p, mo, ex.espn); } catch (e) { }
     try { jg = J.calcular(dep, p, comp, lineasModelo(dep, mo, ex.espn), mo && mo._dist, mo && mo._dist ? mo._dist.rho : null); } catch (e) { jg = null; }
     if (!it) it = reg.items[id] = { id: id, dep: dep, ruta: p.ruta, ext: p.ext, ts: p.ts, local: p.local, visita: p.visita, p: {}, t: {} };
-    it.ts = p.ts; it.local = p.local; it.visita = p.visita;
+    it.ts = p.ts; it.local = p.local; it.visita = p.visita; delete it.tit;   // si se movió de fecha, el titular se sella con la nueva
     Object.keys(comp).forEach(k => { it.p[k] = comp[k]; it.t[k] = ahora; });
     if (comp.mercado && !it.m0) it.m0 = comp.mercado;   // el mercado la primera vez que se vio: si se mueve fuerte antes del juego, hubo noticia (lo usa la autopsia)
     if (mx && Object.keys(mx).length) { it.mk = mx; it.mk.t = ahora; }
@@ -954,12 +958,26 @@ function ascensos(reg, tabla, estado, ahora) {
   });
   return hechos;
 }
+/* RÉCORD SELLADO: cada juego se queda para siempre con el titular que había cuando empezó (it.tit). Así, si sube otro titular, el récord viejo
+   no se vuelve a escribir con el nuevo. El titular de una fecha sale de la lista de cambios: el que salió en el primer cambio posterior. */
+function titularEn(dep, ts, estado, hoy) {
+  const desp = (estado.cambios || []).filter(c => c.dep === dep && Date.parse(c.fecha) > ts).sort((a, b) => Date.parse(a.fecha) - Date.parse(b.fecha));
+  return desp.length ? desp[0].sale : hoy;
+}
+function sellarTitular(reg, tabla, estado, ahora) {
+  let n = 0;
+  Object.values(reg.items).forEach(it => {
+    if (it.tit || it.ts > ahora || !tabla[it.dep]) return;
+    it.tit = titularEn(it.dep, it.ts, estado, tabla[it.dep].titular); n++;
+  });
+  return n;
+}
 function mapa(reg, tabla) {
   Object.keys(tabla).forEach(dep => {
     const tit = tabla[dep].titular, z = {};
     Object.values(reg.items).forEach(it => {
       if (it.dep !== dep || !it.res || it.res === 'X' || !it.p[tit]) return;
-      const pk = pickDe(it.p[tit]), k = zonaDe(pk), c = z[k] || (z[k] = { juegos: 0, aciertos: 0, dice: 0 });
+      const pk = pickDe(it.p[tit]), k = zonaDe(pk, dep), c = z[k] || (z[k] = { juegos: 0, aciertos: 0, dice: 0 });
       c.juegos++; if (pk.lado === it.res) c.aciertos++; c.dice += pk.p;
     });
     Object.values(z).forEach(c => { c.pct = +(100 * c.aciertos / c.juegos).toFixed(1); c.dice = +(100 * c.dice / c.juegos).toFixed(1); c.suficiente = c.juegos >= REGLAS.CONF_MIN; });
@@ -969,7 +987,7 @@ function mapa(reg, tabla) {
 function proximos(reg, tabla, ahora) {
   return Object.values(reg.items).filter(it => !it.res && it.ts > ahora && it.ts < ahora + 7 * D && tabla[it.dep]).sort((a, b) => a.ts - b.ts).map(it => {
     const T = tabla[it.dep], tit = it.p[T.titular] ? T.titular : (it.p.consenso ? 'consenso' : Object.keys(it.p)[0]);
-    const pk = pickDe(it.p[tit]), zona = zonaDe(pk), c = tit === T.titular ? ((T.confianza || {})[zona] || null) : null;
+    const pk = pickDe(it.p[tit]), zona = zonaDe(pk, it.dep), c = tit === T.titular ? ((T.confianza || {})[zona] || null) : null;
     const ps = {}; Object.keys(it.p).forEach(k => { ps[k] = it.p[k]; });
     const o = { dep: it.dep, ruta: it.ruta, ext: it.ext, ts: it.ts, local: it.local, visita: it.visita, tit: tit, pick: pk.lado, p: r3(pk.p), zona: zona,
       zn: c ? c.juegos : 0, zw: c ? c.aciertos : 0, ps: ps };
@@ -978,7 +996,7 @@ function proximos(reg, tabla, ahora) {
   });
 }
 
-module.exports = { mismosJuegos, marcador90, corregir90, DEPS, REGLAS, NOMBRES, arr, pickDe, zonaDe, mismo, consenso, partidosDe, resultadoDe, competidores, registrar, calificar,
+module.exports = { titularEn, sellarTitular, mismosJuegos, marcador90, corregir90, DEPS, REGLAS, NOMBRES, arr, pickDe, zonaDe, mismo, consenso, partidosDe, resultadoDe, competidores, registrar, calificar,
   pendientes, resumen, duelos, ascensos, mapa, proximos, prediccionPolymarket, modelosUS, modeloTenis, ymdUTC,
   ARCHIVO, mesesDesde, finalesDe, ajustarMezcla, mezclar, MEZCLA_MIN, rasgosViaje, mco, calendarioFut, descansoDe, medirDescanso, epaDeCSV, modeloEPA, pasa, ponerFabrica: f => { FAB = f; }, ponerLesiones: l => { LES_NBA = l; }, ajusteBajas, mercadosExtra, lineasModelo, resultadoMercado, resumenMercados, modeloNBA, motorFutbol, modeloFutbol, nfeloMapa, clubeloLista, clubeloWeb, clubeloPara, taElo, taBuscar, probTA, mismoClub };
 if (require.main !== module) return;
@@ -1146,6 +1164,7 @@ async function predictorESPN(core, ext) {
   const nCal = calificar(reg, porRuta, ahora);
   const tabla = resumen(reg, estado, ahora);
   const hechos = ascensos(reg, tabla, estado, ahora);
+  const nSel = sellarTitular(reg, tabla, estado, ahora); if (nSel) log.push('récord: ' + nSel + ' juegos sellados con el titular de ese momento');
   mapa(reg, tabla);
   const salida = { v: 1, generado: new Date(ahora).toISOString(), reglas: REGLAS, nombres: NOMBRES, titular: estado.titular, cambios: estado.cambios, pesos: pesos, mediciones: mediciones,
     fabrica: FAB ? { generado: FAB.generado, regla: FAB.regla, deportes: Object.fromEntries(Object.keys(FAB.deportes || {}).map(k => { const x = FAB.deportes[k]; return [k, { probadas: x.probadas, pasaron: x.pasaron, zExigido: x.zExigido, mejor: x.mejor ? { cambios: x.mejor.cambios, z: x.mejor.z } : null, casi: x.top5 && x.top5[0] ? { cambios: x.top5[0].cambios, z: x.top5[0].z } : null }]; })) } : null,
@@ -1178,7 +1197,7 @@ async function predictorESPN(core, ext) {
   const cal = Object.values(reg.items).filter(it => it.res && it.res !== 'X' && tabla[it.dep]).sort((a, b) => b.ts - a.ts);
   const rec = { v: 1, generado: salida.generado, nombres: NOMBRES, historial: 'https://github.com/osvaldoalvarez0113-source/ODDX/commits/liga', deportes: {}, juegos: [] };
   cal.forEach(it => {
-    const tit = it.p[tabla[it.dep].titular] ? tabla[it.dep].titular : null; if (!tit) return;
+    const tit = it.tit && it.p[it.tit] ? it.tit : null; if (!tit) return;   // el titular de ese día (sellarTitular), no el de hoy
     const pk = pickDe(it.p[tit]), ok = pk.lado === it.res, D2 = rec.deportes[it.dep] || (rec.deportes[it.dep] = { nombre: DEPS[it.dep].nombre, juegos: 0, aciertos: 0 });
     D2.juegos++; if (ok) D2.aciertos++;
     if (rec.juegos.length < 600) rec.juegos.push({ dep: it.dep, ts: it.ts, local: it.local, visita: it.visita, tit: tit, pick: pk.lado, p: r3(pk.p), res: it.res, gl: it.gl, gv: it.gv, guardado: it.t && it.t[tit] });
