@@ -125,7 +125,7 @@ function razones(x){
   const u=T.e.ult, n=u.length, g=u.filter(z=>z.gf>z.gc).length, p=u.filter(z=>z.gf<z.gc).length;
   if(n>=4){ if(g>=n-1) pon(yo,T.c+' ganó '+g+' de sus últimos '+n); else if(fut&&p===0&&g>=3) pon(yo,T.c+' no ha perdido en sus últimos '+n); else if(p>=3) pon(el,T.c+' perdió '+p+' de sus últimos '+n); }
   if(fut&&n>=4&&R.e.ult.length>=4){ const m=media(u,'gf'), r=media(R.e.ult,'gc'); if(m>=2&&r>=1.4) pon(yo,T.c+' mete '+f1(m)+' por partido y '+R.c+' recibe '+f1(r)); else if(m<=0.8) pon(el,T.c+' casi no mete: '+f1(m)+' por partido'); }
-  if(T.falta){ const go=T.falta.filter(z=>z.g>=2), k=T.falta.length; if(go.length) pon(el,'a '+T.c+(go.length>1?' le faltan ':' le falta ')+y2(go.slice(0,2).map(z=>z.n+' ('+z.g+' goles en los últimos '+z.de+')'))); else if(k>=4) pon(el,T.c+' sale sin '+k+' de sus titulares fijos'); }
+  if(T.falta){ const go=T.falta.filter(z=>z.g>=2), k=T.falta.length; if(go.length) pon(el,(go[0].q&&go[0].q!=='ultimo'?T.c+' no arranca con ':'a '+T.c+(go.length>1?' le faltan ':' le falta '))+y2(go.slice(0,2).map(z=>z.n+' ('+z.g+' goles en los últimos '+z.de+')'))); else if(k>=4) pon(el,T.c+' sale sin '+k+' de sus titulares fijos'); }
   if(T.sin&&T.sin.length) pon(el,'a '+T.c+(T.sin.length>1?' le faltan ':' le falta ')+y2(T.sin.slice(0,3).map(z=>z.n)));
   if(!fut&&x.dep!=='nfl'&&n&&R.e.ult.length){ const a=(x.ts-u[0].ts)/36e5, b=(x.ts-R.e.ult[0].ts)/36e5; if(a>0&&a<30&&b>=40) pon(el,T.c+' jugó ayer y '+R.c+' descansó'); }
  });
@@ -148,7 +148,7 @@ function ausentes(j,id,dep,val){
 const LADO={L:'l',LX:'l',Ldnb:'l',V:'v',XV:'v',Vdnb:'v',o15:'+',o25:'+',o35:'+',bt:'+',u25:'-',u35:'-',nbt:'-'}, CONTRA={l:'v',v:'l','+':'-','-':'+'};
 /* js = [{n, a: lado, p, c: centavos que cuesta, pierde}]. Va si sale 55% o más, cuesta 75¢ o menos, no más de 3¢ por encima de su % y tiene 2 razones o más, y más que las que hay en contra */
 function decide(js,rz){
- const l=js.map(j=>{ const f=rz.filter(r=>r.a===j.a), k=rz.filter(r=>r.a===CONTRA[j.a]), d=j.c-100*j.p; return Object.assign({},j,{f:f,k:k,d:d,no:j.p<0.55?'sale '+Math.round(100*j.p)+'%, falla mucho':j.c>75?'paga muy poco ('+Math.round(j.c)+'¢ para ganar '+(100-Math.round(j.c))+')':d>3.05?'está cara: cuesta '+Math.round(d)+'¢ más que su %':f.length<2?(f.length?'solo tiene una razón: '+f[0].t:'no tiene razones, solo la cuota'):k.length>=f.length?'hay tantas razones en contra como a favor':''}); });
+ const l=js.map(j=>{ const f=rz.filter(r=>r.a===j.a), k=rz.filter(r=>r.a===CONTRA[j.a]), d=j.c-100*j.p; return Object.assign({},j,{f:f,k:k,d:d,no:j.p<0.55?'sale '+Math.round(100*j.p)+'%, falla '+(j.p<0.5?'más de la mitad':'casi la mitad'):j.c>75?'paga muy poco ('+Math.round(j.c)+'¢ para ganar '+(100-Math.round(j.c))+')':d>3.05?'está cara: cuesta '+Math.round(d)+'¢ más que su %':f.length<2?(f.length?'solo tiene una razón: '+f[0].t:'no tiene razones, solo la cuota'):k.length>=f.length?'hay tantas razones en contra como a favor':''}); });
  const si=l.filter(j=>!j.no).sort((a,b)=>(b.f.length-b.k.length)-(a.f.length-a.k.length)||b.p-a.p); return {va:si[0]||null,otras:l.filter(j=>j!==si[0]).sort((a,b)=>(a.no?1:0)-(b.no?1:0)||b.p-a.p)};
 }
 /* dos lados (ganador, total, hándicap): [{n, a: [nombre, cuota, paga], b: [...]}] en decimal y lo que paga como texto */
