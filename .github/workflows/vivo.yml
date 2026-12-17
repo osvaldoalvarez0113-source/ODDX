@@ -10,6 +10,10 @@ on:
         description: "grabar o probar"
         required: false
         default: "grabar"
+      partido:
+        description: "con «probar»: un equipo, para ver el valor de todas sus jugadas"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -29,7 +33,10 @@ jobs:
           node-version: "22"
       - name: Probar (no guarda nada)
         if: ${{ inputs.modo == 'probar' }}
+        env:
+          PARTIDO: ${{ inputs.partido }}
         run: |
+          if [ -n "$PARTIDO" ]; then node scripts/valor_partido.js; exit 0; fi
           node scripts/vivo.js probar
           node scripts/probar_tiempo.js
           node scripts/probar_calculadora.js
