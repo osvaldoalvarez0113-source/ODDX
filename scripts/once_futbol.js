@@ -33,17 +33,17 @@ function enClub(x, plantel) {
 /* once = [{n: nombre, num: camiseta}] → {club, n, valor (millones), faltan} o null. El club sale por votos de los propios titulares */
 function valorOnce(once, L) {
   if (!L || !Array.isArray(once) || once.length !== 11) return null;
-  const J = L._j || (L._j = L.j.map(r => ({ k: norm(r[0]), club: r[1], v: r[2], num: r[3] }))), votos = {};
+  const J = L._j || (L._j = L.j.map(r => ({ n: r[0], k: norm(r[0]), club: r[1], v: r[2], num: r[3] }))), votos = {};
   once.forEach(x => { const k = norm(x.n), c = J.filter(j => j.k === k); if (c.length === 1) votos[c[0].club] = (votos[c[0].club] || 0) + 1; });
   const o = Object.entries(votos).sort((a, b) => b[1] - a[1]); if (!o.length || o[0][1] < 4 || (o[1] && o[0][1] < 2 * o[1][1])) return null;
-  const club = +o[0][0], plantel = J.filter(j => j.club === club), usados = new Set(), faltan = []; let s = 0, n = 0;
+  const club = +o[0][0], plantel = J.filter(j => j.club === club), usados = new Set(), faltan = [], parecidos = []; let s = 0, n = 0;
   once.forEach(x => {
     let j = enClub(x, plantel.filter(q => !usados.has(q)));
     if (!j) { const k = norm(x.n), c = J.filter(q => q.k === k && !usados.has(q)); if (c.length === 1 && k.indexOf(' ') > 0) j = c[0]; }   // cambió de club después de la lista
-    if (j) usados.add(j);
+    if (j) { usados.add(j); if (j.k !== norm(x.n)) parecidos.push(x.n + ' = ' + j.n); else if (j.club !== club) parecidos.push(x.n + ' (otro club)'); }
     if (j && j.v > 0) { s += j.v; n++; } else faltan.push(x.n);
   });
-  return { club, n, valor: n ? s / n * 11 : 0, faltan };
+  return { club, n, valor: s, faltan, parecidos };   // el que no está (casi siempre un juvenil) suma 0, igual que en la medición
 }
 /* p = [local, visita, empate] del Modelo OVA; vL y vV = valorOnce de cada lado. Devuelve en el mismo orden */
 function conOnce(p, vL, vV) {
@@ -63,16 +63,17 @@ module.exports = { W, MIN, norm, enClub, valorOnce, conOnce, oncesDe, cargar };
 
 if (require.main === module && process.argv[2] === 'probar') (async () => {
   const V = cargar(), E = 'https://site.api.espn.com/apis/site/v2/sports/soccer/', get = async u => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u); if (r.ok) return await r.json(); } catch (e) { } await new Promise(z => setTimeout(z, 900)); } return null; };
-  const f = t => new Date(t).toISOString().slice(0, 10).replace(/-/g, ''); let tot = 0, rec = 0, lados = 0, sirven = 0, part = 0, ok = 0;
+  const f = t => new Date(t).toISOString().slice(0, 10).replace(/-/g, ''); let tot = 0, rec = 0, lados = 0, par = new Set(), sirven = 0, part = 0, ok = 0;
   for (const l of Object.keys(V.ligas)) {
     const vistos = {}; for (let d = 0; d < 14; d++) { const j = await get(E + l + '/scoreboard?dates=' + f(Date.now() - d * 864e5)); ((j && j.events) || []).forEach(e => { const t = e.status || (e.competitions && e.competitions[0].status); if (t && t.type && t.type.completed) vistos[e.id] = e; }); }   // día por día: ESPN no siempre respeta un rango
     const ev = Object.values(vistos);
     for (const e of ev) {
       const o = oncesDe(await get(E + l + '/summary?event=' + e.id)); part++; if (!o) { console.log(l, e.name, 'sin alineación'); continue; }
       const v = o.map(x => valorOnce(x, V.ligas[l]));
-      v.forEach((x, i) => { lados++; tot += 11; if (x) { rec += x.n; if (x.n >= MIN) sirven++; } if (!x || x.faltan.length) console.log(' ', l, e.name, i ? 'visita' : 'local', x ? V.ligas[l].clubes[x.club] + ' faltan: ' + x.faltan.join(', ') : 'CLUB NO ENCONTRADO: ' + o[i].map(q => q.n).join(', ')); });
+      v.forEach((x, i) => { lados++; tot += 11; if (x) { rec += x.n; if (x.n >= MIN) sirven++; x.parecidos.forEach(z => par.add(z)); } if (!x || x.faltan.length) console.log(' ', l, e.name, i ? 'visita' : 'local', x ? V.ligas[l].clubes[x.club] + ' faltan: ' + x.faltan.join(', ') : 'CLUB NO ENCONTRADO: ' + o[i].map(q => q.n).join(', ')); });
       if (conOnce([0.4, 0.3, 0.3], v[0], v[1])) { ok++; console.log(l, e.name, '|', V.ligas[l].clubes[v[0].club], v[0].valor.toFixed(0) + 'M', '-', V.ligas[l].clubes[v[1].club], v[1].valor.toFixed(0) + 'M'); }
     }
   }
+  console.log('PARECIDOS: ' + [...par].join(' · '));
   console.log(`PRUEBA: ${part} partidos, con pronóstico ${ok}; titulares reconocidos ${rec} de ${tot} (${(100 * rec / tot).toFixed(1)}%); equipos que sirven ${sirven} de ${lados}`);
 })();

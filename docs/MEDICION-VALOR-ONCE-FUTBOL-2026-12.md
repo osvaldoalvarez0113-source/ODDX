@@ -36,7 +36,12 @@ el modelo acertaba 226 y con el valor acierta 270.
 
 No cambia el % de la app: con precio manda el mercado. B pasa la regla, así que es candidato a **competidor de la liga de modelos** («OVA + once»).
 Para eso hace falta: valores al día (hay un corte de noviembre de 2026 de las 5 ligas, `minmaxxxer/transfermarkt-player-market-values-2026-11`, CC-BY 4.0)
-y cruzar los nombres de la alineación de ESPN con esa lista. Ojo con los nombres: en tenis, los mal cruzados empeoraban el modelo.
+y cruzar los nombres de la alineación de ESPN con esa lista.
+
+**Entró a la liga el 17-dic-2026** (aprobado por Osvaldo): `scripts/once_futbol.js`, fila «Modelo OVA + once». Pesos con las 6 temporadas: 0.62·ln(p),
+local +0.15, valor 0.238. Prueba del cruce con 97 partidos reales de ESPN (3 al 17 de diciembre): reconoce a 2,122 de 2,134 titulares (99.4%) y sirve en los
+97; los que faltan son juveniles que no están en la lista. No entra a la mezcla, al consenso ni puede ser titular, porque solo existe la última hora.
+Con 200 partidos se puede empezar a mirar; para distinguir una mejora de 0.4 puntos hacen falta miles, así que lo que más dice es el Brier.
 
 ## Lo que podría estar mal
 

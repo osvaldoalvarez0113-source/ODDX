@@ -248,6 +248,11 @@
       });
       h += '</table>';
       if (T.iguales) h += '<div style="font-size:11.5px;color:var(--mut2);margin:4px 2px">Compara por «Mismos juegos»: los ' + T.iguales + ' donde todos pronosticaron. ' + (parejo ? 'La tabla va en ese orden.' : 'Con ' + min + ' la tabla se ordena por ahí.') + ' El Brier también es de esos juegos (más bajo es mejor).</div>';
+      (T.contra || []).forEach(function (c) {
+        h += '<div class="caja" style="padding:10px 12px;margin:8px 0;font-size:13px;line-height:1.5"><b>' + esc(nombreDe(d, c.k)) + '</b> contra <b>' + esc(nombreDe(d, c.base)) + '</b>, en los mismos ' + c.n + (c.n === 1 ? ' partido' : ' partidos') + ': acertó ' + c.a + ' y ' + c.t +
+          '. Escogieron distinto en ' + (c.gana + c.pierde) + ' que ganó uno de los dos: ' + c.gana + ' a ' + c.pierde + '. Brier ' + c.brier.toFixed(3) + ' contra ' + c.brierBase.toFixed(3) + ' (más bajo es mejor).' +
+          (c.n < 200 ? '<br><span style="color:var(--mut2)">Con menos de 200 partidos todavía no dice nada: lo medido es una mejora chiquita.</span>' : '') + '</div>';
+      });
       var du = T.duelos || {}, dk = Object.keys(du).filter(function (m) { return du[m].n > 0; });
       if (dk.length) {
         h += '<div style="font-size:12px;color:var(--mut2);margin:10px 2px 4px">Duelos contra el titular (solo juegos donde escogieron distinto)</div><table class="tab"><tr><th>Suplente</th><th>Ganó</th><th>Perdió</th><th>z</th><th></th></tr>';

@@ -2357,6 +2357,23 @@ sec('Veredicto compacto (sin repetir)');
 }
 /* ---------------- Liga de modelos (scripts/liga.js + liga.js) ---------------- */
 sec('Liga de modelos');
+{ const O=require(D+'scripts/once_futbol.js'), VF=require(D+'scripts/valores_futbol.js'), LG=require(D+'scripts/liga.js'), VJ=JSON.parse(fs.readFileSync(D+'valores-futbol.json','utf8'));
+ const L={j:[]}; for(let i=0;i<11;i++){L.j.push(['Jugador '+'abcdefghijk'[i]+'uno',1,50,i+1]);L.j.push(['Rival '+'abcdefghijk'[i]+'dos',2,10,i+1]);}
+ const A=L.j.filter(r=>r[1]===1).map(r=>({n:r[0],num:r[3]})), B=L.j.filter(r=>r[1]===2).map(r=>({n:r[0],num:r[3]})), vA=O.valorOnce(A,L), vB=O.valorOnce(B,L), p=[.4,.3,.3], r=O.conOnce(p,vA,vB), q=O.conOnce(p,vB,vA);
+ ok('once: suma lo que valen los 11 y encuentra el club por los propios titulares',vA.club===1&&vA.n===11&&vA.valor===550&&vB.club===2&&vB.valor===110);
+ ok('once: el equipo que vale más sube, el otro baja y todo suma 1',r[0]>q[0]&&r[1]<q[1]&&Math.abs(r[0]+r[1]+r[2]-1)<1e-9);
+ ok('once: da lo mismo que la medición en Python',(()=>{const z=O.conOnce([0.33474724,0.41032827,0.25492449],{n:11,club:1,valor:Math.exp(-0.8640092253641141)},{n:11,club:2,valor:1});return Math.abs(z[0]-0.29588715)<1e-4&&Math.abs(z[1]-0.43583622)<1e-4;})());
+ ok('once: con menos de 9 titulares reconocidos, el mismo club o sin alineación no hay pronóstico',O.conOnce(p,Object.assign({},vA,{n:8}),vB)===null&&O.conOnce(p,vA,vA)===null&&O.conOnce(p,null,vB)===null&&O.oncesDe({rosters:[]})===null);
+ const pl=[['Martin Ødegaard',8],['Gabriel Magalhães',6],['João Pedro',9],['Pedro Neto',7]].map(x=>({k:O.norm(x[0]),num:x[1]}));
+ ok('once: nombres con letras raras, apodos y camiseta; si hay dos posibles, ninguno',O.enClub({n:'Martin Odegaard',num:0},pl)===pl[0]&&O.enClub({n:'Gabriel',num:6},pl)===pl[1]&&O.enClub({n:'Pedro',num:0},pl)===null);
+ ok('valores-futbol.json: 5 ligas completas, con fuente, licencia y fecha para apagarse',Object.keys(VJ.ligas).length===5&&/Hugging Face/.test(VJ._)&&/CC BY 4\.0/.test(VJ._)&&Date.parse(VJ.hasta)>0&&O.cargar(Date.parse('2027-07-02'))===null&&Object.values(VJ.ligas).every(l=>l.j.length>400));
+ ok('valores: una lista incompleta no pisa la buena',(()=>{try{VF.armar('name,league,club,club_id,market_value_eur,shirt_number\nA,LaLiga,X,1,5,1\n');return false;}catch(e){return /incompleta/.test(e.message);}})());
+ const P={ext:'9',ruta:'soccer/eng.1',local:'A',visita:'B',ts:1,mercado:[.5,.25,.25]}, mo=()=>({modelo:[.4,.3,.3]}), c1=LG.competidores('futbol',P,{modelo:mo,once:{'9':[vA,vB]},pesos:{mercado:.6,modelo:.4}}), c0=LG.competidores('futbol',P,{modelo:mo,once:{},pesos:{mercado:.6,modelo:.4}});
+ ok('liga: «OVA + once» compite sin cambiar el modelo, el consenso ni la mezcla',!!c1['modelo-once']&&!c0['modelo-once']&&['modelo','mercado','consenso','mezcla'].every(k=>JSON.stringify(c1[k])===JSON.stringify(c0[k])));
+ const it=(i,res,a,b)=>({id:'futbol|'+i,dep:'futbol',ts:i,res,p:{mercado:b,modelo:b,'modelo-once':a}}), rg={items:{}}; for(let i=0;i<40;i++)rg.items[i]=it(i,'L',[.6,.2,.2],[.2,.6,.2]);
+ const tb={futbol:{titular:'mercado'}}, cb=LG.contraBase(rg,'futbol','modelo-once','modelo'); LG.ascensos(rg,tb,{},1e12);
+ ok('liga: compara «OVA + once» con el modelo en los mismos partidos y no lo asciende a titular',cb.n===40&&cb.a===40&&cb.t===0&&cb.gana===40&&cb.brier<cb.brierBase&&tb.futbol.titular==='mercado');
+ ok('liga: los pesos de la mezcla no cuentan a «OVA + once»',(()=>{const w=LG.ajustarMezcla(Array.from({length:160},(_,i)=>({res:'L',p:{mercado:[.5,.3,.2],modelo:[.4,.3,.3],'modelo-once':[.9,.05,.05]}})));return w&&!('modelo-once' in w);})()); }
 {
  const LG=require(D+'scripts/liga.js'), LC=require(D+'liga.js'), H=3600e3, t0=Date.parse('2026-11-21T12:00:00Z');
  const ev=(id,ts,hn,an,hid,aid,o)=>({id,date:new Date(ts).toISOString(),competitions:[{id,date:new Date(ts).toISOString(),status:{type:{state:o.state||'pre',completed:!!o.fin,name:o.name||'STATUS_SCHEDULED'}},
