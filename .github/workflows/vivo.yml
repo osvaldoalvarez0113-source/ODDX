@@ -32,6 +32,7 @@ jobs:
         run: |
           node scripts/vivo.js probar
           node scripts/probar_tiempo.js
+          node scripts/probar_calculadora.js
       - name: Traer la rama vivo (o crearla la primera vez)
         if: ${{ inputs.modo != 'probar' }}
         run: |

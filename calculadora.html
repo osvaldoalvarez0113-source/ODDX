@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es" data-app="calculadora"><head>
+<style>html{background:#c8102e}</style>
+<script src="acceso.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calculadora de valor</title>
+<meta name="theme-color" content="#c8102e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Valor">
+<link rel="manifest" href="calculadora.json">
+<link rel="apple-touch-icon" href="calculadora-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdfb,#1b0c0f);--ink:light-dark(#241316,#fbeeee);--red:light-dark(#c8102e,#ff6b7d);--field:light-dark(#c8102e,#7d0c20);--soft:light-dark(#fde7e8,#33161b);--mut:light-dark(#74565a,#c9a5aa);--pen:light-dark(#1a3fc4,#9db4ff);--line:light-dark(#efb9bf,#5a2931);--ok:light-dark(#0b6b3a,#7fdca6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,8vw,50px)}h2{font-size:clamp(28px,6vw,38px)}h3{font-size:22px}p{margin:8px 0;max-width:68ch}
+.band{padding:clamp(24px,4vw,48px) max(16px,5vw)}#top{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}#foot{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 32px)}.in{max-width:1080px;margin:auto}.mut{color:var(--mut)}.small{font-size:14px}
+button,input,select{font:600 16px Barlow,system-ui,sans-serif;min-height:44px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+input,select{color:var(--pen);width:100%}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--bg)}
+label{display:block;font-size:14px;font-weight:600}label input,label select{margin-top:4px}.row{display:flex;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{background:var(--field);color:#fff}#top .in>p{margin:6px 0 18px;color:#ffe3e5}
+#slip{background:var(--bg);color:var(--ink);border-radius:10px;padding:16px}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}.scroll button{flex:none}#deps button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#juegos{display:grid;gap:6px;max-height:262px;overflow-y:auto;-webkit-overflow-scrolling:touch}#juegos button{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 10px;text-align:left;padding:8px 12px;min-height:56px;align-items:center;border:0}#juegos button span{grid-row:1/3;color:var(--red);font-size:15px}#juegos small{color:var(--mut);font-size:13px;font-weight:500}#juegos b{line-height:1.2}#juegos button[aria-current]{box-shadow:inset 0 0 0 3px var(--pen)}#juegos p{margin:8px 0;color:#fff}
+.pie{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 14px}.pie p{margin:0!important;color:#fff!important;font-size:15px}.pie button{flex:none}
+.dos #mano>:not(:first-child),.dos #pasos,.dos #t,.dos #ajuste{display:none}.dos #slip{display:block}
+.chk{display:grid;gap:6px;margin:14px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.35}.chk li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}.chk svg{width:22px;height:22px}
+.three,.two{display:grid;gap:10px;margin-top:12px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.res{margin-top:16px;border-top:2px dashed var(--line);padding-top:14px}
+.box{border:2px solid var(--red);border-radius:6px;text-align:center;padding:8px 4px}.box .big{font-size:34px;color:var(--red)}.box span{display:block;font-size:13px;overflow-wrap:anywhere}
+@media(min-width:820px){#slip{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:24px}.res{margin:0;border:0;border-left:2px dashed var(--line);padding:0 0 0 28px}}
+</style>
+<section id="top" class="band"><div class="in">
+<h1>Calculadora de valor</h1>
+<p>Toca un partido y se llena sola, o pon las cuotas a mano en los campos azules.</p>
+<div id="deps" class="scroll"></div>
+<div id="juegos"></div>
+<div class="pie"><p id="st" aria-live="polite"></p><button type="button" id="upd">Actualizar</button></div>
+<div id="slip">
+<div id="mano">
+ <div class="row" role="group" aria-label="Tipo de cuota"><button type="button" id="f-us">Americana</button><button type="button" id="f-dec">Decimal</button><button type="button" id="f-cent">Centavos</button></div>
+ <div class="two"><label>Local<input id="nl" maxlength="22" autocomplete="off"></label><label>Visita<input id="nv" maxlength="22" autocomplete="off"></label></div>
+ <div class="three"><label>1 · Gana local<input id="o1" inputmode="text" autocomplete="off"></label><label>X · Empate<input id="ox" autocomplete="off"></label><label>2 · Gana visita<input id="o2" autocomplete="off"></label></div>
+ <div class="three"><label>Línea de goles<select id="ln"><option>1.5</option><option selected>2.5</option><option>3.5</option><option>4.5</option></select></label><label>Más de<input id="oo" autocomplete="off"></label><label>Menos de<input id="ou" autocomplete="off"></label></div>
+ <div class="row" style="margin-top:14px"><button type="button" id="demo">Cargar ejemplo</button><button type="button" id="clear">Partido nuevo</button></div>
+ <p class="small mut" id="src"></p>
+</div>
+<div class="res" id="res" aria-live="polite"></div>
+</div></div></section>
+
+<style>
+.step{display:grid;gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}.step:first-of-type{border:0}
+.calc{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-variant-numeric:tabular-nums}.calc div{background:var(--soft);border-radius:6px;padding:8px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}.calc b{color:var(--red)}
+@media(min-width:820px){.step{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}}
+#grid{display:grid;grid-template-columns:26px repeat(6,minmax(0,1fr));gap:3px;font-variant-numeric:tabular-nums}
+#grid div{aspect-ratio:1.25;display:grid;place-items:center;border-radius:4px;font-size:clamp(13px,3.4vw,16px);font-weight:600}#grid .h{aspect-ratio:auto;min-height:26px;color:var(--mut);font-size:14px}
+#grid .on{outline:3px solid var(--pen);outline-offset:-3px}#grid .off{font-weight:500}
+</style>
+<section class="band" id="pasos"><div class="in">
+<h2>De dónde sale cada porcentaje</h2>
+<div class="step"><div><h3>1. La cuota ya es un porcentaje</h3><p>Con menos: cuota ÷ (cuota + 100). Con más: 100 ÷ (cuota + 100). En decimal: 1 ÷ cuota.</p></div><div class="calc" id="s1"></div></div>
+<div class="step"><div><h3>2. Quita el recorte de la casa</h3><p>Los tres suman más de 100%. Lo que sobra es la ganancia de la casa. Divide cada uno entre la suma.</p></div><div class="calc" id="s2"></div></div>
+<div class="step"><div><h3>3. Busca los goles que esperan esas cuotas</h3><p>Hay un solo par de goles, uno por equipo, que da esos mismos porcentajes. La calculadora lo busca probando.</p><p id="s3t"></p></div><div class="calc" id="s3"></div></div>
+<div class="step"><div><h3>4. Con los goles sale cada marcador</h3><p>Cada cuadro es la probabilidad de ese marcador, en %. Para saber una jugada, <b>suma los cuadros que la ganan</b>.</p><label>Mira una jugada<select id="see"></select></label><p id="sum"></p></div><div><div id="grid"></div><p class="small mut" id="axis"></p></div></div>
+</div></section>
+
+<style>
+#t{background:var(--soft)}#t .calc div{background:var(--bg)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th{font-size:13px;text-align:right;color:var(--mut);padding:6px 4px;vertical-align:bottom}td{text-align:right;padding:6px 4px;border-top:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600;line-height:1.25}td input{width:84px;text-align:right;padding:0 8px;min-height:44px}td .v{display:block;font-size:13px;font-weight:600}.ok{color:var(--ok)}.no{color:var(--mut)}.g td{border:0;padding-top:20px;font:700 22px "Barlow Condensed",sans-serif;color:var(--red)}tr.hit td{background:color-mix(in srgb,var(--ok) 14%,transparent)}
+</style>
+<section id="t" class="band"><div class="in">
+<h2>Todas las jugadas</h2>
+<p>Escribe en azul lo que te pagan. <b>Valor = % × lo que paga.</b> Pide 1.05 o más, porque ningún % es exacto.</p>
+<div id="best"></div>
+<table><thead><tr><th>Jugada</th><th>Sale</th><th>Cuota justa</th><th>Pide al menos</th><th>Te pagan</th></tr></thead><tbody id="rows"></tbody></table>
+</div></section>
+
+<style>
+.hits{display:grid;gap:8px;margin-top:16px}.hits div{display:grid;grid-template-columns:78px minmax(0,1fr) 92px;gap:10px;align-items:center;font-variant-numeric:tabular-nums}.hits i{display:block;height:30px;border-radius:4px;background:var(--red);color:var(--bg);font:700 15px/30px Barlow,sans-serif;padding-left:8px;white-space:nowrap}.hits span:last-child{text-align:right}
+@media(min-width:820px){#hit{display:grid;grid-template-columns:4fr 6fr;gap:40px}}
+</style>
+<section class="band"><div class="in" id="hit">
+<div><h2>Acertar y tener valor no es lo mismo</h2><p><b>El % dice cuánto acierta. El valor dice si te pagan lo justo.</b> Una jugada de 35% puede tener valor y fallar 2 de cada 3 veces.</p>
+<p>Si quieres acertar seguido, busca las dos cosas: 55% o más, y valor de 1.05 o más.</p>
+<p>El tipo de jugada casi no importa: ganador, goles y combinadas cumplen su % igual. La excepción es «gana por 2 o más»: cuando decía 59%, pasó 54%.</p></div>
+<div><div class="hits"><div class="mut small"><span>Si sale</span><span>Acertó, de cada 100</span><span>Cuota justa</span></div><div><span>75–85%</span><i style="width:81%">81</i><span>−400</span></div><div><span>65–75%</span><i style="width:71%">71</i><span>−235</span></div><div><span>55–65%</span><i style="width:60%">60</i><span>−150</span></div><div><span>45–55%</span><i style="width:50%">50</i><span>+100</span></div><div><span>35–45%</span><i style="width:40%">40</i><span>+150</span></div><div><span>20–35%</span><i style="width:27%">27</i><span>+270</span></div></div><p class="small mut">Contado en 12,911 partidos de cinco ligas, 2018 a 2026.</p></div>
+</div></section>
+
+<style>#news{display:grid;gap:8px}#news div{background:var(--soft);border-radius:6px;padding:10px 12px}#news p{margin:0 0 6px}#news a{color:var(--pen)}#news button{min-height:44px}.adj{display:flex;align-items:center;gap:8px;margin:10px 0}.adj b{flex:1}.adj output{width:56px;text-align:center;font-weight:700}.adj button{width:48px;padding:0;font-size:22px}.pair{display:grid;gap:36px}@media(min-width:820px){.pair{grid-template-columns:1fr 1fr}}</style>
+<section class="band"><div class="in pair">
+<div id="ajuste"><h2>Noticias que el precio no sabe</h2><p>Falta un goleador o rotan el equipo, y la cuota no se ha movido: baja los goles de ese equipo y todo se recalcula. Si la cuota ya se movió, déjalo en 0: la noticia ya está adentro.</p>
+<div class="adj"><b id="al"></b><button type="button" id="l-" aria-label="Bajar goles del local">−</button><output id="lv"></output><button type="button" id="l+" aria-label="Subir goles del local">+</button></div>
+<div class="adj"><b id="av"></b><button type="button" id="v-" aria-label="Bajar goles de la visita">−</button><output id="vv"></output><button type="button" id="v+" aria-label="Subir goles de la visita">+</button></div>
+<p class="small mut">Un titular normal mueve 5% o menos. 15% es mucho.</p><div id="news"></div></div>
+<div><h2>Otro deporte, dos lados</h2><p>NBA, NFL, NHL, MLB o tenis: ganador, total o hándicap. Pon los dos lados de una casa y lo que te paga otra.</p>
+<div class="two"><label>Lado A<input id="a" autocomplete="off"></label><label>Lado B<input id="b" autocomplete="off"></label></div>
+<div class="two"><label>Te pagan por A<input id="pa" autocomplete="off"></label><label>Te pagan por B<input id="pb" autocomplete="off"></label></div>
+<div class="calc" id="two" style="margin-top:12px" aria-live="polite"></div></div>
+</div></section>
+
+<style>#foot{background:var(--field);color:#fff}#foot p{color:#ffe3e5}#foot h2{margin-bottom:8px}</style>
+<section id="foot" class="band"><div class="in"><h2>Cómo decidir</h2>
+<p><b>Los porcentajes salen de las cuotas de una casa.</b> Por eso, si comparas con esa misma casa, el valor casi siempre da menos de 1. El valor aparece cuando otra casa o Kalshi paga más por lo mismo.</p>
+<p><b>Si nada llega a 1.05, no juegues ese partido.</b> Será lo normal en la mayoría.</p>
+<p><b>De dónde lee:</b> la cuota es de DraftKings, por ESPN. Lo que pagan es el precio de compra en Kalshi ahora mismo, con su comisión ya contada. Confirma el precio en tu casa antes de jugar: cambia a cada rato.</p>
+<p>Probado con 12,911 partidos ya jugados de cinco ligas europeas: en promedio, el % de cada jugada quedó de 1 a 2.5 puntos de lo que pasó. «Ambos anotan» salió un poco más de lo que dice (2 puntos). Las del primer tiempo suponen que cae ahí el 45% de los goles. En copas y ligas chicas puede fallar más.</p>
+<p>Esto calcula, no adivina. Juega solo lo que puedas perder.</p></div></section>
+<script src="reloj.js"></script>
+<script src="relojus.js"></script>
+<script src="kalshivivo.js"></script>
+<script src="tiempo.js"></script>
+<script src="calculadora.js"></script>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body></html>
