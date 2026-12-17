@@ -215,33 +215,46 @@
     if (!hay) h += '<div class="vacio" style="padding:12px;font-size:13px">Todavía no hay jugadas calificadas: empezó el 3-dic-2026. Cada juego que termine suma sus 4 a 7 jugadas.</div>';
     return h;
   }
+  /* orden de la tabla: por «mismos juegos» si ya hay `min`; los que no entran al grupo van después, por su % suelto */
+  function ordenar(T, min) {
+    var M = T.modelos || {}, usa = (T.iguales || 0) >= min, v = function (x) { return x == null ? -1 : x; };
+    return Object.keys(M).sort(function (a, b) {
+      var x = M[a], y = M[b], gx = usa && x.ig, gy = usa && y.ig;
+      if (!!gx !== !!gy) return gx ? -1 : 1;
+      if (gx) return gy.pct - gx.pct || gx.brier - gy.brier;
+      return v(y.pct) - v(x.pct) || y.jugados - x.jugados;
+    });
+  }
   function pantallaHtml(d) {
     if (!d) return '<div class="vacio" style="padding:16px">No se pudo leer la liga. Revisa la conexión y vuelve a abrir esta pestaña.</div>';
     var R = d.reglas || {}, h = '';
     h += '<div class="caja" style="padding:14px;margin-bottom:12px;font-size:13.5px;line-height:1.5">' +
       '<b style="font-size:15px">🏆 Liga de modelos</b><br>Antes de cada juego se guarda lo que dice cada competidor; después se califica solo con el resultado de ESPN. ' +
       'El <b>titular</b> (⭐) es el que sale en cada juego. Un suplente le quita el puesto solo si, cuando escogen distinto, le gana claro: ' +
-      (R.ASCENSO_MIN || 20) + '+ duelos y z ≥ ' + (R.ASCENSO_Z || 1.645) + ' (regla fijada el ' + esc(R.fijadas || '') + ', antes de ver datos).' +
+      (R.ASCENSO_MIN || 20) + '+ duelos y z ≥ ' + (R.ASCENSO_Z || 2.5) + ' (regla del ' + esc(R.fijadas || '') + ', para que nadie suba por suerte).' +
       '<div style="color:var(--mut2);font-size:12px;margin-top:6px">Guardados: ' + ((d.totales && d.totales.guardados) || 0) + ' · calificados: ' + ((d.totales && d.totales.calificados) || 0) +
       ' · actualizado ' + esc(String(d.generado || '').slice(0, 16).replace('T', ' ')) + ' UTC</div></div>';
     var deps = ORDEN.filter(function (k) { return d.deportes && d.deportes[k]; });
     if (!deps.length) h += '<div class="vacio" style="padding:16px">Todavía no hay juegos guardados. El robot corre cada 30 minutos.</div>';
     deps.forEach(function (k) {
-      var T = d.deportes[k], mods = Object.keys(T.modelos || {}).sort(function (a, b) { var x = T.modelos[a], y = T.modelos[b]; return (y.pct == null ? -1 : y.pct) - (x.pct == null ? -1 : x.pct) || y.jugados - x.jugados; });
-      h += '<h3 style="margin:18px 2px 8px;font-size:16px">' + esc(T.nombre) + '</h3><table class="tab"><tr><th>Competidor</th><th>Acertó</th><th>%</th><th>Brier</th><th>Por jugar</th></tr>';
+      var T = d.deportes[k], min = R.CONF_MIN || 30, parejo = (T.iguales || 0) >= min, mods = ordenar(T, min);
+      h += '<h3 style="margin:18px 2px 8px;font-size:16px">' + esc(T.nombre) + '</h3><table class="tab"><tr><th>Competidor</th><th>Mismos juegos</th><th>Todos los suyos</th><th>Brier</th><th>Por jugar</th></tr>';
+      var chico = function (t) { return '<div style="font-size:11.5px;color:var(--mut2);font-weight:400">' + t + '</div>'; };
       mods.forEach(function (m) {
-        var M = T.modelos[m];
-        h += '<tr' + (m === T.titular ? ' class="sel"' : '') + '><td>' + (m === T.titular ? '⭐ ' : '') + esc(M.nombre || m) + '</td><td class="n">' + (M.jugados ? M.aciertos + '/' + M.jugados : '—') +
-          '</td><td class="n"><b>' + pct(M.pct) + '</b></td><td class="n">' + (M.brier == null ? '—' : M.brier.toFixed(3)) + '</td><td class="n">' + M.pend + '</td></tr>';
+        var M = T.modelos[m], g = M.ig, p = M.par, br = g ? g.brier : M.brier;
+        h += '<tr' + (m === T.titular ? ' class="sel"' : '') + '><td>' + (m === T.titular ? '⭐ ' : '') + esc(M.nombre || m) +
+          (p ? chico('En sus ' + p.n + ' juegos acertó ' + p.a + '; el titular, ' + p.t) : '') + '</td><td class="n">' + (g ? (parejo ? '<b>' + pct(g.pct) + '</b>' : pct(g.pct)) + chico(g.a + '/' + g.n) : '—') +
+          '</td><td class="n">' + (M.jugados ? (parejo ? pct(M.pct) : '<b>' + pct(M.pct) + '</b>') + chico(M.aciertos + '/' + M.jugados) : '—') + '</td><td class="n"' + (g || br == null ? '' : ' style="color:var(--mut2)"') + '>' + (br == null ? '—' : br.toFixed(3)) + '</td><td class="n">' + M.pend + '</td></tr>';
       });
       h += '</table>';
+      if (T.iguales) h += '<div style="font-size:11.5px;color:var(--mut2);margin:4px 2px">Compara por «Mismos juegos»: los ' + T.iguales + ' donde todos pronosticaron. ' + (parejo ? 'La tabla va en ese orden.' : 'Con ' + min + ' la tabla se ordena por ahí.') + ' El Brier también es de esos juegos (más bajo es mejor).</div>';
       var du = T.duelos || {}, dk = Object.keys(du).filter(function (m) { return du[m].n > 0; });
       if (dk.length) {
         h += '<div style="font-size:12px;color:var(--mut2);margin:10px 2px 4px">Duelos contra el titular (solo juegos donde escogieron distinto)</div><table class="tab"><tr><th>Suplente</th><th>Ganó</th><th>Perdió</th><th>z</th><th></th></tr>';
         dk.sort(function (a, b) { return du[b].z - du[a].z; }).forEach(function (m) {
           var x = du[m], falta = Math.max(0, (R.ASCENSO_MIN || 20) - x.n);
           h += '<tr><td>' + esc(nombreDe(d, m)) + '</td><td class="n">' + x.gana + '</td><td class="n">' + x.pierde + '</td><td class="n">' + x.z.toFixed(2) + '</td><td class="n" style="font-size:11.5px;color:var(--mut2)">' +
-            (falta ? 'faltan ' + falta : (x.z >= (R.ASCENSO_Z || 1.645) ? 'sube' : 'no le gana')) + '</td></tr>';
+            (falta ? 'faltan ' + falta : (x.z >= (R.ASCENSO_Z || 2.5) ? 'sube' : 'no le gana')) + '</td></tr>';
         });
         h += '</table>';
       }
@@ -350,7 +363,7 @@
     cargar(true).then(function (d) { cont.innerHTML = pantallaHtml(d); });
   }
 
-  var API = { probablesHtml: probablesHtml, mover: mover, historiaDe: historiaDe, historiaTabla: historiaTabla, robotPara: robotPara, anotar: anotar, resumenCmp: resumenCmp, buscar: buscar, lectura: lectura, htmlLinea: htmlLinea, pantallaHtml: pantallaHtml, pantalla: pantalla, cargar: cargar, envolver: envolver, mismo: mismo, URL: URL };
+  var API = { ordenar: ordenar, probablesHtml: probablesHtml, mover: mover, historiaDe: historiaDe, historiaTabla: historiaTabla, robotPara: robotPara, anotar: anotar, resumenCmp: resumenCmp, buscar: buscar, lectura: lectura, htmlLinea: htmlLinea, pantallaHtml: pantallaHtml, pantalla: pantalla, cargar: cargar, envolver: envolver, mismo: mismo, URL: URL };
   root.OVALiga = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (!root.document) return;

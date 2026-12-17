@@ -7,7 +7,8 @@
    2) CALIFICA solo con el resultado final de ESPN (3.5 h después del inicio; pospuesto/cancelado o 8 días sin dato = no cuenta).
       Fútbol SIEMPRE a 90 minutos: en copas con prórroga o penales cuentan solo los goles hasta el 90 (sin ese dato, no cuenta).
    3) ASCIENDE: el titular de cada deporte es el que se muestra primero. Un suplente le quita el puesto solo si, en los juegos
-      donde ESCOGEN DISTINTO, le gana claramente (20+ duelos y z ≥ 1.645, ~95%). Regla fijada el 20-nov-2026, antes de ver datos.
+      donde ESCOGEN DISTINTO, le gana claramente (20+ duelos y z ≥ 2.5). Hasta el 16-dic-2026 pedía 1.645, pero como se mira en cada vuelta,
+      un suplente igual de bueno subía por suerte 1 de cada 5 veces en 100 duelos; con 2.5, unas 4 de cada 100 (simulado).
    4) MAPA DE CONFIANZA: con lo calificado del titular, cuánto acierta por zona (franja de 5 puntos del % y si el pick es
       local, visita o empate). Con menos de 30 juegos en la zona se dice que todavía no dice nada.
 
@@ -62,7 +63,7 @@ const J = require('./jugadas.js');                // 📋 Lo más probable: toda
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/';
 const CORE = 'https://sports.core.api.espn.com/v2/sports/';
 const H = 3600e3, D = 864e5;
-const REGLAS = { ASCENSO_MIN: 20, ASCENSO_Z: 1.645, CONF_MIN: 30, HORAS_RES: 3.5, DIAS_MAX: 8, fijadas: '2026-11-20' };
+const REGLAS = { ASCENSO_MIN: 20, ASCENSO_Z: 2.5, CONF_MIN: 30, HORAS_RES: 3.5, DIAS_MAX: 8, fijadas: '2026-12-16' };
 const LAM_M = 0.05;                                 // peso del modelo cuando hay mercado (NHL y NFL, usdeporte.js / nba.html)
 const W_FPI = 0.80;                                 // peso del FPI en la NFL (publico.js)
 const W_BPI = 0.70;                                 // peso del BPI en la NBA (publico.js)
@@ -874,6 +875,29 @@ function calificar(reg, porRuta, ahora) {
 }
 
 /* ---------- tabla, ascensos y mapa ---------- */
+/* MISMOS JUEGOS: cada competidor solo tiene pronóstico en algunos juegos, así que sus % sueltos no se pueden comparar (al que le tocan juegos
+   más fáciles sale arriba). «ig» = cómo le fue en los juegos donde pronosticaron TODOS los del grupo: los que están en la mitad o más de los
+   juegos del que más tiene. El que tiene menos se queda fuera del grupo (si no, encogería la comparación de todos) y lleva «par»: en sus
+   propios juegos, cuánto acertó él y cuánto el titular. Los retirados no entran. */
+const IGUALES_MIN = 0.5, RETIRADOS = { 'modelo-goles': 1 };
+function mismosJuegos(its, mods, tit) {
+  const cal = its.filter(it => it.res && it.res !== 'X'), max = Math.max(0, ...Object.values(mods).map(M => M.jugados));
+  const grupo = Object.keys(mods).filter(k => !RETIRADOS[k] && mods[k].jugados > 0 && mods[k].jugados >= IGUALES_MIN * max);
+  const acerto = (it, k) => pickDe(it.p[k]).lado === it.res;
+  const brier = (it, k) => [0, 1, 2].reduce((s, i) => s + (it.p[k][i] - ('LAD'[i] === it.res ? 1 : 0)) ** 2, 0);
+  const com = grupo.length > 1 ? cal.filter(it => grupo.every(k => it.p[k])) : [];
+  Object.keys(mods).forEach(k => {
+    const M = mods[k]; if (!M.jugados) return;
+    if (com.length && grupo.indexOf(k) >= 0) {
+      const a = com.filter(it => acerto(it, k)).length;
+      M.ig = { n: com.length, a: a, pct: +(100 * a / com.length).toFixed(1), brier: +(com.reduce((s, it) => s + brier(it, k), 0) / com.length).toFixed(4) };
+    } else if (k !== tit) {
+      const suyos = cal.filter(it => it.p[k] && it.p[tit]); if (!suyos.length) return;
+      M.par = { n: suyos.length, a: suyos.filter(it => acerto(it, k)).length, t: suyos.filter(it => acerto(it, tit)).length };
+    }
+  });
+  return com.length;
+}
 function resumen(reg, estado, ahora) {
   const out = {}, items = Object.values(reg.items);
   Object.keys(DEPS).forEach(dep => {
@@ -891,7 +915,8 @@ function resumen(reg, estado, ahora) {
       M.brier += (p[0] - real[0]) ** 2 + (p[1] - real[1]) ** 2 + (p[2] - real[2]) ** 2;
     }));
     Object.values(mods).forEach(M => { M.pct = M.jugados ? +(100 * M.aciertos / M.jugados).toFixed(1) : null; M.brier = M.jugados ? +(M.brier / M.jugados).toFixed(4) : null; });
-    out[dep] = { nombre: DEPS[dep].nombre, titular: mods[tit] ? tit : (mods[DEPS[dep].titular0] ? DEPS[dep].titular0 : Object.keys(mods)[0]), modelos: mods };
+    const T = out[dep] = { nombre: DEPS[dep].nombre, titular: mods[tit] ? tit : (mods[DEPS[dep].titular0] ? DEPS[dep].titular0 : Object.keys(mods)[0]), modelos: mods };
+    T.iguales = mismosJuegos(its, mods, T.titular);
   });
   return out;
 }
@@ -953,7 +978,7 @@ function proximos(reg, tabla, ahora) {
   });
 }
 
-module.exports = { marcador90, corregir90, DEPS, REGLAS, NOMBRES, arr, pickDe, zonaDe, mismo, consenso, partidosDe, resultadoDe, competidores, registrar, calificar,
+module.exports = { mismosJuegos, marcador90, corregir90, DEPS, REGLAS, NOMBRES, arr, pickDe, zonaDe, mismo, consenso, partidosDe, resultadoDe, competidores, registrar, calificar,
   pendientes, resumen, duelos, ascensos, mapa, proximos, prediccionPolymarket, modelosUS, modeloTenis, ymdUTC,
   ARCHIVO, mesesDesde, finalesDe, ajustarMezcla, mezclar, MEZCLA_MIN, rasgosViaje, mco, calendarioFut, descansoDe, medirDescanso, epaDeCSV, modeloEPA, pasa, ponerFabrica: f => { FAB = f; }, ponerLesiones: l => { LES_NBA = l; }, ajusteBajas, mercadosExtra, lineasModelo, resultadoMercado, resumenMercados, modeloNBA, motorFutbol, modeloFutbol, nfeloMapa, clubeloLista, clubeloWeb, clubeloPara, taElo, taBuscar, probTA, mismoClub };
 if (require.main !== module) return;

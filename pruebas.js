@@ -2370,6 +2370,19 @@ sec('Liga de modelos');
  ok('califica 3.5 h después: visita gana → A, empate en fútbol → D',LG.calificar(reg,fin,t0+10*H)===2&&reg.items['nhl|n1'].res==='A'&&reg.items['futbol|f1'].res==='D');
  ok('pospuesto → no cuenta (X)',LG.resultadoDe({anulado:true},'nba')==='X'&&LG.resultadoDe({fin:true,hs:3,as:3},'nba')==='X');
  {
+  // «facil» solo tiene 60 juegos fáciles (acierta 60 de 60); «bueno» los tiene todos: le gana en los mismos juegos aunque su % suelto sea más bajo
+  const L1=[.7,.3,0], A1=[.3,.7,0], ig={items:{}};
+  for(let i=0;i<100;i++) ig.items['nba|i'+i]={dep:'nba',ts:t0-90*H,res:'L',p:Object.assign({ova:i<60?L1:(i<85?A1:L1),bueno:i<58?L1:A1},i<60?{facil:i<57?L1:A1}:{},i<20?{poco:i<15?L1:A1}:{})};
+  const Tn=LG.resumen(ig,{titular:{},cambios:[]},t0).nba, M=Tn.modelos;
+  ok('mismos juegos: el grupo son los que tienen la mitad o más, y todos se miden en los mismos 60',Tn.iguales===60&&M.ova.ig.n===60&&M.ova.ig.pct===100&&M.bueno.ig.a===58&&M.facil.ig.a===57&&!M.poco.ig);
+  ok('mismos juegos: el que tiene pocos no encoge al grupo; se compara con el titular en sus juegos',M.poco.par.n===20&&M.poco.par.a===15&&M.poco.par.t===20&&!M.ova.par);
+  ok('la tabla se ordena por mismos juegos (95% suelto de «facil» queda debajo de «bueno» con 58% suelto) y los de afuera van al final',M.facil.pct>M.bueno.pct&&String(LC.ordenar(Tn,30))==='ova,bueno,facil,poco'&&LC.ordenar(Tn,61)[0]==='facil');
+  const ht=LC.pantallaHtml({v:1,reglas:LG.REGLAS,deportes:{nba:Tn},proximos:[]});
+  ok('Herramientas → Liga: columna «Mismos juegos», nota y regla de ascenso nueva; una tabla vieja sin el dato no se rompe',/<th>Mismos juegos<\/th>/.test(ht)&&/En sus 20 juegos acertó 15; el titular, 20/.test(ht)&&/z ≥ 2\.5/.test(ht)&&/<b>60\.0%<\/b>/.test(LC.pantallaHtml({v:1,deportes:{nba:{nombre:'NBA',titular:'ova',modelos:{ova:{jugados:10,aciertos:6,pct:60,brier:.4,pend:1}}}}})));
+  const asc=(g,p)=>{const R={items:{}};for(let i=0;i<g+p;i++) R.items['nba|a'+i]={dep:'nba',ts:t0-90*H,res:i<g?'A':'L',p:{ova:L1,modelo:A1}};const e={titular:{},cambios:[]},t=LG.resumen(R,e,t0);return LG.ascensos(R,t,e,t0).length;};
+  ok('ascenso: 14 de 20 duelos (z 1.79) ya no alcanza; 16 de 20 (z 2.68) sí',asc(14,6)===0&&asc(16,4)===1);
+ }
+ {
   const go=(t,m,x)=>Object.assign({scoringPlay:true,clock:{displayValue:m},team:{id:t}},x);
   const copa=(id,nom,per,hs,as,ds)=>{const e=ev(id,t0+3*H,'Crewe Alexandra','Plymouth Argyle','396','307',{state:'post',fin:true,name:nom,hs,as}); e.competitions[0].details=ds; e.competitions[0].status.period=per; return LG.partidosDe({events:[e]},'futbol','soccer/eng.fa')[0];};
   const aet=copa('c1','STATUS_FINAL_AET',4,'3','2',[go('396',"20'"),go('307',"48'"),go('307',"55'"),go('396',"85'"),go('396',"101'")]);
