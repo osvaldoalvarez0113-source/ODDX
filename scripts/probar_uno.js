@@ -1,5 +1,7 @@
 'use strict';
 /* OVA UNO con juegos de verdad: lo mismo que enseña uno.html (la mejor, un juego completo, tu modelo, noticias y en vivo). No guarda nada. vivo.yml, modo «probar», partido = uno */
+/* en el teléfono valores-nba.json se pide al mismo sitio; aquí se lee del repo */
+const fs = require('fs'), f0 = global.fetch; global.fetch = (u, o) => /^valores-nba\.json/.test(String(u)) ? Promise.resolve(new Response(fs.readFileSync(__dirname + '/../valores-nba.json'))) : f0(u, o);
 const C = require('../calculadora.js'), T = require('../tiempo.js'), U = require('../uno.js'), R = require('../relojus.js');
 const LIGA = 'https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/liga/liga.json', p0 = x => Math.round(100 * x) + '%';
 (async () => {
