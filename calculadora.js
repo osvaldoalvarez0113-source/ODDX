@@ -82,16 +82,17 @@ function plantel(j,g){
  return o;
 }
 /* ---- noticias y titulares que faltan ---- */
-const BAJA=/lesi[oó]n|lesionad|\bbajas?\b|\bduda\b|convocatoria|convocad|descartad|suspendid|sanci[oó]n|sancionad|rotaci|alineaci|once (inicial|probable|titular)|parte m[eé]dico|se pierde|se perder[aá]|fuera (de|por|ante|hasta)|no jugar[aá]|regresa|vuelve a|recupera|operad|molestias|injur|ruled out|sidelined|suspended|line-?up|doubtful|questionable|returns? (to|from)|miss(es)? /i;
-url.noticias=(g,id)=>SITIO+(g.dep==='fut'?'soccer/'+g.slug:RUTA[g.dep][0])+'/news?team='+id+'&lang=es&region=us&limit=20&_='+Date.now();
+const BAJA=/lesi[oó]n|lesionad|\bbajas?\b|\bduda\b|convocatoria|convocad|descartad|suspendid|sanci[oó]n|sancionad|rotaci|alineaci|once (inicial|probable|titular)|parte m[eé]dico|se pierde|se perder[aá]|fuera (de|por|ante|hasta)|no jugar[aá]|regresa de|operad|esguince|molestias|injur|ruled out|sidelined|suspended|line-?up|doubtful|questionable|to miss /i;
+url.noticias=(g,id,en)=>SITIO+(g.dep==='fut'?'soccer/'+g.slug:RUTA[g.dep][0])+'/news?team='+id+(en?'':'&lang=es&region=us')+'&limit=20&_='+Date.now();
 url.pasado=id=>SITIO+'soccer/all/summary?event='+id;
-/* artículos de los dos equipos, sin repetir: los que hablan de bajas primero; los videos de jugadas solo si hablan de eso. Hasta 5 días atrás */
-function noticias(js,ahora){
- const v={}, o=[]; js.forEach(j=>((j&&j.articles)||[]).forEach(a=>{
+/* js = [[respuesta de ESPN, true si es en inglés]], ids = los dos equipos. Solo artículos marcados con uno de los dos (si no tiene nada, ESPN manda cosas de otros), sin repetir:
+   los de bajas primero; videos de jugadas y crónicas del partido anterior solo si hablan de bajas. Hasta 5 días atrás */
+function noticias(js,ids,ahora){
+ const v={}, o=[]; js.forEach(([j,en])=>((j&&j.articles)||[]).forEach(a=>{
   const t=String(a.headline||'').trim(), d=String(a.description||'').trim(), ts=Date.parse(a.published||''), k=t.toLowerCase(); if(!t||v[k]||!(ahora-ts<432e6)||ts>ahora+36e5) return;
-  const eq=(a.categories||[]).filter(c=>c&&c.type==='team').length, baja=BAJA.test(t+' '+d), w=a.links&&a.links.web&&a.links.web.href; if(eq>4||(/media/i.test(a.type||'')&&!baja)) return;
-  v[k]=1; o.push({t:t,d:d===t?'':d.slice(0,220),ts:ts,url:/^https:\/\//.test(w||'')?w:'',baja:baja}); }));
- return o.sort((x,y)=>y.baja-x.baja||y.ts-x.ts).slice(0,6);
+  const eq=(a.categories||[]).filter(c=>c&&c.type==='team').map(c=>String(c.teamId)), baja=BAJA.test(t+' '+d), w=a.links&&a.links.web&&a.links.web.href; if(eq.length>4||!eq.some(x=>ids.indexOf(x)>=0)||(/media|recap/i.test(a.type||'')&&!baja)) return;
+  v[k]=1; o.push({t:t,d:d===t?'':d.slice(0,220),ts:ts,url:/^https:\/\//.test(w||'')?w:'',baja:baja,en:!!en}); }));
+ return o.sort((x,y)=>y.baja-x.baja||y.ts-x.ts).slice(0,8);
 }
 /* los últimos partidos de cada equipo, del más nuevo al más viejo: {id del equipo: [ids]} */
 function ultimos(j){ const o={}; ((j&&j.lastFiveGames)||[]).forEach(x=>{ o[String((x.team&&x.team.id)||'')]=(x.events||[]).slice().sort((a,b)=>Date.parse(b.gameDate)-Date.parse(a.gameDate)).map(e=>String(e.id)).slice(0,5); }); return o; }
@@ -159,7 +160,7 @@ function news(){ const i=S.info, n=$('news'); n.hidden=!i; if(!i){ n.innerHTML='
  (i.falta||[]).forEach((e,k)=>{ h+='<h3>'+esc(e.n)+'</h3>'+(e.l===null?'<p>ESPN no trae sus últimas alineaciones.</p>':e.l.length?'<ul>'+e.l.map((r,m)=>`<li><p>${esc(faltaTxt(r))}</p>${r.g>0?`<button type="button" data-n="${k}-${m}">${r.on?'Quitar el ajuste':'Bajarle 5% de goles'}</button>`:''}</li>`).join('')+'</ul>':'<p>No falta ningún titular fijo'+(i.once?' hoy.':' desde el último partido.')+'</p>'); });
  if(i.falta&&i.falta.some(e=>e.l&&e.l.some(r=>r.g>0))) h+='<p class="small mut">Baja los goles solo si la cuota no se ha movido todavía. Si ya se movió, la baja ya está contada.</p>';
  if(i.news.length) h+='<h3>'+(i.once?'Los que arrancan':'Los que no juegan')+'</h3><ul>'+i.news.map(x=>`<li><p>${esc(x.t)}</p></li>`).join('')+'</ul>';
- if(i.noti) h+='<h3>Noticias</h3>'+(i.noti.length?'<ul>'+i.noti.map(x=>`<li><p>${x.baja?'<b class="al">Bajas o alineación</b> ':''}${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)}</p>${x.d?`<p class="small">${esc(x.d)}</p>`:''}<p class="small mut">ESPN, ${hace(x.ts)}</p></li>`).join('')+'</ul>':'<p>ESPN no tiene noticias de estos dos equipos en los últimos 5 días.</p>');
+ if(i.noti) h+='<h3>Noticias</h3>'+(i.noti.length?'<ul>'+i.noti.map(x=>`<li><p>${x.baja?'<b class="al">Bajas o alineación</b> ':''}${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)}</p>${x.d?`<p class="small">${esc(x.d)}</p>`:''}<p class="small mut">ESPN${x.en?' en inglés':''}, ${hace(x.ts)}</p></li>`).join('')+'</ul>':'<p>ESPN no tiene noticias de estos dos equipos en los últimos 5 días.</p>');
  else if(!i.carga) h+='<p>No pude leer las noticias. Toca Actualizar.</p>'; n.innerHTML=h; }
 /* NBA, NHL, NFL y MLB: todo el resultado va arriba, sin goles ni marcadores */
 function dosHtml(){ const i=S.info; let best=null; const fs=i.mk.map(m=>{ if(!m.a[1]||!m.b[1]) return ''; const s=1/m.a[1]+1/m.b[1]; return `<h3 style="margin-top:14px">${esc(m.n)}</h3><div class="calc" style="margin-top:6px">`+[m.a,m.b].map(y=>{ const p=1/y[1]/s, v=y[2]?p*dF(y[2],true):null; if(v!=null&&juega(p)&&v<=1.15&&(!best||v>best.v)) best={v,p,n:m.n==='Ganador'?'Gana '+y[0]:y[0]};
@@ -216,8 +217,8 @@ async function abrir(g){ const yo=++turno, st=$('st'); ult=g; lista(); st.textCo
 async function extra(g,r,info,yo){
  const ya=new Map(), u=ultimos(r), pas=id=>{ if(!ya.has(id)) ya.set(id,callado(pedir(url.pasado(id)))); return ya.get(id); };
  const lado=async e=>{ const ids=u[e.id]||[], l=(await Promise.all(ids.map(pas))).map(j=>gente(j,e.id)); const js=l.filter(Boolean); if(js.length&&!l[0]) js[0].ultimo=false; return {n:e.c,s:e===g.h?'al':'av',l:faltan(js,info.once?gente(r,e.id):null)}; };
- const [n,f]=await Promise.all([Promise.all([g.h,g.a].map(e=>callado(pedir(url.noticias(g,e.id))))), g.dep==='fut'?Promise.all([g.h,g.a].map(lado)):null]);
- if(yo!==turno||S.info!==info) return; info.carga=false; info.noti=n.some(Boolean)?noticias(n,Date.now()):null; if(f) info.falta=f; verdict(); news(); save(); }
+ const [n,f]=await Promise.all([Promise.all([[g.h,false],[g.a,false],[g.h,true],[g.a,true]].map(([e,en])=>callado(pedir(url.noticias(g,e.id,en))).then(j=>[j,en]))), g.dep==='fut'?Promise.all([g.h,g.a].map(lado)):null]);
+ if(yo!==turno||S.info!==info) return; info.carga=false; info.noti=n.some(x=>x[0])?noticias(n,[g.h.id,g.a.id],Date.now()):null; if(f) info.falta=f; verdict(); news(); save(); }
 $('deps').addEventListener('click',e=>{ const b=e.target.closest('[data-d]'); if(b){ dep=b.dataset.d; lista(); } });
 $('juegos').addEventListener('click',e=>{ const b=e.target.closest('[data-g]'), g=b&&JS.find(x=>x.key===b.dataset.g); if(g) abrir(g); });
 $('res').addEventListener('click',e=>{ if(e.target.closest('[data-mano]')) $('clear').click(); });
