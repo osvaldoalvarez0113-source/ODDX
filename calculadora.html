@@ -58,6 +58,9 @@ label{display:block;font-size:14px;font-weight:600}label input,label select{marg
 <div class="res" id="res" aria-live="polite"></div>
 </div></div></section>
 
+<style>#news{max-width:1080px}#bnews:has(#news[hidden]){display:none}#news h3{margin:20px 0 8px}#news ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}#news li{background:var(--soft);border-radius:6px;padding:10px 12px}#news li p{margin:0 0 4px}#news a{color:var(--pen)}#news .al{color:var(--red)}#news button{margin-top:4px}</style>
+<section class="band" id="bnews"><div class="in" id="news" aria-live="polite" hidden></div></section>
+
 <style>
 .step{display:grid;gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}.step:first-of-type{border:0}
 .calc{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-variant-numeric:tabular-nums}.calc div{background:var(--soft);border-radius:6px;padding:8px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}.calc b{color:var(--red)}
@@ -96,12 +99,12 @@ td:first-child{font-weight:600;line-height:1.25}td input{width:84px;text-align:r
 <div><div class="hits"><div class="mut small"><span>Si sale</span><span>Acertó, de cada 100</span><span>Cuota justa</span></div><div><span>75–85%</span><i style="width:81%">81</i><span>−400</span></div><div><span>65–75%</span><i style="width:71%">71</i><span>−235</span></div><div><span>55–65%</span><i style="width:60%">60</i><span>−150</span></div><div><span>45–55%</span><i style="width:50%">50</i><span>+100</span></div><div><span>35–45%</span><i style="width:40%">40</i><span>+150</span></div><div><span>20–35%</span><i style="width:27%">27</i><span>+270</span></div></div><p class="small mut">Contado en 12,911 partidos de cinco ligas, 2018 a 2026.</p></div>
 </div></section>
 
-<style>#news{display:grid;gap:8px}#news div{background:var(--soft);border-radius:6px;padding:10px 12px}#news p{margin:0 0 6px}#news a{color:var(--pen)}#news button{min-height:44px}.adj{display:flex;align-items:center;gap:8px;margin:10px 0}.adj b{flex:1}.adj output{width:56px;text-align:center;font-weight:700}.adj button{width:48px;padding:0;font-size:22px}.pair{display:grid;gap:36px}@media(min-width:820px){.pair{grid-template-columns:1fr 1fr}}</style>
+<style>.adj{display:flex;align-items:center;gap:8px;margin:10px 0}.adj b{flex:1}.adj output{width:56px;text-align:center;font-weight:700}.adj button{width:48px;padding:0;font-size:22px}.pair{display:grid;gap:36px}@media(min-width:820px){.pair{grid-template-columns:1fr 1fr}}</style>
 <section class="band"><div class="in pair">
-<div id="ajuste"><h2>Noticias que el precio no sabe</h2><p>Falta un goleador o rotan el equipo, y la cuota no se ha movido: baja los goles de ese equipo y todo se recalcula. Si la cuota ya se movió, déjalo en 0: la noticia ya está adentro.</p>
+<div id="ajuste"><h2>Ajusta por una noticia</h2><p>Falta un goleador o rotan el equipo, y la cuota no se ha movido: baja los goles de ese equipo y todo se recalcula. Si la cuota ya se movió, déjalo en 0: la noticia ya está adentro.</p>
 <div class="adj"><b id="al"></b><button type="button" id="l-" aria-label="Bajar goles del local">−</button><output id="lv"></output><button type="button" id="l+" aria-label="Subir goles del local">+</button></div>
 <div class="adj"><b id="av"></b><button type="button" id="v-" aria-label="Bajar goles de la visita">−</button><output id="vv"></output><button type="button" id="v+" aria-label="Subir goles de la visita">+</button></div>
-<p class="small mut">Un titular normal mueve 5% o menos. 15% es mucho.</p><div id="news"></div></div>
+<p class="small mut">Un titular normal mueve 5% o menos. 15% es mucho.</p></div>
 <div><h2>Otro deporte, dos lados</h2><p>NBA, NFL, NHL, MLB o tenis: ganador, total o hándicap. Pon los dos lados de una casa y lo que te paga otra.</p>
 <div class="two"><label>Lado A<input id="a" autocomplete="off"></label><label>Lado B<input id="b" autocomplete="off"></label></div>
 <div class="two"><label>Te pagan por A<input id="pa" autocomplete="off"></label><label>Te pagan por B<input id="pb" autocomplete="off"></label></div>
@@ -115,6 +118,7 @@ td:first-child{font-weight:600;line-height:1.25}td input{width:84px;text-align:r
 <p><b>Si nada llega a 1.05, no juegues ese partido.</b> Será lo normal en la mayoría.</p>
 <p><b>De dónde lee:</b> la cuota es de DraftKings, por ESPN. Lo que pagan es el precio de compra en Kalshi ahora mismo, con su comisión ya contada. Confirma el precio en tu casa antes de jugar: cambia a cada rato.</p>
 <p>Probado con 12,911 partidos ya jugados de cinco ligas europeas: en promedio, el % de cada jugada quedó de 1 a 2.5 puntos de lo que pasó. «Ambos anotan» salió un poco más de lo que dice (2 puntos). Las del primer tiempo suponen que cae ahí el 45% de los goles. En copas y ligas chicas puede fallar más.</p>
+<p><b>Las noticias y los que faltan salen de ESPN.</b> «Titular fijo» es el que arrancó en 3 o más de los últimos 5 partidos. ESPN no dice por qué falta uno: puede ser lesión, sanción o descanso.</p>
 <p>Esto calcula, no adivina. Juega solo lo que puedas perder.</p></div></section>
 <script src="reloj.js"></script>
 <script src="relojus.js"></script>
