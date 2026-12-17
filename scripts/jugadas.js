@@ -26,7 +26,9 @@ const solo = (dep, tipo) => !!(SOLO_MERC[dep] && SOLO_MERC[dep][tipo]);
 const PRIOR = ['mezcla', 'ova', 'consenso', 'mercado', 'polymarket', 'modelo'];
 const ALERTA = 0.12;                     // OVA y el mercado separados 12+ puntos: se marca ⚠️
 const UNIDAD = { futbol: 'goles', nhl: 'goles', nba: 'puntos', nfl: 'puntos', mlb: 'carreras' };
-const ALT = { nba: { tot: 7, han: 6, sM: 12.5, sT: 18.5 }, nfl: { tot: 6, han: 7, sM: 13.5, sT: 13.5 } };
+/* sMm = ancho del margen alrededor de la línea de la casa, para la alterna del mercado. NBA 12 (medido el 17-dic-2026 en 6,680 juegos: con el
+   ancho del modelo, ~13.8, decía 67 % y pega 69 %; docs/MEDICION-ALTERNAS-2026-12.md). NFL no pasó: usa el del modelo. */
+const ALT = { nba: { tot: 7, han: 6, sM: 12.5, sT: 18.5, sMm: 12 }, nfl: { tot: 6, han: 7, sM: 13.5, sT: 13.5 } };
 
 const r3 = x => Math.round(x * 1000) / 1000;
 const ok = p => typeof p === 'number' && isFinite(p) && p > 0.003 && p < 0.997;
@@ -147,10 +149,10 @@ function calcular(dep, p, ps, lm, fut, rho) {
       }
     }
     if (isFinite(ln.spread) && ln.spread !== 0) {
-      const l = ln.spread, pc = sinMargen(ln.spH, ln.spA), muM = ok(pc) ? -l + sM * probit(pc) : null;
+      const l = ln.spread, sC = A.sMm || sM, pc = sinMargen(ln.spH, ln.spA), muM = ok(pc) ? -l + sC * probit(pc) : null;
       // el no favorito según la línea: si el local da puntos (l < 0) el no favorito es la visita
       const l2 = l < 0 ? l - A.han : l + A.han;     // la línea del local con 6-7 puntos más para el no favorito (−5.5 → −11.5: la visita +11.5)
-      const m = muM !== null ? 1 - Phi((-l2 - muM) / sM) : null, o = lm && lm.cubre ? lm.cubre(l2) : null, pH = mezclaLinea(m, o, dep, 'han');
+      const m = muM !== null ? 1 - Phi((-l2 - muM) / sC) : null, o = lm && lm.cubre ? lm.cubre(l2) : null, pH = mezclaLinea(m, o, dep, 'han');
       if (ok(pH)) {
         const visDog = l < 0;
         out.push({ t: (visDog ? p.visita + ' ' + linea(-l2) : p.local + ' ' + linea(l2)) + ' (alterna)', g: 'lin', e: { x: 'han', l: l2, s: visDog ? 'A' : 'H' },
