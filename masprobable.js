@@ -2,7 +2,7 @@
    Arriba de Al gane salen dos botones: «🏆 El gane» (lo de siempre, sin cambios) y «📋 Lo más probable»: TODAS las jugadas de los
    juegos que vienen (gane, doble oportunidad, Más/Menos, ambos anotan, hándicap, líneas alternas), de mayor a menor.
    Los números los calcula el robot de la liga (scripts/jugadas.js) y los deja en liga.json → proximos[].jg: [texto, grupo, p, o, m].
-     p = el % grande (gane: la mezcla / lo que enseña la app; goles y líneas: 65 % mercado + 35 % Modelo OVA)
+     p = el % grande (gane: la mezcla / lo que enseña la app; goles y líneas: 65 % mercado + 35 % Modelo OVA; en NBA las líneas son solo del mercado)
      o = el Modelo OVA solo · m = el mercado solo. ⚠️ cuando o y m se separan 12+ puntos.
    Abajo dice si los % están diciendo la verdad («¿Pega lo que dice?», liga.json → probables) y deja armar una combinada
    (multiplica los %, una jugada por juego). Solo lee: no guarda picks ni toca ningún registro. */
@@ -155,7 +155,7 @@
     V.slice(0, TODAS ? V.length : CORTE).forEach(function (x) { cuerpo.appendChild(fila(x)); });
     if (!TODAS && V.length > CORTE) cuerpo.appendChild(boton('mpVer', 'Ver las ' + V.length + ' jugadas', function () { TODAS = true; pintar(); }));
     var n = mk('div', 'mpNota'); n.appendChild(mk('b', '', 'Cómo se lee. '));
-    n.appendChild(doc.createTextNode('El % grande junta al mercado y a tu Modelo OVA: en el gane manda lo mismo que en Al gane; en goles, totales y hándicap pesa 65% el mercado y 35% OVA, porque en la liga el mercado acierta más en totales. Debajo va cada uno por separado; ⚠️ = se separan 12 puntos o más, y ahí es donde se ve si OVA aporta. Que algo tenga 90% no es mérito del modelo: lo dice cualquiera. Para combinar, una jugada por juego; cinco de 85% juntas pegan solo 44 de cada 100.'));
+    n.appendChild(doc.createTextNode('El % grande junta al mercado y a tu Modelo OVA: en el gane manda lo mismo que en Al gane; ' + (APP === 'nba' ? 'en totales y hándicap manda solo el mercado, porque en 6 temporadas OVA ahí fue una moneda al aire.' : 'en goles, totales y hándicap pesa 65% el mercado y 35% OVA, porque en la liga el mercado acierta más en totales.') + ' Debajo va cada uno por separado; ⚠️ = se separan 12 puntos o más, y ahí es donde se ve si OVA aporta. Que algo tenga 90% no es mérito del modelo: lo dice cualquiera. Para combinar, una jugada por juego; cinco de 85% juntas pegan solo 44 de cada 100.'));
     cuerpo.appendChild(n);
     var med = mk('div', 'mpMed'); med.appendChild(mk('h4', '', '📏 ¿Pega lo que dice?'));
     var caja = mk('div');

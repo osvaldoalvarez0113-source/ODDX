@@ -8,7 +8,9 @@
      p  lo que se enseña (el % grande):
           · gane y doble oportunidad: la mezcla que aprende si ya arrancó; si no, lo que enseña la app (OVA = mercado + 5 % del modelo,
             NBA/NHL/NFL), el consenso, el mercado o el modelo, en ese orden;
-          · goles, totales y hándicap: 65 % mercado + 35 % Modelo OVA (en la liga el mercado acierta más en totales: 59 % contra 51 %,
+          · NBA, totales y hándicap: SOLO el mercado (17-dic-2026, 6,743 juegos: ahí el Modelo OVA es una moneda al aire y su 35 % empeoraba
+            el %; docs/MEDICION-HANDICAP-NBA-2026-12.md). Una línea justo en 50/50 no se enseña: no dice nada;
+          · lo demás, goles, totales y hándicap: 65 % mercado + 35 % Modelo OVA (en la liga el mercado acierta más en totales: 59 % contra 51 %,
             3-dic-2026). Si solo hay uno, ese.
      o  el Modelo OVA solo;   m  el mercado solo (sin margen).
    Fútbol: el Modelo OVA da todos los marcadores (Dixon-Coles); el mercado da el 1X2 y el Más/Menos de su línea, y de ahí se sacan los
@@ -18,6 +20,7 @@
    Funciones puras: se prueban en pruebas.js sin internet.
    =================================================================== */
 const W_MERC = 0.65;                     // peso del mercado en goles, totales y hándicap
+const SOLO_MERC = { nba: 1 };              // deportes donde las líneas salen solo del mercado
 const PRIOR = ['mezcla', 'ova', 'consenso', 'mercado', 'polymarket', 'modelo'];
 const ALERTA = 0.12;                     // OVA y el mercado separados 12+ puntos: se marca ⚠️
 const UNIDAD = { futbol: 'goles', nhl: 'goles', nba: 'puntos', nfl: 'puntos', mlb: 'carreras' };
@@ -80,11 +83,11 @@ function ajustarGoles(t, linea, pOver, rho) {
 function num(x) { return (Math.round(x * 10) / 10).toString(); }
 function linea(x) { return (x > 0 ? '+' : (x < 0 ? '−' : '')) + num(Math.abs(x)); }
 function trioPrincipal(ps) { for (const k of PRIOR) if (ps[k]) return { k: k, t: ps[k] }; return null; }
-function mezclaLinea(m, o) { if (ok(m) && ok(o)) return W_MERC * m + (1 - W_MERC) * o; return ok(m) ? m : (ok(o) ? o : null); }
+function mezclaLinea(m, o, dep) { if (SOLO_MERC[dep]) return ok(m) ? m : null; if (ok(m) && ok(o)) return W_MERC * m + (1 - W_MERC) * o; return ok(m) ? m : (ok(o) ? o : null); }
 
 /* agrega la jugada y su contraria; se queda con el lado que pasa de 50 % según p */
-function par(out, pSi, oSi, mSi, si, no) {
-  if (!ok(pSi)) return;
+function par(out, pSi, oSi, mSi, si, no, nada50) {
+  if (!ok(pSi) || (nada50 && Math.abs(pSi - 0.5) < 1e-6)) return;
   const usarSi = pSi >= 0.5, c = x => (ok(x) ? r3(usarSi ? x : 1 - x) : null), L = usarSi ? si : no;
   out.push({ t: L.t, g: L.g, e: L.e, p: r3(usarSi ? pSi : 1 - pSi), o: c(oSi), m: c(mSi) });
 }
@@ -121,12 +124,12 @@ function calcular(dep, p, ps, lm, fut, rho) {
   // 4) total en la línea de la casa
   if (isFinite(ln.total) && ln.total > 0) {
     const m = sinMargen(ln.toO, ln.toU), o = lm && lm.over ? lm.over(ln.total) : null;
-    par(out, mezclaLinea(m, o), o, m, { t: 'Más de ' + num(ln.total) + ' ' + U, g: 'lin', e: { x: 'tot', l: ln.total, s: 'O' } }, { t: 'Menos de ' + num(ln.total) + ' ' + U, g: 'lin', e: { x: 'tot', l: ln.total, s: 'U' } });
+    par(out, mezclaLinea(m, o, dep), o, m, { t: 'Más de ' + num(ln.total) + ' ' + U, g: 'lin', e: { x: 'tot', l: ln.total, s: 'O' } }, { t: 'Menos de ' + num(ln.total) + ' ' + U, g: 'lin', e: { x: 'tot', l: ln.total, s: 'U' } }, SOLO_MERC[dep]);
   }
   // 5) hándicap en la línea de la casa (en NHL y MLB es el ±1.5)
   if (isFinite(ln.spread) && ln.spread !== 0) {
     const l = ln.spread, m = sinMargen(ln.spH, ln.spA), o = lm && lm.cubre ? lm.cubre(l) : null;
-    par(out, mezclaLinea(m, o), o, m, { t: p.local + ' ' + linea(l), g: 'lin', e: { x: 'han', l: l, s: 'H' } }, { t: p.visita + ' ' + linea(-l), g: 'lin', e: { x: 'han', l: l, s: 'A' } });
+    par(out, mezclaLinea(m, o, dep), o, m, { t: p.local + ' ' + linea(l), g: 'lin', e: { x: 'han', l: l, s: 'H' } }, { t: p.visita + ' ' + linea(-l), g: 'lin', e: { x: 'han', l: l, s: 'A' } }, SOLO_MERC[dep]);
   }
   // 6) NBA y NFL: línea alterna más segura (el total más bajo/alto y el no favorito con más puntos)
   const A = ALT[dep];
@@ -134,18 +137,18 @@ function calcular(dep, p, ps, lm, fut, rho) {
     const N = lm && lm.normal, sM = N ? N.sM : A.sM, sT = N ? N.sT : A.sT;
     if (isFinite(ln.total) && ln.total > 0) {
       const pOm = sinMargen(ln.toO, ln.toU), muM = ok(pOm) ? ln.total + sT * probit(pOm) : null;
-      const pm = mezclaLinea(pOm, lm && lm.over ? lm.over(ln.total) : null);
+      const pm = mezclaLinea(pOm, lm && lm.over ? lm.over(ln.total) : null, dep);
       if (ok(pm)) {
         const arriba = pm >= 0.5, L2 = arriba ? ln.total - A.tot : ln.total + A.tot;
         const m = muM !== null ? 1 - Phi((L2 - muM) / sT) : null, o = lm && lm.over ? lm.over(L2) : null;
-        par(out, mezclaLinea(m, o), o, m, { t: 'Más de ' + num(L2) + ' ' + U + ' (alterna)', g: 'lin', e: { x: 'tot', l: L2, s: 'O' } }, { t: 'Menos de ' + num(L2) + ' ' + U + ' (alterna)', g: 'lin', e: { x: 'tot', l: L2, s: 'U' } });
+        par(out, mezclaLinea(m, o, dep), o, m, { t: 'Más de ' + num(L2) + ' ' + U + ' (alterna)', g: 'lin', e: { x: 'tot', l: L2, s: 'O' } }, { t: 'Menos de ' + num(L2) + ' ' + U + ' (alterna)', g: 'lin', e: { x: 'tot', l: L2, s: 'U' } });
       }
     }
     if (isFinite(ln.spread) && ln.spread !== 0) {
       const l = ln.spread, pc = sinMargen(ln.spH, ln.spA), muM = ok(pc) ? -l + sM * probit(pc) : null;
       // el no favorito según la línea: si el local da puntos (l < 0) el no favorito es la visita
       const l2 = l < 0 ? l - A.han : l + A.han;     // la línea del local con 6-7 puntos más para el no favorito (−5.5 → −11.5: la visita +11.5)
-      const m = muM !== null ? 1 - Phi((-l2 - muM) / sM) : null, o = lm && lm.cubre ? lm.cubre(l2) : null, pH = mezclaLinea(m, o);
+      const m = muM !== null ? 1 - Phi((-l2 - muM) / sM) : null, o = lm && lm.cubre ? lm.cubre(l2) : null, pH = mezclaLinea(m, o, dep);
       if (ok(pH)) {
         const visDog = l < 0;
         out.push({ t: (visDog ? p.visita + ' ' + linea(-l2) : p.local + ' ' + linea(l2)) + ' (alterna)', g: 'lin', e: { x: 'han', l: l2, s: visDog ? 'A' : 'H' },
@@ -193,4 +196,4 @@ function resumen(items) {
 /* lo que va en liga.json → proximos[].jg (sin el cómo se califica): [texto, grupo, p, o, m] */
 function compacta(jg) { return (jg || []).map(j => [j.t, j.g, j.p, j.o, j.m]); }
 
-module.exports = { calcular, calificarJugada, resumen, compacta, distFut, ajustarGoles, probit, Phi, sinMargen, ALERTA, W_MERC, TRAMOS, PRIOR };
+module.exports = { calcular, calificarJugada, resumen, compacta, distFut, ajustarGoles, probit, Phi, sinMargen, ALERTA, W_MERC, SOLO_MERC, TRAMOS, PRIOR };

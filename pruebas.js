@@ -2710,8 +2710,12 @@ sec('Lo más probable');
  ok('hándicap: Knicks +5.5 pega si pierden por 3; −5.5 del local no',J.calificarJugada({x:'han',l:-5.5,s:'A'},'L',115,112)===1&&J.calificarJugada({x:'han',l:-5.5,s:'H'},'L',115,112)===0);
  const N={pm:5,sM:12.5,pt:226,sT:18}, pc=(mu,s,t)=>1-J.Phi((t-mu)/s), lm={over:L=>pc(N.pt,N.sT,L),cubre:l=>pc(N.pm,N.sM,-l),normal:N};
  const jn=J.calcular('nba',{local:'Celtics',visita:'Knicks',lineas:{total:224.5,toO:-110,toU:-110,spread:-5.5,spH:-110,spA:-110}},{ova:[0.68,0.32,0],mercado:[0.67,0.33,0],modelo:[0.66,0.34,0]},lm,null);
- ok('NBA: gane (lo que enseña la app), total y hándicap de la casa y las dos alternas',jn.length===5&&jn[0].t==='Gana Celtics'&&jn[0].p===0.68&&jn.some(j=>j.t==='Knicks +11.5 (alterna)'&&j.p>0.6)&&jn.some(j=>/^Más de 217\.5 puntos \(alterna\)$/.test(j.t)));
- ok('la normal del mercado queda pareja en su línea (−110/−110 → 50%)',jn.find(j=>j.t==='Knicks +5.5').m===0.5&&Math.abs(J.probit(0.975)-1.96)<0.001);
+ ok('NBA: gane (lo que enseña la app) y las dos alternas; las líneas de la casa justo en 50/50 no salen',jn.length===3&&jn[0].t==='Gana Celtics'&&jn[0].p===0.68&&jn.some(j=>j.t==='Knicks +11.5 (alterna)'&&j.p>0.6)&&jn.some(j=>/^Más de 217\.5 puntos \(alterna\)$/.test(j.t)));
+ const jp=J.calcular('nba',{local:'Celtics',visita:'Knicks',lineas:{total:224.5,toO:-120,toU:100,spread:-5.5,spH:-105,spA:-115}},{ova:[0.68,0.32,0],mercado:[0.67,0.33,0],modelo:[0.66,0.34,0]},lm,null);
+ ok('NBA: totales y hándicap salen SOLO del mercado (OVA va al lado, sin mover el %)',jp.length===5&&jp.filter(j=>j.g==='lin').every(j=>j.p===j.m&&j.o!==null&&j.p>.5)&&jp.some(j=>j.t==='Knicks +5.5'));
+ const jf=J.calcular('nfl',{local:'A',visita:'B',lineas:{total:44.5,toO:-120,toU:100,spread:-5.5,spH:-105,spA:-115}},{ova:[0.68,0.32,0],mercado:[0.67,0.33,0],modelo:[0.66,0.34,0]},lm,null);
+ ok('los demás deportes siguen con 65% mercado y 35% OVA en las líneas',jf.filter(j=>j.g==='lin').some(j=>Math.abs(j.p-(.65*j.m+.35*j.o))<.002&&Math.abs(j.p-j.m)>.002));
+ ok('la normal del mercado queda pareja en su línea (−110/−110 → 50%)',J.calcular('nfl',{local:'Celtics',visita:'Knicks',lineas:{spread:-5.5,spH:-110,spA:-110}},{ova:[0.68,0.32,0]},lm,null).find(j=>j.e.x==='han'&&j.e.l===-5.5).m===0.5&&Math.abs(J.probit(0.975)-1.96)<0.001);
  ok('tenis: solo el gane; sin nada calculado, lista vacía',J.calcular('tenis',{local:'A',visita:'B'},{modelo:[0.7,0.3,0]},null,null).length===1&&J.calcular('nba',{local:'A',visita:'B'},{},null,null).length===0);
  // el robot: guarda las jugadas antes del juego, las califica y arma «¿Pega lo que dice?»
  const ev=(id,ts,o)=>({id,date:new Date(ts).toISOString(),competitions:[{id,date:new Date(ts).toISOString(),status:{type:{state:o.state||'pre',completed:!!o.fin,name:o.fin?'STATUS_FULL_TIME':'STATUS_SCHEDULED'}},
