@@ -1890,6 +1890,14 @@ sec('Tenis');
  ok('tenis: el ajuste medido no cambia nada sin coeficientes y es simétrico',T.ajustar(.7,[1,1],null)===.7&&Math.abs(T.ajustar(.7,[.5,.2],{b:.9,cn:.5,cp:.1})+T.ajustar(.3,[-.5,-.2],{b:.9,cn:.5,cp:.1})-1)<1e-9);
  ok('tenis: el que casi no tiene partidos en la base baja; el que está lejos de su mejor nivel sube',T.ajustar(.6,T.rasgos({n:30,all:1800,pico:1800},{n:1,all:1700,pico:1700}),{b:1,cn:.5,cp:.1})>.6&&T.ajustar(.6,T.rasgos({n:30,all:1800,pico:2000},{n:30,all:1700,pico:1700}),{b:1,cn:.5,cp:.1})>.6);
  ok('tenis.js aplica el ajuste medido y avisa del cansancio',/T\.ajustar\(pElo, T\.rasgos\(A, B\), P\.aj\)/.test(rd('tenis.js'))&&/function cansado/.test(rd('tenis.js')));
+ { const L={b:[.6,.4,.1,-.1],mez:[.4,.6],hasta:'2027-07-01'},a=[2000,2000,1900,1800,200,2050],b=[1800,1800,1850,1700,150,1900],ts=Date.UTC(2027,0,5);
+ ok('tenis, base larga: es simétrica (A contra B y B contra A suman 1)',Math.abs(T.conBase(.6,a,b,'H',L,ts)+T.conBase(.4,b,a,'H',L,ts)-1)<1e-9);
+ ok('tenis, base larga: mejor nivel en Challengers e ITF sube el %, y cada superficie cuenta la suya',T.conBase(.5,a,b,'H',L,ts)>.6&&T.conBase(.5,a,b,'H',L,ts)>T.conBase(.5,a,b,'C',L,ts));
+ ok('tenis, base larga: sin parámetros, con un jugador fuera de la base o pasada su fecha, el % queda igual',T.conBase(.6,a,b,'H',null,ts)===.6&&T.conBase(.6,null,b,'H',L,ts)===.6&&T.conBase(.6,a,null,'H',L,ts)===.6&&T.conBase(.6,a,b,'H',L,Date.UTC(2027,6,2))===.6);
+ const BT=JSON.parse(rd('scripts/tenis-base.json'));
+ ok('tenis, base larga: el archivo trae crédito, licencia y fecha para apagarse',/Jeff Sackmann/.test(BT._)&&/CC BY-NC-SA/.test(BT._)&&['a','w'].every(t=>Date.parse(BT[t].hasta)>0&&Object.keys(BT[t].j).length>3000&&BT[t].ya.length>1000)&&/Jeff Sackmann/.test(rd('tenis.js')));
+ ok('tenis, base larga: la app y la liga hacen la misma mezcla',/T\.conBase\(pAj, A\.largo, B\.largo, sup, P\.larga, m\.ts\)/.test(rd('tenis.js'))&&/T\.conBase\(pm, A\.largo, B\.largo, sup, P\.larga, p\.ts\)/.test(rd('scripts/liga.js')));
+ const RT=JSON.parse(rd('ratings-tenis.json')); ok('tenis, base larga: ratings-tenis.json trae el nivel largo de casi todos',!!RT.params.a.larga&&!!RT.params.w.larga&&Object.keys(RT.largo).length>.85*Object.keys(RT.jug).length&&Object.values(RT.largo).every(x=>x.length===6&&x.every(isFinite))); }
  { const Kp=require(path.join(__dirname,'scripts','kalshi.js')); ok('kalshi robot: también baja tenis (ATP y WTA)',JSON.stringify(Kp.SERIES.tenis)===JSON.stringify(['KXATPMATCH','KXWTAMATCH'])); }
  ok('tenis.js: con precio de Kalshi manda el mercado (LAM_M 0.05, medido: acierta 69% contra 66%)',/const LAM_M = 0\.05/.test(rd('tenis.js'))&&/k \? 1 \/ \(1 \+ Math\.exp\(-\(\(1 - LAM_M\)/.test(rd('tenis.js')));
  ok('tenis.js muestra el precio de Kalshi del partido',/kalshi-tenis\.json/.test(rd('tenis.js'))&&/function kalshiDe/.test(rd('tenis.js')));

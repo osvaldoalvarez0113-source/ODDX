@@ -201,5 +201,23 @@
   }
   const rasgos = (jA, jB) => [Math.log(1 + Math.min(jA.n || 0, 10)) - Math.log(1 + Math.min(jB.n || 0, 10)), (((jA.pico || jA.all) - jA.all) - ((jB.pico || jB.all) - jB.all)) / 100];
 
-  Object.assign(API, { ajustar, rasgos, tablaDe, deTabla, normNombre, superficie, SUP_TXT, probElo, kElo, mezcla, prior, pGame, pTB, setDist, partido, pMatchRapido, ventaja, analizar, rating });
+  /* ---------- base larga (Challengers e ITF) ----------
+     Segundo Elo que arranca con la historia completa (circuito, Challengers e ITF, hasta el 1-jun-2026; scripts/tenis-base.json) y sigue
+     con los resultados de ESPN. Se mezcla con el % de arriba. Medido: 65.0% → 66.1% de aciertos en 28,191 partidos, 8 de 8 bloques
+     (docs/MEDICION-TENIS-BASE-LARGA-2026-12.md). L = params[circuito].larga = {b, mez, hasta}; cada jugador trae
+     largo = [general, dura, arcilla, hierba, partidos, mejor Elo]. Pasada la fecha «hasta» se apaga sola: la base se gasta. */
+  const IS = { H: 1, C: 2, G: 3 };
+  function pLargo(a, b, sup, L) {
+    const x = a, y = b, k = Math.LN10 / 400, i = IS[sup] || 1, n = v => Math.log(1 + Math.min(v, 30));
+    const z = L.b[0] * (x[0] - y[0]) * k + L.b[1] * (x[i] - y[i]) * k + L.b[2] * (n(x[4]) - n(y[4])) + L.b[3] * ((x[5] - x[0]) - (y[5] - y[0])) / 100;
+    return 1 / (1 + Math.exp(-z));
+  }
+  function conBase(p, a, b, sup, L, ts) {
+    if (!L || !L.b || !L.mez || !a || !b) return p;   // si uno no está en la base, queda el % de siempre (medido: mezclar a ciegas empeora)
+    if (L.hasta && (ts || Date.now()) >= Date.parse(L.hasta)) return p;
+    const lg = q => { const c = Math.min(Math.max(q, 0.005), 0.995); return Math.log(c / (1 - c)); };
+    return 1 / (1 + Math.exp(-(L.mez[0] * lg(p) + L.mez[1] * lg(pLargo(a, b, sup, L)))));
+  }
+
+  Object.assign(API, { pLargo, conBase, ajustar, rasgos, tablaDe, deTabla, normNombre, superficie, SUP_TXT, probElo, kElo, mezcla, prior, pGame, pTB, setDist, partido, pMatchRapido, ventaja, analizar, rating });
 })();

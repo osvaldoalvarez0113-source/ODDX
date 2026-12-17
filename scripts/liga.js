@@ -248,15 +248,16 @@ function modeloTenis() {
   try {
     const T = require('../modelo-tenis.js'), R = JSON.parse(fs.readFileSync(path.join(RAIZ, 'ratings-tenis.json'), 'utf8'));
     function jugador(id, nombre, rk, tour) {
-      const r = R.jug && R.jug[id], P = R.params && R.params[tour];
-      if (r) return { id, nombre: r[0] || nombre, all: r[3], sup: { H: r[4], C: r[5], G: r[6] }, n: r[7], nS: { H: r[8], C: r[9], G: r[10] }, rk: rk || r[11], forma: r[13] || '', pico: r[14] || r[3], conocido: true };
+      const r = R.jug && R.jug[id], P = R.params && R.params[tour], largo = (R.largo && R.largo[id]) || null;
+      if (r) return { id, largo, nombre: r[0] || nombre, all: r[3], sup: { H: r[4], C: r[5], G: r[6] }, n: r[7], nS: { H: r[8], C: r[9], G: r[10] }, rk: rk || r[11], forma: r[13] || '', pico: r[14] || r[3], conocido: true };
       const e = (P && P.prior && P.prior.usar !== false) ? T.prior(rk, P.prior) : (rk ? T.prior(rk) : 1500);
-      return { id, nombre, all: e, sup: { H: e, C: e, G: e }, n: 0, nS: { H: 0, C: 0, G: 0 }, rk: rk || 0, forma: '', conocido: false };
+      return { id, largo, nombre, all: e, sup: { H: e, C: e, G: e }, n: 0, nS: { H: 0, C: 0, G: 0 }, rk: rk || 0, forma: '', conocido: false };
     }
     return function (p) {
       const P = (R.params && R.params[p.tour]) || { w: 0.25 }, sup = T.superficie(p.evNombre, p.ts);
       const A = jugador(p.hId, p.local, p.hRk, p.tour), B = jugador(p.aId, p.visita, p.aRk, p.tour);
       let pm = T.ajustar(T.probElo(T.rating(A, sup, P.w), T.rating(B, sup, P.w)), T.rasgos(A, B), P.aj);
+      pm = T.conBase(pm, A.largo, B.largo, sup, P.larga, p.ts);   // Challengers e ITF, igual que tenis.js
       if (p.mj && p.tour === 'a' && P.bo5 === true && !/qualif/i.test(p.ronda || '')) { const d = T.ventaja(pm, 0.63, 0.63); pm = T.pMatchRapido(0.63 + d, 0.63 - d, 5); }
       return { modelo: pm };
     };

@@ -2,29 +2,24 @@ from ajustar2 import *
 import re,collections
 ar=pickle.load(open('arch.pkl','rb')); best=json.load(open('best2.json'))
 from datos_norm import norm
+from nombres import buscador
+VER=False;TODOS=False   # TODOS: predecir tambien cuando un jugador no esta en la base
 pr={p['id']:p for p in json.load(open('ova/preds-tenis.json'))}; kal={k['id']:k for k in json.load(open('ova/kalshi.json'))}
-ES=[l.split('\t') for l in open('ova/espn.tsv',encoding='utf-8').read().split('\n')]
+ES=sorted([l.split('\t') for l in open('ova/espn.tsv',encoding='utf-8').read().split('\n')],key=lambda e:(int(e[1]),e[0]))   # en orden de FECHA: el archivo viene por id
 mm=lambda a:np.mean(a)
 def mapa(t):
     R,nom=ar[t]; ult={}
     for r in R: ult[r[4]]=r[0];ult[r[5]]=r[0]
-    full=collections.defaultdict(list);tok=collections.defaultdict(list);ini=collections.defaultdict(list)
-    for i,n in nom.items():
-        n=norm(n); 
-        if ult[i]<dia('2021-01-01') : continue
-        full[n].append(i);tok[' '.join(sorted(n.split()))].append(i); p=n.split(); ini[(p[-1],p[0][:1])].append(i)
-    M={};c=collections.Counter()
+    de={}
+    for i,n in sorted(nom.items(),key=lambda x:ult[x[0]]):
+        if ult[i]>=dia('2021-01-01') and norm(n): de[norm(n)]=i      # homonimos: el que jugo de ultimo
+    bus=buscador(list(de));M={};c=collections.Counter()
     for e in ES:
         if e[2]!=t: continue
         for i,n in ((e[4],e[6]),(e[5],e[7])):
             if i in M: continue
-            p=n.split()
-            if not p: M[i]='e'+i;continue
-            for et,cand in (('igual',full.get(n)),('orden',tok.get(' '.join(sorted(p)))),('inicial',ini.get((p[-1],p[0][:1])))):
-                if cand:
-                    if et=='inicial' and len(cand)>1: continue
-                    M[i]=max(cand,key=lambda z:ult[z]);c[et]+=1;break
-            else: M[i]='e'+i;c['nuevo']+=1
+            k=bus(n);M[i]=de[k] if k else 'e'+i;c['igual' if k==n else 'parecido' if k else 'sin base']+=1
+            if k and k!=n and VER: print(t,n,'->',k)
     return M,c
 SI={'H':0,'C':1,'G':2}
 def coef(t,saq):
@@ -51,7 +46,7 @@ def vivo(t,M,T0,saq,b):
     ix={}
     for r in base: ix.setdefault(r[4],len(ix));ix.setdefault(r[5],len(ix))
     X,_=pasar(t,base,ix,saq); z=X@b
-    return {r[11]:1/(1+np.exp(-z[i])) for i,r in enumerate(base) if r[11]}
+    return {r[11]:1/(1+np.exp(-z[i])) for i,r in enumerate(base) if r[11] and (TODOS or (r[4][0]!='e' and r[5][0]!='e'))}
 def comp(ids,q,tit):
     ids=[i for i in ids if i in pr and pr[i]['fin']=='F']
     if len(ids)<50: return

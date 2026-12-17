@@ -48,6 +48,8 @@ function leerEventos(j, db) {
       db.ev[evId] = { n: e.name || '', mj: e.major ? 1 : 0, ts: Date.parse(e.date) || 0 };
       (g.competitions || []).forEach(c => {
         const st = (c.status && c.status.type && c.status.type.name) || '';
+        // por jugarse: solo el nombre, para buscarle su nivel en Challengers e ITF aunque ESPN todavía no tenga partidos suyos
+        if (db.prox && c.competitors && c.competitors.length === 2 && /SCHEDULED|IN_PROGRESS/.test(st)) c.competitors.forEach(x => { if (x.id && x.athlete) db.prox[x.id] = [x.athlete.displayName || x.athlete.fullName || '', tour]; });
         const fin = st === 'STATUS_FINAL' ? 'F' : (st === 'STATUS_RETIRED' ? 'R' : (st === 'STATUS_WALKOVER' ? 'W' : null));
         if (!fin || !c.competitors || c.competitors.length !== 2) return;
         const w = c.competitors.find(x => x.winner === true), l = c.competitors.find(x => x.winner !== true);
@@ -65,9 +67,9 @@ function leerEventos(j, db) {
   return n;
 }
 async function bajar() {
-  let db = { v: 1, hasta: '', ev: {}, jug: {}, m: {} };
+  let db = { v: 1, hasta: '', ev: {}, jug: {}, m: {}, prox: {} };
   if (fs.existsSync(CACHE)) {
-    try { const c = JSON.parse(fs.readFileSync(CACHE, 'utf8')); db = { v: 1, hasta: c.hasta || '', ev: c.ev || {}, jug: c.jug || {}, m: {} }; (c.m || []).forEach(x => db.m[x[0]] = x); }
+    try { const c = JSON.parse(fs.readFileSync(CACHE, 'utf8')); db = { v: 1, hasta: c.hasta || '', ev: c.ev || {}, jug: c.jug || {}, m: {}, prox: {} }; (c.m || []).forEach(x => db.m[x[0]] = x); }
     catch (e) { console.log('cache dañado, empiezo de cero'); }
   }
   const antes = Object.keys(db.m).length;
@@ -96,6 +98,53 @@ async function bajar() {
   console.log('Partidos: antes', antes, '→ ahora', Object.keys(db.m).length, '· pedidos fallidos', fallos, 'de', tareas.length);
   fs.writeFileSync(CACHE, JSON.stringify({ v: 1, hasta: db.hasta, ev: db.ev, jug: db.jug, m: Object.values(db.m) }));
   return db;
+}
+
+/* ---------------- base larga: Challengers e ITF ----------------
+   scripts/tenis-base.json trae el Elo de cada jugador al 2-jun-2026 con toda su historia (archivo de Jeff Sackmann). Desde esa fecha se
+   sigue aquí con los resultados de ESPN, partido a partido. docs/MEDICION-TENIS-BASE-LARGA-2026-12.md */
+let BASE = null; try { BASE = JSON.parse(fs.readFileSync(path.join(__dirname, 'tenis-base.json'), 'utf8')); } catch (e) { console.log('sin base larga de tenis: ' + e.message); }
+function distancia(a, b) {   // letras de diferencia; más de 2 = 9
+  if (Math.abs(a.length - b.length) > 2) return 9;
+  let p = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q.push(Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1] ? 1 : 0))); p = q; if (Math.min(...p) > 2) return 9; }
+  return p[b.length];
+}
+/* nombre de ESPN → nombre en la base, de lo más seguro a lo menos: igual · mismas palabras en otro orden · escrito junto o separado
+   (O'Connell, Xin Yu Wang) · con o sin segundo nombre o apellido · apellido + 2 letras · hasta 2 letras distintas. Si hay dos posibles, ninguno.
+   Mismo algoritmo que scripts/medicion/tenis_base/nombres.py */
+function buscador(J) {
+  const comp = {}, orden = {}, ini = {}, tok = {}, claves = Object.keys(J);
+  claves.forEach(k => { const p = k.split(' '), c = p[p.length - 1] + ' ' + k.slice(0, 2); comp[p.join('')] = k; orden[p.slice().sort().join(' ')] = k; (ini[c] = ini[c] || []).push(k); new Set(p).forEach(x => { (tok[x] = tok[x] || []).push(k); }); });
+  const rot = p => p.map((_, i) => p.slice(i).concat(p.slice(0, i)).join(''));
+  return nombre => {
+    const k = T.normNombre(nombre); if (!k) return null; if (J[k]) return k;
+    const p = k.split(' '), o = orden[p.slice().sort().join(' ')]; if (o) return o;
+    const R = rot(p); for (const r of R) if (comp[r]) return comp[r];
+    const Q = new Set(p), sub = new Set();
+    Q.forEach(t => (tok[t] || []).forEach(x => { const X = new Set(x.split(' ')); if (Math.min(Q.size, X.size) >= 2 && ([...Q].every(y => X.has(y)) || [...X].every(y => Q.has(y)))) sub.add(x); }));
+    if (sub.size === 1) return [...sub][0];
+    const c = ini[p[p.length - 1] + ' ' + k.slice(0, 2)] || []; if (c.length === 1 && Math.min(p.length, c[0].split(' ').length) <= 2) return c[0];
+    if (R[0].length < 10) return null;
+    const ap = p[p.length - 1][0], d = Object.keys(comp).filter(y => { const x = comp[y].split(' '); return x[x.length - 1][0] === ap && R.some(r => y[0] === r[0] && distancia(y, r) <= 2); });
+    return d.length === 1 ? comp[d[0]] : null;
+  };
+}
+function largaDe(lista, db, B, corte) {   // B = circuito de la base; lista en orden de fecha. Devuelve el % de cada partido ANTES de jugarse y el Elo de cada jugador al final
+  const busca = buscador(B.j), ya = new Set(B.ya || []), t0 = Date.parse(corte) / 1000, S = {}, pre = {}, kk = B.k;
+  const nuevo = nombre => { const k = busca(nombre), r = k && B.j[k]; return r ? { k, e: r.slice(0, 4), n: r.slice(4, 8), pico: r[8], base: true } : { k: T.normNombre(nombre), e: [1500, 1500, 1500, 1500], n: [0, 0, 0, 0], pico: 1500, base: false }; };
+  const fila = j => [j.e[0], j.e[1], j.e[2], j.e[3], j.n[0], j.pico], K = n => 250 * kk[0] * Math.pow(n + kk[1], -kk[2]);
+  const de = id => S[id] || (S[id] = nuevo((db.jug[id] || [''])[0]));
+  lista.forEach(m => {
+    if (m[1] < t0 || m[8] === 'W') return;
+    const W = de(m[5]), L = de(m[6]); if (m[1] < t0 + 21 * 86400 && ya.has(W.k + '|' + L.k)) return;   // ese partido ya está dentro de la base
+    const sup = T.superficie((db.ev[m[3]] || {}).n, m[1] * 1000), i = { H: 1, C: 2, G: 3 }[sup];
+    if (W.base && L.base) pre[m[0]] = [fila(W), fila(L)];   // si uno no está en la base, queda el % de siempre
+    const a = 1 - T.probElo(W.e[0], L.e[0]), b = 1 - T.probElo(W.e[i], L.e[i]);
+    W.e[0] += K(W.n[0]) * a; L.e[0] -= K(L.n[0]) * a; W.e[i] += K(W.n[i]) * b; L.e[i] -= K(L.n[i]) * b;
+    [W, L].forEach(j => { j.n[0]++; j.n[i]++; }); W.pico = Math.max(W.pico, W.e[0]);
+  });
+  return { pre, de: (id, nombre) => { const j = S[id] || nuevo(nombre); return j.base ? fila(j).map(Math.round) : null; } };
 }
 
 /* ---------------- 2. recorrer y medir ---------------- */
@@ -232,7 +281,7 @@ function main() {
     const lista = Object.values(db.m).sort((a, b) => a[1] - b[1] || (a[0] < b[0] ? -1 : 1));
     console.log('Partidos en total:', lista.length, '· ATP', lista.filter(m => m[2] === 'a').length, '· WTA', lista.filter(m => m[2] === 'w').length);
     const porTour = { a: lista.filter(m => m[2] === 'a'), w: lista.filter(m => m[2] === 'w') };
-    const out = { gen: new Date().toISOString(), hasta: db.hasta, partidos: lista.length, params: {}, medicion: {}, jug: {} };
+    const out = { gen: new Date().toISOString(), hasta: db.hasta, partidos: lista.length, params: {}, medicion: {}, jug: {}, largo: {} };
     ['a', 'w'].forEach(tour => {
       const L = porTour[tour]; if (!L.length) return;
       const nomTour = tour === 'a' ? 'ATP' : 'WTA';
@@ -274,6 +323,15 @@ function main() {
       const acDespues = t26.filter(p => p.pW > .5).length / (t26.length || 1);
       const ajusteMed = { coef: aj, prueba2026: { n: t26.length, mejora: +(1000 * mD).toFixed(2), z: +(sD ? mD / sD : 0).toFixed(1), aciertoAntes: +acAntes.toFixed(4), aciertoDespues: +acDespues.toFixed(4) } };
       console.log(nomTour, 'ajuste', JSON.stringify(ajusteMed));
+      // base larga: desde el corte, el % es la mezcla de los dos (lo que enseña la app); pOva = sin la base
+      const BL = BASE && BASE[tour] ? largaDe(L, db, BASE[tour], BASE.corte) : null, pL = BL ? { b: BASE[tour].b, mez: BASE[tour].mez, hasta: BASE[tour].hasta, desde: BASE.corte } : null;
+      let largaMed = null;
+      if (BL) {
+        P.forEach(p => { const x = BL.pre[p.id]; if (!x) return; p.pOva = p.pW; p.pW = T.conBase(p.pW, x[0], x[1], p.sup, pL, p.ts * 1000); });
+        const z = P.filter(p => p.fin === 'F' && p.pOva != null), ac = k => z.filter(p => p[k] > .5).length / (z.length || 1), lo = k => z.reduce((s, p) => s + llA(p[k]), 0) / (z.length || 1);
+        largaMed = { desde: BASE.corte, n: z.length, antes: +ac('pOva').toFixed(4), despues: +ac('pW').toFixed(4), mejora: +(1000 * (lo('pOva') - lo('pW'))).toFixed(2) };
+        console.log(nomTour, 'base larga', JSON.stringify(largaMed));
+      }
       // para las mediciones mensuales: la probabilidad que de verdad muestra la app (ya con el ajuste); pW0 = Elo solo
       PREDS.push(...P.map(p => Object.assign({}, p, { a: (db.jug[p.wId] || [''])[0], b: (db.jug[p.lId] || [''])[0] })));
       // cansancio: jugó hace menos de 30 h un partido de 30+ games (se avisa en la app, no entra al cálculo)
@@ -335,8 +393,14 @@ function main() {
         bandas: porBanda(P), bandas2026: porBanda(P, p => p.ts >= Date.UTC(2026, 0, 1) / 1000), bandasConDatos: porBanda(P, p => Math.min(p.nW, p.nL) >= 10),
         ranking: { n: conRk.length, mejorRanking: +rkAc.toFixed(4), modelo: +modAc.toFixed(4) },
         retiros: { retirados: P.filter(p => p.fin === 'R').length, total: P.length },
-        ajuste: ajusteMed, cansancio, totales, handicap: hcp, sinSet: sets20, sets: bS, bo5
+        ajuste: ajusteMed, larga: largaMed, cansancio, totales, handicap: hcp, sinSet: sets20, sets: bS, bo5
       };
+      if (BL) {
+        out.params[tour].larga = pL;
+        const poner = (id, nombre) => { const f = BL.de(id, nombre); if (f) out.largo[id] = f; };
+        Object.entries(fin.R).forEach(([id, j]) => { if (j.last >= Date.UTC(2025, 0, 1) / 1000) poner(id, (db.jug[id] || [''])[0]); });
+        Object.entries(db.prox || {}).forEach(([id, x]) => { if (x[1] === tour && !out.largo[id]) poner(id, x[0]); });
+      }
       // jugadores (activos desde 2025)
       const corte = Date.UTC(2025, 0, 1) / 1000;
       Object.entries(fin.R).forEach(([id, j]) => {

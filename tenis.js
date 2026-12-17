@@ -49,10 +49,10 @@
   /* ---------- jugadores ---------- */
   function jugador(id, nombre, rk, tour) {
     const r = R && R.jug && R.jug[id];
-    const P = R && R.params && R.params[tour];
-    if (r) return { id, nombre: r[0] || nombre, pais: r[1], all: r[3], sup: { H: r[4], C: r[5], G: r[6] }, n: r[7], nS: { H: r[8], C: r[9], G: r[10] }, rk: rk || r[11], forma: r[13] || '', mem: r[15] || null, pico: r[14] || r[3], conocido: true };
+    const P = R && R.params && R.params[tour], largo = (R && R.largo && R.largo[id]) || null;   // Elo con Challengers e ITF
+    if (r) return { id, largo, nombre: r[0] || nombre, pais: r[1], all: r[3], sup: { H: r[4], C: r[5], G: r[6] }, n: r[7], nS: { H: r[8], C: r[9], G: r[10] }, rk: rk || r[11], forma: r[13] || '', mem: r[15] || null, pico: r[14] || r[3], conocido: true };
     const e = (P && P.prior && P.prior.usar !== false) ? T.prior(rk, P.prior) : (rk ? T.prior(rk) : 1500);
-    return { id, nombre, pais: '', all: e, sup: { H: e, C: e, G: e }, n: 0, nS: { H: 0, C: 0, G: 0 }, rk: rk || 0, forma: '', conocido: false };
+    return { id, largo, nombre, pais: '', all: e, sup: { H: e, C: e, G: e }, n: 0, nS: { H: 0, C: 0, G: 0 }, rk: rk || 0, forma: '', conocido: false };
   }
 
   /* ---------- partidos de ESPN ---------- */
@@ -106,7 +106,8 @@
     const A = jugador(m.a.id, m.a.nombre, m.a.rk, m.tour), B = jugador(m.b.id, m.b.nombre, m.b.rk, m.tour);
     const bestOf = (m.ev.mj && m.tour === 'a' && !esQ(m.ronda)) ? 5 : 3;
     const rA = T.rating(A, sup, P.w), rB = T.rating(B, sup, P.w), pElo = T.probElo(rA, rB);
-    const p3 = T.ajustar(pElo, T.rasgos(A, B), P.aj);   // corrección medida: pocos partidos en la base y lejos de su mejor nivel
+    const pAj = T.ajustar(pElo, T.rasgos(A, B), P.aj);   // corrección medida: pocos partidos en la base y lejos de su mejor nivel
+    const p3 = T.conBase(pAj, A.largo, B.largo, sup, P.larga, m.ts);   // mezcla medida con el Elo que conoce Challengers e ITF
     let pMod = p3;
     if (bestOf === 5 && P.bo5 === true) { const d = T.ventaja(p3, 0.63, 0.63); pMod = T.pMatchRapido(0.63 + d, 0.63 - d, 5); }
     const k = kalshiDe(m), lg = x => Math.log(x / (1 - x)), cl = x => Math.min(Math.max(x, 0.01), 0.99);
@@ -412,7 +413,7 @@
   function pintarMedicion() {
     const box = $('medicion');
     if (!R || !R.medicion) { box.innerHTML = vacio('Sin medición', 'Todavía no llegó ratings-tenis.json.'); return; }
-    let o = `<div class="nota" style="margin-top:12px">Cada partido de 2024 a hoy se predijo usando <b>solo lo que había antes de jugarse</b> y se comparó con el resultado. Datos: ESPN, ATP y WTA (sin Challengers ni ITF). Actualizado ${new Date(R.gen).toLocaleDateString('es', { day: 'numeric', month: 'short' })} · ${R.partidos.toLocaleString('es')} partidos en la base.</div>`;
+    let o = `<div class="nota" style="margin-top:12px">Cada partido de 2024 a hoy se predijo usando <b>solo lo que había antes de jugarse</b> y se comparó con el resultado. Datos: ESPN, ATP y WTA. Desde el 2 de junio de 2026 también usa el nivel de cada jugador en Challengers e ITF (archivo de Jeff Sackmann, Tennis Abstract, licencia CC BY-NC-SA 4.0). Actualizado ${new Date(R.gen).toLocaleDateString('es', { day: 'numeric', month: 'short' })} · ${R.partidos.toLocaleString('es')} partidos en la base.</div>`;
     ['a', 'w'].forEach(t => {
       const M = R.medicion[t]; if (!M) return;
       const P = R.params[t];
@@ -424,6 +425,7 @@
       const fila3 = (x, nom) => x && x.n ? `<div class="linea"><span>${nom}</span><b>${pct(x.acierto, 1)} <small>vs ${pct(x.siempreLoComun, 1)}</small></b></div>` : '';
       o += `<div class="nota" style="margin-bottom:6px">Mercados en 2026 (dura): acierto del modelo <small>vs elegir siempre lo más común</small></div><div class="lineas">${fila3(M.sinSet && M.sinSet.H, 'Favorito gana sin perder set')}${fila3(M.handicap && M.handicap.H, 'Favorito −3.5 games')}${fila3(M.totales && M.totales.H, 'Total de games (línea ' + (M.totales && M.totales.H ? M.totales.H.linea : '') + ')')}</div>`;
       if (M.bo5) o += `<div class="nota">Grand Slam a 5 sets: ${M.bo5.n} partidos, acierto ${pct(M.bo5.acierto, 1)}. ${M.bo5.usar5 ? 'Convertir a 5 sets mejora la predicción: se usa.' : 'Convertir a 5 sets no mejoró: se usa la probabilidad a 3 sets.'}</div>`;
+      if (P.larga && M.larga && M.larga.n) o += `<div class="nota">Con Challengers e ITF, desde el 2 de junio: ${M.larga.n.toLocaleString('es')} partidos, acierta ${pct(M.larga.despues, 1)} (sin ellos, ${pct(M.larga.antes, 1)}).</div>`;
       o += `<div class="nota">Parámetros medidos: superficie ${Math.round(P.w * 100)}% · K ×${P.kM} · prior por ranking ${P.prior && P.prior.usar !== false ? 'sí' : 'no'}.</div>`;
     });
     box.innerHTML = o;
