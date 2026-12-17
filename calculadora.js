@@ -46,7 +46,9 @@ const prob=(c,x)=>x[3]===2?add(c.H,x[2]):(x[3]===1?add(c.M,x[2])/(1-add(c.M,(i,j
 const SITIO='https://site.api.espn.com/apis/site/v2/sports/', CORE='https://sports.core.api.espn.com/v2/sports/';
 const RUTA={nba:['basketball/nba','basketball/leagues/nba'],nhl:['hockey/nhl','hockey/leagues/nhl'],nfl:['football/nfl','football/leagues/nfl'],mlb:['baseball/mlb','baseball/leagues/mlb']};
 const DEPN={fut:'Fútbol',nba:'NBA',nhl:'NHL',nfl:'NFL',mlb:'MLB'};
-const LIGAS=T.LIGAS.filter(l=>l.dep==='fut').concat(['nba','nhl','nfl','mlb'].map(d=>({dep:d,slug:'',n:DEPN[d],k:d})));
+/* copas de fútbol: en el filtro van aparte de las ligas. Las supercopas (enero) solo están aquí */
+const COPAS={'uefa.champions':1,'uefa.europa':1,'uefa.europa.conf':1,'esp.copa_del_rey':1,'eng.league_cup':1,'eng.fa':1,'ita.coppa_italia':1,'ger.dfb_pokal':1,'fra.coupe_de_france':1,'esp.super_cup':1,'ita.super_cup':1}, DIAS=5;
+const LIGAS=T.LIGAS.filter(l=>l.dep==='fut').concat([['esp.super_cup','Supercopa de España'],['ita.super_cup','Supercopa de Italia']].map(l=>({dep:'fut',slug:l[0],n:l[1],k:'fut/'+l[0]})),['nba','nhl','nfl','mlb'].map(d=>({dep:d,slug:'',n:DEPN[d],k:d})));
 const url={dia:(l,dia)=>SITIO+(l.dep==='fut'?'soccer/'+l.slug:RUTA[l.dep][0])+'/scoreboard?limit=200&dates='+dia+'&_='+Date.now(),
  linea:g=>CORE+(g.dep==='fut'?'soccer/leagues/'+g.slug:RUTA[g.dep][1])+'/events/'+g.id+'/competitions/'+g.id+'/odds?limit=25&_='+Date.now(),
  resumen:g=>SITIO+(g.dep==='fut'?'soccer/'+g.slug:RUTA[g.dep][0])+'/summary?event='+g.id+'&_='+Date.now()};
@@ -220,7 +222,7 @@ async function jugadaDe(x){
  else js=candDos(dosLados(q,k,g),q.linea||null,us);
  return tarjeta(i,js);
 }
-const API={dec,show,maxCent,juega,mat,add,goals,PL,TODAS,partido,prob,LIGAS,DEPN,url,cuotas,serie,pagosKalshi,medioKalshi,plantel,dosLados,noticias,ultimos,gente,faltan,faltaTxt,estado,razones,ausentes,decide,tope,LADO,candDos,candFut,tarjeta,buscarJuego,jugadaDe,cuotaDe};
+const API={dec,show,maxCent,juega,mat,add,goals,PL,TODAS,partido,prob,LIGAS,COPAS,DIAS,DEPN,url,cuotas,serie,pagosKalshi,medioKalshi,plantel,dosLados,noticias,ultimos,gente,faltan,faltaTxt,estado,razones,ausentes,decide,tope,LADO,candDos,candFut,tarjeta,buscarJuego,jugadaDe,cuotaDe};
 root.OVACalculadora=API; if(nodo) module.exports=API;
 if(!root.document||!root.document.getElementById('slip')) return;
 
@@ -301,13 +303,16 @@ $('news').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!
 function start(d){try{const x=d&&d.f?d:JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.f&&x.pay)S=Object.assign(copy(EMPTY),x)}catch(e){}if(S.info)S.info.carga=false;if(S.info&&Date.now()-(S.info.t||0)>36e5*3)S=Object.assign(copy(EXTRA),copy(DEMO));fill();all()}
 
 /* ---------- partidos de hoy ---------- */
-let JS=[], dep='fut', turno=0, ult=null;
+let JS=[], dep='fut', cual='', turno=0, ult=null;
 const hhmm=t=>new Date(t).toLocaleTimeString('es-US',{hour:'numeric',minute:'2-digit'}), dia=t=>{ const d=new Date(t), h=new Date(); return d.toDateString()===h.toDateString()?'':(d.toDateString()===new Date(h.getTime()+864e5).toDateString()?'mañana ':d.toLocaleDateString('es-US',{weekday:'short'})+' '); };
 const par=g=>g.dep==='fut'?[g.h,g.a]:[g.a,g.h];
-function lista(){ const ya=Date.now(), l=JS.filter(g=>g.dep===dep&&g.st==='pre'&&!g.anulado&&g.ts>ya-9e5).sort((a,b)=>a.ts-b.ts);
+function lista(){ const ya=Date.now(), todos=JS.filter(g=>g.dep===dep&&g.st==='pre'&&!g.anulado&&g.ts>ya-9e5).sort((a,b)=>a.ts-b.ts), l=dep==='fut'&&cual?todos.filter(g=>g.slug===cual):todos;
+ /* filtro por liga o copa: las que no tienen partido en estos días se ven, pero apagadas */
+ const cu={}; todos.forEach(g=>{ cu[g.slug]=(cu[g.slug]||0)+1; }); const op=c=>LIGAS.filter(x=>x.dep==='fut'&&!!COPAS[x.slug]===c).sort((a,b)=>(cu[b.slug]?1:0)-(cu[a.slug]?1:0)).map(x=>`<option value="${x.slug}"${cu[x.slug]||x.slug===cual?'':' disabled'}>${esc(x.n)} ${cu[x.slug]?'('+cu[x.slug]+')':'· sin partidos'}</option>`).join('');
+ $('cualL').hidden=dep!=='fut'; if(document.activeElement!==$('cual')){ $('cual').innerHTML=`<option value="">Todas las ligas y copas (${todos.length})</option><optgroup label="Copas">${op(true)}</optgroup><optgroup label="Ligas">${op(false)}</optgroup>`; $('cual').value=cual; }
  $('deps').innerHTML=Object.keys(DEPN).filter(d=>d==='fut'||JS.some(g=>g.dep===d&&g.st==='pre')).map(d=>`<button type="button" data-d="${d}" aria-pressed="${d===dep}">${DEPN[d]}</button>`).join('');
- $('juegos').innerHTML=l.slice(0,60).map(g=>`<button type="button" data-g="${esc(g.key)}"${ult&&ult.key===g.key?' aria-current="true"':''}><span>${dia(g.ts)}${hhmm(g.ts)}</span><b>${esc(par(g)[0].c)} – ${esc(par(g)[1].c)}</b><small>${esc(g.liga)}</small></button>`).join('')||`<p>${JS.length?'No hay partidos por empezar hoy ni mañana.':'Cargando partidos…'}</p>`; }
-async function cargar(){ const t=Date.now(), ds=[T.diaJuego(t),T.diaJuego(t+864e5)], cola=LIGAS.flatMap(l=>ds.map(d=>[l,d])), v={}; let bien=0;
+ $('juegos').innerHTML=l.slice(0,150).map(g=>`<button type="button" data-g="${esc(g.key)}"${ult&&ult.key===g.key?' aria-current="true"':''}><span>${dia(g.ts)}${hhmm(g.ts)}</span><b>${esc(par(g)[0].c)} – ${esc(par(g)[1].c)}</b><small>${esc(g.liga)}</small></button>`).join('')||`<p>${JS.length?'No hay partidos por empezar en los próximos '+DIAS+' días.':'Cargando partidos…'}</p>`; }
+async function cargar(){ const t=Date.now(), ds=Array.from({length:DIAS},(_,i)=>T.diaJuego(t+i*864e5)), cola=ds.flatMap(d=>LIGAS.map(l=>[l,d])), v={}; let bien=0;
  const uno=async()=>{ while(cola.length){ const [l,d]=cola.shift(), j=await callado(pedir(url.dia(l,d))); if(!j) continue; bien++; T.leerJuegos(j,l).forEach(g=>{ v[g.key]=g; }); JS=Object.values(v); lista(); } };
  await Promise.all([1,2,3,4,5,6].map(uno)); if(!bien) $('juegos').innerHTML='<p>No pude leer los partidos. Revisa la conexión y toca Actualizar.</p>'; else lista(); }
 async function abrir(g){ const yo=++turno, st=$('st'); ult=g; lista(); st.textContent='Leyendo las cuotas de '+par(g)[0].c+' – '+par(g)[1].c+'…';
@@ -323,6 +328,7 @@ async function extra(g,r,info,yo){
  const [n,f,val]=await Promise.all([Promise.all([[g.h,false],[g.a,false],[g.h,true],[g.a,true]].map(([e,en])=>callado(pedir(url.noticias(g,e.id,en))).then(j=>[j,en]))), leerFaltan(g,r,info.once), leerValores(g)]);
  if(yo!==turno||S.info!==info) return; info.carga=false; info.noti=n.some(x=>x[0])?noticias(n,[g.h.id,g.a.id],Date.now()):null; if(f) info.falta=f; info.rz=r?razonesDe(g,r,info.linea,f,val):null; verdict(); news(); save(); }
 $('deps').addEventListener('click',e=>{ const b=e.target.closest('[data-d]'); if(b){ dep=b.dataset.d; lista(); } });
+$('cual').addEventListener('change',()=>{ cual=$('cual').value; $('cual').blur(); lista(); $('juegos').scrollTop=0; });
 $('juegos').addEventListener('click',e=>{ const b=e.target.closest('[data-g]'), g=b&&JS.find(x=>x.key===b.dataset.g); if(g) abrir(g); });
 $('res').addEventListener('click',e=>{ if(e.target.closest('[data-mano]')) $('clear').click(); });
 $('upd').addEventListener('click',()=>{ cargar(); if(ult) abrir(ult); });

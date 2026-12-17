@@ -937,6 +937,7 @@ sec('🧮 Calculadora de valor (calculadora.html, calculadora.js): página apart
  const gj=(id,h,a,t)=>({id,ts:t,h:{n:h},a:{n:a}}),lj=[gj('1','Ajax Amsterdam','Getafe',ya),gj('2','AS Monaco','Lincoln Red Imps',ya)];
  ok('OVA encuentra el juego en ESPN por id o por los dos nombres; si no está, no inventa',C.buscarJuego(lj,{id:'2'}).id==='2'&&C.buscarJuego(lj,{local:'Ajax',visita:'Getafe',ts:ya}).id==='1'&&C.buscarJuego(lj,{local:'Ajax',visita:'Sevilla',ts:ya})===null);
  ok('los últimos partidos salen del más nuevo al más viejo',C.ultimos({lastFiveGames:[{team:{id:'2'},events:[{id:'a',gameDate:'2026-11-28T00:00Z'},{id:'b',gameDate:'2026-12-13T00:00Z'}]}]})['2'].join()==='b,a'&&Object.keys(C.ultimos(null)).length===0);
+ ok('copas: están todas en el filtro, aparte de las ligas, y la lista trae 5 días',['esp.copa_del_rey','eng.fa','eng.league_cup','ita.coppa_italia','ger.dfb_pokal','fra.coupe_de_france','uefa.champions','uefa.europa','uefa.europa.conf'].every(s=>C.COPAS[s]&&C.LIGAS.some(l=>l.slug===s))&&!C.COPAS['eng.1']&&C.DIAS===5&&/id="cual"/.test(h)&&/sin partidos/.test(js));
  ok('cada deporte pide a ESPN su dirección, siempre fresca, y sabe su serie de Kalshi',/soccer\/esp\.copa_del_rey\/scoreboard\?.*dates=20261217&_=\d+$/.test(C.url.dia(C.LIGAS.find(l=>l.slug==='esp.copa_del_rey'),'20261217'))&&/hockey\/leagues\/nhl\/events\/7\//.test(C.url.linea({dep:'nhl',id:'7'}))&&C.serie({dep:'nfl'})==='KXNFL'&&C.serie({dep:'fut',slug:'esp.1'})===KV.SERIES['esp.1']);
 }
 
