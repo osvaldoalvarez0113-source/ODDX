@@ -7,7 +7,9 @@
 var PIEZAS=[['OVAReloj','reloj.js'],['OVAReloj.mlb','relojus.js'],['OVAKalshiVivo','kalshivivo.js'],['OVATiempo','tiempo.js'],['OVACalculadora','calculadora.js']], MEM={}, listo=null;
 var CSS='.rz{border-left:6px solid var(--mut,#999);background:var(--bg2,rgba(127,127,127,.12));border-radius:12px;padding:12px 14px;margin:0 0 14px;color:var(--txt,inherit);font-size:14.5px;line-height:1.45;text-align:left}'+
  '.rz.si{border-color:var(--good,#3DD68C)}.rz.es{border-color:var(--hot,#FFB224)}.rz h3{font-size:20px;line-height:1.2;font-weight:800;margin:0 0 6px;letter-spacing:0;text-transform:none;color:var(--txt,inherit)}.rz.si h3{color:var(--good,#3DD68C)}.rz.es h3{color:var(--hot,#FFB224)}'+
- '.rz p{margin:6px 0}.rz ul{margin:0;padding-left:18px}.rz li{margin:4px 0}.rz summary{cursor:pointer;font-weight:700;padding:11px 0;min-height:44px;box-sizing:border-box}.rz .rzN{font-size:12.5px;color:var(--mut,inherit)}.rz button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line2,#888);background:none;color:inherit;font:inherit;font-weight:700}';
+ '.rz p{margin:6px 0}.rz ul{margin:0;padding-left:18px}.rz li{margin:4px 0}.rz summary{cursor:pointer;font-weight:700;padding:11px 0;min-height:44px;box-sizing:border-box}.rz .rzN{font-size:12.5px;color:var(--mut,inherit)}.rz button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line2,#888);background:none;color:inherit;font:inherit;font-weight:700}'+
+ /* un solo consejo: si la tarjeta ya contestó, la Conclusión de abajo se queda en decir quién es el favorito (sin «Qué haría», sin confianza y sin «ninguno llega con algo especial») */
+ '.v4[data-rz] .v4An .anC,.v4[data-rz] .v4An .anChip,.v4[data-rz] .v4An .anS4,.v4[data-rz] .v4Concl>.rvLs{display:none}.v4[data-rz] .v4An .anHd b{font-size:0}.v4[data-rz] .v4An .anHd b:after{content:"Quién es el favorito";font-size:12px}';
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return '&#'+c.charCodeAt(0)+';'; }); }
 function hay(n){ return n.split('.').reduce(function(o,k){ return o&&o[k]; },root); }
 /* ¿tiene sentido? solo antes del juego y hasta 7 días antes */
@@ -25,10 +27,12 @@ function buscar(){
  var d=root.document; if(!d.getElementById('rzCss')){ var st=d.createElement('style'); st.id='rzCss'; st.textContent=CSS; d.head.appendChild(st); }
  [].forEach.call(d.querySelectorAll('[data-jugada]:not([data-ya])'),function(el){ el.setAttribute('data-ya','1'); llenar(el); });
 }
+/* ¿la tarjeta da un consejo? «Todavía no hay cuotas» no cuenta */
+function contesto(h){ return /class="rz (si|es|nv)"/.test(h||'')&&!/Todavía no hay cuotas/.test(h); }
 function llenar(el){
  var x; try{ x=JSON.parse(el.getAttribute('data-jugada')); }catch(e){ el.innerHTML=''; return; }
- leer(x).then(function(h){ el.innerHTML=h||''; },function(){ el.innerHTML='<div class="rz"><h3>No pude leer los precios</h3><p>Revisa la conexión.</p><button type="button">Probar otra vez</button></div>'; el.querySelector('button').onclick=function(e){ e.stopPropagation(); el.innerHTML=espera(); llenar(el); }; });
+ leer(x).then(function(h){ el.innerHTML=h||''; var v=el.closest&&el.closest('.v4'); if(v&&contesto(h)) v.setAttribute('data-rz','1'); },function(){ el.innerHTML='<div class="rz"><h3>No pude leer los precios</h3><p>Revisa la conexión.</p><button type="button">Probar otra vez</button></div>'; el.querySelector('button').onclick=function(e){ e.stopPropagation(); el.innerHTML=espera(); llenar(el); }; });
 }
-var API={hueco:hueco,toca:toca,buscar:buscar,clave:clave,PIEZAS:PIEZAS};
+var API={contesto:contesto,hueco:hueco,toca:toca,buscar:buscar,clave:clave,PIEZAS:PIEZAS};
 root.OVALaJugada=API; if(typeof module!=='undefined'&&module.exports) module.exports=API;
 })(typeof window!=='undefined'?window:globalThis);

@@ -177,7 +177,7 @@
     if (ctx._modo4) {
       return css + '<div class="anBox v4An"><div class="anHd"><b>✅ Conclusión</b><span class="anChip">' + r.etq + '</span></div>' +
         (ctx._titulo ? '<div class="v4Tit">' + ctx._titulo + '</div>' : '') +
-        '<div class="anP">' + [r.s1, r.s3, r.s4].filter(Boolean).join(' ') + '</div>' +
+        '<div class="anP">' + [r.s1, r.s3, r.s4 && '<span class="anS4">' + r.s4 + '</span>'].filter(Boolean).join(' ') + '</div>' +
         '<div class="anC"><b>Qué haría:</b> ' + r.cierre + (r.porque.length ? ' <span style="color:var(--mut)">(Baja la confianza: ' + r.porque.join('; ') + '.)</span>' : '') + '</div></div>';
     }
     return css + '<div class="anBox"><div class="anHd"><b>🧠 El análisis</b><span class="anChip">' + r.etq + '</span></div>' +
