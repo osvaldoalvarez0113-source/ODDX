@@ -1,0 +1,42 @@
+name: Bajar valor de los jugadores de futbol (solo mide)
+
+# Alineaciones y valor de mercado (dataset público CC0 en Hugging Face, copia de transfermarkt-datasets) para medir si el valor del once
+# titular mejora el modelo de fútbol. Deja solo un resumen por partido en la rama datos-valor-futbol. No toca main ni las apps.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/medicion/valor_futbol_bajar.py
+      - .github/workflows/medir-valor-futbol.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: medir-valor-futbol
+  cancel-in-progress: false
+
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar
+        run: |
+          mkdir -p /tmp/tm && cd /tmp/tm
+          for f in games game_lineups player_valuations; do
+            curl -fsSL --retry 3 -o $f.csv "https://huggingface.co/datasets/ngeorgea/transfermarkt-player-scores/resolve/main/$f.csv"
+          done
+          ls -la
+      - name: Resumir
+        run: |
+          pip install -q pandas
+          set -o pipefail
+          python3 scripts/medicion/valor_futbol_bajar.py /tmp/tm 2>&1 | tee salida.txt
+          mkdir -p /tmp/res && cp valor_once.csv salida.txt /tmp/res/
+      - name: Guardar (rama datos-valor-futbol)
+        run: |
+          cd /tmp/res && git init -q -b datos-valor-futbol && git config user.name "escaner-ova" && git config user.email "escaner-ova@users.noreply.github.com"
+          git add -A && git commit -q -m "valor del once titular (Transfermarkt, CC0)" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" datos-valor-futbol
