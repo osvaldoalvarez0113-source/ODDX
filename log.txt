@@ -18,6 +18,6 @@ mlb: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
 futbol: con modelo de afuera 3
 futbol: 42 partidos vistos · 33 guardados/refrescados antes de empezar · ESPN 0
 tenis: con modelo de afuera 21
-tenis: 29 partidos vistos · 7 guardados/refrescados antes de empezar · ESPN 0
+tenis: 29 partidos vistos · 6 guardados/refrescados antes de empezar · ESPN 0
 avisos: tema privado sí · pendientes 1 · problemas del vigilante 1 · detective 0 grupos
 calificados ahora: 0 · ascensos: 0 · total guardados: 1048
