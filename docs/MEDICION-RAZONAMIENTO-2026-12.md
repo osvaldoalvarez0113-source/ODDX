@@ -22,6 +22,10 @@ Con 0 o 1 razones sí cumple. «Menos de 3.5» no tiene ese problema (68.0% → 
 
 **Sin medir:** las bajas (no están en esos datos), los otros deportes, y los precios de Kalshi de verdad (se supuso 1.5¢ por encima del %).
 
+**Ambos anotan (17-dic-2026).** Kalshi lo vende (serie `…BTTS`, a 90 minutos), así que entró a la regla. Medido igual: «Ambos anotan» con la regla decía 60.3% y pasó 59.7% (595), cumple.
+«Ambos anotan: no» con 2 razones o más decía 58.8% y pasó 52.1% (357, z −2.6): el mismo problema que «Menos de 2.5», queda fuera. Con «Más de 3.5» y «Ambos anotan» dentro,
+lo que escoge es 5,506 jugadas: decía 64.8% y pasó 66.4%.
+
 **La mejor de todas (`mejorDeTodas`, `escoger`).** Mira los juegos de 24 horas. Entre las que se sostienen a 70¢ o menos, las mejor pagadas (a 1¢ de la mejor) y de esas la más probable.
 Medido sin el precio de Kalshi (no hay histórico): la más probable de cada día hasta 70¢ decía 65.0% y acertó 67.6% (929 días); hasta 75¢, 69.5% y 71.3% (1,040 días). Solo fútbol.
 

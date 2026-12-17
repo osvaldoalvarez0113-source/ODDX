@@ -72,7 +72,7 @@ const serie=g=>g.dep==='fut'?K.SERIES[g.slug]:{nba:'KXNBA',mlb:'KXMLB',nhl:'KXNH
 /* precio de compra en Kalshi de cada jugada que vende: {clave: '58¢'} */
 function pagosKalshi(k){
  const o={}, pon=(c,lado,l)=>{ const x=K.precio(k,lado,l); if(x) o[c]=x.c+'¢'; };
- pon('L','L'); pon('E','E'); pon('V','V'); pon('LX','LE'); pon('XV','VE'); pon('o15','M',1.5); pon('o25','M',2.5); pon('u25','N',2.5); pon('o35','M',3.5); pon('u35','N',3.5); return o;
+ pon('L','L'); pon('E','E'); pon('V','V'); pon('LX','LE'); pon('XV','VE'); pon('o15','M',1.5); pon('o25','M',2.5); pon('u25','N',2.5); pon('o35','M',3.5); pon('u35','N',3.5); pon('bt','A'); pon('nbt','NA'); return o;
 }
 /* el % de Kalshi para ganador, empate y visita (precio medio entre compra y venta, sumando 1); null si falta alguno */
 function medioKalshi(k){ const m=['L','E','V'].map(x=>{ const p=K.precio(k,x); return p&&p.m; }); if(m.some(x=>!(x>0))) return null; const s=m[0]+m[1]+m[2]; return s>0.8&&s<1.25?m.map(x=>x/s):null; }
@@ -158,7 +158,7 @@ const LADO={L:'l',LX:'l',Ldnb:'l',V:'v',XV:'v',Vdnb:'v',o15:'+1.5',o25:'+2.5',o3
 const tope=p=>Math.min(75,Math.floor(100*p+3.05));
 /* js = [{n, a: lado, p, c: centavos que cuesta, pierde}]. Va si sale 55% o más, cuesta 75¢ o menos, no más de 3¢ por encima de su % y tiene 2 razones o más, y más que las que hay en contra */
 function decide(js,rz){
- const l=js.map(j=>{ const f=rz.filter(r=>r.a===j.a), k=rz.filter(r=>r.a===contra(j.a)), d=j.c-100*j.p; const caro=d>3.05, mala=j.a==='-2.5', bien=!mala&&j.p>=0.55&&f.length>=2&&k.length<f.length; return Object.assign({},j,{f:f,k:k,d:d,tope:tope(j.p),casi:bien&&(caro||j.c>75)&&j.c-tope(j.p)<=4,no:j.p<0.55?'sale '+Math.round(100*j.p)+'%, falla '+(j.p<0.5?'más de la mitad':'casi la mitad'):j.c>75?'paga muy poco ('+Math.round(j.c)+'¢ para ganar '+(100-Math.round(j.c))+')':caro?'está cara: cuesta '+Math.round(j.c)+'¢ y el tope es '+tope(j.p)+'¢':mala?'medida: cuando todo apuntaba a pocos goles decía 62% y acertó 52%':f.length<2?(f.length?'solo tiene una razón: '+f[0].t:'no tiene razones, solo la cuota'):k.length>=f.length?'hay tantas razones en contra como a favor':''}); });
+ const l=js.map(j=>{ const f=rz.filter(r=>r.a===j.a), k=rz.filter(r=>r.a===contra(j.a)), d=j.c-100*j.p; const caro=d>3.05, mala=j.a==='-2.5', bien=!mala&&j.p>=0.55&&f.length>=2&&k.length<f.length; return Object.assign({},j,{f:f,k:k,d:d,tope:tope(j.p),casi:bien&&(caro||j.c>75)&&j.c-tope(j.p)<=4,no:j.p<0.55?'sale '+Math.round(100*j.p)+'%, falla '+(j.p<0.5?'más de la mitad':'casi la mitad'):j.c>75?'paga muy poco ('+Math.round(j.c)+'¢ para ganar '+(100-Math.round(j.c))+')':caro?'está cara: cuesta '+Math.round(j.c)+'¢ y el tope es '+tope(j.p)+'¢':mala?(j.id==='nbt'?'medida: «ambos anotan: no» decía 59% y acertó 52%':'medida: cuando todo apuntaba a pocos goles decía 62% y acertó 52%'):f.length<2?(f.length?'solo tiene una razón: '+f[0].t:'no tiene razones, solo la cuota'):k.length>=f.length?'hay tantas razones en contra como a favor':''}); });
  const ord=(a,b)=>(b.f.length-b.k.length)-(a.f.length-a.k.length)||b.p-a.p, si=l.filter(j=>!j.no).sort(ord), ca=si[0]?null:l.filter(j=>j.casi).sort(ord)[0]||null; return {va:si[0]||null,casi:ca,otras:l.filter(j=>j!==si[0]&&j!==ca).sort((a,b)=>(a.no?1:0)-(b.no?1:0)||b.p-a.p)};
 }
 /* jugadas con precio: Kalshi si la vende; si no, la casa. c = centavos */
@@ -199,7 +199,7 @@ function dosLados(q,k,g){
 let EV={};
 const pedir=u=>{ const c=new AbortController(), t=setTimeout(()=>c.abort(),9000); return fetch(u,{signal:c.signal}).then(x=>{ if(!x.ok) throw new Error(x.status); return x.json(); }).finally(()=>clearTimeout(t)); }, callado=p=>p.catch(()=>null);
 async function kalshi(g){ const s=serie(g); if(!s) return null; const e=EV[s]; if(!e||Date.now()-e.t>6e4){ const j=await callado(pedir(K.PUENTE+'/events?series_ticker='+s+'GAME&status=open&with_nested_markets=true&limit=200')); EV[s]={t:Date.now(),l:(j&&j.events)||[]}; }
- const k=K.juego(EV[s].l,T.paraKalshi(g),s); if(!k) return null; const m=await callado(pedir(K.PUENTE+'/markets?limit=100&event_ticker='+k.total)); k.t=m&&K.leerGoles(m.markets); return k; }
+ const k=K.juego(EV[s].l,T.paraKalshi(g),s); if(!k) return null; const [m,b]=await Promise.all([callado(pedir(K.PUENTE+'/markets?limit=100&event_ticker='+k.total)),g.dep==='fut'?callado(pedir(K.PUENTE+'/markets?limit=10&event_ticker='+k.ev.replace(s+'GAME-',s+'BTTS-'))):null]); k.t=m&&K.leerGoles(m.markets); k.b=b&&K.leerBtts(b.markets); return k; }
 /* quién falta de cada equipo, con las últimas 5 alineaciones (solo fútbol) */
 function leerFaltan(g,r,once){
  if(g.dep!=='fut') return Promise.resolve(null); const ya=new Map(), u=ultimos(r), pas=id=>{ if(!ya.has(id)) ya.set(id,callado(pedir(url.pasado(id)))); return ya.get(id); };
