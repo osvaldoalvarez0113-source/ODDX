@@ -5,6 +5,7 @@
    La idea: en vez de una sola fórmula, varios «modelos» pronostican cada juego a la vez y se lleva la tabla de quién acierta.
    1) GUARDA, ANTES de que empiece cada juego, lo que dice cada competidor (se puede refrescar hasta el inicio, nunca después).
    2) CALIFICA solo con el resultado final de ESPN (3.5 h después del inicio; pospuesto/cancelado o 8 días sin dato = no cuenta).
+      Fútbol SIEMPRE a 90 minutos: en copas con prórroga o penales cuentan solo los goles hasta el 90 (sin ese dato, no cuenta).
    3) ASCIENDE: el titular de cada deporte es el que se muestra primero. Un suplente le quita el puesto solo si, en los juegos
       donde ESCOGEN DISTINTO, le gana claramente (20+ duelos y z ≥ 1.645, ~95%). Regla fijada el 20-nov-2026, antes de ver datos.
    4) MAPA DE CONFIANZA: con lo calificado del titular, cuánto acierta por zona (franja de 5 puntos del % y si el pick es
@@ -128,6 +129,35 @@ function consenso(ps) {
 }
 
 /* ---------- partidos de ESPN (equipos y tenis) ---------- */
+/* Fútbol de copa que siguió en prórroga o penales: el 1X2, los goles y lo que dicen los competidores son a 90 minutos, pero el marcador
+   de ESPN trae también los goles de la prórroga. Se cuentan los goles hasta el 90 (90'+4' vale), igual que a90() de tiempo.js.
+   null = los goles de ESPN no cuadran con el marcador: ese partido no se puede calificar a 90. */
+function marcador90(c, hId, aId, hs, as) {
+  const t = { [hId]: 0, [aId]: 0 }, o = { [hId]: 0, [aId]: 0 };
+  (c.details || []).forEach(d => {
+    if (!d.scoringPlay || d.shootout) return;
+    const q = String((d.team || {}).id), m = /^(\d+)/.exec(String((d.clock || {}).displayValue || ''));
+    if (!(q in t) || !m) return;
+    t[q]++; if (+m[1] <= 90) o[q]++;
+  });
+  return t[hId] === hs && t[aId] === as ? [o[hId], o[aId]] : null;
+}
+const esExtra = (st, per) => /AET|PEN|EXTRA|SHOOTOUT|OVERTIME/.test(st.name || '') || per > 2;
+/* los 11 partidos de copa calificados con la prórroga antes del 17-dic-2026 (revisados uno por uno en ESPN): marcador a los 90 */
+const A90 = { 401936422: [0, 0], 401936408: [3, 3], 401936412: [1, 1], 401936403: [4, 4], 401936404: [0, 0], 401932936: [3, 3], 401933798: [2, 2],
+  401933794: [2, 2], 401933815: [0, 0], 401936421: [0, 0], 401933791: [2, 2] };
+function corregir90(reg) {
+  let n = 0;
+  Object.keys(A90).forEach(ext => {
+    const it = reg.items['futbol|' + ext]; if (!it || !it.res || it.res === 'X' || it.a90) return;
+    it.gf = [it.gl, it.gv]; it.gl = A90[ext][0]; it.gv = A90[ext][1]; it.a90 = 1;
+    it.res = it.gl > it.gv ? 'L' : (it.gv > it.gl ? 'A' : 'D');
+    if (it.mk) ['tot', 'han'].forEach(tp => { if (it.mk[tp]) it.mk[tp].res = resultadoMercado(tp, it.mk[tp].l, it.gl, it.gv); });
+    if (it.jg) it.jg.forEach(j => { j.r = J.calificarJugada(j.e, it.res, it.gl, it.gv); });
+    n++;
+  });
+  return n;
+}
 function partidosDe(j, dep, ruta) {
   const out = [];
   ((j && j.events) || []).forEach(e => {
@@ -149,12 +179,16 @@ function partidosDe(j, dep, ruta) {
       const nom = x => (x.team && x.team.displayName) || (x.athlete && (x.athlete.displayName || x.athlete.fullName)) || '';
       const sc = x => { const v = x.score && typeof x.score === 'object' ? x.score.value : x.score; const n = parseFloat(v); return isFinite(n) ? n : null; };
       if (/^(tbd|tba|bye|qualifier|por definir)?$/i.test(nom(h).trim()) || /^(tbd|tba|bye|qualifier|por definir)?$/i.test(nom(a).trim())) return;
+      const per = +((c.status && c.status.period) || (e.status && e.status.period) || 0);
+      const extra = dep === 'futbol' && st.completed === true && esExtra(st, per);
+      const m90 = extra ? marcador90(c, String((h.team && h.team.id) || h.id || ''), String((a.team && a.team.id) || a.id || ''), sc(h), sc(a)) : null;
       out.push({
+        extra: extra, sin90: extra && !m90, final: extra ? [sc(h), sc(a)] : null,
         ext: String(dep === 'tenis' ? c.id : e.id), ruta: ruta, ts: ts, estado: st.state || '', fin: st.completed === true,
         anulado: /POSTPONED|CANCELED|CANCELLED|ABANDONED|SUSPENDED|FORFEIT|WALKOVER|RETIRED/i.test(st.name || ''),
         local: nom(h), visita: nom(a), hAb: (h.team && h.team.abbreviation) || '', aAb: (a.team && a.team.abbreviation) || '', hId: String((h.team && h.team.id) || h.id || ''), aId: String((a.team && a.team.id) || a.id || ''),
         hRk: (h.curatedRank && h.curatedRank.current) || 0, aRk: (a.curatedRank && a.curatedRank.current) || 0,
-        hs: sc(h), as: sc(a), hGano: h.winner === true, aGano: a.winner === true, tour: tour,
+        hs: m90 ? m90[0] : sc(h), as: m90 ? m90[1] : sc(a), hGano: h.winner === true, aGano: a.winner === true, tour: tour,
         neutral: c.neutralSite === true, evNombre: e.name || '', mj: !!e.major, ronda: (c.round && c.round.displayName) || '',
         mercado: dep === 'tenis' ? null : (function () { const k = AR.lineaEspn(c); return k ? arr(k.L, k.A, k.D) : null; })(),
         lineas: dep === 'tenis' ? null : (function () { try { return US.parseOdds(c); } catch (e) { return null; } })(),
@@ -170,6 +204,7 @@ function resultadoDe(p, dep) {
   if (!p.fin) return null;
   if (dep === 'tenis') return p.hGano && !p.aGano ? 'L' : (p.aGano && !p.hGano ? 'A' : 'X');
   if (p.hs == null || p.as == null) return null;
+  if (dep === 'futbol' && p.sin90) return 'X';               // hubo prórroga y no se sabe cómo iba a los 90: no cuenta
   if (p.hs > p.as) return 'L';
   if (p.as > p.hs) return 'A';
   return dep === 'futbol' ? 'D' : 'X';
@@ -830,7 +865,7 @@ function calificar(reg, porRuta, ahora) {
     let r = resultadoDe(p, it.dep);
     if (r === null && ahora - it.ts > REGLAS.DIAS_MAX * D) r = 'X';
     if (r === null) return;
-    it.res = r; it.tr = ahora; if (p && p.hs != null) { it.gl = p.hs; it.gv = p.as; }
+    it.res = r; it.tr = ahora; if (p && p.hs != null) { it.gl = p.hs; it.gv = p.as; if (p.extra) { it.gf = p.final; it.a90 = 1; } }
     if (it.mk && p && r !== 'X') ['tot', 'han'].forEach(tp => { if (it.mk[tp]) it.mk[tp].res = resultadoMercado(tp, it.mk[tp].l, p.hs, p.as); });
     if (it.jg) it.jg.forEach(j => { j.r = J.calificarJugada(j.e, r, it.gl, it.gv); });
     n++;
@@ -918,7 +953,7 @@ function proximos(reg, tabla, ahora) {
   });
 }
 
-module.exports = { DEPS, REGLAS, NOMBRES, arr, pickDe, zonaDe, mismo, consenso, partidosDe, resultadoDe, competidores, registrar, calificar,
+module.exports = { marcador90, corregir90, DEPS, REGLAS, NOMBRES, arr, pickDe, zonaDe, mismo, consenso, partidosDe, resultadoDe, competidores, registrar, calificar,
   pendientes, resumen, duelos, ascensos, mapa, proximos, prediccionPolymarket, modelosUS, modeloTenis, ymdUTC,
   ARCHIVO, mesesDesde, finalesDe, ajustarMezcla, mezclar, MEZCLA_MIN, rasgosViaje, mco, calendarioFut, descansoDe, medirDescanso, epaDeCSV, modeloEPA, pasa, ponerFabrica: f => { FAB = f; }, ponerLesiones: l => { LES_NBA = l; }, ajusteBajas, mercadosExtra, lineasModelo, resultadoMercado, resumenMercados, modeloNBA, motorFutbol, modeloFutbol, nfeloMapa, clubeloLista, clubeloWeb, clubeloPara, taElo, taBuscar, probTA, mismoClub };
 if (require.main !== module) return;
@@ -1082,6 +1117,7 @@ async function predictorESPN(core, ext) {
     log.push(dep + ': ' + ps.length + ' partidos vistos · ' + n + ' guardados/refrescados antes de empezar · ESPN ' + Object.keys(espn).length);
   }
   // 4) calificar, tabla, ascensos, mapa
+  const n90 = corregir90(reg); if (n90) log.push('futbol: ' + n90 + ' partidos de copa recalificados a 90 minutos');
   const nCal = calificar(reg, porRuta, ahora);
   const tabla = resumen(reg, estado, ahora);
   const hechos = ascensos(reg, tabla, estado, ahora);

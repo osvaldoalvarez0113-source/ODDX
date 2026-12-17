@@ -2369,6 +2369,20 @@ sec('Liga de modelos');
   'soccer/esp.1':LG.partidosDe({events:[ev('f1',t0+3*H,'Real Madrid','FC Barcelona','86','83',{state:'post',fin:true,name:'STATUS_FULL_TIME',hs:'1',as:'1'})]},'futbol','soccer/esp.1')};
  ok('califica 3.5 h después: visita gana → A, empate en fútbol → D',LG.calificar(reg,fin,t0+10*H)===2&&reg.items['nhl|n1'].res==='A'&&reg.items['futbol|f1'].res==='D');
  ok('pospuesto → no cuenta (X)',LG.resultadoDe({anulado:true},'nba')==='X'&&LG.resultadoDe({fin:true,hs:3,as:3},'nba')==='X');
+ {
+  const go=(t,m,x)=>Object.assign({scoringPlay:true,clock:{displayValue:m},team:{id:t}},x);
+  const copa=(id,nom,per,hs,as,ds)=>{const e=ev(id,t0+3*H,'Crewe Alexandra','Plymouth Argyle','396','307',{state:'post',fin:true,name:nom,hs,as}); e.competitions[0].details=ds; e.competitions[0].status.period=per; return LG.partidosDe({events:[e]},'futbol','soccer/eng.fa')[0];};
+  const aet=copa('c1','STATUS_FINAL_AET',4,'3','2',[go('396',"20'"),go('307',"48'"),go('307',"55'"),go('396',"85'"),go('396',"101'")]);
+  const pen=copa('c2','STATUS_FINAL_PEN',5,'1','1',[go('396',"117'"),go('307',"92'"),go('396',"120'",{shootout:true})]);
+  const sin=copa('c3','STATUS_FINAL_AET',4,'2','1',[go('396',"12'")]);
+  const nor=copa('c4','STATUS_FULL_TIME',2,'1','0',[]);
+  const tar=copa('c5','STATUS_FULL_TIME',2,'1','0',[go('396',"90'+4'")]);
+  ok('copa con prórroga: se califica con el marcador a los 90 (3-2 en la prórroga era 2-2 → empate) y guarda el final',LG.resultadoDe(aet,'futbol')==='D'&&aet.hs===2&&aet.as===2&&String(aet.final)==='3,2');
+  ok('copa a penales: los goles de la prórroga y los penales no suman (1-1 era 0-0)',LG.resultadoDe(pen,'futbol')==='D'&&pen.hs===0&&pen.as===0);
+  ok('prórroga sin los goles completos de ESPN → no cuenta (X); un partido normal sigue igual, también con gol en el descuento',LG.resultadoDe(sin,'futbol')==='X'&&LG.resultadoDe(nor,'futbol')==='L'&&LG.resultadoDe(tar,'futbol')==='L'&&nor.final===null);
+  const rv={items:{'futbol|401933794':{dep:'futbol',ext:'401933794',res:'L',gl:3,gv:2,p:{mercado:[.284,.465,.251]},mk:{tot:{l:4.5,p:{mercado:.4},res:'O'}},jg:[{e:{x:'res',s:'AD'},p:.688,r:0}]}}};
+  ok('los partidos de copa viejos se recalifican a 90 una sola vez (resultado, total y jugadas)',LG.corregir90(rv)===1&&LG.corregir90(rv)===0&&rv.items['futbol|401933794'].res==='D'&&rv.items['futbol|401933794'].mk.tot.res==='U'&&rv.items['futbol|401933794'].jg[0].r===1);
+ }
  for(let i=0;i<19;i++) reg.items['nhl|x'+i]={dep:'nhl',ts:t0-50*H,p:{ova:[.6,.4,0],modelo:[.45,.55,0]},res:'A'};
  let e={titular:{},cambios:[]}, tb=LG.resumen(reg,e,t0); LG.ascensos(reg,tb,e,t0);
  ok('con menos de 20 duelos no sube nadie aunque gane todos',tb.nhl.titular==='ova');
