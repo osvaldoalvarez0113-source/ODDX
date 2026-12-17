@@ -21,3 +21,9 @@ Con 0 o 1 razones sí cumple. «Menos de 3.5» no tiene ese problema (68.0% → 
 **Conclusión.** Acierta lo que dice su %: se puede confiar en el número. Las razones EXPLICAN la jugada, no le suben el %: con más razones no sube parejo (2: 65.9%, 3: 68.4%, 4: 65.9%).
 
 **Sin medir:** las bajas (no están en esos datos), los otros deportes, y los precios de Kalshi de verdad (se supuso 1.5¢ por encima del %).
+
+**La mejor de todas (`mejorDeTodas`, `escoger`).** Mira los juegos de 24 horas. Entre las que se sostienen a 70¢ o menos, las mejor pagadas (a 2¢ de la mejor) y de esas la más probable.
+Medido sin el precio de Kalshi (no hay histórico): la más probable de cada día hasta 70¢ decía 65.0% y acertó 67.6% (929 días); hasta 75¢, 69.5% y 71.3% (1,040 días). Solo fútbol.
+
+**Valor desde 40%.** La cuota infla al no favorito: los que decían 27.5% ganaron 24.8%, los de 32.5% ganaron 30.3%, y «no favorito o empate» de 32.6% pasó 29.5%. Marcar valor ahí era engañoso
+(17-dic-2026: «Bremen o empate» 32% a 28¢ salía 1.07). De 40% para arriba cumple.

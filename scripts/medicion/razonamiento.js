@@ -21,4 +21,5 @@ console.log('partidos', N.n, '· con jugada', sale.length, (100 * sale.length / 
 ['L', 'V', 'LX', 'XV', 'o15', 'o25', 'u25', 'u35'].forEach(k => r('  ' + k, sale.filter(x => x.n === k))); [2, 3, 4, 5].forEach(n => r('  ' + n + ' razones' + (n === 5 ? ' o más' : ''), sale.filter(x => n === 5 ? x.f.length >= 5 : x.f.length === n)));
 /* la mejor de cada día: entre las que se sostienen, la más probable */
 const D = {}; sale.forEach(x => { const k = new Date(x.dia).toISOString().slice(0, 10); if (!D[k] || x.p > D[k].p) D[k] = x; }); r('la más probable de cada día', Object.values(D));
+const D7 = {}; sale.filter(x => x.c <= 70).forEach(x => { const k = new Date(x.dia).toISOString().slice(0, 10); if (!D7[k] || x.p > D7[k].p) D7[k] = x; }); r('  y a 70¢ o menos', Object.values(D7));
 [...new Set(sale.map(x => x.t))].sort().forEach(t => r('  temporada ' + t, sale.filter(x => x.t === t)));

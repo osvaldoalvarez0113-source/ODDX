@@ -37,9 +37,9 @@ function partido(o,mas,menos,linea,al,av){
  const t=r.map(x=>x/s), q=mas&&menos?[1/mas,1/menos]:null, ov=q?q[0]/(q[0]+q[1]):null, g=goals(t,ov,linea), l=g[0]*(1+(al||0)/100), m=g[1]*(1+(av||0)/100);
  return {r,s,t,q,ov,g,l,m,M:mat(l,m),H:mat(l*0.45,m*0.45)};
 }
-/* por debajo de 20% no se habla de valor: ahí la cuota infla al que casi nunca gana (5-10% decía 7.9 y pasó 7.2; 10-15% decía 12.6 y pasó 11.5) y el 17-dic-2026
-   los 8 «hay valor» de 19 partidos de verdad eran todos de esos */
-const juega=p=>p>=0.2;
+/* por debajo de 40% no se habla de valor: la cuota infla al no favorito. En 12,911 partidos, los de 25-35% ganaron de 7 a 10% menos de lo que decían (27.5 → 24.8, 32.5 → 30.3)
+   y «no favorito o empate» de 25-40% lo mismo (32.6 → 29.5): un valor de 1.07 ahí es de mentira. De 40% para arriba cumple */
+const juega=p=>p>=0.4;
 const prob=(c,x)=>x[3]===2?add(c.H,x[2]):(x[3]===1?add(c.M,x[2])/(1-add(c.M,(i,j)=>i===j)):add(c.M,x[2]));
 
 /* =============== leer ESPN y Kalshi (puras) =============== */
@@ -228,10 +228,11 @@ async function razonar(g,r,q,k){ const js=candDe(g,q,k); if(!js) return null; co
 /* =============== la mejor de todas =============== */
 /* valor con la comisión de Kalshi (si el precio es de la casa, sin comisión) */
 const valorDe=j=>j.p*(j.kal?dec(j.c+'¢','cent',true):100/j.c);
-/* l = [{g, j}] jugadas que ya pasaron la regla. Las tres respuestas: la más probable, la mejor pagada y la mejor de las dos = entre las mejor pagadas (a 2¢ o menos de la mejor), la más probable */
+/* l = [{g, j}] jugadas que ya pasaron la regla. Las tres respuestas: la más probable, la mejor pagada y la mejor de las dos = entre las de cuota decente (70¢ o menos) y mejor pagadas (a 2¢ o menos de la mejor), la más probable.
+   Medido: la más probable de cada día hasta 70¢ decía 65.0% y acertó 67.6% en 929 días; hasta 75¢, 69.5% → 71.3% en 1,040 */
 function escoger(l){
- if(!l.length) return null; const x=l.map(z=>Object.assign({v:valorDe(z.j)},z)), v=Math.max(...x.map(z=>z.v)), P=(a,b)=>b.j.p-a.j.p||b.v-a.v;
- return {mejor:x.filter(z=>z.v>=v-0.02).sort(P)[0],facil:x.slice().sort(P)[0],precio:x.slice().sort((a,b)=>b.v-a.v||b.j.p-a.j.p)[0],todas:x.sort((a,b)=>b.v-a.v||P(a,b))};
+ if(!l.length) return null; const x=l.map(z=>Object.assign({v:valorDe(z.j)},z)), de=x.filter(z=>z.j.c<=70.5), b=de.length?de:x, v=Math.max(...b.map(z=>z.v)), P=(a,b)=>b.j.p-a.j.p||b.v-a.v;
+ return {mejor:b.filter(z=>z.v>=v-0.02).sort(P)[0],facil:x.slice().sort(P)[0],precio:x.slice().sort((a,b)=>b.v-a.v||b.j.p-a.j.p)[0],todas:x.sort((a,b)=>b.v-a.v||P(a,b))};
 }
 const entra=j=>j.p>=0.55&&j.c<=75&&j.c-100*j.p<=3.05&&j.a!=='-2.5';
 const enFila=async(l,n,f)=>{ const c=l.slice(), o=[]; await Promise.all(Array.from({length:n},async()=>{ while(c.length){ const x=c.shift(); try{ o.push(await f(x)); }catch(e){} } })); return o; };
@@ -270,7 +271,7 @@ function calc(){ return partido([S.o1,S.ox,S.o2].map(x=>dF(x)),dF(S.oo),dF(S.ou)
 function vals(p,k){const d=dF(S.pay[k],true);return d?p*d:null}
 /* sin redondear para arriba: 1.049 es 1.04, no 1.05 */
 const v2=v=>(Math.floor(v*100+1e-9)/100).toFixed(2);
-const tag=(v,p)=>v==null?'':!juega(p)?`<span class="v no">menos de 20%: no cuenta</span>`:v>1.15?`<span class="v no">${v2(v)} revísala</span>`:v>=1.05?`<span class="v ok">${v2(v)} hay valor</span>`:v>=1?`<span class="v no">${v2(v)} justa</span>`:`<span class="v no">${v2(v)} no</span>`;
+const tag=(v,p)=>v==null?'':!juega(p)?`<span class="v no">menos de 40%: no cuenta</span>`:v>1.15?`<span class="v no">${v2(v)} revísala</span>`:v>=1.05?`<span class="v ok">${v2(v)} hay valor</span>`:v>=1?`<span class="v no">${v2(v)} justa</span>`:`<span class="v no">${v2(v)} no</span>`;
 function table(){const c=C;LIST=[];$('rows').innerHTML=PL(esc(S.nl),esc(S.nv)).map(([g,ps])=>`<tr class="g"><td colspan="5">${g}</td></tr>`+ps.map(x=>{const p=c&&!c.bad?prob(c,x):null;if(p!=null)LIST.push({k:x[0],n:x[1],p});
  return `<tr id="r-${x[0]}"><td>${x[1]}</td><td>${p==null?'—':pc(p,0)}</td><td>${p==null?'—':sh(1/p)}</td><td>${p==null?'—':sh(1.05/p)}</td><td><input id="p-${x[0]}" data-k="${x[0]}" aria-label="Te pagan por ${x[1]}" autocomplete="off" value="${esc(S.pay[x[0]]||'')}"><span data-v="${x[0]}"></span></td></tr>`}).join('')).join('');marks()}
 function marks(){LIST.forEach(x=>{const v=vals(x.p,x.k);x.v=v;document.querySelector(`[data-v="${x.k}"]`).innerHTML=tag(v,x.p)+(juega(x.p)&&String(S.pay[x.k]||'').indexOf('¢')>=0&&v<1.05?`<span class="v no">hasta ${maxCent(x.p)}¢</span>`:'');$('r-'+x.k).classList.toggle('hit',juega(x.p)&&v>=1.05&&v<=1.15)});verdict()}
