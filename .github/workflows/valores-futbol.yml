@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - scripts/valores_futbol.js
+      - scripts/once_futbol.js
       - .github/workflows/valores-futbol.yml
 
 permissions:

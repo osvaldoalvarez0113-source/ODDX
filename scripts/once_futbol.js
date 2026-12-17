@@ -65,7 +65,8 @@ if (require.main === module && process.argv[2] === 'probar') (async () => {
   const V = cargar(), E = 'https://site.api.espn.com/apis/site/v2/sports/soccer/', get = async u => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u); if (r.ok) return await r.json(); } catch (e) { } await new Promise(z => setTimeout(z, 900)); } return null; };
   const f = t => new Date(t).toISOString().slice(0, 10).replace(/-/g, ''); let tot = 0, rec = 0, lados = 0, sirven = 0, part = 0, ok = 0;
   for (const l of Object.keys(V.ligas)) {
-    const j = await get(E + l + '/scoreboard?dates=' + f(Date.now() - 14 * 864e5) + '-' + f(Date.now()) + '&limit=200'), ev = ((j && j.events) || []).filter(e => e.status.type.completed);
+    const vistos = {}; for (let d = 0; d < 14; d++) { const j = await get(E + l + '/scoreboard?dates=' + f(Date.now() - d * 864e5)); ((j && j.events) || []).forEach(e => { const t = e.status || (e.competitions && e.competitions[0].status); if (t && t.type && t.type.completed) vistos[e.id] = e; }); }   // día por día: ESPN no siempre respeta un rango
+    const ev = Object.values(vistos);
     for (const e of ev) {
       const o = oncesDe(await get(E + l + '/summary?event=' + e.id)); part++; if (!o) { console.log(l, e.name, 'sin alineación'); continue; }
       const v = o.map(x => valorOnce(x, V.ligas[l]));
