@@ -1,0 +1,47 @@
+name: Valores de los jugadores de futbol
+
+# Baja de Hugging Face la lista de valores de mercado de las 5 ligas (Transfermarkt, 19-nov-2026, CC BY 4.0) y deja valores-futbol.json en la
+# app para el competidor «Modelo OVA + once» de la liga (scripts/once_futbol.js). Despues prueba con alineaciones reales de ESPN cuantos
+# titulares reconoce. Sin horario: se corre a mano cuando haya una lista nueva.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/valores_futbol.js
+      - .github/workflows/valores-futbol.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: valores-futbol
+  cancel-in-progress: false
+
+jobs:
+  valores:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Bajar y armar la lista
+        run: |
+          curl -fsSL --retry 3 -o /tmp/valores.csv "https://huggingface.co/datasets/minmaxxxer/transfermarkt-player-market-values-2026-11/resolve/main/transfermarkt_player_market_values_2026_11.csv"
+          node scripts/valores_futbol.js /tmp/valores.csv
+      - name: Probar con alineaciones reales
+        run: node scripts/once_futbol.js probar
+      - name: Guardar en la app
+        run: |
+          git config user.name "escaner-ova"
+          git config user.email "escaner-ova@users.noreply.github.com"
+          git add -f valores-futbol.json
+          if git diff --cached --quiet; then echo "Sin cambios que guardar"; exit 0; fi
+          git commit -q -m "valores: jugadores de futbol"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            echo "push rechazado (intento $i), reintento"; sleep $((i*7))
+          done
+          exit 1
