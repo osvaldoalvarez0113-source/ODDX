@@ -1,0 +1,17 @@
+{
+ "name": "OVA Uno",
+ "short_name": "OVA Uno",
+ "id": "./uno.html",
+ "description": "La jugada del día, los juegos, en vivo y tus picks, todo en una",
+ "start_url": "uno.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#8ED6CD",
+ "theme_color": "#8ED6CD",
+ "lang": "es",
+ "icons": [
+  { "src": "uno-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+  { "src": "uno-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+ ]
+}

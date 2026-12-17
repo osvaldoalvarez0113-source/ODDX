@@ -70,6 +70,7 @@ Auditorías, mediciones y rondas de diseño de OVA, por tema.
 - [MEDICION-MODELOS-PUBLICOS-2026-11.md](MEDICION-MODELOS-PUBLICOS-2026-11.md): OVA contra nfelo (NFL) y el pronóstico de ESPN (NFL, NBA, MLB); los públicos le ganan a OVA en NFL y NBA, ninguno al mercado.
 - [MEDICION-TORNEOS-2026-11.md](MEDICION-TORNEOS-2026-11.md): selecciones (4 años, 19 torneos) y copas nacionales con el motor de las ligas; Elo 59% y copas 58.5% de acierto en 1X2.
 - [MEDICION-MEMORIA-EQUIPO-2026-11.md](MEDICION-MEMORIA-EQUIPO-2026-11.md): memoria por equipo (de favorito / de no favorito) en NHL, NFL y MLB; no cambia lo que acierta el modelo, entra como contexto.
+- [MEDICION-RAZONAMIENTO-US-2026-12.md](MEDICION-RAZONAMIENTO-US-2026-12.md): la misma regla en NBA (65.2% → 65.1%), NHL (62.7 → 62.8), NFL (65.1 → 68.1) y MLB (61.9 → 61.2): el % se cumple; no es ventaja sobre el precio.
 - [MEDICION-RAZONAMIENTO-2026-12.md](MEDICION-RAZONAMIENTO-2026-12.md): qué jugada, por qué y si va o no (Calculadora y Veredicto); lo que escoge decía 64.9% y acertó 66.6% (5,280 partidos); las razones explican, no suben el %. «Menos de 2.5» fuera: decía 62% y acertó 52%.
 - [MEDICION-VALOR-JUGADOR-NBA-2026-11.md](MEDICION-VALOR-JUGADOR-NBA-2026-11.md): valor de cada jugador y bajas en NBA; el modelo solo pasa de 66.0% a 66.7% de aciertos; aplicado en la app.
 - [MEDICION-VALOR-JUGADOR-NHL-NFL-2026-11.md](MEDICION-VALOR-JUGADOR-NHL-NFL-2026-11.md): mariscal titular y ataque en NFL, portero que abre en NHL; ninguno pasa, no se aplican al %.
