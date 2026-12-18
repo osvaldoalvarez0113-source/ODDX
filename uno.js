@@ -64,7 +64,9 @@ const MEDIDO=[['Fútbol',5506,64.8,66.4],['NBA',1508,65.2,65.1],['NHL',1780,62.7
 const vale=x=>x&&typeof x==='object'&&typeof x.key==='string'&&typeof x.t==='string'&&typeof x.lado==='string'&&x.p>0&&x.p<1&&x.ts>0;
 /* junta un respaldo con lo que ya hay, sin repetir. null si el texto no es un respaldo */
 function juntar(ya,txt){ let j; try{ j=JSON.parse(txt); }catch(e){ return null; } const l=j&&j.uno===1&&Array.isArray(j.picks)?j.picks.filter(vale):null; if(!l) return null; const v=new Set(ya.map(p=>p.id+'|'+p.anot)); return ya.concat(l.filter(p=>!v.has(p.id+'|'+p.anot))).sort((a,b)=>b.anot-a.anot); }
-const API={respuesta,ladoDe,LADOS,costo,conDiez,nota,cuenta,comoVas,combinada,segunda,MEDIDO,juntar,hasta,cuando,quienes};
+/* el récord del robot: {n, si, esp, var} → frase. Con menos de 10 no opina */
+function comoVa(s){ if(!s||s.n<10) return ''; const d=s.si-s.esp, z=1.3*Math.sqrt(s.var||0.23*s.n); return Math.abs(d)<=z?'Va como se esperaba.':d>0?'Va mejor de lo esperado: puede ser buena racha.':'Va por debajo de lo esperado: hay que mirar por qué.'; }
+const API={comoVa,respuesta,ladoDe,LADOS,costo,conDiez,nota,cuenta,comoVas,combinada,segunda,MEDIDO,juntar,hasta,cuando,quienes};
 root.OVAUno=API; if(nodo) module.exports=API;
 if(!root.document||!root.document.getElementById('uno')) return;
 
@@ -72,7 +74,7 @@ if(!root.document||!root.document.getElementById('uno')) return;
 const $=i=>document.getElementById(i), LIGA='https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/liga/liga.json', FRESCO=5*6e4;
 const leer=(k,d)=>{ try{ const j=JSON.parse(localStorage.getItem(k)); return j&&typeof j==='object'&&Array.isArray(j)===Array.isArray(d)?j:d; }catch(e){ return d; } };
 const poner=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } };
-const S={v:'hoy',abre:null,desde:0,scan:leer('uno_scan_v1',{}),busca:'',fallo:false,dia:0,dep:'',liga:'',dj:{},det:{},lg:null,lgT:0,picks:leer('uno_picks_v1',[]).filter(vale),guia:!leer('uno_guia_v1',{}).vista,comb:{},resp:false,
+const S={v:'hoy',abre:null,desde:0,scan:leer('uno_scan_v1',{}),busca:'',fallo:false,dia:0,dep:'',liga:'',dj:{},det:{},lg:null,lgT:0,picks:leer('uno_picks_v1',[]).filter(vale),guia:!leer('uno_guia_v1',{}).vista,rec:leer('uno_rec_v1',null),recT:0,comb:{},resp:false,
  viejas:{},vj:{},lin:{},kal:{},vT:0,vB:0,vMal:false,ocupado:false};
 const logo=e=>e.logo?`<img src="${esc(e.logo)}" alt="" loading="lazy">`:'<i class="sl"></i>';
 const plano=h=>{ const t=document.createElement('textarea'); t.innerHTML=h; return t.value; };
@@ -105,14 +107,23 @@ function porque(j){ return `<h3>Por qué</h3>${lista(j.f.slice(0,5).map(x=>esc(p
 function dinero(j){ if(!j.kal) return `<p class="ch">Kalshi no la vende ahora. El precio es el de la casa. No pagues más de ${j.tope}¢.</p>`; const d=conDiez(j.c,true); return `<p class="ch"><b>No pagues más de ${j.tope}¢.</b> Con $10 compras ${d.n} contratos: si sale cobras $${d.cobra}, si falla pierdes $${d.gasta.toFixed(2)}.</p>`; }
 function filaJ(z,et){ const r=respuesta(z.j,infoDe(z),false,Date.now()); return `<div class="fl"><button type="button" class="ir" data-a="abre" data-k="${esc(z.g.key)}">${ficha(z.j.p,z.j.c,r.k)}<span class="tx">${et?`<em>${et}</em>`:''}<b>${z.j.n}</b><span>${esc(quienes(z.g))}</span><span>${esc(z.g.liga)}, ${esc(cuando(z.g.ts,Date.now()))}</span></span></button>${boton(z.g,z.j,true)}</div>`; }
 function medida(){ return `<section class="sec"><h2>Cuánto acierta esta regla</h2><p>La probé con juegos ya jugados, usando solo lo que se sabía antes de cada uno.</p><table><thead><tr><th>Deporte</th><th>Jugadas</th><th>Decía</th><th>Salió</th></tr></thead><tbody>${MEDIDO.map(m=>`<tr><td>${m[0]}</td><td>${m[1].toLocaleString('es-US')}</td><td>${Math.round(m[2])}%</td><td><b>${Math.round(m[3])}%</b></td></tr>`).join('')}</tbody></table><p>El % es de fiar: cuando dice 65, salen unas 65. Eso no quiere decir ganancia segura, porque el precio de Kalshi ya trae casi lo mismo.</p></section>`; }
+const NOMD={fut:'Fútbol',nba:'NBA',nhl:'NHL',nfl:'NFL',mlb:'MLB'};
+function record(){
+ const R=S.rec; if(!R||!R.todo) return ''; const fila=(n,s)=>s&&s.n?`<tr><td>${n}</td><td>${s.n}</td><td>${s.esp.toFixed(1)}</td><td><b>${s.si}</b></td></tr>`:'', desde=new Date(R.desde).toLocaleDateString('es-US',{day:'numeric',month:'long'});
+ let h=`<section class="sec"><h2>Su récord con juegos de verdad</h2><p>Desde el ${esc(desde)}, la app guarda sola la jugada que da justo antes de cada juego y la califica cuando termina. Nadie la toca.</p>`;
+ if(!R.todo.n) h+=`<p><b>Todavía no termina ninguna.</b> ${R.abiertos?R.abiertos+(R.abiertos===1?' está por jugarse.':' están por jugarse.'):'La primera se guarda una hora antes del próximo juego.'}</p>`;
+ else h+=`<table><thead><tr><th></th><th>Jugadas</th><th>Esperaba</th><th>Acertó</th></tr></thead><tbody>${Object.keys(NOMD).map(d=>fila(NOMD[d],R.dep&&R.dep[d])).join('')}${fila('Todas',R.todo)}${fila('La mejor de cada día',R.mejor)}${fila('Solo las de punto verde',R.verde)}</tbody></table><p>${esc(comoVa(R.todo)||'Con menos de 10 terminadas todavía no se puede decir si va bien o mal.')}${R.abiertos?' Por jugarse: '+R.abiertos+'.':''}</p>`;
+ const vl=(R.ult||[]).length?`<details class="sec"><summary>Las últimas que terminaron</summary><div class="ls">${R.ult.map(p=>`<div class="fl"><div class="ir">${ficha(p.p,p.c,p.res?'si':'ma')}<span class="tx"><b>${esc(p.t)}</b><span>${esc(p.par)}</span><span>${p.res?'Acertó':'Falló'}, terminó ${esc(p.fin||'')}</span></span></div></div>`).join('')}</div></details>`:'';
+ return h+'</section>'+vl;
+}
 function vistaHoy(){
  const l=vigentes(), x=S.scan.x, r=C.escoger(l.map(z=>({g:z.g,j:z.j,once:z.once}))), act=S.busca?`<p class="paso" aria-live="polite"><i></i><span id="paso">${esc(S.busca)}</span></p>`:'';
- let h=S.guia?guia():''; if(!x) return h+(S.busca?`<div class="cab"><div class="fi gr pen" aria-hidden="true"><div></div><i></i><div></div></div><h1>Pensando la jugada</h1>${act}<p>Leo los precios, cómo llega cada equipo y quién falta. Tarda cerca de medio minuto.</p></div>`:nada('No pude leer los juegos','Revisa la conexión y prueba otra vez.','<button type="button" class="bt pr" data-a="busca">Probar otra vez</button>'))+medida();
+ let h=S.guia?guia():''; if(!x) return h+(S.busca?`<div class="cab"><div class="fi gr pen" aria-hidden="true"><div></div><i></i><div></div></div><h1>Pensando la jugada</h1>${act}<p>Leo los precios, cómo llega cada equipo y quién falta. Tarda cerca de medio minuto.</p></div>`:nada('No pude leer los juegos','Revisa la conexión y prueba otra vez.','<button type="button" class="bt pr" data-a="busca">Probar otra vez</button>'))+record()+medida();
  if(!r) h+=`<div class="cab"><h1>Hoy no hay jugada</h1><p class="rs">${x.juegos?`Miré ${x.juegos===1?'1 juego':x.juegos+' juegos'} de las próximas 24 horas y no encontré una jugada que salga 55% o más, a buen precio y con razones. Dejarlo pasar también cuenta.`:'No hay juegos en las próximas 24 horas. Mira los otros días en Juegos.'}</p>${act}</div>`;
  else{ const m=r.mejor, j=m.j, q=respuesta(j,infoDe(m),false,Date.now()), ot=r.todas.filter(z=>z!==m).sort((a,b)=>b.j.p-a.j.p);
   h+=`<article class="cab ${q.k}"><p class="su">La mejor de hoy</p>${ficha(j.p,j.c,q.k,1)}<h1>${j.n}</h1>${Date.now()-S.scan.t>FRESCO?`<p class="vi2">Precio de las ${esc(hora(S.scan.t))}. Puede haber cambiado: <button type="button" class="lk" data-a="busca">Actualizar</button></p>`:''}<p class="dq">${esc(quienes(m.g))}<br>${esc(m.g.liga)}, ${esc(cuando(m.g.ts,Date.now()))}</p><div class="re ${q.k}"><b>${esc(q.t)}</b><p>${esc(q.s)}</p></div>${dinero(j)}<div class="bts">${boton(m.g,j,true,1)}<button type="button" class="bt" data-a="abre" data-k="${esc(m.g.key)}">Ver el juego completo</button></div>${act}<div class="pq">${porque(j)}</div></article>`;
   if(ot.length) h+=`<section class="sec"><h2>Otras ${ot.length===1?'que se sostiene':ot.length+' que se sostienen'}</h2><p>De la más fácil de acertar a la menos. No hace falta jugarlas todas.</p><div class="ls">${ot.slice(0,12).map(z=>filaJ(z,z.g.key===r.facil.g.key?'La más fácil':z.g.key===r.precio.g.key?'La mejor pagada':'')).join('')}</div></section>`; }
- h+=`<p class="pie">${S.fallo?'No pude actualizar: revisa la conexión. ':''}Mirado a las ${esc(hora(S.scan.t))}: ${x.juegos} juegos, ${x.con} con cuota. <button type="button" class="lk" data-a="busca">Actualizar</button></p>`; return h+medida();
+ h+=`<p class="pie">${S.fallo?'No pude actualizar: revisa la conexión. ':''}Mirado a las ${esc(hora(S.scan.t))}: ${x.juegos} juegos, ${x.con} con cuota. <button type="button" class="lk" data-a="busca">Actualizar</button></p>`; return h+record()+medida();
 }
 
 /* ---------- Juegos ---------- */
@@ -121,6 +132,8 @@ async function cargarDia(n){
  await C.enFila(C.LIGAS.slice(),6,async l=>{ const j=await C.pedir(C.url.dia(l,k)); bien++; T.leerJuegos(j,l).forEach(g=>{ if(!g.anulado) m[g.key]=g; }); });
  o.carga=false; o.mal=!bien; if(bien) o.l=Object.values(m).sort((a,b)=>a.ts-b.ts||(a.key<b.key?-1:1)); if(!bien) o.t=0; pintaSi('juegos');
 }
+const REC='https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/uno/uno.json';
+async function cargarRec(){ if(S.rec&&Date.now()-S.recT<6e5) return; try{ S.rec=await C.pedir(REC+'?v='+Math.floor(Date.now()/3e5)); S.recT=Date.now(); poner('uno_rec_v1',S.rec); }catch(e){} pintaSi('hoy'); pintaSi('mis'); }
 async function cargarLiga(){ if(S.lg&&Date.now()-S.lgT<6e5) return S.lg; try{ S.lg=await C.pedir(LIGA+'?v='+Math.floor(Date.now()/3e5)); S.lgT=Date.now(); }catch(e){} return S.lg; }
 const tenis=n=>((S.lg&&S.lg.proximos)||[]).filter(x=>x.dep==='tenis'&&x.ts>Date.now()&&dias(x.ts,Date.now())===n&&x.p>0);
 function filaG(g){
@@ -224,7 +237,7 @@ function filaP(p){
 function vistaMis(){
  const o=cuenta(S.picks), ab=S.picks.filter(p=>p.res==null), ce=S.picks.filter(p=>p.res!=null); let h='<h1 class="ti">Mis picks</h1>';
  if(!S.picks.length) return h+nada('Todavía no has guardado ninguna','Toca «Guardar en Mis picks» o el + al lado de una jugada. Cuando termina el juego se califica sola.','<button type="button" class="bt pr" data-a="vista" data-v="hoy">Ver la de hoy</button>')+respaldo();
- if(o.n) h+=`<section class="cu"><div class="gd"><b>${o.si} de ${o.n}</b><span>acertadas</span></div><p>Se esperaban ${o.esperado.toFixed(1)}. ${comoVas(S.picks)}</p>${o.con?`<p>Con $10 en cada una: <b>${plata(o.plata)}</b>${o.con<o.n?' (contando '+(o.con===1?'la única que tenía':'las '+o.con+' que tenían')+' precio)':''}, ya con la comisión.</p>`:''}${(a=>a[0].n&&a[1].n?`<p>Las que escogió la app: ${a[0].si} de ${a[0].n}. Las tuyas: ${a[1].si} de ${a[1].n}.</p>`:'')([cuenta(S.picks.filter(p=>p.app)),cuenta(S.picks.filter(p=>!p.app))])}</section>`;
+ const RA=S.rec&&S.rec.todo; if(o.n) h+=`<section class="cu"><div class="gd"><b>${o.si} de ${o.n}</b><span>acertadas</span></div><p>Se esperaban ${o.esperado.toFixed(1)}. ${comoVas(S.picks)}</p>${RA&&RA.n?`<p>La app sola, con todas sus jugadas: ${RA.si} de ${RA.n} (esperaba ${RA.esp.toFixed(1)}).</p>`:''}${o.con?`<p>Con $10 en cada una: <b>${plata(o.plata)}</b>${o.con<o.n?' (contando '+(o.con===1?'la única que tenía':'las '+o.con+' que tenían')+' precio)':''}, ya con la comisión.</p>`:''}${(a=>a[0].n&&a[1].n?`<p>Las que escogió la app: ${a[0].si} de ${a[0].n}. Las tuyas: ${a[1].si} de ${a[1].n}.</p>`:'')([cuenta(S.picks.filter(p=>p.app)),cuenta(S.picks.filter(p=>!p.app))])}</section>`;
  if(ab.length){ h+=`<section class="sec"><h2>Por terminar</h2>${ab.filter(p=>p.ts>Date.now()).length>1?'<p>Toca «Juntar» en dos o más para ver cuánto sale la combinada.</p>':''}<div class="ls">${ab.map(filaP).join('')}</div>${(x=>x?x.mal?`<p class="er">${x.mal}</p>`:`<div class="co">${ficha(x.p,x.c,'es')}<p><b>Las ${x.n} juntas salen ${pct(x.p)}.</b> Falla ${Math.round(100-100*x.p)} de cada 100. ${x.c?'Por separado cuestan como '+Math.round(x.c)+'¢: si Kalshi cobra más por la combinada, no vale la pena.':'A alguna le falta el precio.'}</p></div>`:'')(combinada(ab.filter(p=>S.comb[p.id]&&p.ts>Date.now())))}</section>`; }
  if(ce.length) h+=`<section class="sec"><h2>Terminadas</h2><div class="ls">${ce.slice(0,60).map(filaP).join('')}</div></section>`; return h+respaldo();
 }
@@ -242,7 +255,7 @@ function pinta(){
 const libre=()=>{ const a=document.activeElement; return !(a&&/^(TEXTAREA|SELECT)$/.test(a.tagName)); };
 const pintaSi=v=>{ if(S.v===v&&!S.abre&&libre()) pinta(); }, pintaVivo=()=>{ const n=vivos().length; $('nV').textContent=n?' '+n:''; if((S.v==='vivo'&&!S.abre)||(S.abre&&S.vj[S.abre]&&S.vj[S.abre].st!=='pre')) pinta(); };
 function ver(v){ S.v=v; S.abre=null; pinta(); scrollTo(0,0); entrar(); }
-function entrar(){ if(S.v==='hoy') buscar(); if(S.v==='juegos'){ cargarDia(S.dia); cargarLiga().then(()=>pintaSi('juegos')); } if(S.v==='vivo') ciclo(); if(S.v==='mis') calificarTodo(); }
+function entrar(){ if(S.v==='hoy'||S.v==='mis') cargarRec(); if(S.v==='hoy') buscar(); if(S.v==='juegos'){ cargarDia(S.dia); cargarLiga().then(()=>pintaSi('juegos')); } if(S.v==='vivo') ciclo(); if(S.v==='mis') calificarTodo(); }
 function abrir(k){ if(!buscaG(k)) return; S.desde=scrollY; S.abre=k; try{ history.pushState({k},''); }catch(e){} pinta(); scrollTo(0,0); const g=buscaG(k); if(g.st==='in') ciclo(); else cargarJuego(k); }
 function cerrar(){ if(!S.abre) return; S.abre=null; pinta(); scrollTo(0,S.desde); }
 root.addEventListener('popstate',cerrar);
