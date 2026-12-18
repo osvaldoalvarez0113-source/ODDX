@@ -32,12 +32,14 @@ function respuesta(j,i,casi,a){
 }
 /* lado de la jugada como lo entiende T.calificar. id de calculadora.js → [lado, línea] */
 const LADOS={L:['L'],V:['V'],E:['E'],LX:['LE'],XV:['VE'],o15:['M',1.5],o25:['M',2.5],o35:['M',3.5],u15:['N',1.5],u25:['N',2.5],u35:['N',3.5],bt:['A'],nbt:['NA'],h05:['H',0.5],h15:['H',1.5],Lg1:['GL',0.5],Lg2:['GL',1.5],Vg1:['GV',0.5],Vg2:['GV',1.5]};
-const ladoDe=j=>(j.id==='M'||j.id==='N')?(j.l>0?[j.id,j.l]:null):LADOS[j.id]||null;
+const CONL={M:1,N:1,ML:1,MV:1,PL:1,PV:1,GL:1,GV:1,UL:1,UV:1};
+const ladoDe=j=>CONL[j.id]?(j.l>0?[j.id,j.l]:null):LADOS[j.id]||null;
 /* lo que cuesta un contrato de verdad, en dólares: el precio más la comisión de Kalshi (7% × P × (1−P)); la casa no la cobra aparte */
 const costo=(c,kal)=>{ const p=c/100; return p+(kal?0.07*p*(1-p):0); };
 function conDiez(c,kal,plata){ const d=plata||10, u=costo(c,kal), n=Math.floor(d/u+1e-9); return {n:n,gasta:n*u,cobra:n,gana:n-n*u}; }
 /* 1 acertó, 0 falló, 'x' no cuenta, null todavía no. Si el total cae justo en la línea entera, devuelven: no cuenta */
 function nota(p,g){
+ if(/^(ML|MV|PL|PV|UL|UV)$/.test(p.lado)){ if(!g||g.st!=='post') return null; if(g.anulado) return 'x'; const h=g.h.sc, a=g.a.sc, m=p.lado[1]==='L'?h-a:a-h; return {ML:m>p.l,MV:m>p.l,PL:m+p.l>0,PV:m+p.l>0,UL:h<p.l,UV:a<p.l}[p.lado]?1:0; }
  if(p.lado==='GL'||p.lado==='GV'){ if(!g||g.st!=='post') return null; if(g.anulado) return 'x'; let h=g.h.sc, a=g.a.sc; if(g.dep==='fut'&&g.extra){ if(!g.p90) return 'x'; h=g.p90[0]; a=g.p90[1]; } return (p.lado==='GL'?h:a)>p.l?1:0; }
  if(p.lado==='H'){ if(!g||g.st!=='post') return null; if(g.anulado||!g.p45) return 'x'; return g.p45[0]+g.p45[1]>p.l?1:0; }
  if(p.lado==='A'||p.lado==='NA'){ if(!g||g.st!=='post') return null; if(g.anulado) return 'x'; let h=g.h.sc, a=g.a.sc; if(g.dep==='fut'&&g.extra){ if(!g.p90) return 'x'; h=g.p90[0]; a=g.p90[1]; } return (h>0&&a>0)===(p.lado==='A')?1:0; }
@@ -62,7 +64,7 @@ function segunda(lg,g){
  return {modelo:m,mercado:k,coinciden:top(m)===top(k),dif:Math.round(100*Math.abs(m[top(k)]-k[top(k)])),mod:ac('modelo'),mer:ac('mercado')};
 }
 /* lo medido: lo que decía el % y lo que pasó con las jugadas que escoge la regla */
-const MEDIDO=[['Fútbol',5787,65.9,67.8],['NBA',1508,65.2,65.1],['NHL',1780,62.7,62.8],['NFL',329,65.1,68.1],['MLB',2260,61.9,61.2]];
+const MEDIDO=[['Fútbol',5787,65.9,67.8],['NBA',4228,69.0,70.2],['NHL',2855,64.2,64.2],['NFL',843,66.5,68.1],['MLB',3046,61.7,61.3]];
 const vale=x=>x&&typeof x==='object'&&typeof x.key==='string'&&typeof x.t==='string'&&typeof x.lado==='string'&&x.p>0&&x.p<1&&x.ts>0;
 /* junta un respaldo con lo que ya hay, sin repetir. null si el texto no es un respaldo */
 function juntar(ya,txt){ let j; try{ j=JSON.parse(txt); }catch(e){ return null; } const l=j&&j.uno===1&&Array.isArray(j.picks)?j.picks.filter(vale):null; if(!l) return null; const v=new Set(ya.map(p=>p.id+'|'+p.anot)); return ya.concat(l.filter(p=>!v.has(p.id+'|'+p.anot))).sort((a,b)=>b.anot-a.anot); }
