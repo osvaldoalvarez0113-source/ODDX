@@ -55,7 +55,7 @@ function leerBtts(ms) { const m = (ms || []).find(x => /-BTTS$/i.test(x.ticker |
 /* goles de cada equipo (serie …TEAMTOTAL: «Brentford over 0.5 goals», o en español «Brentford: más de 0,5 goles», como lo da el puente). p = {h, a} nombres de ESPN → {L: {0.5: [compra, venta], 1.5: …}, V: {…}} */
 function leerEquipos(ms, p) {
   const o = { L: {}, V: {} }; let n = 0;
-  (ms || []).forEach(m => { const x = /^(.+?)(?:\s+over\s|\s*:\s*m[aá]s de\s)/i.exec(String(m.yes_sub_title || '')), l = parseFloat(m.floor_strike); if (!x || !isFinite(l) || l % 1 !== 0.5 || m.status === 'closed') return;
+  (ms || []).forEach(m => { const x = /^(.+?)(?:\s+over\s|\s*:?\s*m[aá]s de\s)/i.exec(String(m.yes_sub_title || '')), l = parseFloat(m.floor_strike); if (!x || !isFinite(l) || l % 1 !== 0.5 || m.status === 'closed') return;
     const a = parecido(x[1], p.h), b = parecido(x[1], p.a); if (a >= 0.5 && a > b) { o.L[l] = par(m); n++; } else if (b >= 0.5 && b > a) { o.V[l] = par(m); n++; } });
   return n ? o : null;
 }
