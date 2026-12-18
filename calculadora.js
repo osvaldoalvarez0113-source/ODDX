@@ -236,15 +236,16 @@ function lamUS(pH,linea,po){ let a=0.5,b=20; for(let i=0;i<40;i++){ const E=(a+b
 function candLineas(g,q,k){
  if(!k||(!k.mg&&!k.e)) return []; const us=v=>dec(v,'us'), o=[], s=1/us(q.h)+1/us(q.a), pH=1/us(q.h)/s, d=g.dep, nom={L:esc(g.h.c),V:esc(g.a.c)}, otro={L:'V',V:'L'}, pts=d==='nhl'?'goles':d==='mlb'?'carreras':'puntos';
  const sd=SDUS[d], mu=q.hl!=null?-q.hl:null, zo=q.linea&&q.mas!=null?1/us(q.mas)/(1/us(q.mas)+1/us(q.menos)):null, lam=d==='nhl'&&q.linea&&zo!=null?lamUS(pH,q.linea,zo):null;
- const dk15=(q.hl!=null&&Math.abs(q.hl)===1.5)?(()=>{ const z=1/us(q.hh)+1/us(q.ha), ph=1/us(q.hh)/z; return {L:q.hl<0?ph:1-ph,V:q.hl>0?1-ph:ph}; })():null;   /* % de que cada uno gane por 2 o más */
- const margen=(T,X)=>{ if(sd&&mu!=null){ const m=T==='L'?mu:-mu; return 1-Phi((X-m)/sd[0]); } if((d==='nhl'||d==='mlb')&&X===1.5&&dk15) return dk15[T]; return null; };
+ const dk15=(q.hl!=null&&Math.abs(q.hl)===1.5)?(()=>{ const z=1/us(q.hh)+1/us(q.ha), ph=1/us(q.hh)/z; return q.hl<0?{L:ph}:{V:1-ph}; })():null;   /* DraftKings solo da el favorito a −1.5 (y el otro a +1.5): el % de que el favorito gane por 2 o más */
+ const margen=(T,X)=>{ if(sd&&mu!=null){ const m=T==='L'?mu:-mu; return 1-Phi((X-m)/sd[0]); } if((d==='nhl'||d==='mlb')&&X===1.5&&dk15&&dk15[T]!=null) return dk15[T]; return null; };
  const anota=(T,X)=>{ if(sd&&mu!=null&&q.linea){ const e=T==='L'?(q.linea+mu)/2:(q.linea-mu)/2; return 1-Phi((X-e)/sd[1]); } if(lam) return 1-cdfP(T==='L'?lam[0]:lam[1],Math.floor(X)); return null; };
- const pon=(id,l,n,a,p,lado,pierde)=>{ const x=K.precio(k,lado,l); if(p==null||!x||p<0.4||p>0.9) return; o.push({id,l,n,a,p,c:x.c,kal:true,pierde}); };
+ const pon=(id,l,n,a,p,lado,pierde)=>{ const x=K.precio(k,lado,l); if(p==null||!x||p<0.55||p>0.85) return; o.push({id,l,n,a,p,c:x.c,kal:true,pierde}); };
  ['L','V'].forEach(T=>{ const mg=(k.mg||{})[T]||{}, e=(k.e||{})[T]||{};
   Object.keys(mg).map(Number).forEach(X=>{ const p=margen(T,X); if(p==null) return; pon('M'+T,X,nom[T]+' gana por más de '+X,T.toLowerCase(),p,'M'+T,'gana por '+Math.floor(X)+' o menos, o pierde'); pon('P'+otro[T],X,nom[otro[T]]+' +'+X,otro[T].toLowerCase(),1-p,'P'+otro[T],nom[T]+' gana por '+Math.ceil(X)+' o más'); });
   if(q.linea&&d!=='mlb') Object.keys(e).map(Number).forEach(X=>{ const p=anota(T,X); if(p==null) return; pon('G'+T,X,nom[T]+' más de '+X+' '+pts,'+'+q.linea,p,'G'+T,nom[T]+' hace '+Math.floor(X)+' o menos'); pon('U'+T,X,nom[T]+' menos de '+X+' '+pts,'-'+q.linea,1-p,'U'+T,nom[T]+' hace '+Math.ceil(X)+' o más'); });
  });
- return o;
+ /* muchas líneas por juego: de cada clase se quedan las 2 más cerca de 62% y 72% (las que pueden salir como jugada) */
+ const by={}; o.forEach(x=>{ (by[x.id]=by[x.id]||[]).push(x); }); return Object.values(by).flatMap(l=>[0.62,0.72].map(t=>l.slice().sort((a,b)=>Math.abs(a.p-t)-Math.abs(b.p-t))[0])).filter((x,i,a)=>a.indexOf(x)===i);
 }
 function candDe(g,q,k){
  const us=v=>dec(v,'us'); if(g.dep!=='fut'){ const b=candDos(dosLados(q,k,g),q.linea||null,us); return b.length?b.concat(candLineas(g,q,k)):b; }
