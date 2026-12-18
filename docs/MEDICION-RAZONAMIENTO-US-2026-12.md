@@ -15,4 +15,8 @@ Precio supuesto: 1.5¢ por encima del %. Datos: ramas `resultados-nba-6t`, `dato
 **Conclusión.** El % se cumple en los cuatro: ninguna diferencia pasa de lo que da la suerte. Las razones explican, no suben el %: escoger con razones acierta lo mismo que cualquier otra del mismo %
 (NHL con 4 razones o más: 65.4% → 61.0%; NBA con 3: 65.8% → 68.4%; no hay patrón). No es ventaja sobre el precio: es un número de fiar.
 
+**La hembra del día (17-dic-2026).** El no favorito de 40 a 50% para ganar, con el precio de cierre: NBA 1,824 decía 44.6% y pasó 43.7%; NHL 3,360
+44.7% → 44.8%; NFL 694 44.2% → 43.9%; MLB 6,810 45.1% → 45.9%. A esa altura el precio no exagera (por debajo de 40% sí, ver fútbol). En fútbol el no favorito
+de 40% para ganar casi no existe (0 de 12,911): no entra. OVA Uno la enseña aparte, solo si Kalshi la vende a su % o menos, con aviso de jugar poco.
+
 **Sin medir:** las bajas (no están en esos datos) y los precios de Kalshi de verdad. De 2 razones a 4 no cambia nada, así que no se enseña «más razones = más segura».

@@ -7,6 +7,7 @@ const LIGA = 'https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/l
 (async () => {
   const t = Date.now(), x = await C.mejorDeTodas(24), a = Date.now(); console.log('HOY: ' + x.juegos + ' juegos, ' + x.con + ' con cuota, ' + (x.r ? x.r.todas.length : 0) + ' se sostienen, en ' + ((a - t) / 1000).toFixed(1) + ' s');
   const lg = await C.pedir(LIGA), tx = z => { const r = U.respuesta(z.j, { dep: z.g.dep, ts: z.g.ts, once: z.once }, false, a); return z.j.n + ' | ' + U.quienes(z.g) + ' | ' + U.cuando(z.g.ts, a) + ' | ' + p0(z.j.p) + ' a ' + Math.round(z.j.c) + '¢ tope ' + z.j.tope + '¢ | ' + r.t + ' | guarda ' + JSON.stringify(U.ladoDe(z.j)); };
+  console.log('HEMBRA: ' + (x.hembra ? x.hembra.j.n + ' | ' + U.quienes(x.hembra.g) + ' | ' + U.cuando(x.hembra.g.ts, a) + ' | ' + p0(x.hembra.j.p) + ' a ' + Math.round(x.hembra.j.c) + '¢' : 'ninguna') + ' (' + (x.hembras || 0) + ' candidatas)');
   if (x.r) { console.log('LA MEJOR: ' + tx(x.r.mejor)); x.r.todas.forEach(z => console.log('   ' + tx(z))); }
   let n = 0, con = 0, seg = 0, mal = 0; const gs = []; for (const l of C.LIGAS) for (const d of [...new Set([T.diaJuego(a), T.diaJuego(a + 864e5)])]) { const j = await C.callado(C.pedir(C.url.dia(l, d))); if (j) gs.push(...T.leerJuegos(j, l)); }
   const pre = gs.filter(g => g.st === 'pre' && !g.anulado && g.ts > a), vis = {}; for (const g of pre.filter(g => (vis[g.dep] = (vis[g.dep] || 0) + 1) <= 4)) {
