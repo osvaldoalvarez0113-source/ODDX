@@ -36,6 +36,12 @@ function a90(ds,h,a){
  (ds||[]).forEach(function(d){ if(!d.scoringPlay||d.shootout) return; var q=String((d.team||{}).id), m=/^(\d+)/.exec(String((d.clock||{}).displayValue||'')); if(t[q]==null||!m) return; t[q]++; if(+m[1]<=90) o[q]++; });
  return t[h.id]===h.sc&&t[a.id]===a.sc?[o[h.id],o[a.id]]:null;
 }
+/* goles del 1er tiempo (los anotados hasta el 45 y su reposición), con el mismo chequeo que a90: si no cuadra con el final, null */
+function a45(ds,h,a){
+ var t={}, o={}; t[h.id]=t[a.id]=o[h.id]=o[a.id]=0;
+ (ds||[]).forEach(function(d){ if(!d.scoringPlay||d.shootout) return; var q=String((d.team||{}).id), m=/^(\d+)/.exec(String((d.clock||{}).displayValue||'')); if(t[q]==null||!m) return; t[q]++; if(+m[1]<=45) o[q]++; });
+ return t[h.id]===h.sc&&t[a.id]===a.sc?[o[h.id],o[a.id]]:null;
+}
 function leerJuegos(j,l){
  return ((j&&j.events)||[]).map(function(e){
   var c=(e.competitions||[])[0]||{}, x=c.competitors||[], h=x.filter(function(y){ return y.homeAway==='home'; })[0], a=x.filter(function(y){ return y.homeAway==='away'; })[0]; if(!h||!a) return null;
@@ -46,6 +52,7 @@ function leerJuegos(j,l){
    g.mi=R.minuto(s.displayClock,det); var roja=function(id){ return (c.details||[]).filter(function(d){ return d.redCard&&String((d.team||{}).id)===id; }).length; };
    g.rl=roja(g.h.id); g.rv=roja(g.a.id); g.extra=/AET|PEN|EXTRA|SHOOTOUT|OVERTIME/.test(nom)||g.per>2||!!(g.mi&&g.mi.m>90&&g.st==='in');
    if(g.extra&&g.st==='post') g.p90=a90(c.details,g.h,g.a);
+   if(g.st==='post') g.p45=a45(c.details,g.h,g.a);
   } else if(l.dep==='mlb'){
    var m=/^(top|mid|bot|end)/i.exec(det), z=m?m[1].toLowerCase():'top'; g.inn=g.per||1; g.baja=z==='bot'||z==='mid'?1:0; g.outs=z==='top'||z==='bot'?num(q.outs):0; g.b=z==='top'||z==='bot'?(q.onFirst?1:0)+(q.onSecond?2:0)+(q.onThird?4:0):0;
    if(z==='end') g.inn++; if(g.outs>=3){ g.outs=0; g.b=0; if(g.baja){ g.baja=0; g.inn++; } else g.baja=1; }

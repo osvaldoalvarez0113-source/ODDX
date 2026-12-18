@@ -31,13 +31,14 @@ function respuesta(j,i,casi,a){
  return {k:'si',t:'Sí, esta es la jugada',s:j.d<=0?'Está a buen precio.':'El precio es decente: '+Math.max(1,Math.round(j.d))+'¢ más que su %.'};
 }
 /* lado de la jugada como lo entiende T.calificar. id de calculadora.js → [lado, línea] */
-const LADOS={L:['L'],V:['V'],E:['E'],LX:['LE'],XV:['VE'],o15:['M',1.5],o25:['M',2.5],o35:['M',3.5],u15:['N',1.5],u25:['N',2.5],u35:['N',3.5],bt:['A'],nbt:['NA']};
+const LADOS={L:['L'],V:['V'],E:['E'],LX:['LE'],XV:['VE'],o15:['M',1.5],o25:['M',2.5],o35:['M',3.5],u15:['N',1.5],u25:['N',2.5],u35:['N',3.5],bt:['A'],nbt:['NA'],h05:['H',0.5],h15:['H',1.5]};
 const ladoDe=j=>(j.id==='M'||j.id==='N')?(j.l>0?[j.id,j.l]:null):LADOS[j.id]||null;
 /* lo que cuesta un contrato de verdad, en dólares: el precio más la comisión de Kalshi (7% × P × (1−P)); la casa no la cobra aparte */
 const costo=(c,kal)=>{ const p=c/100; return p+(kal?0.07*p*(1-p):0); };
 function conDiez(c,kal,plata){ const d=plata||10, u=costo(c,kal), n=Math.floor(d/u+1e-9); return {n:n,gasta:n*u,cobra:n,gana:n-n*u}; }
 /* 1 acertó, 0 falló, 'x' no cuenta, null todavía no. Si el total cae justo en la línea entera, devuelven: no cuenta */
 function nota(p,g){
+ if(p.lado==='H'){ if(!g||g.st!=='post') return null; if(g.anulado||!g.p45) return 'x'; return g.p45[0]+g.p45[1]>p.l?1:0; }
  if(p.lado==='A'||p.lado==='NA'){ if(!g||g.st!=='post') return null; if(g.anulado) return 'x'; let h=g.h.sc, a=g.a.sc; if(g.dep==='fut'&&g.extra){ if(!g.p90) return 'x'; h=g.p90[0]; a=g.p90[1]; } return (h>0&&a>0)===(p.lado==='A')?1:0; }
  const r=T.calificar(p,g); if(r==null||r==='x') return r; if((p.lado==='M'||p.lado==='N')&&g.dep!=='fut'&&g.h.sc+g.a.sc===p.l) return 'x'; return r; }
 /* {n, si, esperado, abiertos, plata: ganado o perdido poniendo $10 en cada una que tenía precio, con: cuántas tenían precio} */

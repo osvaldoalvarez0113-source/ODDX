@@ -69,7 +69,7 @@ function juego(eventos, p, serie) {
 }
 /* lo que cuesta cada jugada: {c: centavos, no: true si se compra el No, m: precio medio 0-1}. null si nadie vende */
 function precio(k, lado, l) {
-  if (!k) return null; const g = k.g || [], t = k.t || {}, q = { L: [g[0], 0], E: [g[1], 0], V: [g[2], 0], LE: [g[2], 1], VE: [g[0], 1], M: [t[l], 0], N: [t[l], 1], A: [k.b, 0], NA: [k.b, 1] }[lado]; if (!q || !q[0]) return null;
+  if (!k) return null; const g = k.g || [], t = k.t || {}, q = { L: [g[0], 0], E: [g[1], 0], V: [g[2], 0], LE: [g[2], 1], VE: [g[0], 1], M: [t[l], 0], N: [t[l], 1], A: [k.b, 0], NA: [k.b, 1], H: [(k.h1 || {})[l], 0], HN: [(k.h1 || {})[l], 1] }[lado]; if (!q || !q[0]) return null;
   const a = q[0][0], b = q[0][1], c = q[1] ? (b == null ? null : 100 - b) : a; if (!(c >= 1 && c <= 99)) return null;
   const m = a != null && b != null ? (a + b) / 200 : null; return { c: c, no: !!q[1], m: m == null ? null : (q[1] ? 1 - m : m) };
 }
