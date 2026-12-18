@@ -1,1 +1,1 @@
-{"hecho":1797607862891,"desde":1797559529740,"todo":{"n":0,"si":0,"esp":0,"var":0},"dep":{},"mejor":{"n":0,"si":0,"esp":0,"var":0},"verde":{"n":0,"si":0,"esp":0,"var":0},"abiertos":0,"ult":[],"prox":[]}
+{"hecho":1797609666752,"desde":1797559529740,"todo":{"n":0,"si":0,"esp":0,"var":0},"dep":{"fut":{"n":0,"si":0,"esp":0,"var":0,"abiertos":1}},"mejor":{"n":0,"si":0,"esp":0,"var":0},"verde":{"n":0,"si":0,"esp":0,"var":0},"abiertos":1,"ult":[],"prox":[{"t":"Gana Reims","par":"Reims – Rouen","dep":"fut","ts":1797613200000,"p":0.553,"c":58,"dice":"es"}]}
