@@ -4,8 +4,8 @@ nba viajes: {"pesos":{"altura":-0.099,"kmVisita":-0.731,"kmLocal":-0.867,"husoVi
 futbol descanso: {"peso":0,"partidos":3494,"pruebas":[{"ajuste":2024,"medido":2025,"peso":0,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.51,"perdidaSin":1.0018,"perdidaCon":1.0018},{"ajuste":2024,"medido":2026,"peso":0,"juegos":705,"aciertosSin":53.05,"aciertosCon":53.05,"perdidaSin":0.9862,"perdidaCon":0.9862},{"ajuste":2025,"medido":2024,"peso":0,"juegos":1038,"aciertosSin":51.16,"aciertosCon":51.16,"perdidaSin":0.9991,"perdidaCon":0.9991},{"ajuste":2025,"medido":2026,"peso":0,"juegos":705,"aciertosSin":53.05,"aciertosCon":53.05,"perdidaSin":0.9862,"perdidaCon":0.9862},{"ajuste":2026,"medido":2024,"peso":-0.03,"juegos":1038,"aciertosSin":51.16,"aciertosCon":50.87,"perdidaSin":0.9991,"perdidaCon":1.0027},{"ajuste":2026,"medido":2025,"peso":-0.03,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.8,"perdidaSin":1.0018,"perdidaCon":1.005}],"entra":false}
 nfl epa: entra false · peso 0.9
 afuera: nfelo 16 juegos · ClubElo 50 partidos · Tennis Abstract 577/569 jugadores
-nba: mezcla {"mercado":0.194,"espn":0.119,"polymarket":0.143,"modelo-solo":0.121,"modelo":0.119,"ova":0.188,"modelo-viajes":0.116}
-nhl: mezcla {"mercado":0.257,"polymarket":0.284,"modelo":0.207,"ova":0.252}
+nba: mezcla {"mercado":0.194,"espn":0.121,"polymarket":0.144,"modelo-solo":0.117,"modelo":0.12,"ova":0.188,"modelo-viajes":0.116}
+nhl: mezcla {"mercado":0.258,"polymarket":0.284,"modelo":0.204,"ova":0.253}
 nfl: mezcla esperando (57 de 150 calificados)
 mlb: mezcla esperando (0 de 150 calificados)
 futbol: mezcla {"mercado":0.44,"polymarket":0.212,"modelo":0.139,"clubelo":0.209}
@@ -20,4 +20,4 @@ futbol: 63 partidos vistos · 29 guardados/refrescados antes de empezar · ESPN 
 tenis: con modelo de afuera 23
 tenis: 32 partidos vistos · 4 guardados/refrescados antes de empezar · ESPN 0
 avisos: tema privado sí · pendientes 1 · problemas del vigilante 1 · detective 0 grupos
-calificados ahora: 7 · ascensos: 0 · total guardados: 1087
+calificados ahora: 1 · ascensos: 0 · total guardados: 1087
