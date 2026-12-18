@@ -72,7 +72,7 @@ const serie=g=>g.dep==='fut'?K.SERIES[g.slug]:{nba:'KXNBA',mlb:'KXMLB',nhl:'KXNH
 /* precio de compra en Kalshi de cada jugada que vende: {clave: '58¢'} */
 function pagosKalshi(k){
  const o={}, pon=(c,lado,l)=>{ const x=K.precio(k,lado,l); if(x) o[c]=x.c+'¢'; };
- pon('L','L'); pon('E','E'); pon('V','V'); pon('LX','LE'); pon('XV','VE'); pon('o15','M',1.5); pon('o25','M',2.5); pon('u25','N',2.5); pon('o35','M',3.5); pon('u35','N',3.5); pon('bt','A'); pon('nbt','NA'); pon('h05','H',0.5); pon('h15','H',1.5); return o;
+ pon('L','L'); pon('E','E'); pon('V','V'); pon('LX','LE'); pon('XV','VE'); pon('o15','M',1.5); pon('o25','M',2.5); pon('u25','N',2.5); pon('o35','M',3.5); pon('u35','N',3.5); pon('bt','A'); pon('nbt','NA'); pon('h05','H',0.5); pon('h15','H',1.5); pon('Lg1','GL',0.5); pon('Lg2','GL',1.5); pon('Vg1','GV',0.5); pon('Vg2','GV',1.5); return o;
 }
 /* el % de Kalshi para ganador, empate y visita (precio medio entre compra y venta, sumando 1); null si falta alguno */
 function medioKalshi(k){ const m=['L','E','V'].map(x=>{ const p=K.precio(k,x); return p&&p.m; }); if(m.some(x=>!(x>0))) return null; const s=m[0]+m[1]+m[2]; return s>0.8&&s<1.25?m.map(x=>x/s):null; }
@@ -152,7 +152,7 @@ function ausentes(j,id,dep,val){
  if(dep==='nba'){ const V=(val&&val.eq&&val.eq[id])||[]; return l.map(i=>{ const v=V.find(z=>limpia(z[1])===limpia(i.n)); return {n:i.n,v:v?v[2]:0}; }).filter(i=>i.v>=20).sort((a,b)=>b.v-a.v); }
  return l.filter(i=>(dep==='nfl'&&i.p==='QB')||(dep==='nhl'&&i.p==='G')).map(i=>({n:i.n,v:0}));
 }
-const LADO={L:'l',LX:'l',Ldnb:'l',V:'v',XV:'v',Vdnb:'v',o15:'+1.5',o25:'+2.5',o35:'+3.5',bt:'+2.5',h05:'+2.5',h15:'+2.5',u25:'-2.5',u35:'-3.5',nbt:'-2.5'}, contra=a=>a==='l'?'v':a==='v'?'l':(a[0]==='+'?'-':'+')+a.slice(1);
+const LADO={L:'l',LX:'l',Ldnb:'l',V:'v',XV:'v',Vdnb:'v',o15:'+1.5',o25:'+2.5',o35:'+3.5',bt:'+2.5',h05:'+2.5',h15:'+2.5',Lg1:'+2.5',Lg2:'+2.5',Vg1:'+2.5',Vg2:'+2.5',u25:'-2.5',u35:'-3.5',nbt:'-2.5'}, contra=a=>a==='l'?'v':a==='v'?'l':(a[0]==='+'?'-':'+')+a.slice(1);
 /* «Menos de 2.5» nunca se recomienda: con 2 razones a favor decía 62% y acertó 52% en 389 partidos (6 de 8 temporadas por debajo). Los equipos que vienen con pocos goles vuelven a lo normal */
 /* lo más que se paga a precio decente: 3¢ sobre su %, y nunca más de 75¢ */
 const tope=p=>Math.min(75,Math.floor(100*p+3.05));
@@ -169,7 +169,7 @@ function candDos(mk,linea,f){
 }
 /* l = [{k: clave, n, p}], pk y pc = lo que pagan Kalshi y la casa por clave, en decimal */
 function candFut(l,pk,pc,local,visita){
- const L=esc(local), v=esc(visita), PI={L:'empatan o gana '+v,V:'empatan o gana '+L,LX:'gana '+v,XV:'gana '+L,o15:'hay 1 gol o ninguno',o25:'hay 2 goles o menos',o35:'hay 3 goles o menos',u25:'hay 3 goles o más',u35:'hay 4 goles o más',Ldnb:'gana '+v,Vdnb:'gana '+L,bt:'uno de los dos no mete',nbt:'meten los dos',h05:'llegan 0–0 al descanso',h15:'hay 1 gol o ninguno en el 1.er tiempo'};
+ const L=esc(local), v=esc(visita), PI={L:'empatan o gana '+v,V:'empatan o gana '+L,LX:'gana '+v,XV:'gana '+L,o15:'hay 1 gol o ninguno',o25:'hay 2 goles o menos',o35:'hay 3 goles o menos',u25:'hay 3 goles o más',u35:'hay 4 goles o más',Ldnb:'gana '+v,Vdnb:'gana '+L,bt:'uno de los dos no mete',nbt:'meten los dos',h05:'llegan 0–0 al descanso',Lg1:L+' no mete',Lg2:L+' mete 1 o ninguno',Vg1:v+' no mete',Vg2:v+' mete 1 o ninguno',h15:'hay 1 gol o ninguno en el 1.er tiempo'};
  return l.filter(x=>LADO[x.k]&&(pk[x.k]||pc[x.k])).map(x=>({id:x.k,n:x.n,a:LADO[x.k],p:x.p,c:cen(pk[x.k]||pc[x.k]),kal:!!pk[x.k],pierde:PI[x.k]}));
 }
 /* ¿hay que esperar? '' si ya se puede decidir. i = {dep, ts, once} */
@@ -199,7 +199,7 @@ function dosLados(q,k,g){
 let EV={};
 const pedir=u=>{ const c=new AbortController(), t=setTimeout(()=>c.abort(),9000); return fetch(u,{signal:c.signal}).then(x=>{ if(!x.ok) throw new Error(x.status); return x.json(); }).finally(()=>clearTimeout(t)); }, callado=p=>p.catch(()=>null);
 async function kalshi(g){ const s=serie(g); if(!s) return null; const e=EV[s]; if(!e||Date.now()-e.t>6e4){ const j=await callado(pedir(K.PUENTE+'/events?series_ticker='+s+'GAME&status=open&with_nested_markets=true&limit=200')); EV[s]={t:Date.now(),l:(j&&j.events)||[]}; }
- const k=K.juego(EV[s].l,T.paraKalshi(g),s); if(!k) return null; const F=g.dep==='fut', [m,b,h]=await Promise.all([callado(pedir(K.PUENTE+'/markets?limit=100&event_ticker='+k.total)),F?callado(pedir(K.PUENTE+'/markets?limit=10&event_ticker='+k.ev.replace(s+'GAME-',s+'BTTS-'))):null,F?callado(pedir(K.PUENTE+'/markets?limit=20&event_ticker='+k.ev.replace(s+'GAME-',s+'1HTOTAL-'))):null]); k.t=m&&K.leerGoles(m.markets); k.b=b&&K.leerBtts(b.markets); k.h1=h&&K.leerGoles(h.markets); return k; }
+ const k=K.juego(EV[s].l,T.paraKalshi(g),s); if(!k) return null; const F=g.dep==='fut', [m,b,h,te]=await Promise.all([callado(pedir(K.PUENTE+'/markets?limit=100&event_ticker='+k.total)),F?callado(pedir(K.PUENTE+'/markets?limit=10&event_ticker='+k.ev.replace(s+'GAME-',s+'BTTS-'))):null,F?callado(pedir(K.PUENTE+'/markets?limit=20&event_ticker='+k.ev.replace(s+'GAME-',s+'1HTOTAL-'))):null,F?callado(pedir(K.PUENTE+'/markets?limit=20&event_ticker='+k.ev.replace(s+'GAME-',s+'TEAMTOTAL-'))):null]); k.t=m&&K.leerGoles(m.markets); k.b=b&&K.leerBtts(b.markets); k.h1=h&&K.leerGoles(h.markets); k.e=te&&K.leerEquipos(te.markets,{h:g.h.n,a:g.a.n}); return k; }
 /* quién falta de cada equipo, con las últimas 5 alineaciones (solo fútbol) */
 function leerFaltan(g,r,once){
  if(g.dep!=='fut') return Promise.resolve(null); const ya=new Map(), u=ultimos(r), pas=id=>{ if(!ya.has(id)) ya.set(id,callado(pedir(url.pasado(id)))); return ya.get(id); };

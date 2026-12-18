@@ -52,6 +52,13 @@ function leer1x2(ms, p) {
 }
 /* «Ambos anotan» (serie …BTTS, un solo mercado: el Sí es que anotan los dos, a 90 minutos) → [compra, venta] */
 function leerBtts(ms) { const m = (ms || []).find(x => /-BTTS$/i.test(x.ticker || '') && x.status !== 'closed'); return m ? par(m) : null; }
+/* goles de cada equipo (serie …TEAMTOTAL: «Brentford over 0.5 goals»). p = {h, a} nombres de ESPN → {L: {0.5: [compra, venta], 1.5: …}, V: {…}} */
+function leerEquipos(ms, p) {
+  const o = { L: {}, V: {} }; let n = 0;
+  (ms || []).forEach(m => { const x = /^(.+?)\s+over\s/i.exec(String(m.yes_sub_title || '')), l = parseFloat(m.floor_strike); if (!x || !isFinite(l) || l % 1 !== 0.5 || m.status === 'closed') return;
+    const a = parecido(x[1], p.h), b = parecido(x[1], p.a); if (a >= 0.5 && a > b) { o.L[l] = par(m); n++; } else if (b >= 0.5 && b > a) { o.V[l] = par(m); n++; } });
+  return n ? o : null;
+}
 function leerGoles(ms) { const o = {}; (ms || []).forEach(m => { const l = parseFloat(m.floor_strike); if (isFinite(l) && l % 1 === 0.5) o[l] = par(m); }); return Object.keys(o).length ? o : null; }
 const SIG2 = { CWS: 'CHW', AZ: 'ARI', OAK: 'ATH', WSN: 'WSH', SDP: 'SD', SFG: 'SF', TBR: 'TB', KCR: 'KC' };
 function sig(x) { const s = sigla(x); return SIG2[s] || s; }
@@ -69,11 +76,11 @@ function juego(eventos, p, serie) {
 }
 /* lo que cuesta cada jugada: {c: centavos, no: true si se compra el No, m: precio medio 0-1}. null si nadie vende */
 function precio(k, lado, l) {
-  if (!k) return null; const g = k.g || [], t = k.t || {}, q = { L: [g[0], 0], E: [g[1], 0], V: [g[2], 0], LE: [g[2], 1], VE: [g[0], 1], M: [t[l], 0], N: [t[l], 1], A: [k.b, 0], NA: [k.b, 1], H: [(k.h1 || {})[l], 0], HN: [(k.h1 || {})[l], 1] }[lado]; if (!q || !q[0]) return null;
+  if (!k) return null; const g = k.g || [], t = k.t || {}, q = { L: [g[0], 0], E: [g[1], 0], V: [g[2], 0], LE: [g[2], 1], VE: [g[0], 1], M: [t[l], 0], N: [t[l], 1], A: [k.b, 0], NA: [k.b, 1], H: [(k.h1 || {})[l], 0], HN: [(k.h1 || {})[l], 1], GL: [((k.e || {}).L || {})[l], 0], GV: [((k.e || {}).V || {})[l], 0] }[lado]; if (!q || !q[0]) return null;
   const a = q[0][0], b = q[0][1], c = q[1] ? (b == null ? null : 100 - b) : a; if (!(c >= 1 && c <= 99)) return null;
   const m = a != null && b != null ? (a + b) / 200 : null; return { c: c, no: !!q[1], m: m == null ? null : (q[1] ? 1 - m : m) };
 }
-const API = { PUENTE, SERIES, palabras, parecido, equiposTitulo, buscarEvento, leer1x2, leerGoles, leerBtts, sig, buscarUS, leerUS, juego, precio };
+const API = { PUENTE, SERIES, palabras, parecido, equiposTitulo, buscarEvento, leer1x2, leerGoles, leerEquipos, leerBtts, sig, buscarUS, leerUS, juego, precio };
 root.OVAKalshiVivo = API;
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

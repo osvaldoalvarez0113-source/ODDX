@@ -26,6 +26,11 @@ Con 0 o 1 razones sí cumple. «Menos de 3.5» no tiene ese problema (68.0% → 
 «Ambos anotan: no» con 2 razones o más decía 58.8% y pasó 52.1% (357, z −2.6): el mismo problema que «Menos de 2.5», queda fuera. Con «Más de 3.5» y «Ambos anotan» dentro,
 lo que escoge es 5,506 jugadas: decía 64.8% y pasó 66.4%.
 
+**Goles de cada equipo (17-dic-2026).** Kalshi vende «X over 0.5/1.5 goals» (serie `…TEAMTOTAL`). Del precio salen bien: «local mete gol» decía 66.6%
+y pasó 66.9% (4,776), «local mete 2 o más» 63.0 → 64.2 (2,563), «visita mete gol» 64.8 → 67.2 (6,864), «visita mete 2 o más» 62.1 → 64.3 (1,249).
+Con la regla (las razones de goles, lado «+2.5»): 68.5 → 70.6 (350), 69.3 → 69.6 (135), 67.6 → 71.2 (624) y 70.1 → 71.1 (45). Entran.
+Con todo dentro, lo que escoge es 5,787 jugadas: decía 65.9% y pasó 67.8%.
+
 **La mejor de todas (`mejorDeTodas`, `escoger`).** Mira los juegos de 24 horas. Entre las que se sostienen a 70¢ o menos, las mejor pagadas (a 1¢ de la mejor) y de esas la más probable.
 Medido sin el precio de Kalshi (no hay histórico): la más probable de cada día hasta 70¢ decía 65.0% y acertó 67.6% (929 días); hasta 75¢, 69.5% y 71.3% (1,040 días). Solo fútbol.
 
