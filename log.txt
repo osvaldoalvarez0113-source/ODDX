@@ -19,6 +19,5 @@ futbol: con modelo de afuera 5
 futbol: 63 partidos vistos · 16 guardados/refrescados antes de empezar · ESPN 0
 tenis: con modelo de afuera 23
 tenis: 32 partidos vistos · 4 guardados/refrescados antes de empezar · ESPN 0
-récord: 2 juegos sellados con el titular de ese momento
 avisos: tema privado sí · pendientes 1 · problemas del vigilante 1 · detective 0 grupos
 calificados ahora: 0 · ascensos: 0 · total guardados: 1074
