@@ -73,7 +73,7 @@ const $=i=>document.getElementById(i), LIGA='https://raw.githubusercontent.com/o
 const leer=(k,d)=>{ try{ const j=JSON.parse(localStorage.getItem(k)); return j&&typeof j==='object'&&Array.isArray(j)===Array.isArray(d)?j:d; }catch(e){ return d; } };
 const poner=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } };
 const S={v:'hoy',abre:null,desde:0,scan:leer('uno_scan_v1',{}),busca:'',fallo:false,dia:0,dep:'',liga:'',dj:{},det:{},lg:null,lgT:0,picks:leer('uno_picks_v1',[]).filter(vale),guia:!leer('uno_guia_v1',{}).vista,comb:{},resp:false,
- vj:{},lin:{},kal:{},vT:0,vB:0,vMal:false,ocupado:false};
+ viejas:{},vj:{},lin:{},kal:{},vT:0,vB:0,vMal:false,ocupado:false};
 const logo=e=>e.logo?`<img src="${esc(e.logo)}" alt="" loading="lazy">`:'<i class="sl"></i>';
 const plano=h=>{ const t=document.createElement('textarea'); t.innerHTML=h; return t.value; };
 let tA=0; const aviso=t=>{ const e=$('aviso'); e.textContent=t; e.className='on'; clearTimeout(tA); tA=setTimeout(()=>{ e.className=''; },2800); };
@@ -97,7 +97,7 @@ function vigentes(){ const x=S.scan.x, t=Date.now(); return x&&x.todas?x.todas.f
 async function buscar(fuerza){
  if(S.busca||(!fuerza&&S.scan.t&&Date.now()-S.scan.t<FRESCO)) return; S.busca='Buscando los juegos…'; S.fallo=false; pintaSi('hoy');
  try{ const x=await C.mejorDeTodas(24,t=>{ S.busca=t; const e=$('paso'); if(e) e.textContent=t; });
-  S.scan={t:Date.now(),x:{juegos:x.juegos,con:x.con,ve:x.ve,todas:x.r?x.r.todas.map(z=>({g:z.g,j:z.j,once:z.once})):[]}}; poner('uno_scan_v1',S.scan); }catch(e){ S.fallo=true; }
+  (S.scan.x&&S.scan.x.todas||[]).forEach(z=>{ S.viejas[z.g.key]=z; }); S.scan={t:Date.now(),x:{juegos:x.juegos,con:x.con,ve:x.ve,todas:x.r?x.r.todas.map(z=>({g:z.g,j:z.j,once:z.once})):[]}}; poner('uno_scan_v1',S.scan); }catch(e){ S.fallo=true; }
  S.busca=''; pintaSi('hoy'); pintaSi('juegos');
 }
 const infoDe=z=>({dep:z.g.dep,ts:z.g.ts,once:z.once});
@@ -124,8 +124,8 @@ async function cargarDia(n){
 async function cargarLiga(){ if(S.lg&&Date.now()-S.lgT<6e5) return S.lg; try{ S.lg=await C.pedir(LIGA+'?v='+Math.floor(Date.now()/3e5)); S.lgT=Date.now(); }catch(e){} return S.lg; }
 const tenis=n=>((S.lg&&S.lg.proximos)||[]).filter(x=>x.dep==='tenis'&&x.ts>Date.now()&&dias(x.ts,Date.now())===n&&x.p>0);
 function filaG(g){
- const z=vigentes().find(y=>y.g.key===g.key), ve=S.scan.x&&S.scan.x.ve&&S.scan.x.ve[g.key], r=z?respuesta(z.j,infoDe(z),false,Date.now()):null, p=par(g), fin=g.st==='post', vivo=g.st==='in';
- return `<button type="button" class="ju" data-a="abre" data-k="${esc(g.key)}"><time>${vivo?'<b>En vivo</b>':fin?'Final':esc(hora(g.ts))}</time><span class="eqs">${p.map(e=>`<span>${logo(e)}<b>${esc(e.c)}</b>${fin||vivo?`<em>${e.sc}</em>`:''}</span>`).join('')}</span>${r?`<span class="ve">${ficha(z.j.p,z.j.c,r.k)}<small>${z.j.n}</small></span>`:`<span class="ve"><small>${ve==='no'&&g.st==='pre'?'No hay jugada':ve==='sin'&&g.st==='pre'?'Sin cuota':''}</small></span>`}</button>`;
+ const z=vigentes().find(y=>y.g.key===g.key)||(g.st==='pre'?S.viejas[g.key]||((S.scan.x&&S.scan.x.todas)||[]).find(y=>y.g.key===g.key):null), ve=S.scan.x&&S.scan.x.ve&&S.scan.x.ve[g.key], r=z?respuesta(z.j,infoDe(z),false,Date.now()):null, p=par(g), fin=g.st==='post', vivo=g.st==='in';
+ return `<button type="button" class="ju" data-a="abre" data-k="${esc(g.key)}"><time>${vivo?'<b>En vivo</b>':fin?'Final':g.ts<Date.now()?'Por empezar':esc(hora(g.ts))}</time><span class="eqs">${p.map(e=>`<span>${logo(e)}<b>${esc(e.c)}</b>${fin||vivo?`<em>${e.sc}</em>`:''}</span>`).join('')}</span>${r?`<span class="ve">${ficha(z.j.p,z.j.c,r.k)}<small>${z.j.n}</small></span>`:`<span class="ve"><small>${ve==='no'&&g.st==='pre'?'No hay jugada':ve==='sin'&&g.st==='pre'?'Sin cuota':''}</small></span>`}</button>`;
 }
 function vistaJuegos(){
  const d=S.dj[S.dia]||{l:[],carga:true}, tn=tenis(S.dia), deps=['fut','nba','nhl','nfl','mlb'].filter(k=>d.l.some(g=>g.dep===k)).concat(tn.length?['ten']:[]); if(S.dep&&!deps.includes(S.dep)&&!d.carga) S.dep='';
@@ -179,8 +179,14 @@ async function ciclo(){
  if(S.ocupado||document.hidden||!(S.v==='vivo'||(S.abre&&S.vj[S.abre]&&S.vj[S.abre].st==='in'))) return; S.ocupado=true;
  try{ const t=Date.now(), k=T.diaJuego(t), todo=t-S.vB>24e4||S.vD!==k, ls=todo?C.LIGAS:C.LIGAS.filter(l=>Object.values(S.vj).some(g=>g.key.lastIndexOf('/')===l.k.length&&g.key.indexOf(l.k)===0&&(g.st==='in'||(g.st==='pre'&&g.ts-t<6e5)))); let bien=0; if(S.vD!==k){ S.vD=k; S.vj={}; }
   await C.enFila(ls.slice(),6,async l=>{ const j=await C.pedir(C.url.dia(l,k)); bien++; T.leerJuegos(j,l).forEach(g=>{ S.vj[g.key]=g; }); }); S.vMal=ls.length>0&&!bien; if(bien||!ls.length){ S.vT=Date.now(); if(todo&&bien) S.vB=t; } pintaVivo();
-  await C.enFila(vivos().filter(g=>CONR[g.dep]),5,async g=>{ const c=S.lin[g.key]; if(!c||Date.now()-c.t>2e4){ try{ const j=await C.pedir(C.url.linea(g)), l=g.dep==='fut'?R.leerLineas(j):R.leer2(j); if(!l.pre&&c&&c.lin&&c.lin.pre) l.pre=c.lin.pre; S.lin[g.key]={t:Date.now(),lin:l}; }catch(e){ S.lin[g.key]={t:Date.now(),lin:c?c.lin:null}; } } const q=await C.callado(C.kalshi(g)); S.kal[g.key]=q; });
+  await C.enFila(vivos(),5,async g=>{ const c=S.lin[g.key]; if(!c||(Date.now()-c.t>2e4&&(CONR[g.dep]||!c.lin||!c.lin.pre))){ try{ const j=await C.pedir(C.url.linea(g)), l=g.dep==='fut'?R.leerLineas(j):R.leer2(j); if(!l.pre&&c&&c.lin&&c.lin.pre) l.pre=c.lin.pre; S.lin[g.key]={t:Date.now(),lin:l}; }catch(e){ S.lin[g.key]={t:Date.now(),lin:c?c.lin:null}; } } const q=await C.callado(C.kalshi(g)); S.kal[g.key]=q; });
  }catch(e){ S.vMal=true; } S.ocupado=false; pintaVivo(); calificarTodo();
+}
+/* NHL y NFL: sin reloj medido, solo lo que hay: el favorito de antes con su % y lo que Kalshi cobra ahora por él */
+function mercadoV(g){
+ const l=S.lin[g.key]&&S.lin[g.key].lin, P=l&&l.pre, k=S.kal[g.key], K=root.OVAKalshiVivo; if(!P||P.L==null) return 'Solo el marcador: para este deporte no tengo reloj medido.';
+ const L=P.L>=0.5, e=L?g.h:g.a, q=k&&K?K.precio(k,L?'L':'V'):null;
+ return `Antes del juego, <b>${esc(e.c)}</b> salía ${pct(L?P.L:1-P.L)}.${q?` En Kalshi ahora cuesta <b>${q.c}¢</b>.`:''} No tengo reloj medido para ${esc(g.liga)}: lo de Kalshi es lo que el mercado cree que le queda.`;
 }
 const tanteo=g=>par(g).map(e=>e.sc).join('–'), colorV=o=>{ const z=T.semaforo(o); return !z?'no':z.k==='bto'||z.k==='nor'?'si':z.k==='fin'?'no':'es'; };
 const PRE={bto:'Barata para lo que vale.',nor:'Precio normal.',car:'Cara: espera a que baje.',ojo:'El reloj y Kalshi no coinciden: busca qué pasó.',fin:'Se está acabando: el precio llega tarde.'};
@@ -188,11 +194,11 @@ const PRE={bto:'Barata para lo que vale.',nor:'Precio normal.',car:'Cara: espera
 const mejorV=c=>!c||c.fin?null:c.ops.find(o=>o.kal&&o.p>=0.55&&o.p<=0.9&&o.kal.c<=90&&!T.lejos(o))||T.mejor(c);
 function tarjetaV(g){
  const c=calc(g), r=CONR[g.dep]?T.reloj(g):null, b=mejorV(c), m=T.mejoro(g,c), p=par(g), q=c?(g.dep==='fut'?[['',c.L],['',c.E],['',c.V]]:[['',c.V],['',c.L]]):null;
- return `<button type="button" class="vi" data-a="abre" data-k="${esc(g.key)}"><span class="vc"><b>${esc(CONR[g.dep]?(r.a+' '+r.b).trim():'P'+g.per+' '+g.clk)}</b>${esc(g.liga)}</span>${p.map((e,n)=>`<span class="ve2">${logo(e)}<b>${esc(e.c)}</b><u>${q?pct(q[n?q.length-1:0][1]):''}</u><em>${e.sc}</em></span>`).join('')}${q?`<span class="ba">${q.map((y,n)=>`<i class="b${n}" style="flex:${Math.max(0.01,y[1]).toFixed(3)}"></i>`).join('')}</span>`:''}${b?`<span class="vb">${ficha(b.p,b.kal?b.kal.c:null,colorV(b))}<span class="tx"><b>${esc(b.t)}</b><span>La más probable ahora.${(z=>z?' '+PRE[z.k]:' Kalshi no la vende.')(T.semaforo(b))}</span></span></span>`:`<span class="vn">${!CONR[g.dep]?'Solo el marcador: para este deporte no tengo reloj medido.':c?'Nada claro ahora mismo.':g.extra?'Prórroga: los 90 minutos ya se acabaron.':'Buscando la línea…'}</span>`}${m&&m.op?`<span class="vn"><b>${esc(m.eq.c)}</b> valía ${T.cen(m.antes)} antes del juego y ahora vale ${T.cen(m.p)}.</span>`:''}</button>`;
+ return `<button type="button" class="vi" data-a="abre" data-k="${esc(g.key)}"><span class="vc"><b>${esc(CONR[g.dep]?(r.a+' '+r.b).trim():'P'+g.per+' '+g.clk)}</b>${esc(g.liga)}</span>${p.map((e,n)=>`<span class="ve2">${logo(e)}<b>${esc(e.c)}</b><u>${q?pct(q[n?q.length-1:0][1]):''}</u><em>${e.sc}</em></span>`).join('')}${q?`<span class="ba">${q.map((y,n)=>`<i class="b${n}" style="flex:${Math.max(0.01,y[1]).toFixed(3)}"></i>`).join('')}</span>`:''}${b?`<span class="vb">${ficha(b.p,b.kal?b.kal.c:null,colorV(b))}<span class="tx"><b>${esc(b.t)}</b><span>La más probable ahora.${(z=>z?' '+PRE[z.k]:' Kalshi no la vende.')(T.semaforo(b))}</span></span></span>`:`<span class="vn">${!CONR[g.dep]?mercadoV(g):c?'Nada claro ahora mismo.':g.extra?'Prórroga: los 90 minutos ya se acabaron.':'Buscando la línea…'}</span>`}${m&&m.op?`<span class="vn"><b>${esc(m.eq.c)}</b> valía ${T.cen(m.antes)} antes del juego y ahora vale ${T.cen(m.p)}.</span>`:''}</button>`;
 }
 function detVivo(g){
  const c=calc(g), p=par(g); let h=`<div class="mk"><strong>${esc(tanteo(g))}</strong><span>${esc(CONR[g.dep]?(x=>(x.a+' '+x.b).trim())(T.reloj(g)):'Período '+g.per+', '+g.clk)}</span></div>`;
- if(!c) return h+nada(CONR[g.dep]?(g.extra?'Se fueron a prórroga':'Buscando la línea…'):'Solo el marcador',CONR[g.dep]?(g.extra?'En Kalshi el partido se cuenta a 90 minutos, y esos ya se acabaron.':'Sin la línea de antes no hay reloj.'):'Para '+esc(g.liga)+' no tengo un reloj medido, así que no te doy % en vivo.');
+ if(!c) return h+(CONR[g.dep]?nada(g.extra?'Se fueron a prórroga':'Buscando la línea…',g.extra?'En Kalshi el partido se cuenta a 90 minutos, y esos ya se acabaron.':'Sin la línea de antes no hay reloj.'):`<div class="va"><b>Sin reloj</b><p>${mercadoV(g)}</p></div>`);
  const m=T.mejoro(g,c), hi=T.historia(g,m); h+=`<section class="sec"><h2>Quién gana desde ahora</h2>${barra(g.dep==='fut'?[[g.h.c,c.L],['Empate',c.E],[g.a.c,c.V]]:[[g.a.c,c.V],[g.h.c,c.L]])}${hi?`<p>${esc(hi)}</p>`:''}</section>`;
  const l=c.ops.filter(o=>o.p>=0.1); h+=`<section class="sec"><h2>Lo que le queda a cada jugada</h2>${c.fin?'<p><b>Se está acabando.</b> El precio cambia en segundos y la app llega tarde: no entres.</p>':''}<div class="ls">${l.map(o=>{ const z=T.semaforo(o), ya=tengo(g.key,o.lado,o.l), no=o.kal&&o.kal.no?T.comoNo(g,o):''; return `<div class="fl"><div class="ir">${ficha(o.p,o.kal?o.kal.c:null,colorV(o))}<span class="tx"><b>${esc(o.t)}</b><span>${z?PRE[z.k]:'Kalshi no la vende ahora.'}</span>${no?`<span>En Kalshi es el ${esc(no)}.</span>`:''}</span></div><button type="button" class="mas${ya?' ya':''}" data-a="guardaV" data-k="${esc(g.key)}" data-l="${o.lado}" data-n="${o.l==null?'':o.l}" aria-label="${ya?'Quitar de':'Guardar en'} Mis picks">${ya?'✓':'+'}</button></div>`; }).join('')}</div></section>`;
  return h+'<p class="pie">El precio puede venir hasta un minuto atrás. Míralo en Kalshi antes de comprar.</p>';
