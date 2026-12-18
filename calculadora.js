@@ -183,9 +183,9 @@ function tarjeta(i,js){
  const r=decide(js,i.rz), j=r.va||r.casi, mas=s=>s.charAt(0).toUpperCase()+s.slice(1), li=l=>'<ul>'+l.slice(0,5).map(x=>'<li>'+esc(mas(x.t))+'.</li>').join('')+'</ul>';
  const otras=r.otras.filter(x=>x.p>=0.2).slice(0,7), ot=otras.length?`<details><summary>Por qué no las otras</summary><ul>${otras.map(x=>`<li><b>${x.n}</b>, ${Math.round(x.c)}¢: ${esc(x.no||(j&&x.a===j.a?'se apoya en lo mismo y sale menos':'tiene menos razones'))}.</li>`).join('')}</ul></details>`:'';
  if(!j) return `<div class="rz nv"><h3>No: aquí no hay una jugada que se sostenga</h3>${i.rz.length?'<p><b>Lo que encontré:</b></p>'+li(i.rz)+'<p>No alcanza para apoyar una jugada que salga 55% o más a buen precio.</p>':'<p>No encontré nada a favor de ninguno fuera de la cuota. «Es el favorito» no es una razón.</p>'}${ot}</div>`;
- const quien=j.kal?'Kalshi la vende':'la casa la da', ya=Math.round(j.c), es=r.casi?'Cuesta '+ya+'¢ y el tope es '+j.tope+'¢. Si baja a '+j.tope+'¢ o menos, es Sí.':avisoDe(i,j);
+ const nu=i.eq?numerosDe(j,i):null, quien=j.kal?'Kalshi la vende':'la casa la da', ya=Math.round(j.c), es=r.casi?'Cuesta '+ya+'¢ y el tope es '+j.tope+'¢. Si baja a '+j.tope+'¢ o menos, es Sí.':avisoDe(i,j);
  const pr=r.casi?'Está cara por '+Math.max(1,ya-j.tope)+'¢':j.d<=0?'Buen precio':'Precio decente: '+Math.max(1,Math.round(j.d))+'¢ más que su %';
- return `<div class="rz ${es?'es':'si'}"><h3>${r.casi?'Espera el precio':es?'Espera':'Sí'}: ${j.n}</h3>${es?`<p>${esc(es)}</p>`:''}<p><b>Por qué:</b></p>${li(j.f)}<p><b>En contra:</b>${j.k.length?'</p>'+li(j.k):' no encontré nada.</p>'}<p><b>Se pierde si</b> ${j.pierde}.</p><p><b>${pr}.</b> Sale ${pc(j.p,0)} y ${quien} a ${ya}¢. No pagues más de ${j.tope}¢. De cada 10 así, acierta cerca de ${Math.round(10*j.p)}.</p>${ot}</div>`;
+ return `<div class="rz ${es?'es':'si'}"><h3>${r.casi?'Espera el precio':es?'Espera':'Sí'}: ${j.n}</h3>${es?`<p>${esc(es)}</p>`:''}<p><b>Por qué:</b></p>${li(j.f)}${numerosHtml(nu)}<p><b>En contra:</b>${j.k.length?'</p>'+li(j.k):enContraNu(nu)?' ninguna razón fuerte, pero mira lo que tiene ⚠️ en los números.</p>':' no encontré nada.</p>'}<p><b>Se pierde si</b> ${j.pierde}.${nu&&nu.pierde?' '+esc(nu.pierde):''}</p><p><b>${pr}.</b> Sale ${pc(j.p,0)} y ${quien} a ${ya}¢. No pagues más de ${j.tope}¢. De cada 10 así, acierta cerca de ${Math.round(10*j.p)}.</p>${ot}</div>`;
 }
 /* dos lados (ganador, total, hándicap): [{n, a: [nombre, cuota, paga], b: [...]}] en decimal y lo que paga como texto */
 function dosLados(q,k,g){
@@ -203,9 +203,67 @@ async function kalshi(g){ const s=serie(g); if(!s) return null; const e=EV[s]; i
 /* quién falta de cada equipo, con las últimas 5 alineaciones (solo fútbol) */
 function leerFaltan(g,r,once){
  if(g.dep!=='fut') return Promise.resolve(null); const ya=new Map(), u=ultimos(r), pas=id=>{ if(!ya.has(id)) ya.set(id,callado(pedir(url.pasado(id)))); return ya.get(id); };
- return Promise.all([g.h,g.a].map(async e=>{ const l=(await Promise.all((u[e.id]||[]).map(pas))).map(j=>gente(j,e.id)), js=l.filter(Boolean); if(js.length&&!l[0]) js[0].ultimo=false; return {n:e.c,s:e===g.h?'al':'av',l:faltan(js,once?gente(r,e.id):null)}; }));
+ return Promise.all([g.h,g.a].map(async e=>{ const raw=await Promise.all((u[e.id]||[]).map(pas)), l=raw.map(j=>gente(j,e.id)), js=l.filter(Boolean); if(js.length&&!l[0]) js[0].ultimo=false; return {n:e.c,s:e===g.h?'al':'av',l:faltan(js,once?gente(r,e.id):null),ti:raw.map(j=>tirosDe(j,e.id))}; }));
 }
 const leerValores=g=>g.dep==='nba'?callado(pedir('valores-nba.json?v='+Math.floor(Date.now()/36e5))):Promise.resolve(null);
+/* ---- LOS NÚMEROS de la jugada (pedidos por Osvaldo el 18-dic-2026: «tal equipo mete gol porque tira tanto a puerta y promedia tantos goles») ----
+   Los datos del equipo que tiene que cumplir la jugada y de su rival, con ✅ si apoyan y ⚠️ si van en contra. Últimos 5 de ESPN; en fútbol, tiros a puerta de esos mismos partidos.
+   SOLO SE ENSEÑAN (OVA y OVA Uno): no entran en `decide`, así que la regla medida no cambia. Explican; el % sigue saliendo del precio. */
+/* tiros a puerta de un equipo y de su rival en un partido ya jugado (resumen de ESPN) → {sf, sc} o null */
+function tirosDe(j,id){
+ const T=((j&&j.boxscore&&j.boxscore.teams)||[]), a=T.find(t=>String((t.team&&t.team.id)||'')===id), b=T.find(t=>t!==a), v=t=>{ const s=((t&&t.statistics)||[]).find(s=>s&&s.name==='shotsOnTarget'), n=s?parseFloat(s.displayValue!=null?s.displayValue:s.value):NaN; return isFinite(n)?n:null; };
+ if(!a||!b) return null; const sf=v(a), sc=v(b); return sf!=null&&sc!=null?{sf:sf,sc:sc}:null;
+}
+const eqDe=(g,r,f)=>[g.h,g.a].map((e,k)=>({c:e.c,e:estado(r,e.id),ti:f&&f[k]?f[k].ti||null:null}));
+const LADO_N=id=>/^(L|LX|Ldnb|Lg1|Lg2|ML|PL|GL|UL)$/.test(id)?'L':/^(V|XV|Vdnb|Vg1|Vg2|MV|PV|GV|UV)$/.test(id)?'V':null;
+/* j = jugada, i = {dep, eq: [local, visita]} → {l: [{t, m: 'a' apoya, 'c' en contra, '' dato}], pierde: texto o ''}; null si no hay con qué */
+function numerosDe(j,i){
+ if(!j||!i||!i.eq||i.eq.length!==2) return null; const [H,A]=i.eq, d=i.dep, fut=d==='fut', id=String(j.id||''), ok=x=>x&&x.c&&x.e&&x.e.ult&&x.e.ult.length>=4; if(!ok(H)||!ok(A)) return null;
+ const st=x=>{ const u=x.e.ult, ti=(x.ti||[]).filter(Boolean); return {n:u.length,u:u,gf:media(u,'gf'),gc:media(u,'gc'),g:u.filter(z=>z.gf>z.gc).length,e:u.filter(z=>z.gf===z.gc).length,p:u.filter(z=>z.gf<z.gc).length,m1:u.filter(z=>z.gf>=1).length,m2:u.filter(z=>z.gf>=2).length,c0:u.filter(z=>z.gc===0).length,bt:u.filter(z=>z.gf>0&&z.gc>0).length,sf:ti.length>=3?media(ti,'sf'):null,sc:ti.length>=3?media(ti,'sc'):null}; };
+ const o=[], pon=(t,m)=>o.push({t:t,m:m||''}), sg=(x,up,lo)=>x>=up?'a':x<=lo?'c':'', uni=fut||d==='nhl'?'goles':d==='mlb'?'carreras':'puntos', lado=LADO_N(id), h=st(H), a=st(A);
+ const T=lado==='V'?A:H, R=lado==='V'?H:A, t=lado==='V'?a:h, r=lado==='V'?h:a, s1=x=>(x>0?'+':x<0?'−':'')+f1(Math.abs(x));
+ const forma=(s,c)=>c+' ganó '+s.g+(fut?', empató '+s.e+' y perdió ':' y perdió ')+s.p+' de sus últimos '+s.n;
+ let pierde='';
+ const km=fut&&/^[LV]g([12])$/.exec(id);
+ if(km){   /* «X mete gol» / «X mete 2 o más» */
+  const k=+km[1], c=k===1?t.m1:t.m2;
+  pon(T.c+' metió '+(k===1?'gol':'2 o más')+' en '+c+' de sus últimos '+t.n+(k===1&&c<t.n?' (se quedó en 0 en '+(t.n-c)+')':''),k===1?(c>=t.n-1?'a':t.n-c>=2?'c':''):(c>=3?'a':c<=1?'c':''));
+  pon(T.c+' mete '+f1(t.gf)+' por partido y '+R.c+' recibe '+f1(r.gc),sg((t.gf+r.gc)/2,k===1?1.4:2,k===1?0.9:1.2));
+  if(t.sf!=null&&r.sc!=null) pon(T.c+' tira '+f1(t.sf)+' a puerta por partido y a '+R.c+' le tiran '+f1(r.sc),sg((t.sf+r.sc)/2,k===1?4.5:5.5,k===1?3:3.5));
+  pon(R.c+' dejó en 0 a su rival en '+r.c0+' de sus últimos '+r.n,r.c0>=2?'c':r.c0===0?'a':'');
+  pierde=k===1?(t.n-t.m1?'A '+T.c+' le pasó en '+(t.n-t.m1)+' de sus últimos '+t.n+'.':'En sus últimos '+t.n+' metió en todos.'):'';
+ } else if(fut&&(id==='bt'||id==='nbt')){   /* ambos anotan: sí / no */
+  const v=id==='bt'?1:-1;
+  pon(H.c+' metió en '+h.m1+' de sus últimos '+h.n+' y '+A.c+' en '+a.m1+' de '+a.n,sg(v*((h.m1+a.m1)/(h.n+a.n)-0.75),0.1,-0.1));
+  pon('Metieron los dos en '+h.bt+' de los últimos '+h.n+' de '+H.c+' y en '+a.bt+' de '+A.c,sg(v*((h.bt+a.bt)/(h.n+a.n)-0.5),0.15,-0.15));
+  if(h.sf!=null&&a.sf!=null) pon(H.c+' tira '+f1(h.sf)+' a puerta por partido y '+A.c+' '+f1(a.sf),sg(v*(Math.min(h.sf,a.sf)-3.5),1,-0.8));
+  const z0=[[H,h],[A,a]].filter(([X,x])=>x.n-x.m1>=2).map(([X,x])=>X.c+' se quedó en 0 en '+(x.n-x.m1)); if(z0.length) pon(y2(z0)+' de sus últimos 5',v>0?'c':'a');
+ } else if((fut&&/^[ou](15|25|35)$|^h[01]5$/.test(id))||(!fut&&(id==='M'||id==='N'))){   /* goles / puntos del partido */
+  const pri=fut&&id[0]==='h', l=fut?(pri?(id==='h05'?2.5:3.5):+(id.slice(1,2)+'.'+id.slice(2))):+j.l, v=(fut?id[0]!=='u':id==='M')?1:-1, th=fut?0.5:d==='nhl'?0.6:d==='mlb'?1:d==='nfl'?4:6;
+  if(!(l>0)) return null; const sh=h.gf+h.gc, sa=a.gf+a.gc;
+  pon((pri?'Del partido completo (no tengo el 1.er tiempo): ':'')+'los partidos de '+H.c+' promedian '+f1(sh)+' '+uni+' y los de '+A.c+' '+f1(sa),sg(v*((sh+sa)/2-l),th,-th));
+  if(!pri){ const kh=h.u.filter(z=>z.gf+z.gc>l).length, ka=a.u.filter(z=>z.gf+z.gc>l).length, base=fut&&GOLES[l]?GOLES[l].no:0.5; pon((v>0?'Pasaron de ':'Se quedaron en menos de ')+l+' en '+(v>0?kh:h.n-kh)+' de los últimos '+h.n+' de '+H.c+' y '+(v>0?ka:a.n-ka)+' de '+A.c,sg(v*((kh+ka)/(h.n+a.n)-base),0.15,-0.15)); }
+  if(fut&&h.sf!=null&&a.sf!=null) pon('En los partidos de los dos se tiran '+f1((h.sf+h.sc+a.sf+a.sc)/2)+' a puerta por partido (lo normal es 8 a 9)',sg(v*((h.sf+h.sc+a.sf+a.sc)/2-8.5),1.5,-1.5));
+ } else if(!fut&&/^[GU][LV]$/.test(id)&&j.l!=null){   /* puntos de un equipo */
+  const X=+j.l, v=id[0]==='G'?1:-1, th=d==='nhl'?0.4:d==='nfl'?3:4, k=t.u.filter(z=>z.gf>X).length;
+  pon(T.c+' hace '+f1(t.gf)+' '+uni+' por juego y '+R.c+' permite '+f1(r.gc),sg(v*((t.gf+r.gc)/2-X),th,-th));
+  pon(T.c+' pasó de '+X+' en '+k+' de sus últimos '+t.n,sg(v*(k/t.n-0.5),0.2,-0.2));
+ } else if(lado){   /* gana, o empate, sin empate, hándicap */
+  const sc=fut||d==='nhl'?0.8:d==='mlb'?1.2:d==='nfl'?5:6;
+  pon(forma(t,T.c),t.g>=3?'a':t.p>=3||(t.p>=2&&t.g<=1)?'c':'');
+  pon(forma(r,R.c),r.p>=3?'a':r.g>=4?'c':'');
+  pon(fut?T.c+' mete '+f1(t.gf)+' y recibe '+f1(t.gc)+' por partido; '+R.c+' mete '+f1(r.gf)+' y recibe '+f1(r.gc):T.c+' termina '+s1(t.gf-t.gc)+' por juego en promedio y '+R.c+' '+s1(r.gf-r.gc),sg((t.gf-t.gc)-(r.gf-r.gc),sc,-sc/1.5));
+  if(fut&&t.sf!=null&&r.sf!=null) pon(T.c+' tira '+f1(t.sf)+' a puerta y le tiran '+f1(t.sc)+'; '+R.c+' tira '+f1(r.sf)+' y le tiran '+f1(r.sc),sg((t.sf-t.sc)-(r.sf-r.sc),2,-1));
+  if(!fut&&j.l!=null&&/^[MP]/.test(id)){ const X=+j.l, k=id[0]==='M'?t.u.filter(z=>z.gf-z.gc>X).length:t.u.filter(z=>z.gf-z.gc>-X).length; pon(T.c+(id[0]==='M'?' ganó por más de '+X:' no perdió por más de '+X)+' en '+k+' de sus últimos '+t.n,sg(k/t.n,0.7,0.4)); }
+  const E=T.e, F=R.e; if(E.pos&&F.pos&&E.n===F.n&&E.g===F.g) pon(T.c+' va '+E.pos+'.º y '+R.c+' '+F.pos+'.º en la tabla',sg(F.pos-E.pos,3,-3));
+  const rc=lado==='L'?E.casa:E.fuera; if(!fut&&rc) pon(T.c+' lleva '+rc.join('-')+(lado==='L'?' en casa':' fuera'),sg(gp(rc),0.6,0.42));
+ } else return null;
+ return o.length?{l:o.slice(0,5),pierde:pierde}:null;
+}
+const MARCA={a:'✅',c:'⚠️'};
+/* el bloque para la tarjeta; f = cómo escapar (la tarjeta escapa con esc) */
+function numerosHtml(nu){ if(!nu||!nu.l.length) return ''; return '<p><b>Los números</b> (últimos 5; ✅ apoya, ⚠️ va en contra, 📊 dato):</p><ul class="nu">'+nu.l.map(x=>'<li>'+(MARCA[x.m]||'📊')+' '+esc(x.t.charAt(0).toUpperCase()+x.t.slice(1))+'.</li>').join('')+'</ul>'; }
+const enContraNu=nu=>!!(nu&&nu.l.some(x=>x.m==='c'));
 function razonesDe(g,r,linea,f,val){ const un=(e,k)=>({c:e.c,e:estado(r,e.id),falta:f?f[k].l:null,sin:f?[]:ausentes(r,e.id,g.dep,val)}); return razones({dep:g.dep,linea:linea,ts:g.ts,h:un(g.h,0),a:un(g.a,1)}); }
 /* el juego de ESPN que corresponde al que abriste en OVA: por id, o por los dos nombres y la hora más cercana */
 function buscarJuego(l,x){
@@ -252,7 +310,7 @@ function candDe(g,q,k){
  const c=partido([q.h,q.d,q.a].map(us),us(q.mas),us(q.menos),q.linea||2.5); if(!c||c.bad) return null; const pk={}, h={L:us(q.h),V:us(q.a)}, p=k?pagosKalshi(k):{}; Object.keys(p).forEach(z=>{ pk[z]=us(p[z]); }); if([1.5,2.5,3.5].indexOf(q.linea)>=0){ const z=String(q.linea).replace('.',''); h['o'+z]=us(q.mas); h['u'+z]=us(q.menos); }
  return candFut(PL(esc(g.h.c),esc(g.a.c)).flatMap(z=>z[1]).map(z=>({k:z[0],n:z[1],p:prob(c,z)})),pk,h,g.h.c,g.a.c);
 }
-async function razonar(g,r,q,k){ const js=candDe(g,q,k); if(!js) return null; const once=plantel(r,g).once, [f,val]=await Promise.all([leerFaltan(g,r,once),leerValores(g)]); return {js,i:{rz:razonesDe(g,r,q.linea||null,f,val),dep:g.dep,ts:g.ts,once:once}}; }
+async function razonar(g,r,q,k){ const js=candDe(g,q,k); if(!js) return null; const once=plantel(r,g).once, [f,val]=await Promise.all([leerFaltan(g,r,once),leerValores(g)]); return {js,i:{rz:razonesDe(g,r,q.linea||null,f,val),dep:g.dep,ts:g.ts,once:once,eq:eqDe(g,r,f)}}; }
 /* todo lo de un juego para enseñarlo completo: {g, q cuota, k Kalshi, js jugadas, i, d decisión, r resumen de ESPN, falta, gana} ; js null si no hay cuota que sirva */
 /* NBA: los que no juegan, separando los que llegaron en un cambio (su producción es de otro equipo) y los que ya no están (salen en valores-nba.json con este equipo y no en su plantilla).
    r = resumen de ESPN, val = valores-nba.json, ros = {id del equipo: [ids de la plantilla]} o null → [textos] */
@@ -271,7 +329,7 @@ url.plantilla=(g,id)=>SITIO+RUTA[g.dep][0]+'/teams/'+id+'/roster?_='+Date.now();
 const idsPlantilla=j=>((j&&j.athletes)||[]).flatMap(a=>a&&a.items?a.items:[a]).map(a=>String((a&&a.id)||'')).filter(Boolean);
 async function juegoCompleto(g){
  const [li,r,k]=await Promise.all([callado(pedir(url.linea(g))),callado(pedir(url.resumen(g))),callado(kalshi(g))]); if(!li&&!r) throw new Error('ESPN');
- const q=cuotas(li), once=plantel(r,g).once, [falta,val]=await Promise.all([leerFaltan(g,r,once),leerValores(g)]), js=q&&!(g.dep==='fut'&&q.d==null)?candDe(g,q,k):null, i={rz:r?razonesDe(g,r,q&&q.linea||null,falta,val):[],dep:g.dep,ts:g.ts,once};
+ const q=cuotas(li), once=plantel(r,g).once, [falta,val]=await Promise.all([leerFaltan(g,r,once),leerValores(g)]), js=q&&!(g.dep==='fut'&&q.d==null)?candDe(g,q,k):null, i={rz:r?razonesDe(g,r,q&&q.linea||null,falta,val):[],dep:g.dep,ts:g.ts,once,eq:r?eqDe(g,r,falta):null};
  let fuera=r?plantel(r,g).news.map(x=>x.t):[]; if(r&&g.dep==='nba'){ const p=await Promise.all([g.h,g.a].map(e=>callado(pedir(url.plantilla(g,e.id))))), ros={}; [g.h,g.a].forEach((e,n)=>{ ros[e.id]=idsPlantilla(p[n]); }); fuera=bajasNba(r,g,val,ros); }
  return {g,q,k,js,i,d:js?decide(js,i.rz):null,falta,est:r?[estado(r,g.h.id),estado(r,g.a.id)]:null,fuera};
 }
@@ -299,7 +357,7 @@ async function mejorDeTodas(horas,aviso){
  if(!leidas) throw new Error('ESPN');   /* sin internet no se dice «no hay jugada» */
  const gs=Object.values(m); let n=0, con=0; const ser=[...new Set(gs.map(serie).filter(Boolean))]; await enFila(ser,4,s=>callado(kalshi(gs.find(g=>serie(g)===s))));
  const ventaja=[], hem=[], ve={}, pasan=(await enFila(gs,5,async g=>{ const [li,k]=await Promise.all([callado(pedir(url.linea(g))),callado(kalshi(g))]); di('Leyendo precios: '+(++n)+' de '+gs.length); if(li) lineas++; const q=cuotas(li); ve[g.key]='sin'; if(!q||(g.dep==='fut'&&q.d==null)) return null; const js=candDe(g,q,k); if(!js) return null; ve[g.key]='no'; con++; js.forEach(j=>{ const v=valorDe(j); if(j.kal&&juega(j.p)&&v>=1.05&&v<=1.15) ventaja.push({g,j,v}); if(esHembra(g,j)) hem.push({g,j}); }); return js.some(entra)?{g,q,k}:null; })).filter(Boolean);
- let a=0; const l=(await enFila(pasan,3,async({g,q,k})=>{ const r=await pedir(url.resumen(g)), z=await razonar(g,r,q,k); di('Buscando razones: '+(++a)+' de '+pasan.length); const d=z&&decide(z.js,z.i.rz); if(d&&d.va) ve[g.key]='si'; return d&&d.va?{g,j:d.va,once:z.i.once}:null; })).filter(Boolean);
+ let a=0; const l=(await enFila(pasan,3,async({g,q,k})=>{ const r=await pedir(url.resumen(g)), z=await razonar(g,r,q,k); di('Buscando razones: '+(++a)+' de '+pasan.length); const d=z&&decide(z.js,z.i.rz); if(d&&d.va) ve[g.key]='si'; return d&&d.va?{g,j:d.va,once:z.i.once,eq:z.i.eq}:null; })).filter(Boolean);
  if(gs.length&&!lineas) throw new Error('ESPN'); return {juegos:gs.length,con,pasan:pasan.length,hora:Date.now(),r:escoger(l),ve,hembra:hembraDe(hem),hembras:hem.length,ventaja:ventaja.sort((x,y)=>y.v-x.v)};
 }
 const cuando=ts=>{ const d=new Date(ts), h=new Date(), k=d.toLocaleTimeString('es-US',{hour:'numeric',minute:'2-digit'}); return (d.toDateString()===h.toDateString()?'hoy ':d.toDateString()===new Date(h.getTime()+864e5).toDateString()?'mañana ':d.toLocaleDateString('es-US',{weekday:'long'})+' ')+k; };
@@ -311,7 +369,7 @@ function tarjetaMejor(x,horas){
  const m=r.mejor, j=m.j, espera=clave(j)?mas1(clave(j).t)+': confirma quién arranca.':m.g.dep==='fut'&&!m.once?'Falta la alineación: confírmala 1 hora antes.':(m.g.dep==='nba'||m.g.dep==='nhl')&&m.g.ts-Date.now()>54e5?'Puede salir una baja: confírmala 1 hora antes.':'', otra=(t,z)=>z.g.key===m.g.key&&z.j.n===j.n?'':`<p><b>${t}:</b> ${z.j.n}, ${quienes(z.g)}. Sale ${Math.round(100*z.j.p)}% y cuesta ${Math.round(z.j.c)}¢.</p>`;
  return `<div class="rz ${espera?'es':'si'}" data-mejor="${esc(m.g.key)}"><h3>La mejor: ${j.n}</h3><p>${quienes(m.g)}, ${cuando(m.g.ts)}</p>${espera?`<p>${espera}</p>`:''}<p>Sale <b>${Math.round(100*j.p)}%</b> y ${j.kal?'Kalshi la vende':'la casa la da'} a <b>${Math.round(j.c)}¢</b>. No pagues más de ${j.tope}¢. Valor ${vt(m)}${m.v<1?', precio normal sin ventaja':''}.</p><p><b>Por qué:</b></p><ul>${j.f.slice(0,4).map(z=>'<li>'+esc(z.t.charAt(0).toUpperCase()+z.t.slice(1))+'.</li>').join('')}</ul>${j.k.length?`<p><b>En contra:</b></p><ul>${j.k.slice(0,3).map(z=>'<li>'+esc(z.t.charAt(0).toUpperCase()+z.t.slice(1))+'.</li>').join('')}</ul>`:''}<p><b>Se pierde si</b> ${j.pierde}.</p>${r.facil===r.precio?otra('La más fácil de acertar y la mejor pagada',r.facil):otra('La más fácil de acertar',r.facil)+otra('La mejor pagada',r.precio)}${ve}${r.todas.length>1?`<details><summary>Las ${r.todas.length} que se sostienen</summary><ul>${r.todas.slice(0,15).map(z=>`<li><b>${z.j.n}</b>, ${quienes(z.g)}, ${cuando(z.g.ts)}: ${Math.round(100*z.j.p)}% a ${Math.round(z.j.c)}¢.</li>`).join('')}</ul></details>`:''}${pie}</div>`;
 }
-const API={dec,show,maxCent,juega,mat,add,goals,PL,TODAS,partido,prob,LIGAS,COPAS,DIAS,DEPN,url,cuotas,serie,pagosKalshi,medioKalshi,plantel,dosLados,noticias,ultimos,gente,faltan,faltaTxt,estado,razones,ausentes,decide,tope,LADO,candDos,candFut,tarjeta,buscarJuego,jugadaDe,cuotaDe,candLineas,lamUS,esHembra,hembraDe,valorDe,escoger,entra,mejorDeTodas,tarjetaMejor,avisoDe,clave,bajasNba,idsPlantilla,juegoCompleto,noticiasDe,kalshi,pedir,callado,enFila,esc};
+const API={tirosDe,eqDe,numerosDe,numerosHtml,enContraNu,dec,show,maxCent,juega,mat,add,goals,PL,TODAS,partido,prob,LIGAS,COPAS,DIAS,DEPN,url,cuotas,serie,pagosKalshi,medioKalshi,plantel,dosLados,noticias,ultimos,gente,faltan,faltaTxt,estado,razones,ausentes,decide,tope,LADO,candDos,candFut,tarjeta,buscarJuego,jugadaDe,cuotaDe,candLineas,lamUS,esHembra,hembraDe,valorDe,escoger,entra,mejorDeTodas,tarjetaMejor,avisoDe,clave,bajasNba,idsPlantilla,juegoCompleto,noticiasDe,kalshi,pedir,callado,enFila,esc};
 root.OVACalculadora=API; if(nodo) module.exports=API;
 if(!root.document||!root.document.getElementById('slip')) return;
 
