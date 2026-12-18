@@ -22,5 +22,5 @@ const pedir = async u => { const r = await fetch(u, { signal: AbortSignal.timeou
   console.log('VALOR ' + g.h.c + ' - ' + g.a.c + ' · ' + new Date(g.ts).toISOString() + ' · ' + c.casa + ' ' + JSON.stringify(c) + ' · goles ' + p.l.toFixed(2) + '-' + p.m.toFixed(2));
   C.TODAS.map(x => ({ n: x[1], p: C.prob(p, x), c: pk[x[0]] })).filter(x => x.c).map(x => Object.assign(x, { v: x.p * C.dec(x.c, 'us', true) })).sort((a, b) => b.v - a.v).forEach(x => console.log('VALOR   ' + x.n.padEnd(26) + (100 * x.p).toFixed(1) + '%  ' + x.c + '  valor ' + x.v.toFixed(3) + '  hasta ' + C.maxCent(x.p) + '¢ para 1.05' + (C.juega(x.p) ? '' : '  (menos de 40%: no cuenta)')));
   console.log('VALOR sin precio: ' + C.TODAS.filter(x => !pk[x[0]]).map(x => x[1] + ' ' + (100 * C.prob(p, x)).toFixed(0) + '% hasta ' + C.maxCent(C.prob(p, x)) + '¢').join(' · '));
-  console.log('VALOR kalshi crudo ' + JSON.stringify(k && { g: k.g, t: k.t }));
+  console.log('VALOR kalshi crudo ' + JSON.stringify(k && { ev: k.ev, g: k.g, t: k.t, b: k.b, h1: k.h1 }));
 })().catch(e => { console.log('VALOR falló: ' + e.message); });
