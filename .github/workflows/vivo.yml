@@ -36,6 +36,7 @@ jobs:
         env:
           PARTIDO: ${{ inputs.partido }}
         run: |
+          if [ "$PARTIDO" = "series" ]; then node scripts/probar_series.js; exit 0; fi
           if [ "$PARTIDO" = "uno" ]; then node scripts/probar_uno.js; exit 0; fi
           if [ -n "$PARTIDO" ]; then node scripts/valor_partido.js; exit 0; fi
           node scripts/vivo.js probar
