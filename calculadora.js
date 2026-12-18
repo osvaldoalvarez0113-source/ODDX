@@ -208,7 +208,8 @@ function leerFaltan(g,r,once){
 const leerValores=g=>g.dep==='nba'?callado(pedir('valores-nba.json?v='+Math.floor(Date.now()/36e5))):Promise.resolve(null);
 /* ---- LOS NÚMEROS de la jugada (pedidos por Osvaldo el 18-dic-2026: «tal equipo mete gol porque tira tanto a puerta y promedia tantos goles») ----
    Los datos del equipo que tiene que cumplir la jugada y de su rival, con ✅ si apoyan y ⚠️ si van en contra. Últimos 5 de ESPN; en fútbol, tiros a puerta de esos mismos partidos.
-   SOLO SE ENSEÑAN (OVA y OVA Uno): no entran en `decide`, así que la regla medida no cambia. Explican; el % sigue saliendo del precio. */
+   SOLO SE ENSEÑAN (OVA y OVA Uno): no entran en `decide`, así que la regla medida no cambia. Explican; el % sigue saliendo del precio.
+   MEDIDO (docs/MEDICION-NUMEROS-2026-12.md): no cambian el acierto en ningún deporte; las de más ⚠️ aciertan lo que dice su %. No frenan ni cambian la jugada. */
 /* tiros a puerta de un equipo y de su rival en un partido ya jugado (resumen de ESPN) → {sf, sc} o null */
 function tirosDe(j,id){
  const T=((j&&j.boxscore&&j.boxscore.teams)||[]), a=T.find(t=>String((t.team&&t.team.id)||'')===id), b=T.find(t=>t!==a), v=t=>{ const s=((t&&t.statistics)||[]).find(s=>s&&s.name==='shotsOnTarget'), n=s?parseFloat(s.displayValue!=null?s.displayValue:s.value):NaN; return isFinite(n)?n:null; };
@@ -262,7 +263,7 @@ function numerosDe(j,i){
 }
 const MARCA={a:'✅',c:'⚠️'};
 /* el bloque para la tarjeta; f = cómo escapar (la tarjeta escapa con esc) */
-function numerosHtml(nu){ if(!nu||!nu.l.length) return ''; return '<p><b>Los números</b> (últimos 5; ✅ apoya, ⚠️ va en contra, 📊 dato):</p><ul class="nu">'+nu.l.map(x=>'<li>'+(MARCA[x.m]||'📊')+' '+esc(x.t.charAt(0).toUpperCase()+x.t.slice(1))+'.</li>').join('')+'</ul>'; }
+function numerosHtml(nu){ if(!nu||!nu.l.length) return ''; return '<p><b>Los números</b> (últimos 5; ✅ apoya, ⚠️ va en contra, 📊 dato; medido: no cambian el acierto, el % ya los trae):</p><ul class="nu">'+nu.l.map(x=>'<li>'+(MARCA[x.m]||'📊')+' '+esc(x.t.charAt(0).toUpperCase()+x.t.slice(1))+'.</li>').join('')+'</ul>'; }
 const enContraNu=nu=>!!(nu&&nu.l.some(x=>x.m==='c'));
 function razonesDe(g,r,linea,f,val){ const un=(e,k)=>({c:e.c,e:estado(r,e.id),falta:f?f[k].l:null,sin:f?[]:ausentes(r,e.id,g.dep,val)}); return razones({dep:g.dep,linea:linea,ts:g.ts,h:un(g.h,0),a:un(g.a,1)}); }
 /* el juego de ESPN que corresponde al que abriste en OVA: por id, o por los dos nombres y la hora más cercana */
