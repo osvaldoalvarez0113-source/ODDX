@@ -75,7 +75,7 @@ const MARCA={a:'✅',c:'⚠️'}, ul=l=>'<ul class="li">'+l.map(t=>'<li>'+t+'</l
 /* lo que dice tu Modelo OVA del lado de la jugada (liga.json), si se aparta 8 puntos o más del mercado. s = segunda() */
 function delModelo(j,g,s){
  if(!j||!s||!g) return null; const id=String(j.id||''), F=g.dep==='fut', m=s.modelo, k=s.mercado, P={L:a=>a[0],V:a=>a[2],LX:a=>a[0]+a[1],XV:a=>a[2]+a[1],Ldnb:a=>a[0]/(a[0]+a[2]),Vdnb:a=>a[2]/(a[0]+a[2]),ML:a=>a[0],MV:a=>a[2],PL:a=>a[0],PV:a=>a[2]};
- if(P[id]){ const d=P[id](m)-P[id](k); if(Math.abs(d)<0.08) return null; return {t:'Tu Modelo OVA le da '+pct(P[id](m))+' al lado de esta jugada ('+Math.round(100*Math.abs(d))+' puntos '+(d<0?'menos':'más')+' que el mercado)',m:d<0?'c':'a'}; }
+ if(P[id]){ const d=P[id](m)-P[id](k); if(Math.abs(d)<0.08) return null; const eq=/^(L|LX|Ldnb|ML|PL)$/.test(id)?g.h.c:g.a.c, qu=/^(LX|XV)$/.test(id)?' de ganar o empatar':/dnb$/.test(id)?' de ganar (sin contar el empate)':' de ganar'; return {t:'Tu Modelo OVA le da a '+eq+' '+pct(P[id](m))+qu+', '+Math.round(100*Math.abs(d))+' puntos '+(d<0?'menos':'más')+' que el mercado ('+pct(P[id](k))+')',m:d<0?'c':'a'}; }
  const z=F&&/^([LV])g[12]$/.exec(id); if(!z) return null; const ri=z[1]==='L'?2:0, d=m[ri]-k[ri], nr=ri===0?g.h.c:g.a.c, yo=ri===0?g.a.c:g.h.c;
  if(Math.abs(d)<0.08) return null; return {t:'Tu Modelo OVA ve a '+nr+' '+(d>0?'más':'menos')+' fuerte que el mercado ('+pct(m[ri])+' contra '+pct(k[ri])+' para ganar): eso '+(d>0?'le resta':'le suma')+' a que '+yo+' meta',m:d>0?'c':'a'};
 }
