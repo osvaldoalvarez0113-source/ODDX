@@ -6,6 +6,9 @@ const C = require('../calculadora.js'), T = require('../tiempo.js'), U = require
 const LIGA = 'https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/liga/liga.json', p0 = x => Math.round(100 * x) + '%';
 (async () => {
   const t = Date.now(), x = await C.mejorDeTodas(24), a = Date.now(); console.log('HOY: ' + x.juegos + ' juegos, ' + x.con + ' con cuota, ' + (x.r ? x.r.todas.length : 0) + ' se sostienen, en ' + ((a - t) / 1000).toFixed(1) + ' s');
+  /* la lista de Hoy (19-dic-2026): G y V de cada juego con cuota */
+  const jg = Object.values(x.jg || {}); console.log('LISTA DE HOY: ' + jg.length + ' juegos con G' + ', ' + jg.filter(z => z.val).length + ' con V');
+  jg.slice(0, 12).forEach(z => console.log('  ' + z.g.dep + ' · ' + (z.g.dep === 'fut' ? z.g.h.c + ' – ' + z.g.a.c : z.g.a.c + ' – ' + z.g.h.c) + ' · G ' + (z.gan ? z.gan.n.replace(/<[^>]+>/g, '') + ' ' + Math.round(100 * z.gan.p) + '%' : '—') + (z.val ? ' · V ' + z.val.n.replace(/<[^>]+>/g, '') + ' ' + Math.round(100 * z.val.p) + '% a ' + Math.round(z.val.c) + '¢ (' + z.val.v + ')' : '')));
   const lg = await C.pedir(LIGA), tx = z => { const r = U.respuesta(z.j, { dep: z.g.dep, ts: z.g.ts, once: z.once }, false, a); return z.j.n + ' | ' + U.quienes(z.g) + ' | ' + U.cuando(z.g.ts, a) + ' | ' + p0(z.j.p) + ' a ' + Math.round(z.j.c) + '¢ tope ' + z.j.tope + '¢ | ' + r.t + ' | guarda ' + JSON.stringify(U.ladoDe(z.j)); };
   console.log('HEMBRA: ' + (x.hembra ? x.hembra.j.n + ' | ' + U.quienes(x.hembra.g) + ' | ' + U.cuando(x.hembra.g.ts, a) + ' | ' + p0(x.hembra.j.p) + ' a ' + Math.round(x.hembra.j.c) + '¢' : 'ninguna') + ' (' + (x.hembras || 0) + ' candidatas)');
   if (x.r) { console.log('LA MEJOR: ' + tx(x.r.mejor)); x.r.todas.forEach(z => console.log('   ' + tx(z))); }
