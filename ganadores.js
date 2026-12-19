@@ -361,18 +361,22 @@ function arrancarRes(){
  root.addEventListener('ova-auto-cambio',function(){ try{ pintarRes(); }catch(er){} });
 }
 /* ---------- el % en la lista de Juegos ---------- */
-var CSS_LP='.gnLp{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;margin-left:auto;min-width:0}.gnLp b{font-size:17px;font-weight:900;color:var(--txt,#fff)}'+
- '.gnLp small{font-size:10.5px;color:var(--mut,#9aa);max-width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gnLp.mo b{color:var(--mut,#9aa)}.gnLp+.hora{margin-left:8px}';
+var CSS_LP='.gnLp{display:flex;flex-direction:column;align-items:center;line-height:1.1;margin-left:auto;flex:none}.gnLp b{font-size:15.5px;font-weight:900;color:var(--txt,#fff)}'+
+ '.gnLp small{font-size:10.5px;font-weight:700;letter-spacing:.03em;color:var(--mut,#9aa);max-width:60px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gnLp.mo b{color:var(--mut,#9aa)}.gnLp+.hora{margin-left:8px}';
 var lpTimer=null;
 /* el texto de la fila con espacio entre cada pedazo (textContent pegaba «BruinsNew Jersey») */
 function textoDe(el){ var w=doc.createTreeWalker(el,4,null), o=[], n; while((n=w.nextNode())) o.push(n.nodeValue); return o.join(' '); }
-function corto(n){ var w=String(n||'').split(' '); return w.length>2&&APP!=='fut'?w[w.length-1]:n; }
+/* etiqueta corta del favorito: la sigla de ESPN en NBA/NHL/NFL/MLB (data-ab-h / data-ab-a de la fila); en fútbol, su primera palabra (sin FC, AFC…) o sus 3 primeras letras si es larga */
+function corto(g,x){
+ var ab=g&&g.getAttribute&&g.getAttribute(x.local?'data-ab-h':'data-ab-a'); if(ab) return ab;
+ var w=String(x.fav||'').split(' ').filter(function(y){ return y&&!/^(fc|afc|cf|sc|ac|as|ss|rc|cd|ud|sd|vfb|vfl|tsg|rb|1\.|club|real|olympique|stade)$/i.test(y); }), m=w[0]||x.fav||'';
+ return m.length<=6?m:m.slice(0,3).toUpperCase(); }
 function ponerPct(){
  lpTimer=null; var app=appActual(), items=json(KEY), ahora=Date.now(), gs=doc.querySelectorAll('.game');
  [].forEach.call(gs,function(g){
   var h=g.querySelector('.head'); if(!h||h.querySelector('.gnLp')) return;
   var x=deLaLista(items,app,ahora,textoDe(h)); if(!x) return;
-  var c=mk('div','gnLp'+(x.conMercado?'':' mo')); c.appendChild(mk('b','',Math.round(x.p*100)+'%')); c.appendChild(mk('small','',corto(x.fav)+(x.conMercado?'':' · modelo')));
+  var c=mk('div','gnLp'+(x.conMercado?'':' mo')); c.appendChild(mk('b','',Math.round(x.p*100)+'%')); c.appendChild(mk('small','',corto(g,x)+(x.conMercado?'':' · mod.')));
   c.title=x.fav+' gana: '+Math.round(x.p*100)+'%'+(x.conMercado?' (mercado)':' (solo tu modelo)');
   var ref=h.querySelector('.hora')||h.querySelector('.chev'); if(ref) h.insertBefore(c,ref); else h.appendChild(c);
  });
