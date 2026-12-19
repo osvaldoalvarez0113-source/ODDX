@@ -197,7 +197,7 @@ const kalshiTxt=(g,j)=>{ const k=enKalshi(g,j); return k?`<p class="rzK">En Kals
 function tresPicks(js,r,g){
  const P=j=>Math.round(100*j.p)+'%'+(j.c>0&&j.c<100?', '+Math.round(j.c)+'¢':''), gan=js.filter(j=>j.id==='L'||j.id==='V').sort((a,b)=>b.p-a.p)[0], em=js.find(j=>j.id==='E'), seg=r.va||r.casi;
  const val=js.filter(j=>j.kal&&juega(j.p)&&j.c>0&&j.c<100).map(j=>({j,v:valorDe(j)})).filter(z=>z.v>=1.05&&z.v<=1.15).sort((a,b)=>b.v-a.v)[0];
- const li=[gan?`🏆 <b>Ganador:</b> ${gan.n}, ${P(gan)}${g&&g.dep==='fut'&&gan.p<0.5&&em?` (el empate sale ${Math.round(100*em.p)}%)`:''}.`:null,
+ const li=[gan?`🏆 <b>${gan.p<0.5?'Favorito (no llega a 50%)':'Ganador'}:</b> ${gan.n}, ${P(gan)}${g&&g.dep==='fut'&&gan.p<0.5&&em?` (el empate sale ${Math.round(100*em.p)}%)`:''}.`:null,
   `🎯 <b>La más segura:</b> ${seg?`${seg.n}, ${P(seg)}${r.casi?', espera el precio':''}.`:'ninguna se sostiene (abajo el porqué).'}`,
   `💰 <b>De valor:</b> ${val?`${val.j.n}, ${P(val.j)}, paga ${(Math.floor(val.v*100+1e-9)/100).toFixed(2)}.${val.j.p<0.5?' Falla más de la mitad: juega poco.':' Paga más, no acierta más.'}`:'ninguna ahora: todo está a su precio.'}`].filter(Boolean);
  return '<ul class="nu tres">'+li.map(t=>'<li>'+t+'</li>').join('')+'</ul>';
