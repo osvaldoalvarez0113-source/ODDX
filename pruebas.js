@@ -1155,6 +1155,7 @@ sec('Cierre automático (cierre.js): CLV sin escribir la cuota a mano');
     const r1=OP.leer(0.60,55),r2=OP.leer(0.50,55);
     ok('kalshi app: entra solo con 3% después de la comisión',r1.entra===true&&r2.entra===false&&r1.tope>=55&&r2.tope<50&&r1.ev>0.03);
     ok('kalshi app: bloque con los dos lados; sin precio, viejo o sin mercado no muestra nada',/Kalshi/.test(OP.html(kb,'GS','WSH',0.6))&&/61¢/.test(OP.html(kb,'GS','WSH',0.6))&&OP.html(null,'a','b',0.6)===''&&OP.html(kb,'a','b',null)===''&&OP.html({cH:50,cA:50,gen:'2026-01-01T00:00:00Z'},'a','b',0.5)==='');
+    ok('kalshi app: solo el precio y el justo, sin «Entra a N¢» ni «Hay margen» (se mide en aciertos; el tope lo da la jugada)',!/Entra a|Hay margen|ganancia esperada/.test(OP.html(kb,'GS','WSH',0.6)));
     ok('kalshi app: limpia los nombres',!/<img/.test(OP.html(kb,'<img src=x>','b',0.6)));
     ok('el robot de Kalshi no usa OddsPapi',!/ODDSPAPI/.test(rd('.github/workflows/kalshi.yml')));
     ok('NBA, NHL y NFL muestran Kalshi en el Veredicto',/\$\{kalshiN\(g, mk, H, A\)\}/.test(rd('usdeporte.js'))&&/\$\{kalshiN\(g,mk,H,A\)\}/.test(rd('nba.html')));

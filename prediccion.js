@@ -69,11 +69,11 @@
     var edad = Math.round(((ahora || Date.now()) - Date.parse(k.gen)) / 60000);
     if (!(edad <= 180)) return '';
     var fila = function (n, c, f) {
-      var r = kLeer(f, c);
-      return '<div class="linea"><span>' + kEsc(n) + ': ' + c + '¢ · justo ' + (f * 100).toFixed(1) + '¢</span><b style="color:var(--' + (r.entra ? 'good' : 'mut') + ')">' + (r.entra ? '✓ Hay margen' : 'Entra a ' + r.tope + '¢ o menos') + '</b></div>';
+            /* auditoría 18-dic-2026: sin «Entra a N¢» ni «Hay margen» (ganancia contra la casa, no aciertos; y chocaba con la jugada de «¿Qué juego?», que ya da su tope) */
+      return '<div class="linea"><span>' + kEsc(n) + '</span><b>' + c + '¢ <small style="font-weight:600;color:var(--mut)">· justo ' + Math.round(f * 100) + '¢</small></b></div>';
     };
     return '<h4>Kalshi</h4><div class="lineas">' + fila(nA, k.cA, 1 - pH) + fila(nH, k.cH, pH) + '</div>' +
-      '<div class="nota" style="margin-top:6px">Precio de compra de hace ' + Math.max(edad, 0) + ' min, compáralo en Kalshi antes de entrar. Justo = mercado sin margen. «Entra» deja 3% de ganancia esperada después de la comisión estimada; no es una señal probada. En 8,384 juegos, comprar entre 55 y 60¢ rindió −8.6% ±3.4 con comisión.</div>';
+      '<div class="nota" style="margin-top:6px">Lo que cobra Kalshi hace ' + Math.max(edad, 0) + ' min (compáralo antes de entrar). Justo = el % del mercado sin margen. Qué jugar y hasta cuánto pagar está arriba, en la jugada.</div>';
   }
   function kCargar(dep) {
     if (typeof fetch === 'undefined') return Promise.resolve(null);
