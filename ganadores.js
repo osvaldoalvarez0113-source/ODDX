@@ -150,7 +150,15 @@ function deLiga(items,slug,nombre){
  if(!slug&&!nombre) return items||[];
  return (items||[]).filter(function(r){ return !!r&&(r.app!=='fut'||(slug&&r.slug?r.slug===slug:(!!nombre&&r.liga===nombre))); });
 }
-var API={rachaFila:function(x,app){ var a=APP; APP=app; try{ return rachaFila(x); } finally{ APP=a; } },suerte:suerte,distAciertos:distAciertos,suerteMia:suerteMia,suerteApp:suerteApp,deLiga:deLiga,resumenApp:resumenApp,HCP:HCP,hcpDe:hcpDe,FUERTE:FUERTE,esFuerte:esFuerte,semaforo:semaforo,PROPS:PROPS,lista:lista,marcadorLista:marcadorLista,marcadorMio:marcadorMio,borra:borra,americana:americana,esperados:esperados,ALERTA:ALERTA};
+/* el % de cada juego en la lista de Juegos (auditoría 18-dic-2026: había que abrir cada juego para saber quién es favorito).
+   texto = lo que dice la fila de la lista; se busca en el registro Auto el juego por empezar con los dos nombres → fila de lista() o null */
+function sinTilde(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+function deLaLista(items,app,ahora,texto){
+ var t=' '+sinTilde(texto)+' ', l=lista(items,app,ahora,null);
+ for(var i=0;i<l.length;i++){ var a=sinTilde(l[i].fav), b=sinTilde(l[i].rival); if(a&&b&&t.indexOf(' '+a+' ')>=0&&t.indexOf(' '+b+' ')>=0) return l[i]; }
+ return null;
+}
+var API={deLaLista:deLaLista,sinTilde:sinTilde,rachaFila:function(x,app){ var a=APP; APP=app; try{ return rachaFila(x); } finally{ APP=a; } },suerte:suerte,distAciertos:distAciertos,suerteMia:suerteMia,suerteApp:suerteApp,deLiga:deLiga,resumenApp:resumenApp,HCP:HCP,hcpDe:hcpDe,FUERTE:FUERTE,esFuerte:esFuerte,semaforo:semaforo,PROPS:PROPS,lista:lista,marcadorLista:marcadorLista,marcadorMio:marcadorMio,borra:borra,americana:americana,esperados:esperados,ALERTA:ALERTA};
 root.OVAGanadores=API;
 if(typeof module!=='undefined'&&module.exports) module.exports=API;
 var doc=root.document; if(!doc) return;
@@ -352,6 +360,27 @@ function arrancarRes(){
  doc.addEventListener('click',function(e){ var b=e.target&&e.target.closest&&e.target.closest('[data-v="vReg"],[data-vista="registro"],.navbar [data-p="picks"]'); if(b) root.setTimeout(function(){ try{ pintarRes(); }catch(er){} },0); });
  root.addEventListener('ova-auto-cambio',function(){ try{ pintarRes(); }catch(er){} });
 }
+/* ---------- el % en la lista de Juegos ---------- */
+var CSS_LP='.gnLp{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;margin-left:auto;min-width:0}.gnLp b{font-size:17px;font-weight:900;color:var(--txt,#fff)}'+
+ '.gnLp small{font-size:10.5px;color:var(--mut,#9aa);max-width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gnLp.mo b{color:var(--mut,#9aa)}.gnLp+.hora{margin-left:8px}';
+var lpTimer=null;
+function corto(n){ var w=String(n||'').split(' '); return w.length>2&&APP!=='fut'?w[w.length-1]:n; }
+function ponerPct(){
+ lpTimer=null; var app=appActual(), items=json(KEY), ahora=Date.now(), gs=doc.querySelectorAll('.game');
+ [].forEach.call(gs,function(g){
+  var h=g.querySelector('.head'); if(!h||h.querySelector('.gnLp')) return;
+  var x=deLaLista(items,app,ahora,h.textContent); if(!x) return;
+  var c=mk('div','gnLp'+(x.conMercado?'':' mo')); c.appendChild(mk('b','',Math.round(x.p*100)+'%')); c.appendChild(mk('small','',corto(x.fav)+(x.conMercado?'':' · modelo')));
+  c.title=x.fav+' gana: '+Math.round(x.p*100)+'%'+(x.conMercado?' (mercado)':' (solo tu modelo)');
+  var ref=h.querySelector('.hora')||h.querySelector('.chev'); if(ref) h.insertBefore(c,ref); else h.appendChild(c);
+ });
+}
+function arrancarPct(){
+ if(!doc.body||!root.MutationObserver) return; var st=mk('style'); st.textContent=CSS_LP; (doc.head||doc.documentElement).appendChild(st);
+ var pide=function(){ if(!lpTimer) lpTimer=root.setTimeout(function(){ try{ ponerPct(); }catch(e){} },400); };
+ new root.MutationObserver(pide).observe(doc.body,{childList:true,subtree:true});
+ root.addEventListener('ova-auto-cambio',pide); pide();
+}
 function arrancar(){ var n=0; (function intento(){ try{ if(armar()) return; }catch(e){ if(root.console) root.console.error('ganadores',e); return; } if(++n<40) root.setTimeout(intento,500); })(); }
-if(doc.readyState==='loading'){ doc.addEventListener('DOMContentLoaded',arrancar); doc.addEventListener('DOMContentLoaded',arrancarRes); } else { arrancar(); arrancarRes(); }
+if(doc.readyState==='loading'){ doc.addEventListener('DOMContentLoaded',arrancar); doc.addEventListener('DOMContentLoaded',arrancarRes); doc.addEventListener('DOMContentLoaded',arrancarPct); } else { arrancar(); arrancarRes(); arrancarPct(); }
 })(typeof window!=='undefined'?window:globalThis);
