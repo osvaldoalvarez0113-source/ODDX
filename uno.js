@@ -34,13 +34,8 @@ function respuesta(j,i,casi,a){
 const LADOS={L:['L'],V:['V'],E:['E'],LX:['LE'],XV:['VE'],o15:['M',1.5],o25:['M',2.5],o35:['M',3.5],u15:['N',1.5],u25:['N',2.5],u35:['N',3.5],bt:['A'],nbt:['NA'],h05:['H',0.5],h15:['H',1.5],Lg1:['GL',0.5],Lg2:['GL',1.5],Vg1:['GV',0.5],Vg2:['GV',1.5]};
 const CONL={M:1,N:1,ML:1,MV:1,PL:1,PV:1,GL:1,GV:1,UL:1,UV:1};
 const ladoDe=j=>CONL[j.id]?(j.l>0?[j.id,j.l]:null):LADOS[j.id]||null;
-/* qué comprar en Kalshi, dicho como lo enseña Kalshi: «Sí/No» y el mercado. El +4.5 no existe allá: es el No de «el rival gana por más de 4.5».
-   g = juego, j = jugada → {s:'Sí'|'No', m:'texto del mercado'} o null */
-function enKalshi(g,j){
- const z=j&&j.kal?ladoDe(j):null; if(!z||!g||!g.h||!g.a) return null; const [d,l]=z, H=g.h.c, A=g.a.c, u=g.dep==='fut'||g.dep==='nhl'?'goles':g.dep==='mlb'?'carreras':'puntos';
- const m={L:['Sí',H+' gana'],V:['Sí',A+' gana'],E:['Sí','Empate'],LE:['No',A+' gana'],VE:['No',H+' gana'],M:['Sí','Más de '+l+' '+u],N:['No','Más de '+l+' '+u],A:['Sí','Ambos anotan'],NA:['No','Ambos anotan'],H:['Sí','Más de '+l+' goles en el 1er tiempo'],
-  GL:['Sí',H+' más de '+l+' '+u],GV:['Sí',A+' más de '+l+' '+u],UL:['No',H+' más de '+l+' '+u],UV:['No',A+' más de '+l+' '+u],ML:['Sí',H+' gana por más de '+l],MV:['Sí',A+' gana por más de '+l],PL:['No',A+' gana por más de '+l],PV:['No',H+' gana por más de '+l]}[d];
- return m?{s:m[0],m:m[1]}:null; }
+/* qué comprar en Kalshi: un solo cerebro, en calculadora.js */
+const enKalshi=C.enKalshi;
 /* lo que cuesta un contrato de verdad, en dólares: el precio más la comisión de Kalshi (7% × P × (1−P)); la casa no la cobra aparte */
 const costo=(c,kal)=>{ const p=c/100; return p+(kal?0.07*p*(1-p):0); };
 function conDiez(c,kal,plata){ const d=plata||10, u=costo(c,kal), n=Math.floor(d/u+1e-9); return {n:n,gasta:n*u,cobra:n,gana:n-n*u}; }
