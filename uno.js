@@ -88,7 +88,43 @@ function porque(j,i,g,s){
  const nu=i&&i.eq?C.numerosDe(j,i):null, l=nu?nu.l.slice():[], md=delModelo(j,g,s); if(md) l.push(md); const ec=l.some(x=>x.m==='c');
  return `<h3>Por qué</h3>${ul(j.f.slice(0,5).map(x=>esc(punto(may(x.t)))))}${l.length?`<h3>Los números</h3><p class="nuP">De sus últimos 5. ✅ apoya, ⚠️ va en contra, 📊 es un dato. Medido: no cambian el acierto, el % ya los trae.</p><ul class="li nuL">${l.map(x=>`<li><span aria-hidden="true">${MARCA[x.m]||'📊'}</span> ${x.m==='a'?'<span class="vh">Apoya: </span>':x.m==='c'?'<span class="vh">En contra: </span>':''}${esc(punto(may(x.t)))}</li>`).join('')}</ul>`:''}<h3>En contra</h3>${j.k.length?ul(j.k.slice(0,4).map(x=>esc(punto(may(x.t))))):ec?'<p>Ninguna razón fuerte, pero mira lo que tiene ⚠️ en los números.</p>':'<p>No encontré nada.</p>'}<h3>Cómo se pierde</h3><p>Si ${j.pierde}.${nu&&nu.pierde?' '+esc(nu.pierde):''} De cada 10 así, falla cerca de ${10-Math.round(10*j.p)}.</p>`;
 }
-const API={enKalshi,porque,delModelo,comoVa,breve,respuesta,ladoDe,LADOS,costo,conDiez,nota,cuenta,comoVas,combinada,segunda,MEDIDO,juntar,hasta,cuando,quienes};
+/* «Los goles» (19-dic-2026, Osvaldo: «¿cómo sé lo que promedian, cuántos mete, cuántos le meten y el total que puede haber?»).
+   Datos de cada uno (últimos 5 de ESPN, los mismos de «Los números») y lo que el PRECIO espera para hoy: fútbol con el 1X2 y la línea de goles (C.partido),
+   NHL con C.lamUS, NBA/NFL con el total y el hándicap, MLB solo el total. Es un dato: no entra en la regla ni cambia el %. g = juego, x = juegoCompleto */
+function golesDe(g,x){
+ const d=g.dep, F=d==='fut', uni=F||d==='nhl'?'goles':d==='mlb'?'carreras':'puntos', eq=x&&x.i&&x.i.eq, q=x&&x.q, us=v=>C.dec(v,'us'), r1=v=>Math.round(v*10)/10;
+ const lin=q&&q.linea>0?+q.linea:null, ord=k=>F?k:1-k;   /* en EE. UU. la visita va primero, como en toda la app */
+ const lado=e=>{ const u=e&&e.e&&e.e.ult; if(!u||u.length<3) return null; const n=u.length, m=k=>u.reduce((a,z)=>a+z[k],0)/n, ti=(e.ti||[]).filter(Boolean);
+  return {c:e.c,n,gf:r1(m('gf')),gc:r1(m('gc')),tot:r1(m('gf')+m('gc')),pasa:lin!=null?u.filter(z=>z.gf+z.gc>lin).length:null,cero:u.filter(z=>z.gf===0).length,sf:F&&ti.length>=3?r1(ti.reduce((a,z)=>a+z.sf,0)/ti.length):null,sc:F&&ti.length>=3?r1(ti.reduce((a,z)=>a+z.sc,0)/ti.length):null}; };
+ const L=eq&&eq.length===2?[lado(eq[ord(0)]),lado(eq[ord(1)])]:null, eqs=L&&L[0]&&L[1]?L:null;
+ let hoy=null;
+ try{ if(q&&lin!=null){
+  if(F&&q.d!=null&&q.mas!=null&&q.menos!=null){ const m=C.partido([us(q.h),us(q.d),us(q.a)],us(q.mas),us(q.menos),lin); if(m&&m.l>0&&m.m>0) hoy={t:r1(m.l+m.m),e:[r1(m.l),r1(m.m)]}; }
+  else if(d==='nhl'&&q.mas!=null&&q.menos!=null){ const s=1/us(q.h)+1/us(q.a), po=1/us(q.mas)/(1/us(q.mas)+1/us(q.menos)), lm=C.lamUS(1/us(q.h)/s,lin,po); hoy={t:r1(lm[0]+lm[1]),e:[r1(lm[1]),r1(lm[0])]}; }
+  else if((d==='nba'||d==='nfl')&&q.hl!=null){ const mu=-q.hl; hoy={t:lin,e:[r1((lin-mu)/2),r1((lin+mu)/2)]}; }
+  else hoy={t:lin,e:null};
+  hoy.l=lin;
+ } }catch(e){ hoy=null; }
+ if(!eqs&&!hoy) return null;
+ const nom=F?[g.h.c,g.a.c]:[g.a.c,g.h.c];
+ return {uni,nom,eq:eqs,hoy};
+}
+function golesHtml(g,x){
+ const z=golesDe(g,x); if(!z) return ''; const U=z.uni, T=mas(U), f=v=>v==null?'—':String(v.toFixed(1)), e=z.eq;
+ let h=`<section class="sec gl"><h2>Los ${U}</h2>`;
+ if(z.hoy) h+=`<div class="gh"><b>${f(z.hoy.t)}</b><span>${U} espera el precio para hoy${z.hoy.e?`: ${esc(z.nom[0])} ${f(z.hoy.e[0])} y ${esc(z.nom[1])} ${f(z.hoy.e[1])}`:''}. La línea es ${z.hoy.l}.</span></div>`;
+ if(e){ const fila=(t,a,b)=>`<tr><td>${t}</td><td>${a}</td><td>${b}</td></tr>`;
+  h+=`<table class="gt"><thead><tr><th>Últimos ${Math.min(e[0].n,e[1].n)}</th><th>${esc(e[0].c)}</th><th>${esc(e[1].c)}</th></tr></thead><tbody>`+
+   fila('Mete por partido',f(e[0].gf),f(e[1].gf))+fila('Le meten',f(e[0].gc),f(e[1].gc))+fila(T+' en sus partidos',f(e[0].tot),f(e[1].tot))+
+   (e[0].pasa!=null&&z.hoy?fila('Pasaron de '+z.hoy.l,e[0].pasa+' de '+e[0].n,e[1].pasa+' de '+e[1].n):'')+
+   (U==='goles'?fila('Se quedó en 0',e[0].cero+' de '+e[0].n,e[1].cero+' de '+e[1].n):'')+
+   (e[0].sf!=null&&e[1].sf!=null?fila('Tiros a puerta (tira / le tiran)',f(e[0].sf)+' / '+f(e[0].sc),f(e[1].sf)+' / '+f(e[1].sc)):'')+`</tbody></table>`;
+  const pr=r1((e[0].gf+e[1].gc)/2+(e[1].gf+e[0].gc)/2);
+  h+=`<p class="nuP">Cruzando lo que mete cada uno con lo que le meten al otro salen ${f(pr)} ${U}.${z.hoy?` El precio dice ${f(z.hoy.t)}: ${Math.abs(pr-z.hoy.t)<(U==='goles'?0.4:U==='carreras'?1:6)?'van parecidos':'cuando no cuadran, manda el precio (medido: las rachas no le ganan)'}.`:''}</p>`; }
+ return h+'</section>';
+}
+function r1(v){ return Math.round(v*10)/10; }
+const API={golesDe,golesHtml,enKalshi,porque,delModelo,comoVa,breve,respuesta,ladoDe,LADOS,costo,conDiez,nota,cuenta,comoVas,combinada,segunda,MEDIDO,juntar,hasta,cuando,quienes};
 root.OVAUno=API; if(nodo) module.exports=API;
 if(!root.document||!root.document.getElementById('uno')) return;
 
@@ -258,6 +294,7 @@ function detalle(g){
  h+=`<div class="re ${r.k}"><b>${esc(r.t)}</b><p>${esc(r.s)}</p></div>`;
  if(j){ const nu=x.i&&x.i.eq?C.numerosDe(j,{eq:x.i.eq,dep:g.dep}):null; h+=`<h2 class="pq2">Por qué ${j.n}</h2>${fichas(j,x,g)}${modeloLinea(j,g,s)}<div class="bts">${boton(g,j,!!d.va,1)}</div>${nu&&nu.l.length?`<details class="sec"><summary>Los números de la jugada</summary><p class="nuP">De sus últimos 5. ✅ apoya, ⚠️ va en contra, 📊 es un dato. Medido: no cambian el acierto, el % ya los trae.</p><ul class="li nuL">${nu.l.map(z=>`<li><span aria-hidden="true">${MARCA[z.m]||'📊'}</span> ${esc(punto(may(z.t)))}</li>`).join('')}</ul></details>`:''}`; }
  else{ if(x.i&&x.i.rz.length) h+=`<h2 class="pq2">Lo que encontré</h2><div class="fz">${x.i.rz.slice(0,4).map(z=>`<div class="fq"><b>Dato</b><p>${esc(punto(mas(z.t)))}</p></div>`).join('')}</div>`; h+=modeloLinea(null,g,s); }
+ h+=golesHtml(g,x);
  if(d){ const l=(j?[j]:[]).concat(d.otras).filter(y=>y.p>=0.2); h+=`<details class="sec"><summary>Todas las jugadas</summary><p>Toca + para guardar la que tú quieras.</p><div class="ls">${l.map(y=>`<div class="fl"><div class="ir">${ficha(y.p,y.c,y===j?r.k:'no')}<span class="tx"><b>${y.n}</b><span>${y===j?'La que escoge la app.':esc(mas(y.no||(j&&y.a===j.a?'se apoya en lo mismo y sale menos':'tiene menos razones')))+(y.kal?'':'. Precio de la casa')}${y===j?'':'.'}</span></span></div>${boton(g,y,y===j&&!!d.va)}</div>`).join('')}</div></details>`; }
  if(s){ const v=a=>F?[a[0],a[1],a[2]].map(pct).join(', '):[a[2],a[0]].map(pct).join(', '), n=F?g.h.c+', empate, '+g.a.c:g.a.c+', '+g.h.c; h+=`<details class="sec"><summary>Tu modelo en números</summary><table><thead><tr><th>${esc(n)}</th><th>${S.lg?'Acierta en la liga':''}</th></tr></thead><tbody><tr><td>Modelo OVA: <b>${v(s.modelo)}</b></td><td>${s.mod?pct(s.mod[0]/s.mod[1]):'—'}</td></tr><tr><td>Mercado: <b>${v(s.mercado)}</b></td><td>${s.mer?pct(s.mer[0]/s.mer[1]):'—'}</td></tr></tbody></table></details>`; }
  if(x.est){ const q=[x.est[F?0:1],x.est[F?1:0]], t=p.map((e,n)=>racha(e,q[n])).join(''); if(t) h+=`<details class="sec"><summary>Cómo llegan</summary><p>Sus últimos juegos, del más nuevo al más viejo.</p>${t}</details>`; }
