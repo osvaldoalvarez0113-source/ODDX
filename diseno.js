@@ -95,7 +95,7 @@ function versionApp(){
 function nombreApp(a){ return a==='mlb'?'OVA MLB':(a==='fut'?'OVA Fútbol':(a==='nhl'?'OVA NHL':(a==='nfl'?'OVA NFL':(a==='tenis'?'OVA Tenis':'OVA NBA')))); }
 function fuentesApp(a){
  return a==='mlb'?'Datos: MLB StatsAPI y Open-Meteo. Modelo propio de OVA (diferencial de abridores, bullpen y ofensiva).'
-  :a==='fut'?'Datos: ESPN y worldfootball.net. Modelo Poisson con corrección Dixon-Coles.'
+  :a==='fut'?'Datos: ESPN. Modelo Poisson con corrección Dixon-Coles.'
   :a==='nhl'?'Datos: ESPN (3 temporadas completas + la actual) y Pinnacle. Modelo de goles Poisson con tiempo extra; el mercado manda.'
   :a==='nfl'?'Datos: ESPN (3 temporadas completas + la actual) y Pinnacle. Modelo de rating de margen con números clave 3 y 7; el mercado manda.'
   :a==='tenis'?'Datos: ESPN (ATP y WTA desde 2023) y Kalshi. Elo general + superficie con ajuste medido; si hay precio de Kalshi, el mercado manda.'

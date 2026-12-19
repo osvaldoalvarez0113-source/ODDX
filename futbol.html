@@ -1293,7 +1293,11 @@ function leerJSON(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }
 /* ---------- worldfootball: no fiarse de una respuesta vacia ---------- */
 // Si el sitio contesta con un error HTTP (403 de Cloudflare, 429, 500...) la pagina antes salia en verde con "0 partidos",
 // igual que un dia sin juegos. Ahora se guarda el codigo y la barra de estado avisa.
+/* Auditoría 18-dic-2026: worldfootball no manda permisos CORS, así que desde el iPhone fallaba SIEMPRE y solo gastaba datos y tiempo
+   (bajaba páginas enteras que el navegador tiraba). Todo sale de ESPN. Si algún día vuelve a servir, poner WF_ACTIVO = true. */
+var WF_ACTIVO = false;
 function wfTexto(url){
+  if(!WF_ACTIVO) return Promise.resolve('');
   return fetch(url+'?v='+Date.now()).then(function(r){
     if(!r.ok){ DIAG.wfHttp = r.status; }
     return r.text();
@@ -1335,8 +1339,8 @@ function avisoWorldfootball(){
   if(!DIAG) return '';
   var w = DIAG.wf, http = DIAG.wfHttp, desdeEspn = DIAG.pendientesESPN;
   if(http) return '⚠️ worldfootball respondió HTTP '+http+' (error o bloqueo del sitio). '+(desdeEspn ? 'Los próximos partidos salen de ESPN (sin cruces ni escudos de worldfootball).' : 'No se pueden mostrar los próximos partidos.');
-  if(w && w.total===0) return desdeEspn ? 'ℹ️ Partidos y resultados de ESPN (worldfootball no respondió; el modelo no lo necesita).' : '⚠️ worldfootball no devolvió ningún partido y ESPN tampoco trajo próximos. Si hoy hay juegos, toca 🔍 Diagnóstico.';
-  if(desdeEspn) return 'ℹ️ worldfootball no listó partidos próximos; se muestran los de ESPN.';
+  if(w && w.total===0) return desdeEspn ? '' : '⚠️ ESPN no trajo los próximos partidos. Si hoy hay juegos, toca 🔍 Diagnóstico.';
+  if(desdeEspn) return '';
   return '';
 }
 
