@@ -1,0 +1,6 @@
+Futbol: OddsPapi devolvio 84 partidos
+Futbol usable: 36 · descartados {"lejos":48,"empezado":0,"sinPin":0,"sinPrecio":0}
+Muestra nombres: Premier League: Brentford FC vs Newcastle United 0.4724/0.2527/0.2749 | La Liga: Sevilla FC vs Racing Santander 0.6762/0.1857/0.1381 | Serie A: Sassuolo Calcio vs Parma Calcio 0.533/0.2616/0.2054 | Bundesliga: Bayer Leverkusen vs Eintracht Frankfurt 0.6797/0.1656/0.1547 | Bundesliga: FC Augsburg vs SC Paderborn 07 0.6313/0.1916/0.1771 | Bundesliga: FSV Mainz vs 1. FC Cologne 0.4694/0.2487/0.2819 | Bundesliga: SV 07 Elversberg vs Hamburger SV 0.5728/0.2224/0.2047 | Premier League: AFC Bournemouth vs Coventry City 0.6905/0.1905/0.119 | Premier League: Leeds United vs Fulham FC 0.5142/0.2728/0.213 | Premier League: Manchester City vs Hull City 0.8089/0.1221/0.069 | La Liga: Valencia CF vs Espanyol Barcelona 0.4356/0.2897/0.2747 | Serie A: AC Milan vs Como 1907 0.3569/0.2725/0.3706
+Campos de un partido: fixtureId,participant1Id,participant2Id,sportId,tournamentId,seasonId,statusId,hasOdds,startTime,trueStartTime,trueEndTime,updatedAt,bookmakerOdds
+NBA: omitido en esta corrida
+Llamadas este mes (este escaner): 43 de 80
