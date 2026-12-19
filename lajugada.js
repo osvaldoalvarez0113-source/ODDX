@@ -25,7 +25,7 @@ var NOTA='<p class="rzN">El % sale de la cuota de DraftKings: puede variar 1 o 2
 function script(f){ return new Promise(function(si,no){ var s=root.document.createElement('script'); s.src=f; s.onload=si; s.onerror=function(){ no(new Error(f)); }; root.document.head.appendChild(s); }); }
 function cargar(){ if(listo) return listo; listo=PIEZAS.reduce(function(p,z){ return p.then(function(){ return hay(z[0])?null:script(z[1]); }); },Promise.resolve()); listo.catch(function(){ listo=null; }); return listo; }
 function leer(x){ var k=clave(x), m=MEM[k]; if(m&&(m.p||(m.h!=null&&Date.now()-m.t<9e4))) return m.p||Promise.resolve(m.h);
- var p=cargar().then(function(){ return root.OVACalculadora.jugadaDe(x); }).then(function(h){ h=h?h.replace(/<\/div>$/,NOTA+'</div>'):''; MEM[k]={t:Date.now(),h:h}; return h; },function(e){ delete MEM[k]; throw e; }); MEM[k]={p:p}; return p; }
+ var p=cargar().then(function(){ return root.OVACalculadora.jugadaDe(x); }).then(function(h){ h=h?(/^<div class="rz (si|es)"/.test(h)?h.replace(/<\/div>$/,NOTA+'</div>'):h):'';   /* la nota del % solo cuando hay jugada (auditoría 18-dic: salía también en «Todavía no hay cuotas») */ MEM[k]={t:Date.now(),h:h}; return h; },function(e){ delete MEM[k]; throw e; }); MEM[k]={p:p}; return p; }
 function estilo(){ var d=root.document; if(!d.getElementById('rzCss')){ var st=d.createElement('style'); st.id='rzCss'; st.textContent=CSS; d.head.appendChild(st); } }
 /* la cuota de DraftKings para el aro de fútbol cuando no hay Pinnacle ni Polymarket */
 function cuota(x){ return cargar().then(function(){ return root.OVACalculadora.cuotaDe(x); }); }

@@ -226,15 +226,15 @@ function cajaSuerte(mia,app){
 function fila(x,i){
  var f=mk('div','gnFila'+(x.top?' gnEstrella':'')), t=mk('div','gnTop'), pc=mk('div','gnPct '+x.tramo,Math.round(x.p*100)+'%'), e=mk('div','gnEq');
  e.appendChild(mk('b','',(x.top?'⭐ ':'')+x.fav));
- e.appendChild(mk('span','',(x.local?'vs ':'@ ')+x.rival+' · '+hora(x.ts)+(x.empate!=null?' · empate '+Math.round(x.empate*100)+'%':'')));
+ e.appendChild(mk('span','',(x.local?'vs ':'@ ')+x.rival+' · '+hora(x.ts)+(x.empate!=null?' · empate '+Math.round(x.empate*100)+'%':'')+(x.conMercado?'':' · solo tu modelo')));
  t.appendChild(pc); t.appendChild(e); f.appendChild(t);
  var d=mk('div','gnDet');
  if(x.hist){ d.appendChild(doc.createTextNode('Este tramo ganó ')); d.appendChild(mk('b','',x.hist.w.toLocaleString('en-US')+' de '+x.hist.n.toLocaleString('en-US'))); d.appendChild(doc.createTextNode(' ('+Math.round(x.hist.pct*100)+'%). ')); }
- d.appendChild(doc.createTextNode('Una derrota borra ')); d.appendChild(mk('b','',x.borra.toFixed(1)+' victorias')); d.appendChild(doc.createTextNode('. Precio justo: ')); d.appendChild(mk('b','',x.justa+' · '+x.centavos+'¢')); d.appendChild(doc.createTextNode(', sin comisión.'));
+ d.appendChild(doc.createTextNode('Precio justo: ')); d.appendChild(mk('b','',x.centavos+'¢ · '+x.justa)); d.appendChild(doc.createTextNode(', sin comisión.'));   /* auditoría 18-dic: sin «una derrota borra N victorias» (se mide en aciertos) y centavos primero (Kalshi) */
  f.appendChild(d);
  if(x.alerta) f.appendChild(mk('div','gnAl','⚠️ Tu modelo le da '+Math.round(x.modelo*100)+'%, '+Math.abs(x.dif).toFixed(0)+' puntos '+(x.dif<0?'menos':'más')+'. Revisa bajas y alineaciones antes de jugar.'));
  if(x.flojo){ var no=100-Math.round(x.p*100); f.appendChild(mk('div','gnAl','⚠️ Hoy no hay ⭐: ninguno pasa de 50%. Este es el más probable, pero es más fácil que no gane: '+(x.empate!=null?'pierde o empata ':'pierde ')+no+' de cada 100.')); }
- if(!x.conMercado) f.appendChild(mk('div','gnAl','Sin precio del mercado todavía: este % es solo de tu modelo.'));
+ 
  var rs=rachaFila(x); if(rs){ var R=root.OVAForma.RACHA_NBA, rr=mk('div','gnHc'); rr.appendChild(mk('b','','📊 La racha engaña: ')); rr.appendChild(doc.createTextNode(x.rival+' viene '+rs.no.w+'-'+rs.no.l+' en sus últimos 10 y '+x.fav+' '+rs.fav.w+'-'+rs.fav.l+'. Medido en '+R.n+' juegos así: el favorito ganó '+R.fav+'% cuando su precio decía '+R.precio+'%. Es más seguro de lo que parece.')); f.appendChild(rr); }
  var hc=hcpDe(APP,x.p); if(hc&&x.conMercado){ var h=mk('div','gnHc'); h.appendChild(doc.createTextNode('🏒 Hándicap en este tramo: ')); h.appendChild(mk('b','',x.rival+' +1.5 pegó '+Math.round(hc.dog*100)+'%')); h.appendChild(doc.createTextNode(' · '+x.fav+' −1.5 pegó '+Math.round(hc.fav*100)+'% ('+hc.n.toLocaleString('en-US')+' juegos).')); f.appendChild(h); }
  return f;
@@ -265,7 +265,8 @@ function pintar(){
  Object.keys(dias).sort().forEach(function(d){
   var v=dias[d], con=v.filter(function(x){ return x.conMercado; }), cab=mk('div','gnDia',etiquetaDia(d,ahora));
   if(con.length) cab.appendChild(mk('span','','se esperan '+esperados(con).toFixed(1)+' ganadores de '+con.length));
-  cuerpo.appendChild(cab); v.forEach(function(x,i){ cuerpo.appendChild(fila(x,i)); });
+  var sinM=v.length-con.length, nSin=sinM?mk('div','gnAl gnSinM',(sinM===v.length?'Todavía sin precio del mercado':sinM+' de '+v.length+' todavía sin precio del mercado')+': su % es solo de tu modelo («solo tu modelo»).'):null;
+  cuerpo.appendChild(cab); if(nSin) cuerpo.appendChild(nSin); v.forEach(function(x,i){ cuerpo.appendChild(fila(x,i)); });
  });
  var n=mk('div','gnNota'); n.appendChild(mk('b','','Cómo se lee. ')); n.appendChild(doc.createTextNode('El orden sale del % del mercado, que es lo que mejor separa ganadores. El ⭐ es el más probable del día y solo sale si pasa de 50%. Que tu modelo esté de acuerdo casi no sube los aciertos. Acertar mucho no es lo mismo que ganar dinero: a cuota de cierre, los favoritos de 60% o más rindieron entre −2.8% y −4.4% en MLB, NBA, NHL y NFL, y +0.5% (±2.4) en fútbol con cuota de Pinnacle. Mira tu marcador del mes, no solo los aciertos.'));
  cuerpo.appendChild(n);
