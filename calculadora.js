@@ -63,6 +63,8 @@ function cuotas(j){
    const h=q?H[q]||{}:H, a=q?A[q]||{}:A, g=q?it[q]||{}:it, o={casa:nom,h:am(h.moneyLine),a:am(a.moneyLine),d:am(q?g.draw:it.drawOdds)}; if(o.h==null||o.a==null) continue;
    const l=q?nu(g.total):nu(it.overUnder), m=am(q?g.over:it.overOdds), n=am(q?g.under:it.underOdds); if(l>0&&m!=null&&n!=null){ o.linea=l; o.mas=m; o.menos=n; }
    const hl=q?nu(h.pointSpread):nu(it.spread), hh=am(q?h.spread:H.spreadOdds), ha=am(q?a.spread:A.spreadOdds); if(hl!=null&&Math.abs(hl)<60&&hh!=null&&ha!=null){ o.hl=hl; o.hh=hh; o.ha=ha; }
+   /* la línea con que abrió (19-dic-2026, para «El partido, explicado»: cuánto se movió el precio) */
+   if(q==='current'&&it.open){ const ab={h:am((H.open||{}).moneyLine),a:am((A.open||{}).moneyLine),d:am(it.open.draw)}; if(ab.h!=null&&ab.a!=null) o.ab=ab; }
    return o;
   }
  }

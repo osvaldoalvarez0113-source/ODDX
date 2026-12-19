@@ -124,7 +124,54 @@ function golesHtml(g,x){
  return h+'</section>';
 }
 function r1(v){ return Math.round(v*10)/10; }
-const API={golesDe,golesHtml,enKalshi,porque,delModelo,comoVa,breve,respuesta,ladoDe,LADOS,costo,conDiez,nota,cuenta,comoVas,combinada,segunda,MEDIDO,juntar,hasta,cuando,quienes};
+/* EL PARTIDO, EXPLICADO (19-dic-2026, pedido por Osvaldo: «entender por qué se llegó a esa conclusión… no solo ver el pick así de una»,
+   para que el día de mañana el que use la app vea y entienda el partido). NO calcula nada nuevo ni toca el %: ordena en pasos lo que ya lee
+   juegoCompleto (cómo llegan, quién falta, las razones, el precio y cuánto se movió desde que abrió) y la liga (tu Modelo OVA).
+   El % sigue siendo el del mercado: los pasos explican por qué el mercado lo ve así. x = juegoCompleto(g), s = segunda(liga, g) o null.
+   → {fav: 'l'|'v', pf, pasos: [{t, l: [html]}], fin: html, nota} o null sin precio */
+const LISTA=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' y '+l[l.length-1];
+function pctDe(q,F){ if(!q) return null; const us=v=>C.dec(v,'us'), z=[q.h,q.a].concat(F&&q.d!=null?[q.d]:[]).map(v=>1/us(v)), t=z.reduce((a,b)=>a+b,0); return t>0?{l:z[0]/t,v:z[1]/t}:null; }
+function explicar(g,x,s){
+ if(!x||!x.js) return null; const F=g.dep==='fut', pr=id=>{ const z=x.js.find(y=>y.id===id); return z?z.p:null; }, L=pr('L'), V=pr('V'); if(L==null||V==null) return null;
+ const eq={l:g.h,v:g.a}, fav=L>=V?'l':'v', otro=fav==='l'?'v':'l', pf=fav==='l'?L:V, po=fav==='l'?V:L, nF=esc(eq[fav].c), nO=esc(eq[otro].c), pasos=[];
+ /* 1 · cómo llegan */
+ const est={l:x.est&&x.est[0],v:x.est&&x.est[1]}, ll=[];
+ par(g).forEach(e=>{ const k=e===g.h?'l':'v', z=est[k]; if(!z) return; const q=[], u=z.ult||[];
+  if(z.rec) q.push('va '+z.rec.join('-')); if(z.pos) q.push(z.pos+'.º'+(z.n?' de '+z.n:'')+' en la tabla');
+  if(u.length>=3){ const w=u.filter(y=>y.gf>y.gc).length, p=u.filter(y=>y.gf<y.gc).length, d=u.length-w-p; q.push('de sus últimos '+u.length+' ganó '+w+(F?', empató '+d:'')+(p?' y perdió '+p:' y no perdió ninguno')); }
+  const lc=k==='l'?z.casa:z.fuera; if(!F&&lc) q.push(lc.join('-')+(k==='l'?' en casa':' fuera'));
+  if(q.length) ll.push('<b>'+esc(e.c)+'</b> '+(k==='l'?'(en casa)':'(de visita)')+': '+esc(q.join(', '))+'.'); });
+ if(ll.length) pasos.push({t:'Cómo llegan',l:ll});
+ /* 2 · quién falta */
+ const fa=[]; (x.falta||[]).forEach(y=>(y.l||[]).slice(0,2).forEach(z=>fa.push('<b>'+esc(y.n)+'</b>: '+esc(C.faltaTxt(z))))); (x.fuera||[]).slice(0,4).forEach(t=>fa.push(esc(punto(String(t).replace(/\.+$/,'')))));
+ pasos.push({t:'Quién falta',l:fa.length?fa:[F&&!(x.i&&x.i.once)?'La alineación sale como 1 hora antes. Hasta entonces no se sabe quién arranca.':'No falta nadie que pese.']});
+ /* 3 · lo que inclina la balanza: las razones de cada lado (sin repetir las bajas, que ya van arriba) */
+ const rz=((x.i&&x.i.rz)||[]).filter(r=>(r.a==='l'||r.a==='v')&&!/le falta|no arranca con|sale sin/.test(r.t)), de=k=>rz.filter(r=>r.a===k).slice(0,3).map(r=>esc(r.t)), aF=de(fav), aO=de(otro);
+ pasos.push({t:'Lo que inclina la balanza',l:aF.length||aO.length?[aF.length?'<b>A favor de '+nF+'</b>: '+LISTA(aF)+'.':'', aO.length?'<b>A favor de '+nO+'</b>: '+LISTA(aO)+'.':''].filter(Boolean):['No hay nada que se salga de lo normal en cómo vienen. Se decide en la cancha.']});
+ /* 4 · lo que dice el mercado, y cuánto se movió desde que abrió */
+ const mk=['Las casas le dan a <b>'+nF+' '+pct(pf)+'</b> y a '+nO+' '+(F?pct(po):(100-Math.round(100*pf))+'%')+(F?', y el empate '+pct(Math.max(0,1-L-V)):'')+'. O sea: de cada 10 juegos así, '+nF+' gana unos '+Math.round(10*pf)+'.'];
+ const ab=pctDe(x.q&&x.q.ab,F), ah=pctDe(x.q,F);
+ /* el movimiento sale de las dos cuotas con la misma cuenta; el de ahora es el mismo % de arriba */
+ if(ab&&ah){ const m=Math.round(100*(ah[fav]-ab[fav])), a0=pf-m/100, a1=pf;
+  if(ab[otro]>ab[fav]) mk.push('Abrió con '+nO+' de favorito ('+pct(ab[otro])+'). El precio cambió de lado: casi siempre es por una baja o una noticia.');
+  else if(Math.abs(m)>=3) mk.push('Abrió en '+pct(a0)+' y ahora está en '+pct(a1)+': se movió '+Math.abs(m)+' puntos '+(m>0?'hacia '+nF:'hacia '+nO)+'. Cuando se mueve así, casi siempre hay una baja o una noticia detrás.');
+  else mk.push('Casi no se ha movido desde que abrió ('+pct(a0)+').'); }
+ pasos.push({t:'Lo que dice el mercado',l:mk});
+ /* 5 · tu Modelo OVA (segunda opinión, de la liga) */
+ if(s){ const mF=s.modelo[fav==='l'?0:2]; pasos.push({t:'Lo que dice tu Modelo OVA',l:['Con su propia fórmula le da a '+nF+' <b>'+pct(mF)+'</b>. '+(s.coinciden?(s.dif<=5?'Dice lo mismo que el mercado: dos caminos distintos llegan al mismo lado.':'Ve al mismo favorito, pero con '+s.dif+' puntos de diferencia.'):'Ve favorito a '+nO+'. Puede que no sepa de una baja: cuando no cuadran, manda el precio (medido).')]}); }
+ /* la conclusión */
+ /* en la conclusión sí entran las bajas, y primero: son lo que más mueve un precio */
+ const todo=((x.i&&x.i.rz)||[]).filter(r=>r.a===fav).sort((a,b)=>(/le falta|no arranca con|sale sin/.test(b.t)?1:0)-(/le falta|no arranca con|sale sin/.test(a.t)?1:0)), cF=todo.slice(0,2).map(r=>esc(r.t)), cO=rz.filter(r=>r.a===otro)[0];
+ let fin=(pf<0.5?'Nadie llega a 50%: '+nF+' es el que más sale ('+pct(pf)+'), pero no gana la mayoría de las veces.':pf<0.55?'Es un juego parejo: '+nF+' sale apenas de favorito ('+pct(pf)+') y falla casi la mitad de las veces.':nF+' es el favorito ('+pct(pf)+')'+(cF.length?' porque '+LISTA(cF):'')+'.');
+ if(cO) fin+=' Lo que le puede salir mal: '+esc(cO.t)+'.';
+ const d=x.d, j=d&&(d.va||d.casi); fin+=j?' La jugada que escoge OVA: <b>'+j.n+'</b> ('+pct(j.p)+').':' Ninguna jugada se sostiene a buen precio: mejor mirarlo que jugarlo.';
+ return {fav,pf,pasos,fin,nota:'El % sale del precio del mercado, que es lo que más acierta. Estos pasos explican por qué el mercado lo ve así: no le suman ni le quitan.'};
+}
+function explicadoHtml(g,x,s){
+ const e=explicar(g,x,s); if(!e) return '';
+ return `<section class="sec xp"><h2>El partido, explicado</h2><ol class="xpL">${e.pasos.map((p,n)=>`<li><b class="xpT"><i>${n+1}</i>${p.t}</b>${p.l.map(t=>`<p>${t}</p>`).join('')}</li>`).join('')}</ol><div class="xpF"><b>La conclusión</b><p>${e.fin}</p></div><p class="xpN">${e.nota}</p></section>`;
+}
+const API={explicar,explicadoHtml,golesDe,golesHtml,enKalshi,porque,delModelo,comoVa,breve,respuesta,ladoDe,LADOS,costo,conDiez,nota,cuenta,comoVas,combinada,segunda,MEDIDO,juntar,hasta,cuando,quienes};
 root.OVAUno=API; if(nodo) module.exports=API;
 if(!root.document||!root.document.getElementById('uno')) return;
 
@@ -291,6 +338,7 @@ function detalle(g){
  if(x.js){ const pr=id=>{ const z=x.js.find(y=>y.id===id); return z?z.p:null; }, L=pr('L'), V=pr('V'); if(L!=null&&V!=null) h+=`<section class="sec qg">${barra(F?[[g.h.c,L],['Empate',Math.max(0,1-L-V)],[g.a.c,V]]:[[g.a.c,V],[g.h.c,L]])}</section>`; }
  const d=x.d, j=d&&(d.va||d.casi), r=x.js?respuesta(j,x.i,!!(d&&!d.va&&d.casi),Date.now()):{k:'no',t:'Todavía no hay cuota',s:'Sin precio no se puede escoger. Vuelve más cerca de la hora.'}, s=segunda(S.lg,g);
  if(x.js) h+=tresHtml(x.js,j,r,g);
+ h+=explicadoHtml(g,x,s);
  h+=`<div class="re ${r.k}"><b>${esc(r.t)}</b><p>${esc(r.s)}</p></div>`;
  if(j){ const nu=x.i&&x.i.eq?C.numerosDe(j,{eq:x.i.eq,dep:g.dep}):null; h+=`<h2 class="pq2">Por qué ${j.n}</h2>${fichas(j,x,g)}${modeloLinea(j,g,s)}<div class="bts">${boton(g,j,!!d.va,1)}</div>${nu&&nu.l.length?`<details class="sec"><summary>Los números de la jugada</summary><p class="nuP">De sus últimos 5. ✅ apoya, ⚠️ va en contra, 📊 es un dato. Medido: no cambian el acierto, el % ya los trae.</p><ul class="li nuL">${nu.l.map(z=>`<li><span aria-hidden="true">${MARCA[z.m]||'📊'}</span> ${esc(punto(may(z.t)))}</li>`).join('')}</ul></details>`:''}`; }
  else{ if(x.i&&x.i.rz.length) h+=`<h2 class="pq2">Lo que encontré</h2><div class="fz">${x.i.rz.slice(0,4).map(z=>`<div class="fq"><b>Dato</b><p>${esc(punto(mas(z.t)))}</p></div>`).join('')}</div>`; h+=modeloLinea(null,g,s); }
