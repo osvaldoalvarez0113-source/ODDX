@@ -349,10 +349,12 @@ async function noticiasDe(g){ const n=await Promise.all([[g.h,false],[g.a,false]
 /* valor con la comisión de Kalshi (si el precio es de la casa, sin comisión) */
 const valorDe=j=>j.p*(j.kal?dec(j.c+'¢','cent',true):100/j.c);
 /* l = [{g, j}] jugadas que ya pasaron la regla. Las tres respuestas: la más probable, la mejor pagada y la mejor de las dos = entre las de cuota decente (70¢ o menos) y mejor pagadas (a 1¢ o menos de la mejor), la más probable.
-   Medido: la más probable de cada día hasta 70¢ decía 65.0% y acertó 67.6% en 929 días; hasta 75¢, 69.5% → 71.3% en 1,040 */
-function escoger(l){
+   aciertos = true (OVA Uno y su récord, desde el 19-dic-2026): la mejor es la más probable de las de 70¢ o menos, sin mirar quién paga más. Es justo lo que se midió
+   (y lo que Osvaldo busca: aciertos): la más probable de cada día hasta 70¢ decía 65.0% y acertó 67.6% en 929 días; hasta 75¢, 69.5% → 71.3% en 1,040.
+   Escoger por el precio de Kalshi no está medido: cuando Kalshi la vende más barata que el % de la casa, casi siempre es porque sabe algo (ver respuesta() en uno.js) */
+function escoger(l,aciertos){
  if(!l.length) return null; const x=l.map(z=>Object.assign({v:valorDe(z.j)},z)), de=x.filter(z=>z.j.c<=70.5), b=de.length?de:x, v=Math.max(...b.map(z=>z.v)), P=(a,b)=>b.j.p-a.j.p||b.v-a.v;
- const F=x.slice().sort(P)[0], R=x.slice().sort((a,b)=>b.v-a.v||b.j.p-a.j.p)[0]; return {mejor:b.filter(z=>z.v>=v-0.01).sort(P)[0],facil:F,precio:R,todas:x.sort((a,b)=>b.v-a.v||P(a,b))};
+ const F=x.slice().sort(P)[0], R=x.slice().sort((a,b)=>b.v-a.v||b.j.p-a.j.p)[0]; return {mejor:aciertos?b.slice().sort(P)[0]:b.filter(z=>z.v>=v-0.01).sort(P)[0],facil:F,precio:R,todas:x.sort((a,b)=>b.v-a.v||P(a,b))};
 }
 const entra=j=>j.p>=0.55&&j.c<=75&&j.c-100*j.p<=3.05&&j.a!=='-2.5';
 const enFila=async(l,n,f)=>{ const c=l.slice(), o=[]; await Promise.all(Array.from({length:n},async()=>{ while(c.length){ const x=c.shift(); try{ o.push(await f(x)); }catch(e){} } })); return o; };
@@ -369,7 +371,7 @@ async function mejorDeTodas(horas,aviso){
  const gs=Object.values(m); let n=0, con=0; const ser=[...new Set(gs.map(serie).filter(Boolean))]; await enFila(ser,4,s=>callado(kalshi(gs.find(g=>serie(g)===s))));
  const ventaja=[], hem=[], ve={}, pasan=(await enFila(gs,5,async g=>{ const [li,k]=await Promise.all([callado(pedir(url.linea(g))),callado(kalshi(g))]); di('Leyendo precios: '+(++n)+' de '+gs.length); if(li) lineas++; const q=cuotas(li); ve[g.key]='sin'; if(!q||(g.dep==='fut'&&q.d==null)) return null; const js=candDe(g,q,k); if(!js) return null; ve[g.key]='no'; con++; js.forEach(j=>{ const v=valorDe(j); if(j.kal&&juega(j.p)&&v>=1.05&&v<=1.15) ventaja.push({g,j,v}); if(esHembra(g,j)) hem.push({g,j}); }); return js.some(entra)?{g,q,k}:null; })).filter(Boolean);
  let a=0; const l=(await enFila(pasan,3,async({g,q,k})=>{ const r=await pedir(url.resumen(g)), z=await razonar(g,r,q,k); di('Buscando razones: '+(++a)+' de '+pasan.length); const d=z&&decide(z.js,z.i.rz); if(d&&d.va) ve[g.key]='si'; return d&&d.va?{g,j:d.va,once:z.i.once,eq:z.i.eq}:null; })).filter(Boolean);
- if(gs.length&&!lineas) throw new Error('ESPN'); return {juegos:gs.length,con,pasan:pasan.length,hora:Date.now(),r:escoger(l),ve,hembra:hembraDe(hem),hembras:hem.length,ventaja:ventaja.sort((x,y)=>y.v-x.v)};
+ if(gs.length&&!lineas) throw new Error('ESPN'); return {juegos:gs.length,con,pasan:pasan.length,hora:Date.now(),r:escoger(l),ve,hembra:hembraDe(hem),hembras:hem.length,hems:hem,ventaja:ventaja.sort((x,y)=>y.v-x.v)};
 }
 const cuando=ts=>{ const d=new Date(ts), h=new Date(), k=d.toLocaleTimeString('es-US',{hour:'numeric',minute:'2-digit'}); return (d.toDateString()===h.toDateString()?'hoy ':d.toDateString()===new Date(h.getTime()+864e5).toDateString()?'mañana ':d.toLocaleDateString('es-US',{weekday:'long'})+' ')+k; };
 const quienes=g=>esc(g.dep==='fut'?g.h.c+' – '+g.a.c:g.a.c+' – '+g.h.c);
