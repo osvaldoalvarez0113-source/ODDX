@@ -137,7 +137,7 @@ function explicar(g,x,s){
  /* 1 · cómo llegan */
  const est={l:x.est&&x.est[0],v:x.est&&x.est[1]}, ll=[];
  par(g).forEach(e=>{ const k=e===g.h?'l':'v', z=est[k]; if(!z) return; const q=[], u=z.ult||[];
-  if(z.rec) q.push('va '+z.rec.join('-')); if(z.pos) q.push(z.pos+'.º'+(z.n?' de '+z.n:'')+' en la tabla');
+  if(z.rec) q.push('va '+z.rec.join('-')); if(z.pos) q.push(z.pos+'.º '+(!F&&z.n&&z.n<=8?'de su división':(z.n?'de '+z.n+' ':'')+'en la tabla'));   /* en EE. UU. ESPN da la tabla de la división (5 equipos), no la de la conferencia */
   if(u.length>=3){ const w=u.filter(y=>y.gf>y.gc).length, p=u.filter(y=>y.gf<y.gc).length, d=u.length-w-p; q.push('de sus últimos '+u.length+' ganó '+w+(F?', empató '+d:'')+(p?' y perdió '+p:' y no perdió ninguno')); }
   const lc=k==='l'?z.casa:z.fuera; if(!F&&lc) q.push(lc.join('-')+(k==='l'?' en casa':' fuera'));
   if(q.length) ll.push('<b>'+esc(e.c)+'</b> '+(k==='l'?'(en casa)':'(de visita)')+': '+esc(q.join(', '))+'.'); });
