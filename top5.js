@@ -142,7 +142,7 @@ function cargar(forzar){
  var hoy=Date.now(), dias=[ymd(hoy),ymd(hoy+864e5)], pin=[], esp=[], tareas=[];
  APPS.forEach(function(a){ tareas.push(traer(PIN[a]+'?v='+Math.floor(hoy/6e5)).then(function(j){ pin=pin.concat(dePinnacle(a,j)); })); });
  Object.keys(DEP).forEach(function(a){ dias.forEach(function(d){ tareas.push(traer(ESPN+DEP[a]+'/scoreboard?dates='+d).then(function(j){ esp=esp.concat(deEspn(a,j)); })); }); });
- LIGAS.forEach(function(l){ tareas.push(traer(ESPN+'soccer/'+l+'/scoreboard?dates='+dias[0]+'-'+dias[1]).then(function(j){ esp=esp.concat(deEspn('fut',j)); })); });
+ LIGAS.forEach(function(l){ dias.forEach(function(d){ tareas.push(traer(ESPN+'soccer/'+l+'/scoreboard?dates='+d).then(function(j){ esp=esp.concat(deEspn('fut',j)); })); }); });   /* un día por pedido: ESPN contesta 400 a los rangos (auditoría 18-dic-2026) y se perdía el fútbol de ESPN */
  return Promise.all(tareas).then(function(){ CACHE={pin:pin,esp:esp}; CACHE_T=Date.now(); return CACHE; });
 }
 function css(){
