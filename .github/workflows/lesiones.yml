@@ -3,7 +3,8 @@ name: Lesionados NBA, NHL y NFL
 # Baja la lista de lesionados de ESPN (pesa 1 a 9 MB) y deja un archivo chico por deporte en la rama «datos»; las apps lo leen desde ahi.
 # No usa OddsPapi (ESPN es publico). Si existe el secreto NTFY_TOPIC avisa al momento solo las bajas que pesan (NBA 28+ min, portero NHL,
 # QB NFL) con la linea de apertura y la de ahora; las demas quedan para el resumen de la manana (resumen.yml).
-# Cada 20 min en horas de juego (mediodia a 10 p. m. de Chicago) y cada 3 h el resto. GitHub a veces atrasa los horarios.
+# Cada 3 h por su horario propio, y cada media hora de 11 a. m. a 11 p. m. de Chicago porque la dispara la liga (scripts/disparo-otros.js):
+# el horario de cada 20 min de GitHub solo corria 6-7 veces al dia.
 on:
   workflow_dispatch:
   schedule:

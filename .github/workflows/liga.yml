@@ -14,6 +14,7 @@ on:
       - "scripts/jugadas.js"
       - "scripts/fabrica.js"
       - "scripts/disparo-pinnacle.js"
+      - "scripts/disparo-otros.js"
       - "scripts/uno_registro.js"
       - ".github/workflows/liga.yml"
 
@@ -81,6 +82,23 @@ jobs:
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/$WF/dispatches" -f ref=main -f "inputs[solo]=$SOLO"
             echo "Disparado $WF: $SOLO"
           done < /tmp/disparos.txt
+      - name: Disparar lesionados y el resumen de la manana
+        # GitHub corria «Lesionados» 6-7 veces al dia (huecos de 4 h en horas de juego) y el resumen a la 1 p. m. o a las 4 p. m.
+        # La liga corre a su hora: lesionados cada media hora de 11 a. m. a 11 p. m. de Chicago y el resumen una vez desde las 8:30 a. m.
+        # Reglas en scripts/disparo-otros.js.
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DESDE=$(node scripts/disparo-otros.js desde)
+          for W in lesiones resumen; do
+            gh api -X GET "repos/${{ github.repository }}/actions/workflows/$W.yml/runs" -f created=">=$DESDE" -f per_page=60 --jq '[.workflow_runs[].created_at]' > "/tmp/corridas-$W.json" || echo "[]" > "/tmp/corridas-$W.json"
+          done
+          node scripts/disparo-otros.js /tmp/corridas-lesiones.json /tmp/corridas-resumen.json | while read -r WF; do
+            [ -n "$WF" ] || continue
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/$WF/dispatches" -f ref=main && echo "Disparado $WF"
+          done
       - name: Disparar la grabadora de precios en vivo (futbol)
         # vivo.yml graba Kalshi y DraftKings cada minuto mientras hay partido. Aqui solo se mira si hace falta y si ya hay una corriendo.
         if: always()

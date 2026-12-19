@@ -1,12 +1,12 @@
 name: Resumen de la manana
 
-# Un solo aviso por ntfy cada manana (8:41 a. m. de Chicago) con los juegos donde coinciden el mercado y el Modelo OVA
+# Un solo aviso por ntfy cada manana (desde las 8:30 a. m. de Chicago) con los juegos donde coinciden el mercado y el Modelo OVA
 # (sin bajas que pesan), la senal «La racha engana» de la NBA y las bajas que pesan.
 # Solo lee (la liga, lesionados y cierres): no toca la app ni los otros robots. TIGRE se elimino el 1-dic-2026.
+# Desde el 18-dic-2026 lo dispara la liga (scripts/disparo-otros.js) a las 8:30 a. m. de Chicago: el horario propio de GitHub salia
+# a la 1 p. m. o a las 4 p. m.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "41 14 * * *"
 
 permissions:
   contents: read
