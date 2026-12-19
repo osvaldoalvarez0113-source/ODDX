@@ -4,8 +4,8 @@ nba viajes: {"pesos":{"altura":-0.132,"kmVisita":-0.759,"kmLocal":-0.874,"husoVi
 futbol descanso: {"peso":0,"partidos":3497,"pruebas":[{"ajuste":2024,"medido":2025,"peso":0,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.51,"perdidaSin":1.0018,"perdidaCon":1.0018},{"ajuste":2024,"medido":2026,"peso":0,"juegos":708,"aciertosSin":53.11,"aciertosCon":53.11,"perdidaSin":0.9841,"perdidaCon":0.9841},{"ajuste":2025,"medido":2024,"peso":0,"juegos":1038,"aciertosSin":51.16,"aciertosCon":51.16,"perdidaSin":0.9991,"perdidaCon":0.9991},{"ajuste":2025,"medido":2026,"peso":0,"juegos":708,"aciertosSin":53.11,"aciertosCon":53.11,"perdidaSin":0.9841,"perdidaCon":0.9841},{"ajuste":2026,"medido":2024,"peso":-0.03,"juegos":1038,"aciertosSin":51.16,"aciertosCon":50.87,"perdidaSin":0.9991,"perdidaCon":1.0027},{"ajuste":2026,"medido":2025,"peso":-0.03,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.8,"perdidaSin":1.0018,"perdidaCon":1.005}],"entra":false}
 nfl epa: entra false · peso 0.9
 afuera: nfelo 16 juegos · ClubElo 50 partidos · Tennis Abstract 577/569 jugadores
-nba: mezcla {"mercado":0.188,"espn":0.122,"polymarket":0.144,"modelo-solo":0.124,"modelo":0.122,"ova":0.183,"modelo-viajes":0.119}
-nhl: mezcla {"mercado":0.261,"polymarket":0.282,"modelo":0.202,"ova":0.255}
+nba: mezcla {"mercado":0.184,"espn":0.123,"polymarket":0.144,"modelo-solo":0.126,"modelo":0.123,"ova":0.18,"modelo-viajes":0.121}
+nhl: mezcla {"mercado":0.261,"polymarket":0.281,"modelo":0.202,"ova":0.256}
 nfl: mezcla esperando (58 de 150 calificados)
 mlb: mezcla esperando (0 de 150 calificados)
 futbol: mezcla {"mercado":0.446,"polymarket":0.212,"modelo":0.134,"clubelo":0.209}
@@ -16,8 +16,8 @@ nfl: con modelo de afuera 16
 nfl: 16 partidos vistos · 15 guardados/refrescados antes de empezar · ESPN 15
 mlb: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
 futbol: con modelo de afuera 19
-futbol: 69 partidos vistos · 43 guardados/refrescados antes de empezar · ESPN 0
+futbol: 69 partidos vistos · 50 guardados/refrescados antes de empezar · ESPN 0
 tenis: con modelo de afuera 24
 tenis: 34 partidos vistos · 2 guardados/refrescados antes de empezar · ESPN 0
 avisos: tema privado sí · pendientes 0 · problemas del vigilante 0 · detective 0 grupos
-calificados ahora: 4 · ascensos: 0 · total guardados: 1129
+calificados ahora: 7 · ascensos: 0 · total guardados: 1136
