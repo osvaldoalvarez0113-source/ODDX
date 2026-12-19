@@ -161,7 +161,7 @@ function explicar(g,x,s){
  if(s){ const mF=s.modelo[fav==='l'?0:2]; pasos.push({t:'Lo que dice tu Modelo OVA',l:['Con su propia fórmula le da a '+nF+' <b>'+pct(mF)+'</b>. '+(s.coinciden?(s.dif<=5?'Dice lo mismo que el mercado: dos caminos distintos llegan al mismo lado.':'Ve al mismo favorito, pero con '+s.dif+' puntos de diferencia.'):'Ve favorito a '+nO+'. Puede que no sepa de una baja: cuando no cuadran, manda el precio (medido).')]}); }
  /* la conclusión */
  /* en la conclusión sí entran las bajas, y primero: son lo que más mueve un precio */
- const todo=((x.i&&x.i.rz)||[]).filter(r=>r.a===fav).sort((a,b)=>(/le falta|no arranca con|sale sin/.test(b.t)?1:0)-(/le falta|no arranca con|sale sin/.test(a.t)?1:0)), cF=todo.slice(0,2).map(r=>esc(r.t)), cO=rz.filter(r=>r.a===otro)[0];
+ const BJ=/le falta|no arranca con|sale sin/, lado=k=>((x.i&&x.i.rz)||[]).filter(r=>r.a===k).sort((a,b)=>(BJ.test(b.t)?1:0)-(BJ.test(a.t)?1:0)), cF=lado(fav).slice(0,2).map(r=>esc(r.t)), cO=lado(otro)[0];   /* las bajas de los DOS lados: si al favorito también le falta alguien, eso es lo que le puede salir mal */
  let fin=(pf<0.5?'Nadie llega a 50%: '+nF+' es el que más sale ('+pct(pf)+'), pero no gana la mayoría de las veces.':pf<0.55?'Es un juego parejo: '+nF+' sale apenas de favorito ('+pct(pf)+') y falla casi la mitad de las veces.':nF+' es el favorito ('+pct(pf)+')'+(cF.length?' porque '+LISTA(cF):'')+'.');
  if(cO) fin+=' Lo que le puede salir mal: '+esc(cO.t)+'.';
  const d=x.d, j=d&&(d.va||d.casi); fin+=j?' La jugada que escoge OVA: <b>'+j.n+'</b> ('+pct(j.p)+').':' Ninguna jugada se sostiene a buen precio: mejor mirarlo que jugarlo.';
