@@ -337,7 +337,7 @@ const t_sw=async()=>{
 sec('Hub limpio (solo las 5 tarjetas) y Panel aparte');
 {
  const hh=rd('hub.html');
- ok('el hub tiene SOLO tarjetas: «Lo mejor de hoy» + los 6 deportes, sin Hoy ni Respaldo',(hh.match(/class="card /g)||[]).length===7&&/class="card top" href="todas.html"/.test(hh)&&!/id="hoy"|id="resp"|Respaldo|Favoritos/.test(hh));
+ ok('el hub tiene SOLO tarjetas: «Lo mejor de hoy» + los 6 deportes, sin Hoy ni Respaldo',(hh.match(/class="card /g)||[]).length===7&&/class="card top" href="uno.html"/.test(hh)&&!/id="hoy"|id="resp"|Respaldo|Favoritos/.test(hh));
  ok('el hub no enlaza al panel (no estorba)',!/panel\.html/.test(hh));
  ok('el hub ya no resetea tu tema cada vez que entras',/if\(!localStorage\.getItem\('ova_skin'\)\)/.test(hh));
  const h=rd('panel.html');
@@ -380,7 +380,7 @@ sec('Presentaciones del hub (6 diseños)');
  const HB=require(path.join(__dirname,'hubestilos.js'));
  const IDS=['oro','carrusel','orbita','paneles','mazo','tablero','cartas','deportiva','lujo','retro'];
  ok('hay 10 diseños: '+IDS.join(', '),JSON.stringify(HB.ESTILOS.map(e=>e.id))===JSON.stringify(IDS));
- ok('los 6 deportes llevan a MLB, fútbol, NBA, NHL, NFL y tenis, y «Lo mejor» a todas.html',HB.TOP.href==='todas.html'&&fs.existsSync(D0('todas.html'))&&/pnTop/.test(HB._html.paneles())&&JSON.stringify(HB.DEP.map(d=>d.href))===JSON.stringify(['index.html','futbol.html','nba.html','nhl.html','nfl.html','tenis.html'])&&HB.DEP.every(d=>fs.existsSync(D0(d.href))));
+ ok('los 6 deportes llevan a MLB, fútbol, NBA, NHL, NFL y tenis, y «Lo mejor» a uno.html (19-dic-2026: una sola app)',HB.TOP.href==='uno.html'&&fs.existsSync(D0('uno.html'))&&/pnTop/.test(HB._html.paneles())&&JSON.stringify(HB.DEP.map(d=>d.href))===JSON.stringify(['index.html','futbol.html','nba.html','nhl.html','nfl.html','tenis.html'])&&HB.DEP.every(d=>fs.existsSync(D0(d.href))));
  function D0(f){return path.join(__dirname,f);}
  IDS.slice(1).forEach(id=>{const h=HB._html[id]();ok('diseño '+id+': arma sus 6 enlaces y el logo para cambiar de diseño',['index.html','futbol.html','nba.html','nhl.html','nfl.html','tenis.html'].every(x=>h.indexOf('href="'+x+'"')>=0)&&h.indexOf('hl-brand')>=0);});
  const css=HB.css;
@@ -401,10 +401,10 @@ sec('Presentaciones del hub (6 diseños)');
  ok('si un diseño falla al armarse, vuelve solo al clásico (nunca pantalla vacía)',root.getAttribute('data-hub')===null&&store.ova_hub==='oro'&&HB.actual()==='oro');
  HB.aplicar('paneles',{inicial:true});ok('el modo inicial solo marca el diseño (para no parpadear)',root.getAttribute('data-hub')==='paneles');
  globalThis.localStorage.setItem('ova_hub','<script>');ok('guardado corrupto se lee como clásico',HB.leer()==='oro');
- {const hc=HB._html.cartas();ok('Cartas: «Lo mejor de hoy» arriba, las 7 cartas son enlaces reales y el logo OVA va dibujado (no dice ODDX)',hc.indexOf('href="todas.html"')>=0&&(hc.match(/class="tci" href=/g)||[]).length===7&&/aria-label="OVA"/.test(hc)&&!/ODDX/.test(hc));
+ {const hc=HB._html.cartas();ok('Cartas: «Lo mejor de hoy» arriba, las 7 cartas son enlaces reales y el logo OVA va dibujado (no dice ODDX)',hc.indexOf('href="uno.html"')>=0&&(hc.match(/class="tci" href=/g)||[]).length===7&&/aria-label="OVA"/.test(hc)&&!/ODDX/.test(hc));
   const hs2=rd('hubestilos.js');ok('Cartas: se estrena una sola vez y la entrada con el logo sale una vez al día',/ova_hub_cartas_v1/.test(hs2)&&/ova_hub_cartas_dia/.test(hs2));
   {const R={};['deportiva','lujo','retro'].forEach(k=>R[k]=HB._html[k]());
-   ok('Revistas: «Lo mejor de hoy» va a todas.html y sin datos del día la portada dice cómo llenarla (no inventa un pick)',['deportiva','lujo','retro'].every(k=>R[k].indexOf('href="todas.html"')>=0)&&/Abre una app/.test(R.deportiva)&&/Abre una app/.test(R.lujo)&&!/\d+<small>%<\/small>/.test(R.deportiva));
+   ok('Revistas: «Lo mejor de hoy» va a uno.html y sin datos del día la portada dice cómo llenarla (no inventa un pick)',['deportiva','lujo','retro'].every(k=>R[k].indexOf('href="uno.html"')>=0)&&/Abre una app/.test(R.deportiva)&&/Abre una app/.test(R.lujo)&&!/\d+<small>%<\/small>/.test(R.deportiva));
    ok('Revistas: cada deporte lleva su aviso en vivo (livHtml) y la entrada sale una vez al día',['deportiva','lujo','retro'].every(k=>(R[k].match(/class="liv off" data-k=/g)||[]).length===6)&&/ova_hub_'\+id\+'_dia'/.test(hs2)&&/ova_hub_revista_v1/.test(hs2));
    globalThis.OVAHoy={resumen:()=>({tops:[{app:'nba',n:'Los Angeles Lakers vs Charlotte Hornets',p:74.2,sub:'Hoy · 9:30 PM'},{app:'mlb',n:'Minnesota Twins (Minnesota Twins @ New York Yankees)',p:0.66,sub:''},{app:'fut',n:'Real Madrid vs Getafe',p:71,sub:''}]})};
    const d2=HB._html.deportiva(),l2=HB._html.lujo(),r2=HB._html.retro();delete globalThis.OVAHoy;
@@ -2856,7 +2856,7 @@ sec('🁫 OVA Uno (uno.html, uno.js): todo en una app, aparte de OVA');
 {
  const U=require(path.join(__dirname,'uno.js')),C=require(path.join(__dirname,'calculadora.js')),h=rd('uno.html'),js=rd('uno.js'),sw=rd('sw.js'),mf=JSON.parse(rd('uno.json')),c1=(a,b,t)=>Math.abs(a-b)<(t||0.001),H=36e5,A=new Date(2026,11,17,12,0).getTime();
  ok('pide el código primero, carga sus piezas en orden y se instala con su nombre y su icono',h.indexOf('src="acceso.js"')>0&&h.indexOf('src="acceso.js"')<h.indexOf('<meta')&&['reloj.js','relojus.js','kalshivivo.js','tiempo.js','calculadora.js','uno.js'].map(f=>h.indexOf('src="'+f+'"')).every((x,i,l)=>x>0&&(!i||x>l[i-1]))&&mf.start_url==='uno.html'&&mf.id==='./uno.html'&&mf.icons.every(i=>fs.existsSync(D+i.src))&&['uno.html','uno.js','uno.json','uno-180.png'].every(f=>sw.indexOf("'"+f+"'")>0));
- ok('no toca OVA: ni una llave ova_, no está en el hub, solo lee y no usa Claude',!/['"]ova_/.test(js)&&!/uno\.html/.test(rd('hub.html'))&&!/method:/.test(js)&&!/window\.claude|anthropic/i.test(js+h));
+ ok('no toca OVA: ni una llave ova_, solo lee y no usa Claude; desde el 19-dic-2026 es «Lo mejor de hoy» del hub con su ‹ OVA para volver',!/['"]ova_/.test(js)&&/href="uno\.html"/.test(rd('hub.html'))&&/href="hub\.html"[^>]*>‹ OVA/.test(h)&&!/method:/.test(js)&&!/window\.claude|anthropic/i.test(js+h));
  const j={p:0.62,c:63,d:1,tope:65},r=(x,i,k)=>U.respuesta(x,i,k,A);
  ok('respuesta: no hay, sí, cara, barata de más',r(null,{}).k==='no'&&r(j,{dep:'nfl',ts:A+5*H}).k==='si'&&/65¢/.test(r(Object.assign({},j,{c:67}),{dep:'nfl',ts:A+5*H},true).t)&&/noticia/.test(r(Object.assign({},j,{d:-8}),{dep:'nfl',ts:A+5*H}).t));
  ok('respuesta: en fútbol espera la alineación y en NBA y NHL las bajas, con la hora exacta',/hasta las 4:00/.test(r(j,{dep:'fut',ts:A+5*H}).t)&&/hasta la 1:00/.test(r(j,{dep:'nba',ts:A+2*H}).t)&&/hasta mañana/.test(r(j,{dep:'nhl',ts:A+26*H}).t)&&r(j,{dep:'fut',ts:A+0.5*H}).t==='Espera la alineación'&&r(j,{dep:'fut',ts:A+5*H,once:true}).k==='si'&&r(j,{dep:'nba',ts:A+H}).k==='si');
@@ -2896,6 +2896,8 @@ const RG=require(path.join(__dirname,'scripts/uno_registro.js')),PQ=(k,d,ts,p,c,
   const rRow=RG.fila({key:'k',dep:'nba',liga:'NBA',ts:Date.parse('2026-12-25T01:00:00Z'),h:{c:'A'},a:{c:'B'}},{id:'V',n:'Gana <b>B</b>',p:0.45,c:44,kal:true},null,Date.parse('2026-12-24T23:59:00Z'));
   ok('la hembra se guarda aunque no traiga razones (no pasó por la regla)',!!rRow&&rRow.f===0&&rRow.k===0&&rRow.t==='Gana B'&&rRow.lado==='V');
  }
+ { const js3=[{id:'L',n:'Gana A',a:'l',p:0.51,c:51,kal:true},{id:'V',n:'Gana B',a:'v',p:0.45,c:41,kal:true},{id:'E',n:'Empate',a:'e',p:0.24,c:20,kal:true},{id:'u35',n:'Menos de 3.5',a:'-3.5',p:0.62,c:62,kal:true}], t3=C.tresPicks(js3,{va:js3[3],casi:null},{dep:'nba'}), n3=C.tresPicks([js3[0],{id:'V',n:'Gana B',p:0.4,c:47,kal:true}],{va:null,casi:null},{dep:'fut'});
+  ok('los 3 picks arriba de la tarjeta de OVA: ganador, la más segura (la regla) y la de valor (40%+, valor 1.05-1.15, con Kalshi); el empate de 24% no cuenta como valor',/Ganador:<\/b> Gana A, 51%, 51¢/.test(t3)&&/La más segura:<\/b> Menos de 3\.5, 62%/.test(t3)&&/De valor:<\/b> Gana B, 45%, 41¢, paga 1\.0[5-9]\. Falla más de la mitad/.test(t3)&&!/Empate/.test(t3)&&/ninguna se sostiene/.test(n3)&&/ninguna ahora/.test(n3)&&/tresPicks\(js,r,g\|\|\{\}\)/.test(rd('calculadora.js'))&&/ul\.tres/.test(rd('lajugada.js'))); }
  ok('récord: la app lo lee de la rama uno y lo enseña en Hoy y en Mis picks; con menos de 10 no opina',/ODDX\/uno\/uno\.json/.test(js)&&/Su récord con juegos de verdad/.test(js)&&U.comoVa({n:9,si:9,esp:5})===''&&/como se esperaba/.test(U.comoVa({n:20,si:13,esp:12.5,var:4.5}))&&/Récord de OVA Uno/.test(rd('.github/workflows/liga.yml')));
  {const T2=require(path.join(__dirname,'tiempo.js')),ev={id:'1',date:'2026-12-19T20:00Z',status:{type:{state:'post',name:'STATUS_FULL_TIME'}},competitions:[{competitors:[{homeAway:'home',score:'2',team:{id:'1',displayName:'A'}},{homeAway:'away',score:'1',team:{id:'2',displayName:'B'}}],details:[{scoringPlay:true,team:{id:'1'},clock:{displayValue:"45'+2'"}},{scoringPlay:true,team:{id:'2'},clock:{displayValue:"60'"}},{scoringPlay:true,team:{id:'1'},clock:{displayValue:"88'"}}]}]},g1=T2.leerJuegos({events:[ev]},C.LIGAS.find(l=>l.dep==='fut'))[0];
  ok('gol en el 1er tiempo: precio de Kalshi (1HTOTAL), entra a la regla y se califica con los goles hasta el 45+',require(path.join(__dirname,'kalshivivo.js')).precio({h1:{0.5:[76,74]}},'H',0.5).c===76&&C.pagosKalshi({g:[],t:{},h1:{0.5:[76,74]}}).h05==='76¢'&&C.LADO.h05==='+2.5'&&g1.p45.join()==='1,0'&&U.nota({lado:'H',l:0.5},g1)===1&&U.nota({lado:'H',l:1.5},g1)===0&&U.nota({lado:'H',l:0.5},Object.assign({},g1,{p45:null}))==='x');}

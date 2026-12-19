@@ -188,14 +188,28 @@ function enKalshi(g,j){
  return m?{s:m[0],m:m[1]}:null; }
 const kalshiTxt=(g,j)=>{ const k=enKalshi(g,j); return k?`<p class="rzK">En Kalshi compra el <b>${k.s}</b> de «${esc(k.m)}».</p>`:''; };
 /* la tarjeta con la respuesta. i = {rz, dep, ts, once}; sin i, la de espera */
+/* LOS 3 PICKS (19-dic-2026, pedido por Osvaldo al quedarse con una sola app: «en el veredicto salga el pick de valor, el pick probable y el ganador, moderadamente»).
+   Tres líneas arriba de la tarjeta, sin cuentas nuevas:
+   · Ganador: el lado con más % (sin el empate; en fútbol, si no llega a 50%, dice cuánto sale el empate).
+   · La más segura: la que escoge la regla (decide). Si no hay, lo dice.
+   · De valor: la de más valor con precio de Kalshi, 40% o más y valor de 1.05 a 1.15 (lo mismo que «Con ventaja en el precio» de la mejor de todas;
+     de 40% para arriba el % cumple, medido; más de 1.15 suele ser una noticia). Paga más, no acierta más: se dice. */
+function tresPicks(js,r,g){
+ const P=j=>Math.round(100*j.p)+'%'+(j.c>0&&j.c<100?', '+Math.round(j.c)+'¢':''), gan=js.filter(j=>j.id==='L'||j.id==='V').sort((a,b)=>b.p-a.p)[0], em=js.find(j=>j.id==='E'), seg=r.va||r.casi;
+ const val=js.filter(j=>j.kal&&juega(j.p)&&j.c>0&&j.c<100).map(j=>({j,v:valorDe(j)})).filter(z=>z.v>=1.05&&z.v<=1.15).sort((a,b)=>b.v-a.v)[0];
+ const li=[gan?`🏆 <b>Ganador:</b> ${gan.n}, ${P(gan)}${g&&g.dep==='fut'&&gan.p<0.5&&em?` (el empate sale ${Math.round(100*em.p)}%)`:''}.`:null,
+  `🎯 <b>La más segura:</b> ${seg?`${seg.n}, ${P(seg)}${r.casi?', espera el precio':''}.`:'ninguna se sostiene (abajo el porqué).'}`,
+  `💰 <b>De valor:</b> ${val?`${val.j.n}, ${P(val.j)}, paga ${(Math.floor(val.v*100+1e-9)/100).toFixed(2)}.${val.j.p<0.5?' Falla más de la mitad: juega poco.':' Paga más, no acierta más.'}`:'ninguna ahora: todo está a su precio.'}`].filter(Boolean);
+ return '<ul class="nu tres">'+li.map(t=>'<li>'+t+'</li>').join('')+'</ul>';
+}
 function tarjeta(i,js,g){
  if(!i) return '<div class="rz"><h3>Pensando la jugada…</h3><p>Leyendo cómo llegan, quién falta y los precios.</p></div>';
  const r=decide(js,i.rz), j=r.va||r.casi, mas=s=>s.charAt(0).toUpperCase()+s.slice(1), li=l=>'<ul>'+l.slice(0,5).map(x=>'<li>'+esc(mas(x.t))+'.</li>').join('')+'</ul>';
  const otras=r.otras.filter(x=>x.p>=0.2).slice(0,7), ot=otras.length?`<details><summary>Por qué no las otras</summary><ul>${otras.map(x=>`<li><b>${x.n}</b>, ${Math.round(x.c)}¢: ${esc(x.no||(j&&x.a===j.a?'se apoya en lo mismo y sale menos':'tiene menos razones'))}.</li>`).join('')}</ul></details>`:'';
- if(!j) return `<div class="rz nv"><h3>No: aquí no hay una jugada que se sostenga</h3>${i.rz.length?'<p><b>Lo que encontré:</b></p>'+li(i.rz)+'<p>No alcanza para apoyar una jugada que salga 55% o más a buen precio.</p>':'<p>No encontré nada a favor de ninguno fuera de la cuota. «Es el favorito» no es una razón.</p>'}${ot}</div>`;
+ if(!j) return `<div class="rz nv"><h3>No: aquí no hay una jugada que se sostenga</h3>${tresPicks(js,r,g||{})}${i.rz.length?'<p><b>Lo que encontré:</b></p>'+li(i.rz)+'<p>No alcanza para apoyar una jugada que salga 55% o más a buen precio.</p>':'<p>No encontré nada a favor de ninguno fuera de la cuota. «Es el favorito» no es una razón.</p>'}${ot}</div>`;
  const nu=i.eq?numerosDe(j,i):null, quien=j.kal?'Kalshi la vende':'la casa la da', ya=Math.round(j.c), es=r.casi?'Cuesta '+ya+'¢ y el tope es '+j.tope+'¢. Si baja a '+j.tope+'¢ o menos, es Sí.':avisoDe(i,j);
- const pr=r.casi?'Está cara por '+Math.max(1,ya-j.tope)+'¢':j.d<=0?'Buen precio':'Precio decente: '+Math.max(1,Math.round(j.d))+'¢ más que su %';
- return `<div class="rz ${es?'es':'si'}"><h3>${r.casi?'Espera el precio':es?'Espera':'Sí'}: ${j.n}</h3>${es?`<p>${esc(es)}</p>`:''}<p><b>Por qué:</b></p>${li(j.f)}${numerosHtml(nu)}<p><b>En contra:</b>${j.k.length?'</p>'+li(j.k):enContraNu(nu)?' ninguna razón fuerte, pero mira lo que tiene ⚠️ en los números.</p>':' no encontré nada.</p>'}<p><b>Se pierde si</b> ${j.pierde}.${nu&&nu.pierde?' '+esc(nu.pierde):''}</p>${kalshiTxt(g,j)}<p><b>${pr}.</b> Sale ${pc(j.p,0)} y ${quien} a ${ya}¢. No pagues más de ${j.tope}¢. De cada 10 así, acierta cerca de ${Math.round(10*j.p)}.</p>${ot}</div>`;
+ const pr=r.casi?'Está cara por '+Math.max(1,ya-j.tope)+'¢':j.d<0.5?'Buen precio':'Precio decente: '+Math.max(1,Math.round(j.d))+'¢ más que su %';
+ return `<div class="rz ${es?'es':'si'}"><h3>${r.casi?'Espera el precio':es?'Espera':'Sí'}: ${j.n}</h3>${tresPicks(js,r,g||{})}${es?`<p>${esc(es)}</p>`:''}<p><b>Por qué la más segura:</b></p>${li(j.f)}${numerosHtml(nu)}<p><b>En contra:</b>${j.k.length?'</p>'+li(j.k):enContraNu(nu)?' ninguna razón fuerte, pero mira lo que tiene ⚠️ en los números.</p>':' no encontré nada.</p>'}<p><b>Se pierde si</b> ${j.pierde}.${nu&&nu.pierde?' '+esc(nu.pierde):''}</p>${kalshiTxt(g,j)}<p><b>${pr}.</b> Sale ${pc(j.p,0)} y ${quien} a ${ya}¢. No pagues más de ${j.tope}¢. De cada 10 así, acierta cerca de ${Math.round(10*j.p)}.</p>${ot}</div>`;
 }
 /* dos lados (ganador, total, hándicap): [{n, a: [nombre, cuota, paga], b: [...]}] en decimal y lo que paga como texto */
 function dosLados(q,k,g){
@@ -382,7 +396,7 @@ function tarjetaMejor(x,horas){
  const m=r.mejor, j=m.j, espera=clave(j)?mas1(clave(j).t)+': confirma quién arranca.':m.g.dep==='fut'&&!m.once?'Falta la alineación: confírmala 1 hora antes.':(m.g.dep==='nba'||m.g.dep==='nhl')&&m.g.ts-Date.now()>54e5?'Puede salir una baja: confírmala 1 hora antes.':'', otra=(t,z)=>z.g.key===m.g.key&&z.j.n===j.n?'':`<p><b>${t}:</b> ${z.j.n}, ${quienes(z.g)}. Sale ${Math.round(100*z.j.p)}% y cuesta ${Math.round(z.j.c)}¢.</p>`;
  return `<div class="rz ${espera?'es':'si'}" data-mejor="${esc(m.g.key)}"><h3>La mejor: ${j.n}</h3><p>${quienes(m.g)}, ${cuando(m.g.ts)}</p>${espera?`<p>${espera}</p>`:''}<p>Sale <b>${Math.round(100*j.p)}%</b> y ${j.kal?'Kalshi la vende':'la casa la da'} a <b>${Math.round(j.c)}¢</b>. No pagues más de ${j.tope}¢. Valor ${vt(m)}${m.v<1?', precio normal sin ventaja':''}.</p>${kalshiTxt(m.g,j)}<p><b>Por qué:</b></p><ul>${j.f.slice(0,4).map(z=>'<li>'+esc(z.t.charAt(0).toUpperCase()+z.t.slice(1))+'.</li>').join('')}</ul>${j.k.length?`<p><b>En contra:</b></p><ul>${j.k.slice(0,3).map(z=>'<li>'+esc(z.t.charAt(0).toUpperCase()+z.t.slice(1))+'.</li>').join('')}</ul>`:''}<p><b>Se pierde si</b> ${j.pierde}.</p>${r.facil===r.precio?otra('La más fácil de acertar y la mejor pagada',r.facil):otra('La más fácil de acertar',r.facil)+otra('La mejor pagada',r.precio)}${ve}${r.todas.length>1?`<details><summary>Las ${r.todas.length} que se sostienen</summary><ul>${r.todas.slice(0,15).map(z=>`<li><b>${z.j.n}</b>, ${quienes(z.g)}, ${cuando(z.g.ts)}: ${Math.round(100*z.j.p)}% a ${Math.round(z.j.c)}¢.</li>`).join('')}</ul></details>`:''}${pie}</div>`;
 }
-const API={enKalshi,tirosDe,eqDe,numerosDe,numerosHtml,enContraNu,dec,show,maxCent,juega,mat,add,goals,PL,TODAS,partido,prob,LIGAS,COPAS,DIAS,DEPN,url,cuotas,serie,pagosKalshi,medioKalshi,plantel,dosLados,noticias,ultimos,gente,faltan,faltaTxt,estado,razones,ausentes,decide,tope,LADO,candDos,candFut,tarjeta,buscarJuego,jugadaDe,cuotaDe,candLineas,lamUS,esHembra,hembraDe,valorDe,escoger,entra,mejorDeTodas,tarjetaMejor,avisoDe,clave,bajasNba,idsPlantilla,juegoCompleto,noticiasDe,kalshi,pedir,callado,enFila,esc};
+const API={tresPicks,enKalshi,tirosDe,eqDe,numerosDe,numerosHtml,enContraNu,dec,show,maxCent,juega,mat,add,goals,PL,TODAS,partido,prob,LIGAS,COPAS,DIAS,DEPN,url,cuotas,serie,pagosKalshi,medioKalshi,plantel,dosLados,noticias,ultimos,gente,faltan,faltaTxt,estado,razones,ausentes,decide,tope,LADO,candDos,candFut,tarjeta,buscarJuego,jugadaDe,cuotaDe,candLineas,lamUS,esHembra,hembraDe,valorDe,escoger,entra,mejorDeTodas,tarjetaMejor,avisoDe,clave,bajasNba,idsPlantilla,juegoCompleto,noticiasDe,kalshi,pedir,callado,enFila,esc};
 root.OVACalculadora=API; if(nodo) module.exports=API;
 if(!root.document||!root.document.getElementById('slip')) return;
 

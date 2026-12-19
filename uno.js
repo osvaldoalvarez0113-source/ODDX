@@ -28,7 +28,7 @@ function respuesta(j,i,casi,a){
  const cl=C.clave(j); if(cl) return {k:'es',t:'Confirma quién arranca',s:mas(cl.t)+'. Esa baja no está medida: entra solo si ya sabes quién juega y el precio sigue en '+j.tope+'¢ o menos.'};
  const va=i.ts-HORA; if(i.dep==='fut'&&!i.once) return va>a?{k:'es',t:'Espera hasta '+hasta(va,a),s:'Es la jugada de ahora. A esa hora sale la alineación: confírmala antes de entrar.'}:{k:'es',t:'Espera la alineación',s:'Debe salir en cualquier momento. Confírmala antes de entrar.'};
  if((i.dep==='nba'||i.dep==='nhl')&&i.ts-a>54e5) return {k:'es',t:'Espera hasta '+hasta(va,a),s:'Es la jugada de ahora. Todavía puede salir una baja: confírmala antes de entrar.'};
- return {k:'si',t:'Sí, esta es la jugada',s:j.d<=0?'Está a buen precio.':'El precio es decente: '+Math.max(1,Math.round(j.d))+'¢ más que su %.'};
+ return {k:'si',t:'Sí, esta es la jugada',s:j.d<0.5?'Está a buen precio.':'El precio es decente: '+Math.max(1,Math.round(j.d))+'¢ más que su %.'};
 }
 /* lado de la jugada como lo entiende T.calificar. id de calculadora.js → [lado, línea] */
 const LADOS={L:['L'],V:['V'],E:['E'],LX:['LE'],XV:['VE'],o15:['M',1.5],o25:['M',2.5],o35:['M',3.5],u15:['N',1.5],u25:['N',2.5],u35:['N',3.5],bt:['A'],nbt:['NA'],h05:['H',0.5],h15:['H',1.5],Lg1:['GL',0.5],Lg2:['GL',1.5],Vg1:['GV',0.5],Vg2:['GV',1.5]};

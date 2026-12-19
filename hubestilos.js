@@ -32,7 +32,8 @@ var ESTILOS=[
  {id:'retro',n:'Retro 70',d:'Revista de los 70, con boletos',sw:'radial-gradient(circle at 82% 30%,#f5f1e6 0 15%,transparent 16%),linear-gradient(#E8662A,#E8662A) 14% 28%/56% 24% no-repeat,linear-gradient(#2F7F79,#2F7F79) 14% 74%/50% 14% no-repeat,repeating-conic-gradient(from 0deg at 50% 60%,#E9A93A 0deg 8deg,#F2E1BF 8deg 16deg)'}
 ];
 /* 9-nov-2026: tarjeta «Lo mejor de hoy» (todas.html) arriba de los deportes; solo en Oro negro (hub.html) y Paneles */
-var TOP={k:'top',href:'todas.html',n:'Lo mejor',d:'Las 6 apps juntas: más probables y combinada',e:'🎯'};
+/* 19-dic-2026: Osvaldo se queda con una sola app; «Lo mejor de hoy» abre lo que era OVA Uno (uno.html: la jugada del día, juegos, en vivo y Mis picks). todas.html queda en el repo sin enlazar */
+var TOP={k:'top',href:'uno.html',n:'Lo mejor',d:'La jugada del día en todos los deportes',e:'🎯'};
 var BY={};ESTILOS.forEach(function(e){BY[e.id]=e;});
 /* 8-nov-2026: Osvaldo eligió quedarse solo con Oro negro y Paneles. Los demás ya no se ofrecen; quien tenía uno guardado vuelve a Oro negro. */
 /* 12-nov-2026: se suma Cartas (holográficas, con el logo OVA dibujado), elegida por Osvaldo para el inicio. */
@@ -761,7 +762,7 @@ function htmlLujo(){
   o+='<div class="lj-top rv-e" style="--i:0"><span>'+F.dia+' '+F.n+' de '+F.mes+'</span><span>Edición '+F.num+'</span></div>';
   o+='<div class="lj-mw"><div class="hl-brand">OVA</div><div class="lj-ball">'+ctBall(k)+'</div></div>';
   o+='<div class="lj-cl rv-e" style="--i:2"><div><b>El arte de acertar</b><span>Seis deportes,<br>un modelo</span></div><div>'+(t?'<b>'+rvEsc(rvCorto(t.f,t.app))+', '+t.p+'%</b><span>'+APPN[t.app]+' · lo más claro<br>de hoy</span>':'<b>Hoy, en portada</b><span>Abre una app<br>y sale aquí</span>')+'</div></div>';
-  o+='<a class="lj-h rv-e" style="--i:3" href="'+TOP.href+'">Lo mejor de hoy</a><div class="lj-hs rv-e" style="--i:4">Los más probables · la combinada →</div>';
+  o+='<a class="lj-h rv-e" style="--i:3" href="'+TOP.href+'">Lo mejor de hoy</a><div class="lj-hs rv-e" style="--i:4">La jugada del día · todos los deportes →</div>';
   o+='<div class="lj-i rv-e" style="--i:5"><h5>EN ESTE NÚMERO</h5>'+DEP.map(function(d){ return '<a href="'+d.href+'"><span>'+d.n+'</span><i></i>'+livHtml(d.k)+'</a>'; }).join('')+'</div></div>';
   o+='<div class="spl"><div class="sw"><b>OVA</b><span>Edición de '+F.mes+'</span></div><i></i></div>';
   return o;
@@ -770,7 +771,7 @@ function htmlRetro(){
   var T=rvTops(), F=rvFecha(), t=T[0], k=t?t.app:'mlb', o='<div class="rt-sun"></div><div class="rt-dots"></div><div class="rt-ball">'+ctBall(k)+'</div><div class="rv-sc">';
   o+='<div class="rt-top rv-e" style="--i:0"><b>Nº '+F.num+'</b><span>'+(F.dia+' '+F.n+' · '+F.mes.slice(0,3)+' · '+F.a).toUpperCase()+'</span><b>35¢</b></div>';
   o+='<div class="hl-brand">OVA<small>REVISTA DEPORTIVA</small></div>';
-  o+='<a class="rt-h rv-e" style="--i:2" href="'+TOP.href+'">¡Lo mejor de hoy!<span>'+(t?rvEsc(rvCorto(t.f,t.app)+' '+t.p+'% ('+APPN[t.app]+')')+' y más →':'Los más probables y la combinada →')+'</span></a>';
+  o+='<a class="rt-h rv-e" style="--i:2" href="'+TOP.href+'">¡Lo mejor de hoy!<span>'+(t?rvEsc(rvCorto(t.f,t.app)+' '+t.p+'% ('+APPN[t.app]+')')+' y más →':'La jugada del día, todos los deportes →')+'</span></a>';
   o+='<div class="rt-g">'+DEP.map(function(d,i){ return '<a class="rt-t rv-e" style="--i:'+(3+i)+'" href="'+d.href+'">'+ctBall(d.k)+'<span><b>'+d.n+'</b>'+livHtml(d.k)+'</span></a>'; }).join('')+'</div></div>';
   o+='<div class="spl"><div class="ht"></div><div class="cm"><b class="c1">OVA</b><b class="c2">OVA</b><b class="c3">OVA</b></div><div class="tx">REVISTA DEPORTIVA</div></div>';
   return o;
