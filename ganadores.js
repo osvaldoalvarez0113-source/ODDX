@@ -364,12 +364,14 @@ function arrancarRes(){
 var CSS_LP='.gnLp{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;margin-left:auto;min-width:0}.gnLp b{font-size:17px;font-weight:900;color:var(--txt,#fff)}'+
  '.gnLp small{font-size:10.5px;color:var(--mut,#9aa);max-width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gnLp.mo b{color:var(--mut,#9aa)}.gnLp+.hora{margin-left:8px}';
 var lpTimer=null;
+/* el texto de la fila con espacio entre cada pedazo (textContent pegaba «BruinsNew Jersey») */
+function textoDe(el){ var w=doc.createTreeWalker(el,4,null), o=[], n; while((n=w.nextNode())) o.push(n.nodeValue); return o.join(' '); }
 function corto(n){ var w=String(n||'').split(' '); return w.length>2&&APP!=='fut'?w[w.length-1]:n; }
 function ponerPct(){
  lpTimer=null; var app=appActual(), items=json(KEY), ahora=Date.now(), gs=doc.querySelectorAll('.game');
  [].forEach.call(gs,function(g){
   var h=g.querySelector('.head'); if(!h||h.querySelector('.gnLp')) return;
-  var x=deLaLista(items,app,ahora,h.textContent); if(!x) return;
+  var x=deLaLista(items,app,ahora,textoDe(h)); if(!x) return;
   var c=mk('div','gnLp'+(x.conMercado?'':' mo')); c.appendChild(mk('b','',Math.round(x.p*100)+'%')); c.appendChild(mk('small','',corto(x.fav)+(x.conMercado?'':' · modelo')));
   c.title=x.fav+' gana: '+Math.round(x.p*100)+'%'+(x.conMercado?' (mercado)':' (solo tu modelo)');
   var ref=h.querySelector('.hora')||h.querySelector('.chev'); if(ref) h.insertBefore(c,ref); else h.appendChild(c);
