@@ -266,7 +266,7 @@ function vistaHoy(){
 /* ---------- Más: otros días, las apps de cada deporte, el récord y cómo se usa ---------- */
 const APPS=[['futbol.html','Fútbol'],['nba.html','NBA'],['nhl.html','NHL'],['nfl.html','NFL'],['index.html','MLB'],['tenis.html','Tenis']];
 function vistaMas(){
- const ini=leer('uno_inicio_v1',{}).h?'hub':'hoy';
+ const ini=leer('uno_inicio_v1',{}).hoy===1?'hoy':'hub';
  return `<h1 class="ti">Más</h1><section class="sec"><div class="me"><button type="button" data-a="vista" data-v="juegos"><b>Otros días</b><span>Los juegos de los próximos 5 días, por deporte y liga</span></button><a href="herramientas.html"><b>Herramientas</b><span>La liga de modelos, el escáner y lo medido</span></a></div></section>
 <section class="sec"><h2>Las apps de cada deporte</h2><p>Todo el análisis a fondo: tu Modelo OVA, Jugadores, primer tiempo, periodos, posiciones y la liga.</p><div class="ap">${APPS.map(a=>`<a href="${a[0]}">${a[1]}</a>`).join('')}</div></section>
 <section class="sec"><h2>Al abrir OVA</h2><div class="chs" role="group" aria-label="Al abrir OVA"><button type="button" class="${ini==='hoy'?'on':''}" aria-pressed="${ini==='hoy'}" data-a="inicio" data-n="hoy">Empieza en Hoy</button><button type="button" class="${ini==='hub'?'on':''}" aria-pressed="${ini==='hub'}" data-a="inicio" data-n="hub">El inicio de antes</button></div><p><a href="hub.html?apps=1">Ver el inicio de antes ahora</a></p></section>
@@ -440,7 +440,7 @@ const A={
  borra:b=>{ if(!b.dataset.s){ b.dataset.s=1; b.textContent='¿Seguro?'; setTimeout(()=>{ if(b.isConnected){ delete b.dataset.s; b.textContent='Borrar'; } },3000); return; } S.picks=S.picks.filter(p=>!(p.id===b.dataset.k&&p.anot===+b.dataset.n)); delete S.comb[b.dataset.k]; poner('uno_picks_v1',S.picks); aviso('Borrada'); pinta(); },
  copia:()=>{ const t=JSON.stringify({uno:1,picks:S.picks}); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>aviso('Copiado. Pégalo en Notas.'),()=>aviso('El teléfono no dejó copiar')); },
  resp:()=>{ S.resp=!S.resp; pinta(); }, trae:()=>{ const l=juntar(S.picks,$('txR').value); if(!l) return aviso('Ese texto no es un respaldo de OVA Uno'); const n=l.length-S.picks.length; S.picks=l; S.resp=false; poner('uno_picks_v1',l); aviso(n?'Entraron '+n:'Ya los tenías todos'); pinta(); calificarTodo(); },
- fdep:b=>{ S.fdep=b.dataset.n; pinta(); }, inicio:b=>{ poner('uno_inicio_v1',{h:b.dataset.n==='hub'?1:0}); aviso(b.dataset.n==='hub'?'OVA abrirá con el inicio de antes':'OVA abrirá en Hoy'); pinta(); },
+ fdep:b=>{ S.fdep=b.dataset.n; pinta(); }, inicio:b=>{ poner('uno_inicio_v1',{hoy:b.dataset.n==='hoy'?1:0}); aviso(b.dataset.n==='hub'?'OVA abrirá con el inicio de antes':'OVA abrirá en Hoy'); pinta(); },
  guia:()=>{ S.guia=true; ver('hoy'); }, entendido:()=>{ S.guia=false; poner('uno_guia_v1',{vista:1}); pinta(); scrollTo(0,0); }
 };
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(b&&A[b.dataset.a]) A[b.dataset.a](b); });
