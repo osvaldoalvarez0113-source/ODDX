@@ -9,6 +9,7 @@
 var doc=root.document, html=doc&&doc.documentElement;
 var KEY='ova_interior';
 var UIS=[
+ {id:'noche',n:'Noche',d:'Negro liso como la pantalla Hoy: letra Archivo, líneas finas, dorado y azul. Sin brillos ni colores de fondo',sw:'linear-gradient(135deg,#0A0908 0 62%,#F0CE6B 62% 70%,#6B6250 70% 78%,#7FB7FF 78%)'},
  {id:'clasico',n:'Oro negro',d:'Negro con dorado, sobrio y elegante',sw:'linear-gradient(135deg,#0A0908,#3b2d10 60%,#C9A24A)'},
  {id:'cristal',n:'Cristal',d:'Vidrio sobre aurora que se mueve',sw:'radial-gradient(circle at 22% 28%,#35d6c4aa,transparent 50%),radial-gradient(circle at 80% 30%,#ff5fa8aa,transparent 48%),radial-gradient(circle at 70% 80%,#ffb347aa,transparent 50%),linear-gradient(165deg,#1b1147,#3a1a5e 48%,#5e2742)'},
  {id:'broadcast',n:'Broadcast',d:'Gráficos de TV deportiva',sw:'linear-gradient(115deg,#0a0f1d 0 60%,#FBBF24 60% 64%,#0a0f1d 64%)'},
@@ -32,8 +33,9 @@ var UIS=[
 var BY={};UIS.forEach(function(u){BY[u.id]=u;});
 /* 8-nov-2026: Osvaldo eligió quedarse con cuatro: Oro negro (Clásico con el tema Oro negro), Cristal, Paneles y Bento.
    Los demás ya no se ofrecen; quien tenía uno guardado pasa a Paneles. Oro negro y Cristal ponen su tema de color solos. */
-var VIS=['clasico','cristal','paneles','bento'];
-var TEMA={clasico:'oro',cristal:'cristal'};
+/* 20-dic-2026: Osvaldo pidió adentro el mismo look oscuro de la pantalla Hoy (uno.html) → diseño «Noche», el primero de la lista y el suyo por defecto una vez (ova_ui_noche1). */
+var VIS=['noche','clasico','cristal','paneles','bento'];
+var TEMA={noche:'oro',clasico:'oro',cristal:'cristal'};
 
 var CSS=`
 .uiSec .uiSeg{display:none}
@@ -45,6 +47,30 @@ var CSS=`
 @keyframes uiShine{0%,70%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(320%) skewX(-18deg)}}
 @keyframes uiFade{from{opacity:0;transform:translateY(8px)}}
 html[data-ui] .navbar svg.ic2,html[data-ui] .tabbar svg.ic2{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* =========================================================== NOCHE (20-dic-2026) =========================================================== El look de la pantalla Hoy (uno.html) para adentro de las apps: negro liso #0A0908, Archivo, líneas finas, dorado #F0CE6B, azul #7FB7FF. Solo colores, letra, bordes y sombras: no cambia la forma de nada. Los colores pisan los del tema (por eso !important). */
+html[data-ui="noche"]:root{color-scheme:dark;--bg:#0A0908!important;--bg1:#15130F!important;--bg2:#15130F!important;--bg3:#1F1B14!important;--line:#211D16!important;--line2:#2A251B!important;--txt:#F7F2E7!important;--mut:#B8AD95!important;--mut2:#857B66!important;--acc:#F0CE6B!important;--acc2:#F0CE6B!important;--accTx:#14110A!important;--hot:#F0CE6B!important;--hotTx:#14110A!important;--good:#3DD68C!important;--bad:#FF6B5E!important;--info:#F0CE6B!important;--pvV:#7FB7FF;--body:Archivo,"Helvetica Neue",-apple-system,system-ui,sans-serif!important;--cond:Archivo,"Helvetica Neue",-apple-system,system-ui,sans-serif!important;--mono:Archivo,system-ui,sans-serif!important;--x-fixed:none!important;--x-herobg:var(--bg1)!important;--x-shadow:none!important;--x-glow:transparent!important;--x-headglow:transparent!important;--x-lead:#F0CE6B!important;--x-leadglow:transparent!important;--x-topbg:#0A0908!important;--x-navbg:rgba(10,9,8,.97)!important;--x-fhead:#0A0908!important;--x-blur:none!important;--x-cabbg:#15130F!important;--x-stbg:#15130F!important;--x-onhead:#F0CE6B!important;--x-tabtx:#14110A!important}
+html[data-ui="noche"] body{background:#0A0908!important;background-image:none!important;font-family:var(--body)!important;color:var(--txt)}
+html[data-ui="noche"] body::before{display:none!important}
+html[data-ui="noche"] header,html[data-ui="noche"] .topbar{background:#0A0908!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-ui="noche"] header h1,html[data-ui="noche"] .topbar .brand{font-family:Archivo,"Helvetica Neue",sans-serif!important;font-weight:800!important;letter-spacing:.12em!important;color:#F0CE6B!important;-webkit-text-fill-color:#F0CE6B!important;background:none!important;text-shadow:none!important;filter:none!important}
+html[data-ui="noche"] .game{background:#15130F!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-ui="noche"] .game.open{border-color:var(--line2)!important}
+html[data-ui="noche"] .game.open .body::before,html[data-ui="noche"] .game.open .head{box-shadow:none!important}
+html[data-ui="noche"] .ovaHero{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-ui="noche"] .ovaHero .pc{color:var(--txt)!important;text-shadow:none!important;font-weight:600!important;background:none!important;-webkit-text-fill-color:var(--txt)!important}
+html[data-ui="noche"] h3{border-bottom:1px solid var(--line)!important;font-family:var(--body)!important;letter-spacing:.04em}
+html[data-ui="noche"] .tabs{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important}
+html[data-ui="noche"] .tabs .tb{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--mut)!important}
+html[data-ui="noche"] .tabs .tb.on{color:#F0CE6B!important;box-shadow:inset 0 -2px 0 #F0CE6B!important;background:none!important}
+html[data-ui="noche"] .navbar,html[data-ui="noche"] .tabbar{background:rgba(10,9,8,.97)!important;border-top:1px solid var(--line)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-ui="noche"] .navbar button.on,html[data-ui="noche"] .tabbar .tbar-btn.on{color:#F0CE6B!important;background:none!important;box-shadow:none!important}
+html[data-ui="noche"] .navbar button.on svg,html[data-ui="noche"] .tabbar .tbar-btn.on svg{filter:none!important}
+html[data-ui="noche"] .diaBtn{background:none!important;border:1px solid var(--line2)!important;color:var(--mut)!important}
+html[data-ui="noche"] .diaBtn.on{background:#F0CE6B!important;border-color:#F0CE6B!important;color:#14110A!important}
+html[data-ui="noche"] .btnAncho:not(.sec){background:#F0CE6B!important;color:#14110A!important}
+html[data-ui="noche"] .bar .h,html[data-ui="noche"] .bar .lead{background:#F0CE6B!important;box-shadow:none!important}
+html[data-ui="noche"] .rv,html[data-ui="noche"] .fcard,html[data-ui="noche"] .v4Caja,html[data-ui="noche"] details.comoLee,html[data-ui="noche"] .rz{box-shadow:none!important}
 
 /* =========================================================== CRISTAL =========================================================== */
 html[data-ui="cristal"] body{background-attachment:fixed;background-image:radial-gradient(120% 55% at 10% -8%,rgba(80,120,255,.2),transparent 55%),radial-gradient(90% 45% at 100% 18%,rgba(170,90,255,.15),transparent 55%),radial-gradient(80% 40% at 50% 110%,rgba(34,211,238,.1),transparent 60%)}
@@ -658,7 +684,8 @@ function colorear(){
 
 /* ===================================================================== selector */
 var ST={id:'clasico'};
-function leer(){ try{ if(!root.localStorage.getItem('ova_ui_r6')){ root.localStorage.setItem('ova_ui_r6','1'); root.localStorage.setItem(KEY,'clasico'); } var v=root.localStorage.getItem(KEY); if(VIS.indexOf(v)>=0) return v; if(v&&BY[v]){ root.localStorage.setItem(KEY,'paneles'); return 'paneles'; } return 'clasico'; }catch(e){ return 'clasico'; } }
+function leer(){ try{ if(!root.localStorage.getItem('ova_ui_noche1')){ root.localStorage.setItem('ova_ui_noche1','1'); root.localStorage.setItem('ova_ui_r6','1'); root.localStorage.setItem(KEY,'noche'); root.localStorage.setItem('ova_skin','oro'); }
+ if(!root.localStorage.getItem('ova_ui_r6')){ root.localStorage.setItem('ova_ui_r6','1'); root.localStorage.setItem(KEY,'clasico'); } var v=root.localStorage.getItem(KEY); if(VIS.indexOf(v)>=0) return v; if(v&&BY[v]){ root.localStorage.setItem(KEY,'paneles'); return 'paneles'; } return 'clasico'; }catch(e){ return 'clasico'; } }
 function inyectar(){
   if(doc.getElementById('uiInteriorCss')) return;
   var s=doc.createElement('style'); s.id='uiInteriorCss'; s.textContent=CSS; (doc.head||html).appendChild(s);
@@ -667,6 +694,7 @@ function aplicar(id,opts){
   opts=opts||{}; if(!BY[id]) id='clasico'; ST.id=id; inyectar();
   if(opts.guardar!==false){ try{ root.localStorage.setItem(KEY,id); }catch(e){} }
   if(id==='clasico') html.removeAttribute('data-ui'); else html.setAttribute('data-ui',id);
+  if(id==='noche'&&!doc.getElementById('uiArchivo')){ try{ var lk=doc.createElement('link'); lk.id='uiArchivo'; lk.rel='stylesheet'; lk.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,300..800&display=swap'; (doc.head||html).appendChild(lk); }catch(e){} }
   if(!opts.inicial){ iconos(); colorear(); marcar(); ponerTema(id); }
   /* cambiar de diseño cambia si la cabecera del juego es pegajosa: se vuelve a medir para que las pestañas no queden flotando */
   try{ root.requestAnimationFrame(function(){ if(typeof root.medirHead==='function') [].forEach.call(doc.querySelectorAll('.game.open'),root.medirHead); }); }catch(e){}

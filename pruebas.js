@@ -430,7 +430,7 @@ sec('Hub: avisos de las tarjetas y portada con el robot de la liga');
 sec('Diseño interior de las apps (Clásico · Cristal · Broadcast · Pro · Boleto · Prensa · Radar)');
 {
  const UI=require(path.join(__dirname,'interior.js'));
-ok('19 diseños: los 8 de siempre, los 5 de la segunda tanda (historias, duelo, bento, agenda, radar de valor), los 5 de la tercera (cromos, campo, telemetría, marcador, recibo) y Paneles',JSON.stringify(UI.UIS.map(u=>u.id))===JSON.stringify(['clasico', 'cristal', 'broadcast', 'pro', 'boleto', 'boletonoche', 'prensa', 'radar', 'historias', 'duelo', 'bento', 'agenda', 'radarvalor', 'cromos', 'campo', 'telemetria', 'marcador', 'recibo', 'paneles']));
+ok('20 diseños: Noche (20-dic-2026, el look de Hoy), los 8 de siempre, los 5 de la segunda tanda (historias, duelo, bento, agenda, radar de valor), los 5 de la tercera (cromos, campo, telemetría, marcador, recibo) y Paneles',JSON.stringify(UI.UIS.map(u=>u.id))===JSON.stringify(['noche','clasico', 'cristal', 'broadcast', 'pro', 'boleto', 'boletonoche', 'prensa', 'radar', 'historias', 'duelo', 'bento', 'agenda', 'radarvalor', 'cromos', 'campo', 'telemetria', 'marcador', 'recibo', 'paneles']));
  ok('Boleto: los dos diseños definen sus colores y comparten la forma',/html\[data-ui="boleto"\]\{--bzBg1/.test(UI.css)&&/html\[data-ui="boletonoche"\]\{--bzBg1/.test(UI.css)&&/html\[data-ui\^="boleto"\] \.bzSello/.test(UI.css));
  ok('Boleto: el ticket tiene muescas (máscara) y en la barra de abajo solo la pestaña activa lleva nombre',/\.game\.bzOn \.head\{-webkit-mask:radial-gradient/.test(UI.css)&&/\.tbar-btn:not\(\.on\) \.lb\{position:absolute/.test(UI.css));
  ok('Boleto: los botones que la app oculta con display:none siguen ocultos',!/\.tabbar \.tbar-btn\{[^}]*display:flex!important/.test(UI.css));
@@ -615,7 +615,7 @@ sec('Ajustes organizado (ajustes.js + pestañas de Apariencia)');
  ok('ajustes.js mueve los bloques que ya existen, no los recrea (ningún innerHTML con texto de la app)',/appendChild\(b\)/.test(rd('ajustes.js'))&&!/\.manual.*innerHTML/.test(rd('ajustes.js')));
  ok('index.html carga ajustes.js después de diseno.js y el service worker lo guarda',rd('index.html').indexOf('ajustes.js')>rd('index.html').indexOf('diseno.js')&&/'ajustes\.js'/.test(rd('sw.js')));
  ok('los botones del menú no son <button> (los diseños con !important no los pueden pintar de amarillo)',/mk\('div','ajRow'\)/.test(rd('ajustes.js')));
- ok('Apariencia: solo los 4 diseños que eligió Osvaldo (Oro negro, Cristal, Paneles, Bento); el tema de color va con el diseño',JSON.stringify(require(path.join(__dirname,'interior.js')).VIS)===JSON.stringify(['clasico','cristal','paneles','bento'])&&/\.uiSec \.uiSeg\{display:none\}/.test(ic)&&/var TEMA=\{clasico:'oro',cristal:'cristal'\}/.test(ic));
+ ok('Apariencia: los diseños que eligió Osvaldo (Noche desde el 20-dic-2026, Oro negro, Cristal, Paneles, Bento); el tema de color va con el diseño',JSON.stringify(require(path.join(__dirname,'interior.js')).VIS)===JSON.stringify(['noche','clasico','cristal','paneles','bento'])&&/\.uiSec \.uiSeg\{display:none\}/.test(ic)&&/var TEMA=\{noche:'oro',clasico:'oro',cristal:'cristal'\}/.test(ic));
  ok('Clásico se llama Oro negro y un diseño viejo guardado pasa a Paneles',/\{id:'clasico',n:'Oro negro'/.test(ic)&&/root\.localStorage\.setItem\(KEY,'paneles'\); return 'paneles';/.test(ic));
  ok('Presentación del inicio: Oro negro, Paneles, Cartas y las revistas Deportiva, Lujo y Retro 70 (lo demás vuelve a Oro negro)',JSON.stringify(require(path.join(__dirname,'hubestilos.js')).VIS)===JSON.stringify(['oro','paneles','cartas','deportiva','lujo','retro'])&&/VIS\.indexOf\(v\)>=0\?v:'oro'/.test(rd('hubestilos.js')));
  ok('fútbol y NBA: Ajustes tiene la entrada Apariencia que abre la hoja 🎨',/dsApar/.test(dj)&&/#ovaSheet/.test(dj));
@@ -2950,6 +2950,7 @@ const RG=require(path.join(__dirname,'scripts/uno_registro.js')),PQ=(k,d,ts,p,c,
   ok('los números no entran en la regla: decide() no los lee',!/numerosDe|\.eq\b/.test(String(C.decide)));
  }
 }
+ok('diseño Noche: se pone una sola vez como el de Osvaldo (ova_ui_noche1) con el tema Oro negro, y trae la letra Archivo',/if\(!root\.localStorage\.getItem\('ova_ui_noche1'\)\)\{[^}]*setItem\(KEY,'noche'\); root\.localStorage\.setItem\('ova_skin','oro'\)/.test(rd('interior.js'))&&/family=Archivo/.test(rd('interior.js')));
 console.log('\n· Pantalla nueva del partido de fútbol (partido.js)');
 { const P=require(path.join(__dirname,'partido.js')), C=require(path.join(__dirname,'calculadora.js')), h=rd('futbol.html');
  ok('Mis picks califica solas las jugadas de la pantalla nueva: doble oportunidad, goles, ambos y goles por equipo; empate no apuesta devuelve; el 1er tiempo no se guarda',

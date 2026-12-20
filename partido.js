@@ -84,7 +84,7 @@
     '.body .tabs.pvTabs .tb{background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;color:var(--mut)!important;font-size:14px!important;font-weight:500!important;padding:11px 0!important;min-height:44px;animation:none!important}' +
     '.body .tabs.pvTabs .tb.on{color:var(--hot)!important;border-bottom-color:var(--hot)!important;font-weight:600!important;background:none!important}' +
     '.pvW{font-variant-numeric:tabular-nums;color:var(--txt)}' +
-    '.pvW .pvSec{margin:22px 0 0}.pvW .pvSec:first-child{margin-top:6px}' +
+    '.pvW .pvSec{margin:26px 0 0}.pvW .pvSec:first-child{margin-top:6px}' +
     '.pvW .pvEt{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:500}' +
     '.pvW .pvEt small{letter-spacing:0;text-transform:none;font-size:11px;color:var(--mut2)}' +
     '.pvW .pvNota{font-size:12px;color:var(--mut2);line-height:1.5;margin:8px 0 0}' +
@@ -96,14 +96,14 @@
     '.pvAro .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}' +
     '.pvAro .c b{font-size:34px;font-weight:300;line-height:1}.pvAro .c b small{font-size:14px;color:var(--mut)}.pvAro .c span{font-size:10px;color:var(--mut);margin-top:4px}' +
     '.pvJug .t{flex:1;min-width:0}.pvJug .k{font-size:11px;letter-spacing:.14em;color:var(--mut)}' +
-    '.pvJug h3{font-size:20px;font-weight:500;line-height:1.2;margin:4px 0 0;color:var(--txt);letter-spacing:0;text-transform:none}' +
+    '.pvJug h3{font-size:20px;font-weight:500;line-height:1.2;margin:4px 0 0;color:var(--txt);letter-spacing:0;text-transform:none;border:0!important;padding:0!important}' +
     '.pvJug .s{font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.4}' +
     '.pvEst{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;border:1px solid currentColor;border-radius:999px;padding:3px 10px;margin-top:8px}' +
     '.pvEst i{width:6px;height:6px;border-radius:50%;background:currentColor}.pvEst.si{color:var(--good)}.pvEst.es,.pvEst.casi{color:var(--hot)}.pvEst.no{color:var(--mut)}' +
     '.pvAviso{margin:14px 0 0;padding:10px 12px;border:1px solid var(--hot);border-radius:10px;font-size:12.5px;line-height:1.45;color:var(--hot)}' +
     '.pvTres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;text-align:center;margin-top:16px}' +
     '.pvTres>div{padding:0 4px;min-width:0}.pvTres>div+div{border-left:1px solid var(--line)}' +
-    '.pvTres small{display:block;font-size:10px;letter-spacing:.04em}.pvTres .g small{color:var(--hot)}.pvTres .s small{color:var(--good)}.pvTres .v small{color:var(--acc2,var(--acc))}' +
+    '.pvTres small{display:block;font-size:10px;letter-spacing:.04em}.pvTres .g small{color:var(--hot)}.pvTres .s small{color:var(--good)}.pvTres .v small{color:var(--pvV,var(--acc2,var(--acc)))}' +
     '.pvTres b{display:block;font-size:13.5px;font-weight:500;margin-top:3px;line-height:1.25;overflow-wrap:anywhere}.pvTres span{display:block;font-size:12px;color:var(--mut);margin-top:2px}.pvTres .nada b,.pvTres .nada span{color:var(--mut2)}' +
     /* opiniones */
     '.pvOp{position:relative;height:50px;margin-top:4px}.pvOp .ln{position:absolute;left:0;right:0;top:23px;height:2px;background:var(--line2);border-radius:1px}' +
@@ -141,13 +141,22 @@
     /* barras de la temporada */
     '.pvCm{margin-bottom:13px}.pvCm .r{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}.pvCm .r span{font-size:12px;color:var(--mut);text-align:center;padding:0 6px}.pvCm .r b{font-weight:400;color:var(--mut)}.pvCm .r b.w{font-weight:600;color:var(--txt)}' +
     '.pvCm .bb{display:flex;gap:4px;margin-top:6px;height:3px}.pvCm .bb>div{flex:1;background:var(--bg1);border-radius:2px;display:flex}.pvCm .bb>div:first-child{justify-content:flex-end}' +
-    '.pvCm .bb i{display:block;height:3px;border-radius:2px;background:var(--line2)}.pvCm .bb i.wl{background:var(--hot)}.pvCm .bb i.wv{background:var(--acc2,var(--acc))}' +
-    '.pvEq{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}.pvEq .l{color:var(--hot)}.pvEq .v{color:var(--acc2,var(--acc))}' +
+    '.pvCm .bb i{display:block;height:3px;border-radius:2px;background:var(--line2)}.pvCm .bb i.wl{background:var(--hot)}.pvCm .bb i.wv{background:var(--pvV,var(--acc2,var(--acc)))}' +
+    '.pvEq{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}.pvEq .l{color:var(--hot)}.pvEq .v{color:var(--pvV,var(--acc2,var(--acc)))}' +
     /* lo movido de la pantalla de antes: más fino, sin cajas gruesas */
     '.pvW .v4Caja{background:none!important;border:0!important;border-radius:0!important;padding:0!important}' +
     '.pvW .fcard{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:10px 0!important;box-shadow:none!important}' +
     '.pvW details.comoLee{margin-top:18px}' +
-    '.pvCarg{font-size:13px;color:var(--mut);padding:10px 0}';
+    '.pvCarg{font-size:13px;color:var(--mut);padding:10px 0}' +
+    /* cabecera como la pantalla Hoy (20-dic-2026): hora y liga, barra de 3 colores y los % */
+    '.pvHead{padding:4px 2px 2px;color:var(--txt);font-variant-numeric:tabular-nums}' +
+    '.pvHead .cu{text-align:center;font-size:14px;color:var(--mut);line-height:1.35}.pvHead .cu b{color:var(--txt);font-weight:600}.pvHead .cu .vv{color:var(--bad)}' +
+    '.pvHead .br{display:flex;gap:4px;height:11px;margin-top:14px}.pvHead .br i{display:block;border-radius:2px;min-width:4px;transform-origin:left;animation:pvCrece .8s ease both}' +
+    '.pvHead .br i:first-child{border-radius:6px 2px 2px 6px;background:var(--hot)}.pvHead .br i:nth-child(2){background:var(--line2);background:#6B6250}.pvHead .br i:last-child{border-radius:2px 6px 6px 2px;background:var(--pvV,var(--acc2,var(--acc)))}' +
+    '@keyframes pvCrece{from{transform:scaleX(0)}}@media (prefers-reduced-motion:reduce){.pvHead .br i{animation:none}}' +
+    '.pvHead .ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}.pvHead .ps div{min-width:0}.pvHead .ps div:nth-child(2){text-align:center}.pvHead .ps div:last-child{text-align:right}' +
+    '.pvHead .ps b{display:block;font-size:30px;font-weight:600;line-height:1.05;letter-spacing:-.01em}.pvHead .ps span{display:block;font-size:15px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.pvHead .fu{text-align:center;font-size:11.5px;color:var(--mut2);margin-top:8px}';
   function estilo() { var d = root.document; if (d.getElementById('pvCss')) return; var st = d.createElement('style'); st.id = 'pvCss'; st.textContent = CSS; d.head.appendChild(st); }
 
   function sec(et, html, extra) { return '<section class="pvSec"' + (extra || '') + '><div class="pvEt">' + et + '</div>' + html + '</section>'; }
@@ -400,6 +409,27 @@
     paneFor.appendChild(w);
   }
 
+  /* ---------- cabecera (como la pantalla Hoy): cuándo y dónde, la barra de 3 colores y los 3 % ---------- */
+  function cuando(c) {
+    var p = c.p, G = root, liga = ''; try { liga = (G.LIGAS && G.LIGAS[G.LIGA_ACTUAL] && G.LIGAS[G.LIGA_ACTUAL].nombre) || ''; } catch (e) { }
+    if (p.terminado) return '<b>Final ' + (p.golesLocal != null ? p.golesLocal : '') + '–' + (p.golesVisita != null ? p.golesVisita : '') + '</b>' + (liga ? '<br>' + esc(liga) : '');
+    if (!(c.ts > 0)) return esc(liga);
+    if (c.ts < Date.now()) return '<span class="vv">● En juego</span>' + (liga ? '<br>' + esc(liga) : '');
+    var d = new Date(c.ts), h = '', dia = '';
+    try { h = d.toLocaleTimeString('es-US', { hour: 'numeric', minute: '2-digit' }); } catch (e) { h = d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
+    var hoy = new Date(); hoy.setHours(0, 0, 0, 0); var k = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - hoy) / 864e5);
+    dia = k === 0 ? 'hoy' : k === 1 ? 'mañana' : ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][d.getDay()] + ' ' + d.getDate();
+    return dia + ' ' + esc(h) + (liga ? '<br>' + esc(liga) : '');
+  }
+  function cabecera(c) {
+    if (!c.u) return '';
+    var u = c.u, P = function (x) { return Math.round(100 * x); };
+    return '<div class="pvHead"><div class="cu">' + cuando(c) + '</div>' +
+      '<div class="br" aria-hidden="true"><i style="flex:' + P(u[0]) + '"></i><i style="flex:' + P(u[1]) + '"></i><i style="flex:' + P(u[2]) + '"></i></div>' +
+      '<div class="ps"><div><b>' + P(u[0]) + '%</b><span>' + esc(c.local) + '</span></div><div><b>' + P(u[1]) + '%</b><span>Empate</span></div><div><b>' + P(u[2]) + '%</b><span>' + esc(c.visita) + '</span></div></div>' +
+      '<div class="fu">' + (c.f ? 'Del mercado (' + esc(c.fuente) + ')' : 'Del Modelo OVA (sin precio del mercado)') + (c.gL > 0 && c.gV > 0 ? ' · goles esperados ' + c.gL.toFixed(1) + '–' + c.gV.toFixed(1) : '') + '</div></div>';
+  }
+
   /* ---------- montar: después de pintarGameBody, con todo lo de antes ya pintado ---------- */
   function montar(bodyEl, p, eL, eV) {
     if (!activo() || !bodyEl || !root.document) return;
@@ -410,8 +440,9 @@
     var c = contexto(p, eL, eV);
     /* la jugada de antes se apaga antes de que lajugada.js la busque: la pantalla nueva pide la misma jugada en datos (una sola vez) */
     [].forEach.call(ver.querySelectorAll('[data-jugada]'), function (x) { x.parentNode.removeChild(x); });
-    /* 1) la cabecera (aro con los 3 %) va arriba de las pestañas */
-    var hero = ver.querySelector('.ovaHero'); if (hero) bodyEl.insertBefore(hero, tabs);
+    /* 1) arriba de las pestañas, la cabecera como la pantalla Hoy (20-dic-2026; la de antes, con el aro, se queda en el Veredicto escondido) */
+    var cab = cabecera(c), hero = ver.querySelector('.ovaHero');
+    if (cab) { var hd = D.createElement('div'); hd.innerHTML = cab; bodyEl.insertBefore(hd.firstChild, tabs); } else if (hero) bodyEl.insertBefore(hero, tabs);
     /* 2) las pestañas nuevas (En vivo la agrega envivo.js al final) */
     [].slice.call(tabs.querySelectorAll('.tb')).forEach(function (b) { if (!b.classList.contains('evTabBtn')) b.parentNode.removeChild(b); });
     var conJug = !!(root.OVAJugFutbol && c.slug && D.getElementById(id + 'jug'));
