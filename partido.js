@@ -1,0 +1,494 @@
+/* OVA · PANTALLA NUEVA DEL PARTIDO (fútbol, 20-dic-2026). Pedida por Osvaldo: «tantas pestañas con tanta información que a veces no sé qué jugar».
+   Diseño aprobado en el artifact «OVA · Pantalla del partido (ejemplo)», versión final de 4 pestañas: Decidir · Jugadas · Números · Equipos (+ En vivo, que pone envivo.js).
+   NO CALCULA NADA NUEVO: la jugada, los 3 picks, las razones y los precios salen de calculadora.js (OVACalculadora.jugadaDatos, el mismo cerebro de «¿Qué juego?»)
+   y los % del mercado y del Modelo OVA salen de futbol.html. Esta pieza solo REORDENA lo que la app ya pinta:
+     · la cabecera (aro con los 3 %) sube arriba de las pestañas;
+     · Decidir = la jugada (Sí / Espera / No), los 3 picks, mercado contra modelo, por qué, los números de la jugada, «En corto» y Guardar;
+     · Jugadas = todas las jugadas con precio de más a menos probable, el marcador más probable y los jugadores (jugfutbol.js);
+     · Números = la temporada de los dos en barras, «De dónde sale el %» (Paso a paso), el mercado y el modelo (los pasos 1 y 2 del Veredicto);
+     · Equipos = la pestaña Forma de antes + cómo vienen jugando, contexto, observaciones y la tabla.
+   El Veredicto de antes se queda escondido en la página (las piezas que lo llenan siguen funcionando) y vuelve con Ajustes → «Pantalla del partido».
+   Solo en los partidos que se pintan con pintarGameBody (ligas y Champions); las copas y selecciones siguen con su pantalla. */
+(function (root) {
+  'use strict';
+  var KEY = 'ova_partido_v1';
+  function activo() { try { return root.localStorage.getItem(KEY) !== 'viejo'; } catch (e) { return true; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function txt(h) { return String(h == null ? '' : h).replace(/<[^>]*>/g, '').replace(/&#(\d+);/g, function (m, n) { return String.fromCharCode(+n); }).replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"'); }
+  function pc(x) { return Math.round(100 * x); }
+  function mas1(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  /* confianza por el % (lo único que dice: qué tan seguido sale) */
+  function conf(p) { return p >= 0.7 ? ['Alta', 'al'] : p >= 0.6 ? ['Media', 'me'] : ['Baja', 'ba']; }
+  function chip(p) { var c = conf(p); return '<span class="pvChip ' + c[1] + '"><i></i>' + c[0] + '</span>'; }
+
+  /* grupos de jugadas (ids de calculadora.js) */
+  var GRUPO = { L: 'gan', V: 'gan', E: 'gan', LX: 'gan', XV: 'gan', Ldnb: 'gan', Vdnb: 'gan', o15: 'gol', o25: 'gol', o35: 'gol', u15: 'gol', u25: 'gol', u35: 'gol', Lg1: 'gol', Lg2: 'gol', Vg1: 'gol', Vg2: 'gol', bt: 'amb', nbt: 'amb', h05: 't1', h15: 't1' };
+  var GNOM = { gan: 'Ganador', gol: 'Goles', amb: 'Ambos marcan', t1: 'Primer tiempo' };
+
+  /* ---------- Mis picks: las jugadas que se califican solas con el marcador final (90 min) ---------- */
+  function calificar(id, l, gl, gv) {
+    gl = +gl; gv = +gv; if (!isFinite(gl) || !isFinite(gv)) return null; var t = gl + gv;
+    switch (id) {
+      case 'L': return gl > gv ? 'ganado' : 'perdido';
+      case 'V': return gv > gl ? 'ganado' : 'perdido';
+      case 'E': return gl === gv ? 'ganado' : 'perdido';
+      case 'LX': return gl >= gv ? 'ganado' : 'perdido';
+      case 'XV': return gv >= gl ? 'ganado' : 'perdido';
+      case 'Ldnb': return gl === gv ? 'push' : gl > gv ? 'ganado' : 'perdido';
+      case 'Vdnb': return gl === gv ? 'push' : gv > gl ? 'ganado' : 'perdido';
+      case 'o15': return t > 1.5 ? 'ganado' : 'perdido';
+      case 'o25': return t > 2.5 ? 'ganado' : 'perdido';
+      case 'o35': return t > 3.5 ? 'ganado' : 'perdido';
+      case 'u15': return t < 1.5 ? 'ganado' : 'perdido';
+      case 'u25': return t < 2.5 ? 'ganado' : 'perdido';
+      case 'u35': return t < 3.5 ? 'ganado' : 'perdido';
+      case 'bt': return gl >= 1 && gv >= 1 ? 'ganado' : 'perdido';
+      case 'nbt': return gl >= 1 && gv >= 1 ? 'perdido' : 'ganado';
+      case 'Lg1': return gl >= 1 ? 'ganado' : 'perdido';
+      case 'Lg2': return gl >= 2 ? 'ganado' : 'perdido';
+      case 'Vg1': return gv >= 1 ? 'ganado' : 'perdido';
+      case 'Vg2': return gv >= 2 ? 'ganado' : 'perdido';
+    }
+    return null;   /* primer tiempo: no hay marcador del descanso en el registro */
+  }
+  function seCalifica(id) { return calificar(id, null, 1, 0) !== null; }
+  /* centavos → cuota americana (la que guarda Mis picks) */
+  function americana(c) { if (!(c > 0 && c < 100)) return null; var d = 100 / c; return d >= 2 ? Math.round((d - 1) * 100) : -Math.round(100 / (d - 1)); }
+
+  /* ---------- marcador más probable (Poisson con el ajuste de marcadores bajos, rho −0.06 como el robot) ---------- */
+  function poi(l, k) { var p = Math.exp(-l); for (var i = 1; i <= k; i++) p *= l / i; return p; }
+  function marcadores(lL, lV) {
+    var rho = -0.06, M = [], s = 0, i, j;
+    for (i = 0; i <= 7; i++) { M[i] = []; for (j = 0; j <= 7; j++) {
+      var t = 1; if (i === 0 && j === 0) t = 1 - lL * lV * rho; else if (i === 0 && j === 1) t = 1 + lL * rho; else if (i === 1 && j === 0) t = 1 + lV * rho; else if (i === 1 && j === 1) t = 1 - rho;
+      M[i][j] = Math.max(0, poi(lL, i) * poi(lV, j) * t); s += M[i][j]; } }
+    for (i = 0; i <= 7; i++) for (j = 0; j <= 7; j++) M[i][j] /= s;
+    return M;
+  }
+
+  /* ---------- la temporada de cada equipo (partidos ya jugados de esta competencia) ---------- */
+  function temporada(nombre, ctx) {
+    var l = []; try { l = (ctx.terminados || []).filter(function (m) { return (ctx.mismo(m.local, nombre) || ctx.mismo(m.visita, nombre)) && m.golesLocal != null && m.golesVisita != null; }); } catch (e) { }
+    if (l.length < 3) return null;
+    var o = { n: l.length, gf: 0, gc: 0, pts: 0, cs: 0, o25: 0, bt: 0 };
+    l.forEach(function (m) { var L = ctx.mismo(m.local, nombre), f = +(L ? m.golesLocal : m.golesVisita), c = +(L ? m.golesVisita : m.golesLocal);
+      o.gf += f; o.gc += c; o.pts += f > c ? 3 : f === c ? 1 : 0; if (c === 0) o.cs++; if (f + c > 2.5) o.o25++; if (f >= 1 && c >= 1) o.bt++; });
+    return o;
+  }
+
+  /* ---------- CSS: fino, líneas delgadas, con los colores del tema que tenga puesto ---------- */
+  var CSS = '' +
+    '.body .tabs.pvTabs{display:flex!important;gap:22px!important;background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:0 2px!important;margin:4px 0 14px!important;overflow-x:auto;scrollbar-width:none;box-shadow:none!important}' +
+    '.body .tabs.pvTabs::-webkit-scrollbar{display:none}' +
+    '.body .tabs.pvTabs .tb{background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;color:var(--mut)!important;font-size:14px!important;font-weight:500!important;padding:11px 0!important;min-height:44px;animation:none!important}' +
+    '.body .tabs.pvTabs .tb.on{color:var(--hot)!important;border-bottom-color:var(--hot)!important;font-weight:600!important;background:none!important}' +
+    '.pvW{font-variant-numeric:tabular-nums;color:var(--txt)}' +
+    '.pvW .pvSec{margin:22px 0 0}.pvW .pvSec:first-child{margin-top:6px}' +
+    '.pvW .pvEt{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:500}' +
+    '.pvW .pvEt small{letter-spacing:0;text-transform:none;font-size:11px;color:var(--mut2)}' +
+    '.pvW .pvNota{font-size:12px;color:var(--mut2);line-height:1.5;margin:8px 0 0}' +
+    /* la jugada */
+    '.pvJug{display:flex;align-items:center;gap:16px}' +
+    '.pvAro{position:relative;width:118px;height:118px;flex:none}.pvAro svg{width:118px;height:118px;display:block}' +
+    '.pvAro .bg{stroke:var(--line2)}.pvAro .fg{stroke:var(--hot);transition:stroke-dasharray .9s ease}' +
+    '.pvAro.si .fg{stroke:var(--good)}.pvAro.no .fg{stroke:var(--mut2)}' +
+    '.pvAro .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}' +
+    '.pvAro .c b{font-size:34px;font-weight:300;line-height:1}.pvAro .c b small{font-size:14px;color:var(--mut)}.pvAro .c span{font-size:10px;color:var(--mut);margin-top:4px}' +
+    '.pvJug .t{flex:1;min-width:0}.pvJug .k{font-size:11px;letter-spacing:.14em;color:var(--mut)}' +
+    '.pvJug h3{font-size:20px;font-weight:500;line-height:1.2;margin:4px 0 0;color:var(--txt);letter-spacing:0;text-transform:none}' +
+    '.pvJug .s{font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.4}' +
+    '.pvEst{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;border:1px solid currentColor;border-radius:999px;padding:3px 10px;margin-top:8px}' +
+    '.pvEst i{width:6px;height:6px;border-radius:50%;background:currentColor}.pvEst.si{color:var(--good)}.pvEst.es,.pvEst.casi{color:var(--hot)}.pvEst.no{color:var(--mut)}' +
+    '.pvAviso{margin:14px 0 0;padding:10px 12px;border:1px solid var(--hot);border-radius:10px;font-size:12.5px;line-height:1.45;color:var(--hot)}' +
+    '.pvTres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;text-align:center;margin-top:16px}' +
+    '.pvTres>div{padding:0 4px;min-width:0}.pvTres>div+div{border-left:1px solid var(--line)}' +
+    '.pvTres small{display:block;font-size:10px;letter-spacing:.04em}.pvTres .g small{color:var(--hot)}.pvTres .s small{color:var(--good)}.pvTres .v small{color:var(--acc2,var(--acc))}' +
+    '.pvTres b{display:block;font-size:13.5px;font-weight:500;margin-top:3px;line-height:1.25;overflow-wrap:anywhere}.pvTres span{display:block;font-size:12px;color:var(--mut);margin-top:2px}.pvTres .nada b,.pvTres .nada span{color:var(--mut2)}' +
+    /* opiniones */
+    '.pvOp{position:relative;height:50px;margin-top:4px}.pvOp .ln{position:absolute;left:0;right:0;top:23px;height:2px;background:var(--line2);border-radius:1px}' +
+    '.pvOp .tr{position:absolute;top:23px;height:2px;background:var(--hot)}' +
+    '.pvOp .mk{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:10.5px;white-space:nowrap}' +
+    '.pvOp .mk.a{top:0;color:var(--hot)}.pvOp .mk.a i{width:9px;height:9px;border-radius:50%;background:var(--hot);margin-top:5px}' +
+    '.pvOp .mk.b{top:19px;color:var(--mut)}.pvOp .mk.b i{width:9px;height:9px;border-radius:50%;border:2px solid var(--mut);background:var(--bg);margin-bottom:3px}' +
+    '.pvOp .e{position:absolute;top:31px;font-size:10px;color:var(--mut2)}' +
+    '.pvOk{color:var(--good)}.pvMal{color:var(--bad)}' +
+    /* razones */
+    '.pvRz{display:grid;grid-template-columns:minmax(0,1fr) 108px;row-gap:11px;column-gap:10px;align-items:center;font-size:13.5px;line-height:1.35}' +
+    '.pvRz .b{display:flex;height:4px}.pvRz .b>div{flex:1;display:flex}.pvRz .b>i{width:1px;background:var(--line2)}' +
+    '.pvRz .b .f{width:70%;height:4px;background:var(--good);border-radius:0 2px 2px 0}.pvRz .b .k{width:70%;height:4px;background:var(--bad);border-radius:2px 0 0 2px;margin-left:auto}' +
+    '.pvRzP{display:flex;justify-content:flex-end;font-size:10px;color:var(--mut2);margin-top:8px}.pvRzP span{width:54px;text-align:center}' +
+    '.pvLs{list-style:none;margin:0;padding:0}.pvLs li{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.4}.pvLs li:last-child{border-bottom:0}' +
+    '.pvCorto{margin-top:16px;font-size:14.5px;line-height:1.55}.pvCorto b{font-weight:600}' +
+    '.pvMas{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:18px;padding-top:12px}' +
+    '.pvMas small{display:block;font-size:11px;color:var(--mut)}.pvMas b{font-size:14px;font-weight:500}' +
+    '.pvLink{background:none;border:0;color:var(--hot);font:inherit;font-size:13.5px;min-height:44px;padding:0 2px;cursor:pointer;white-space:nowrap}' +
+    '.pvBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:11px 11px 11px 15px;border:1px solid var(--line2);border-radius:16px;background:var(--bg1)}' +
+    '.pvBar small{display:block;font-size:11px;color:var(--mut);line-height:1.35}.pvBar b{font-size:15px;font-weight:600}.pvBar b small{display:inline;font-weight:400}' +
+    '.pvBtn{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--hot);color:var(--hotTx,#111);font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}.pvBtn[disabled]{opacity:.55}' +
+    /* jugadas */
+    '.pvFil{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 6px}.pvFil::-webkit-scrollbar{display:none}' +
+    '.pvFil button{flex:none;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--mut);font:inherit;font-size:12.5px;cursor:pointer}.pvFil button.on{color:var(--hot);border-color:var(--hot)}' +
+    '.pvJl{display:grid;grid-template-columns:minmax(0,1fr) auto 52px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}' +
+    '.pvJl .n{font-size:14px;font-weight:500;line-height:1.3}.pvJl .n small{display:block;font-size:11px;font-weight:400;color:var(--mut);margin-bottom:2px}.pvJl .n em{font-style:normal;color:var(--good)}' +
+    '.pvJl .p{text-align:right;font-size:16px;font-weight:600}.pvJl .p small{display:block;font-size:11px;font-weight:400;color:var(--mut)}' +
+    '.pvChip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;border:1px solid currentColor;border-radius:999px;padding:2px 8px;white-space:nowrap}.pvChip i{width:5px;height:5px;border-radius:50%;background:currentColor}' +
+    '.pvChip.al{color:var(--good)}.pvChip.me{color:var(--hot)}.pvChip.ba{color:var(--mut)}' +
+    '.pvGr{display:grid;grid-template-columns:30px repeat(4,minmax(0,1fr));gap:3px;font-size:12px}' +
+    '.pvGr>span{display:flex;align-items:center;justify-content:center;min-height:30px;color:var(--mut)}.pvGr>b{display:flex;align-items:center;justify-content:center;min-height:30px;border-radius:6px;background:var(--bg1);font-weight:400}' +
+    '.pvGr>b.t1{background:var(--hot);color:var(--hotTx,#111);font-weight:600}.pvGr>b.t2{outline:1px solid var(--hot);color:var(--hot)}' +
+    '.pvGx{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.pvGx div+div{text-align:right}.pvGx small{display:block;font-size:11px;color:var(--mut)}.pvGx b{font-size:22px;font-weight:300}' +
+    /* barras de la temporada */
+    '.pvCm{margin-bottom:13px}.pvCm .r{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}.pvCm .r span{font-size:12px;color:var(--mut);text-align:center;padding:0 6px}.pvCm .r b{font-weight:400;color:var(--mut)}.pvCm .r b.w{font-weight:600;color:var(--txt)}' +
+    '.pvCm .bb{display:flex;gap:4px;margin-top:6px;height:3px}.pvCm .bb>div{flex:1;background:var(--bg1);border-radius:2px;display:flex}.pvCm .bb>div:first-child{justify-content:flex-end}' +
+    '.pvCm .bb i{display:block;height:3px;border-radius:2px;background:var(--line2)}.pvCm .bb i.wl{background:var(--hot)}.pvCm .bb i.wv{background:var(--acc2,var(--acc))}' +
+    '.pvEq{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}.pvEq .l{color:var(--hot)}.pvEq .v{color:var(--acc2,var(--acc))}' +
+    /* lo movido de la pantalla de antes: más fino, sin cajas gruesas */
+    '.pvW .v4Caja{background:none!important;border:0!important;border-radius:0!important;padding:0!important}' +
+    '.pvW .fcard{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:10px 0!important;box-shadow:none!important}' +
+    '.pvW details.comoLee{margin-top:18px}' +
+    '.pvCarg{font-size:13px;color:var(--mut);padding:10px 0}';
+  function estilo() { var d = root.document; if (d.getElementById('pvCss')) return; var st = d.createElement('style'); st.id = 'pvCss'; st.textContent = CSS; d.head.appendChild(st); }
+
+  function sec(et, html, extra) { return '<section class="pvSec"' + (extra || '') + '><div class="pvEt">' + et + '</div>' + html + '</section>'; }
+  function aro(p, cls, abajo) {
+    var L = 2 * Math.PI * 52, f = Math.max(0, Math.min(1, p)) * L;
+    return '<div class="pvAro ' + (cls || '') + '"><svg viewBox="0 0 118 118" aria-hidden="true"><circle class="bg" cx="59" cy="59" r="52" fill="none" stroke-width="4"></circle>' +
+      '<circle class="fg" cx="59" cy="59" r="52" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + f.toFixed(1) + ' ' + L.toFixed(1) + '" transform="rotate(-90 59 59)"></circle></svg>' +
+      '<div class="c"><b>' + pc(p) + '<small>%</small></b><span>' + (abajo || 'sale ' + pc(p) + ' de 100') + '</span></div></div>';
+  }
+
+  /* ---------- lo que la app ya sabe del partido (mercado, modelo, nombres) ---------- */
+  function contexto(p, eL, eV) {
+    var G = root, c = { p: p, local: p.local, visita: p.visita, mod: null, f: null, ou: null, m: null, fuente: '', gL: null, gV: null,
+      terminados: G.TERMINADOS || [], mismo: typeof G.mismoEquipo === 'function' ? G.mismoEquipo : function (a, b) { return a === b; } };
+    try { var r = G.calcular(eL, eV); c.r = r; c.mod = [r.pL, r.pD, r.pV]; c.gL = r.lamL; c.gV = r.lamV; } catch (e) { }
+    try { var m = typeof G.buscarMkF === 'function' ? G.buscarMkF(p) : null; if (m) { c.m = m; c.f = m.inv ? [m.g.r[2], m.g.r[1], m.g.r[0]] : m.g.r.slice(); c.ou = m.g.ou25 || null;
+      c.fuente = m.src === 'pred' ? 'Polymarket' + (m.vivo ? ' en vivo' : '') : (typeof G.nomMk === 'function' ? G.nomMk(m) : 'Pinnacle');
+      if (G.OVAPaso && G.OVAPaso.golesDe1x2) { var gm = G.OVAPaso.golesDe1x2(c.f[0], c.f[2], c.ou ? c.ou[0] : null); if (gm) { c.gL = gm.L; c.gV = gm.V; c.gMerc = true; } } } } catch (e) { }
+    c.u = c.f || c.mod;   /* el % que manda: el del mercado; sin precio, el del modelo */
+    if (c.u) { c.fi = c.u[0] >= c.u[2] ? 0 : 2; c.fav = c.fi === 0 ? c.local : c.visita; }
+    try { c.ts = p.terminado ? 0 : (p.ts || (typeof G.tsJuegoF === 'function' ? G.tsJuegoF(p) : 0)); } catch (e) { c.ts = 0; }
+    c.slug = (G.ESPN_SLUG && G.ESPN_SLUG[G.LIGA_ACTUAL]) || '';
+    return c;
+  }
+
+  /* ---------- DECIDIR ---------- */
+  function decidirBase(c) {
+    /* lo que se pinta al momento (sin esperar la jugada): el favorito y las opiniones */
+    return '<div class="pvW" data-pv-dec><div data-pv-jug>' + jugadaEsperando(c) + '</div><div data-pv-op>' + opiniones(c, null) + '</div><div data-pv-resto></div></div>';
+  }
+  function jugadaEsperando(c) {
+    if (!c.u) return '<div class="pvCarg">Sin datos de este partido.</div>';
+    return '<div class="pvJug">' + aro(c.u[c.fi], '', 'leyendo…') + '<div class="t"><div class="k">LA JUGADA</div><h3>Pensando la jugada…</h3><div class="s">Leyendo cómo llegan, quién falta y los precios de Kalshi.</div></div></div>';
+  }
+  function opiniones(c, d) {
+    if (!c.u) return '';
+    var fi = c.fi, fav = esc(c.fav), a = c.f ? c.f[fi] : null, b = c.mod ? c.mod[fi] : null, cab, h = '';
+    if (a != null && b != null) {
+      var dif = Math.round(Math.abs(a - b) * 100), mismo = (c.mod[0] >= c.mod[2]) === (fi === 0);
+      cab = mismo && dif <= 4 ? '<small class="pvOk">coinciden</small>' : !mismo ? '<small class="pvMal">el modelo ve al otro</small>' : '<small>se separan ' + dif + ' pts</small>';
+      var lo = Math.min(a, b), hi = Math.max(a, b);
+      h += '<div class="pvOp"><div class="ln"></div><div class="tr" style="left:' + (lo * 100).toFixed(1) + '%;width:' + ((hi - lo) * 100).toFixed(1) + '%"></div>' +
+        '<div class="mk a" style="left:' + Math.min(92, Math.max(8, a * 100)).toFixed(1) + '%">Mercado ' + pc(a) + '<i></i></div>' +
+        '<div class="mk b" style="left:' + Math.min(92, Math.max(8, b * 100)).toFixed(1) + '%"><i></i>Modelo ' + pc(b) + '</div>' +
+        '<div class="e" style="left:0">0</div><div class="e" style="right:0">100</div></div>';
+    } else {
+      cab = '<small>sin precio del mercado</small>';
+      h += '<ul class="pvLs"><li>Modelo OVA: ' + fav + ' ' + pc(b) + '%. Sin precio de la casa no hay con qué compararlo.</li></ul>';
+    }
+    var pie = [];
+    if (c.fuente) pie.push('Mercado = ' + esc(c.fuente));
+    try { var m = c.m; if (m && m.src === 'pin' && m.pred) { var fp = m.pred.inv ? [m.pred.g.r[2], m.pred.g.r[1], m.pred.g.r[0]] : m.pred.g.r; pie.push('Polymarket ' + pc(fp[fi]) + '¢'); } } catch (e) { }
+    if (d && d.js) { var k = d.js.filter(function (j) { return j.id === (fi === 0 ? 'L' : 'V') && j.kal; })[0]; if (k) pie.push('Kalshi ' + Math.round(k.c) + '¢'); }
+    return '<section class="pvSec"><div class="pvEt"><span>Mercado contra modelo</span>' + cab + '</div>' + h + '<p class="pvNota">% de que gane ' + fav + (pie.length ? '. ' + pie.join(' · ') : '') + '</p></section>';
+  }
+  function jugadaHtml(c, d) {
+    var p = c.p, L = esc(c.local), V = esc(c.visita);
+    if (p.terminado) {
+      var gl = p.golesLocal, gv = p.golesVisita;
+      return '<div class="pvJug">' + (c.u ? aro(c.u[c.fi], 'no', 'antes del partido') : '') + '<div class="t"><div class="k">PARTIDO TERMINADO</div><h3>' + L + ' ' + (gl != null ? gl : '') + ' – ' + (gv != null ? gv : '') + ' ' + V + '</h3>' +
+        '<div class="s">El aro dice lo que daba el mercado a ' + esc(c.fav) + ' antes del partido.</div></div></div>';
+    }
+    if (d === 'empezo' || (!d && c.ts && c.ts < Date.now() - 3e5)) {
+      return '<div class="pvJug">' + aro(c.u[c.fi], 'no', 'antes del partido') + '<div class="t"><div class="k">LA JUGADA</div><h3>Este partido ya empezó</h3>' +
+        '<div class="s">La jugada se escoge antes, con la cuota de antes. Para seguirlo mira <b>En vivo</b>.</div><button type="button" class="pvLink" data-pv-ir="evv">Ir a En vivo ›</button></div></div>';
+    }
+    if (d === 'error') return '<div class="pvJug">' + aro(c.u[c.fi], 'no', 'del favorito') + '<div class="t"><div class="k">LA JUGADA</div><h3>No pude leer los precios</h3><div class="s">Revisa la conexión.</div><button type="button" class="pvLink" data-pv-otra>Probar otra vez</button></div></div>';
+    if (d === 'nada') return '<div class="pvJug">' + aro(c.u[c.fi], 'no', 'del favorito') + '<div class="t"><div class="k">LA JUGADA</div><h3>Sin jugada por ahora</h3><div class="s">ESPN todavía no tiene este partido con sus precios (pasa con partidos de más de una semana o recién cambiados de hora). ' + esc(c.fav) + ' es el favorito (' + pc(c.u[c.fi]) + '%).</div></div></div>';
+    if (!d || d.sin) return '<div class="pvJug">' + aro(c.u[c.fi], 'no', 'del favorito') + '<div class="t"><div class="k">LA JUGADA</div><h3>Todavía no hay cuotas</h3><div class="s">Sin precio no se puede escoger una jugada. ' + esc(c.fav) + ' es el favorito (' + pc(c.u[c.fi]) + '%). Vuelve a mirar más cerca de la hora.</div></div></div>';
+    var j = d.j, tit = { si: 'Sí', es: 'Espera', casi: 'Espera el precio', no: 'No' }[d.est];
+    if (!j) return '<div class="pvJug">' + aro(c.u[c.fi], 'no', 'del favorito') + '<div class="t"><div class="k">LA JUGADA</div><h3>Aquí no hay una que se sostenga</h3>' +
+      '<div class="pvEst no"><i></i>No</div><div class="s">Ninguna sale 55% o más, a buen precio y con razones. Dejarlo pasar también es buena decisión.</div></div></div>';
+    return '<div class="pvJug">' + aro(j.p, d.est === 'si' ? 'si' : '') + '<div class="t"><div class="k">LA JUGADA</div><h3>' + j.n + '</h3>' +
+      '<div class="pvEst ' + d.est + '"><i></i>' + tit + ' · confianza ' + conf(j.p)[0].toLowerCase() + '</div><div class="s">Se pierde si ' + j.pierde + '.</div></div></div>' +
+      (d.aviso ? '<div class="pvAviso">' + esc(d.aviso) + '</div>' : '');
+  }
+  function tresHtml(c, d) {
+    if (!d || !d.t) return '';
+    var t = d.t, P = function (j) { return pc(j.p) + '%' + (j.c > 0 && j.c < 100 ? ' · ' + Math.round(j.c) + '¢' : ''); };
+    var g = t.gan, gt = g ? (g.p < 0.5 ? 'G · Favorito' : 'G · Ganador') : 'G · Ganador';
+    return '<div class="pvTres">' +
+      '<div class="g' + (g ? '' : ' nada') + '"><small>' + gt + '</small><b>' + (g ? g.n.replace(/^Gana /, '') : 'No hay') + '</b><span>' + (g ? P(g) : '—') + '</span></div>' +
+      '<div class="s' + (t.seg ? '' : ' nada') + '"><small>S · Más segura</small><b>' + (t.seg ? t.seg.n : 'Ninguna') + '</b><span>' + (t.seg ? P(t.seg) : 'no se sostiene') + '</span></div>' +
+      '<div class="v' + (t.val ? '' : ' nada') + '"><small>V · De valor</small><b>' + (t.val ? t.val.j.n : 'No hay') + '</b><span>' + (t.val ? P(t.val.j) + ' · paga ' + (Math.floor(t.val.v * 100 + 1e-9) / 100).toFixed(2) : 'todo a su precio') + '</span></div></div>' +
+      (g && g.p < 0.5 && t.em ? '<p class="pvNota">Ninguno llega a 50%: el empate sale ' + pc(t.em.p) + '%.</p>' : '') +
+      (t.val && t.val.j.p < 0.5 ? '<p class="pvNota">La de valor falla más de la mitad: paga más, no acierta más.</p>' : '');
+  }
+  function porQueHtml(d) {
+    if (!d || !d.i) return '';
+    var j = d.j, f, k;
+    if (j) { f = (j.f || []).slice(0, 4); k = (j.k || []).slice(0, 3); }
+    else { var rz = d.i.rz || []; if (!rz.length) return sec('Por qué', '<ul class="pvLs"><li>No encontré nada a favor de ninguno fuera de la cuota. «Es el favorito» no es una razón.</li></ul>'); return sec('Lo que encontré', '<ul class="pvLs">' + rz.slice(0, 6).map(function (x) { return '<li>' + esc(mas1(x.t)) + '.</li>'; }).join('') + '</ul>'); }
+    var fila = function (x, a) { return '<span>' + esc(mas1(x.t)) + '</span><div class="b"><div>' + (a ? '' : '<div class="k"></div>') + '</div><i></i><div>' + (a ? '<div class="f"></div>' : '') + '</div></div>'; };
+    var h = '<div class="pvRz">' + f.map(function (x) { return fila(x, true); }).join('') + k.map(function (x) { return fila(x, false); }).join('') + '</div>' +
+      '<div class="pvRzP"><span>en contra</span><span>a favor</span></div>' + (k.length ? '' : '<p class="pvNota">En contra: no encontré nada fuerte.</p>');
+    return sec('Por qué', h);
+  }
+  function numerosJug(d) {
+    var nu = d && d.nu; if (!nu || !nu.l || !nu.l.length) return '';
+    var M = { a: '✅', c: '⚠️', '': '📊' };
+    return sec('Los números de la jugada <small>últimos 5</small>', '<ul class="pvLs">' + nu.l.map(function (x) { return '<li>' + (M[x.m] || '📊') + ' ' + esc(mas1(x.t)) + '</li>'; }).join('') + '</ul>' +
+      '<p class="pvNota">Medido: no cambian el acierto; el % ya los trae.</p>');
+  }
+  function cortoHtml(c, d) {
+    if (!c.u) return '';
+    var fav = '<b>' + esc(c.fav) + '</b>', pf = pc(c.u[c.fi]), s;
+    s = c.u[c.fi] < 0.5 ? 'Partido parejo: ' + fav + ' es el favorito pero no llega a 50% (' + pf + '%).' : fav + ' es favorito (' + pf + '%).';
+    if (c.f && c.mod) { var mismo = (c.mod[0] >= c.mod[2]) === (c.fi === 0); s += mismo ? ' El Modelo OVA dice lo mismo.' : ' El Modelo OVA lo ve distinto: le da más al otro.'; }
+    if (d && d.j) {
+      var j = d.j, esGan = j.id === 'L' || j.id === 'V';
+      s += ' Lo más seguro es <b>' + j.n + '</b> (' + pc(j.p) + '%)' + (esGan || c.u[c.fi] < 0.4 ? '.' : '; ganar solo ' + esc(c.fav) + ' paga más, pero falla ' + (100 - +pf) + ' de cada 100.');
+    } else if (d && d.js) s += ' Ninguna jugada se sostiene a buen precio: no hace falta jugarlo.';
+    return '<div class="pvCorto"><b>En corto:</b> ' + s + '</div>';
+  }
+  function masHtml(d) {
+    if (!d || !d.js || !d.js.length) return '';
+    var otras = d.js.filter(function (j) { return j !== d.j && j.p >= 0.5; }).sort(function (a, b) { return b.p - a.p; }).slice(0, 2);
+    if (!otras.length) return '';
+    return '<div class="pvMas"><div><small>Más jugadas de este partido</small><b>' + otras.map(function (j) { return j.n + ' ' + pc(j.p) + '%'; }).join(' · ') + '</b></div><button type="button" class="pvLink" data-pv-ir="jgs">Ver todas ›</button></div>';
+  }
+  function barraHtml(c, d) {
+    var j = d && (d.j || (d.t && d.t.gan)); if (!j) return '';
+    var k = d.j ? d.kal : null, cu = Math.round(j.c), ok = seCalifica(j.id) && americana(j.c) != null;
+    var arriba = k ? 'En Kalshi: el <b>' + k.s + '</b> de «' + esc(k.m) + '»' : (j.kal ? 'Kalshi' : 'La casa') + ' · ' + j.n;
+    var tope = d.j ? ' <small>no más de ' + j.tope + '¢</small>' : '';
+    return '<div class="pvBar"><div><small>' + arriba + (d.j ? '' : ' (el favorito)') + '</small><b>' + cu + '¢' + tope + '</b>' +
+      (d.j ? '<small>De cada 10 así, acierta cerca de ' + Math.round(10 * j.p) + '.</small>' : '') + '</div>' +
+      (ok ? '<button type="button" class="pvBtn" data-pv-guardar="' + esc(j.id) + '">Guardar pick</button>' : '<small style="max-width:120px">Esta no se califica sola (1er tiempo)</small>') + '</div>';
+  }
+  function pintarDecidir(pane, c, d) {
+    var dec = pane.querySelector('[data-pv-dec]'); if (!dec) return;
+    var dd = d && typeof d === 'object' && !d.sin ? d : null;
+    dec.querySelector('[data-pv-jug]').innerHTML = jugadaHtml(c, d);
+    dec.querySelector('[data-pv-op]').innerHTML = tresHtml(c, dd) + opiniones(c, dd);
+    var liga = dec.querySelector('.ovaLiga');   /* la 🏆 de la liga (liga.js la llena) se queda donde está */
+    var resto = dec.querySelector('[data-pv-resto]');
+    resto.innerHTML = porQueHtml(dd) + numerosJug(dd) + cortoHtml(c, dd) + '<div data-pv-liga></div>' + masHtml(dd) + barraHtml(c, dd);
+    if (liga) resto.querySelector('[data-pv-liga]').appendChild(liga);
+    pane._pvD = dd; if (d !== undefined && d !== null || dd) pane._pvListo = true;
+  }
+  function cargarDecidir(pane, c) {
+    var L = root.OVALaJugada;
+    if (c.p.terminado || !L || !L.datos) { pintarDecidir(pane, c, null); pane._pvListo = true; return; }
+    if (c.ts && c.ts < Date.now() - 3e5) { pintarDecidir(pane, c, 'empezo'); return; }
+    var x = { dep: 'fut', slug: c.slug, id: c.p.id ? String(c.p.id) : '', local: c.local, visita: c.visita, ts: c.ts };
+    if (!c.slug || !(c.ts > 0)) { pintarDecidir(pane, c, null); pane._pvListo = true; return; }
+    L.datos(x).then(function (d) {
+      if (!root.document.contains(pane)) return;
+      pintarDecidir(pane, c, d == null ? 'nada' : d);
+      pintarJugadas(pane.parentNode, c, d);
+    }, function () { if (root.document.contains(pane)) pintarDecidir(pane, c, 'error'); });
+  }
+
+  /* ---------- JUGADAS ---------- */
+  function jugadasDesdeModelo(c) {
+    /* sin precios: las del 1X2 de arriba (mercado si hay) y las de goles del modelo, marcadas como tales */
+    var u = c.u, r = c.r, o = [], L = esc(c.local), V = esc(c.visita); if (!u) return o;
+    o.push({ id: 'L', n: 'Gana ' + L, p: u[0] }, { id: 'E', n: 'Empate', p: u[1] }, { id: 'V', n: 'Gana ' + V, p: u[2] }, { id: 'LX', n: L + ' o empate', p: u[0] + u[1] }, { id: 'XV', n: V + ' o empate', p: u[2] + u[1] });
+    if (r) { [1.5, 2.5, 3.5].forEach(function (l) { if (r.overLin && r.overLin[l] != null) { var k = 'o' + String(l).replace('.', ''); o.push({ id: k, n: 'Más de ' + l + ' goles', p: r.overLin[l], mod: 1 }); } });
+      if (r.pBtts != null) o.push({ id: 'bt', n: 'Ambos marcan', p: r.pBtts, mod: 1 });
+      try { var g1 = root.gol1T(c.ou ? c.ou[0] : r.overLin[2.5]); if (g1 != null) o.push({ id: 'h05', n: 'Hay gol en el 1er tiempo', p: g1, mod: 1 }); } catch (e) { } }
+    return o;
+  }
+  function filaJugada(j, d) {
+    var tag = d && d.j === j ? '<em>La más segura · </em>' : d && d.t && d.t.val && d.t.val.j === j ? '<em>De valor · </em>' : '';
+    var precio = j.c > 0 && j.c < 100 ? Math.round(j.c) + '¢' + (j.kal ? '' : ' casa') : (j.mod ? 'modelo' : 'sin precio');
+    return '<div class="pvJl" data-g="' + (GRUPO[j.id] || 'gol') + '"><div class="n"><small>' + tag + (GNOM[GRUPO[j.id]] || 'Jugada') + '</small>' + j.n + '</div>' + chip(j.p) + '<div class="p">' + pc(j.p) + '%<small>' + precio + '</small></div></div>';
+  }
+  function pintarJugadas(cont, c, d) {
+    var pane = cont && cont.querySelector('[data-pv-jgs]'); if (!pane) return;
+    var conPrecio = d && d.js && d.js.length, l = conPrecio ? d.js.slice() : jugadasDesdeModelo(c);
+    l = l.filter(function (j) { return j.p >= 0.05; }).sort(function (a, b) { return b.p - a.p; });
+    pane.querySelector('[data-pv-lista]').innerHTML = (l.length ? l.map(function (j) { return filaJugada(j, d); }).join('') : '<div class="pvCarg">Sin jugadas con precio todavía.</div>') +
+      (conPrecio ? '<p class="pvNota">El % sale de la cuota de DraftKings; el precio, de Kalshi si la vende (si dice «casa», de la casa). Confianza: Alta 70%+, Media 60-69, Baja menos de 60.</p>'
+        : '<p class="pvNota">Todavía sin precios de Kalshi: el ganador sale ' + (c.f ? 'del mercado' : 'del modelo') + ' y las de goles del Modelo OVA (solo referencia).</p>');
+    filtrar(pane);
+  }
+  function filtrar(pane) {
+    var f = pane.getAttribute('data-f') || 'todas';
+    [].forEach.call(pane.querySelectorAll('.pvJl'), function (x) { x.style.display = f === 'todas' || x.getAttribute('data-g') === f ? '' : 'none'; });
+    var jg = pane.querySelector('[data-pv-jugadores]'), mk = pane.querySelector('[data-pv-marc]'), ls = pane.querySelector('[data-pv-lista]');
+    if (jg) jg.style.display = f === 'todas' || f === 'jug' ? '' : 'none';
+    if (mk) mk.style.display = f === 'todas' || f === 'gol' ? '' : 'none';
+    if (ls) ls.style.display = f === 'jug' ? 'none' : '';
+    [].forEach.call(pane.querySelectorAll('.pvFil button'), function (b) { b.classList.toggle('on', b.getAttribute('data-f') === f); });
+  }
+  function marcadorHtml(c) {
+    if (!(c.gL > 0 && c.gV > 0)) return '';
+    var M = marcadores(c.gL, c.gV), l = [], i, j, h = '<div class="pvGr"><span></span>';
+    for (i = 0; i <= 3; i++) for (j = 0; j <= 3; j++) l.push(M[i][j]);
+    var top = l.slice().sort(function (a, b) { return b - a; }), t1 = top[0], t2 = top[2];
+    for (j = 0; j <= 3; j++) h += '<span>' + esc(abrev(c.visita)) + ' ' + j + '</span>';
+    for (i = 0; i <= 3; i++) { h += '<span>' + i + '</span>'; for (j = 0; j <= 3; j++) { var x = M[i][j]; h += '<b class="' + (x === t1 ? 't1' : x >= t2 ? 't2' : '') + '">' + pc(x) + '%</b>'; } }
+    h += '</div>';
+    var mi = 0, mj = 0; for (i = 0; i <= 3; i++) for (j = 0; j <= 3; j++) if (M[i][j] > M[mi][mj]) { mi = i; mj = j; }
+    return sec('Marcador más probable <small>filas: ' + esc(c.local) + '</small>', h + '<p class="pvNota">' + mi + '-' + mj + ' es el más probable, pero sale solo ' + pc(M[mi][mj]) + ' de cada 100.</p>' +
+      '<div class="pvGx"><div><small>Goles esperados · ' + esc(c.local) + '</small><b>' + c.gL.toFixed(2) + '</b></div><div><small>Goles esperados · ' + esc(c.visita) + '</small><b>' + c.gV.toFixed(2) + '</b></div></div>' +
+      '<p class="pvNota">' + (c.gMerc ? 'Salen del precio de la casa (ganador y Más/Menos).' : 'Salen del Modelo OVA (no hay precio de la casa).') + '</p>', ' data-pv-marc');
+  }
+  function abrev(n) { n = String(n || ''); var w = n.split(/\s+/).filter(function (x) { return x.length > 2; }); return (w.length ? w[w.length - 1] : n).slice(0, 3).toUpperCase(); }
+  function jugadasBase(c, conJug) {
+    var f = [['todas', 'Todas'], ['gan', 'Ganador'], ['gol', 'Goles'], ['amb', 'Ambos'], ['t1', '1er tiempo']];
+    if (conJug) f.push(['jug', 'Jugadores']);
+    return '<div class="pvW" data-pv-jgs data-f="todas"><div class="pvFil">' + f.map(function (x) { return '<button type="button" data-f="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="pvEt" style="margin-top:12px"><span>De más a menos probable</span><small>sale · cuesta</small></div>' +
+      '<div data-pv-lista><div class="pvCarg">Leyendo las jugadas…</div></div>' + marcadorHtml(c) +
+      (conJug ? '<section class="pvSec" data-pv-jugadores><div class="pvEt">Jugadores</div><div data-pv-jugc><div class="pvCarg">Se cargan al abrir esta pestaña.</div></div></section>' : '') + '</div>';
+  }
+
+  /* ---------- NÚMEROS ---------- */
+  function barras(c, d) {
+    var a = temporada(c.local, c), b = temporada(c.visita, c); if (!a || !b) return '';
+    var row = function (lab, x, y, mejor, fmt) {
+      var s = x + y, fa = s > 0 ? x / s : 0.5, fb = s > 0 ? y / s : 0.5, wa = mejor === 'mas' ? x > y : mejor === 'menos' ? x < y : false, wb = mejor === 'mas' ? y > x : mejor === 'menos' ? y < x : false;
+      return '<div class="pvCm"><div class="r"><b class="' + (wa ? 'w' : '') + '">' + fmt(x) + '</b><span>' + lab + '</span><b class="' + (wb ? 'w' : '') + '">' + fmt(y) + '</b></div>' +
+        '<div class="bb"><div><i class="' + (wa ? 'wl' : '') + '" style="width:' + (fa * 100).toFixed(0) + '%"></i></div><div><i class="' + (wb ? 'wv' : '') + '" style="width:' + (fb * 100).toFixed(0) + '%"></i></div></div></div>';
+    };
+    var f1 = function (x) { return x.toFixed(1); }, n0 = function (x) { return String(Math.round(x)); }, pcf = function (x) { return Math.round(x) + '%'; };
+    var h = '<div class="pvEq"><span class="l">' + esc(c.local) + '</span><span>' + a.n + ' y ' + b.n + ' partidos</span><span class="v">' + esc(c.visita) + '</span></div>' +
+      row('Goles a favor por partido', a.gf / a.n, b.gf / b.n, 'mas', f1) + row('Goles en contra por partido', a.gc / a.n, b.gc / b.n, 'menos', f1) +
+      row('Puntos por partido', a.pts / a.n, b.pts / b.n, 'mas', f1) + row('Partidos sin recibir gol', a.cs, b.cs, 'mas', n0);
+    try { var eq = d && d.i && d.i.eq, ti = function (e) { var l = (e && e.ti || []).filter(Boolean); return l.length >= 3 ? l.reduce(function (s, x) { return s + x.sf; }, 0) / l.length : null; };
+      if (eq) { var ta = ti(eq[0]), tb = ti(eq[1]); if (ta != null && tb != null) h += row('Tiros a puerta (últimos 5)', ta, tb, 'mas', f1); } } catch (e) { }
+    h += row('Juegos con más de 2.5', 100 * a.o25 / a.n, 100 * b.o25 / b.n, '', pcf) + row('Juegos con ambos marcando', 100 * a.bt / a.n, 100 * b.bt / b.n, '', pcf);
+    return sec('La temporada <small>esta competencia</small>', h);
+  }
+  function numerosBase(c) {
+    return '<div class="pvW" data-pv-nums><div data-pv-barras>' + barras(c, null) + '</div>' +
+      '<section class="pvSec"><div class="pvEt">De dónde sale el % <small>paso a paso</small></div><div data-pv-paso><div class="pvCarg">Se arma al abrir esta pestaña.</div></div></section>' +
+      '<section class="pvSec" data-pv-merc><div class="pvEt">El mercado da el %</div></section>' +
+      '<section class="pvSec" data-pv-mod><div class="pvEt">El Modelo OVA · segunda opinión</div></section></div>';
+  }
+
+  /* ---------- EQUIPOS ---------- */
+  function equipos(paneFor, ver, ctxV4, eL, eV) {
+    var w = root.document.createElement('div'); w.className = 'pvW'; w.setAttribute('data-pv-eq', '');
+    var hijos = [].slice.call(paneFor.childNodes), grupos = [], cur = null;
+    hijos.forEach(function (n) { if (n.nodeType === 1 && n.tagName === 'H3') { cur = { t: n.textContent, l: [] }; grupos.push(cur); n.parentNode.removeChild(n); } else if (cur) cur.l.push(n); });
+    var de = function (re) { var g = grupos.filter(function (x) { return re.test(x.t); })[0]; return g ? g.l : []; };
+    var S = function (t, nodos, extra) { if (!nodos || !nodos.length) return; var s = root.document.createElement('section'); s.className = 'pvSec'; if (extra) s.setAttribute(extra, '');
+      s.innerHTML = '<div class="pvEt">' + t + '</div>'; nodos.forEach(function (n) { s.appendChild(n); }); w.appendChild(s); };
+    S('Últimos 5', de(/Forma reciente/i));
+    S('Bajas y clima', de(/Lesionados/i));
+    if (ctxV4 && ctxV4.length) S('Cómo vienen jugando y contexto <small>no mueve el %</small>', ctxV4);
+    S('Cara a cara', de(/Cara a cara/i));
+    S('Goles · últimos 10', de(/Tendencias/i));
+    try { if (typeof root.tablaPosicionesHtml === 'function') { var t = root.document.createElement('div'); t.innerHTML = root.tablaPosicionesHtml(eL, eV); if (t.textContent.trim()) S('Tabla', [t]); } } catch (e) { }
+    S('Noticias', de(/noticias/i));
+    grupos.forEach(function (g) { if (!/Forma reciente|Lesionados|Cara a cara|Tendencias|noticias/i.test(g.t)) S(esc(g.t), g.l); });
+    paneFor.appendChild(w);
+  }
+
+  /* ---------- montar: después de pintarGameBody, con todo lo de antes ya pintado ---------- */
+  function montar(bodyEl, p, eL, eV) {
+    if (!activo() || !bodyEl || !root.document) return;
+    var tabs = bodyEl.querySelector('.tabs[id$="tabs"]'); if (!tabs) return;
+    var id = tabs.id.slice(0, -4), D = root.document, ver = D.getElementById(id + 'ver'), pFor = D.getElementById(id + 'for');
+    if (!ver || !pFor || tabs.getAttribute('data-pv')) return;
+    estilo(); tabs.setAttribute('data-pv', '1'); tabs.classList.add('pvTabs');
+    var c = contexto(p, eL, eV);
+    /* la jugada de antes se apaga antes de que lajugada.js la busque: la pantalla nueva pide la misma jugada en datos (una sola vez) */
+    [].forEach.call(ver.querySelectorAll('[data-jugada]'), function (x) { x.parentNode.removeChild(x); });
+    /* 1) la cabecera (aro con los 3 %) va arriba de las pestañas */
+    var hero = ver.querySelector('.ovaHero'); if (hero) bodyEl.insertBefore(hero, tabs);
+    /* 2) las pestañas nuevas (En vivo la agrega envivo.js al final) */
+    [].slice.call(tabs.querySelectorAll('.tb')).forEach(function (b) { if (!b.classList.contains('evTabBtn')) b.parentNode.removeChild(b); });
+    var conJug = !!(root.OVAJugFutbol && c.slug && D.getElementById(id + 'jug'));
+    var T = [['ver', 'dec', 'Decidir'], ['jgs', 'jgs', 'Jugadas'], ['nums', 'nums', 'Números'], ['for', 'for', 'Equipos']], ev = tabs.querySelector('.evTabBtn');
+    T.forEach(function (t, i) { var b = D.createElement('button'); b.type = 'button'; b.className = 'tb' + (i ? '' : ' on'); b.setAttribute('data-t', t[0]); b.setAttribute('data-pv-t', t[1]); b.textContent = t[2]; tabs.insertBefore(b, ev || null); });
+    /* 3) los paneles nuevos */
+    var mk = function (k, html) { var d = D.createElement('div'); d.className = 'pane'; d.id = id + k; d.setAttribute('data-p', k); d.innerHTML = html; ver.parentNode.insertBefore(d, ver); return d; };
+    var pDec = mk('dec', decidirBase(c)), pJgs = mk('jgs', jugadasBase(c, conJug)), pNum = mk('nums', numerosBase(c));
+    /* la 🏆 de la liga: una copia del hueco para Decidir (liga.js llena todos los huecos de la página) */
+    try { var lg = ver.querySelector('.ovaLiga:not([data-ok])'); if (lg) { var cl = lg.cloneNode(false); cl.removeAttribute('data-mov'); pDec.querySelector('[data-pv-resto]').appendChild(cl); } } catch (e) { }
+    /* 4) Números: los pasos 1 y 2 del Veredicto (mercado y modelo) y «Cómo se lee» se mudan aquí */
+    var v4 = ver.querySelector('.rv.v4'), cajas = v4 ? [].slice.call(v4.children).filter(function (n) { return n.classList && n.classList.contains('v4Caja') && !n.classList.contains('v4Concl'); }) : [];
+    if (cajas[0]) pNum.querySelector('[data-pv-merc]').appendChild(cajas[0]); else pNum.querySelector('[data-pv-merc]').style.display = 'none';
+    if (cajas[1]) pNum.querySelector('[data-pv-mod]').appendChild(cajas[1]); else pNum.querySelector('[data-pv-mod]').style.display = 'none';
+    var como = ver.querySelector('details.comoLee'); if (como) pNum.querySelector('.pvW').appendChild(como);
+    /* 5) Equipos: la Forma de antes + el contexto del paso 3 (cómo vienen jugando, memoria, observaciones) */
+    var ctxV4 = []; try { var det = cajas[2] && cajas[2].querySelector('details[data-v4-ctx]'); if (det) ctxV4 = [].slice.call(det.childNodes).filter(function (n) { return !(n.tagName === 'SUMMARY'); });
+      var nada = cajas[2] && cajas[2].querySelector('.v4Nada'); if (nada && ctxV4.length) { var nn = D.createElement('p'); nn.className = 'pvNota'; nn.textContent = 'En fútbol todavía ninguna señal pasó la medición: esto es contexto y no cambia la jugada.'; ctxV4.unshift(nn); } } catch (e) { }
+    equipos(pFor, ver, ctxV4, eL, eV);
+    /* 6) que se vea Decidir */
+    var mostrar = function (k) {
+      [].forEach.call(tabs.querySelectorAll('.tb'), function (b) { b.classList.toggle('on', b.getAttribute('data-pv-t') === k || (k === 'evv' && b.classList.contains('evTabBtn'))); });
+      [].forEach.call(bodyEl.querySelectorAll('.pane'), function (x) { x.classList.toggle('on', x.id === id + k); });
+      if (k === 'nums') pasoLazy(pNum, p, eL, eV);
+      if (k === 'jgs' && conJug) jugadoresLazy(pJgs, p, id);
+    };
+    tabs._pvMostrar = mostrar;
+    mostrar('dec');
+    tabs.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.tb[data-pv-t]'); if (!b) return; e.stopPropagation(); mostrar(b.getAttribute('data-pv-t')); });
+    if (bodyEl._pvClick) bodyEl.removeEventListener('click', bodyEl._pvClick);   /* al repintar (llega la cuota de DraftKings) no se apilan los toques */
+    bodyEl.addEventListener('click', bodyEl._pvClick = function (e) {
+      var t = e.target.closest && e.target.closest('[data-pv-ir],[data-pv-guardar],[data-pv-otra],.pvFil button'); if (!t || !bodyEl.contains(t)) return; e.stopPropagation();
+      if (t.hasAttribute('data-pv-ir')) { var k = t.getAttribute('data-pv-ir'); if (k === 'evv') { var eb = tabs.querySelector('.evTabBtn'); if (eb) eb.click(); } else mostrar(k); return; }
+      if (t.hasAttribute('data-pv-otra')) { pintarDecidir(pDec, c, null); pDec.querySelector('[data-pv-jug]').innerHTML = jugadaEsperando(c); cargarDecidir(pDec, c); return; }
+      if (t.hasAttribute('data-pv-guardar')) { guardar(t, pDec._pvD, c); return; }
+      var w = t.closest('[data-pv-jgs]'); if (w) { w.setAttribute('data-f', t.getAttribute('data-f')); filtrar(w); if (t.getAttribute('data-f') === 'jug' && conJug) jugadoresLazy(pJgs, p, id); }
+    });
+    /* 7) la jugada (con precios) llega después */
+    pintarJugadas(pJgs, c, null);
+    cargarDecidir(pDec, c);
+    /* las barras pueden mejorar cuando llegan los tiros a puerta */
+    var reb = setInterval(function () { if (!D.contains(pDec)) { clearInterval(reb); return; } if (pDec._pvListo) { clearInterval(reb); if (!(pDec._pvD && pDec._pvD.i)) return; var bb = pNum.querySelector('[data-pv-barras]'); if (bb) bb.innerHTML = barras(c, pDec._pvD); } }, 1500);
+  }
+  function pasoLazy(pNum, p, eL, eV) {
+    var box = pNum.querySelector('[data-pv-paso]'); if (!box || box.getAttribute('data-ok')) return; box.setAttribute('data-ok', '1');
+    try { var base = root.bloqueBase(eL, eV, p.local, p.visita); box.innerHTML = root.pasoF(p, base, ''); if (root.OVAPaso && root.OVAPaso.enlazar) root.OVAPaso.enlazar(box); }
+    catch (e) { box.innerHTML = '<div class="pvCarg">No se pudo armar el paso a paso de este partido.</div>'; }
+  }
+  function jugadoresLazy(pJgs, p, id) {
+    var box = pJgs.querySelector('[data-pv-jugc]'); if (!box || box.getAttribute('data-ok')) return; box.setAttribute('data-ok', '1'); box.innerHTML = '';
+    try { var G = root; G.OVAJugFutbol.pintar(box, { p: p, slug: G.ESPN_SLUG[G.LIGA_ACTUAL], liga: G.LIGA_ACTUAL, terminados: G.TERMINADOS, mismoEquipo: G.mismoEquipo, parseESPN: G.parseESPN, base: G.ESPN_BASE, guardar: G.guardarPick }); }
+    catch (e) { box.innerHTML = '<div class="pvCarg">No se pudieron leer los jugadores.</div>'; }
+  }
+  function guardar(btn, d, c) {
+    var id = btn.getAttribute('data-pv-guardar'); if (!d || !d.js || typeof root.guardarPick !== 'function') return;
+    var j = d.js.filter(function (x) { return x.id === id; })[0]; if (!j) return; var cu = americana(j.c); if (cu == null) return;
+    root.guardarPick({ liga: root.LIGA_ACTUAL, local: c.local, visita: c.visita, fecha: c.p.fecha || '', mercado: 'J', jid: j.id, linea: j.l || null, seleccion: txt(j.n), probModelo: j.p, cuota: cu, centavos: Math.round(j.c), fuente: 'partido' });
+    btn.textContent = '✓ Guardado'; btn.disabled = true;
+  }
+
+  /* ---------- Ajustes → Pantalla del partido ---------- */
+  function item() {
+    var d = root.document, it = d.createElement('div'); it.className = 'dsItem dsPartido'; it.setAttribute('role', 'button'); it.tabIndex = 0;
+    function pinta() { it.innerHTML = '<span>⚽ Pantalla del partido: ' + (activo() ? 'nueva' : 'la de antes') + '</span><small>' + (activo() ? 'Decidir · Jugadas · Números · Equipos. Toca para volver al Veredicto de antes.' : 'Veredicto, Paso a paso, Forma y Jugadores. Toca para usar la nueva.') + ' Se ve al abrir el próximo partido.</small>'; }
+    function toca() { try { root.localStorage.setItem(KEY, activo() ? 'viejo' : 'nuevo'); } catch (e) { } pinta(); }
+    pinta(); it.addEventListener('click', toca); it.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toca(); } });
+    return it;
+  }
+
+  var API = { activo: activo, montar: montar, item: item, calificar: calificar, seCalifica: seCalifica, americana: americana, marcadores: marcadores, temporada: temporada, conf: conf, GRUPO: GRUPO, KEY: KEY };
+  root.OVAPartido = API;
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  /* se engancha al final de pintarGameBody (después de mejoras.js y torneos.js, que también lo envuelven) */
+  try {
+    if (typeof root.pintarGameBody === 'function' && root.document) {
+      var _pg = root.pintarGameBody;
+      root.pintarGameBody = function (bodyEl, p, eL, eV) { var r = _pg.apply(this, arguments); try { montar(bodyEl, p, eL, eV); } catch (e) { if (root.console) root.console.error('partido.js', e); } return r; };
+    }
+  } catch (e) { }
+})(typeof window !== 'undefined' ? window : globalThis);

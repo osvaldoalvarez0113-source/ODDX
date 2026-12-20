@@ -3035,6 +3035,9 @@ function verificarRegistro(){
       var realOU = totalReal>2.5 ? 'Más de 2.5' : 'Menos de 2.5';
       pick.estado = (pick.seleccion===realOU) ? 'ganado' : 'perdido';
       cambios = true;
+    } else if(pick.mercado==='J' && window.OVAPartido){   /* jugadas guardadas desde la pantalla nueva del partido (partido.js): doble oportunidad, goles, ambos, goles por equipo */
+      var eJ = window.OVAPartido.calificar(pick.jid, pick.linea, match.golesLocal, match.golesVisita);
+      if(eJ){ pick.estado = eJ; cambios = true; }
     } else if(pick.mercado==='BTTS'){
       var realBtts = (match.golesLocal>=1 && match.golesVisita>=1) ? 'Sí' : 'No';
       pick.estado = (pick.seleccion===realBtts) ? 'ganado' : 'perdido';
@@ -3742,5 +3745,6 @@ h3{display:flex;align-items:center;gap:6px}
 <script src="envivo.js"></script>
 <script src="cierre.js"></script>
 <script src="animar.js"></script>
+<script src="partido.js"></script>
 </body>
 </html>

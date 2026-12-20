@@ -45,6 +45,9 @@ function llenar(el){
  var x; try{ x=JSON.parse(el.getAttribute('data-jugada')); }catch(e){ el.innerHTML=''; return; }
  leer(x).then(function(h){ el.innerHTML=h||''; var v=el.closest&&el.closest('.v4'); if(v&&contesto(h)) v.setAttribute('data-rz','1'); },function(){ el.innerHTML='<div class="rz"><h3>No pude leer los precios</h3><p>Revisa la conexión.</p><button type="button">Probar otra vez</button></div>'; el.querySelector('button').onclick=function(e){ e.stopPropagation(); el.innerHTML=espera(); llenar(el); }; });
 }
-var API={mejor:mejor,empezo:empezo,cuota:cuota,contesto:contesto,hueco:hueco,toca:toca,buscar:buscar,clave:clave,PIEZAS:PIEZAS};
+/* la jugada en DATOS para la pantalla nueva del partido (partido.js): mismo cerebro (OVACalculadora.jugadaDatos), guardada 90 s */
+function datos(x){ var k='d|'+clave(x), m=MEM[k]; if(m&&(m.p||(m.t&&Date.now()-m.t<9e4))) return m.p||Promise.resolve(m.v);
+ var p=cargar().then(function(){ return root.OVACalculadora.jugadaDatos(x); }).then(function(v){ MEM[k]={t:Date.now(),v:v}; return v; },function(e){ delete MEM[k]; throw e; }); MEM[k]={p:p}; return p; }
+var API={datos:datos,mejor:mejor,empezo:empezo,cuota:cuota,contesto:contesto,hueco:hueco,toca:toca,buscar:buscar,clave:clave,PIEZAS:PIEZAS};
 root.OVALaJugada=API; if(typeof module!=='undefined'&&module.exports) module.exports=API;
 })(typeof window!=='undefined'?window:globalThis);

@@ -298,7 +298,7 @@
       /* ---------- 5) qué mirar antes (con las bajas que ya se sepan) ---------- */
       var bl = c.bajasL, bv = c.bajasV, hayB = (bl && bl.length) || (bv && bv.length), sabeB = !!(bl || bv);
       var lsB = sabeB ? '<li><b>Bajas confirmadas:</b> ' + nL + ': ' + ((bl && bl.length) ? bl.slice(0, 5).map(esc).join(', ') + (bl.length > 5 ? ' y ' + (bl.length - 5) + ' más' : '') : 'ninguna') + ' · ' + nV + ': ' + ((bv && bv.length) ? bv.slice(0, 5).map(esc).join(', ') + (bv.length > 5 ? ' y ' + (bv.length - 5) + ' más' : '') : 'ninguna') + '. La cuota de ahora ya las trae.</li>' :
-        '<li><b>Bajas:</b> todavía no se han cargado (mira Veredicto o Forma).</li>';
+        '<li><b>Bajas:</b> todavía no se han cargado (mira Forma o Equipos).</li>';
       if (hayB) corto.push('Bajas: ' + [[bl, nL], [bv, nV]].filter(function (x) { return x[0] && x[0].length; }).map(function (x) { return x[1] + ' sin ' + x[0].slice(0, 2).map(esc).join(' y ') + (x[0].length > 2 ? ' y ' + (x[0].length - 2) + ' más' : ''); }).join('; ') + '.');
       o += '<h3>' + (nO + 1) + ') Qué mirar antes</h3><ul class="psLs">' + (dep === 'tenis' ? '' : lsB) + (MIRAR[dep] || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
 
