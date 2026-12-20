@@ -1,4 +1,5 @@
 'use strict';
+process.env.TZ = 'America/Chicago';   /* las horas como las ve Osvaldo (Houston) */
 /* OVA UNO con juegos de verdad: lo mismo que enseña uno.html (la mejor, un juego completo, tu modelo, noticias y en vivo). No guarda nada. vivo.yml, modo «probar», partido = uno */
 /* en el teléfono valores-nba.json se pide al mismo sitio; aquí se lee del repo */
 const fs = require('fs'), f0 = global.fetch; global.fetch = (u, o) => /^valores-nba\.json/.test(String(u)) ? Promise.resolve(new Response(fs.readFileSync(__dirname + '/../valores-nba.json'))) : f0(u, o);
@@ -10,6 +11,7 @@ const LIGA = 'https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/l
   const jg = Object.values(x.jg || {}); console.log('LISTA DE HOY: ' + jg.length + ' juegos con G' + ', ' + jg.filter(z => z.val).length + ' con V');
   jg.slice(0, 12).forEach(z => console.log('  ' + z.g.dep + ' · ' + (z.g.dep === 'fut' ? z.g.h.c + ' – ' + z.g.a.c : z.g.a.c + ' – ' + z.g.h.c) + ' · G ' + (z.gan ? z.gan.n.replace(/<[^>]+>/g, '') + ' ' + Math.round(100 * z.gan.p) + '%' : '—') + (z.val ? ' · V ' + z.val.n.replace(/<[^>]+>/g, '') + ' ' + Math.round(100 * z.val.p) + '% a ' + Math.round(z.val.c) + '¢ (' + z.val.v + ')' : '')));
   const lg = await C.pedir(LIGA), tx = z => { const r = U.respuesta(z.j, { dep: z.g.dep, ts: z.g.ts, once: z.once }, false, a); return z.j.n + ' | ' + U.quienes(z.g) + ' | ' + U.cuando(z.g.ts, a) + ' | ' + p0(z.j.p) + ' a ' + Math.round(z.j.c) + '¢ tope ' + z.j.tope + '¢ | ' + r.t + ' | guarda ' + JSON.stringify(U.ladoDe(z.j)); };
+  (x.hems || []).slice().sort((p, q) => q.j.p - p.j.p).forEach(h => console.log('   HEMBRA? ' + h.j.n.replace(/<[^>]+>/g, '') + ' | ' + U.quienes(h.g) + ' | ' + U.cuando(h.g.ts, a) + ' | ' + p0(h.j.p) + ' a ' + Math.round(h.j.c) + '¢'));
   console.log('HEMBRA: ' + (x.hembra ? x.hembra.j.n + ' | ' + U.quienes(x.hembra.g) + ' | ' + U.cuando(x.hembra.g.ts, a) + ' | ' + p0(x.hembra.j.p) + ' a ' + Math.round(x.hembra.j.c) + '¢' : 'ninguna') + ' (' + (x.hembras || 0) + ' candidatas)');
   if (x.r) { console.log('LA MEJOR: ' + tx(x.r.mejor)); x.r.todas.forEach(z => console.log('   ' + tx(z))); }
   let n = 0, con = 0, seg = 0, mal = 0; const gs = []; for (const l of C.LIGAS) for (const d of [...new Set([T.diaJuego(a), T.diaJuego(a + 864e5)])]) { const j = await C.callado(C.pedir(C.url.dia(l, d))); if (j) gs.push(...T.leerJuegos(j, l)); }
