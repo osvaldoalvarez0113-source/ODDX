@@ -24,7 +24,9 @@
 
   /* grupos de jugadas (ids de calculadora.js) */
   var GRUPO = { L: 'gan', V: 'gan', E: 'gan', LX: 'gan', XV: 'gan', Ldnb: 'gan', Vdnb: 'gan', o15: 'gol', o25: 'gol', o35: 'gol', u15: 'gol', u25: 'gol', u35: 'gol', Lg1: 'gol', Lg2: 'gol', Vg1: 'gol', Vg2: 'gol', bt: 'amb', nbt: 'amb', h05: 't1', h15: 't1' };
-  var GNOM = { gan: 'Ganador', gol: 'Goles', amb: 'Ambos marcan', t1: 'Primer tiempo' };
+  /* EE. UU. (calculadora.js): L/V gana, M/N total, ML/MV gana por más de X, PL/PV +X, GL/GV y UL/UV puntos (goles, carreras) de un equipo */
+  ['M', 'N'].forEach(function (k) { GRUPO[k] = 'tot'; }); ['ML', 'MV', 'PL', 'PV'].forEach(function (k) { GRUPO[k] = 'han'; }); ['GL', 'GV', 'UL', 'UV'].forEach(function (k) { GRUPO[k] = 'eqp'; });
+  var GNOM = { gan: 'Ganador', gol: 'Goles', amb: 'Ambos marcan', t1: 'Primer tiempo', tot: 'Total', han: 'Hándicap', eqp: 'Por equipo' };
 
   /* ---------- Mis picks: las jugadas que se califican solas con el marcador final (90 min) ---------- */
   function calificar(id, l, gl, gv) {
@@ -53,6 +55,19 @@
     return null;   /* primer tiempo: no hay marcador del descanso en el registro */
   }
   function seCalifica(id) { return calificar(id, null, 1, 0) !== null; }
+  /* EE. UU.: marcador final del local (sL) y la visita (sV); l = la línea (siempre .5 en Kalshi; si es entera y empata, se devuelve) */
+  function calificarUS(id, l, sL, sV) {
+    sL = +sL; sV = +sV; if (!isFinite(sL) || !isFinite(sV)) return null; l = +l; var t = sL + sV, m = sL - sV, r = function (x) { return x > 0 ? 'ganado' : x < 0 ? 'perdido' : 'push'; };
+    switch (id) {
+      case 'L': return r(m); case 'V': return r(-m);
+      case 'M': return r(t - l); case 'N': return r(l - t);
+      case 'ML': return r(m - l); case 'MV': return r(-m - l);
+      case 'PL': return r(m + l); case 'PV': return r(-m + l);
+      case 'GL': return r(sL - l); case 'GV': return r(sV - l);
+      case 'UL': return r(l - sL); case 'UV': return r(l - sV);
+    }
+    return null;
+  }
   /* centavos → cuota americana (la que guarda Mis picks) */
   function americana(c) { if (!(c > 0 && c < 100)) return null; var d = 100 / c; return d >= 2 ? Math.round((d - 1) * 100) : -Math.round(100 / (d - 1)); }
 
@@ -96,7 +111,7 @@
     '.pvAro .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}' +
     '.pvAro .c b{font-size:34px;font-weight:300;line-height:1}.pvAro .c b small{font-size:14px;color:var(--mut)}.pvAro .c span{font-size:10px;color:var(--mut);margin-top:4px}' +
     '.pvJug .t{flex:1;min-width:0}.pvJug .k{font-size:11px;letter-spacing:.14em;color:var(--mut)}' +
-    '.pvJug h3{font-size:20px;font-weight:500;line-height:1.2;margin:4px 0 0;color:var(--txt);letter-spacing:0;text-transform:none;border:0!important;padding:0!important}' +
+    '.pvJug h3{font-size:20px;font-weight:500;line-height:1.2;margin:4px 0 0;color:var(--txt);letter-spacing:0;text-transform:none;border:0!important;padding:0!important;background:none!important}.pvJug h3::before,.pvJug h3::after{display:none!important}' +
     '.pvJug .s{font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.4}' +
     '.pvEst{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;border:1px solid currentColor;border-radius:999px;padding:3px 10px;margin-top:8px}' +
     '.pvEst i{width:6px;height:6px;border-radius:50%;background:currentColor}.pvEst.si{color:var(--good)}.pvEst.es,.pvEst.casi{color:var(--hot)}.pvEst.no{color:var(--mut)}' +
@@ -156,7 +171,8 @@
     '@keyframes pvCrece{from{transform:scaleX(0)}}@media (prefers-reduced-motion:reduce){.pvHead .br i{animation:none}}' +
     '.pvHead .ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}.pvHead .ps div{min-width:0}.pvHead .ps div:nth-child(2){text-align:center}.pvHead .ps div:last-child{text-align:right}' +
     '.pvHead .ps b{display:block;font-size:30px;font-weight:600;line-height:1.05;letter-spacing:-.01em}.pvHead .ps span{display:block;font-size:15px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-    '.pvHead .fu{text-align:center;font-size:11.5px;color:var(--mut2);margin-top:8px}';
+    '.pvHead .fu{text-align:center;font-size:11.5px;color:var(--mut2);margin-top:8px}' +
+    '.pvHead .br.dos i:nth-child(2){border-radius:2px 6px 6px 2px;background:var(--pvV,var(--acc2,var(--acc)))}.pvHead .ps.dos{grid-template-columns:1fr 1fr}.pvHead .ps.dos div:last-child{text-align:right}';
   function estilo() { var d = root.document; if (d.getElementById('pvCss')) return; var st = d.createElement('style'); st.id = 'pvCss'; st.textContent = CSS; d.head.appendChild(st); }
 
   function sec(et, html, extra) { return '<section class="pvSec"' + (extra || '') + '><div class="pvEt">' + et + '</div>' + html + '</section>'; }
@@ -214,9 +230,9 @@
   }
   function jugadaHtml(c, d) {
     var p = c.p, L = esc(c.local), V = esc(c.visita);
-    if (p.terminado) {
-      var gl = p.golesLocal, gv = p.golesVisita;
-      return '<div class="pvJug">' + (c.u ? aro(c.u[c.fi], 'no', 'antes del partido') : '') + '<div class="t"><div class="k">PARTIDO TERMINADO</div><h3>' + L + ' ' + (gl != null ? gl : '') + ' – ' + (gv != null ? gv : '') + ' ' + V + '</h3>' +
+    if (c.fin) {
+      var gl = c.fin[0], gv = c.fin[1];
+      return '<div class="pvJug">' + (c.u ? aro(c.u[c.fi], 'no', 'antes del partido') : '') + '<div class="t"><div class="k">PARTIDO TERMINADO</div><h3>' + (c.izq === 'V' ? V + ' ' + gv + ' – ' + gl + ' ' + L : L + ' ' + (gl != null ? gl : '') + ' – ' + (gv != null ? gv : '') + ' ' + V) + '</h3>' +
         '<div class="s">El aro dice lo que daba el mercado a ' + esc(c.fav) + ' antes del partido.</div></div></div>';
     }
     if (d === 'empezo' || (!d && c.ts && c.ts < Date.now() - 3e5)) {
@@ -279,12 +295,12 @@
   }
   function barraHtml(c, d) {
     var j = d && (d.j || (d.t && d.t.gan)); if (!j) return '';
-    var k = d.j ? d.kal : null, cu = Math.round(j.c), ok = seCalifica(j.id) && americana(j.c) != null;
+    var k = d.j ? d.kal : null, cu = Math.round(j.c), ok = (c.empate ? seCalifica(j.id) : calificarUS(j.id, 1.5, 1, 0) !== null) && americana(j.c) != null && !!c.guardar;
     var arriba = k ? 'En Kalshi: el <b>' + k.s + '</b> de «' + esc(k.m) + '»' : (j.kal ? 'Kalshi' : 'La casa') + ' · ' + j.n;
     var tope = d.j ? ' <small>no más de ' + j.tope + '¢</small>' : '';
     return '<div class="pvBar"><div><small>' + arriba + (d.j ? '' : ' (el favorito)') + '</small><b>' + cu + '¢' + tope + '</b>' +
       (d.j ? '<small>De cada 10 así, acierta cerca de ' + Math.round(10 * j.p) + '.</small>' : '') + '</div>' +
-      (ok ? '<button type="button" class="pvBtn" data-pv-guardar="' + esc(j.id) + '">Guardar pick</button>' : '<small style="max-width:120px">Esta no se califica sola (1er tiempo)</small>') + '</div>';
+      (ok ? '<button type="button" class="pvBtn" data-pv-guardar="' + esc(j.id) + '">Guardar pick</button>' : '<small style="max-width:120px">Esta no se califica sola: anótala tú</small>') + '</div>';
   }
   function pintarDecidir(pane, c, d) {
     var dec = pane.querySelector('[data-pv-dec]'); if (!dec) return;
@@ -299,10 +315,10 @@
   }
   function cargarDecidir(pane, c) {
     var L = root.OVALaJugada;
-    if (c.p.terminado || !L || !L.datos) { pintarDecidir(pane, c, null); pane._pvListo = true; return; }
-    if (c.ts && c.ts < Date.now() - 3e5) { pintarDecidir(pane, c, 'empezo'); return; }
-    var x = { dep: 'fut', slug: c.slug, id: c.p.id ? String(c.p.id) : '', local: c.local, visita: c.visita, ts: c.ts };
-    if (!c.slug || !(c.ts > 0)) { pintarDecidir(pane, c, null); pane._pvListo = true; return; }
+    if (c.fin || !L || !L.datos) { pintarDecidir(pane, c, null); pane._pvListo = true; return; }
+    if (c.ts && c.ts < Date.now() - 3e5) { pintarDecidir(pane, c, 'empezo'); pane._pvListo = true; return; }
+    var x = c.x || { dep: c.dep || 'fut', slug: c.slug, id: c.p && c.p.id ? String(c.p.id) : '', local: c.local, visita: c.visita, ts: c.ts };
+    if ((x.dep === 'fut' && !x.slug) || !(c.ts > 0)) { pintarDecidir(pane, c, null); pane._pvListo = true; return; }
     L.datos(x).then(function (d) {
       if (!root.document.contains(pane)) return;
       pintarDecidir(pane, c, d == null ? 'nada' : d);
@@ -314,6 +330,7 @@
   function jugadasDesdeModelo(c) {
     /* sin precios: las del 1X2 de arriba (mercado si hay) y las de goles del modelo, marcadas como tales */
     var u = c.u, r = c.r, o = [], L = esc(c.local), V = esc(c.visita); if (!u) return o;
+    if (!c.empate) return [{ id: 'L', n: 'Gana ' + L, p: u[0] }, { id: 'V', n: 'Gana ' + V, p: u[2] }];
     o.push({ id: 'L', n: 'Gana ' + L, p: u[0] }, { id: 'E', n: 'Empate', p: u[1] }, { id: 'V', n: 'Gana ' + V, p: u[2] }, { id: 'LX', n: L + ' o empate', p: u[0] + u[1] }, { id: 'XV', n: V + ' o empate', p: u[2] + u[1] });
     if (r) { [1.5, 2.5, 3.5].forEach(function (l) { if (r.overLin && r.overLin[l] != null) { var k = 'o' + String(l).replace('.', ''); o.push({ id: k, n: 'Más de ' + l + ' goles', p: r.overLin[l], mod: 1 }); } });
       if (r.pBtts != null) o.push({ id: 'bt', n: 'Ambos marcan', p: r.pBtts, mod: 1 });
@@ -358,7 +375,7 @@
   }
   function abrev(n) { n = String(n || ''); var w = n.split(/\s+/).filter(function (x) { return x.length > 2; }); return (w.length ? w[w.length - 1] : n).slice(0, 3).toUpperCase(); }
   function jugadasBase(c, conJug) {
-    var f = [['todas', 'Todas'], ['gan', 'Ganador'], ['gol', 'Goles'], ['amb', 'Ambos'], ['t1', '1er tiempo']];
+    var f = c.filtros || [['todas', 'Todas'], ['gan', 'Ganador'], ['gol', 'Goles'], ['amb', 'Ambos'], ['t1', '1er tiempo']];
     if (conJug) f.push(['jug', 'Jugadores']);
     return '<div class="pvW" data-pv-jgs data-f="todas"><div class="pvFil">' + f.map(function (x) { return '<button type="button" data-f="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       '<div class="pvEt" style="margin-top:12px"><span>De más a menos probable</span><small>sale · cuesta</small></div>' +
@@ -384,15 +401,14 @@
     return sec('La temporada <small>esta competencia</small>', h);
   }
   function numerosBase(c) {
-    return '<div class="pvW" data-pv-nums><div data-pv-barras>' + barras(c, null) + '</div>' +
+    return '<div class="pvW" data-pv-nums><div data-pv-barras>' + (c.barras ? c.barras(null) : barras(c, null)) + '</div>' +
       '<section class="pvSec"><div class="pvEt">De dónde sale el % <small>paso a paso</small></div><div data-pv-paso><div class="pvCarg">Se arma al abrir esta pestaña.</div></div></section>' +
       '<section class="pvSec" data-pv-merc><div class="pvEt">El mercado da el %</div></section>' +
-      '<section class="pvSec" data-pv-mod><div class="pvEt">El Modelo OVA · segunda opinión</div></section></div>';
+      '<section class="pvSec" data-pv-mod><div class="pvEt">El Modelo OVA · segunda opinión</div></section><div data-pv-numx></div></div>';
   }
 
   /* ---------- EQUIPOS ---------- */
-  function equipos(paneFor, ver, ctxV4, eL, eV) {
-    var w = root.document.createElement('div'); w.className = 'pvW'; w.setAttribute('data-pv-eq', '');
+  function equipos(paneFor, w, ctxV4, eL, eV) {
     var hijos = [].slice.call(paneFor.childNodes), grupos = [], cur = null;
     hijos.forEach(function (n) { if (n.nodeType === 1 && n.tagName === 'H3') { cur = { t: n.textContent, l: [] }; grupos.push(cur); n.parentNode.removeChild(n); } else if (cur) cur.l.push(n); });
     var de = function (re) { var g = grupos.filter(function (x) { return re.test(x.t); })[0]; return g ? g.l : []; };
@@ -406,13 +422,12 @@
     try { if (typeof root.tablaPosicionesHtml === 'function') { var t = root.document.createElement('div'); t.innerHTML = root.tablaPosicionesHtml(eL, eV); if (t.textContent.trim()) S('Tabla', [t]); } } catch (e) { }
     S('Noticias', de(/noticias/i));
     grupos.forEach(function (g) { if (!/Forma reciente|Lesionados|Cara a cara|Tendencias|noticias/i.test(g.t)) S(esc(g.t), g.l); });
-    paneFor.appendChild(w);
   }
 
   /* ---------- cabecera (como la pantalla Hoy): cuándo y dónde, la barra de 3 colores y los 3 % ---------- */
   function cuando(c) {
-    var p = c.p, G = root, liga = ''; try { liga = (G.LIGAS && G.LIGAS[G.LIGA_ACTUAL] && G.LIGAS[G.LIGA_ACTUAL].nombre) || ''; } catch (e) { }
-    if (p.terminado) return '<b>Final ' + (p.golesLocal != null ? p.golesLocal : '') + '–' + (p.golesVisita != null ? p.golesVisita : '') + '</b>' + (liga ? '<br>' + esc(liga) : '');
+    var liga = c.liga || '';
+    if (c.fin) return '<b>Final ' + (c.izq === 'V' ? c.fin[1] + '–' + c.fin[0] : c.fin[0] + '–' + c.fin[1]) + '</b>' + (liga ? '<br>' + esc(liga) : '');
     if (!(c.ts > 0)) return esc(liga);
     if (c.ts < Date.now()) return '<span class="vv">● En juego</span>' + (liga ? '<br>' + esc(liga) : '');
     var d = new Date(c.ts), h = '', dia = '';
@@ -425,96 +440,185 @@
     if (!c.u) return '';
     var u = c.u, P = function (x) { return Math.round(100 * x); };
     return '<div class="pvHead"><div class="cu">' + cuando(c) + '</div>' +
-      '<div class="br" aria-hidden="true"><i style="flex:' + P(u[0]) + '"></i><i style="flex:' + P(u[1]) + '"></i><i style="flex:' + P(u[2]) + '"></i></div>' +
-      '<div class="ps"><div><b>' + P(u[0]) + '%</b><span>' + esc(c.local) + '</span></div><div><b>' + P(u[1]) + '%</b><span>Empate</span></div><div><b>' + P(u[2]) + '%</b><span>' + esc(c.visita) + '</span></div></div>' +
-      '<div class="fu">' + (c.f ? 'Del mercado (' + esc(c.fuente) + ')' : 'Del Modelo OVA (sin precio del mercado)') + (c.gL > 0 && c.gV > 0 ? ' · goles esperados ' + c.gL.toFixed(1) + '–' + c.gV.toFixed(1) : '') + '</div></div>';
+      (c.empate ? '<div class="br" aria-hidden="true"><i style="flex:' + P(u[0]) + '"></i><i style="flex:' + P(u[1]) + '"></i><i style="flex:' + P(u[2]) + '"></i></div>' +
+      '<div class="ps"><div><b>' + P(u[0]) + '%</b><span>' + esc(c.local) + '</span></div><div><b>' + P(u[1]) + '%</b><span>Empate</span></div><div><b>' + P(u[2]) + '%</b><span>' + esc(c.visita) + '</span></div></div>'
+      /* sin empate (EE. UU., tenis): dos colores; a la izquierda la visita, como en las apps */
+      : (function () { var a = c.izq === 'V' ? [u[2], c.visita, u[0], c.local] : [u[0], c.local, u[2], c.visita];
+          return '<div class="br dos" aria-hidden="true"><i style="flex:' + P(a[0]) + '"></i><i style="flex:' + P(a[2]) + '"></i></div><div class="ps dos"><div><b>' + P(a[0]) + '%</b><span>' + esc(a[1]) + '</span></div><div><b>' + P(a[2]) + '%</b><span>' + esc(a[3]) + '</span></div></div>'; })()) +
+      '<div class="fu">' + (c.f ? 'Del mercado (' + esc(c.fuente) + ')' : 'Del Modelo OVA (sin precio del mercado)') + (c.extraCab ? ' · ' + c.extraCab : c.gL > 0 && c.gV > 0 ? ' · goles esperados ' + c.gL.toFixed(1) + '–' + c.gV.toFixed(1) : '') + '</div></div>';
   }
 
   /* ---------- montar: después de pintarGameBody, con todo lo de antes ya pintado ---------- */
-  function montar(bodyEl, p, eL, eV) {
-    if (!activo() || !bodyEl || !root.document) return;
-    var tabs = bodyEl.querySelector('.tabs[id$="tabs"]'); if (!tabs) return;
-    var id = tabs.id.slice(0, -4), D = root.document, ver = D.getElementById(id + 'ver'), pFor = D.getElementById(id + 'for');
-    if (!ver || !pFor || tabs.getAttribute('data-pv')) return;
+  /* ---------- el motor, igual para todos los deportes. o = {body, tabs, ver, c, viejos:[paneles de antes a esconder], numMover(w), eqArmar(w, ctxV4), paso(box), jug(box) o null, idBase} ---------- */
+  function montarGen(o) {
+    var bodyEl = o.body, tabs = o.tabs, ver = o.ver, c = o.c, D = root.document;
+    if (!tabs || !ver || tabs.getAttribute('data-pv')) return;
     estilo(); tabs.setAttribute('data-pv', '1'); tabs.classList.add('pvTabs');
-    var c = contexto(p, eL, eV);
-    /* la jugada de antes se apaga antes de que lajugada.js la busque: la pantalla nueva pide la misma jugada en datos (una sola vez) */
-    [].forEach.call(ver.querySelectorAll('[data-jugada]'), function (x) { x.parentNode.removeChild(x); });
-    /* 1) arriba de las pestañas, la cabecera como la pantalla Hoy (20-dic-2026; la de antes, con el aro, se queda en el Veredicto escondido) */
+    /* la jugada de antes se apaga antes de que lajugada.js la busque (la pantalla nueva la pide en datos, una sola vez); si trae el juego, se usa ese */
+    [].forEach.call(ver.querySelectorAll('[data-jugada]'), function (x) { try { if (!c.x) c.x = JSON.parse(x.getAttribute('data-jugada')); } catch (e) { } x.parentNode.removeChild(x); });
+    /* 1) arriba de las pestañas, la cabecera como la pantalla Hoy (la de antes, con el aro, se queda en el Veredicto escondido) */
     var cab = cabecera(c), hero = ver.querySelector('.ovaHero');
     if (cab) { var hd = D.createElement('div'); hd.innerHTML = cab; bodyEl.insertBefore(hd.firstChild, tabs); } else if (hero) bodyEl.insertBefore(hero, tabs);
     /* 2) las pestañas nuevas (En vivo la agrega envivo.js al final) */
     [].slice.call(tabs.querySelectorAll('.tb')).forEach(function (b) { if (!b.classList.contains('evTabBtn')) b.parentNode.removeChild(b); });
-    var conJug = !!(root.OVAJugFutbol && c.slug && D.getElementById(id + 'jug'));
-    var T = [['ver', 'dec', 'Decidir'], ['jgs', 'jgs', 'Jugadas'], ['nums', 'nums', 'Números'], ['for', 'for', 'Equipos']], ev = tabs.querySelector('.evTabBtn');
+    var conJug = !!o.jug;
+    var T = [['ver', 'dec', 'Decidir'], ['jgs', 'jgs', 'Jugadas'], ['nums', 'nums', 'Números'], ['pveq', 'pveq', 'Equipos']], ev = tabs.querySelector('.evTabBtn');
     T.forEach(function (t, i) { var b = D.createElement('button'); b.type = 'button'; b.className = 'tb' + (i ? '' : ' on'); b.setAttribute('data-t', t[0]); b.setAttribute('data-pv-t', t[1]); b.textContent = t[2]; tabs.insertBefore(b, ev || null); });
-    /* 3) los paneles nuevos */
-    var mk = function (k, html) { var d = D.createElement('div'); d.className = 'pane'; d.id = id + k; d.setAttribute('data-p', k); d.innerHTML = html; ver.parentNode.insertBefore(d, ver); return d; };
-    var pDec = mk('dec', decidirBase(c)), pJgs = mk('jgs', jugadasBase(c, conJug)), pNum = mk('nums', numerosBase(c));
+    /* 3) los paneles nuevos (con data-p para envivo.js y con id si la app usa ids) */
+    var P = {}, mk = function (k, html) { var d = D.createElement('div'); d.className = 'pane'; if (o.idBase) d.id = o.idBase + k; d.setAttribute('data-p', k); d.setAttribute('data-pv-p', k); d.innerHTML = html; ver.parentNode.insertBefore(d, ver); P[k] = d; return d; };
+    var pDec = mk('dec', decidirBase(c)), pJgs = mk('jgs', jugadasBase(c, conJug)), pNum = mk('nums', numerosBase(c)), pEq = mk('pveq', '<div class="pvW" data-pv-eq></div>');
     /* la 🏆 de la liga: una copia del hueco para Decidir (liga.js llena todos los huecos de la página) */
     try { var lg = ver.querySelector('.ovaLiga:not([data-ok])'); if (lg) { var cl = lg.cloneNode(false); cl.removeAttribute('data-mov'); pDec.querySelector('[data-pv-resto]').appendChild(cl); } } catch (e) { }
-    /* 4) Números: los pasos 1 y 2 del Veredicto (mercado y modelo) y «Cómo se lee» se mudan aquí */
+    /* 4) Números: los pasos 1 y 2 del Veredicto (mercado y modelo) y «Cómo se lee» se mudan aquí; luego lo propio del deporte */
     var v4 = ver.querySelector('.rv.v4'), cajas = v4 ? [].slice.call(v4.children).filter(function (n) { return n.classList && n.classList.contains('v4Caja') && !n.classList.contains('v4Concl'); }) : [];
     if (cajas[0]) pNum.querySelector('[data-pv-merc]').appendChild(cajas[0]); else pNum.querySelector('[data-pv-merc]').style.display = 'none';
     if (cajas[1]) pNum.querySelector('[data-pv-mod]').appendChild(cajas[1]); else pNum.querySelector('[data-pv-mod]').style.display = 'none';
-    var como = ver.querySelector('details.comoLee'); if (como) pNum.querySelector('.pvW').appendChild(como);
-    /* 5) Equipos: la Forma de antes + el contexto del paso 3 (cómo vienen jugando, memoria, observaciones) */
+    try { if (o.numMover) o.numMover(pNum.querySelector('[data-pv-numx]')); } catch (e) { }
+    [].forEach.call(ver.querySelectorAll('details.comoLee'), function (x) { if (/Cómo se lee|confiable/i.test(x.textContent.slice(0, 80))) pNum.querySelector('.pvW').appendChild(x); });
+    if (!o.paso) { var pp = pNum.querySelector('[data-pv-paso]'); if (pp) pp.parentNode.style.display = 'none'; }
+    /* 5) Equipos: lo de Forma de antes + el contexto del paso 3 (cómo vienen jugando, memoria, observaciones) */
     var ctxV4 = []; try { var det = cajas[2] && cajas[2].querySelector('details[data-v4-ctx]'); if (det) ctxV4 = [].slice.call(det.childNodes).filter(function (n) { return !(n.tagName === 'SUMMARY'); });
-      var nada = cajas[2] && cajas[2].querySelector('.v4Nada'); if (nada && ctxV4.length) { var nn = D.createElement('p'); nn.className = 'pvNota'; nn.textContent = 'En fútbol todavía ninguna señal pasó la medición: esto es contexto y no cambia la jugada.'; ctxV4.unshift(nn); } } catch (e) { }
-    equipos(pFor, ver, ctxV4, eL, eV);
+      var sen = cajas[2] && [].slice.call(cajas[2].childNodes).filter(function (n) { return n !== det && n.nodeType === 1 && !/v4Paso|v4Tit/.test(n.className || '') && n.textContent.trim(); });
+      if (sen && sen.length) ctxV4 = sen.concat(ctxV4); } catch (e) { }
+    try { o.eqArmar(pEq.querySelector('[data-pv-eq]'), ctxV4); } catch (e) { if (root.console) root.console.error('partido.js equipos', e); }
     /* 6) que se vea Decidir */
+    var viejos = o.viejos || [];
     var mostrar = function (k) {
-      [].forEach.call(tabs.querySelectorAll('.tb'), function (b) { b.classList.toggle('on', b.getAttribute('data-pv-t') === k || (k === 'evv' && b.classList.contains('evTabBtn'))); });
-      [].forEach.call(bodyEl.querySelectorAll('.pane'), function (x) { x.classList.toggle('on', x.id === id + k); });
-      if (k === 'nums') pasoLazy(pNum, p, eL, eV);
-      if (k === 'jgs' && conJug) jugadoresLazy(pJgs, p, id);
+      var kk = k === 'jug' ? 'jgs' : k;
+      [].forEach.call(tabs.querySelectorAll('.tb'), function (b) { b.classList.toggle('on', b.getAttribute('data-pv-t') === kk || (k === 'evv' && b.classList.contains('evTabBtn'))); });
+      [].forEach.call(bodyEl.querySelectorAll('.pane'), function (x) { x.classList.toggle('on', x === P[kk]); });
+      if (k === 'nums' && o.paso) { var box = pNum.querySelector('[data-pv-paso]'); if (box && !box.getAttribute('data-ok')) { box.setAttribute('data-ok', '1'); try { o.paso(box); } catch (e) { box.innerHTML = '<div class="pvCarg">No se pudo armar el paso a paso de este juego.</div>'; } } }
+      if ((k === 'jgs' || k === 'jug') && conJug) { var bj = pJgs.querySelector('[data-pv-jugc]'); if (bj && !bj.getAttribute('data-ok')) { bj.setAttribute('data-ok', '1'); bj.innerHTML = ''; try { o.jug(bj); } catch (e) { bj.innerHTML = '<div class="pvCarg">No se pudieron leer los jugadores.</div>'; } } }
     };
     tabs._pvMostrar = mostrar;
     mostrar('dec');
     tabs.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.tb[data-pv-t]'); if (!b) return; e.stopPropagation(); mostrar(b.getAttribute('data-pv-t')); });
-    if (bodyEl._pvClick) bodyEl.removeEventListener('click', bodyEl._pvClick);   /* al repintar (llega la cuota de DraftKings) no se apilan los toques */
+    if (bodyEl._pvClick) bodyEl.removeEventListener('click', bodyEl._pvClick);   /* al repintar no se apilan los toques */
     bodyEl.addEventListener('click', bodyEl._pvClick = function (e) {
       var t = e.target.closest && e.target.closest('[data-pv-ir],[data-pv-guardar],[data-pv-otra],.pvFil button'); if (!t || !bodyEl.contains(t)) return; e.stopPropagation();
       if (t.hasAttribute('data-pv-ir')) { var k = t.getAttribute('data-pv-ir'); if (k === 'evv') { var eb = tabs.querySelector('.evTabBtn'); if (eb) eb.click(); } else mostrar(k); return; }
       if (t.hasAttribute('data-pv-otra')) { pintarDecidir(pDec, c, null); pDec.querySelector('[data-pv-jug]').innerHTML = jugadaEsperando(c); cargarDecidir(pDec, c); return; }
       if (t.hasAttribute('data-pv-guardar')) { guardar(t, pDec._pvD, c); return; }
-      var w = t.closest('[data-pv-jgs]'); if (w) { w.setAttribute('data-f', t.getAttribute('data-f')); filtrar(w); if (t.getAttribute('data-f') === 'jug' && conJug) jugadoresLazy(pJgs, p, id); }
+      var w = t.closest('[data-pv-jgs]'); if (w) { w.setAttribute('data-f', t.getAttribute('data-f')); filtrar(w); if (t.getAttribute('data-f') === 'jug') mostrar('jug'); }
     });
     /* 7) la jugada (con precios) llega después */
     pintarJugadas(pJgs, c, null);
     cargarDecidir(pDec, c);
     /* las barras pueden mejorar cuando llegan los tiros a puerta */
-    var reb = setInterval(function () { if (!D.contains(pDec)) { clearInterval(reb); return; } if (pDec._pvListo) { clearInterval(reb); if (!(pDec._pvD && pDec._pvD.i)) return; var bb = pNum.querySelector('[data-pv-barras]'); if (bb) bb.innerHTML = barras(c, pDec._pvD); } }, 1500);
+    if (!c.barras) { var reb = setInterval(function () { if (!D.contains(pDec)) { clearInterval(reb); return; } if (pDec._pvListo) { clearInterval(reb); if (!(pDec._pvD && pDec._pvD.i)) return; var bb = pNum.querySelector('[data-pv-barras]'); if (bb) bb.innerHTML = barras(c, pDec._pvD); } }, 1500); }
+    return P;
   }
-  function pasoLazy(pNum, p, eL, eV) {
-    var box = pNum.querySelector('[data-pv-paso]'); if (!box || box.getAttribute('data-ok')) return; box.setAttribute('data-ok', '1');
-    try { var base = root.bloqueBase(eL, eV, p.local, p.visita); box.innerHTML = root.pasoF(p, base, ''); if (root.OVAPaso && root.OVAPaso.enlazar) root.OVAPaso.enlazar(box); }
-    catch (e) { box.innerHTML = '<div class="pvCarg">No se pudo armar el paso a paso de este partido.</div>'; }
-  }
-  function jugadoresLazy(pJgs, p, id) {
-    var box = pJgs.querySelector('[data-pv-jugc]'); if (!box || box.getAttribute('data-ok')) return; box.setAttribute('data-ok', '1'); box.innerHTML = '';
-    try { var G = root; G.OVAJugFutbol.pintar(box, { p: p, slug: G.ESPN_SLUG[G.LIGA_ACTUAL], liga: G.LIGA_ACTUAL, terminados: G.TERMINADOS, mismoEquipo: G.mismoEquipo, parseESPN: G.parseESPN, base: G.ESPN_BASE, guardar: G.guardarPick }); }
-    catch (e) { box.innerHTML = '<div class="pvCarg">No se pudieron leer los jugadores.</div>'; }
+
+  /* ---------- FÚTBOL (futbol.html, pintarGameBody) ---------- */
+  function montar(bodyEl, p, eL, eV) {
+    if (!activo() || !bodyEl || !root.document) return;
+    var tabs = bodyEl.querySelector('.tabs[id$="tabs"]'); if (!tabs) return;
+    var id = tabs.id.slice(0, -4), D = root.document, ver = D.getElementById(id + 'ver'), pFor = D.getElementById(id + 'for');
+    if (!ver || !pFor) return;
+    var c = contexto(p, eL, eV), G = root;
+    c.dep = 'fut'; c.empate = true; c.izq = 'L';
+    try { c.liga = (G.LIGAS && G.LIGAS[G.LIGA_ACTUAL] && G.LIGAS[G.LIGA_ACTUAL].nombre) || ''; } catch (e) { }
+    if (p.terminado) c.fin = [p.golesLocal, p.golesVisita];
+    c.guardar = function (j) { if (typeof G.guardarPick !== 'function') return false; G.guardarPick({ liga: G.LIGA_ACTUAL, local: c.local, visita: c.visita, fecha: p.fecha || '', mercado: 'J', jid: j.id, linea: j.l || null, seleccion: txt(j.n), probModelo: j.p, cuota: americana(j.c), centavos: Math.round(j.c), fuente: 'partido' }); return true; };
+    var conJug = !!(G.OVAJugFutbol && c.slug && D.getElementById(id + 'jug'));
+    montarGen({ body: bodyEl, tabs: tabs, ver: ver, c: c, idBase: id,
+      paso: function (box) { var base = G.bloqueBase(eL, eV, p.local, p.visita); box.innerHTML = G.pasoF(p, base, ''); if (G.OVAPaso && G.OVAPaso.enlazar) G.OVAPaso.enlazar(box); },
+      jug: conJug ? function (box) { G.OVAJugFutbol.pintar(box, { p: p, slug: G.ESPN_SLUG[G.LIGA_ACTUAL], liga: G.LIGA_ACTUAL, terminados: G.TERMINADOS, mismoEquipo: G.mismoEquipo, parseESPN: G.parseESPN, base: G.ESPN_BASE, guardar: G.guardarPick }); } : null,
+      eqArmar: function (w, ctxV4) { equipos(pFor, w, ctxV4, eL, eV); } });
   }
   function guardar(btn, d, c) {
-    var id = btn.getAttribute('data-pv-guardar'); if (!d || !d.js || typeof root.guardarPick !== 'function') return;
-    var j = d.js.filter(function (x) { return x.id === id; })[0]; if (!j) return; var cu = americana(j.c); if (cu == null) return;
-    root.guardarPick({ liga: root.LIGA_ACTUAL, local: c.local, visita: c.visita, fecha: c.p.fecha || '', mercado: 'J', jid: j.id, linea: j.l || null, seleccion: txt(j.n), probModelo: j.p, cuota: cu, centavos: Math.round(j.c), fuente: 'partido' });
-    btn.textContent = '✓ Guardado'; btn.disabled = true;
+    var id = btn.getAttribute('data-pv-guardar'); if (!d || !d.js || !c.guardar) return;
+    var j = d.js.filter(function (x) { return x.id === id; })[0]; if (!j || americana(j.c) == null) return;
+    if (c.guardar(j) !== false) { btn.textContent = '✓ Guardado'; btn.disabled = true; }
+  }
+
+  /* ---------- EE. UU.: lo que tienen en común NBA, NHL, NFL y MLB ---------- */
+  /* la temporada de cada equipo en barras, con los juegos ya jugados que tiene la app: [{h, a, hs, as, ts}] */
+  function barrasUS(c, juegos, temp, pts) {
+    var de = function (id) { var l = (juegos || []).filter(function (x) { return (x.h === id || x.a === id) && x.hs != null && x.as != null && (!temp || temp(x.ts) === temp(c.ts || Date.now())); }).sort(function (a, b) { return b.ts - a.ts; });
+      if (l.length < 3) return null; var o = { n: l.length, pf: 0, pc: 0, w: 0, w10: 0, n10: Math.min(10, l.length), wc: 0, nc: 0 };
+      l.forEach(function (x, i) { var loc = x.h === id, f = +(loc ? x.hs : x.as), cc = +(loc ? x.as : x.hs); o.pf += f; o.pc += cc; if (f > cc) { o.w++; if (i < 10) o.w10++; } if (loc === (id === c.idL)) { o.nc++; if (f > cc) o.wc++; } }); return o; };
+    var a = de(c.idL), b = de(c.idV); if (!a || !b) return '';
+    var izq = c.izq === 'V' ? [b, a, c.visita, c.local] : [a, b, c.local, c.visita];
+    var row = function (lab, x, y, mejor, fmt) {
+      var s = x + y, fa = s > 0 ? x / s : 0.5, fb = s > 0 ? y / s : 0.5, wa = mejor === 'mas' ? x > y : mejor === 'menos' ? x < y : false, wb = mejor === 'mas' ? y > x : mejor === 'menos' ? y < x : false;
+      return '<div class="pvCm"><div class="r"><b class="' + (wa ? 'w' : '') + '">' + fmt(x) + '</b><span>' + lab + '</span><b class="' + (wb ? 'w' : '') + '">' + fmt(y) + '</b></div>' +
+        '<div class="bb"><div><i class="' + (wa ? 'wl' : '') + '" style="width:' + (fa * 100).toFixed(0) + '%"></i></div><div><i class="' + (wb ? 'wv' : '') + '" style="width:' + (fb * 100).toFixed(0) + '%"></i></div></div></div>';
+    };
+    var f1 = function (x) { return x.toFixed(1); }, pcf = function (x) { return Math.round(x) + '%'; }, n0 = function (x) { return String(x); };
+    var A = izq[0], B = izq[1], unid = pts || 'puntos';
+    var h = '<div class="pvEq"><span class="l">' + esc(izq[2]) + '</span><span>' + A.n + ' y ' + B.n + ' juegos</span><span class="v">' + esc(izq[3]) + '</span></div>' +
+      row(mas1(unid) + ' a favor por juego', A.pf / A.n, B.pf / B.n, 'mas', f1) + row(mas1(unid) + ' en contra por juego', A.pc / A.n, B.pc / B.n, 'menos', f1) +
+      row('Ganados', 100 * A.w / A.n, 100 * B.w / B.n, 'mas', pcf) + row('Ganados de los últimos ' + Math.min(A.n10, B.n10), A.w10, B.w10, 'mas', n0) +
+      row((c.izq === 'V' ? 'Fuera · en casa' : 'En casa · fuera') + ' (ganados)', A.nc ? 100 * A.wc / A.nc : 0, B.nc ? 100 * B.wc / B.nc : 0, 'mas', pcf);
+    return sec('La temporada <small>ya jugados</small>', h);
+  }
+  /* agrupa lo de una pestaña vieja por sus <h3> y lo pasa a secciones nuevas: mapa = [[regex, título nuevo]] en el orden en que se quieren */
+  function porTitulos(viejo, w, mapa, ctxV4, ctxTit) {
+    var grupos = [], cur = null;
+    [].slice.call(viejo.childNodes).forEach(function (n) { if (n.nodeType === 1 && n.tagName === 'H3') { cur = { t: n.textContent, l: [] }; grupos.push(cur); n.parentNode.removeChild(n); } else if (cur) cur.l.push(n); else { cur = { t: '', l: [n] }; grupos.push(cur); } });
+    var S = function (t, nodos) { if (!nodos || !nodos.length || !nodos.some(function (n) { return n.nodeType === 1 || (n.textContent || '').trim(); })) return; var s = root.document.createElement('section'); s.className = 'pvSec';
+      s.innerHTML = t ? '<div class="pvEt">' + t + '</div>' : ''; nodos.forEach(function (n) { s.appendChild(n); }); w.appendChild(s); };
+    var usados = [];
+    mapa.forEach(function (m) {
+      if (m === 'ctx') { if (ctxV4 && ctxV4.length) S(ctxTit || 'Cómo vienen jugando y contexto <small>no mueve el %</small>', ctxV4); return; }
+      if (typeof m === 'function') { m(S); return; }
+      grupos.forEach(function (g) { if (usados.indexOf(g) < 0 && m[0].test(g.t)) { usados.push(g); S(m[1] == null ? esc(g.t) : m[1], g.l); } });
+    });
+    grupos.forEach(function (g) { if (usados.indexOf(g) < 0) S(esc(g.t), g.l); });
+  }
+  var FIL_US = [['todas', 'Todas'], ['gan', 'Ganador'], ['han', 'Hándicap'], ['tot', 'Total'], ['eqp', 'Por equipo']];
+
+  /* ---------- NBA, NHL y NFL: k = {dep, liga, unid, pr, mk, H, A, juegos, temp, guardar(pick), paso(box), jug(box)} ---------- */
+  function montarUS(body, g, k) {
+    if (!activo() || !body || !root.document) return;
+    var tabs = body.querySelector('.tabs'), ver = body.querySelector('.pane[data-p="ver"]'), pFor = body.querySelector('.pane[data-p="for"]'), pNumV = body.querySelector('.pane[data-p="num"]');
+    if (!tabs || !ver || !pFor) return;
+    var H = k.H, A = k.A, pr = k.pr, mk = k.mk;
+    var corto = function (n) { try { return root.OVAAnalista && root.OVAAnalista.corto ? root.OVAAnalista.corto(n, k.dep) : n; } catch (e) { return n; } };
+    var pS = mk ? mk.p : pr ? pr.pH : null;
+    var c = { dep: k.dep, empate: false, izq: 'V', local: corto(H.n), visita: corto(A.n), idL: g.h, idV: g.a, ts: g.done ? 0 : g.ts, liga: k.liga, filtros: FIL_US.concat(k.jug ? [['jug', 'Jugadores']] : []),
+      x: { dep: k.dep, slug: '', id: String(g.id), local: H.n, visita: A.n, ts: g.ts } };
+    if (k.dep === 'nhl') c.filtros = c.filtros.map(function (f) { return f[0] === 'han' ? ['han', 'Línea de gol'] : f; });
+    if (pS != null) { c.u = [pS, 0, 1 - pS]; c.fi = pS >= 0.5 ? 0 : 2; c.fav = c.fi === 0 ? c.local : c.visita; }
+    if (mk) { c.f = [mk.p, 0, 1 - mk.p]; c.fuente = mk.src === 'pin' ? 'Pinnacle' : mk.src === 'pred' ? (mk.live ? 'Polymarket en vivo' : 'Polymarket') : 'ESPN'; }
+    if (pr) { c.mod = [pr.pH, 0, 1 - pr.pH]; c.extraCab = 'margen ' + (pr.pm >= 0 ? c.local : c.visita) + ' ' + Math.abs(pr.pm).toFixed(1) + ' · total ' + pr.pt.toFixed(1); }
+    if (g.done && g.hs != null) { c.fin = [g.hs, g.as]; c.ts = 0; }
+    c.barras = function () { try { return barrasUS(c, k.juegos || [], k.temp || null, k.unid || 'puntos'); } catch (e) { return ''; } };
+    c.guardar = k.guardar ? function (j) { k.guardar({ hId: g.h, aId: g.a, hN: H.n, aN: A.n, ts: g.ts, mercado: 'J', jid: j.id, linea: j.l == null ? null : j.l, side: j.a, seleccion: txt(j.n), cuota: americana(j.c), prob: j.p, centavos: Math.round(j.c), fuente: 'partido' }); return true; } : null;
+    var posEl = null, adj = [].filter.call(ver.querySelectorAll('details.comoLee'), function (x) { return /Ajuste manual/i.test(x.textContent.slice(0, 60)); })[0];
+    montarGen({ body: body, tabs: tabs, ver: ver, c: c, paso: k.paso || null, jug: k.jug || null,
+      numMover: function (w) { if (!pNumV) return; posEl = pNumV.querySelector('[data-pos]'); if (posEl) { var h3 = posEl.previousElementSibling; if (h3 && h3.tagName === 'H3') h3.parentNode.removeChild(h3); posEl.parentNode.removeChild(posEl); }
+        porTitulos(pNumV, w, [[/^$/, 'Del modelo de OVA'], [/tramo|cuarto|mitad|periodo/i, null], [/Margen/i, null], [/hándicap|línea de gol/i, null], [/totales/i, 'Escalera de totales']]); },
+      eqArmar: function (w, ctxV4) {
+        porTitulos(pFor, w, [[/Forma reciente/i, 'Últimos juegos'], [/Lesionados/i, 'Bajas'], function (S) { if (adj) S('', [adj]); }, 'ctx', [/Cara a cara/i, 'Cara a cara'], function (S) { if (posEl) S('Tabla', [posEl]); }], ctxV4); } });
+  }
+  /* NBA: todo vive en nba.html (variables globales) */
+  function montarNBA(body, g) {
+    /* eslint-disable no-undef */
+    var Tf = typeof T === 'function' ? T : function () { return { n: '?', ab: '?' }; }, H = Tf(g.h), A = Tf(g.a), pr = null, mk = null;
+    try { pr = prediccion(g); } catch (e) { } try { mk = mkPN(g); } catch (e) { }
+    montarUS(body, g, { dep: 'nba', liga: 'NBA', unid: 'puntos', pr: pr, mk: mk, H: H, A: A, juegos: typeof GAMES !== 'undefined' ? GAMES : [], temp: typeof seasonOf === 'function' ? seasonOf : null,
+      guardar: typeof guardarPick === 'function' ? guardarPick : null,
+      paso: typeof pasoN === 'function' && pr ? function (box) { box.innerHTML = pasoN(g, pr, H, A); if (root.OVAPaso && root.OVAPaso.enlazar) root.OVAPaso.enlazar(box); } : null,
+      jug: root.OVAJugadores ? function (box) { root.OVAJugadores.pintar(box, g, H, A); } : null });
   }
 
   /* ---------- Ajustes → Pantalla del partido ---------- */
   function item() {
     var d = root.document, it = d.createElement('div'); it.className = 'dsItem dsPartido'; it.setAttribute('role', 'button'); it.tabIndex = 0;
-    function pinta() { it.innerHTML = '<span>⚽ Pantalla del partido: ' + (activo() ? 'nueva' : 'la de antes') + '</span><small>' + (activo() ? 'Decidir · Jugadas · Números · Equipos. Toca para volver al Veredicto de antes.' : 'Veredicto, Paso a paso, Forma y Jugadores. Toca para usar la nueva.') + ' Se ve al abrir el próximo partido.</small>'; }
+    function pinta() { it.innerHTML = '<span>🧭 Pantalla del partido: ' + (activo() ? 'nueva' : 'la de antes') + '</span><small>' + (activo() ? 'Decidir · Jugadas · Números · Equipos. Toca para volver al Veredicto de antes.' : 'Veredicto, Paso a paso, Forma y las demás pestañas de antes. Toca para usar la nueva.') + ' Se ve al abrir el próximo partido.</small>'; }
     function toca() { try { root.localStorage.setItem(KEY, activo() ? 'viejo' : 'nuevo'); } catch (e) { } pinta(); }
     pinta(); it.addEventListener('click', toca); it.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toca(); } });
     return it;
   }
 
-  var API = { activo: activo, montar: montar, item: item, calificar: calificar, seCalifica: seCalifica, americana: americana, marcadores: marcadores, temporada: temporada, conf: conf, GRUPO: GRUPO, KEY: KEY };
+  var API = { activo: activo, montar: montar, montarNBA: montarNBA, montarUS: montarUS, barrasUS: barrasUS, montarGen: montarGen, calificarUS: calificarUS, sec: sec, esc: esc, item: item, calificar: calificar, seCalifica: seCalifica, americana: americana, marcadores: marcadores, temporada: temporada, conf: conf, GRUPO: GRUPO, KEY: KEY };
   root.OVAPartido = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  /* NBA: se engancha al final de pintarCuerpo (nba.html) */
+  try { if (root.document && root.document.documentElement.getAttribute('data-app') === 'nba' && typeof root.pintarCuerpo === 'function') { var _pc = root.pintarCuerpo;
+    root.pintarCuerpo = function (body, g) { var r = _pc.apply(this, arguments); try { montarNBA(body, g); } catch (e) { if (root.console) root.console.error('partido.js nba', e); } return r; }; } } catch (e) { }
   /* se engancha al final de pintarGameBody (después de mejoras.js y torneos.js, que también lo envuelven) */
   try {
     if (typeof root.pintarGameBody === 'function' && root.document) {

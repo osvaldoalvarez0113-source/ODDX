@@ -84,6 +84,10 @@
   // resultado de un pick guardado: 'ganado' | 'perdido' | 'push'
   function resolverPick(dep, p, g) {
     const mar = g.hs - g.as, tot = g.hs + g.as - (dep === 'nhl' && g.so ? 1 : 0); let v;
+    if (p.mercado === 'J' && window.OVAPartido) {   /* jugadas guardadas desde la pantalla nueva (partido.js); en NHL el gol del shootout no cuenta para los totales */
+      const so = dep === 'nhl' && g.so && /^(M|N|GL|GV|UL|UV)$/.test(p.jid), sL = g.hs - (so && g.hs > g.as ? 1 : 0), sV = g.as - (so && g.as > g.hs ? 1 : 0);
+      return window.OVAPartido.calificarUS(p.jid, p.linea, sL, sV) || 'push';
+    }
     if (p.mercado === 'ML') v = mar === 0 ? 0 : (p.side === 'H' ? (mar > 0 ? 1 : -1) : (mar < 0 ? 1 : -1));
     else if (p.mercado === 'SPR') { const x = mar + p.linea; v = p.side === 'H' ? (x > 1e-9 ? 1 : (x < -1e-9 ? -1 : 0)) : (x < -1e-9 ? 1 : (x > 1e-9 ? -1 : 0)); }
     else { const x = tot - p.linea; v = p.side === 'O' ? (x > 1e-9 ? 1 : (x < -1e-9 ? -1 : 0)) : (x < -1e-9 ? 1 : (x > 1e-9 ? -1 : 0)); }
@@ -756,6 +760,12 @@
         btn.style.display = 'none';
       }).catch(() => { el.textContent = 'ESPN no devolvió la lista de lesionados ahora mismo.'; btn.disabled = false; btn.textContent = 'Reintentar'; });
     };
+    /* PANTALLA NUEVA DEL PARTIDO (partido.js, 20-dic-2026): reordena lo de arriba en Decidir · Jugadas · Números · Equipos */
+    try {
+      if (window.OVAPartido && window.OVAPartido.montarUS) window.OVAPartido.montarUS(body, g, { dep: DEP, liga: DEP.toUpperCase(), unid: SP.u, pr: pr, mk: pr.mk || null, H: H, A: A, juegos: GAMES, temp: seasonOf, guardar: guardarPick,
+        paso: box => { box.innerHTML = pasoU(g, pr, H, A); if (window.OVAPaso) window.OVAPaso.enlazar(box); },
+        jug: window.OVAJugadores ? box => { window.OVAJugadores.pintar.guardar = guardarPick; window.OVAJugadores.pintar(box, g, H, A, DEP); } : null });
+    } catch (e) { if (window.console) console.error('partido.js', e); }
   }
   function mercadoHtml(g, pr, H, A) {
     const o = g.odds || {}, pin = pinDe(g) || {};

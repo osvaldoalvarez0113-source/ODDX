@@ -157,7 +157,7 @@ function armarAjustes(a,cfg){
  apar.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); abrirApar(); } });
  v.insertBefore(apar,v.firstChild.nextSibling);
  if(a==='nba'||a==='nhl'||a==='nfl'){ v.insertBefore(itemSimple(),apar.nextSibling); vigilarSimple(); }
- if(a==='fut'&&root.OVAPartido&&root.OVAPartido.item){ try{ v.insertBefore(root.OVAPartido.item(),apar.nextSibling); }catch(e){} }   /* ⚽ pantalla del partido nueva o la de antes (partido.js) */
+ if((a==='fut'||a==='nba'||a==='nhl'||a==='nfl'||a==='mlb'||a==='tenis')&&root.OVAPartido&&root.OVAPartido.item){ try{ v.insertBefore(root.OVAPartido.item(),apar.nextSibling); }catch(e){} }   /* ⚽ pantalla del partido nueva o la de antes (partido.js) */
  var det=el('details','dsAv','<summary>Avanzado</summary>');
  var lista=el('div','dsLista');
  lista.appendChild(el('p','dsAviso','Herramientas para medir el modelo y revisar los datos. No hacen falta para el día a día.'));
