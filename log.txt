@@ -8,9 +8,9 @@ nba: mezcla {"mercado":0.185,"espn":0.12,"polymarket":0.147,"modelo-solo":0.126,
 nhl: mezcla {"mercado":0.26,"polymarket":0.28,"modelo":0.205,"ova":0.255}
 nfl: mezcla esperando (60 de 150 calificados)
 mlb: mezcla esperando (0 de 150 calificados)
-futbol: mezcla {"mercado":0.429,"polymarket":0.226,"modelo":0.138,"clubelo":0.207}
+futbol: mezcla {"mercado":0.429,"polymarket":0.226,"modelo":0.139,"clubelo":0.206}
 tenis: mezcla {"modelo":0.343,"tennisabstract":0.657}
-nba: 20 partidos vistos · 18 guardados/refrescados antes de empezar · ESPN 18
+nba: 20 partidos vistos · 17 guardados/refrescados antes de empezar · ESPN 17
 nhl: 14 partidos vistos · 12 guardados/refrescados antes de empezar · ESPN 0
 nfl: con modelo de afuera 16
 nfl: 16 partidos vistos · 5 guardados/refrescados antes de empezar · ESPN 5
@@ -21,4 +21,4 @@ tenis: con modelo de afuera 25
 tenis: 35 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
 récord: 1 juegos sellados con el titular de ese momento
 avisos: tema privado sí · pendientes 2 · problemas del vigilante 1 · detective 0 grupos
-calificados ahora: 1 · ascensos: 0 · total guardados: 1179
+calificados ahora: 2 · ascensos: 0 · total guardados: 1179
