@@ -337,18 +337,19 @@
       try { var g1 = root.gol1T(c.ou ? c.ou[0] : r.overLin[2.5]); if (g1 != null) o.push({ id: 'h05', n: 'Hay gol en el 1er tiempo', p: g1, mod: 1 }); } catch (e) { } }
     return o;
   }
-  function filaJugada(j, d) {
+  function filaJugada(j, d, c) {
     var tag = d && d.j === j ? '<em>La más segura · </em>' : d && d.t && d.t.val && d.t.val.j === j ? '<em>De valor · </em>' : '';
     var precio = j.c > 0 && j.c < 100 ? Math.round(j.c) + '¢' + (j.kal ? '' : ' casa') : (j.mod ? 'modelo' : 'sin precio');
-    return '<div class="pvJl" data-g="' + (GRUPO[j.id] || 'gol') + '"><div class="n"><small>' + tag + (GNOM[GRUPO[j.id]] || 'Jugada') + '</small>' + j.n + '</div>' + chip(j.p) + '<div class="p">' + pc(j.p) + '%<small>' + precio + '</small></div></div>';
+    var gn = GRUPO[j.id] === 'han' && c && c.dep === 'nhl' ? 'Línea de gol' : GNOM[GRUPO[j.id]] || 'Jugada';
+    return '<div class="pvJl" data-g="' + (GRUPO[j.id] || 'gol') + '"><div class="n"><small>' + tag + gn + '</small>' + j.n + '</div>' + chip(j.p) + '<div class="p">' + pc(j.p) + '%<small>' + precio + '</small></div></div>';
   }
   function pintarJugadas(cont, c, d) {
     var pane = cont && cont.querySelector('[data-pv-jgs]'); if (!pane) return;
     var conPrecio = d && d.js && d.js.length, l = conPrecio ? d.js.slice() : jugadasDesdeModelo(c);
     l = l.filter(function (j) { return j.p >= 0.05; }).sort(function (a, b) { return b.p - a.p; });
-    pane.querySelector('[data-pv-lista]').innerHTML = (l.length ? l.map(function (j) { return filaJugada(j, d); }).join('') : '<div class="pvCarg">Sin jugadas con precio todavía.</div>') +
+    pane.querySelector('[data-pv-lista]').innerHTML = (l.length ? l.map(function (j) { return filaJugada(j, d, c); }).join('') : '<div class="pvCarg">Sin jugadas con precio todavía.</div>') +
       (conPrecio ? '<p class="pvNota">El % sale de la cuota de DraftKings; el precio, de Kalshi si la vende (si dice «casa», de la casa). Confianza: Alta 70%+, Media 60-69, Baja menos de 60.</p>'
-        : '<p class="pvNota">Todavía sin precios de Kalshi: el ganador sale ' + (c.f ? 'del mercado' : 'del modelo') + ' y las de goles del Modelo OVA (solo referencia).</p>');
+        : '<p class="pvNota">Todavía sin precios de Kalshi' + (c.empate ? ': el ganador sale ' + (c.f ? 'del mercado' : 'del modelo') + ' y las de goles del Modelo OVA (solo referencia).' : ' (o el juego ya empezó): aquí solo va el ganador, ' + (c.f ? 'del mercado' : 'del modelo') + '.') + '</p>');
     filtrar(pane);
   }
   function filtrar(pane) {
