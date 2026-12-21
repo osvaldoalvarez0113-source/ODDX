@@ -662,23 +662,27 @@ function taElo(html) {
 }
 /* 21-dic-2026: Tennis Abstract movió la tabla (cgi-bin/elo-ratings.cgi, 100 por página, 16 páginas). Sus ratings cambian una vez por semana:
    se bajan las 6 primeras páginas de cada circuito UNA vez al día y se guardan en ta-elo.json (rama liga), para no pedirle 12 páginas cada media hora. */
-async function taCache(dir, getTexto, ahora) {
-  ahora = ahora || Date.now();
+async function taCache(dir, getTexto, ahora, pausa) {
+  ahora = ahora || Date.now(); pausa = pausa == null ? 2500 : pausa;
   const f = path.join(dir, 'ta-elo.json'); let c = null; try { c = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { }
-  const lleno = x => x && Object.keys(x).length >= 300;
-  if (c && c.t > ahora - 20 * 36e5 && lleno(c.a) && lleno(c.w)) return { a: c.a, w: c.w };
+  const n = x => x ? Object.keys(x).length : 0, lleno = x => n(x) >= 300;
+  /* completo: vale 20 horas; a medias (el sitio cortó): se reintenta a las 6 horas, sin volver a pedir 12 páginas cada media hora */
+  if (c && n(c.a) >= 100 && n(c.w) >= 100 && c.t > ahora - (lleno(c.a) && lleno(c.w) ? 20 : 6) * 36e5) return { a: c.a, w: c.w };
+  const dormir = ms => new Promise(r => setTimeout(r, ms));
   const baja = async t => {
     const m = {};
     for (let pg = 1; pg <= 6; pg++) {
+      if (pg > 1 || t === 'wta') await dormir(pausa);   // despacio: con pedidos seguidos el sitio deja de contestar
       const tx = await getTexto('https://tennisabstract.com/cgi-bin/elo-ratings.cgi?t=' + t + '&v=elo' + (pg > 1 ? '&d=desc&page=' + pg : ''));
-      const x = tx ? taElo(tx) : {}; if (!Object.keys(x).length) break; Object.assign(m, x);
+      const x = tx ? taElo(tx) : {}; if (!n(x)) break; Object.assign(m, x);
     }
     return m;
   };
   const a = await baja('atp'), w = await baja('wta');
-  const o = { a: lleno(a) ? a : (c && c.a) || (Object.keys(a).length ? a : null), w: lleno(w) ? w : (c && c.w) || (Object.keys(w).length ? w : null) };
-  if (lleno(a) && lleno(w)) { try { fs.writeFileSync(f, JSON.stringify({ t: ahora, a, w })); } catch (e) { } }
-  return o;
+  const mejor = (nuevo, viejo) => n(nuevo) >= n(viejo) ? nuevo : viejo;
+  const o = { a: mejor(a, c && c.a) || null, w: mejor(w, c && c.w) || null };
+  if (n(o.a) || n(o.w)) { try { fs.writeFileSync(f, JSON.stringify({ t: ahora, a: o.a || {}, w: o.w || {} })); } catch (e) { } }
+  return { a: n(o.a) ? o.a : null, w: n(o.w) ? o.w : null };
 }
 function taBuscar(m, nombre) {
   if (!m) return null;
