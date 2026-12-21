@@ -451,6 +451,32 @@ html[data-hub="noche"],html[data-hub="noche"] body{background:#0A0908}
 .L-noche .nc-lf em.no{color:#FF6B5E}
 .L-noche .nc-lf em small{display:block;font-size:11px;color:#857B66;margin-top:2px}
 .L-noche .nc-mas{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:13px;color:#F0CE6B!important}
+.L-noche .nc-x{margin:18px 16px 0;background:#15130F;border:1px solid #2A251B;border-radius:18px;padding:14px 16px}
+.L-noche .nc-xt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:11px;letter-spacing:.16em;color:#B8AD95}
+.L-noche .nc-xt span+span{letter-spacing:0;font-size:12px;color:#857B66;text-align:right}
+.L-noche .nc-xp{margin:12px 0 0;font-size:12.5px;color:#B8AD95;line-height:1.4}
+.L-noche .nc-xp b{color:#F7F2E7;font-weight:500}
+.L-noche .nc-mf{display:flex;gap:8px;margin-top:12px}
+.L-noche .nc-mc{flex:1;min-width:0;background:#0A0908;border:1px solid #1F1B14;border-radius:14px;padding:10px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;color:#F7F2E7!important}
+.L-noche .nc-mc span{font-size:20px;line-height:1.1}
+.L-noche .nc-mc b{font-size:19px;font-weight:600}
+.L-noche .nc-mc small{font-size:10.5px;color:#B8AD95;white-space:nowrap}
+.L-noche .nc-sg{position:relative;display:flex;gap:6px;margin-top:14px}
+.L-noche .nc-sg>b{position:absolute;left:0;right:0;border-top:1px dashed rgba(240,206,107,.55);pointer-events:none}
+.L-noche .nc-sb{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.L-noche .nc-sb>span{font-size:11px;color:#F7F2E7;height:12px;line-height:12px}
+.L-noche .nc-sb>i{width:100%;max-width:30px;height:92px;display:flex;align-items:flex-end;background:#0A0908;border-radius:8px;overflow:hidden}
+.L-noche .nc-sb>i>em{display:block;width:100%;border-radius:8px;background:#2A251B}
+.L-noche .nc-sb>i>em.si{background:#3DD68C}
+.L-noche .nc-sb>i>em.me{background:#2E6B4F}
+.L-noche .nc-sb>small{font-size:11px;color:#B8AD95}
+.L-noche .nc-df{display:flex;align-items:center;gap:10px;margin-top:11px}
+.L-noche .nc-df>span:first-child{font-size:17px;width:22px;text-align:center}
+.L-noche .nc-df>span+span{width:46px;font-size:13px}
+.L-noche .nc-df>i{flex:1;height:8px;background:#0A0908;border-radius:99px;overflow:hidden}
+.L-noche .nc-df>i>em{display:block;height:100%;border-radius:99px}
+.L-noche .nc-df>small{min-width:92px;text-align:right;font-size:12px;color:#B8AD95;white-space:nowrap}
+.L-noche .nc-df>small b{color:#F7F2E7;font-weight:600}
 @keyframes hlNcUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.L-noche.in .nc-e{animation:none}}
 `;
@@ -950,13 +976,42 @@ function ncRecHtml(){
     '<div class="nc-tg">'+(ab?'Cerrar ▴':'Ver las jugadas de ayer ▾')+'</div></div>'+lista;
 }
 var NC_ST={rec:false};
+/* 21-dic-2026: abajo de «Ayer OVA acertó», para que la portada no se vea vacía (Osvaldo: «se ve vacío todo ese espacio»):
+   Mañana (liga.json → proximos), Los últimos 7 días (uno.json → siete) y Por deporte esta semana (uno.json → semdep). Sin cuentas nuevas. */
+function ncHoraCorta(ts){ try{ var d=new Date(ts), h=d.getHours(), m=d.getMinutes(); return (h%12||12)+(m?':'+('0'+m).slice(-2):'')+(h<12?' am':' pm'); }catch(e){ return ''; } }
+function ncDiaLargo(ts){ var d=new Date(ts), D=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'], M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']; return D[d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate(); }
+function ncManana(ahora){
+  var c=ligaDatos(); if(!c) return ''; var man=ncDiaH(ahora+864e5), por={}, tot=0, pri=null;
+  ((c.d&&c.d.proximos)||[]).forEach(function(x){ if(!x||!(x.ts>ahora)||ncDiaH(x.ts)!==man) return; var k=LIGA_APP[x.dep]; if(!k) return; var o=por[k]=por[k]||{n:0,ts:x.ts}; o.n++; if(x.ts<o.ts) o.ts=x.ts; tot++; if(!pri||x.ts<pri.ts) pri=x; });
+  if(!tot) return '';
+  var ks=NC_ORDEN.filter(function(k){ return por[k]; });
+  var chips=ks.map(function(k){ var o=por[k]; return '<a class="nc-mc" href="'+NC_HREF[k]+'"><span>'+NC_EMO[k]+'</span><b>'+o.n+'</b><small>'+(o.n>1?'desde ':'')+ncHoraCorta(o.ts)+'</small></a>'; }).join('');
+  return '<section class="nc-x"><div class="nc-xt"><span>MAÑANA</span><span>'+ncDiaLargo(ahora+864e5)+' · '+tot+(tot===1?' juego':' juegos')+'</span></div><div class="nc-mf">'+chips+'</div>'+
+    (pri&&pri.local&&pri.visita?'<p class="nc-xp">El primero: <b>'+rvEsc(pri.local+' – '+pri.visita)+'</b> · '+ncHoraCorta(pri.ts)+'</p>':'')+'</section>';
+}
+function ncSiete(){
+  var r=ncRec(), s=r&&r.siete; if(!s||!s.length) return '';
+  var con=s.filter(function(d){ return d.n; }); if(!con.length) return '';
+  var tn=0,ts=0,te=0; con.forEach(function(d){ tn+=d.n; ts+=d.si; te+=d.esp; }); var lin=Math.round(100*te/tn), L=['D','L','M','M','J','V','S'];
+  var bars=s.map(function(d,i){ var p=d.n?Math.round(100*d.si/d.n):null, h=p==null?0:Math.max(4,Math.round(92*p/100)), hoy=i===s.length-1;
+    return '<div class="nc-sb"><span>'+(p==null?(d.abiertos?'…':'–'):p+'%')+'</span><i><em class="'+(p==null?'':p>=lin?'si':'me')+'" style="height:'+h+'px"></em></i><small>'+(hoy?'Hoy':L[new Date(d.dia+'T12:00:00').getDay()])+'</small></div>'; }).join('');
+  return '<section class="nc-x"><div class="nc-xt"><span>LOS ÚLTIMOS 7 DÍAS</span><span>'+tn+' jugadas</span></div><div class="nc-sg">'+bars+'<b style="top:'+(18+92-Math.round(92*lin/100))+'px"></b></div>'+
+    '<p class="nc-xp"><span style="color:#F0CE6B">- - -</span> lo que decía ('+lin+'%) · verde fuerte = acertó más de lo que decía</p></section>';
+}
+function ncDeps(){
+  var r=ncRec(), s=r&&r.semdep; if(!s) return '';
+  var ks=NC_ORDEN.filter(function(k){ return s[k]&&s[k].n; }); if(!ks.length) return '';
+  return '<section class="nc-x"><div class="nc-xt"><span>POR DEPORTE · ESTA SEMANA</span><span></span></div>'+ks.map(function(k){ var o=s[k], p=Math.round(100*o.si/o.n);
+    return '<div class="nc-df"><span>'+NC_EMO[k]+'</span><span>'+rvEsc(APPN[k]||'')+'</span><i><em style="width:'+p+'%;background:'+NC_COL[k]+'"></em></i><small><b>'+p+'%</b> · '+o.si+' de '+o.n+(o.n<10?' · pocas':'')+'</small></div>'; }).join('')+'</section>';
+}
 function htmlNoche(){
   var a=Date.now();
   return '<div class="nc-sc"><div class="nc-top nc-e" style="--i:0"><div><div class="hl-brand">OVA</div><span class="nc-fe">'+ncFecha()+'</span></div></div>'+
     '<div class="nc-bo nc-e" style="--i:1">'+ncBolas(a)+'</div>'+
     '<section class="nc-card nc-e" style="--i:2" data-nc="mejor">'+ncMejorHtml(a)+'</section>'+
     '<div class="nc-e" style="--i:4" data-nc="vivo"></div><div class="nc-e" style="--i:6" data-nc="rec">'+ncRecHtml()+'</div>'+
-    '<p class="nc-no nc-e" style="--i:7">Mantén apretado OVA para cambiar la portada</p></div>';
+    '<div class="nc-e" style="--i:7" data-nc="mas">'+ncManana(a)+ncSiete()+ncDeps()+'</div>'+
+    '<p class="nc-no nc-e" style="--i:8">Mantén apretado OVA para cambiar la portada</p></div>';
 }
 function initNoche(lay){
   try{ if(!doc.getElementById('uiArchivo')){ var f=doc.createElement('link'); f.id='uiArchivo'; f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..800&display=swap'; doc.head.appendChild(f); } }catch(e){}
@@ -966,7 +1021,7 @@ function initNoche(lay){
   function q(k){ return lay.querySelector('[data-nc="'+k+'"]'); }
   function repinta(){
     if(parado||!lay.isConnected) return; var a=Date.now();
-    try{ var b=lay.querySelector('.nc-bo'); if(b) b.innerHTML=ncBolas(a); var m=q('mejor'); if(m) m.innerHTML=ncMejorHtml(a); var r=q('rec'); if(r) r.innerHTML=ncRecHtml(); var v=q('vivo'); if(v) v.innerHTML=ncVivoHtml(vivos,a); }catch(e){}
+    try{ var b=lay.querySelector('.nc-bo'); if(b) b.innerHTML=ncBolas(a); var m=q('mejor'); if(m) m.innerHTML=ncMejorHtml(a); var r=q('rec'); if(r) r.innerHTML=ncRecHtml(); var x=q('mas'); if(x) x.innerHTML=ncManana(a)+ncSiete()+ncDeps(); var v=q('vivo'); if(v) v.innerHTML=ncVivoHtml(vivos,a); }catch(e){}
   }
   function cargarUno(){
     try{
@@ -1103,7 +1158,7 @@ function arrancar(){
   if(doc.readyState==='loading') doc.addEventListener('DOMContentLoaded',listo); else listo();
 }
 
-var API={TOP:TOP,VIS:VIS,ESTILOS:ESTILOS,DEP:DEP,css:CSS,_liga:{txt:ligaTxt,tops:ligaTops,juegos:juegosDe},_noche:{mejor:ncMejor,vivo:ncVivoHtml,rec:ncRecHtml,bolas:ncBolas,diaH:ncDiaH},_html:{noche:htmlNoche,carrusel:htmlCarrusel,orbita:htmlOrbita,paneles:htmlPaneles,mazo:htmlMazo,tablero:htmlTablero,cartas:htmlCartas,deportiva:htmlDeportiva,lujo:htmlLujo,retro:htmlRetro},aplicar:aplicar,abrirHoja:abrirHoja,cerrarHoja:cerrarHoja,actual:function(){ return ST.id; },leer:leer,_arrancar:arrancar};
+var API={TOP:TOP,VIS:VIS,ESTILOS:ESTILOS,DEP:DEP,css:CSS,_liga:{txt:ligaTxt,tops:ligaTops,juegos:juegosDe},_noche:{manana:ncManana,siete:ncSiete,deps:ncDeps,mejor:ncMejor,vivo:ncVivoHtml,rec:ncRecHtml,bolas:ncBolas,diaH:ncDiaH},_html:{noche:htmlNoche,carrusel:htmlCarrusel,orbita:htmlOrbita,paneles:htmlPaneles,mazo:htmlMazo,tablero:htmlTablero,cartas:htmlCartas,deportiva:htmlDeportiva,lujo:htmlLujo,retro:htmlRetro},aplicar:aplicar,abrirHoja:abrirHoja,cerrarHoja:cerrarHoja,actual:function(){ return ST.id; },leer:leer,_arrancar:arrancar};
 root.OVAHub=API;
 if(typeof module!=='undefined'&&module.exports){ module.exports=API; }
 else if(doc&&html){ try{ arrancar(); }catch(e){} }

@@ -39,8 +39,19 @@ function resumen(R, ahora) {
   Object.keys(dias).sort().forEach(d => { const x = dias[d]; if (x.some(p => p.res == null) || d >= DIA(ahora)) return; const e = C.escoger(x.filter(p => p.res !== 'x').map(p => ({ g: { key: p.key }, j: p })), true); if (e) mejor.push(e.mejor.j); });
   const fin = l.filter(p => p.res === 0 || p.res === 1).sort((a, b) => b.ts - a.ts);
   return { hecho: ahora, desde: R.desde, todo: suma(l), dep, tipo, tramo, mejor: suma(mejor), verde: suma(l.filter(p => p.dice === 'si')), hembra: Object.assign(suma(hem), { abiertos: hem.filter(p => p.res == null).length }), abiertos: l.filter(p => p.res == null).length,
-    ayer: ayerDe(l, ahora), semana: suma(l.filter(p => p.ts > ahora - 7 * 864e5 && p.ts <= ahora)),
+    ayer: ayerDe(l, ahora), siete: sieteDe(l, ahora), semdep: semDep(l, ahora), semana: suma(l.filter(p => p.ts > ahora - 7 * 864e5 && p.ts <= ahora)),
     ult: fin.slice(0, 15).map(p => ({ t: p.t, par: p.par, dep: p.dep, ts: p.ts, p: p.p, c: p.c, res: p.res, fin: p.fin })), prox: l.filter(p => p.res == null).sort((a, b) => a.ts - b.ts).slice(0, 10).map(p => ({ t: p.t, par: p.par, dep: p.dep, ts: p.ts, p: p.p, c: p.c, dice: p.dice })) };
+}
+/* los últimos 7 días de Houston (de más viejo a hoy) y cada deporte en esos 7 días, para la portada (21-dic-2026) */
+function sieteDe(l, ahora) {
+  const out = [];
+  for (let i = 6; i >= 0; i--) { const d = DIA(ahora - i * 864e5), x = l.filter(p => DIA(p.ts) === d && p.res !== 'x'); out.push(Object.assign(suma(x), { dia: d, abiertos: x.filter(p => p.res == null).length })); }
+  return out;
+}
+function semDep(l, ahora) {
+  const des = DIA(ahora - 6 * 864e5), o = {};
+  ['fut', 'nba', 'nhl', 'nfl', 'mlb'].forEach(d => { const s = suma(l.filter(p => p.dep === d && DIA(p.ts) >= des && p.ts <= ahora)); if (s.n) o[d] = { n: s.n, si: s.si, esp: s.esp }; });
+  return o;
 }
 /* el día de ayer (Houston) para la portada: cuántas acertó y una bolita por jugada, en orden de hora (1 sí, 0 no, null todavía sin calificar) */
 function ayerDe(l, ahora) {
@@ -70,4 +81,4 @@ async function correr(ahora) {
   console.log('OVA Uno récord: miré ' + x.juegos + ' juegos que empiezan en 6 horas · guardé ' + puso + ' · quité ' + quito + ' · califiqué ' + cal + ' · total ' + res.todo.si + ' de ' + res.todo.n + ' (esperaba ' + res.todo.esp + ') · abiertos ' + res.abiertos);
 }
 if (require.main === module) correr(Date.now()).catch(e => { console.log('OVA Uno récord: falló', e.message); process.exit(1); });
-module.exports = { fila, suma, resumen, ayerDe, VENTANA, calificar, DIA, tipoDe, tramoDe, TRAMOS };
+module.exports = { fila, suma, resumen, ayerDe, sieteDe, semDep, VENTANA, calificar, DIA, tipoDe, tramoDe, TRAMOS };

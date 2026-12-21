@@ -3030,6 +3030,13 @@ console.log('\n· Equipos tipo Apple Sports (diseño Noche): logo, sigla y réco
 }
 ok('Hoy (uno.html) tiene flecha ‹ arriba para volver a la portada sin pasar por Más (hub.html?apps=1: no rebota a Hoy)',/<header><a class="vuelve" href="hub\.html\?apps=1"/.test(rd('uno.html')));
 ok('portada Noche: si hoy ya no quedan juegos no manda a Hoy, lo dice claro',/Hoy ya no quedan juegos\. La jugada de mañana sale aquí temprano\./.test(rd('hubestilos.js')));
+{ const RG=require(path.join(__dirname,'scripts/uno_registro.js')), A=Date.parse('2026-12-21T06:00:00Z'), pk=(k,ts,res,dep)=>({key:k,dep,ts,p:.65,c:60,res,t:'x',par:'a – b',lado:'L'});
+ const r=RG.resumen({desde:1,picks:{a:pk('a',Date.parse('2026-12-19T20:00:00Z'),1,'nba'),b:pk('b',Date.parse('2026-12-20T20:00:00Z'),0,'fut'),c:pk('c',Date.parse('2026-12-10T20:00:00Z'),1,'fut'),d:pk('d',A+36e5,null,'nhl')},hem:{}},A);
+ ok('récord: los últimos 7 días de Houston, de más viejo a hoy, con lo que acertó cada día (para la portada)',r.siete.length===7&&r.siete[0].dia==='2026-12-15'&&r.siete[6].dia==='2026-12-21'&&r.siete[4].n===1&&r.siete[4].si===1&&r.siete[5].si===0&&r.siete[6].abiertos===1,JSON.stringify(r.siete.map(d=>d.n)));
+ ok('récord: cada deporte en los últimos 7 días (sin lo de hace 10 días)',JSON.stringify(r.semdep)==='{"fut":{"n":1,"si":0,"esp":0.7},"nba":{"n":1,"si":1,"esp":0.7}}',JSON.stringify(r.semdep));
+ const hu=rd('hubestilos.js');
+ ok('portada Noche: abajo trae Mañana, Los últimos 7 días y Por deporte (con «pocas» bajo 10), y se repintan cada minuto',/data-nc="mas">'\+ncManana\(a\)\+ncSiete\(\)\+ncDeps\(\)/.test(hu)&&/var x=q\('mas'\); if\(x\) x\.innerHTML=ncManana\(a\)\+ncSiete\(\)\+ncDeps\(\);/.test(hu)&&/o\.n<10\?' · pocas'/.test(hu));
+}
 (async()=>{ await t_envivo(); await t_cierre(); await t_respaldo(); await t_sw(); await t_publico(); })().then(()=>{
  console.log('\n'+(fallas?'✗ '+fallas+' FALLAS de '+total+' pruebas':'✓ TODO BIEN: '+total+' pruebas pasaron'));
  process.exit(fallas?1:0);
