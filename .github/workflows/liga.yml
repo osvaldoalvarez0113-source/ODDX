@@ -52,7 +52,8 @@ jobs:
           git add -A && git commit -q -m "liga $(date -u +%FT%TZ)" || exit 0
           for i in 1 2 3 4; do git push -q "$URL" HEAD:liga && exit 0; sleep 5; git pull -q --rebase "$URL" liga || true; done; exit 1
       - name: Récord de OVA Uno
-        # Guarda la jugada que da OVA Uno en los juegos que empiezan en 75 minutos y califica los terminados (scripts/uno_registro.js). Rama «uno».
+        timeout-minutes: 8
+        # Guarda la jugada que da OVA Uno en los juegos que empiezan en las próximas 6 horas (la reescribe hasta que empiezan) y califica los terminados (scripts/uno_registro.js). Rama «uno».
         if: always()
         continue-on-error: true
         run: |
