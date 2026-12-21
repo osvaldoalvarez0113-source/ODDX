@@ -2559,7 +2559,7 @@ sec('Liga de modelos');
   ok('Tennis Abstract: lee la tabla por nombre de columna, usa el Elo de la superficie y encuentra «E. Rybakina»',!!ot.tennisabstract&&ot.tennisabstract[0]<0.5);
   const ta2=LG.taElo('<table><tr><th scope="col" class="num">Elo Rank</th><th><a href="x">Player</a></th><th>Age</th><th><a href="y">Elo</a> <span>▼</span></th><th>hElo Rank</th><th><a>hElo</a></th><th>cElo Rank</th><th>cElo</th><th>gElo Rank</th><th>gElo</th></tr><tr><td>1</td><td><a href="p">Jannik Sinner</a></td><td>24.8</td><td>2292.2</td><td>1</td><td>2221.9</td><td>1</td><td>2171.7</td><td>1</td><td>2011.3</td></tr></table>');
   ok('Tennis Abstract (página nueva del 20-dic-2026, títulos con enlaces y «Elo ▼»): sigue leyendo cada columna',ta2['jannik sinner']&&ta2['jannik sinner'].E===2292.2&&ta2['jannik sinner'].H===2221.9&&ta2['jannik sinner'].G===2011.3);
-  ok('Tennis Abstract se baja una vez al día y se guarda en ta-elo.json (6 páginas por circuito, no 12 pedidos cada media hora)',typeof LG.taCache==='function'&&/elo-ratings\.cgi\?t=/.test(rd('scripts/liga.js'))&&/t > ahora - 20 \* 36e5/.test(rd('scripts/liga.js')));
+  ok('Tennis Abstract se baja despacio, un circuito por corrida, y se guarda en ta-elo.json (completo vale 20 h; a medias 3 h)',typeof LG.taCache==='function'&&/elo-ratings\.cgi\?t=/.test(rd('scripts/liga.js'))&&/>= 300 \? 20 : 3\) \* 36e5/.test(rd('scripts/liga.js'))&&/await dormir\(pausa\)/.test(rd('scripts/liga.js')));
  }
  {
   let sd=7; const rn=()=>(sd=(sd*16807)%2147483647)/2147483647, its=[];

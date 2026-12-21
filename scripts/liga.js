@@ -662,23 +662,25 @@ function taElo(html) {
 }
 /* 21-dic-2026: Tennis Abstract movió la tabla (cgi-bin/elo-ratings.cgi, 100 por página, 16 páginas). Sus ratings cambian una vez por semana:
    se bajan las 6 primeras páginas de cada circuito UNA vez al día y se guardan en ta-elo.json (rama liga), para no pedirle 12 páginas cada media hora. */
-async function taCache(dir, getTexto, ahora) {
-  ahora = ahora || Date.now();
+async function taCache(dir, getTexto, ahora, pausa) {
+  ahora = ahora || Date.now(); pausa = pausa == null ? 2500 : pausa;
   const f = path.join(dir, 'ta-elo.json'); let c = null; try { c = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { }
-  const lleno = x => x && Object.keys(x).length >= 300;
-  if (c && c.t > ahora - 20 * 36e5 && lleno(c.a) && lleno(c.w)) return { a: c.a, w: c.w };
-  const baja = async t => {
-    const m = {};
+  c = c || {}; const n = x => x ? Object.keys(x).length : 0;
+  /* cada circuito con su hora: completo (300+) vale 20 h, a medias 3 h. Por corrida se refresca A LO MÁS UN circuito (el sitio deja de contestar con muchos pedidos seguidos) */
+  const vence = t => (c['t' + t] || 0) + (n(c[t]) >= 300 ? 20 : 3) * 36e5;
+  const toca = ['a', 'w'].filter(t => vence(t) < ahora).sort((x, y) => vence(x) - vence(y))[0];
+  if (toca) {
+    const dormir = ms => new Promise(r => setTimeout(r, ms)), m = {};
     for (let pg = 1; pg <= 6; pg++) {
-      const tx = await getTexto('https://tennisabstract.com/cgi-bin/elo-ratings.cgi?t=' + t + '&v=elo' + (pg > 1 ? '&d=desc&page=' + pg : ''));
-      const x = tx ? taElo(tx) : {}; if (!Object.keys(x).length) break; Object.assign(m, x);
+      if (pg > 1) await dormir(pausa);
+      const tx = await getTexto('https://tennisabstract.com/cgi-bin/elo-ratings.cgi?t=' + (toca === 'a' ? 'atp' : 'wta') + '&v=elo' + (pg > 1 ? '&d=desc&page=' + pg : ''));
+      const x = tx ? taElo(tx) : {}; if (!n(x)) break; Object.assign(m, x);
     }
-    return m;
-  };
-  const a = await baja('atp'), w = await baja('wta');
-  const o = { a: lleno(a) ? a : (c && c.a) || (Object.keys(a).length ? a : null), w: lleno(w) ? w : (c && c.w) || (Object.keys(w).length ? w : null) };
-  if (lleno(a) && lleno(w)) { try { fs.writeFileSync(f, JSON.stringify({ t: ahora, a, w })); } catch (e) { } }
-  return o;
+    if (n(m) >= n(c[toca]) || n(m) >= 300) c[toca] = m;
+    c['t' + toca] = ahora;
+    try { fs.writeFileSync(f, JSON.stringify(c)); } catch (e) { }
+  }
+  return { a: n(c.a) ? c.a : null, w: n(c.w) ? c.w : null };
 }
 function taBuscar(m, nombre) {
   if (!m) return null;
