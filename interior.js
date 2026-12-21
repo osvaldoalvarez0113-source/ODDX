@@ -72,19 +72,19 @@ html[data-ui="noche"] .btnAncho:not(.sec){background:#F0CE6B!important;color:#14
 html[data-ui="noche"] .bar .h,html[data-ui="noche"] .bar .lead{background:#F0CE6B!important;box-shadow:none!important}
 html[data-ui="noche"] .rv,html[data-ui="noche"] .fcard,html[data-ui="noche"] .v4Caja,html[data-ui="noche"] details.comoLee,html[data-ui="noche"] .rz{box-shadow:none!important}
 html:not([data-ui="noche"]) .game .eq>.ab,html:not([data-ui="noche"]) .game .eq>.rc{display:none}
-html[data-ui="noche"] .game>.head:has(.eq>.ab){display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px 8px;padding:16px 16px 14px!important;position:relative}
+html[data-ui="noche"] .game>.head:has(.eq>.ab){display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:10px 8px;padding:16px 16px 14px!important;position:relative}
 html[data-ui="noche"] .game>.head:has(.eq>.ab)>*{grid-column:1/-1;justify-self:center}
 html[data-ui="noche"] .game>.head:has(.eq>.ab) .crestpair{display:contents!important}
 html[data-ui="noche"] .game>.head:has(.eq>.ab) .crestpair>.eq{grid-row:1;display:flex!important;flex-direction:column;gap:3px;min-width:0;background:none!important;border:0!important;padding:0!important}
 html[data-ui="noche"] .game>.head:has(.eq>.ab) .crestpair>.eq:first-child{grid-column:1;justify-self:start;align-items:flex-start;text-align:left}
 html[data-ui="noche"] .game>.head:has(.eq>.ab) .crestpair>.eq:last-child{grid-column:3;justify-self:end;align-items:flex-end;text-align:right}
-html[data-ui="noche"] .game>.head:has(.eq>.ab) .eq>img{order:0;width:52px!important;height:52px!important;object-fit:contain;margin:0 0 6px!important;border-radius:0!important;filter:none!important}
+html[data-ui="noche"] .game>.head:has(.eq>.ab) .eq>img{order:0;width:52px!important;height:52px!important;object-fit:contain;margin:0 0 6px!important;border-radius:0!important;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.35))!important;background:none!important;padding:0!important;border:0!important;box-shadow:none!important}
 html[data-ui="noche"] .game>.head:has(.eq>.ab) .eq>span:not(.tag){display:none!important}
 html[data-ui="noche"] .game>.head .eq>.ab{order:1;display:block;font:700 17px/1.1 Archivo,"Helvetica Neue",sans-serif;letter-spacing:.02em!important;color:var(--txt)}
 html[data-ui="noche"] .game>.head .eq>.rc{order:2;display:block;letter-spacing:0!important;font:400 13px/1.2 Archivo,"Helvetica Neue",sans-serif;color:var(--mut);font-variant-numeric:normal!important;font-feature-settings:normal!important}
 html[data-ui="noche"] .game>.head .eq>.rc:empty{display:none}
 html[data-ui="noche"] .game>.head:has(.eq>.ab) .eq>.tag{order:3;margin:2px 0 0!important;font-size:9px!important;letter-spacing:.12em;color:var(--dim,#857B66)!important;background:none!important;border:0!important;padding:0!important}
-html[data-ui="noche"] .game>.head:has(.eq>.ab)>.hora{grid-column:2;grid-row:1;justify-self:center;text-align:center;background:none!important;border:0!important;padding:0!important;font:600 20px/1.15 Archivo,"Helvetica Neue",sans-serif!important;color:var(--txt);white-space:nowrap;font-variant-numeric:tabular-nums}
+html[data-ui="noche"] .game>.head:has(.eq>.ab)>.hora{grid-column:2;grid-row:1;justify-self:center;align-self:center;text-align:center;background:none!important;border:0!important;padding:0!important;font:600 20px/1.15 Archivo,"Helvetica Neue",sans-serif!important;color:var(--txt);white-space:nowrap;font-variant-numeric:tabular-nums}
 html[data-ui="noche"] .game>.head:has(.eq>.ab)>.hora small{display:block;font:500 11px/1.3 Archivo,sans-serif!important;color:inherit;margin-top:3px}
 html[data-ui="noche"] .game>.head:has(.eq>.ab)>.chev{display:none!important}
 html[data-ui="noche"] .game>.head:has(.eq>.ab)>.gnLp{grid-row:2;flex-direction:row;gap:6px;margin:0!important;border:1px solid var(--line2);border-radius:999px;padding:4px 11px}
