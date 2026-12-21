@@ -957,7 +957,10 @@ function ncFecha(){ var d=new Date(), D=['domingo','lunes','martes','miércoles'
 function ncFalta(ms){ var m=Math.max(1,Math.round(ms/6e4)); if(m<60) return m+' min'; var h=Math.floor(m/60), r=m%60; return h+' h'+(r?' '+r+' min':''); }
 /* lo mejor de hoy: de las jugadas que el robot de OVA Uno tiene guardadas para hoy, la más probable de 70¢ o menos (la regla medida); si no, la más probable */
 function ncMejor(ahora){
-  var r=ncRec(), hoy=ncDiaH(ahora), l=((r&&r.prox)||[]).filter(function(x){ return x&&x.ts>ahora&&ncDiaH(x.ts)===hoy&&x.p>0&&x.p<1; });
+  /* 21-dic-2026 (auditoría): el robot solo guarda las de las próximas 6 horas; si abriste Hoy hace menos de 45 min, se usan también las de su escaneo (las 24 h, el mismo cerebro) */
+  var sc=null; try{ sc=JSON.parse(root.localStorage.getItem('uno_scan_v1')||'null'); }catch(e){}
+  var deScan=sc&&sc.t>ahora-45*6e4&&sc.x&&sc.x.todas?sc.x.todas.filter(function(z){ return z&&z.g&&z.j&&z.g.h&&z.g.a; }).map(function(z){ var g=z.g, d=g.dep==='fut'?[g.h,g.a]:[g.a,g.h]; return {t:String(z.j.n||'').replace(/<[^>]+>/g,''),par:(d[0].c||d[0].n||'')+' – '+(d[1].c||d[1].n||''),dep:g.dep,ts:g.ts,p:z.j.p,c:z.j.c,dice:null}; }):[];
+  var r=ncRec(), hoy=ncDiaH(ahora), l=((r&&r.prox)||[]).concat(deScan).filter(function(x){ return x&&x.ts>ahora&&ncDiaH(x.ts)===hoy&&x.p>0&&x.p<1; });
   var b=l.filter(function(x){ return !(x.c>70); }).sort(function(a,b){ return b.p-a.p; })[0]||l.sort(function(a,b){ return b.p-a.p; })[0];
   if(b) return {t:b.t,s:(b.par||'')+' · '+(APPN[NC_DEP[b.dep]]||'')+' · '+ncHora(b.ts),p:b.p,c:b.c,dice:b.dice,app:NC_DEP[b.dep]};
   var t=(function(){ try{ return ligaTops(ahora)[0]; }catch(e){ return null; } })();

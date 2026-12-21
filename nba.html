@@ -487,12 +487,14 @@ async function bajarDia(d){
 }
 // Un mes de golpe (rango de fechas); si ESPN no lo respeta, se baja dia por dia.
 async function bajarTrozo(ini,fin){
-  try{
+  /* 21-dic-2026 (auditoría): ESPN ya no acepta rangos (400). Si falla una vez, se recuerda y se va directo día por día: antes eran ~15 pedidos perdidos al abrir */
+  let soloDia=false; try{ soloDia=localStorage.getItem('ova_nba_espn_modo')==='dia'; }catch(e){}
+  if(!soloDia) try{
     const j=await getJSON(ESPN+'scoreboard?dates='+ymd(ini)+'-'+ymd(fin)+'&limit=1000');
     const ev=parseEventos(j), dias=Math.round((fin-ini)/864e5)+1;
     const dentro=ev.every(g=>g.ts>=ini.getTime()-2*864e5&&g.ts<=fin.getTime()+3*864e5);
     if(dentro&&(ev.length>0||dias<=7)){ DIAG.stat.rango++; return ev; }
-  }catch(e){ DIAG.errores.push('rango '+ymd(ini)+': '+e.message); }
+  }catch(e){ DIAG.errores.push('rango '+ymd(ini)+': '+e.message); if(/\b4\d\d\b/.test(String(e.message))) try{ localStorage.setItem('ova_nba_espn_modo','dia'); }catch(e2){} }
   DIAG.stat.dia++;
   const ds=[]; for(let d=new Date(ini);d<=fin;d.setDate(d.getDate()+1)) ds.push(new Date(d));
   return [].concat(...await pool(ds.map(d=>()=>bajarDia(d)),10));
