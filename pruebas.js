@@ -517,6 +517,9 @@ sec('Herramientas: banca, marcador, comparador de casas, avisos y abridor cambia
  ok('marcador: la curva acumula en orden de fecha',(c=>c.pts.length===5&&Math.abs(c.final-R.u)<1e-9)(H.curva(items)));
  ok('marcador: racha cuenta ganados o perdidos seguidos',(r=>r&&r.n>=1)(H.racha(items)));
  ok('marcador: sin picks no falla',H.resumir(H.normalizar(()=>null)).n===0&&H.curva([]).pts.length===1);
+ { const lh={uno_picks_v1:JSON.stringify([{key:'nba/1',dep:'nba',ts:1766000000000,par:'Wizards – Nets',t:'Nets +4.5',lado:'PL',l:4.5,p:.72,c:68,res:1},{key:'fut/eng.1/2',dep:'fut',ts:1766000000001,par:'A – B',t:'A gana',lado:'L',p:.6,c:60,res:0},{key:'nhl/3',dep:'nhl',ts:1766000000002,par:'C – D',t:'D gana',lado:'V',p:.6,c:55,res:'x'},{key:'nfl/4',dep:'nfl',ts:1766000000003,par:'E – F',t:'F gana',lado:'L',p:.7,c:70,res:null},{bad:1}])};
+   const ih=H.normalizar(k=>lh[k]||null), w=ih.find(x=>x.app==='nba');
+   ok('marcador: también junta los picks de Hoy (uno_picks_v1) con su deporte; gana a 68¢ = +0.47 u menos la comisión, pierde = -1 y la comisión, anulado = 0',ih.length===4&&ih.every(x=>x.hoy)&&Math.abs(w.u-(32/68-0.07*0.32))<1e-9&&w.res==='G'&&Math.abs(ih.find(x=>x.app==='fut').u-(-(1+0.07*0.4)))<1e-9&&ih.find(x=>x.app==='nhl').u===0&&ih.find(x=>x.app==='nfl').res===null&&w.cuota==='68¢'); }
  /* ---- avisos del robot ---- */
  const t0=Date.parse('2026-10-12T20:00:00Z'), mk=(pk,pa,ph,extra)=>Object.assign({gamePk:pk,gameDate:'2026-10-12T23:08:00Z',status:{abstractGameState:'Preview'},
    teams:{away:{team:{abbreviation:'LAD',name:'Los Angeles Dodgers'},probablePitcher:pa},home:{team:{abbreviation:'SD',name:'San Diego Padres'},probablePitcher:ph}}},extra||{});

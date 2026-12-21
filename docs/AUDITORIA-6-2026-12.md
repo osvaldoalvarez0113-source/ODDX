@@ -20,7 +20,7 @@ Pedida por Osvaldo: «auditoría general profunda completa». Se revisó todo co
 - Récord público: 634 de 1,092 (58.1%); OVA Uno: 44 de 65 (67.7%) y 18 de 26 ayer.
 
 ## Propuestas (no hechas, para decidir)
-- **Marcador de Herramientas con tus picks de Hoy**: hoy solo cuenta los de las apps; con `tuspicks.js` se pueden juntar.
+- **Marcador de Herramientas con tus picks de Hoy**: HECHO el mismo 21-dic (`normalizar` en `herramientas.js` lee `uno_picks_v1`; fila «🎯 De Hoy»).
 - **Medir la grabadora en vivo** cuando llegue a 150 partidos de fútbol (~2 semanas).
 - **«La racha engaña» (NBA)**: revisarla en enero con la temporada 2026-27, como estaba previsto.
 - **Pantalla nueva del partido en tenis** (enero) y **MLB** (febrero-marzo).

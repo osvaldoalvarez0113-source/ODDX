@@ -115,6 +115,15 @@ function normalizar(leerClave){
       juego:(p.aN||'')+' @ '+(p.hN||''),sel:p.seleccion||'',cuota:p.cuota!=null?String(p.cuota):'',mio:false});
   });
   });
+  /* 21-dic-2026: también los picks que guardas en Hoy (uno_picks_v1, se califican solos). Pago con el precio de Kalshi que tenía al guardarlo (y su comisión), igual que MLB con Kalshi */
+  J('uno_picks_v1').forEach(function(p){
+    if(!p||typeof p.key!=='string') return;
+    var res=p.res===1?'G':(p.res===0?'P':(p.res==='x'?'E':null)), c=numero(p.c), u=null, b=null, fee=0;
+    if(c!=null&&c>0&&c<100){ c=c/100; b=(1-c)/c; fee=0.07*(1-c); }
+    if(res==='G') u=b!=null?b-fee:null; else if(res==='P') u=-(1+fee); else if(res==='E') u=0;
+    var ap=p.dep==='ten'||p.dep==='tenis'?'tenis':p.dep;
+    out.push({app:ap,t:p.ts||0,res:res,u:u,clv:null,juego:String(p.par||''),sel:String(p.t||'').replace(/<[^>]+>/g,''),cuota:p.c!=null?Math.round(p.c)+'¢':'',mio:false,hoy:true});
+  });
   return out;
 }
 function resumir(items){
@@ -254,7 +263,7 @@ function pantallaMarcador(cont,ls){
   var items=normalizar(function(k){ try{ return ls.getItem(k); }catch(e){ return null; } });
   if(!items.length){
     cont.appendChild(el('div',{class:'vacio'},[el('b',{text:'Todavía no hay picks guardados'}),
-      el('p',{text:'Guarda picks desde MLB, fútbol, NBA, NHL o NFL (Mis picks) y márcalos Ganó o Perdió. Aquí vas a ver tu récord real, la curva de unidades y si le ganas a la línea de cierre. Tenis no guarda apuestas a mano: sus aciertos están en 🤖 Auto.'})]));
+      el('p',{text:'Guarda picks desde Hoy o desde MLB, fútbol, NBA, NHL o NFL (Mis picks). Los de Hoy se califican solos; los de las apps, márcalos Ganó o Perdió. Aquí vas a ver tu récord real, la curva de unidades y si le ganas a la línea de cierre. Tenis no guarda apuestas a mano: sus aciertos están en 🤖 Auto.'})]));
     return;
   }
   var R=resumir(items), C=curva(items), w7=ventana(items,7), w30=ventana(items,30), rc=racha(items);
@@ -280,7 +289,12 @@ function pantallaMarcador(cont,ls){
       el('td',{class:'n',text:r.g+'-'+r.p+(r.e?'-'+r.e:'')}),el('td',{class:'n',text:r.jugados?signo(r.u,1):'—'}),
       el('td',{class:'n',text:r.roi==null?'—':signo(r.roi,0)+'%'}),el('td',{class:'n',text:r.clv==null?'—':signo(r.clv,1)})]));
   });
+  var dh=items.filter(function(x){ return x.hoy; });
+  if(dh.length){ var rh=resumir(dh); t.appendChild(el('tr',null,[el('td',{text:'🎯 De Hoy*'}),el('td',{class:'n',text:String(rh.n)}),
+    el('td',{class:'n',text:rh.g+'-'+rh.p+(rh.e?'-'+rh.e:'')}),el('td',{class:'n',text:rh.jugados?signo(rh.u,1):'—'}),
+    el('td',{class:'n',text:rh.roi==null?'—':signo(rh.roi,0)+'%'}),el('td',{class:'n',text:'—'})])); }
   cont.appendChild(t);
+  if(dh.length) cont.appendChild(el('p',{class:'nota',text:'* Los de Hoy ya están sumados en su deporte; esta fila solo los separa. Se pagan con el precio de Kalshi que tenían al guardarlos.'}));
   cont.appendChild(bloquePeriodos(items,'📅 Por semana y por mes','Cada pick vale 1 unidad.'));
   var mio=items.filter(function(x){ return x.mio; });
   if(mio.length){ var rm=resumir(mio); cont.appendChild(el('p',{class:'nota',text:'De MLB, '+mio.length+' picks los marcaste como tuyos 👁: '+(rm.jugados?signo(rm.u,1)+' unidades en '+rm.jugados+' resueltos.':'todavía sin resolver.')})); }
