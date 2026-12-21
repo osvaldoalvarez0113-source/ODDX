@@ -222,7 +222,7 @@ function medida(){ return `<section class="sec"><h2>Cuánto acierta esta regla</
 const NOMD={fut:'Fútbol',nba:'NBA',nhl:'NHL',nfl:'NFL',mlb:'MLB'}, TIPO={gana:'Ganador',doble:'Gana o empata',total:'Más/Menos del juego',ambos:'Ambos anotan',t1:'Gol en el 1er tiempo',equipo:'Goles o puntos de un equipo',hand:'Hándicap'};
 function record(){
  const R=S.rec; if(!R||!R.todo) return ''; const fila=(n,s)=>s&&s.n?`<tr><td>${n}</td><td>${s.n}</td><td>${s.esp.toFixed(1)}</td><td><b>${s.si}</b></td></tr>`:'', desde=new Date(R.desde).toLocaleDateString('es-US',{day:'numeric',month:'long'});
- let h=`<section class="sec"><h2>Su récord con juegos de verdad</h2><p>Desde el ${esc(desde)}, la app guarda sola la jugada que da justo antes de cada juego y la califica cuando termina. Nadie la toca.</p>`;
+ let h=`<section class="sec" id="record"><h2>Su récord con juegos de verdad</h2><p>Desde el ${esc(desde)}, la app guarda sola la jugada que da justo antes de cada juego y la califica cuando termina. Nadie la toca.</p>`;
  if(!R.todo.n) h+=`<p><b>Todavía no termina ninguna.</b> ${R.abiertos?R.abiertos+(R.abiertos===1?' está por jugarse.':' están por jugarse.'):'La primera se guarda una hora antes del próximo juego.'}</p>`;
  else h+=`<table><thead><tr><th></th><th>Jugadas</th><th>Esperaba</th><th>Acertó</th></tr></thead><tbody>${Object.keys(NOMD).map(d=>fila(NOMD[d],R.dep&&R.dep[d])).join('')}${fila('Todas',R.todo)}${fila('La mejor de cada día',R.mejor)}${fila('Solo las de punto verde',R.verde)}${fila('La hembra (aparte)',R.hembra)}</tbody></table><p>${esc(comoVa(R.todo)||'Con menos de 10 terminadas todavía no se puede decir si va bien o mal.')}${R.abiertos?' Por jugarse: '+R.abiertos+'.':''}</p>`;
  /* por tipo de jugada y por tramo de % (19-dic-2026): para ver con juegos de verdad qué clase de jugada cumple. Cada fila opina solo con 10 o más */
@@ -280,7 +280,7 @@ async function cargarDia(n){
  o.carga=false; o.mal=!bien; if(bien) o.l=Object.values(m).sort((a,b)=>a.ts-b.ts||(a.key<b.key?-1:1)); if(!bien) o.t=0; pintaSi('juegos');
 }
 const REC='https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/uno/uno.json';
-async function cargarRec(){ if(S.rec&&Date.now()-S.recT<6e5) return; try{ S.rec=await C.pedir(REC+'?v='+Math.floor(Date.now()/3e5)); S.recT=Date.now(); poner('uno_rec_v1',S.rec); }catch(e){} pintaSi('hoy'); pintaSi('mis'); pintaSi('mas'); }
+async function cargarRec(){ if(S.rec&&Date.now()-S.recT<6e5) return; try{ S.rec=await C.pedir(REC+'?v='+Math.floor(Date.now()/3e5)); S.recT=Date.now(); poner('uno_rec_v1',S.rec); }catch(e){} pintaSi('hoy'); pintaSi('mis'); pintaSi('mas'); alRecord(); }
 async function cargarLiga(){ if(S.lg&&Date.now()-S.lgT<6e5) return S.lg; try{ S.lg=await C.pedir(LIGA+'?v='+Math.floor(Date.now()/3e5)); S.lgT=Date.now(); }catch(e){} return S.lg; }
 const tenis=n=>((S.lg&&S.lg.proximos)||[]).filter(x=>x.dep==='tenis'&&x.ts>Date.now()&&dias(x.ts,Date.now())===n&&x.p>0);
 function filaG(g){
@@ -456,5 +456,8 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(
 document.addEventListener('change',e=>{ if(e.target.id==='liga'){ S.liga=e.target.value; e.target.blur(); pinta(); } });
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) entrar(); });
 setInterval(()=>{ ciclo(); if(S.v==='hoy'&&!S.abre&&!document.hidden) buscar(); },2e4);
-pinta(); entrar(); calificarTodo();
+/* 20-dic-2026: la portada Noche manda aquí con #record («Ver el récord completo»): abre Más y baja directo a «Su récord con juegos de verdad» */
+const alRecord=()=>{ if(!S.irRec) return; const e=document.getElementById('record'); if(e){ S.irRec=false; e.scrollIntoView({block:'start'}); } };
+if(/record/.test(location.hash||'')){ S.v='mas'; S.irRec=true; try{ history.replaceState(null,'',location.pathname); }catch(e){} }
+pinta(); entrar(); calificarTodo(); alRecord();
 })(typeof window!=='undefined'?window:globalThis);

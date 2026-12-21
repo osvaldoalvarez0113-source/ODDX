@@ -3015,6 +3015,7 @@ console.log('\n· Tus picks todos juntos (tuspicks.js), la portada Noche y el r�
  ok('récord: «ayer» es el día de Houston de ayer, en orden de hora, sin los que no cuentan (el de las 8 p. m. de Houston del 19 cuenta en el 19)',r.ayer.dia==='2026-12-19'&&r.ayer.n===3&&r.ayer.si===2&&r.ayer.r.join()==='1,0,1',JSON.stringify(r.ayer));
  ok('récord: «ayer» trae también la lista de cada jugada (para abrirla en la portada)',r.ayer.l.length===3&&r.ayer.l.map(x=>x.res).join()==='1,0,1'&&r.ayer.l[0].t==='x');
  ok('portada Noche: tocar «Ayer OVA acertó» abre la lista ahí mismo (no cambia de pantalla) y trae el enlace al récord completo',/data-nc-abre="rec"/.test(rd('hubestilos.js'))&&/NC_ST\.rec=!NC_ST\.rec/.test(rd('hubestilos.js'))&&!/<a class="nc-rc/.test(rd('hubestilos.js')));
+ ok('«Ver el récord completo» abre Hoy en Más y baja directo al récord (uno.html#record), no la pantalla de Hoy',/#record\">Ver el récord completo/.test(rd('hubestilos.js'))&&/id="record"/.test(rd('uno.js'))&&/if\(\/record\/\.test\(location\.hash\|\|''\)\)\{ S\.v='mas'; S\.irRec=true;/.test(rd('uno.js')));
  ok('récord: «esta semana» suma los últimos 7 días ya jugados (no el de hace 10 días ni el que no ha empezado)',r.semana.n===4&&r.semana.si===3,JSON.stringify(r.semana));
  const hu=rd('hubestilos.js'); ok('portada Noche lee ayer y semana del récord (uno.json, el mismo cache uno_rec_v1 que Hoy)',/ay\.si\+'<small> de '\+ay\.n/.test(hu)&&/UNO_KEY='uno_rec_v1'/.test(hu));
 }

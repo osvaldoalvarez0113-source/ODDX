@@ -944,7 +944,7 @@ function ncRecHtml(){
       var e=x.res===1?['Acertó','si']:x.res===0?['Falló','no']:['Sin final','pe'];
       return '<div class="nc-lf"><i class="'+e[1]+'"></i><div><b>'+rvEsc(x.t)+'</b><span>'+rvEsc((x.par||'')+' · '+(APPN[NC_DEP[x.dep]]||'')+' · '+Math.round(x.p*100)+'%'+(x.c>0?' · '+Math.round(x.c)+'¢':''))+'</span></div><em class="'+e[1]+'">'+e[0]+(x.fin?'<small>'+rvEsc(x.fin)+'</small>':'')+'</em></div>';
     }).join(''):'<p class="nc-s">La lista de cada jugada sale desde la próxima vuelta del robot (cada 30 minutos).</p>')+
-      '<a class="nc-mas" href="'+TOP.href+'">Ver el récord completo en Hoy ›</a></div>';
+      '<a class="nc-mas" href="'+TOP.href+'#record">Ver el récord completo ›</a></div>';
   }
   return '<div class="nc-rc" role="button" tabindex="0" aria-expanded="'+(ab?'true':'false')+'" data-nc-abre="rec">'+o+((sem||tus)?'<div class="ft">'+(sem||'<span></span>')+tus+'</div>':'')+
     '<div class="nc-tg">'+(ab?'Cerrar ▴':'Ver las jugadas de ayer ▾')+'</div></div>'+lista;
