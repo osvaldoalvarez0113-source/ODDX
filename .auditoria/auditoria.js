@@ -10,14 +10,14 @@ async function abrir(b, pagina) {
   const pg = await ctx.newPage(), errs = [], fallas = [], kal = {};
   pg.on('pageerror', e => errs.push(e.message.slice(0, 200)));
   pg.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 200)); });
-  pg.on('response', r => { if (/workers\.dev/.test(r.url())) kal[r.status()] = (kal[r.status()] || 0) + 1; if (r.status() >= 400 && !/favicon/.test(r.url())) fallas.push(r.status() + ' ' + r.url().slice(0, 140)); });
+  pg.on('response', r => { if (/workers\.dev/.test(r.url())) { kal[r.status()] = (kal[r.status()] || 0) + 1; const u = r.url(); kal.u = kal.u || {}; if (kal.u[u] !== 200) kal.u[u] = r.status(); } if (r.status() >= 400 && !/favicon/.test(r.url())) fallas.push(r.status() + ' ' + r.url().slice(0, 140)); });
   await pg.route(/espn\.com|kalshi|polymarket|workers\.dev/, async r => { try { const res = await fetch(r.request().url(), { headers: { 'user-agent': 'ova' } }); const body = Buffer.from(await res.arrayBuffer()); await r.fulfill({ status: res.status, body, headers: { 'content-type': res.headers.get('content-type') || 'application/json', 'access-control-allow-origin': '*' } }); } catch (e) { await r.abort(); } });
   await pg.route('**/acceso.js*', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
   await pg.route('**/sw.js*', r => r.fulfill({ status: 404, body: '' }));
   const t0 = Date.now();
   await pg.goto(BASE + pagina, { waitUntil: 'domcontentloaded' });
   await pg.evaluate(() => { document.documentElement.style.visibility = 'visible'; const a = document.getElementById('ovaAcc'); if (a) a.remove(); });
-  await espera(pagina === 'uno.html' ? 45000 : 12000);
+  if (pagina === 'uno.html') { let i = 0; for (; i < 120; i++) { await espera(1000); const t = await pg.evaluate(() => document.body.innerText); if (i > 5 && !/Leyendo|Buscando|Revisando/.test(t)) break; } L('hoy terminó de leer en', i, 's'); await espera(3000); } else await espera(12000);
   return { pg, ctx, errs, fallas, t0, kal };
 }
 const foto = async (pg, nombre, el) => { try { if (el) await el.screenshot({ path: `${out}/${nombre}.jpg`, type: 'jpeg', quality: 55 }); else await pg.screenshot({ path: `${out}/${nombre}.jpg`, type: 'jpeg', quality: 55 }); } catch (e) { L('foto falló', nombre, e.message.slice(0, 80)); } };
@@ -43,7 +43,7 @@ const PAGS = [['uno.html', 'hoy'], ['nba.html', 'nba']];
       }
     } catch (e) { L(nombre, 'ERROR', e.message.slice(0, 200)); }
     L(nombre, 'errores JS:', JSON.stringify([...new Set(errs)].slice(0, 10)));
-    L(nombre, 'kalshi:', JSON.stringify(x.kal || {}));
+    const ku = Object.values((x.kal || {}).u || {}); L(nombre, 'kalshi:', JSON.stringify({ '200': x.kal['200'], '429': x.kal['429'], urls: ku.length, nunca_ok: ku.filter(v => v !== 200).length }));
     L(nombre, 'pedidos que fallaron:', JSON.stringify([...new Set(fallas)].slice(0, 15)));
     await ctx.close();
   }
