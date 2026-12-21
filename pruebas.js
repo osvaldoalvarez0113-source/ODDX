@@ -2557,6 +2557,9 @@ sec('Liga de modelos');
   const ta=LG.taElo('<table><tr><th>Elo Rank</th><th>Player</th><th>Age</th><th>Elo</th><th>hElo</th><th>Rank hElo</th><th>cElo</th><th>Rank cElo</th><th>gElo</th></tr><tr><td>1</td><td><a href="x">Elena Rybakina</a></td><td>27</td><td>2159.2</td><td>2143.1</td><td>1</td><td>2020</td><td>5</td><td>1902</td></tr><tr><td>2</td><td>Aryna Sabalenka</td><td>28</td><td>2139</td><td>2113.3</td><td>2</td><td>2062.7</td><td>1</td><td>1948</td></tr></table>');
   const ot=LG.competidores('tenis',{tour:'w',local:'E. Rybakina',visita:'Aryna Sabalenka',ts:Date.now()+H},{ta:{w:ta},sup:()=>'C'});
   ok('Tennis Abstract: lee la tabla por nombre de columna, usa el Elo de la superficie y encuentra «E. Rybakina»',!!ot.tennisabstract&&ot.tennisabstract[0]<0.5);
+  const ta2=LG.taElo('<table><tr><th scope="col" class="num">Elo Rank</th><th><a href="x">Player</a></th><th>Age</th><th><a href="y">Elo</a> <span>▼</span></th><th>hElo Rank</th><th><a>hElo</a></th><th>cElo Rank</th><th>cElo</th><th>gElo Rank</th><th>gElo</th></tr><tr><td>1</td><td><a href="p">Jannik Sinner</a></td><td>24.8</td><td>2292.2</td><td>1</td><td>2221.9</td><td>1</td><td>2171.7</td><td>1</td><td>2011.3</td></tr></table>');
+  ok('Tennis Abstract (página nueva del 20-dic-2026, títulos con enlaces y «Elo ▼»): sigue leyendo cada columna',ta2['jannik sinner']&&ta2['jannik sinner'].E===2292.2&&ta2['jannik sinner'].H===2221.9&&ta2['jannik sinner'].G===2011.3);
+  ok('Tennis Abstract se baja una vez al día y se guarda en ta-elo.json (6 páginas por circuito, no 12 pedidos cada media hora)',typeof LG.taCache==='function'&&/elo-ratings\.cgi\?t=/.test(rd('scripts/liga.js'))&&/t > ahora - 20 \* 36e5/.test(rd('scripts/liga.js')));
  }
  {
   let sd=7; const rn=()=>(sd=(sd*16807)%2147483647)/2147483647, its=[];
@@ -3039,6 +3042,9 @@ ok('portada Noche: si hoy ya no quedan juegos no manda a Hoy, lo dice claro',/Ho
 }
 ok('portada Noche cabe en una pantalla: sin el botón grande de «Ver todo lo de hoy» (va arriba como «Ver todo ›» y la jugada entera se toca), barras de 7 días bajas y deportes en cuadrícula de 2',!/class="nc-btn"/.test(rd('hubestilos.js'))&&/<a class="nc-vt" href="'\+TOP\.href\+'">Ver todo ›<\/a>/.test(rd('hubestilos.js'))&&/<a class="nc-mj" href="'\+TOP\.href/.test(rd('hubestilos.js'))&&/var NC_BH=50;/.test(rd('hubestilos.js'))&&/class="nc-dg"/.test(rd('hubestilos.js')));
 ok('portada Noche llena la pantalla sin pasarse: mide dónde termina lo último (no scrollHeight), y si sobra espacio crecen las barras de 7 días y se separan las tarjetas',/function ajustar\(\)/.test(rd('hubestilos.js'))&&/sc\.lastElementChild/.test(rd('hubestilos.js'))&&/height:var\(--nc-bh,50px\)/.test(rd('hubestilos.js'))&&/ajustar\(\); return;/.test(rd('hubestilos.js')));
+ok('auditoría 21-dic: al puente de Kalshi van máximo 6 pedidos a la vez y un 429 se reintenta (Hoy recibía 429 y salían jugadas sin precio)',/KMAX=6/.test(rd('calculadora.js'))&&/!=='429'\|\|i>=3/.test(rd('calculadora.js'))&&/indexOf\(K\.PUENTE\)===0\?pedirK\(u\):pedir1\(u\)/.test(rd('calculadora.js')));
+ok('auditoría 21-dic: NBA recuerda que ESPN no acepta rangos de fechas y va directo día por día (antes ~15 pedidos perdidos con 400)',/ova_nba_espn_modo/.test(rd('nba.html'))&&/if\(!soloDia\) try\{/.test(rd('nba.html')));
+ok('auditoría 21-dic: Lo mejor de hoy de la portada usa también el escaneo de Hoy si tiene menos de 45 min (el robot solo mira 6 horas)',/uno_scan_v1/.test(rd('hubestilos.js'))&&/sc\.t>ahora-45\*6e4/.test(rd('hubestilos.js')));
 (async()=>{ await t_envivo(); await t_cierre(); await t_respaldo(); await t_sw(); await t_publico(); })().then(()=>{
  console.log('\n'+(fallas?'✗ '+fallas+' FALLAS de '+total+' pruebas':'✓ TODO BIEN: '+total+' pruebas pasaron'));
  process.exit(fallas?1:0);

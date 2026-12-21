@@ -228,7 +228,14 @@ function dosLados(q,k,g){
 }
 /* =============== leer un partido (ESPN y Kalshi) =============== */
 let EV={};
-const pedir=u=>{ const c=new AbortController(), t=setTimeout(()=>c.abort(),9000); return fetch(u,{signal:c.signal}).then(x=>{ if(!x.ok) throw new Error(x.status); return x.json(); }).finally(()=>clearTimeout(t)); }, callado=p=>p.catch(()=>null);
+const pedir1=u=>{ const c=new AbortController(), t=setTimeout(()=>c.abort(),9000); return fetch(u,{signal:c.signal}).then(x=>{ if(!x.ok) throw new Error(x.status); return x.json(); }).finally(()=>clearTimeout(t)); }, callado=p=>p.catch(()=>null);
+/* 21-dic-2026 (auditoría): Hoy le mandaba ~25 pedidos a la vez al puente de Kalshi y Kalshi contestaba 429 (demasiados): esas jugadas salían sin precio.
+   Ahora al puente van máximo 6 a la vez y, si contesta 429, se espera y se reintenta (hasta 3 veces). ESPN y lo demás siguen igual. */
+const KCOLA={n:0,f:[]}, KMAX=6, esperaK=ms=>new Promise(r=>setTimeout(r,ms));
+function turnoK(){ return KCOLA.n<KMAX?(KCOLA.n++,Promise.resolve()):new Promise(r=>KCOLA.f.push(r)); }
+function sueltaK(){ const r=KCOLA.f.shift(); if(r) r(); else KCOLA.n--; }
+async function pedirK(u){ await turnoK(); try{ for(let i=0;;i++){ try{ return await pedir1(u); }catch(e){ if(String(e&&e.message)!=='429'||i>=3) throw e; await esperaK(800*(i+1)+Math.random()*400); } } } finally{ sueltaK(); } }
+const pedir=u=>K&&K.PUENTE&&String(u).indexOf(K.PUENTE)===0?pedirK(u):pedir1(u);
 async function kalshi(g){ const s=serie(g); if(!s) return null; const e=EV[s]; if(!e||Date.now()-e.t>6e4){ const j=await callado(pedir(K.PUENTE+'/events?series_ticker='+s+'GAME&status=open&with_nested_markets=true&limit=200')); EV[s]={t:Date.now(),l:(j&&j.events)||[]}; }
  const k=K.juego(EV[s].l,T.paraKalshi(g),s); if(!k) return null; const F=g.dep==='fut', [m,b,h,te,sp]=await Promise.all([callado(pedir(K.PUENTE+'/markets?limit=100&event_ticker='+k.total)),F?callado(pedir(K.PUENTE+'/markets?limit=10&event_ticker='+k.ev.replace(s+'GAME-',s+'BTTS-'))):null,F?callado(pedir(K.PUENTE+'/markets?limit=20&event_ticker='+k.ev.replace(s+'GAME-',s+'1HTOTAL-'))):null,callado(pedir(K.PUENTE+'/markets?limit=40&event_ticker='+k.ev.replace(s+'GAME-',s+'TEAMTOTAL-'))),F?null:callado(pedir(K.PUENTE+'/markets?limit=80&event_ticker='+k.ev.replace(s+'GAME-',s+'SPREAD-')))]); k.t=m&&K.leerGoles(m.markets); k.b=b&&K.leerBtts(b.markets); k.h1=h&&K.leerGoles(h.markets); const P=T.paraKalshi(g); k.e=te&&(F?K.leerEquipos(te.markets,{h:g.h.n,a:g.a.n}):K.leerLados(te.markets,P)); k.mg=sp&&K.leerLados(sp.markets,P); return k; }
 /* quién falta de cada equipo, con las últimas 5 alineaciones (solo fútbol) */

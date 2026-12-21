@@ -29,6 +29,7 @@ Auditorías, mediciones y rondas de diseño de OVA, por tema.
 | [`HISTORIA-LIGA-2026-11.md`](HISTORIA-LIGA-2026-11.md) | **📚 Historia de la liga**: cuánto acierta el favorito por zona con ~58,000 juegos ya jugados (NBA, NHL, NFL, fútbol, tenis); alimenta la línea 🏆 desde hoy |
 | [`NUTRIR-MODELO-2026-11.md`](NUTRIR-MODELO-2026-11.md) | **Nutrir el modelo**: patrones y props medidos contra el modelo y en aciertos; ESPN entra a NBA y NFL, el viento al total de NFL |
 | [`AUDITORIA-2-2026-10.md`](AUDITORIA-2-2026-10.md) | Segunda auditoría (octubre 2026) |
+| [`AUDITORIA-6-2026-12.md`](AUDITORIA-6-2026-12.md) | Sexta auditoría (21 dic 2026): 12 páginas con datos reales, 45 robots; arreglados Tennis Abstract, 429 de Kalshi, rangos de ESPN en NBA |
 | [`AUDITORIA-4-2026-11.md`](AUDITORIA-4-2026-11.md) | Cuarta auditoría (11 nov 2026): 6 apps con juegos simulados, seguridad, memoria del teléfono |
 | [`AUDITORIA-3-2026-10.md`](AUDITORIA-3-2026-10.md) | Tercera auditoría (25 oct 2026) |
 | [`AUDITORIA-2026-10.md`](AUDITORIA-2026-10.md) | Auditoría de octubre 2026 |
