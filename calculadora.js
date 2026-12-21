@@ -232,7 +232,9 @@ const pedir1=u=>{ const c=new AbortController(), t=setTimeout(()=>c.abort(),9000
 /* 21-dic-2026 (auditoría): Hoy le mandaba ~25 pedidos a la vez al puente de Kalshi y Kalshi contestaba 429 (demasiados): esas jugadas salían sin precio.
    Ahora al puente van máximo 6 a la vez y, si contesta 429, se espera y se reintenta (hasta 3 veces). ESPN y lo demás siguen igual. */
 const KCOLA={n:0,f:[]}, KMAX=6, esperaK=ms=>new Promise(r=>setTimeout(r,ms));
-function turnoK(){ return KCOLA.n<KMAX?(KCOLA.n++,Promise.resolve()):new Promise(r=>KCOLA.f.push(r)); }
+function turnoK0(){ return KCOLA.n<KMAX?(KCOLA.n++,Promise.resolve()):new Promise(r=>KCOLA.f.push(r)); }
+/* y separados: uno cada 150 ms como mínimo (Kalshi corta si pasan de ~8 por segundo) */
+async function turnoK(){ await turnoK0(); const ya=Date.now(), t=Math.max(ya,(KCOLA.u||0)+150); KCOLA.u=t; if(t>ya) await esperaK(t-ya); }
 function sueltaK(){ const r=KCOLA.f.shift(); if(r) r(); else KCOLA.n--; }
 async function pedirK(u){ await turnoK(); try{ for(let i=0;;i++){ try{ return await pedir1(u); }catch(e){ if(String(e&&e.message)!=='429'||i>=3) throw e; await esperaK(800*(i+1)+Math.random()*400); } } } finally{ sueltaK(); } }
 const pedir=u=>K&&K.PUENTE&&String(u).indexOf(K.PUENTE)===0?pedirK(u):pedir1(u);
