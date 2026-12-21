@@ -10,14 +10,14 @@ nfl: mezcla esperando (71 de 150 calificados)
 mlb: mezcla esperando (0 de 150 calificados)
 futbol: mezcla {"mercado":0.429,"polymarket":0.227,"modelo":0.137,"clubelo":0.207}
 tenis: mezcla {"modelo":0.343,"tennisabstract":0.657}
-nba: 23 partidos vistos · 10 guardados/refrescados antes de empezar · ESPN 10
-nhl: 25 partidos vistos · 5 guardados/refrescados antes de empezar · ESPN 0
+nba: 13 partidos vistos · 10 guardados/refrescados antes de empezar · ESPN 10
+nhl: 16 partidos vistos · 5 guardados/refrescados antes de empezar · ESPN 0
 nfl: con modelo de afuera 16
 nfl: 16 partidos vistos · 1 guardados/refrescados antes de empezar · ESPN 1
 mlb: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
-futbol: con modelo de afuera 19
-futbol: 30 partidos vistos · 2 guardados/refrescados antes de empezar · ESPN 0
-tenis: con modelo de afuera 25
-tenis: 35 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
+futbol: con modelo de afuera 2
+futbol: 2 partidos vistos · 2 guardados/refrescados antes de empezar · ESPN 0
+tenis: con modelo de afuera 0
+tenis: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
 avisos: tema privado sí · pendientes 0 · problemas del vigilante 0 · detective 0 grupos
 calificados ahora: 0 · ascensos: 0 · total guardados: 1179
