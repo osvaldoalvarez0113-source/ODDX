@@ -477,6 +477,48 @@ html[data-hub="noche"],html[data-hub="noche"] body{background:#0A0908}
 .L-noche .nc-df>i>em{display:block;height:100%;border-radius:99px}
 .L-noche .nc-df>small{min-width:92px;text-align:right;font-size:12px;color:#B8AD95;white-space:nowrap}
 .L-noche .nc-df>small b{color:#F7F2E7;font-weight:600}
+.L-noche .nc-sc{padding-top:calc(env(safe-area-inset-top,0px) + 4px)}
+.L-noche .nc-top{min-height:40px}
+#hubLay.L-noche .hl-brand{font-size:30px}
+.L-noche .nc-bo{margin-top:12px}
+.L-noche .nc-b{gap:5px}
+.L-noche .nc-b>span{width:46px;height:46px;font-size:24px}
+.L-noche .nc-b small{font-size:11px}
+.L-noche .nc-card{margin:14px 16px 0;padding:13px 16px 14px;border-radius:18px}
+.L-noche .nc-vt{font-size:12px;letter-spacing:0;color:#F0CE6B!important;padding:6px 0 6px 12px}
+.L-noche a.nc-mj{display:flex;color:inherit!important;margin-top:10px;gap:14px}
+.L-noche .nc-aro b{font-size:24px}
+.L-noche .nc-aro b small{font-size:11px}
+.L-noche .nc-j{font-size:20px}
+.L-noche .nc-s{font-size:12.5px;margin-top:4px}
+.L-noche .nc-ch{margin-top:8px}
+.L-noche .nc-vh{margin:16px 20px 8px}
+.L-noche .nc-rc{margin:12px 16px 0;padding:12px 16px}
+.L-noche .nc-rc .t b{font-size:22px}
+.L-noche .nc-dt{gap:5px;margin-top:8px}
+.L-noche .nc-dt i{width:11px;height:11px}
+.L-noche .nc-rc .ft{align-items:flex-end;margin-top:8px}
+.L-noche .nc-rc .ft .nc-tg{margin:0;padding:0;border:0;white-space:nowrap;text-align:right}
+.L-noche .nc-x{margin:12px 16px 0;padding:12px 16px}
+.L-noche .nc-mf{margin-top:10px;gap:6px}
+.L-noche .nc-mc{padding:7px 2px;gap:2px;border-radius:12px}
+.L-noche .nc-mc span{font-size:16px}
+.L-noche .nc-mc span b{font-size:17px}
+.L-noche .nc-xp{margin-top:8px;font-size:12px}
+.L-noche .nc-ld{display:inline-block;width:14px;border-top:1px dashed rgba(240,206,107,.8);vertical-align:middle}
+.L-noche .nc-sg{margin-top:10px;gap:5px}
+.L-noche .nc-sb{gap:5px}
+.L-noche .nc-sb>span{font-size:10.5px;height:12px}
+.L-noche .nc-sb>i{height:50px;max-width:28px;border-radius:6px}
+.L-noche .nc-sb>i>em{border-radius:6px}
+.L-noche .nc-sb>small{font-size:10.5px}
+.L-noche .nc-dg{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:10px}
+.L-noche .nc-dg .nc-df{display:block;margin:0}
+.L-noche .nc-dg .nc-df>div{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px}
+.L-noche .nc-dg .nc-df>div b{font-size:15px;font-weight:600}
+.L-noche .nc-dg .nc-df>i{display:block;height:5px;margin-top:5px;background:#0A0908;border-radius:99px;overflow:hidden}
+.L-noche .nc-dg .nc-df>small{display:block;min-width:0;text-align:left;margin-top:4px;font-size:11px}
+.L-noche .nc-no{margin-top:14px}
 @keyframes hlNcUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.L-noche.in .nc-e{animation:none}}
 `;
@@ -920,7 +962,7 @@ function ncMejor(ahora){
   if(t) return {t:t.f+' gana',s:t.f+' vs '+t.r+' · '+(APPN[t.app]||'')+(t.sub?' · '+t.sub.replace('Hoy · ',''):''),p:t.p/100,c:null,dice:null,app:t.app};
   return null;
 }
-function ncAro(p){ var r=44, L=2*Math.PI*r, f=Math.max(0,Math.min(1,p))*L; return '<div class="nc-aro"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="'+r+'" fill="none" stroke="#2A251B" stroke-width="4"></circle><circle cx="48" cy="48" r="'+r+'" fill="none" stroke="#3DD68C" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+f.toFixed(1)+' '+L.toFixed(1)+'" transform="rotate(-90 48 48)"></circle></svg><b>'+Math.round(p*100)+'<small>%</small></b></div>'; }
+function ncAro(p,z){ z=z||76; var c=z/2, r=c-4, L=2*Math.PI*r, f=Math.max(0,Math.min(1,p))*L; return '<div class="nc-aro" style="width:'+z+'px;height:'+z+'px"><svg width="'+z+'" height="'+z+'" viewBox="0 0 '+z+' '+z+'" aria-hidden="true"><circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="#2A251B" stroke-width="4"></circle><circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="#3DD68C" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+f.toFixed(1)+' '+L.toFixed(1)+'" transform="rotate(-90 '+c+' '+c+')"></circle></svg><b>'+Math.round(p*100)+'<small>%</small></b></div>'; }
 function ncBolas(ahora){
   var c=ligaDatos();
   return NC_ORDEN.map(function(k){
@@ -931,10 +973,11 @@ function ncBolas(ahora){
 }
 function ncMejorHtml(ahora){
   var m=ncMejor(ahora), c=ligaDatos(), n=0; if(c) NC_ORDEN.forEach(function(k){ n+=juegosDe(c.d,k,ahora).hoy; });
-  var o='<div class="nc-h"><span>LO MEJOR DE HOY</span>'+(n?'<span>entre '+n+' juegos</span>':'')+'</div>';
-  if(!m) return o+(n?'<p class="nc-s" style="margin-top:12px">Todavía no hay jugada para hoy. Toca abajo y OVA busca la de ahora.</p><a class="nc-btn" href="'+TOP.href+'">Ver todo lo de hoy</a>':'<p class="nc-s" style="margin-top:12px">Hoy ya no quedan juegos. La jugada de mañana sale aquí temprano.</p>');
+  /* 21-dic-2026: todo en una pantalla (Osvaldo no quiere deslizar): sin el botón grande; «Ver todo ›» arriba y la jugada entera se toca */
+  var o='<div class="nc-h"><span>LO MEJOR DE HOY</span>'+(n?'<a class="nc-vt" href="'+TOP.href+'">Ver todo ›</a>':'')+'</div>';
+  if(!m) return o+(n?'<p class="nc-s" style="margin-top:10px">Todavía no hay jugada para hoy. Toca «Ver todo» y OVA busca la de ahora.</p>':'<p class="nc-s" style="margin-top:10px">Hoy ya no quedan juegos. La jugada de mañana sale aquí temprano.</p>');
   var ch=(m.dice==='si'?'<span class="si"><i></i>Sí</span>':m.dice?'<span class="es"><i></i>Espera</span>':'')+(m.c>0?'<span>Kalshi '+Math.round(m.c)+'¢</span>':'');
-  return o+'<div class="nc-mj">'+ncAro(m.p)+'<div style="min-width:0"><div class="nc-j">'+rvEsc(m.t)+'</div><div class="nc-s">'+rvEsc(m.s)+'</div>'+(ch?'<div class="nc-ch">'+ch+'</div>':'')+'</div></div><a class="nc-btn" href="'+TOP.href+'">Ver todo lo de hoy</a>';
+  return o+'<a class="nc-mj" href="'+TOP.href+'">'+ncAro(m.p,76)+'<div style="min-width:0"><div class="nc-j">'+rvEsc(m.t)+'</div><div class="nc-s">'+rvEsc(m.s)+'</div>'+(ch?'<div class="nc-ch">'+ch+'</div>':'')+'</div></a>';
 }
 var NC_VA={G:['Va ganando','#3DD68C'],P:['Va perdiendo','#FF6B5E'],E:['Justa','#F0CE6B']}, NC_FIN={G:['La ganaste','#3DD68C'],P:['Se perdió','#FF6B5E'],E:['Devuelta','#F0CE6B']};
 function ncVivoHtml(l,ahora){
@@ -972,8 +1015,7 @@ function ncRecHtml(){
     }).join(''):'<p class="nc-s">La lista de cada jugada sale desde la próxima vuelta del robot (cada 30 minutos).</p>')+
       '<a class="nc-mas" href="'+TOP.href+'#record">Ver el récord completo ›</a></div>';
   }
-  return '<div class="nc-rc" role="button" tabindex="0" aria-expanded="'+(ab?'true':'false')+'" data-nc-abre="rec">'+o+((sem||tus)?'<div class="ft">'+(sem||'<span></span>')+tus+'</div>':'')+
-    '<div class="nc-tg">'+(ab?'Cerrar ▴':'Ver las jugadas de ayer ▾')+'</div></div>'+lista;
+  return '<div class="nc-rc" role="button" tabindex="0" aria-expanded="'+(ab?'true':'false')+'" data-nc-abre="rec">'+o+'<div class="ft"><div>'+sem+(sem&&tus?'<br>':'')+tus+'</div><span class="nc-tg">'+(ab?'Cerrar ▴':(ay&&ay.r&&ay.r.length?'Ver jugadas ▾':''))+'</span></div></div>'+lista;
 }
 var NC_ST={rec:false};
 /* 21-dic-2026: abajo de «Ayer OVA acertó», para que la portada no se vea vacía (Osvaldo: «se ve vacío todo ese espacio»):
@@ -985,24 +1027,23 @@ function ncManana(ahora){
   ((c.d&&c.d.proximos)||[]).forEach(function(x){ if(!x||!(x.ts>ahora)||ncDiaH(x.ts)!==man) return; var k=LIGA_APP[x.dep]; if(!k) return; var o=por[k]=por[k]||{n:0,ts:x.ts}; o.n++; if(x.ts<o.ts) o.ts=x.ts; tot++; if(!pri||x.ts<pri.ts) pri=x; });
   if(!tot) return '';
   var ks=NC_ORDEN.filter(function(k){ return por[k]; });
-  var chips=ks.map(function(k){ var o=por[k]; return '<a class="nc-mc" href="'+NC_HREF[k]+'"><span>'+NC_EMO[k]+'</span><b>'+o.n+'</b><small>'+(o.n>1?'desde ':'')+ncHoraCorta(o.ts)+'</small></a>'; }).join('');
-  return '<section class="nc-x"><div class="nc-xt"><span>MAÑANA</span><span>'+ncDiaLargo(ahora+864e5)+' · '+tot+(tot===1?' juego':' juegos')+'</span></div><div class="nc-mf">'+chips+'</div>'+
-    (pri&&pri.local&&pri.visita?'<p class="nc-xp">El primero: <b>'+rvEsc(pri.local+' – '+pri.visita)+'</b> · '+ncHoraCorta(pri.ts)+'</p>':'')+'</section>';
+  var chips=ks.map(function(k){ var o=por[k]; return '<a class="nc-mc" href="'+NC_HREF[k]+'"><span>'+NC_EMO[k]+' <b>'+o.n+'</b></span><small>'+(o.n>1?'desde ':'')+ncHoraCorta(o.ts)+'</small></a>'; }).join('');
+  return '<section class="nc-x"><div class="nc-xt"><span>MAÑANA</span><span>'+ncDiaLargo(ahora+864e5)+' · '+tot+(tot===1?' juego':' juegos')+'</span></div><div class="nc-mf">'+chips+'</div>'+'</section>';   /* sin «El primero» para que todo quepa en una pantalla (21-dic-2026) */
 }
+var NC_BH=50;   /* alto de las barras de 7 días */
 function ncSiete(){
   var r=ncRec(), s=r&&r.siete; if(!s||!s.length) return '';
   var con=s.filter(function(d){ return d.n; }); if(!con.length) return '';
   var tn=0,ts=0,te=0; con.forEach(function(d){ tn+=d.n; ts+=d.si; te+=d.esp; }); var lin=Math.round(100*te/tn), L=['D','L','M','M','J','V','S'];
-  var bars=s.map(function(d,i){ var p=d.n?Math.round(100*d.si/d.n):null, h=p==null?0:Math.max(4,Math.round(92*p/100)), hoy=i===s.length-1;
+  var bars=s.map(function(d,i){ var p=d.n?Math.round(100*d.si/d.n):null, h=p==null?0:Math.max(4,Math.round(NC_BH*p/100)), hoy=i===s.length-1;
     return '<div class="nc-sb"><span>'+(p==null?(d.abiertos?'…':'–'):p+'%')+'</span><i><em class="'+(p==null?'':p>=lin?'si':'me')+'" style="height:'+h+'px"></em></i><small>'+(hoy?'Hoy':L[new Date(d.dia+'T12:00:00').getDay()])+'</small></div>'; }).join('');
-  return '<section class="nc-x"><div class="nc-xt"><span>LOS ÚLTIMOS 7 DÍAS</span><span>'+tn+' jugadas</span></div><div class="nc-sg">'+bars+'<b style="top:'+(18+92-Math.round(92*lin/100))+'px"></b></div>'+
-    '<p class="nc-xp"><span style="color:#F0CE6B">- - -</span> lo que decía ('+lin+'%) · verde fuerte = acertó más de lo que decía</p></section>';
+  return '<section class="nc-x"><div class="nc-xt"><span>LOS ÚLTIMOS 7 DÍAS</span><span>'+tn+' jugadas · <i class="nc-ld"></i> decía '+lin+'%</span></div><div class="nc-sg">'+bars+'<b style="top:'+(17+NC_BH-Math.round(NC_BH*lin/100))+'px"></b></div></section>';
 }
 function ncDeps(){
   var r=ncRec(), s=r&&r.semdep; if(!s) return '';
   var ks=NC_ORDEN.filter(function(k){ return s[k]&&s[k].n; }); if(!ks.length) return '';
-  return '<section class="nc-x"><div class="nc-xt"><span>POR DEPORTE · ESTA SEMANA</span><span></span></div>'+ks.map(function(k){ var o=s[k], p=Math.round(100*o.si/o.n);
-    return '<div class="nc-df"><span>'+NC_EMO[k]+'</span><span>'+rvEsc(APPN[k]||'')+'</span><i><em style="width:'+p+'%;background:'+NC_COL[k]+'"></em></i><small><b>'+p+'%</b> · '+o.si+' de '+o.n+(o.n<10?' · pocas':'')+'</small></div>'; }).join('')+'</section>';
+  return '<section class="nc-x"><div class="nc-xt"><span>POR DEPORTE · ESTA SEMANA</span><span></span></div><div class="nc-dg">'+ks.map(function(k){ var o=s[k], p=Math.round(100*o.si/o.n);
+    return '<div class="nc-df"><div><span>'+NC_EMO[k]+' '+rvEsc(APPN[k]||'')+'</span><b>'+p+'%</b></div><i><em style="width:'+p+'%;background:'+NC_COL[k]+'"></em></i><small>'+o.si+' de '+o.n+(o.n<10?' · pocas':'')+'</small></div>'; }).join('')+'</div></section>';
 }
 function htmlNoche(){
   var a=Date.now();

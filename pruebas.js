@@ -3037,6 +3037,7 @@ ok('portada Noche: si hoy ya no quedan juegos no manda a Hoy, lo dice claro',/Ho
  const hu=rd('hubestilos.js');
  ok('portada Noche: abajo trae Mañana, Los últimos 7 días y Por deporte (con «pocas» bajo 10), y se repintan cada minuto',/data-nc="mas">'\+ncManana\(a\)\+ncSiete\(\)\+ncDeps\(\)/.test(hu)&&/var x=q\('mas'\); if\(x\) x\.innerHTML=ncManana\(a\)\+ncSiete\(\)\+ncDeps\(\);/.test(hu)&&/o\.n<10\?' · pocas'/.test(hu));
 }
+ok('portada Noche cabe en una pantalla: sin el botón grande de «Ver todo lo de hoy» (va arriba como «Ver todo ›» y la jugada entera se toca), barras de 7 días bajas y deportes en cuadrícula de 2',!/class="nc-btn"/.test(rd('hubestilos.js'))&&/<a class="nc-vt" href="'\+TOP\.href\+'">Ver todo ›<\/a>/.test(rd('hubestilos.js'))&&/<a class="nc-mj" href="'\+TOP\.href/.test(rd('hubestilos.js'))&&/var NC_BH=50;/.test(rd('hubestilos.js'))&&/class="nc-dg"/.test(rd('hubestilos.js')));
 (async()=>{ await t_envivo(); await t_cierre(); await t_respaldo(); await t_sw(); await t_publico(); })().then(()=>{
  console.log('\n'+(fallas?'✗ '+fallas+' FALLAS de '+total+' pruebas':'✓ TODO BIEN: '+total+' pruebas pasaron'));
  process.exit(fallas?1:0);
