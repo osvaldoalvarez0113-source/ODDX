@@ -509,7 +509,9 @@ html[data-hub="noche"],html[data-hub="noche"] body{background:#0A0908}
 .L-noche .nc-sg{margin-top:10px;gap:5px}
 .L-noche .nc-sb{gap:5px}
 .L-noche .nc-sb>span{font-size:10.5px;height:12px}
-.L-noche .nc-sb>i{height:50px;max-width:28px;border-radius:6px}
+.L-noche .nc-sb>i{height:var(--nc-bh,50px);max-width:28px;border-radius:6px}
+.L-noche .nc-card,.L-noche .nc-rc,.L-noche .nc-x{margin-top:calc(12px + var(--nc-gp,0px))}
+.L-noche .nc-bo{margin-top:calc(12px + var(--nc-gp,0px))}
 .L-noche .nc-sb>i>em{border-radius:6px}
 .L-noche .nc-sb>small{font-size:10.5px}
 .L-noche .nc-dg{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:10px}
@@ -1035,9 +1037,9 @@ function ncSiete(){
   var r=ncRec(), s=r&&r.siete; if(!s||!s.length) return '';
   var con=s.filter(function(d){ return d.n; }); if(!con.length) return '';
   var tn=0,ts=0,te=0; con.forEach(function(d){ tn+=d.n; ts+=d.si; te+=d.esp; }); var lin=Math.round(100*te/tn), L=['D','L','M','M','J','V','S'];
-  var bars=s.map(function(d,i){ var p=d.n?Math.round(100*d.si/d.n):null, h=p==null?0:Math.max(4,Math.round(NC_BH*p/100)), hoy=i===s.length-1;
-    return '<div class="nc-sb"><span>'+(p==null?(d.abiertos?'…':'–'):p+'%')+'</span><i><em class="'+(p==null?'':p>=lin?'si':'me')+'" style="height:'+h+'px"></em></i><small>'+(hoy?'Hoy':L[new Date(d.dia+'T12:00:00').getDay()])+'</small></div>'; }).join('');
-  return '<section class="nc-x"><div class="nc-xt"><span>LOS ÚLTIMOS 7 DÍAS</span><span>'+tn+' jugadas · <i class="nc-ld"></i> decía '+lin+'%</span></div><div class="nc-sg">'+bars+'<b style="top:'+(17+NC_BH-Math.round(NC_BH*lin/100))+'px"></b></div></section>';
+  var bars=s.map(function(d,i){ var p=d.n?Math.round(100*d.si/d.n):null, h=p==null?0:Math.max(6,p), hoy=i===s.length-1;
+    return '<div class="nc-sb"><span>'+(p==null?(d.abiertos?'…':'–'):p+'%')+'</span><i><em class="'+(p==null?'':p>=lin?'si':'me')+'" style="height:'+h+'%"></em></i><small>'+(hoy?'Hoy':L[new Date(d.dia+'T12:00:00').getDay()])+'</small></div>'; }).join('');
+  return '<section class="nc-x"><div class="nc-xt"><span>LOS ÚLTIMOS 7 DÍAS</span><span>'+tn+' jugadas · <i class="nc-ld"></i> decía '+lin+'%</span></div><div class="nc-sg">'+bars+'<b style="top:calc(17px + var(--nc-bh,'+NC_BH+'px) * '+(1-lin/100).toFixed(3)+')"></b></div></section>';
 }
 function ncDeps(){
   var r=ncRec(), s=r&&r.semdep; if(!s) return '';
@@ -1060,9 +1062,20 @@ function initNoche(lay){
   tm(function(){ lay.classList.add('in'); },20);
   var vivo=null, vivoT=0, vivos=null, parado=false;
   function q(k){ return lay.querySelector('[data-nc="'+k+'"]'); }
+  /* 21-dic-2026: que llene la pantalla sin pasarse (Osvaldo: «tapar un poquito lo negro»): si sobra espacio, las barras de 7 días crecen y las tarjetas se separan un poco */
+  function ajustar(){
+    try{
+      var sc=lay.querySelector('.nc-sc'); if(!sc) return;
+      lay.style.removeProperty('--nc-bh'); lay.style.removeProperty('--nc-gp');
+      var ul=sc.lastElementChild, pb=parseFloat(getComputedStyle(sc).paddingBottom)||0; if(!ul) return;
+      var libre=sc.clientHeight-(ul.getBoundingClientRect().bottom-sc.getBoundingClientRect().top+sc.scrollTop)-pb-8; if(!(libre>10)) return;   /* scrollHeight nunca baja del alto de la pantalla: se mide dónde termina lo último */
+      var nc=lay.querySelectorAll('.nc-card,.nc-rc,.nc-x').length+1, bh=lay.querySelector('.nc-sg')?Math.min(70,Math.round(libre*0.45)):0, gp=Math.min(16,Math.floor((libre-bh)/nc));
+      if(bh>0) lay.style.setProperty('--nc-bh',(NC_BH+bh)+'px'); if(gp>0) lay.style.setProperty('--nc-gp',gp+'px');
+    }catch(e){}
+  }
   function repinta(){
     if(parado||!lay.isConnected) return; var a=Date.now();
-    try{ var b=lay.querySelector('.nc-bo'); if(b) b.innerHTML=ncBolas(a); var m=q('mejor'); if(m) m.innerHTML=ncMejorHtml(a); var r=q('rec'); if(r) r.innerHTML=ncRecHtml(); var x=q('mas'); if(x) x.innerHTML=ncManana(a)+ncSiete()+ncDeps(); var v=q('vivo'); if(v) v.innerHTML=ncVivoHtml(vivos,a); }catch(e){}
+    try{ var b=lay.querySelector('.nc-bo'); if(b) b.innerHTML=ncBolas(a); var m=q('mejor'); if(m) m.innerHTML=ncMejorHtml(a); var r=q('rec'); if(r) r.innerHTML=ncRecHtml(); var x=q('mas'); if(x) x.innerHTML=ncManana(a)+ncSiete()+ncDeps(); ajustar(); var v=q('vivo'); if(v) v.innerHTML=ncVivoHtml(vivos,a); }catch(e){}
   }
   function cargarUno(){
     try{
@@ -1081,15 +1094,16 @@ function initNoche(lay){
     }catch(e){}
   }
   function toca(ev){
-    var el=ev.target; while(el&&el!==lay){ if(el.getAttribute&&el.getAttribute('data-nc-abre')==='rec'){ NC_ST.rec=!NC_ST.rec; var r=q('rec'); if(r) r.innerHTML=ncRecHtml(); return; } el=el.parentNode; }
+    var el=ev.target; while(el&&el!==lay){ if(el.getAttribute&&el.getAttribute('data-nc-abre')==='rec'){ NC_ST.rec=!NC_ST.rec; var r=q('rec'); if(r) r.innerHTML=ncRecHtml(); ajustar(); return; } el=el.parentNode; }
   }
   lay.addEventListener('click',toca);
+  tm(ajustar,60); tm(ajustar,700); root.addEventListener('resize',ajustar);
   cargarUno(); try{ cargarLiga(); }catch(e){} cargarVivo();
   vivo=root.setInterval(function(){ if(doc.hidden) return; cargarVivo(); cargarUno(); },60e3); ST.timers.push(vivo);
   function vis(){ if(!doc.hidden){ cargarVivo(); cargarUno(); } }
   doc.addEventListener('visibilitychange',vis);
   root.addEventListener('ova-liga',repinta);
-  return function(){ parado=true; NC_ST.rec=false; try{ lay.removeEventListener('click',toca); doc.removeEventListener('visibilitychange',vis); root.removeEventListener('ova-liga',repinta); }catch(e){} };
+  return function(){ parado=true; NC_ST.rec=false; try{ lay.removeEventListener('click',toca); root.removeEventListener('resize',ajustar); doc.removeEventListener('visibilitychange',vis); root.removeEventListener('ova-liga',repinta); }catch(e){} };
 }
 
 var BUILD={
