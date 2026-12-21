@@ -20,7 +20,12 @@ async function abrir(b, pagina) {
   await espera(12000);
   return { pg, ctx, errs, fallas, t0 };
 }
+const foto = async (pg, nombre, el) => { try { if (el) await el.screenshot({ path: `${out}/${nombre}.jpg`, type: 'jpeg', quality: 55 }); else await pg.screenshot({ path: `${out}/${nombre}.jpg`, type: 'jpeg', quality: 55 }); } catch (e) { L('foto falló', nombre, e.message.slice(0, 80)); } };
 (async () => {
+  try { const st = await (await fetch('https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings')).json();
+    const en = (((st.children || [])[0] || {}).standings || {}).entries || [];
+    en.slice(0, 20).forEach(e => { const v = {}; (e.stats || []).forEach(x => v[x.name] = x.displayValue); if (/Chelsea|Aston Villa|Arsenal/.test(e.team.displayName)) L('TABLA', e.team.displayName, 'gana', v.wins, 'empata', v.ties, 'pierde', v.losses, 'pts', v.points); });
+  } catch (e) { L('tabla falló', e.message); }
   const b = await chromium.launch();
   for (const [pagina, nombre] of [['nba.html', 'nba'], ['nhl.html', 'nhl'], ['nfl.html', 'nfl'], ['futbol.html', 'futbol']]) {
     let x; try { x = await abrir(b, pagina); } catch (e) { L(nombre, 'NO ABRIÓ', e.message); continue; }
