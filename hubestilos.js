@@ -906,7 +906,7 @@ function ncBolas(ahora){
 function ncMejorHtml(ahora){
   var m=ncMejor(ahora), c=ligaDatos(), n=0; if(c) NC_ORDEN.forEach(function(k){ n+=juegosDe(c.d,k,ahora).hoy; });
   var o='<div class="nc-h"><span>LO MEJOR DE HOY</span>'+(n?'<span>entre '+n+' juegos</span>':'')+'</div>';
-  if(!m) return o+'<p class="nc-s" style="margin-top:12px">Todavía no hay jugada para hoy. Toca abajo y OVA busca la de ahora.</p><a class="nc-btn" href="'+TOP.href+'">Ver todo lo de hoy</a>';
+  if(!m) return o+(n?'<p class="nc-s" style="margin-top:12px">Todavía no hay jugada para hoy. Toca abajo y OVA busca la de ahora.</p><a class="nc-btn" href="'+TOP.href+'">Ver todo lo de hoy</a>':'<p class="nc-s" style="margin-top:12px">Hoy ya no quedan juegos. La jugada de mañana sale aquí temprano.</p>');
   var ch=(m.dice==='si'?'<span class="si"><i></i>Sí</span>':m.dice?'<span class="es"><i></i>Espera</span>':'')+(m.c>0?'<span>Kalshi '+Math.round(m.c)+'¢</span>':'');
   return o+'<div class="nc-mj">'+ncAro(m.p)+'<div style="min-width:0"><div class="nc-j">'+rvEsc(m.t)+'</div><div class="nc-s">'+rvEsc(m.s)+'</div>'+(ch?'<div class="nc-ch">'+ch+'</div>':'')+'</div></div><a class="nc-btn" href="'+TOP.href+'">Ver todo lo de hoy</a>';
 }

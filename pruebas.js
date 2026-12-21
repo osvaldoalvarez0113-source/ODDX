@@ -3028,6 +3028,8 @@ console.log('\n· Equipos tipo Apple Sports (diseño Noche): logo, sigla y réco
  ok('adentro del partido no se repite la hora (ya está en la tarjeta de arriba)',/html\[data-ui="noche"\] \.game\.open>\.body \.pvHead \.cu\{display:none\}/.test(it));
  ok('las piezas que leen los nombres siguen leyendo span (la sigla va en <b> y el récord en <small>, que asistente.js no toma)',/\.head \.eq span:not\(\.tag\):not\(\.esc\)/.test(rd('asistente.js')));
 }
+ok('Hoy (uno.html) tiene flecha ‹ arriba para volver a la portada sin pasar por Más (hub.html?apps=1: no rebota a Hoy)',/<header><a class="vuelve" href="hub\.html\?apps=1"/.test(rd('uno.html')));
+ok('portada Noche: si hoy ya no quedan juegos no manda a Hoy, lo dice claro',/Hoy ya no quedan juegos\. La jugada de mañana sale aquí temprano\./.test(rd('hubestilos.js')));
 (async()=>{ await t_envivo(); await t_cierre(); await t_respaldo(); await t_sw(); await t_publico(); })().then(()=>{
  console.log('\n'+(fallas?'✗ '+fallas+' FALLAS de '+total+' pruebas':'✓ TODO BIEN: '+total+' pruebas pasaron'));
  process.exit(fallas?1:0);
