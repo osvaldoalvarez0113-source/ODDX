@@ -143,7 +143,9 @@
     '.pvBtn{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--hot);color:var(--hotTx,#111);font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}.pvBtn[disabled]{opacity:.55}' +
     /* jugadas */
     '.pvFil{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 6px}.pvFil::-webkit-scrollbar{display:none}' +
-    '.pvFil button{flex:none;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--mut);font:inherit;font-size:12.5px;cursor:pointer}.pvFil button.on{color:var(--hot);border-color:var(--hot)}' +
+    '.pvFil button{flex:none;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line2)!important;background:none!important;box-shadow:none!important;color:var(--mut)!important;font:inherit;font-size:12.5px;cursor:pointer}' +
+    /* !important: el tema Oro negro pinta de dorado todos los botones (futbol.html) y salían los cinco como escogidos */
+    '.pvFil button.on{background:var(--hot)!important;border-color:var(--hot)!important;color:var(--hotTx,#111)!important}' +
     '.pvJl{display:grid;grid-template-columns:minmax(0,1fr) auto 52px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}' +
     '.pvJl .n{font-size:14px;font-weight:500;line-height:1.3}.pvJl .n small{display:block;font-size:11px;font-weight:400;color:var(--mut);margin-bottom:2px}.pvJl .n em{font-style:normal;color:var(--good)}' +
     '.pvJl .p{text-align:right;font-size:16px;font-weight:600}.pvJl .p small{display:block;font-size:11px;font-weight:400;color:var(--mut)}' +

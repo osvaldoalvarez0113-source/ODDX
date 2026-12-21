@@ -3048,6 +3048,7 @@ ok('portada Noche llena la pantalla sin pasarse: mide dónde termina lo último 
 ok('auditoría 21-dic: al puente de Kalshi van máximo 4 pedidos a la vez (más despacio tras un 429) y un 429 se reintenta (Hoy recibía 429 y salían jugadas sin precio)',/KMAX=4/.test(rd('calculadora.js'))&&/KCOLA\.lento=Date\.now\(\)\+15e3/.test(rd('calculadora.js'))&&/!=='429'\|\|i>=3/.test(rd('calculadora.js'))&&/indexOf\(K\.PUENTE\)===0\?pedirK\(u\):pedir1\(u\)/.test(rd('calculadora.js')));
 ok('auditoría 21-dic: NBA recuerda que ESPN no acepta rangos de fechas y va directo día por día (antes ~15 pedidos perdidos con 400)',/ova_nba_espn_modo/.test(rd('nba.html'))&&/if\(!soloDia\) try\{/.test(rd('nba.html')));
 ok('auditoría 21-dic: Lo mejor de hoy de la portada usa también el escaneo de Hoy si tiene menos de 45 min (el robot solo mira 6 horas)',/uno_scan_v1/.test(rd('hubestilos.js'))&&/sc\.t>ahora-45\*6e4/.test(rd('hubestilos.js')));
+ok('Jugadas: solo el filtro escogido sale dorado (el tema Oro negro pintaba los cinco)',/\.pvFil button\{[^}]*background:none!important[^}]*color:var\(--mut\)!important/.test(rd('partido.js'))&&/\.pvFil button\.on\{background:var\(--hot\)!important/.test(rd('partido.js')));
 (async()=>{ await t_envivo(); await t_cierre(); await t_respaldo(); await t_sw(); await t_publico(); })().then(()=>{
  console.log('\n'+(fallas?'✗ '+fallas+' FALLAS de '+total+' pruebas':'✓ TODO BIEN: '+total+' pruebas pasaron'));
  process.exit(fallas?1:0);
