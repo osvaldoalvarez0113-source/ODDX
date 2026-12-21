@@ -54,6 +54,8 @@
   // devuelve la lista de juegos de un marcador de ESPN; si se pasa 'teams', se llena con nombre, abreviatura y escudo
   // la abreviatura se pinta en muchos sitios sin pasar por esc(): se deja solo en letras y numeros desde el origen (auditoria 4)
   function abLimpia(v) { return String(v == null ? '' : v).replace(/[^A-Za-z0-9]/g, '').slice(0, 6); }
+  /* récord de la temporada de ESPN («18-10-4»), solo números y guiones */
+  function recDe(x) { const r = (x && x.records) || [], t = r.filter(y => y && (y.type === 'total' || /overall|total/i.test(y.name || '')))[0] || r[0]; return t && /^[0-9]{1,3}(-[0-9]{1,3}){1,2}$/.test(String(t.summary || '')) ? String(t.summary) : ''; }
   function parseEventos(j, dep, teams) {
     const out = [];
     ((j && j.events) || []).forEach(function (e) {
@@ -65,7 +67,7 @@
       const hs = numE(h.score), as = numE(a.score), ty = parseInt(e.season && e.season.type, 10) || 2;
       const raro = RARO.test((e.name || '') + ' ' + (e.shortName || '') + ' ' + ((e.season && e.season.slug) || ''));
       const det = String(st.shortDetail || st.detail || '');
-      if (teams) [h, a].forEach(function (x) { teams[x.team.id] = { n: x.team.displayName || x.team.name, ab: abLimpia(x.team.abbreviation), logo: x.team.logo || '' }; });
+      if (teams) [h, a].forEach(function (x) { const vj = teams[x.team.id] || {}; teams[x.team.id] = { n: x.team.displayName || x.team.name, ab: abLimpia(x.team.abbreviation), logo: x.team.logo || '', rec: recDe(x) || vj.rec || '' }; });
       const g = { id: String(e.id), ts: ts, h: String(h.team.id), a: String(a.team.id), hs: hs, as: as,
         done: st.completed === true && hs !== null && as !== null, live: st.state === 'in', detail: det,
         ty: ty, skip: raro || ty === 1 || ty >= 4, pre: ty === 1, neutral: c.neutralSite === true, odds: parseOdds(c), wk: e.week && e.week.number != null ? +e.week.number : null };
@@ -392,8 +394,8 @@
       const H = T(g.h), A = T(g.a);
       const hora = g.live ? `<div class="hora" style="color:var(--bad)">🔴 ${g.as}–${g.hs}<br><small style="font-size:9px">${esc(g.detail)}</small></div>` : `<div class="hora">${horaTxt(g.ts)}</div>`;
       html += `<div class="game" data-i="${i}" data-id="${g.id}" data-h="${g.h}" data-a="${g.a}" data-ab-a="${esc(A.ab)}" data-ab-h="${esc(H.ab)}"><div class="head"><div class="crestpair">
-        <div class="eq"><img src="${esc(A.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(A.n)}</span></div>
-        <div class="eq"><img src="${esc(H.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(H.n)}</span><span class="tag">${g.neutral ? 'NEUTRAL' : 'LOCAL'}</span></div>
+        <div class="eq"><img src="${esc(A.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(A.n)}</span><b class="ab">${esc(A.ab)}</b><small class="rc">${esc(A.rec || '')}</small></div>
+        <div class="eq"><img src="${esc(H.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(H.n)}</span><span class="tag">${g.neutral ? 'NEUTRAL' : 'LOCAL'}</span><b class="ab">${esc(H.ab)}</b><small class="rc">${esc(H.rec || '')}</small></div>
         </div>${hora}<div class="chev">▾</div></div><div class="body"></div></div>`;
     });
     cont.innerHTML = html;

@@ -3019,6 +3019,15 @@ console.log('\n· Tus picks todos juntos (tuspicks.js), la portada Noche y el r�
  ok('récord: «esta semana» suma los últimos 7 días ya jugados (no el de hace 10 días ni el que no ha empezado)',r.semana.n===4&&r.semana.si===3,JSON.stringify(r.semana));
  const hu=rd('hubestilos.js'); ok('portada Noche lee ayer y semana del récord (uno.json, el mismo cache uno_rec_v1 que Hoy)',/ay\.si\+'<small> de '\+ay\.n/.test(hu)&&/UNO_KEY='uno_rec_v1'/.test(hu));
 }
+console.log('\n· Equipos tipo Apple Sports (diseño Noche): logo, sigla y récord a cada lado; hora o marcador en el medio');
+{ const nb=rd('nba.html'), us=rd('usdeporte.js'), fu=rd('futbol.html'), it=rd('interior.js');
+ const rec=new Function(nb.match(/function recDe\(x\)\{[^\n]*\}/)[0]+'; return recDe;')();
+ ok('récord de ESPN: toma el total («11-16», «18-10-4») y no deja pasar texto raro',rec({records:[{type:'home',summary:'5-8'},{type:'total',summary:'11-16'}]})==='11-16'&&rec({records:[{name:'overall',summary:'18-10-4'}]})==='18-10-4'&&rec({records:[{type:'total',summary:'<b>'}]})===''&&rec({})==='');
+ ok('las tarjetas de NBA, NHL/NFL y fútbol llevan la sigla y el récord (b.ab, small.rc) dentro de cada equipo, sin tocar el nombre que leen las otras piezas',(nb.match(/\$\{eqExtra\([AH]\)\}/g)||[]).length===2&&(us.match(/<b class="ab">\$\{esc\([AH]\.ab\)\}<\/b><small class="rc">/g)||[]).length===2&&(fu.match(/eqExtraF\(p\.ab[LV],p\.rc[LV],p\.(local|visita)\)/g)||[]).length===2&&/<span class="n">\$\{esc\(A\.n\)\}<\/span>/.test(nb));
+ ok('en los otros diseños la sigla y el récord no se ven; en Noche la tarjeta es de 3 columnas y el nombre largo se esconde',/^html:not\(\[data-ui="noche"\]\) \.game \.eq>\.ab,html:not\(\[data-ui="noche"\]\) \.game \.eq>\.rc\{display:none\}$/m.test(it)&&/html\[data-ui="noche"\] \.game>\.head:has\(\.eq>\.ab\)\{display:grid!important;grid-template-columns:minmax\(0,1fr\) auto minmax\(0,1fr\)/.test(it)&&/:has\(\.eq>\.ab\) \.eq>span:not\(\.tag\)\{display:none!important\}/.test(it));
+ ok('adentro del partido no se repite la hora (ya está en la tarjeta de arriba)',/html\[data-ui="noche"\] \.game\.open>\.body \.pvHead \.cu\{display:none\}/.test(it));
+ ok('las piezas que leen los nombres siguen leyendo span (la sigla va en <b> y el récord en <small>, que asistente.js no toma)',/\.head \.eq span:not\(\.tag\):not\(\.esc\)/.test(rd('asistente.js')));
+}
 (async()=>{ await t_envivo(); await t_cierre(); await t_respaldo(); await t_sw(); await t_publico(); })().then(()=>{
  console.log('\n'+(fallas?'✗ '+fallas+' FALLAS de '+total+' pruebas':'✓ TODO BIEN: '+total+' pruebas pasaron'));
  process.exit(fallas?1:0);

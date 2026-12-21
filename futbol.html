@@ -1320,13 +1320,15 @@ function pendientesDesdeESPN(slug){
         var p = parseESPN({events:[e]})[0];
         if(!p || p.terminado || !p.ts || p.ts < inicioHoy || vistos[p.id]) return;
         vistos[p.id] = true;
-        var comp = e.competitions[0], logoL = '', logoV = '';
+        var comp = e.competitions[0], logoL = '', logoV = '', abL = '', abV = '', rcL = '', rcV = '';
+        var sig = function(c){ return String((c.team && c.team.abbreviation) || '').replace(/[^A-Za-z0-9]/g,'').slice(0,5); };
+        var rec = function(c){ var r = (c.records||[])[0]; return r && /^[0-9]{1,3}(-[0-9]{1,3}){1,2}$/.test(String(r.summary||'')) ? String(r.summary) : ''; };
         comp.competitors.forEach(function(c){
-          if(c.homeAway==='home') logoL = urlSegura(c.team && c.team.logo);
-          else if(c.homeAway==='away') logoV = urlSegura(c.team && c.team.logo);
+          if(c.homeAway==='home'){ logoL = urlSegura(c.team && c.team.logo); abL = sig(c); rcL = rec(c); }
+          else if(c.homeAway==='away'){ logoV = urlSegura(c.team && c.team.logo); abV = sig(c); rcV = rec(c); }
         });
         var dt = new Date(p.ts), hl = dt.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
-        out.push({clave:p.local+'|'+p.visita+'|'+p.fecha+'|ESPN', local:p.local, visita:p.visita, escudoLocal:logoL, escudoVisita:logoV,
+        out.push({clave:p.local+'|'+p.visita+'|'+p.fecha+'|ESPN', local:p.local, visita:p.visita, escudoLocal:logoL, escudoVisita:logoV, abL:abL, abV:abV, rcL:rcL, rcV:rcV,
           hrefLocal:null, hrefVisita:null, hora:hl, horaLocal:hl, fecha:p.fecha, terminado:false, enVivo:false, marcadorVivo:null,
           golesLocal:null, golesVisita:null, ts:p.ts});
       });
@@ -2502,6 +2504,11 @@ function pintarGameBodyCopa(bodyEl, p){
   pintarH2H(id+'h2h', p.local, p.visita, 'No se han enfrentado todavía en esta edición de la copa.');
 }
 
+/* sigla (o el nombre corto) y récord G-E-P para la tarjeta tipo Apple Sports (diseño Noche); en los otros diseños no se ven */
+function eqExtraF(ab, rc, nom){
+  var t = ab || String(nom||'').replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]/g,'').trim().split(/\s+/).slice(-1)[0] || '';
+  return '<b class="ab">'+escT(t)+'</b><small class="rc">'+escT(rc ? rc.split('-').length===3 ? rc.replace(/^(\d+)-(\d+)-(\d+)$/,'$1G $2E $3P') : rc : '')+'</small>';
+}
 function pintarJuegos(partidos){
   var cont = document.getElementById('juegos');
   if(!partidos.length){
@@ -2519,8 +2526,8 @@ function pintarJuegos(partidos){
     '<div class="game" data-idx="'+idx+'">'+
       '<div class="head">'+
         '<div class="crestpair">'+
-          '<div class="eq"><img src="'+p.escudoLocal+'"><span>'+p.local+'</span></div>'+
-          '<div class="eq"><img src="'+p.escudoVisita+'"><span>'+p.visita+'</span></div>'+
+          '<div class="eq"><img src="'+p.escudoLocal+'"><span>'+p.local+'</span>'+eqExtraF(p.abL,p.rcL,p.local)+'</div>'+
+          '<div class="eq"><img src="'+p.escudoVisita+'"><span>'+p.visita+'</span>'+eqExtraF(p.abV,p.rcV,p.visita)+'</div>'+
         '</div>'+
         (p.enVivo ? '<div class="hora" style="color:var(--bad)">🔴 '+(p.marcadorVivo ? p.marcadorVivo.l+'-'+p.marcadorVivo.v : 'en vivo')+'</div>' :
           (p.horaLocal?'<div class="hora">'+p.horaLocal+'</div>':(p.hora?'<div class="hora">'+p.hora+' (hora del sitio)</div>':'')))+
