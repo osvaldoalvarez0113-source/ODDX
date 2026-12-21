@@ -2530,7 +2530,7 @@ function pintarJuegos(partidos){
           '<div class="eq"><img src="'+p.escudoLocal+'"><span>'+p.local+'</span>'+eqExtraF(p.abL,p.rcL,p.local)+'</div>'+
           '<div class="eq"><img src="'+p.escudoVisita+'"><span>'+p.visita+'</span>'+eqExtraF(p.abV,p.rcV,p.visita)+'</div>'+
         '</div>'+
-        (p.enVivo ? '<div class="hora">'+(p.marcadorVivo ? OVAMarcador.html(p.marcadorVivo.l,p.marcadorVivo.v,'') : 'En vivo')+'</div>' :
+        (p.enVivo ? '<div class="hora">'+(p.marcadorVivo ? window.OVAMarcador.html(p.marcadorVivo.l,p.marcadorVivo.v,'') : 'En vivo')+'</div>' :
           (p.horaLocal?'<div class="hora">'+p.horaLocal+'</div>':(p.hora?'<div class="hora">'+p.hora+' (hora del sitio)</div>':'')))+
         '<div class="chev">▾</div>'+
       '</div>'+
@@ -3616,7 +3616,7 @@ document.getElementById('ligaSel').addEventListener('change', function(){
     if(!g) return;
     var badge=g.querySelector(".hora"); if(!badge) return;
     if(st.state==="in"){
-     OVAMarcador.poner(badge,h.score,a.score,st.shortDetail||st.detail||"");
+     window.OVAMarcador.poner(badge,h.score,a.score,st.shortDetail||st.detail||"");
     } else if(st.state==="post"){
      badge.style.color="";
      badge.innerHTML="Terminó "+(h.score!=null?h.score:"-")+"–"+(a.score!=null?a.score:"-");
