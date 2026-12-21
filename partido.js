@@ -168,6 +168,7 @@
     /* cabecera como la pantalla Hoy (20-dic-2026): hora y liga, barra de 3 colores y los % */
     '.pvHead{padding:4px 2px 2px;color:var(--txt);font-variant-numeric:tabular-nums}' +
     '.pvHead .cu{text-align:center;font-size:14px;color:var(--mut);line-height:1.35}.pvHead .cu b{color:var(--txt);font-weight:600}.pvHead .cu .vv{color:var(--bad)}' +
+    '.pvHead .an{text-align:center;font-size:12.5px;color:var(--mut);margin-top:10px}.pvHead .an[hidden]{display:none}.pvHead .an+.br{margin-top:8px}' +
     '.pvHead .br{display:flex;gap:4px;height:11px;margin-top:14px}.pvHead .br i{display:block;border-radius:2px;min-width:4px;transform-origin:left;animation:pvCrece .8s ease both}' +
     '.pvHead .br i:first-child{border-radius:6px 2px 2px 6px;background:var(--hot)}.pvHead .br i:nth-child(2){background:var(--line2);background:#6B6250}.pvHead .br i:last-child{border-radius:2px 6px 6px 2px;background:var(--pvV,var(--acc2,var(--acc)))}' +
     '@keyframes pvCrece{from{transform:scaleX(0)}}@media (prefers-reduced-motion:reduce){.pvHead .br i{animation:none}}' +
@@ -439,10 +440,14 @@
     dia = k === 0 ? 'hoy' : k === 1 ? 'mañana' : ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][d.getDay()] + ' ' + d.getDate();
     return dia + ' ' + esc(h) + (liga ? '<br>' + esc(liga) : '');
   }
+  /* si el juego empieza con la tarjeta abierta, la etiqueta sale sola */
+  if (root.document && root.setInterval) root.setInterval(function () { if (!root.document.hidden) [].forEach.call(root.document.querySelectorAll('.pvHead .an[hidden]'), function (x) { if (+x.getAttribute('data-pv-an') < Date.now()) x.hidden = false; }); }, 30000);
   function cabecera(c) {
     if (!c.u) return '';
     var u = c.u, P = function (x) { return Math.round(100 * x); };
-    return '<div class="pvHead"><div class="cu">' + cuando(c) + '</div>' +
+    /* ya empezado: se dice si los % son de antes o el precio de ahora (con 0–2 un «46%» de antes parecía de ahora; 21-dic-2026) */
+    var vivo = /en vivo/i.test(c.fuente || '') && !!c.f, ya = c.ts > 0 && c.ts < Date.now();
+    return '<div class="pvHead"><div class="cu">' + cuando(c) + '</div>' + (c.ts > 0 ? '<div class="an" data-pv-an="' + (+c.ts) + '"' + (ya ? '' : ' hidden') + '>' + (vivo ? 'Precio de ahora' : 'Antes del juego') + '</div>' : '') +
       (c.empate ? '<div class="br" aria-hidden="true"><i style="flex:' + P(u[0]) + '"></i><i style="flex:' + P(u[1]) + '"></i><i style="flex:' + P(u[2]) + '"></i></div>' +
       '<div class="ps"><div><b>' + P(u[0]) + '%</b><span>' + esc(c.local) + '</span></div><div><b>' + P(u[1]) + '%</b><span>Empate</span></div><div><b>' + P(u[2]) + '%</b><span>' + esc(c.visita) + '</span></div></div>'
       /* sin empate (EE. UU., tenis): dos colores; a la izquierda la visita, como en las apps */

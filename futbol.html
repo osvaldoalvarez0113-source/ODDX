@@ -7,6 +7,7 @@
 <title>Fútbol — OVA</title>
 <script src="interior.js"></script>
 <script src="interior2.js"></script>
+<script src="marcador.js"></script>
 <style>
 :root{
  --bg:#070B12;--bg1:#0D1420;--bg2:#131D2C;--bg3:#1B2838;
@@ -2529,7 +2530,7 @@ function pintarJuegos(partidos){
           '<div class="eq"><img src="'+p.escudoLocal+'"><span>'+p.local+'</span>'+eqExtraF(p.abL,p.rcL,p.local)+'</div>'+
           '<div class="eq"><img src="'+p.escudoVisita+'"><span>'+p.visita+'</span>'+eqExtraF(p.abV,p.rcV,p.visita)+'</div>'+
         '</div>'+
-        (p.enVivo ? '<div class="hora" style="color:var(--bad)">🔴 '+(p.marcadorVivo ? p.marcadorVivo.l+'-'+p.marcadorVivo.v : 'en vivo')+'</div>' :
+        (p.enVivo ? '<div class="hora">'+(p.marcadorVivo ? OVAMarcador.html(p.marcadorVivo.l,p.marcadorVivo.v,'') : 'En vivo')+'</div>' :
           (p.horaLocal?'<div class="hora">'+p.horaLocal+'</div>':(p.hora?'<div class="hora">'+p.hora+' (hora del sitio)</div>':'')))+
         '<div class="chev">▾</div>'+
       '</div>'+
@@ -3615,8 +3616,7 @@ document.getElementById('ligaSel').addEventListener('change', function(){
     if(!g) return;
     var badge=g.querySelector(".hora"); if(!badge) return;
     if(st.state==="in"){
-     badge.style.color="var(--bad)";
-     badge.innerHTML="🔴 "+(h.score!=null?h.score:"-")+"–"+(a.score!=null?a.score:"-")+"<br><small style=\"font-size:9px\">"+esc(st.shortDetail||st.detail||"")+"</small>";
+     OVAMarcador.poner(badge,h.score,a.score,st.shortDetail||st.detail||"");
     } else if(st.state==="post"){
      badge.style.color="";
      badge.innerHTML="Terminó "+(h.score!=null?h.score:"-")+"–"+(a.score!=null?a.score:"-");

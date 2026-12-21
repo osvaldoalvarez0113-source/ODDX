@@ -392,7 +392,7 @@
       const k = localDay(g.ts);
       if (k !== prev) { html += `<div class="diaHead">${esc(etiquetaDia(g.ts))}${DEP === 'nfl' && g.wk ? ' · semana ' + g.wk : ''}</div>`; prev = k; }
       const H = T(g.h), A = T(g.a);
-      const hora = g.live ? `<div class="hora" style="color:var(--bad)">🔴 ${g.as}–${g.hs}<br><small style="font-size:9px">${esc(g.detail)}</small></div>` : `<div class="hora">${horaTxt(g.ts)}</div>`;
+      const hora = g.live ? `<div class="hora">${window.OVAMarcador.html(g.as, g.hs, g.detail)}</div>` : `<div class="hora">${horaTxt(g.ts)}</div>`;
       html += `<div class="game" data-i="${i}" data-id="${g.id}" data-h="${g.h}" data-a="${g.a}" data-ab-a="${esc(A.ab)}" data-ab-h="${esc(H.ab)}"><div class="head"><div class="crestpair">
         <div class="eq"><img src="${esc(A.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(A.n)}</span><b class="ab">${esc(A.ab)}</b><small class="rc">${esc(A.rec || '')}</small></div>
         <div class="eq"><img src="${esc(H.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(H.n)}</span><span class="tag">${g.neutral ? 'NEUTRAL' : 'LOCAL'}</span><b class="ab">${esc(H.ab)}</b><small class="rc">${esc(H.rec || '')}</small></div>
@@ -1071,7 +1071,7 @@
           }
           const el = document.querySelector('#juegos .game[data-id="' + e.id + '"]'); if (!el) return;
           const b = el.querySelector('.hora'); if (!b) return;
-          if (e.live) { b.style.color = 'var(--bad)'; b.innerHTML = '🔴 ' + e.as + '–' + e.hs + '<br><small style="font-size:9px">' + esc(e.detail) + '</small>'; }
+          if (e.live) window.OVAMarcador.poner(b, e.as, e.hs, e.detail);
           else if (e.done) { b.style.color = ''; b.innerHTML = 'Final ' + e.as + '–' + e.hs + (e.so ? ' (SO)' : (e.ot ? ' (OT)' : '')); }
         });
       } catch (e) { }

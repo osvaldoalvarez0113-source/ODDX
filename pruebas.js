@@ -10,7 +10,7 @@ function sec(t){console.log('\n== '+t);}
 const rd=f=>fs.readFileSync(D+f,'utf8');
 function scriptsInline(f){const h=rd(f),out=[],re=/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;let m;while((m=re.exec(h)))out.push(m[1]);return out;}
 const APPS=['hub.html','panel.html','index.html','futbol.html','nba.html','nhl.html','nfl.html'];
-const JS=['veredicto4.js','partido.js','tuspicks.js','ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','reloj.js','relojus.js','tiempo.js','kalshivivo.js','calculadora.js','uno.js','lajugada.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','jugfutbol.js','scripts/medicion/props_futbol.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js','masprobable.js','scripts/jugadas.js'].filter(f=>fs.existsSync(D+f));
+const JS=['veredicto4.js','partido.js','marcador.js','tuspicks.js','ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','reloj.js','relojus.js','tiempo.js','kalshivivo.js','calculadora.js','uno.js','lajugada.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','jugfutbol.js','scripts/medicion/props_futbol.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js','masprobable.js','scripts/jugadas.js'].filter(f=>fs.existsSync(D+f));
 
 /* ---------------- 1. sintaxis ---------------- */
 sec('Sintaxis');
@@ -83,13 +83,13 @@ sec('Cruce de nombres de equipos (worldfootball ↔ ESPN)');
 {
  const h=rd('futbol.html'),nm=h.slice(h.indexOf('var TOKENS_FUERA'),h.indexOf('function parseFecha'));
  const blk=h.slice(h.indexOf('<!--OVAPATCH:ENVIVO:BEGIN-->'),h.indexOf('<!--OVAPATCH:ENVIVO:END-->')).replace(/<!--[^>]*-->/g,'').replace(/<\/?script>/g,'');
- const badge={innerHTML:'',style:{}},game={getAttribute:k=>({'data-local':'Olympique Lyonnais','data-visita':'Olympique Marseille','data-idx':'0'}[k]),querySelector:s=>s==='.hora'?badge:null,setAttribute(){}};
+ const badge={innerHTML:'',style:{},querySelector:()=>null},game={getAttribute:k=>({'data-local':'Olympique Lyonnais','data-visita':'Olympique Marseille','data-idx':'0'}[k]),querySelector:s=>s==='.hora'?badge:null,setAttribute(){}};
  const doc={hidden:false,getElementById:id=>id==='juegos'?{querySelectorAll:()=>[game]}:null,querySelectorAll:()=>[game]};
  const ev=st=>({events:[{competitions:[{competitors:[{homeAway:'home',score:'2',team:{displayName:'Lyon'}},{homeAway:'away',score:'1',team:{displayName:'Marseille'}}]}],status:{type:{state:st,shortDetail:"67'"}}}]});
- const run=st=>new Promise(r=>{badge.innerHTML='';const ctx={document:doc,ESPN_SLUG:{ligue1:'fra.1'},LIGA_ACTUAL:'ligue1',ESPN_BASE:'x/',pintarJuegos:()=>{},fetch:()=>Promise.resolve({ok:true,json:()=>Promise.resolve(ev(st))}),setInterval:()=>{},setTimeout:f=>{f();},Date,String};vm.createContext(ctx);vm.runInContext(nm+';var ymd=function(){return "20260101"};',ctx);vm.runInContext(blk,ctx);setTimeout(()=>r(badge.innerHTML),30);});
+ const run=st=>new Promise(r=>{badge.innerHTML='';const ctx={document:doc,OVAMarcador:require(path.join(__dirname,'marcador.js')),ESPN_SLUG:{ligue1:'fra.1'},LIGA_ACTUAL:'ligue1',ESPN_BASE:'x/',pintarJuegos:()=>{},fetch:()=>Promise.resolve({ok:true,json:()=>Promise.resolve(ev(st))}),setInterval:()=>{},setTimeout:f=>{f();},Date,String};vm.createContext(ctx);vm.runInContext(nm+';var ymd=function(){return "20260101"};',ctx);vm.runInContext(blk,ctx);setTimeout(()=>r(badge.innerHTML),30);});
 t_envivo=async()=>{
   sec('Fútbol: marcador en vivo');
-  const a=await run('in');ok('en juego muestra 2–1 (local–visitante)',/🔴 2–1/.test(a),a);
+  const a=await run('in');ok('en juego muestra 2–1 (local–visitante) con el minuto y el punto rojo',a.replace(/<br>/g,' ').replace(/<[^>]+>/g,'')==='2–1 67′'&&/class="d"/.test(a),a);
   const b=await run('post');ok('terminado muestra 2–1',/Terminó 2–1/.test(b),b);
  };
 }
@@ -3049,6 +3049,15 @@ ok('auditoría 21-dic: al puente de Kalshi van máximo 4 pedidos a la vez (más 
 ok('auditoría 21-dic: NBA recuerda que ESPN no acepta rangos de fechas y va directo día por día (antes ~15 pedidos perdidos con 400)',/ova_nba_espn_modo/.test(rd('nba.html'))&&/if\(!soloDia\) try\{/.test(rd('nba.html')));
 ok('auditoría 21-dic: Lo mejor de hoy de la portada usa también el escaneo de Hoy si tiene menos de 45 min (el robot solo mira 6 horas)',/uno_scan_v1/.test(rd('hubestilos.js'))&&/sc\.t>ahora-45\*6e4/.test(rd('hubestilos.js')));
 ok('Jugadas: solo el filtro escogido sale dorado (el tema Oro negro pintaba los cinco)',/\.pvFil button\{[^}]*background:none!important[^}]*color:var\(--mut\)!important/.test(rd('partido.js'))&&/\.pvFil button\.on\{background:var\(--hot\)!important/.test(rd('partido.js')));
+console.log('\n· Marcador en vivo de la tarjeta (marcador.js)');
+{ const M=require(path.join(__dirname,'marcador.js')), t=x=>M.tiempo(x).t+(M.tiempo(x).p?'*':'');
+ ok('marcador: el tiempo sale en español y sabe cuándo está parado',[['HT','Descanso*'],['Halftime','Descanso*'],["67'",'67′'],["45'+2'",'45+2′'],['7:12 - 2nd','2.º · 7:12'],['0:03.5','0:03.5'],['End of 1st','Fin del 1.º*'],['3:20 - OT','Prórroga · 3:20'],['','En vivo'],['Delayed','Demorado*']].every(([a,b])=>t(a)===b),['HT',"67'","45'+2'",'7:12 - 2nd','End of 1st','3:20 - OT'].map(t).join(' | '));
+ const h=M.html('0','2','HT'), v=M.html('0','2',"67'");
+ ok('marcador: guarda el <br> escondido entre marcador y minuto (diseno.js y obsidiana.js lo usan para no pegar «0–267′»)',/<br>/.test(v)&&/\.mv br\{display:none\}/.test(rd('marcador.js')));
+ ok('marcador: el que pierde sale apagado; punto rojo solo jugando; empate sin apagar; texto raro de ESPN escapado',/<span class="q">0<\/span>/.test(h)&&!/class="d"/.test(h)&&/class="d"/.test(v)&&!/class="q"/.test(M.html(1,1,"5'"))&&!/<img/.test(M.html('<img src=x>','2','<img src=x>')));
+ ok('fútbol, NBA, NHL y NFL usan el marcador nuevo y ya no pintan todo de rojo',['futbol.html','nba.html','nhl.html','nfl.html'].every(f=>/<script src="marcador\.js">/.test(rd(f)))&&['futbol.html','nba.html','usdeporte.js'].every(f=>/OVAMarcador\.poner\(/.test(rd(f))&&/OVAMarcador\.html\(/.test(rd(f))&&!/style="color:var\(--bad\)">🔴/.test(rd(f))));
+ ok('cabecera del partido: ya empezado dice «Antes del juego» o, si el precio es en vivo, «Precio de ahora»',/vivo \? 'Precio de ahora' : 'Antes del juego'/.test(rd('partido.js')));
+}
 (async()=>{ await t_envivo(); await t_cierre(); await t_respaldo(); await t_sw(); await t_publico(); })().then(()=>{
  console.log('\n'+(fallas?'✗ '+fallas+' FALLAS de '+total+' pruebas':'✓ TODO BIEN: '+total+' pruebas pasaron'));
  process.exit(fallas?1:0);
