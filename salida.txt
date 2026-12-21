@@ -1,0 +1,20 @@
+TABLA Arsenal gana 11 empata 4 pierde 1 pts 37
+TABLA Chelsea gana 7 empata 2 pierde 6 pts 23
+TABLA Aston Villa gana 5 empata 7 pierde 3 pts 22
+========== nba diseño: noche
+nba {"eq":["PHI 19-9 [logo ok]","CHA 9-18 [logo ok]"],"hora":"12:00 AM","grid":"grid","alto":180,"otros":"crestpair,gnLp,hora,chev"}
+nba {"eq":["NY 15-13 [logo ok]","CLE 12-17 [logo ok]"],"hora":"12:00 AM","grid":"grid","alto":180,"otros":"crestpair,gnLp,hora,chev"}
+nba {"eq":["SAC 4-23 [logo ok]","ORL 14-13 [logo ok]"],"hora":"12:00 AM","grid":"grid","alto":180,"otros":"crestpair,gnLp mo,hora,chev"}
+nba {"eq":["POR 17-11 [logo ok]","BKN 10-18 [logo ok]"],"hora":"12:30 AM","grid":"grid","alto":180,"otros":"crestpair,gnLp mo,hora,chev"}
+nba {"eq":["CHI 12-16 [logo ok]","MIA 19-9 [logo ok]"],"hora":"12:30 AM","grid":"grid","alto":180,"otros":"crestpair,gnLp,hora,chev"}
+nba {"eq":["PHX 14-14 [logo ok]","MIN 20-9 [logo ok]"],"hora":"01:00 AM","grid":"grid","alto":180,"otros":"crestpair,gnLp,hora,chev"}
+nba errores JS: ["console: Failed to load resource: the server responded with a status of 400 (Bad Request)"]
+========== nhl diseño: noche
+nhl {"eq":["WSH 18-15-0 [logo ok]","TOR 12-19-6 [logo ok]"],"hora":"07:00 PM","grid":"grid","alto":180,"otros":"crestpair,gnLp,hora,chev"}
+nhl errores JS: []
+========== nfl diseño: noche
+nfl {"eq":["NE 7-6 [logo ok]","KC 9-4 [logo ok]"],"hora":"01:15 AM","grid":"grid","alto":180,"otros":"crestpair,gnLp,hora,chev"}
+nfl errores JS: ["console: Failed to load resource: the server responded with a status of 429 (Too Many Requests)"]
+========== futbol diseño: noche
+futbol {"eq":["CHE 7G 2E 6P [logo ok]","AVL 5G 7E 3P [logo ok]"],"hora":"08:00 PM","grid":"grid","alto":165,"otros":"crestpair,gnLp,hora,chev"}
+futbol errores JS: ["console: Failed to load resource: the server responded with a status of 400 (Bad Request)"]
