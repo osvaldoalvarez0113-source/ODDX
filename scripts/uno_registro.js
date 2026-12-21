@@ -45,7 +45,8 @@ function resumen(R, ahora) {
 /* el día de ayer (Houston) para la portada: cuántas acertó y una bolita por jugada, en orden de hora (1 sí, 0 no, null todavía sin calificar) */
 function ayerDe(l, ahora) {
   const d = DIA(ahora - 864e5), x = l.filter(p => DIA(p.ts) === d && p.res !== 'x').sort((a, b) => a.ts - b.ts);
-  return Object.assign(suma(x), { dia: d, r: x.map(p => p.res === 0 || p.res === 1 ? p.res : null) });
+  return Object.assign(suma(x), { dia: d, r: x.map(p => p.res === 0 || p.res === 1 ? p.res : null),
+    l: x.map(p => ({ t: p.t, par: p.par, dep: p.dep, ts: p.ts, p: p.p, c: p.c, res: p.res === 0 || p.res === 1 ? p.res : null, fin: p.fin || null })) });   /* la lista, para abrirla en la portada */
 }
 async function calificar(R, ahora) {
   const ab = Object.values(R.picks).concat(Object.values(R.hem || {})).filter(p => p.res == null && ahora - p.ts > 90 * 6e4), q = {}; let n = 0;
