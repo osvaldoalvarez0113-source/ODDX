@@ -79,6 +79,7 @@ const VIGILAR = [
   ['hist-nhl', 'Archivo NHL', 'main/hist-nhl.json', 40, [10, 11, 12, 1, 2, 3, 4, 5, 6]],
   ['hist-nfl', 'Archivo NFL', 'main/hist-nfl.json', 8 * 24, [9, 10, 11, 12, 1, 2]],
   ['copas', 'Fuerza de copas', 'main/fuerza-copas.json', 40, null],
+  ['inspector', 'Inspector', 'inspector/inspector.json', 50, null],   // si el que revisa se muere, que alguien lo diga
 ];
 async function vigilar(ahora, extraProblemas) {
   const mes = new Date(ahora).getUTCMonth() + 1, filas = [], problemas = [];
