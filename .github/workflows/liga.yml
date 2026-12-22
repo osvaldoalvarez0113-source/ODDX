@@ -42,6 +42,9 @@ jobs:
           mkdir -p /tmp/liga /tmp/pred
           (cd /tmp/liga && git init -q -b liga && git fetch -q --depth 1 "$URL" liga && git checkout -q -B liga FETCH_HEAD ) || echo "primera corrida"
           (cd /tmp/pred && git init -q -b pred && git fetch -q --depth 1 "$URL" pred && git checkout -q FETCH_HEAD -- . ) || echo "sin Polymarket"
+          # Polymarket del momento: GitHub atrasa el horario de pred.yml y la copia llegaba con mas de hora y media (22-dic-2026, baja de Curry).
+          # Si no contesta, sigue con la copia de la rama.
+          timeout 150 node scripts/pred.js && cp salida_pred/pred-*.json /tmp/pred/ || echo "::warning::Polymarket no contesto: se usa la copia de la rama pred"
           node scripts/liga.js /tmp/liga /tmp/pred
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -90,6 +93,13 @@ jobs:
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/$WF/dispatches" -f ref=main -f "inputs[solo]=$SOLO"
             echo "Disparado $WF: $SOLO"
           done < /tmp/disparos.txt
+      - name: Disparar Polymarket (la copia que leen las apps)
+        # Con cada vuelta de la liga, porque el horario propio de pred.yml se atrasa.
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/pred.yml/dispatches" -f ref=main
       - name: Disparar lesionados y el resumen de la manana
         # GitHub corria «Lesionados» 6-7 veces al dia (huecos de 4 h en horas de juego) y el resumen a la 1 p. m. o a las 4 p. m.
         # La liga corre a su hora: lesionados cada media hora de 11 a. m. a 11 p. m. de Chicago y el resumen una vez desde las 8:30 a. m.

@@ -6,8 +6,9 @@
    cuando decía 80-90 %, ¿pegó 80-90 de cada 100?
    Cada jugada lleva tres números:
      p  lo que se enseña (el % grande):
-          · gane y doble oportunidad: la mezcla que aprende si ya arrancó; si no, lo que enseña la app (OVA = mercado + 5 % del modelo,
-            NBA/NHL/NFL), el consenso, el mercado o el modelo, en ese orden;
+          · gane y doble oportunidad: lo mismo que enseña la app: OVA (mercado + 5 % del modelo) en NBA/NHL/NFL, el mercado en fútbol,
+            Polymarket si no hay mercado y el modelo si no hay precio. La mezcla que aprende solo compite en la liga: sus pesos se quedan
+            casi iguales y no acertaba más (22-dic-2026);
           · líneas de NBA y NFL, Más/Menos de NHL y goles de fútbol: SOLO el mercado (17-dic-2026: medido en 5 a 7 temporadas, el 35 % de OVA
             empeoraba el %; docs/MEDICION-HANDICAP-NBA-2026-12.md y MEDICION-LINEAS-MEZCLA-2026-12.md). Una línea de la casa justo en 50/50
             no se enseña: no dice nada. En fútbol, si no hay precio, queda el Modelo OVA solo;
@@ -23,12 +24,12 @@
 const W_MERC = 0.65;                     // peso del mercado en goles, totales y hándicap
 const SOLO_MERC = { nba: { tot: 1, han: 1 }, nfl: { tot: 1, han: 1 }, nhl: { tot: 1 }, futbol: { gol: 1 } };   // dónde manda solo el mercado
 const solo = (dep, tipo) => !!(SOLO_MERC[dep] && SOLO_MERC[dep][tipo]);
-const PRIOR = ['mezcla', 'ova', 'consenso', 'mercado', 'polymarket', 'modelo'];
+const PRIOR = ['ova', 'mercado', 'polymarket', 'modelo'];   // el mismo % que enseña la app; hasta el 22-dic-2026 mandaba la mezcla y salían dos % para el mismo juego
 const ALERTA = 0.12;                     // OVA y el mercado separados 12+ puntos: se marca ⚠️
 const UNIDAD = { futbol: 'goles', nhl: 'goles', nba: 'puntos', nfl: 'puntos', mlb: 'carreras' };
-/* sMm = ancho del margen alrededor de la línea de la casa, para la alterna del mercado. NBA 12 (medido el 17-dic-2026 en 6,680 juegos: con el
-   ancho del modelo, ~13.8, decía 67 % y pega 69 %; docs/MEDICION-ALTERNAS-2026-12.md). NFL no pasó: usa el del modelo. */
-const ALT = { nba: { tot: 7, han: 6, sM: 12.5, sT: 18.5, sMm: 12 }, nfl: { tot: 6, han: 7, sM: 13.5, sT: 13.5 } };
+/* sMm = ancho del margen alrededor de la línea de la casa, para la alterna del mercado: 12.75 en NBA y 11.75 en NFL, el mismo de calculadora.js (SDUS)
+   y pasoapaso.js (SD). Medido el 22-dic-2026 con todas las líneas que vende Kalshi (docs/MEDICION-ANCHO-HANDICAP-2026-12.md). */
+const ALT = { nba: { tot: 7, han: 6, sM: 12.5, sT: 18.5, sMm: 12.75 }, nfl: { tot: 6, han: 7, sM: 13.5, sT: 13.5, sMm: 11.75 } };
 
 const r3 = x => Math.round(x * 1000) / 1000;
 const ok = p => typeof p === 'number' && isFinite(p) && p > 0.003 && p < 0.997;

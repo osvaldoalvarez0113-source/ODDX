@@ -27,6 +27,8 @@ const PESOS = [
   ['peso del pronóstico de ESPN en la NBA', [['publico.js', /var W = \{ nba: ([\d.]+)/], ['scripts/liga.js', /const W_BPI = ([\d.]+)/]]],
   ['peso del pronóstico de ESPN en la NFL', [['publico.js', /var W = \{ nba: [\d.]+, nfl: ([\d.]+)/], ['scripts/liga.js', /const W_FPI = ([\d.]+)/]]],
   ['ajuste de marcadores bajos del fútbol (ρ)', [['futbol.html', /DC_CFG = \{[^}]*?rho:-([\d.]+)/], ['reloj.js', /var RHO=-([\d.]+)/], ['partido.js', /var rho = -([\d.]+)/], ['scripts/jugadas.js', /rho == null \? -([\d.]+)/], ['calculadora.js', /i\+j===0\)p\*=1\+([\d.]+)\*l\*m/]]],
+  ['ancho del hándicap de la NBA', [['calculadora.js', /const SDUS=\{nba:\[([\d.]+)/], ['pasoapaso.js', /var SD = \{ nba: \{ m: ([\d.]+)/], ['scripts/jugadas.js', /const ALT = \{ nba: \{[^}]*?sMm: ([\d.]+)/]]],
+  ['ancho del hándicap de la NFL', [['calculadora.js', /const SDUS=\{nba:[^\]]*\],nfl:\[([\d.]+)/], ['pasoapaso.js', /var SD = \{ nba: \{[^}]*\}, nfl: \{ m: ([\d.]+)/], ['scripts/jugadas.js', /nfl: \{ tot: 6[^}]*?sMm: ([\d.]+)/]]],
   ['ventaja de local de la NBA', [['nba.html', /const PDEF=\{[^}]*?H:([\d.]+)/], ['scripts/correr_deportes.js', /const CFG0 = \{[^}]*?H: ([\d.]+)/]]],
   ['aprendizaje por juego de la NBA', [['nba.html', /const PDEF=\{kM:([\d.]+)/], ['scripts/correr_deportes.js', /const CFG0 = \{ kM: ([\d.]+)/]]],
   ['MLB: puntos de % por carrera', [['index.html', /^var MULT=([\d.]+)/m], ['README.md', fila('MULT')]]],

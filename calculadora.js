@@ -335,9 +335,11 @@ async function jugadaDatos(x){ return datosJugada(await leerJugada(x)); }
 /* las jugadas con precio de un partido, desde la cuota de ESPN y lo de Kalshi; null si la cuota no se puede usar */
 /* =============== hándicap y puntos de cada equipo (NBA, NHL, NFL, MLB) ===============
    Solo las líneas que Kalshi vende. El % sale del precio de DraftKings (docs/MEDICION-LINEAS-US-2026-12.md):
-   NBA y NFL: diferencia ~ normal con centro en la línea y desvío 13.6 / 13.5; puntos de cada equipo ~ normal con centro (total ± línea)/2 y desvío 11.2 / 9.8.
+   NBA y NFL: diferencia ~ normal con centro en la línea y ancho 12.75 / 11.75; puntos de cada equipo ~ normal con centro (total ± línea)/2 y desvío 11.2 / 9.8.
    NHL: goles de cada equipo Poisson, sacados del ganador y el total (diferencia a ±1.5 del precio de DraftKings). MLB: solo ±1.5, del precio de DraftKings (las carreras de cada equipo no cuadran: no entran). */
-const SDUS={nba:[13.57,11.18],nfl:[13.5,9.8]};
+/* 22-dic-2026: el ancho del hándicap pasó de 13.57 a 12.75 (NBA) y de 13.5 a 11.75 (NFL). Cerca de la línea caen más juegos que en la campana: decía 70.6% y pasaba 73.7% en NFL
+   (docs/MEDICION-ANCHO-HANDICAP-2026-12.md). El mismo número va en pasoapaso.js (SD) y scripts/jugadas.js (ALT.sMm); el inspector los compara */
+const SDUS={nba:[12.75,11.18],nfl:[11.75,9.8]};
 const Phi=z=>{ const t=1/(1+0.2316419*Math.abs(z)), d=0.3989423*Math.exp(-z*z/2), p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274)))); return z>0?1-p:p; };
 const poi=(l,k)=>{ let p=Math.exp(-l); for(let i=1;i<=k;i++) p*=l/i; return p; }, cdfP=(l,k)=>{ let s=0; for(let i=0;i<=k;i++) s+=poi(l,i); return s; };
 /* NHL: goles esperados de cada uno con el % del ganador (empate = mitad y mitad) y el total */

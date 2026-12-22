@@ -2,7 +2,7 @@
    Arriba de Al gane salen dos botones: «🏆 El gane» (lo de siempre, sin cambios) y «📋 Lo más probable»: TODAS las jugadas de los
    juegos que vienen (gane, doble oportunidad, Más/Menos, ambos anotan, hándicap, líneas alternas), de mayor a menor.
    Los números los calcula el robot de la liga (scripts/jugadas.js) y los deja en liga.json → proximos[].jg: [texto, grupo, p, o, m].
-     p = el % grande (gane: la mezcla / lo que enseña la app; goles y líneas: solo el mercado, salvo el hándicap de NHL y MLB: 65 % mercado + 35 % Modelo OVA)
+     p = el % grande (gane: lo mismo que enseña la app; goles y líneas: solo el mercado, salvo el hándicap de NHL y MLB: 65 % mercado + 35 % Modelo OVA)
      o = el Modelo OVA solo · m = el mercado solo. ⚠️ cuando o y m se separan 12+ puntos.
    Abajo dice si los % están diciendo la verdad («¿Pega lo que dice?», liga.json → probables) y deja armar una combinada
    (multiplica los %, una jugada por juego). Solo lee: no guarda picks ni toca ningún registro. */

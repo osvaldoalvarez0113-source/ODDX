@@ -76,6 +76,7 @@ Auditorías, mediciones y rondas de diseño de OVA, por tema.
 - [MEDICION-MODELOS-PUBLICOS-2026-11.md](MEDICION-MODELOS-PUBLICOS-2026-11.md): OVA contra nfelo (NFL) y el pronóstico de ESPN (NFL, NBA, MLB); los públicos le ganan a OVA en NFL y NBA, ninguno al mercado.
 - [MEDICION-TORNEOS-2026-11.md](MEDICION-TORNEOS-2026-11.md): selecciones (4 años, 19 torneos) y copas nacionales con el motor de las ligas; Elo 59% y copas 58.5% de acierto en 1X2.
 - [MEDICION-MEMORIA-EQUIPO-2026-11.md](MEDICION-MEMORIA-EQUIPO-2026-11.md): memoria por equipo (de favorito / de no favorito) en NHL, NFL y MLB; no cambia lo que acierta el modelo, entra como contexto.
+- [MEDICION-ANCHO-HANDICAP-2026-12.md](MEDICION-ANCHO-HANDICAP-2026-12.md): un solo ancho para el hándicap de NBA (12.75) y NFL (11.75); el % se quedaba corto (NFL decía 70.6% y pasaba 73.7%). Corrige el %, no los aciertos.
 - [MEDICION-LINEAS-US-2026-12.md](MEDICION-LINEAS-US-2026-12.md): hándicap y puntos de cada equipo con precio de Kalshi en NBA, NHL, NFL y MLB: entran (el % cumple), menos las carreras de cada equipo en MLB (Poisson exagera: 64% → 57%).
 - [MEDICION-GOL-1T-2026-12.md](MEDICION-GOL-1T-2026-12.md): gol en el 1er tiempo sacado del precio (0.45 de los goles esperados), 414 partidos: decía 72.5% y pasó 78.0%; temporada con más goles de lo esperado, no se cambia nada.
 - [MEDICION-RAZONAMIENTO-US-2026-12.md](MEDICION-RAZONAMIENTO-US-2026-12.md): la misma regla en NBA (65.2% → 65.1%), NHL (62.7 → 62.8), NFL (65.1 → 68.1) y MLB (61.9 → 61.2): el % se cumple; no es ventaja sobre el precio.

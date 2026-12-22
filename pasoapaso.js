@@ -85,7 +85,7 @@
   /* NBA / NFL: puntos con el hándicap del local (negativo = favorito) y el total */
   function puntosDe(sp, tot) { if (sp == null || tot == null) return null; return { L: (tot - sp) / 2, V: (tot + sp) / 2 }; }
   function phi(x) { var t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; }
-  var SD = { nba: { m: 12.5, t: 18.5 }, nfl: { m: 13.5, t: 13.5 } };
+  var SD = { nba: { m: 12.75, t: 18.5 }, nfl: { m: 11.75, t: 13.5 } };
 
   /* ---- la tabla contra el juego ---- */
   var EXP = { nba: 14, nfl: 2.37, nhl: 2.05, mlb: 1.83 };
