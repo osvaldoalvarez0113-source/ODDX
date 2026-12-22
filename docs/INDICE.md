@@ -4,6 +4,7 @@ Auditorías, mediciones y rondas de diseño de OVA, por tema.
 
 | Archivo | Tema |
 |---|---|
+| [`MEDICION-CUATRO-IDEAS-2026-12.md`](MEDICION-CUATRO-IDEAS-2026-12.md) | **wOBA/wRC+, xERA (xwOBA en contra) y zurdos/derechos en MLB** (10,276 juegos) **y eficiencia por posesión en NBA** (6,210): ninguna pasa; dicen lo mismo que las carreras, el K-BB% y el margen. No entra |
 | [`AUDITORIA-5-2026-12.md`](AUDITORIA-5-2026-12.md) | **Quinta auditoría (18-dic-2026)**: lesionados y resumen a su hora, fútbol sin worldfootball, ESPN rechaza rangos de fechas, Veredicto más corto, % en la lista de Juegos, Kalshi sin «Entra a», el modelo en la liga |
 | [`MEDICION-NUMEROS-2026-12.md`](MEDICION-NUMEROS-2026-12.md) | **«Los números» (✅/⚠️) de cada jugada** en los 5 deportes (12,911 partidos de fútbol + NBA, NHL, NFL, MLB): no cambian el acierto; las de más ⚠️ aciertan lo que dice su %. No frenan ni cambian la jugada. En vigilancia: NFL ganador con más ⚠️ (55.1% vs 61.1%, z −1.6) |
 | [`MEDICION-EN-VIVO-2026-12.md`](MEDICION-EN-VIVO-2026-12.md) | **Fútbol en vivo**: gol temprano, roja, favorito que empieza perdiendo y si el «peligro» adelanta goles (725 partidos). Entró el ⏱️ Reloj; los tiros no; el favorito perdiendo, en vigilancia |
