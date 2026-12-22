@@ -137,7 +137,7 @@
     '.pvCorto{margin-top:16px;font-size:14.5px;line-height:1.55}.pvCorto b{font-weight:600}' +
     '.pvMas{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:18px;padding-top:12px}' +
     '.pvMas small{display:block;font-size:11px;color:var(--mut)}.pvMas b{font-size:14px;font-weight:500}' +
-    '.pvLink{background:none;border:0;color:var(--hot);font:inherit;font-size:13.5px;min-height:44px;padding:0 2px;cursor:pointer;white-space:nowrap}' +
+    '.pvLink{background:none!important;box-shadow:none!important;border:0!important;color:var(--hot)!important;font:inherit;font-size:13.5px;min-height:44px;padding:0 2px;cursor:pointer;white-space:nowrap}' +
     '.pvBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:11px 11px 11px 15px;border:1px solid var(--line2);border-radius:16px;background:var(--bg1)}' +
     '.pvBar small{display:block;font-size:11px;color:var(--mut);line-height:1.35}.pvBar b{font-size:15px;font-weight:600}.pvBar b small{display:inline;font-weight:400}' +
     '.pvBtn{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--hot);color:var(--hotTx,#111);font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}.pvBtn[disabled]{opacity:.55}' +
@@ -181,13 +181,14 @@
      Lo que solo sale aquí (.pvBs, .pvIc, .pvBl, .pvU5) está escondido en los demás diseños. ---------- */
   var K = 'html[data-col] ', TJ = 'background:var(--bg1)!important;border:1px solid var(--line2)!important;border-radius:20px!important;padding:16px!important;';
   CSS += '.pvBs,.pvIc,.pvBl,.pvU5{display:none}' +
-    'html[data-col]{--dep:#F0CE6B;--otro:#7D8FB3}html[data-col][data-app="fut"]{--dep:#3DD68C;--otro:#7FB7FF}html[data-col][data-app="nba"]{--dep:#FF8A3D;--otro:#7D8FB3}html[data-col][data-app="nhl"]{--dep:#7FB7FF;--otro:#C98A5B}html[data-col][data-app="nfl"]{--dep:#D79D70;--otro:#7D8FB3}' +
+    'html[data-col]{--dep:#F0CE6B;--otro:#7D8FB3;--pI:var(--dep);--pD:var(--otro)}html[data-col][data-app="fut"]{--dep:#3DD68C;--otro:#7FB7FF}html[data-col][data-app="nba"]{--dep:#FF8A3D;--otro:#7D8FB3}html[data-col][data-app="nhl"]{--dep:#7FB7FF;--otro:#C98A5B}html[data-col][data-app="nfl"]{--dep:#D79D70;--otro:#7D8FB3}' +
     /* el color del deporte es del favorito; --pI = el equipo de la izquierda, --pD = el de la derecha */
     K + '[data-pv-fav="i"]{--pI:var(--dep);--pD:var(--otro)}' + K + '[data-pv-fav="d"]{--pI:var(--otro);--pD:var(--dep)}' +
     K + '.game.open,' + K + '.game.open>.body{background:#0A0908!important}' +
     K + '.pvHead .br{height:12px;margin-top:10px}' + K + '.pvHead .br i,' + K + '.pvHead .br i:first-child,' + K + '.pvHead .br i:last-child{border-radius:12px}' +
     K + '.pvHead .br i:first-child{background:var(--pI)}' + K + '.pvHead .br i:last-child,' + K + '.pvHead .br.dos i:nth-child(2){background:var(--pD);border-radius:12px}' +
     K + '.pvHead .ps b{font-size:36px}' + K + '[data-pv-fav="i"] .pvHead .ps div:first-child b{color:var(--dep)}' + K + '[data-pv-fav="d"] .pvHead .ps div:last-child b{color:var(--dep)}' +
+    K + '.game.open>.head .gnLp{display:none!important}' +   /* el % ya sale grande abajo */
     /* pestañas en pastilla */
     K + '.body .tabs.pvTabs{gap:3px!important;background:var(--bg1)!important;border:1px solid var(--line2)!important;border-radius:14px!important;padding:4px!important;margin:14px 0!important}' +
     K + '.body .tabs.pvTabs .tb{flex:1 0 auto!important;border:0!important;border-radius:10px!important;min-height:42px!important;padding:0 8px!important;font-size:13px!important}' +
@@ -197,7 +198,7 @@
     K + '[data-pv-jug]{margin-top:0!important}' + K + '[data-pv-dec] .pvBar{margin-top:12px;border-radius:20px;padding:14px 14px 14px 16px;border-color:#5A4A1F}' +
     K + '[data-pv-nums] details.comoLee{margin-top:12px}' + K + '[data-pv-nums] .v4Caja{margin:0!important}' +
     /* Decidir */
-    K + '.pvAro .bg,' + K + '.pvAro .fg{stroke-width:9}' + K + '.pvAro .c b{font-weight:500}' + K + '.pvJug h3{font-size:21px;font-weight:600}' + K + '.pvJug .k{color:#F0CE6B}' +
+    K + '.pvAro .bg,' + K + '.pvAro .fg{stroke-width:9}' + K + '.pvAro .c b{font-weight:500}' + K + '.pvJug h3{font-size:21px;font-weight:600;border:0!important}' + K + '[data-pv-dec] .ovaLiga{margin:12px 0 0!important;border-radius:20px!important}' + K + '.pvBar small b{font-size:inherit}' + K + '.pvJug .k{color:#F0CE6B}' +
     K + '.pvTres{gap:8px;border:0;padding:0;margin-top:12px}' + K + '.pvTres>div{background:var(--bg1);border:1px solid var(--line2)!important;border-radius:16px;padding:12px 6px}' +
     K + '.pvTres b{font-weight:600}' +
     K + '.pvOp{display:none}' + K + '.pvBs{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}' +
