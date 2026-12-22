@@ -1,0 +1,28 @@
+name: Datos MLB por mano (temporal, solo mide)
+on:
+  push:
+    branches: [medir-ofensiva-mlb]
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        y: [2021, 2022, 2023, 2024, 2025, 2026]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Bajar
+        run: mkdir -p /tmp/res && node bajar_pa_mlb.js ${{ matrix.y }} /tmp/res 2>&1 | tee /tmp/res/log.txt
+      - name: Guardar
+        if: always()
+        run: |
+          cd /tmp/res && git init -q -b s && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "datos ${{ matrix.y }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/datos-pa-mlb-${{ matrix.y }}
