@@ -10,7 +10,7 @@ function sec(t){console.log('\n== '+t);}
 const rd=f=>fs.readFileSync(D+f,'utf8');
 function scriptsInline(f){const h=rd(f),out=[],re=/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;let m;while((m=re.exec(h)))out.push(m[1]);return out;}
 const APPS=['hub.html','panel.html','index.html','futbol.html','nba.html','nhl.html','nfl.html'];
-const JS=['historial.js','historial-datos.js','veredicto4.js','lectura.js','partido.js','marcador.js','tuspicks.js','ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','reloj.js','relojus.js','tiempo.js','kalshivivo.js','calculadora.js','uno.js','lajugada.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','jugfutbol.js','scripts/medicion/props_futbol.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js','masprobable.js','scripts/jugadas.js'].filter(f=>fs.existsSync(D+f));
+const JS=['cambio.js','historial.js','historial-datos.js','veredicto4.js','lectura.js','partido.js','marcador.js','tuspicks.js','ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','reloj.js','relojus.js','tiempo.js','kalshivivo.js','calculadora.js','uno.js','lajugada.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','jugfutbol.js','scripts/medicion/props_futbol.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js','masprobable.js','scripts/jugadas.js'].filter(f=>fs.existsSync(D+f));
 
 /* ---------------- 1. sintaxis ---------------- */
 sec('Sintaxis');
@@ -2798,6 +2798,16 @@ sec('Jugadores de fútbol (jugfutbol.js)');
  ok('solo lee de ESPN, sin claves ni robots',!/apiKey|token|githubusercontent/i.test(rd('jugfutbol.js'))&&/propBets/.test(rd('jugfutbol.js')));
 })();
 
+sec('Cambió el favorito');
+{ const K=require(D+'cambio.js'), t=Date.parse('2026-12-22T23:50:00Z'), od=(h,a)=>({o:{moneyline:{home:{open:{odds:h}},away:{open:{odds:a}}}}}), g=(id,h,a,ts)=>({key:'nba/'+id,id,dep:'nba',liga:'NBA',ts:Date.parse(ts||'2026-12-23T03:30:00Z'),h:{id:h,c:'H'+h},a:{id:a,c:'A'+a}}),
+ O={nba:{juegos:{1:od('-146','+123'),2:od('-104','-114'),3:od('-146','+123')}}}, X={nba:{equipos:{Uno:{id:'9',l:[{n:'Curry',s:'Out',f:'2026-12-22T20:21Z'},{n:'Green',s:'Out',f:'2026-12-22T20:23Z'},{n:'Viejo',s:'Out',f:'2026-11-06T20:00Z'},{n:'Volvió',s:'Day-To-Day',f:'2026-12-22T20:00Z'}]}},bajas:[{eq:'Uno',n:'Green',pesa:false,v:'2026-12-22T20:31:47Z'},{eq:'Uno',n:'Curry',pesa:true,v:'2026-12-22T20:31:47Z'},{eq:'Uno',n:'Volvió',pesa:true,v:'2026-12-22T20:31:47Z'}]}};
+ const l=K.cambios([{g:g('1','9','6'),gan:{p:.58,lado:'V'}},{g:g('2','27','28'),gan:{p:.51,lado:'L'}},{g:g('3','9','6'),gan:{p:.6,lado:'L'}}],O,X,t,'');
+ ok('solo sale el que cambió de favorito y se movió 5+ puntos',l.length===1&&l[0].g.id==='1'&&l[0].sube.c==='A6'&&Math.abs(l[0].ab-.5696)<.001&&Math.abs(l[0].ya-.42)<1e-9);
+ ok('la baja que pesa va primero, sin repetir al que ya no está «Out»',l[0].falta.pesa&&l[0].falta.n.join()==='Curry,Green'&&/Qué pasó:.*juega sin Curry y Green.*hoy cerca de las 2:31/.test(K.razon(l[0],t)));
+ const sin=JSON.parse(JSON.stringify(X)); sin.nba.bajas=[]; ok('sin una baja que pese no inventa la razón, y sin ninguna lo dice',/No está claro/.test(K.razon({baja:{c:'H9'},falta:K.faltan(sin.nba,'9',t)},t))&&/no encontré una baja/.test(K.razon({baja:{c:'H'},falta:null},t)));
+ ok('los de mañana, los empezados, otro deporte y los que no tienen apertura no salen',K.cambios([{g:g('1','9','6','2026-12-24T03:30:00Z'),gan:{p:.58,lado:'V'}},{g:g('1','9','6','2026-12-22T23:00:00Z'),gan:{p:.58,lado:'V'}},{g:g('7','9','6'),gan:{p:.58,lado:'V'}}],O,X,t,'').length===0&&K.cambios([{g:g('1','9','6'),gan:{p:.58,lado:'V'}}],O,X,t,'nhl').length===0&&K.html([],t)==='');
+ ok('Hoy: al tocar un juego sin S también abre (se busca en la lista del escaneo)',/S\.scan\.x\.jg\)\|\|\[\]\)\.find\(y=>y\.g\.key===k\)/.test(rd('uno.js')));
+ ok('los nombres van escapados y uno.html la carga después de uno.js',!/<img/.test(K.html([Object.assign({},l[0],{sube:{c:'<img>'}})],t))&&rd('uno.html').indexOf('src="cambio.js"')>rd('uno.html').indexOf('src="uno.js"')); }
 sec('Lo más probable');
 {
  const J=require(D+'scripts/jugadas.js'), LG=require(D+'scripts/liga.js'), MP=require(D+'masprobable.js'), LC=require(D+'liga.js'), H=3600e3, t0=Date.parse('2026-12-02T12:00:00Z');

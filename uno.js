@@ -300,7 +300,7 @@ function vistaJuegos(){
 }
 
 /* ---------- un juego ---------- */
-const buscaG=k=>{ const z=vigentes().find(y=>y.g.key===k); let g=S.vj[k]; if(!g) for(const n in S.dj){ const y=S.dj[n].l.find(q=>q.key===k); if(y){ g=y; break; } } return g||(z&&z.g)||(S.det[k]&&S.det[k].g)||null; };
+const buscaG=k=>{ const z=vigentes().find(y=>y.g.key===k); let g=S.vj[k]; if(!g) for(const n in S.dj){ const y=S.dj[n].l.find(q=>q.key===k); if(y){ g=y; break; } } const w=((S.scan.x&&S.scan.x.jg)||[]).find(y=>y.g.key===k); return g||(z&&z.g)||(S.det[k]&&S.det[k].g)||(w&&w.g)||null; };   /* w: los juegos de Hoy sin S no abrían al tocarlos (22-dic-2026) */
 /* lo leído al abrir un juego es más nuevo que lo de Hoy: se cambia ahí también (o se quita si ya no se sostiene) */
 function al(k,x){ const l=S.scan.x&&S.scan.x.todas, n=l?l.findIndex(z=>z.g.key===k):-1; if(n<0||!x.js) return; if(x.d&&x.d.va) l[n]=Object.assign({},l[n],{j:x.d.va,once:x.i.once,eq:x.i.eq||null}); else l.splice(n,1); poner('uno_scan_v1',S.scan); }
 async function cargarJuego(k,fuerza){

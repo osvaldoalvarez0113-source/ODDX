@@ -153,6 +153,7 @@ b,strong,h2,h3,summary,a,.su,.lk,.bt,.vl,.paso,.vi2,.chs button,header button,.t
 <script src="calculadora.js"></script>
 <script src="tuspicks.js"></script>
 <script src="uno.js"></script>
+<script src="cambio.js"></script>
 <script>
 /* 22-dic-2026: en Más, debajo del récord, el enlace a historial.html. Va aquí y no en uno.js porque uno.js entra en la huella del motor (scripts/historial_fijo.js) y esto es solo un enlace */
 (function(){ var m=document.getElementById('uno'); function pon(){ var s=document.getElementById('record'); if(!s||s.querySelector('.irRec')) return; var a=document.createElement('a'); a.className='bt otro irRec'; a.href='historial.html'; a.style.cssText='display:flex;align-items:center;justify-content:center;text-decoration:none'; a.textContent='Ver el récord completo ›'; s.appendChild(a); } if(m&&window.MutationObserver) new MutationObserver(pon).observe(m,{childList:true,subtree:true}); pon(); })();
