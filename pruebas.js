@@ -3026,6 +3026,7 @@ var T_NBA; { const h=rd('nba.html'), P=require(path.join(__dirname,'partido.js')
  ok('el juego de anoche sale «ayer» y no «hoy» (cuenta días de calendario)',(()=>{const m=rd('nba.html').match(/function hace\(ts\)\{[^\n]+/)[0],F=class extends Date{constructor(...x){x.length?super(...x):super(2026,11,22,14)}},h=new Function('Date',m+';return hace')(F);return h(+new Date(2026,11,21,21))==='ayer'&&h(+new Date(2026,11,22,1))==='hoy'&&h(+new Date(2026,11,19,20))==='hace 3 d';})()&&/n === 1 \? 'ayer'/.test(rd('usdeporte.js')));
  ok('NFL: sin dato del viento no dice «0 mph»',/g\.viento != null && isFinite\(g\.viento\)/.test(rd('usdeporte.js')));
  ok('lectura: un cambio de portero no se anota a favor de nadie (puede ser que vuelva el titular)',/!\/Cambió el portero\/\.test\(T\(x\)\)/.test(lj));
+ ok('lectura: «Cómo llegan» trae las barras, la racha y los últimos 5 lado a lado, sin leer dos veces su propia tabla',/ffBox:not\(\.lcFf\) \.ffR/.test(lj)&&/lcGm/.test(lj)&&/En casa \/ De visita/.test(lj)&&/detalleForma/.test(lj)&&/function detalleForma/.test(rd('futbol.html')));
  ok('el botón Jugadores sale una sola vez en NBA, NHL y NFL',/conJug && !f\.some\(function \(x\) \{ return x\[0\] === 'jug'/.test(pj)); }
 /* ---------- Récord (historial.html, 22-dic-2026) ---------- */
 { const lee=f=>fs.readFileSync(path.join(__dirname,f),'utf8'); globalThis.OVAForma=globalThis.OVAForma||require(path.join(__dirname,'forma.js')); globalThis.OVAEdge=globalThis.OVAEdge||require(path.join(__dirname,'ovaedge.js')); require(path.join(__dirname,'historial-datos.js'));

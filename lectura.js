@@ -30,7 +30,7 @@
     o.casa = o.fut ? 0 : 1; o.q = /sin precio del mercado/i.test(T(Q(body, '.pvHead .fu'))) ? 'El modelo' : 'El precio'; o.unid = /NHL|FUT/i.test(D.documentElement.getAttribute('data-app') || '') ? 'goles' : 'puntos';
     o.dos = function (l) { return o.casa ? [l[0], l[1]] : [l[1], l[0]]; };   /* las piezas de forma y análisis van visita-local; aquí van como la cabecera */
     A(n, '.pvCm').forEach(function (c) { var b = A(c, '.r b'); o.cm.push([T(Q(c, '.r span')), T(b[0]), T(b[1])]); });
-    A(e, '.ffR').forEach(function (r) { var x = o.dos([T(Q(r, '.va')), T(Q(r, '.vh'))]); o.cm.push(['ff:' + T(Q(r, '.l')), x[0], x[1]]); });
+    A(e, '.ffBox:not(.lcFf) .ffR').forEach(function (r) { var x = o.dos([T(Q(r, '.va')), T(Q(r, '.vh'))]); o.cm.push(['ff:' + T(Q(r, '.l')), x[0], x[1]]); });
     o.v = function (re) { var x = o.cm.filter(function (c) { return re.test(c[0]); })[0]; return x ? [x[1], x[2], x[0].replace(/^ff:/, '')] : null; };
     o.fav = o.p[0] >= o.p[1] ? 0 : 1; o.par = Math.abs(o.p[0] - o.p[1]) < 10;
     return o;
@@ -130,7 +130,7 @@
     var w = Q(p, '[data-pv-eq]'), ul = secDe(w, /^Últimos/i), ba = secDe(w, /^Bajas/i), cx = secDe(w, /contexto/i), cc = secDe(w, /^Cara a cara/i), tb = secDe(w, /^Tabla/i), go = secDe(w, /^Goles/i), no = secDe(w, /^Noticias/i), aj = A(w, '.pvSec').filter(function (s) { return Q(s, '[data-a="adj"]'); })[0];
     if (!w || !ul || !cx) return null;
     var z = { w: w, P: el('div', 'lcEq'), m: {} }, resto = A(w, '.pvSec').filter(function (s) { return [ul, ba, cx, cc, tb, go, no, aj].indexOf(s) < 0; });
-    z.p1 = paso(z, 1, 'Cómo llegan', 'Ver los juegos uno por uno'); z.ff = Q(cx, '.ffBox') && Q(cx, '.ffBox').parentNode; mete(z.p1.d, [z.ff].concat(sinTit(ul)));
+    z.p1 = paso(z, 1, 'Cómo llegan', '¿Cómo se lee y cuánto pesa?'); z.ff = Q(cx, '.ffBox') && Q(cx, '.ffBox').parentNode; z.ul = el('div', '', ''); mete(z.ul, sinTit(ul)); mete(z.p1.d, [z.ff, z.ul]);
     z.p2 = paso(z, 2, 'Quién falta', aj || Q(ba, '.nota') ? 'Ajustar a mano y rating del modelo' : ''); z.les = Q(ba, '[data-k="les"]'); z.car = Q(ba, '[data-a="les"]'); z.fl = Q(ba, '.fcard');
     if (z.les) mete(z.p2.v, [z.les, z.car]); else if (z.fl) mete(z.p2.v, sinTit(ba)); if (z.p2.d) mete(z.p2.d, (z.les ? sinTit(ba) : []).concat(aj ? hijos(aj) : []));
     z.p3 = paso(z, 3, 'En qué es mejor cada uno'); z.p4 = paso(z, 4, 'Qué inclina la balanza', 'Señales medidas');
@@ -140,6 +140,20 @@
     resto.forEach(function (s) { if (T(s)) mas.appendChild(s); });
     w.innerHTML = ''; w.appendChild(z.P); w.appendChild(mas); return z;
   }
+  /* la tabla de barras de forma.js, con los equipos en el orden de la cabecera (en fútbol el local va a la izquierda y forma.js lo trae al revés) */
+  function barras(ff, o) {
+    var f = A(ff, '.ffR').map(function (r) { var b = o.dos([Q(r, '.va'), Q(r, '.vh')]), w = o.dos([Q(r, '.ffB.a i'), Q(r, '.ffB.h i')]), l = T(Q(r, '.l')); if (!b[0] || !b[1] || !w[0] || !w[1]) return '';
+      var n = function (i) { return '<b class="' + (i ? 'vh' : 'va') + (b[i].classList.contains('g') ? ' g' : b[i].classList.contains('e') ? ' e' : '') + '">' + T(b[i]) + '</b>'; }, g = function (i) { return '<div class="ffB ' + (i ? 'h' : 'a') + '"><i class="' + w[i].className + '" style="width:' + w[i].style.width + '"></i></div>'; };
+      return '<div class="ffR">' + n(0) + g(0) + '<span class="l">' + esc(o.casa ? l : l.replace('De visita / En casa', 'En casa / De visita')) + '</span>' + g(1) + n(1) + '</div>'; }).join('');
+    return f && '<div class="ffBox lcFf"><div class="ffHd"><span class="a">' + esc(o.L[0]) + '</span><span class="h">' + esc(o.L[1]) + '</span></div>' + f + '</div>';
+  }
+  /* los últimos 5 de un equipo: en EE. UU. se leen de la lista ya pintada; en fútbol, de detalleForma (futbol.html) */
+  function juegos(ul, i, o) {
+    if (o.fut) { var fc = A(ul, '.fcard')[i], nom = T(Q(fc, '.ft b')); if (!nom || typeof root.detalleForma !== 'function') return [];
+      return root.detalleForma(nom).map(function (x) { var d = x.ts && new Date(x.ts); return { r: x.r, m: x.gf + '–' + x.gc, v: (x.casa ? 'vs ' : '@ ') + x.rival, c: d ? d.getDate() + ' ' + 'ene feb mar abr may jun jul ago sep oct nov dic'.split(' ')[d.getMonth()] : '' }; }); }
+    var AN = root.OVAAnalista, dep = (D.documentElement.getAttribute('data-app') || 'nba').toLowerCase(), t = A(ul, '.observ').filter(function (x) { return corto(T(x), o) === o.L[i]; })[0], l = t && t.nextElementSibling;
+    return l && l.classList.contains('lineas') ? A(l, '.linea').map(function (x) { var q = Q(x, '.forma span'), sm = T(Q(x, 'small')), s = T(Q(x, 'span')), m = s.slice(T(q).length, s.length - sm.length).trim().match(/^(vs|@) ?(.+)$/); return q && m ? { r: T(q), m: T(Q(x, 'b')), v: m[1] + ' ' + (AN && AN.corto ? AN.corto(m[2], dep) : m[2]), c: sm } : null; }).filter(Boolean) : [];
+  }
   function pintaEquipos(z, o, body) {
     var L = o.L, dos = function (f) { return '<div class="lc2">' + L.map(function (n, i) { return '<div class="' + (i ? 'd' : 'i') + '">' + f(n, i) + '</div>'; }).join('') + '</div>'; };
     /* 1 · cómo llegan */
@@ -147,8 +161,13 @@
     if (un) f = Math.abs(k) < .04 ? '<b>Llegan ' + (un[0] === un[1] ? 'iguales' : 'casi iguales') + ':</b> ' + un[0] + (un[0] === un[1] ? ' los dos' : ' y ' + un[1]) + ' en sus últimos ' + nn + '.' : '<b>' + esc(L[i1]) + ' llega ' + (Math.abs(k) < .15 ? 'un poco ' : '') + 'mejor:</b> ' + un[i1] + ' en sus últimos ' + nn + ' contra ' + un[1 - i1] + '.';
     if (mg && num(mg[0]) < 0 && num(mg[1]) < 0) f += ' Pero ninguno viene bien: en sus últimos ' + num(mg[2]) + ' los dos reciben más de lo que ' + (o.unid === 'goles' ? 'meten' : 'anotan') + '.';
     z.p1.g.innerHTML = f || 'Todavía no hay juegos suficientes para comparar.';
-    var fo = o.dos(A(z.ff, '.observ').map(function (x) { return A(x, '.forma span'); }).concat([[], []]).slice(0, 2)), fl = [un, mg, o.v(/^ff:Temporada/i), o.v(/^ff:Descanso/i)];
-    z.p1.h.innerHTML = un ? dos(function (n, i) { return '<b>' + esc(n) + '</b><div class="lcW">' + (fo[i] || []).map(function (x) { return '<i class="' + x.className + '">' + T(x) + '</i>'; }).join('') + '</div><dl>' + fl.map(function (x) { return x ? '<div><dt>' + esc(x[2]) + '</dt><dd>' + esc(x[i].replace(/^1 d$/, '1 día').replace(/ d$/, ' días')) + '</dd></div>' : ''; }).join('') + '</dl>'; }) + '<p class="lcX">El primer cuadro es el juego más reciente.' + (o.fut ? ' Récord: ganados-empatados-perdidos.' : '') + '</p>' : '';
+    /* la tabla de barras, la racha de cada uno y sus últimos 5 lado a lado (pedido de Osvaldo, 22-dic-2026: antes salían los mismos números dos veces y los juegos iban uno debajo del otro) */
+    var ob = o.dos(A(z.ff, '.observ').concat([null, null]).slice(0, 2)), caja = barras(z.ff, o), ju = L.map(function (n, i) { return juegos(z.ul, i, o); }), hay = !!(caja && ob[0] && ob[1]);
+    z.p1.h.innerHTML = (hay ? caja + '<div class="lcRa">' + ob.map(function (x) { return '<div class="observ">' + x.innerHTML + '</div>'; }).join('') + '</div>' : '') +
+      (ju[0].length || ju[1].length ? '<div class="lcE lcU5">Sus últimos ' + Math.max(ju[0].length, ju[1].length) + '</div>' + dos(function (n, i) { return '<b>' + esc(n) + '</b>' + (ju[i].map(function (g) {
+        return '<div class="lcGm"><i class="' + g.r + '">' + g.r + '</i><div><b>' + esc(g.m) + '</b><small>' + esc(g.c) + '</small><span>' + esc(g.v) + '</span></div></div>'; }).join('') || '<p class="lcX">Sin juegos todavía.</p>'); }) : '');
+    z.p1.d.classList.toggle('lcSo', hay);   /* lo que ya se ve arriba no se repite adentro */
+    var pi = Q(z.ff, 'details.nota'); if (pi) pi.open = true; z.ul.style.display = hay && ju[0].length && ju[1].length ? 'none' : '';
     /* 2 · quién falta */
     var ctx = Q(z.w, '[data-an-ctx]'), val = {}, pesa = [0, 0], bj = A(z.les, '.observ').map(function (x) { return T(x).replace(/^[^:]+: /, '').split(/\), /).map(function (s) { var m = s.match(/^(.+?) \(([^)]*)\)?$/); return m ? { n: m[1], d: !/^(out|ir\b|injured)/i.test(m[2]) } : null; }).filter(Boolean); }), pe = '', qe = -1;
     A(ctx, '.anI').forEach(function (x) { T(x).replace(/(?:^|fuera a |, | y )([^,()]+?) \(vale ~([\d.]+) pts?\)/g, function (_, n, v) { val[n.replace(/^.* fuera a /, '')] = +v; }); });
@@ -191,8 +210,9 @@
     '.lcM{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;margin-top:16px;text-align:center}.lcM i{display:block;border-radius:6px 6px 2px 2px;margin:4px 0 6px}.lcM .i i{background:var(--pI)}.lcM .d i{background:var(--pD)}.lcM em{font-style:normal;font-size:14px;font-weight:400;color:var(--txt)}.lcM span{font-size:12px;line-height:1.3;color:var(--mut);display:block}' +
     '.lcN{display:flex;align-items:center;gap:10px;margin-bottom:10px}.lcN i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid #F0CE6B;box-sizing:border-box;color:#F0CE6B;font-style:normal;font-weight:400;font-size:13px}.lcN span{font-size:18px;font-weight:500;color:var(--txt)}' +
     '.pvSec>.lcQ{font-size:16px!important;line-height:1.4!important;margin:0 0 12px!important}.lc2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.lc2>div{border-top:2px solid var(--pI);padding-top:10px;min-width:0}.lc2>.d{border-color:var(--pD)}.lc2>div>b{font-size:15px;font-weight:500;color:var(--txt)}.lc2>div>small{display:block;font-size:12px;color:var(--mut2);margin-top:5px}' +
-    '.lcW{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:9px}.lcW i{display:grid;place-items:center;height:25px;border-radius:6px;font-style:normal;font-size:12px;font-weight:500;color:#14110A;background:var(--mut2)}.lcW .V{background:var(--good)}.lcW .D{background:var(--bad)}' +
-    '.lc2 dl{margin:10px 0 0}.lc2 dl div{display:flex;justify-content:space-between;gap:6px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.lc2 dt{color:var(--mut)}.lc2 dd{margin:0;font-weight:500;color:var(--txt);white-space:nowrap}' +
+    '.lcFf{margin:0!important}.lcRa .observ{border:0!important;background:none!important;padding:14px 0 0!important;margin:0!important;font-size:14px;line-height:1.5}.lcU5{margin-top:22px}' +
+    '.lcGm{display:grid;grid-template-columns:24px minmax(0,1fr);gap:9px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.lc2>div>b+.lcGm{border-top:0}.lcGm>i{display:grid;place-items:center;height:24px;border-radius:6px;font-style:normal;font-size:12px;font-weight:500;color:#14110A;background:var(--mut2)}.lcGm .V{background:var(--good)}.lcGm .D{background:var(--bad)}.lcGm>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 6px;align-items:baseline}.lcGm b{font-size:15.5px;font-weight:400!important;color:var(--txt);white-space:nowrap}.lcGm small{font-size:12px;color:var(--mut2);white-space:nowrap}.lcGm span{grid-column:1/-1;font-size:13.5px;color:var(--mut);overflow-wrap:anywhere;line-height:1.3}' +
+    '.lcSo .ffBox,.lcSo .observ,.lcSo .rv>h3,.lcSo .rv>h4,.lcSo details.nota>summary{display:none!important}' +
     '.lcU,.lcA{list-style:none;margin:8px 0 0;padding:0}.lcU li{padding:7px 0;border-top:1px solid var(--line)}.lcU li:first-child,.lcA li:first-child{border-top:0}.lcU span{display:block;font-size:14.5px;color:var(--txt)}.lcU em{font-style:normal;font-size:13px;color:var(--bad)}.lcU .du em{color:#F0CE6B}.lcA li{padding:8px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4;color:var(--txt)}.lcA b{font-weight:500}.lcAv{margin-top:14px;border-top:1px solid var(--line)}.lcVi:not(:empty){margin-top:12px}.lcX0:empty{display:none}' +
     '.lcR{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line);text-align:center}.lcR.h{border:0;padding:0 0 6px}.lcR.h{grid-template-columns:1fr 1fr}.lcR.h b{font-size:14px;font-weight:500}.lcR b{font-size:21px;font-weight:300;color:var(--mut2)}.lcR b:first-child{text-align:left}.lcR b:last-child{text-align:right}.lcR span{font-size:14px;color:var(--mut)}.lcR .i{color:var(--pI)!important}.lcR .d{color:var(--pD)!important}.lcX{font-size:13px;color:var(--mut2);margin:12px 0 0}' +
     '.lcH{margin-top:14px;border-top:1px solid var(--line)}.lcH>summary{list-style:none;cursor:pointer;color:#F0CE6B;font-size:14px;min-height:44px;display:flex;align-items:center;justify-content:space-between}.lcH>summary::after{content:"▾"}.lcH[open]>summary::after{transform:rotate(180deg)}' +
