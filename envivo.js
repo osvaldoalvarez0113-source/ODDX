@@ -746,7 +746,7 @@ function lineaScore(ls,away,home){
 }
 function nota(fuente,app){
  var t=S.upd?new Date(S.upd).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'}):'';
- return '<div class="evNota">Datos: '+(fuente==='MLB'?'MLB Stats API':(fuente==='NBA'?'NBA.com':'ESPN'))+' · se actualiza solo'+(t?' · '+esc(t):'')+(app==='nba'&&fuente==='ESPN'&&NBA_ERR?'<br>NBA.com no deja que otras páginas lean sus datos, por eso se usa ESPN (llega ~20 s después). Para NBA.com hace falta el Worker nba-proxy.':'')+(app==='fut'?'<br>La cancha se arma con las jugadas que reporta ESPN (pases, tiros, faltas) y llega con unos segundos de atraso; no es el seguimiento de cada jugador moviéndose (ese es de pago).':'')+'</div>';
+ return '<div class="evNota">Datos: '+(fuente==='MLB'?'MLB Stats API':(fuente==='NBA'?'NBA.com':'ESPN'))+' · se actualiza solo'+(t?' · '+esc(t):'')+(app==='nba'&&fuente==='ESPN'&&NBA_ERR?'<br>Llega unos 20 segundos después de la televisión.':'')+(app==='fut'?'<br>La cancha se arma con las jugadas que reporta ESPN (pases, tiros, faltas) y llega con unos segundos de atraso; no es el seguimiento de cada jugador moviéndose (ese es de pago).':'')+'</div>';
 }
 
 /* ---------- lista ---------- */

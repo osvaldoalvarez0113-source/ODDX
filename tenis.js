@@ -513,7 +513,7 @@
       R = r; PART = p;
       if (!R) setEstado('⚠ No cargaron los ratings: se usa solo el ranking. Toca 🔍 Diagnóstico.', 'warn');
       pintarTodo(); registrar(PART);
-      if (R) setEstado('✓ ' + PART.length + ' partidos · ratings del ' + new Date(R.gen).toLocaleDateString('es', { day: 'numeric', month: 'short' }) + ' · ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), 'ok');
+      if (R) setEstado('✓ ' + PART.length + ' partidos · ratings del ' + new Date(R.gen).toLocaleDateString('es', { day: 'numeric', month: 'short' }) + ' · ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), 'ok');
       verificarViejos().catch(() => { });
     } catch (e) { setEstado('✗ No se pudo cargar: ' + e.message + '. Toca 🔍 Diagnóstico.', 'bad'); }
   }

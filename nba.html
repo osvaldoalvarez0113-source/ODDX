@@ -631,7 +631,8 @@ function etiquetaDia(ts){
   return DIAS[d.getDay()]+' '+d.getDate()+' '+MESES[d.getMonth()];
 }
 const horaTxt=ts=>new Date(ts).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
-function hace(ts){ const n=Math.floor((Date.now()-ts)/864e5); return n<=0?'hoy':(n<45?'hace '+n+' d':new Date(ts).getDate()+'/'+(new Date(ts).getMonth()+1)); }
+/* por día de calendario: el juego de anoche es «ayer», no «hoy» (22-dic-2026) */
+function hace(ts){ const n=Math.round((new Date().setHours(0,0,0,0)-new Date(ts).setHours(0,0,0,0))/864e5); return n<=0?'hoy':n===1?'ayer':(n<45?'hace '+n+' d':new Date(ts).getDate()+'/'+(new Date(ts).getMonth()+1)); }
 
 // ---------- juegos ----------
 function pintarSelector(){
@@ -932,7 +933,7 @@ function pintarCuerpo(body,g){
     const el=q('les'); if(!el) return;
     const f=id=>{ const t=T(id); return m[id]||m[(t.n||'').toLowerCase()]||[]; };
     const fila=(id)=>{ const l=f(id).filter(x=>/out|doubt|quest|day/i.test(x.s)||!x.s).slice(0,6); return `<div class="observ"><b>${esc(T(id).n)}</b>: ${l.length?l.map(x=>esc(x.n)+(x.s?' ('+esc(x.s)+')':'')).join(', '):'sin lesionados listados'}</div>`; };
-    el.className=''; el.innerHTML=fila(g.a)+fila(g.h)+'<div class="nota" style="margin-top:4px">Solo informativo: no entra al modelo. Usa el ajuste manual de Veredicto si falta una estrella.</div>';
+    el.className=''; el.innerHTML=fila(g.a)+fila(g.h)+'<div class="nota" style="margin-top:4px">Solo informativo: no entra al modelo. Si falta una estrella, usa el ajuste manual.</div>';
   }).catch(()=>{ const el=q('les'); if(el) el.textContent='ESPN no devolvió la lista de lesionados ahora mismo.'; });
 }
 function mercadoHtml(g,pr,H,A){
@@ -947,7 +948,7 @@ function mercadoHtml(g,pr,H,A){
     filas+=`<tr><td>Total de puntos</td><td class="n">${o.total.toFixed(1)}</td><td class="n">${pr.ptMod.toFixed(1)}</td><td class="n usa">${pr.pt.toFixed(1)}</td></tr>`; }
   const okM=!hayS||Math.abs(dm)<3, okT=!hayT||Math.abs(dt)<4;
   if(hayS) av.push(okM?'En quién gana coinciden (dif. '+sig(dm)+' pts).':'En quién gana, el mercado dice <strong>'+quien(mer)+'</strong> y el modelo solo dice <strong>'+quien(pr.pmMod)+'</strong>: <strong>'+Math.abs(dm).toFixed(1)+' pts</strong> de diferencia en el margen del partido (son puntos del marcador, no porcentaje). Tómalo como aviso de que el modelo anda dudoso, no como ventaja.');
-  if(hayT) av.push(okT?'En el total también (dif. '+sig(dt)+' pts).':'En el total el mercado dice <strong>'+o.total.toFixed(1)+'</strong> y el modelo solo <strong>'+pr.ptMod.toFixed(1)+'</strong> (<strong>'+Math.abs(dt).toFixed(1)+' pts</strong>): al inicio de temporada el modelo usa ratings viejos, así que <strong>no apuestes Over/Under por eso</strong>.');
+  if(hayT) av.push(okT?'En el total también (dif. '+sig(dt)+' pts).':'En el total el mercado dice <strong>'+o.total.toFixed(1)+'</strong> y el modelo solo <strong>'+pr.ptMod.toFixed(1)+'</strong> (<strong>'+Math.abs(dt).toFixed(1)+' pts</strong>): medido, en el total la línea acierta más que el modelo: <strong>no apuestes Más/Menos por eso</strong>.');
   const lado=hayS&&Math.abs(pr.pmMod)>=0.05&&Math.sign(mer)===Math.sign(pr.pmMod);   /* mismo favorito aunque el margen no cuadre */
   const tit=okM&&okT?'🟢 El modelo y el mercado coinciden':(okM?'🟡 Coinciden en quién gana, no en el total':(lado?'🟡 Coinciden en quién gana, no en por cuánto'+(okT?'':' ni en el total'):'🟡 El modelo y el mercado no coinciden'));
   if(okM&&okT) return `<div class="rv"><h4>Línea del mercado</h4><div class="pick"><b>🟢 También coinciden en la línea</b>${[hayS?'hándicap '+quien(mer):'',hayT?'total '+o.total.toFixed(1):''].filter(Boolean).join(' · ')}: mercado, modelo y la app dicen lo mismo.</div></div>`;   /* todo coincide: sin tabla repetida */
@@ -1129,7 +1130,7 @@ async function verificarRegistro(){
 }
 function pintarRegistro(){
   const cont=$('registro'), arr=regGet().slice().reverse();
-  if(!arr.length){ cont.innerHTML='<div class="estado">Todavía no has guardado ningún pick. Guárdalos con el botón 💾 de «¿Lo juegas?» en el Veredicto de cada juego (escribe la cuota que te dan).</div>'; return; }
+  if(!arr.length){ cont.innerHTML='<div class="estado">Todavía no has guardado ningún pick. Abre un juego y toca «Guardar pick» en Decidir.</div>'; return; }
   let g=0,pe=0,pu=0,pn=0,net=0;
   arr.forEach(p=>{ if(p.estado==='ganado'){ g++; const d=decAm(p.cuota); if(d) net+=d-1; } else if(p.estado==='perdido'){ pe++; net-=1; } else if(p.estado==='push') pu++; else pn++; });
   cont.innerHTML=`<div class="kpi"><div><b>${g}-${pe}${pu?'-'+pu:''}</b><small>Récord (G-P${pu?'-push':''})</small></div><div><b>${pn}</b><small>Pendientes</small></div><div><b>${net>=0?'+':''}${net.toFixed(2)}u</b><small>Neto (1u plano)</small></div></div>
@@ -1197,7 +1198,7 @@ async function iniciar(){
     pintarSelector(); pintarJuegos(); pintarRank();
     verificarRegistro();
     const s=sigmas(ESTADO);
-    setEstado('✓ NBA · '+PEND.length+' próximos juegos · actualizado '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'.','ok');
+    setEstado('✓ NBA · '+PEND.length+' próximos juegos · actualizado '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),'ok');
   }catch(e){ setEstado('✗ No se pudo cargar la NBA: '+e.message+'. Toca 🔍 Diagnóstico.','bad'); }
 }
 document.querySelectorAll('.tabbar .tbar-btn').forEach(b=>b.onclick=()=>{

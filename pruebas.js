@@ -165,7 +165,7 @@ sec('NBA: Línea del mercado en palabras simples');
  const run=new Function('LAM_M','fmtL',f+';return mercadoHtml;')(0.05,x=>String(x));
  const H={ab:'WSH'},A={ab:'MIL'};
  const a=run({odds:{spread:-4.5,total:239.5}},{pmMod:-0.9,ptMod:228.2,pm:4.23,pt:238.9},H,A), b=run({odds:{spread:-4.5,total:230.5}},{pmMod:3.9,ptMod:229.2,pm:4.4,pt:230.4},H,A);
- ok('con +5.4 pts y -11.3 en el total avisa que el modelo anda dudoso y muestra Mercado / Modelo solo / La app usa',/no coinciden/.test(a)&&/WSH por 4\.5/.test(a)&&/MIL por 0\.9/.test(a)&&/WSH por 4\.2/.test(a)&&/228\.2/.test(a)&&/no apuestes Over\/Under/.test(a));
+ ok('con +5.4 pts y -11.3 en el total avisa que el modelo anda dudoso y muestra Mercado / Modelo solo / La app usa',/no coinciden/.test(a)&&/WSH por 4\.5/.test(a)&&/MIL por 0\.9/.test(a)&&/WSH por 4\.2/.test(a)&&/228\.2/.test(a)&&/no apuestes Más\/Menos/.test(a));
  ok('con diferencias chicas dice que coinciden y no regaña',/🟢/.test(b)&&!/no coinciden/.test(b)&&!/dudoso/.test(b));
  ok('sin línea de ESPN no pinta nada',run({odds:{}},{pmMod:0,ptMod:220,pm:0,pt:220},H,A)==='');
 }
@@ -1074,7 +1074,7 @@ ok('fútbol: pide las jugadas sin la copia en caché (?_=) y muestra el reloj co
   awayTeam:{teamId:1610612755,teamName:'76ers',teamCity:'Philadelphia',teamTricode:'PHI',score:28,statistics:{fieldGoalsPercentage:0.412,threePointersPercentage:0.285,reboundsTotal:17,assists:9,turnovers:7}}}};
  const ncab=E.cabeceraNba({box:nbx},{home:{},away:{},state:'in',det:'viejo'}), nst=E.statsNbaCom(nbx);
  ok('NBA.com: el encabezado se arma del boxscore (marcador y reloj al segundo) y las estadísticas salen en porcentaje y solo las que la fuente trae',ncab.home.score==='38'&&ncab.away.score==='28'&&ncab.state==='in'&&ncab.det==='8:09 · 2º'&&nst.length===5&&nst[0].h===48.5&&nst[0].a===41.2&&nst[3].h===12&&E.cabeceraNba({},{home:{n:'x'},away:{n:'y'},state:'pre',det:'z'}).home.n==='x');
- ok('NBA.com primero y ESPN de respaldo: si NBA.com falla o viene vacía se pide ESPN, y cada juego recuerda de qué fuente salió',/scoreboard\/todaysScoreboard_00\.json'\)\)\.then\(parseNbaScoreboard\)[\s\S]*?NBA_OFF=true[\s\S]*?return viaEspn\(\)/.test(se)&&/NBA\.com no deja que otras páginas/.test(se)&&/g\.src='espn'/.test(se)&&/APP==='nba'&&g\.src==='nba'\)\?detalleNba\(g\)/.test(se));
+ ok('NBA.com primero y ESPN de respaldo: si NBA.com falla o viene vacía se pide ESPN, y cada juego recuerda de qué fuente salió',/scoreboard\/todaysScoreboard_00\.json'\)\)\.then\(parseNbaScoreboard\)[\s\S]*?NBA_OFF=true[\s\S]*?return viaEspn\(\)/.test(se)&&!/hace falta el Worker nba-proxy/.test(se)&&/g\.src='espn'/.test(se)&&/APP==='nba'&&g\.src==='nba'\)\?detalleNba\(g\)/.test(se));
  ok('NBA.com: la traducción entiende sus descripciones',/triple en suspensión \(3 pts\)/.test(E.tr("Brunson 26' 3PT Jump Shot (3 PTS)"))&&/^FALLA /.test(E.tr("MISS Maxey 14' Jump Shot"))&&/Cambio: entra Hart por Bridges/.test(E.tr('SUB: Hart FOR Bridges'))&&/tiro libre 1 de 2/.test(E.tr('Maxey Free Throw 1 of 2')));
  ok('detalles de estado de ESPN al español',E.detalleCorto('Halftime')==='Medio tiempo'&&E.detalleCorto('7:12 - 2nd')==='7:12 · 2º'&&E.detalleCorto("67'")==="67'"&&E.detalleCorto('Final/OT')==='Final/TE');
 }
@@ -3023,6 +3023,9 @@ var T_NBA; { const h=rd('nba.html'), P=require(path.join(__dirname,'partido.js')
  ok('la hora del juego sale «6:00», no «06:00»',/horaTxt=ts=>new Date\(ts\)\.toLocaleTimeString\(\[\],\{hour:'numeric'/.test(rd('nba.html'))&&/horaTxt = ts => new Date\(ts\)\.toLocaleTimeString\(\[\], \{ hour: 'numeric'/.test(rd('usdeporte.js'))&&/horaDt\.toLocaleTimeString\(\[\], \{hour:'numeric'/.test(rd('futbol.html')));
  ok('lectura: la marca de «ya está armado» va en la pestaña, no en el partido (al llegar las bajas se repinta el mismo partido y hay que armarlo otra vez)',/marca = Q\(body, '\[data-pv-p="pveq"\]'\); if \(!marca \|\| marca\._lc\) return/.test(lj)&&!/body\._lc/.test(lj)&&/if \(!body\.contains\(marca\)\) return/.test(lj));
  ok('jugadores: hasta 3 jugadas, y en Noche color salen una sola vez con «Guardar» (toca el 💾 de siempre)',(()=>{const c=[['a',.6],['b',.58],['c',.55],['d',.52]].map(x=>({id:x[0],p:x[1],t:null,k:'x'}));return require(path.join(__dirname,'jugadores.js')).jugadas(c).length===3;})()&&/data-lcsv/.test(lj)&&/v\.click\(\)/.test(lj)&&!/guardarPick/.test(lj));
+ ok('el juego de anoche sale «ayer» y no «hoy» (cuenta días de calendario)',(()=>{const m=rd('nba.html').match(/function hace\(ts\)\{[^\n]+/)[0],F=class extends Date{constructor(...x){x.length?super(...x):super(2026,11,22,14)}},h=new Function('Date',m+';return hace')(F);return h(+new Date(2026,11,21,21))==='ayer'&&h(+new Date(2026,11,22,1))==='hoy'&&h(+new Date(2026,11,19,20))==='hace 3 d';})()&&/n === 1 \? 'ayer'/.test(rd('usdeporte.js')));
+ ok('NFL: sin dato del viento no dice «0 mph»',/g\.viento != null && isFinite\(g\.viento\)/.test(rd('usdeporte.js')));
+ ok('lectura: un cambio de portero no se anota a favor de nadie (puede ser que vuelva el titular)',/!\/Cambió el portero\/\.test\(T\(x\)\)/.test(lj));
  ok('el botón Jugadores sale una sola vez en NBA, NHL y NFL',/conJug && !f\.some\(function \(x\) \{ return x\[0\] === 'jug'/.test(pj)); }
 /* ---------- Récord (historial.html, 22-dic-2026) ---------- */
 { const lee=f=>fs.readFileSync(path.join(__dirname,f),'utf8'); globalThis.OVAForma=globalThis.OVAForma||require(path.join(__dirname,'forma.js')); globalThis.OVAEdge=globalThis.OVAEdge||require(path.join(__dirname,'ovaedge.js')); require(path.join(__dirname,'historial-datos.js'));

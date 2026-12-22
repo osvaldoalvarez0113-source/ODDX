@@ -264,7 +264,7 @@
           if (pt) {
             o += '<div class="psChips"><div>' + nL + '<b>' + n1(pt.L) + '</b><small>puntos</small></div><div>' + nV + '<b>' + n1(pt.V) + '</b><small>puntos</small></div></div>' +
               '<div class="nota">La casa espera que <b>' + esc(c.sp <= 0 ? c.nL : c.nV) + ' gane por ~' + Math.abs(c.sp) + '</b>, en un juego de ~' + c.tot + ' puntos.</div>' +
-              (c.modM != null && c.modT != null ? '<div class="psMod"><b>¿Y el modelo de OVA?</b> Espera ' + esc(c.modM >= 0 ? c.nL : c.nV) + ' por ~' + n1(Math.abs(c.modM)) + ' en ' + n1(c.modT) + ' puntos (es lo que sale en el aro del Veredicto). ' +
+              (c.modM != null && c.modT != null ? '<div class="psMod"><b>¿Y el modelo de OVA?</b> Espera ' + esc(c.modM >= 0 ? c.nL : c.nV) + ' por ~' + n1(Math.abs(c.modM)) + ' en ' + n1(c.modT) + ' puntos (es lo que sale arriba, con el margen). ' +
                 (Math.abs(c.modM + c.sp) >= 2 ? 'Se separa de la casa: cuando pasa, la casa suele tener razón.' : 'Casi lo mismo que la casa.') + '</div>' : '') +
               plegado('¿De dónde sale?', 'Del hándicap (' + esc(c.nL) + ' ' + (c.sp > 0 ? '+' : '') + c.sp + ') y el total (' + c.tot + '): local = (total − hándicap) ÷ 2 = (' + c.tot + ' − (' + c.sp + ')) ÷ 2 = ' + n1(pt.L) + '; visita = el total menos eso = ' + n1(pt.V) + '.');
             corto.push('La casa espera ' + esc(c.sp <= 0 ? c.nL : c.nV) + ' por ~' + Math.abs(c.sp) + ' (' + Math.round(Math.max(pt.L, pt.V)) + '-' + Math.round(Math.min(pt.L, pt.V)) + ' más o menos).');
@@ -303,7 +303,7 @@
       /* ---------- 5) qué mirar antes (con las bajas que ya se sepan) ---------- */
       var bl = c.bajasL, bv = c.bajasV, hayB = (bl && bl.length) || (bv && bv.length), sabeB = !!(bl || bv);
       var lsB = sabeB ? '<li><b>Bajas confirmadas:</b> ' + nL + ': ' + ((bl && bl.length) ? bl.slice(0, 5).map(esc).join(', ') + (bl.length > 5 ? ' y ' + (bl.length - 5) + ' más' : '') : 'ninguna') + ' · ' + nV + ': ' + ((bv && bv.length) ? bv.slice(0, 5).map(esc).join(', ') + (bv.length > 5 ? ' y ' + (bv.length - 5) + ' más' : '') : 'ninguna') + '. La cuota de ahora ya las trae.</li>' :
-        '<li><b>Bajas:</b> todavía no se han cargado (mira Forma o Equipos).</li>';
+        '<li><b>Bajas:</b> todavía no se han cargado (mira Equipos).</li>';
       if (hayB) corto.push('Bajas: ' + [[bl, nL], [bv, nV]].filter(function (x) { return x[0] && x[0].length; }).map(function (x) { return x[1] + ' sin ' + x[0].slice(0, 2).map(esc).join(' y ') + (x[0].length > 2 ? ' y ' + (x[0].length - 2) + ' más' : ''); }).join('; ') + '.');
       o += '<h3>' + (nO + 1) + ') Qué mirar antes</h3><ul class="psLs">' + (dep === 'tenis' ? '' : lsB) + (MIRAR[dep] || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
 

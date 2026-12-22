@@ -14,7 +14,7 @@
   function pct0(x){ return (x*100).toFixed(0)+'%'; }
   function am(p){ var v = cuotaJustaAmericana(p); return v===null ? '—' : (v>0?'+':'')+v; }
   function fechaC(ts){ var d = new Date(ts); return d.getDate()+'/'+(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(2); }
-  function cuando(ts){ var n = Math.floor((Date.now()-ts)/86400000); return n<=0 ? 'hoy' : (n<45 ? 'hace '+n+' d' : fechaC(ts)); }
+  function cuando(ts){ var n = Math.round((new Date().setHours(0,0,0,0)-new Date(ts).setHours(0,0,0,0))/864e5); return n<=0 ? 'hoy' : n===1 ? 'ayer' : (n<45 ? 'hace '+n+' d' : fechaC(ts)); }
 
   var st = document.createElement('style');
   st.textContent =

@@ -296,7 +296,7 @@ function urlSegura(u){ u=String(u||''); return /^https?:\/\/[^\s"'<>`]+$/.test(u
 
   // ================= pintar un partido de selecciones =================
   function fechaCorta(ts){ var d = new Date(ts); return d.getDate()+'/'+(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(2); }
-  function cuando(ts){ var n = Math.floor((Date.now()-ts)/86400000); return n<=0 ? 'hoy' : (n<45 ? 'hace '+n+' d' : fechaCorta(ts)); }
+  function cuando(ts){ var n = Math.round((new Date().setHours(0,0,0,0)-new Date(ts).setHours(0,0,0,0))/864e5); return n<=0 ? 'hoy' : n===1 ? 'ayer' : (n<45 ? 'hace '+n+' d' : fechaCorta(ts)); }
   function pct1(x){ return (x*100).toFixed(1)+'%'; }
   function am(p){ var v = cuotaJustaAmericana(p); return v===null ? '—' : (v>0?'+':'')+v; }
 

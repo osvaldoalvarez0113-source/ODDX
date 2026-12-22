@@ -364,7 +364,7 @@
     return DIAS[d.getDay()] + ' ' + d.getDate() + ' ' + MESES[d.getMonth()];
   }
   const horaTxt = ts => new Date(ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-  function hace(ts) { const n = Math.floor((Date.now() - ts) / 864e5); return n <= 0 ? 'hoy' : (n < 45 ? 'hace ' + n + ' d' : new Date(ts).getDate() + '/' + (new Date(ts).getMonth() + 1)); }
+  function hace(ts) { const n = Math.round((new Date().setHours(0,0,0,0)-new Date(ts).setHours(0,0,0,0))/864e5); return n <= 0 ? 'hoy' : n === 1 ? 'ayer' : (n < 45 ? 'hace ' + n + ' d' : new Date(ts).getDate() + '/' + (new Date(ts).getMonth() + 1)); }
 
   /* ---------- lista de juegos ---------- */
   function pintarSelector() {
@@ -576,7 +576,7 @@
     else if (mk && mk.src === 'pred') li.push(L('ok', 'Precio del mercado de predicción (Polymarket): no hay Pinnacle ni línea de ESPN para este juego.' + (window.OVAPred && window.OVAPred.fino(g.pred) ? ' Ojo: hay poco dinero en este mercado.' : '')));
     else if (mk) li.push(L('ok', g.oddsViejo ? 'Precio de ESPN (DraftKings) de antes de que empezara el juego (ESPN lo quita en vivo); Pinnacle todavía no lo trae.' : 'Precio de ESPN (DraftKings) tomado del marcador; Pinnacle todavía no lo trae.'));
     else li.push(L('w', 'Sin precio del mercado para este juego.'));
-    if (isFinite(pr.dClima)) li.push(L('ok', `El total del modelo ya cuenta ${g.indoor ? 'el techo cerrado' : (isFinite(g.viento) ? 'el viento (' + Math.round(g.viento) + ' mph)' : 'el viento medio de un juego al aire libre')}: ${pr.dClima >= 0 ? '+' : '−'}${Math.abs(pr.dClima).toFixed(1)} puntos (de ${pr.ptSolo.toFixed(1)} a ${pr.ptMod.toFixed(1)}). Medido: cada mph de viento quita 0.38 puntos.`));
+    if (isFinite(pr.dClima)) li.push(L('ok', `El total del modelo ya cuenta ${g.indoor ? 'el techo cerrado' : (g.viento != null && isFinite(g.viento) ? 'el viento (' + Math.round(g.viento) + ' mph)' : 'el viento medio de un juego al aire libre')}: ${pr.dClima >= 0 ? '+' : '−'}${Math.abs(pr.dClima).toFixed(1)} puntos (de ${pr.ptSolo.toFixed(1)} a ${pr.ptMod.toFixed(1)}). Medido: cada mph de viento quita 0.38 puntos.`));
     if (pr.conEspn) li.push(L('ok', `Modelo nutrido con el pronóstico de ESPN (FPI): el modelo solo daba ${esc(H.ab)} ${pct1(pr.pHSolo)}, ESPN ${pct1(pr.pEspn)}; juntos ${pct1(pr.pHMod)}. Medido: juntos aciertan más (65.2% contra 63.9%).`));
     if (mk && !mk.live && mk.src !== 'pred' && g.pred) { const d = Math.abs(g.pred.pH - mk.p) * 100; li.push(L(d <= 3 ? 'ok' : 'w', `Mercado de predicción (Polymarket): ${esc(H.ab)} ${pct1(g.pred.pH)}${d <= 3 ? ', coincide con el precio principal.' : ' (' + d.toFixed(0) + ' pts de diferencia con el precio principal; el principal suele tener razón).'}`)); }
     descansoTxt(g, pr, H, A).forEach(x => li.push(L(x[0], x[1])));
@@ -768,7 +768,7 @@
         if (w) w.innerHTML = '<i class="' + (hay ? 'w' : 'ok') + '">' + (hay ? '!' : '✓') + '</i><span>Baja/duda (ESPN) · ' + f(A, kA) + ' · ' + f(H, kH) + '.' + (hay ? ' El mercado ya lo descuenta; el modelo solo no.' : '') + '</span>';
         const ff = id => { const t = T(id); return m[id] || m[(t.n || '').toLowerCase()] || []; };
         const fila = id => { const l = ff(id).filter(x => /out|doubt|quest|day|ir\b|injured/i.test(x.s) || !x.s).slice(0, 8); return `<div class="observ"><b>${esc(T(id).n)}</b>: ${l.length ? l.map(x => esc(x.n) + (x.s ? ' (' + esc(x.s) + ')' : '')).join(', ') : 'sin lesionados listados'}</div>`; };
-        el.className = ''; el.innerHTML = fila(g.a) + fila(g.h) + '<div class="nota" style="margin-top:4px">Solo informativo: no entra al modelo. Usa el ajuste manual de Veredicto si falta una estrella.</div>';
+        el.className = ''; el.innerHTML = fila(g.a) + fila(g.h) + '<div class="nota" style="margin-top:4px">Solo informativo: no entra al modelo. Si falta una estrella, usa el ajuste manual.</div>';
         btn.style.display = 'none';
       }).catch(() => { el.textContent = 'ESPN no devolvió la lista de lesionados ahora mismo.'; btn.disabled = false; btn.textContent = 'Reintentar'; });
     };
@@ -794,7 +794,7 @@
     const tolM = DEP === 'nfl' ? 3 : 0.35, tolT = DEP === 'nfl' ? 4 : 0.5;
     const okM = (!hayS && !hayP) || Math.abs(dm) < tolM, okT = !hayT || Math.abs(dt) < tolT;
     if (hayS || hayP) av.push(okM ? 'En quién gana coinciden (dif. ' + sig(dm) + ' ' + SP.uc + ').' : 'En quién gana, el mercado dice <strong>' + quien(hayS ? mer : pmM) + '</strong> y el modelo solo dice <strong>' + quien(pr.pmMod) + '</strong>: <strong>' + Math.abs(dm).toFixed(SP.dec) + ' ' + SP.uc + '</strong> de diferencia en el margen del partido (no es porcentaje). Tómalo como aviso de que el modelo anda dudoso, no como ventaja.');
-    if (hayT) av.push(okT ? 'En el total también (dif. ' + sig(dt) + ' ' + SP.uc + ').' : 'En el total el mercado dice <strong>' + lineaT.toFixed(1) + '</strong> y el modelo solo <strong>' + pr.ptMod.toFixed(1) + '</strong> (<strong>' + Math.abs(dt).toFixed(SP.dec) + ' ' + SP.uc + '</strong>): ' + (DEP === 'nhl' ? 'la app se queda con el mercado; una diferencia grande suele ser portero o ritmo que el modelo no ve.' : 'al inicio de temporada el modelo usa ratings viejos, así que <strong>no apuestes Over/Under por eso</strong>.'));
+    if (hayT) av.push(okT ? 'En el total también (dif. ' + sig(dt) + ' ' + SP.uc + ').' : 'En el total el mercado dice <strong>' + lineaT.toFixed(1) + '</strong> y el modelo solo <strong>' + pr.ptMod.toFixed(1) + '</strong> (<strong>' + Math.abs(dt).toFixed(SP.dec) + ' ' + SP.uc + '</strong>): ' + (DEP === 'nhl' ? 'la app se queda con el mercado; una diferencia grande suele ser portero o ritmo que el modelo no ve.' : 'medido, en el total la línea acierta más que el modelo: <strong>no apuestes Más/Menos por eso</strong>.'));
     const lado = (hayS || hayP) && Math.abs(pr.pmMod) >= 0.05 && Math.sign(hayS ? mer : pmM) === Math.sign(pr.pmMod);   /* mismo favorito aunque el margen no cuadre */
     const tit = okM && okT ? '🟢 El modelo y el mercado coinciden' : (okM ? '🟡 Coinciden en quién gana, no en el total' : (lado ? '🟡 Coinciden en quién gana, no en por cuánto' + (okT ? '' : ' ni en el total') : '🟡 El modelo y el mercado no coinciden'));
     /* si todo coincide, la tabla repite lo de arriba: una sola línea con los números */
@@ -969,7 +969,7 @@
   }
   function pintarRegistro() {
     const cont = $('registro'), arr = regGet().slice().reverse();
-    if (!arr.length) { cont.innerHTML = '<div class="estado">Todavía no has guardado ningún pick. Guárdalos con el botón 💾 de «¿Lo juegas?» en el Veredicto de cada juego (escribe la cuota que te dan). (La app también guarda sola cada juego con su pronóstico: míralo en Herramientas → 🤖 Auto.)</div>'; return; }
+    if (!arr.length) { cont.innerHTML = '<div class="estado">Todavía no has guardado ningún pick. Abre un juego y toca «Guardar pick» en Decidir. (La app también guarda sola cada juego con su pronóstico: míralo en Herramientas → 🤖 Auto.)</div>'; return; }
     let g = 0, pe = 0, pu = 0, pn = 0, net = 0;
     arr.forEach(p => { if (p.estado === 'ganado') { g++; const d = decAm(p.cuota); if (d) net += d - 1; } else if (p.estado === 'perdido') { pe++; net -= 1; } else if (p.estado === 'push') pu++; else pn++; });
     cont.innerHTML = `<div class="kpi"><div><b>${g}-${pe}${pu ? '-' + pu : ''}</b><small>Récord (G-P${pu ? '-push' : ''})</small></div><div><b>${pn}</b><small>Pendientes</small></div><div><b>${net >= 0 ? '+' : ''}${net.toFixed(2)}u</b><small>Neto (1u plano)</small></div></div>
@@ -1033,7 +1033,7 @@
       await cargarProximos();
       pintarSelector(); pintarJuegos(); pintarRank();
       verificarRegistro();
-      setEstado('✓ ' + SP.nombre + ' · ' + PEND.length + ' próximos juegos · actualizado ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '.', 'ok');
+      setEstado('✓ ' + SP.nombre + ' · ' + PEND.length + ' próximos juegos · actualizado ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), 'ok');
     } catch (e) { setEstado('✗ No se pudo cargar ' + SP.nombre + ': ' + e.message + '. Toca 🔍 Diagnóstico.', 'bad'); }
   }
   document.querySelectorAll('.tabbar .tbar-btn').forEach(b => b.onclick = () => {

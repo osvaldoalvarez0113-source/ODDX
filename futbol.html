@@ -2312,7 +2312,7 @@ function resumenVeredictoF(p, base, id){
     if(DCFIT && DCFIT.eq && !LIGA_ES_COPA) [p.local, p.visita].forEach(function(nm){ var e = DCFIT.eq[claveEq(nm)]; if(e && e.n < 20) pocos.push(nm+' ('+e.n+' partidos)'); });
     if(pocos.length) li.push(L('w', escR(pocos.join(' y '))+(pocos.length>1?' tienen':' tiene')+' pocos partidos en esta liga (recién ascendido o sin historial): el modelo lo estima poco y se equivoca más.'));
   }catch(e){}
-  li.push(L('x','No sabe de lesiones ni alineaciones: mira Forma y noticias.'));
+  li.push(L('x','No sabe de lesiones ni alineaciones: mira Equipos.'));
   var conf = '<div class="rvLs">'+li.join('')+'</div>';
 
   var anH = ''; try{ if(window.OVAAnalista){ p._an = ctxAnF(p, r, mod, f, m); anH = '<div data-an>'+window.OVAAnalista.html(p._an)+'</div>'; } }catch(e){}   /* 🧠 El análisis (analista.js); mejoras.js lo repinta con las bajas */
@@ -3060,7 +3060,7 @@ function pintarRegistro(){
   if(!cont) return;
   var arr = cargarRegistro().slice().reverse();
   if(!arr.length){
-    cont.innerHTML = '<div class="estado">Todavía no has guardado ningún pick. Guárdalos con el botón 💾 de «¿Lo juegas?» en el Veredicto de cada partido (escribe la cuota que te dan).</div>';
+    cont.innerHTML = '<div class="estado">Todavía no has guardado ningún pick. Abre un partido y toca «Guardar pick» en Decidir.</div>';
     return;
   }
   var ganados=0, perdidos=0, unidadesNeto=0, pendientes=0, devueltos=0;

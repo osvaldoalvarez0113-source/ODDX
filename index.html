@@ -4559,14 +4559,14 @@ try{
     d.innerHTML='<div class="vico"><span class="anillo"></span>'+
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '+
       'stroke-linecap="round" stroke-linejoin="round">'+dib+'</svg></div>'+
-      '<b>'+tit+'</b>'+txt2;
+      '<b>'+tit+'</b><p>'+txt2+'</p>';
     return d;
   };
   var vacJ=hacerVacio(ico.juegos,'Listo para el primer pitcheo',
-    'Escoge la fecha arriba y dale a <b>Cargar partidos</b>.');
+    'Escoge la fecha arriba y dale a <strong>Cargar partidos</strong>.');
   pane.juegos.appendChild(vacJ);
   var vacG=hacerVacio(ico.gane,'Sin ranking todavía',
-    'Carga la fecha en <b>Juegos</b> y después dale a <b>Ranking al gane</b>.');
+    'Carga la fecha en <strong>Juegos</strong> y después dale a <strong>Ranking al gane</strong>.');
   pane.gane.appendChild(vacG);
   var vigilar=function(cont,caja){
     if(!cont||!caja||!window.MutationObserver) return;

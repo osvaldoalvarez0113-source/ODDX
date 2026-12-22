@@ -67,6 +67,19 @@ html[data-ui="noche"] .tabs .tb{background:none!important;border:0!important;bor
 html[data-ui="noche"] .tabs .tb.on{color:#F0CE6B!important;box-shadow:inset 0 -2px 0 #F0CE6B!important;background:none!important}
 html[data-ui="noche"] .navbar,html[data-ui="noche"] .tabbar{background:#0A0908!important;border-top:1px solid var(--line)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html[data-ui="noche"] .navbar button,html[data-ui="noche"] .navbar button span,html[data-ui="noche"] .tabbar .tbar-btn .lb{font-weight:500!important}
+html[data-ui="noche"] body :is(b,strong,summary,h2,h3,h4,th,.th,.diaBtn,.diaHead,.tag,.mpTab,.gnLuz,.gnChip,.gnDia,.gnDia span,.gnMini,.btnAncho,.btnChico,.rvSig,.psCt,.anT,.anN,.ffHd span,.ffR .l,.dsItem>span,.evMas,.evTab,.evStP,.evTm span,.evSec,.evBtn){font-weight:500!important}
+html[data-ui="noche"] body .gnPct{font-size:29px!important;font-weight:300!important;letter-spacing:-.02em}
+html[data-ui="noche"] body .game>.head .eq>.ab{font-weight:500!important}
+html[data-ui="noche"] body .game>.head .gnLp b{font-weight:400!important}
+html[data-ui="noche"] body .game>.head .gnLp small{font-weight:400!important}
+html[data-ui="noche"] body .game>.head:has(.eq>.ab)>.hora{font-weight:400!important}
+html[data-ui="noche"] body .game>.head .hora .mv .n,html[data-ui="noche"] body .game>.head .hora .mv .n *{font-weight:400!important}
+html[data-ui="noche"] body .game>.head:has(.eq>.ab) .eq>.tag{font-size:10.5px!important;font-weight:400!important}
+html[data-ui="noche"] body .evScore,html[data-ui="noche"] body .evScore i{font-weight:300!important}
+html[data-ui="noche"] body .evTm span{white-space:normal!important}
+html[data-ui="noche"] body .dsItem{border-radius:16px!important;margin-bottom:8px;padding:14px 16px!important}
+html[data-ui="noche"] body .diaSelector .sepTour:first-child{display:none}
+html[data-ui="noche"] body #ovaAsFab,html[data-ui="noche"] body #btnCargar,html[data-ui="noche"] body .vacio p{font-weight:400!important}
 html[data-ui="noche"] .navbar button.on,html[data-ui="noche"] .tabbar .tbar-btn.on{color:#F0CE6B!important;background:none!important;box-shadow:none!important}
 html[data-ui="noche"] .navbar button.on svg,html[data-ui="noche"] .tabbar .tbar-btn.on svg{filter:none!important}
 html[data-ui="noche"] .diaBtn{background:none!important;border:1px solid var(--line2)!important;color:var(--mut)!important}
