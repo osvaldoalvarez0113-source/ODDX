@@ -8,6 +8,11 @@
                 4 pantallas: la jugada del récord contra la liga, mismo juego y misma hora
                 5 % : lo que dice contra lo que acierta, por deporte (avisa con 100+ juegos y z de 3 o más; se quita al bajar de 2)
                 6 historial fijo: la cadena cuadra y nadie rehízo lo de ayer; con 200 calificadas compara las retiradas con las que se quedaron
+   C · LO QUE NO SE SABE BUSCAR (21-dic-2026, segunda parte)
+                7 foto: el resultado de ~70 cuentas fijas de los seis modelos; si una cambia más de 0.05 puntos, pregunta si fue a propósito. No hace falta saber qué error es
+                8 raros: precios al revés o muy lejos entre fuentes, y jugadas cuyo costo en Kalshi no pega con su %
+                9 ideas: zonas donde lo que dice y lo que pasa se separan (con corrección por mirar muchas), competidores que van ganando, y lo que quedó «en vigilancia»
+                  (scripts/vigilancia.json) cuando le toca. Solo propone medir: no trae ideas de afuera
    Si agregas un peso que se repite en otro archivo, ponlo en PESOS.
    Uso: node scripts/inspector.js <carpeta liga> <carpeta uno> <previo.json|-> <salida> */
 const fs = require('fs'), path = require('path');
@@ -68,6 +73,68 @@ function appNhl(us) {
   const lt = us.match(/stepTot: 0\.5,[^}]*?LAM_T: ([\d.]+)/), M = require('../modelo-nhl.js');
   return new Function('M', 'odds', 'mk', 'mod', "const DEP='nhl',ESTADO={},PARAMS=M.PDEF,SP={},PIN=null,LAM_M=0.05,LAM_T=" + (lt ? lt[1] : 'NaN') + ",ESC_SIG=1,pinDe=()=>null,mkPk=()=>mk,diasDesde=()=>3,ultimoDia=()=>0,predecir=()=>Object.assign({},mod);" + ['impProb', 'masMk', 'prediccion'].map(f => sacar(us, f)).join('\n') + ';return prediccion({odds});').bind(null, M);
 }
+function mlb(ix) {
+  const v = n => { const m = ix.match(new RegExp('(?:var |, *)' + n + '=(-?[\\d.]+)')); if (!m) throw new Error('no encuentro ' + n); return n + '=' + m[1]; };
+  return new Function('var ' + ['DISP', 'MULT', 'BONO_LOCAL', 'PESO_ERA', 'PESO_KBB', 'PESO_KBB3', 'PESO_OF', 'PESO_PIT', 'KBB_LIGA'].map(v).join(',') + ';' + ['pmf', 'matriz', 'ventaja'].map(f => sacar(ix, f)).join('\n') + ';return {pmf,matriz,ventaja};')();
+}
+function tenis(leer) {
+  const T = require('../modelo-tenis.js'), R = JSON.parse(leer('ratings-tenis.json')), tn = leer('tenis.js'), ts = Date.UTC(2026, 11, 22);
+  const app = new Function('T', 'R', "const LAM_M=0,kalshiDe=()=>null,MER_BANDAS=[],LS={get:()=>null},K={},esQ=r=>/qualif/i.test(r||'');" + ['jugador', 'supDe', 'historico', 'analisis'].map(f => sacar(tn, f)).join('\n') + ';return m=>analisis(m).pMod;')(T, R);
+  const robot = new Function('fs', 'path', 'RAIZ', 'require', sacar(leer('scripts/liga.js'), 'modeloTenis') + ';return modeloTenis();')({ readFileSync: () => JSON.stringify(R) }, path, RAIZ, () => T);
+  const porTour = t => Object.keys(R.jug).filter(i => R.jug[i][2] === t).sort((a, b) => (R.jug[a][11] || 9999) - (R.jug[b][11] || 9999)), pares = [];
+  ['a', 'w'].forEach(t => { const l = porTour(t).slice(0, 60); [['Australian Open', true], ['Madrid Open', false], ['Wimbledon', true]].forEach(([ev, mj], q) => { for (let i = 0; i < 12 && l.length > 20; i++) pares.push([l[(i * 5 + q) % l.length], l[(i * 7 + 11 + q) % l.length], t, ev, mj]); }); });
+  const J = i => R.jug[i];
+  return { pares: pares.filter(p => p[0] !== p[1]), nom: i => J(i)[0], app: (a, b, t, ev, mj) => app({ a: { id: a, nombre: J(a)[0], rk: 0 }, b: { id: b, nombre: J(b)[0], rk: 0 }, tour: t, ts, ronda: '', ev: { id: 'x', n: ev, mj } }), robot: (a, b, t, ev, mj) => robot({ hId: a, aId: b, local: J(a)[0], visita: J(b)[0], hRk: 0, aRk: 0, tour: t, ts, ronda: '', evNombre: ev, mj }).modelo };
+}
+/* ---------- 7) la foto: cuentas fijas de cada modelo. Si una cambia, alguien tocó el cálculo ---------- */
+function foto(leer) {
+  const f = {}, pon = (k, v) => { f[k] = typeof v === 'number' && isFinite(v) ? Math.round(v * 1e5) / 1e5 : null; };
+  const NH = require('../modelo-nhl.js'), NF = require('../modelo-nfl.js'), T = require('../modelo-tenis.js'), C = require('../calculadora.js'), J = require('./jugadas.js'), PS = require('../pasoapaso.js'), fu = leer('futbol.html'), nb = leer('nba.html'), B = mlb(leer('index.html'));
+  const G = []; for (let i = 0; i < 60; i++) G.push({ id: 'f' + i, ts: Date.UTC(2026, 9, 20) + i * 432e5, h: 't' + i % 6, a: 't' + (i * 5 + 1 + (i / 6 | 0)) % 6, i }); const L = G.filter(g => g.h !== g.a), pt = (k, b, s) => L.map(g => Object.assign({}, g, { hs: b + (g.i * 7) % s + (g.h === 't1' ? k : 0), as: b + (g.i * 11 + 3) % s, sh: 28 + g.i % 9, sa: 27 + g.i % 7 }));
+  const g0 = { h: 't1', a: 't2', ts: Date.UTC(2026, 10, 25) };
+  { const r = NH.predecir(NH.correr(pt(1, 2, 3), NH.PDEF), NH.PDEF, g0, {}); pon('NHL: gana el local', r.pH); pon('NHL: Más de 6.5', NH.pOver(r.D, 6.5).w); pon('NHL: local −1.5', NH.pCoverM(r.D, -1.5).w); pon('NHL: goles que salen de un precio', NH.ptDeOver(.47, 6.5, .3, NH.PDEF)); }
+  { const r = NF.predecir(NF.correr(pt(6, 14, 17), NF.PDEF), NF.PDEF, g0, { gH: 7, gA: 5 }); pon('NFL: gana el local', r.pH); pon('NFL: total', r.pt); pon('NFL: cubre −3.5', NF.pCoverK(3, 13.3, -3.5, null).w); pon('NFL: viento de 15 mph', NF.ajusteClima(false, 15)); }
+  { const m = nb.match(/<script id="modelo">([\s\S]*?)<\/script>/); if (!m) throw new Error('no encuentro el modelo de la NBA'); const N = new Function(m[1] + ';return {PDEF,correr,predecir,pCover};')(), r = N.predecir(N.correr(pt(6, 100, 23), N.PDEF), N.PDEF, g0, {}); pon('NBA: gana el local', r.pH); pon('NBA: margen', r.pm); pon('NBA: total', r.pt); pon('NBA: cubre −4.5', N.pCover(r.pm, r.sM, 4.5).w); }
+  { const F = new Function(fu.slice(fu.indexOf('var MAXG = 8;'), fu.indexOf('function lambdas(')) + sacar(fu, 'lambdas') + sacar(fu, 'distribucion') + sacar(fu, 'gol1T') + ';return {distribucion,gol1T,lambdas};')(), d = F.distribucion(1.6, 1.1, -.06, false); ['pL', 'pD', 'pV', 'o15', 'o25', 'o35', 'btts'].forEach(k => pon('Fútbol: ' + k, d[k])); pon('Fútbol: gol en el 1.er tiempo', F.gol1T(.55)); }
+  { const S = (b, x) => Object.assign({ eraA: 4.4, eraH: 3.6, rgA: 4.2, rgH: 4.8, raA: 4.5, raH: 4, kbbA: .11, kbbH: .17, k3A: .12, k3H: .15 }, x); pon('MLB: gana el local', B.ventaja(S()).pct / 100); pon('MLB: gana el local (al revés)', B.ventaja(S(0, { eraH: 5.2, rgH: 3.9, kbbH: .07 })).pct / 100); pon('MLB: por 2 o más', B.matriz(4, 4.6, (v, l) => l - v >= 2)); const g = PS.golesDe2(.57, 8.5, .48, true); pon('MLB: Paso a paso, carreras del local', g.L); }
+  { const j = (a, h, c, g, n) => ({ all: a, sup: { H: h, C: c, G: g }, n, pico: a + 40, largo: [a + 30, h + 30, c + 30, g + 30, n, a + 60] }), A = j(1850, 1880, 1790, 1810, 40), D = j(1760, 1700, 1830, 1750, 6), lar = { b: [.58, .4, .14, -.1], mez: [.27, .69] }; ['H', 'C', 'G'].forEach(s => { const e = T.ajustar(T.probElo(T.rating(A, s, .25), T.rating(D, s, .25)), T.rasgos(A, D), { b: .86, cn: .42, cp: .1 }); pon('Tenis: gana A en ' + T.SUP_TXT[s], T.conBase(e, A.largo, D.largo, s, lar, 0)); }); const m = T.analizar(A, D, { sup: 'H', w: .25, bestOf: 3 }); pon('Tenis: primer set', m.set1A); pon('Tenis: games', m.media); }
+  { const g = C.goals([.5, .26, .24], .54, 2.5); pon('Hoy: goles del local', g[0]); pon('Hoy: goles de la visita', g[1]); const l = C.lamUS(.58, 6.5, .47); pon('Hoy: goles NHL del local', l[0]); const js = C.candFut([{ k: 'L', n: 'Gana X', p: .62 }], { L: 1 / .63 }, {}, 'X', 'Y'); pon('Hoy: jugadas que arma', js.length); const rz = [{ a: 'l', t: 'a' }, { a: 'l', t: 'b' }], q = (p, c) => C.decide([{ n: 'Gana X', a: 'l', p, c, pierde: '' }], rz).va ? 1 : 0; [[.55, 56], [.545, 54], [.65, 68], [.65, 69], [.74, 75], [.76, 76]].forEach(([p, c]) => pon('Hoy: ¿va una de ' + P1(p) + ' a ' + c + '¢?', q(p, c))); }
+  { const p = { local: 'X', visita: 'Y', lineas: { total: 220.5, toO: -110, toU: -110, spread: -4.5, spH: -110, spA: -110 } }; [['nba', [.62, .38, 0]], ['nfl', [.62, .38, 0]], ['nhl', [.58, .42, 0]]].forEach(([d, m]) => { const q = Object.assign({}, p, d === 'nfl' ? { lineas: Object.assign({}, p.lineas, { total: 44.5 }) } : d === 'nhl' ? { lineas: { total: 6.5, toO: 110, toU: -130, spread: -1.5, spH: 170, spA: -200 } } : {}); J.calcular(d, q, { mercado: m, modelo: [.55, .45, 0], ova: m }, null, null, null).forEach((x, i) => pon('Lo más probable, ' + d.toUpperCase() + ' ' + (i + 1), x.p)); }); }
+  return f;
+}
+function compararFoto(hoy, antes) {
+  if (!antes) return [];
+  const c = Object.keys(hoy).filter(k => k in antes && (hoy[k] === null || antes[k] === null ? hoy[k] !== antes[k] : Math.abs(hoy[k] - antes[k]) > 5e-4)), f = Object.keys(antes).filter(k => !(k in hoy)), n = v => v === null ? 'no sale' : Math.abs(v) <= 1 && v % 1 ? P1(v) : String(Math.round(v * 100) / 100);
+  if (!c.length && !f.length) return [];
+  const grupos = [...new Set(c.concat(f).map(k => k.split(':')[0].split(',')[0]))].join(', ');
+  return [{ k: 'foto', t: 'Cambió el cálculo de ' + grupos + ': ' + c.slice(0, 3).map(k => k + ' ' + n(antes[k]) + ' → ' + n(hoy[k])).concat(f.slice(0, 2).map(k => k + ' ya no sale')).join(' · ') + (c.length > 3 ? ' (y ' + (c.length - 3) + ' más)' : '') + '. Si fue a propósito, no hay que hacer nada.' }];
+}
+
+/* ---------- 8) cosas raras en los datos de los últimos 3 días ---------- */
+function raros(items, picks, ahora) {
+  const D = 864e5, m = [], out = [];
+  items.filter(i => ahora - i.ts < 3 * D && i.p && i.p.mercado && i.p.polymarket).forEach(i => { const a = i.p.mercado, b = i.p.polymarket, d = Math.abs(a[0] - b[0]), rev = Math.abs(a[0] - b[1]); if (Math.abs((i.t || {}).mercado - (i.t || {}).polymarket) > 36e5) return; if (d >= .25 || (d >= .12 && rev <= .03)) m.push({ i, rev: rev < d }); });
+  if (m.length) out.push({ k: 'raro|' + m[0].i.id, t: 'Precio raro en ' + m.map(x => x.i.visita + ' – ' + x.i.local).slice(0, 2).join(' y ') + ': DraftKings dice ' + P1(m[0].i.p.mercado[0]) + ' para el local y Polymarket ' + P1(m[0].i.p.polymarket[0]) + (m[0].rev ? '. Parece que uno está al revés.' : '.') });
+  const k = picks.filter(p => ahora - p.ts < 3 * D && p.kal && Math.abs(p.c - 100 * p.p) > 12); if (k.length) out.push({ k: 'costo|' + k[0].key, t: 'Costo raro: «' + k[0].t + '» sale ' + P1(k[0].p) + ' y Kalshi la vende a ' + k[0].c + '¢. Puede que se esté leyendo otro mercado.' });
+  return out;
+}
+
+/* ---------- 9) ideas para medir (sin IA): lo que dicen los datos y lo que quedó pendiente ---------- */
+const GRUPO = { res: 'el gane', gol: 'los goles', lin: 'totales y hándicap' }, cola = z => { const x = Math.abs(z), t = 1 / (1 + .2316419 * x); return 2 * .3989423 * Math.exp(-x * x / 2) * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); };
+function ideas(items, deportes, vig, ahora, cuentaVivo) {
+  const Z = {}, out = [], mete = (k, id, p, y) => { const g = Z[k] = Z[k] || {}; (g[id] = g[id] || []).push([p, y]); };
+  items.forEach(i => {
+    const nm = (MUESTRA[i.dep] || [i.dep])[0]; (i.jg || []).forEach(j => { if (j.r !== 0 && j.r !== 1) return; const b = j.p < .6 ? 'menos de 60%' : j.p < .7 ? '60 a 70%' : '70% o más'; mete(nm + ', ' + GRUPO[j.g], i.id, j.p, j.r); mete(nm + ', ' + GRUPO[j.g] + ' con ' + b, i.id, j.p, j.r); });
+    const mod = (MUESTRA[i.dep] || [])[1], p = mod && i.p && i.p[mod]; if (p && /^[LAD]$/.test(i.res || '') && i.dep !== 'tenis') { const j = p.indexOf(Math.max(...p)); mete(nm + ', favorito ' + ['local', 'visita', 'empate'][j], i.id, p[j], 'LAD'[j] === i.res ? 1 : 0); }
+  });
+  /* las jugadas de un mismo juego van juntas: se cuenta un juego, no varias jugadas */
+  const l = Object.entries(Z).map(([k, g]) => { const x = Object.values(g).map(v => [v.reduce((a, b) => a + b[0], 0) / v.length, v.reduce((a, b) => a + b[1], 0) / v.length]), n = x.length, d = x.map(v => v[1] - v[0]), m = d.reduce((a, b) => a + b, 0) / n, s = Math.sqrt(d.reduce((a, b) => a + (b - m) ** 2, 0) / n / n); return { k, n, z: s > 0 ? m / s : 0, dice: x.reduce((a, b) => a + b[0], 0) / n, pasa: x.reduce((a, b) => a + b[1], 0) / n }; }).filter(x => x.n >= 80).sort((a, b) => Math.abs(b.z) - Math.abs(a.z));
+  for (let i = 0; i < l.length; i++) { if (cola(l[i].z) > .01 / (l.length - i)) break; out.push({ k: 'idea|' + l[i].k, t: l[i].k + ': dice ' + P1(l[i].dice) + ' y pasa ' + P1(l[i].pasa) + ' en ' + l[i].n + ' juegos (z ' + l[i].z.toFixed(1) + '). Vale la pena medirlo con el archivo de temporadas.' }); }
+  Object.entries(deportes || {}).forEach(([d, x]) => Object.entries(x.duelos || {}).forEach(([m, q]) => { if (q.n >= 20 && q.z >= 2) out.push({ k: 'rival|' + d + '|' + m, t: (x.nombre || d) + ': «' + ((x.modelos || {})[m] || {}).nombre + '» le va ganando al titular cuando no coinciden (' + q.gana + ' a ' + q.pierde + '). Vale la pena ver qué sabe que OVA no.' }); }));
+  (vig || []).forEach(v => { const q = v.duelos ? (((deportes || {})[v.duelos[0]] || {}).duelos || {})[v.duelos[1]] : null; if ((v.desde && ahora >= Date.parse(v.desde)) || (q && q.n >= v.duelos[2]) || (v.vivo && cuentaVivo >= v.vivo)) out.push({ k: 'toca|' + v.id, t: 'Ya toca: ' + v.que + (v.doc ? ' (' + v.doc + ')' : '') + '.' }); });
+  return { lista: out, zonas: l.length, cerca: l.slice(0, 3) };
+}
+
 function cuentas(leer) {
   const out = [], C = require('../calculadora.js'), J = require('./jugadas.js'), us = leer('usdeporte.js'), pj = leer('partido.js'), am = p => p >= 0.5 ? -Math.round(100 * p / (1 - p)) : Math.round(100 * (1 - p) / p);
   const peor = {}, ve = (k, d, x) => { if (!(d <= (peor[k] ? peor[k].d : -1))) peor[k] = { d: d, x: x }; }; let n = 0;
@@ -84,6 +151,18 @@ function cuentas(leer) {
     [['Más de 1.5', d.o15, (i, j) => i + j > 1], ['Más de 2.5', d.o25, (i, j) => i + j > 2], ['Más de 3.5', d.o35, (i, j) => i + j > 3], ['Ambos anotan', d.btts, (i, j) => i && j], ['gana el local', d.pL, (i, j) => i > j]].forEach(([nm, p, f]) => {
       ve('Fútbol, ' + nm + ': «Lo más probable» contra Hoy', Math.abs(p - s(M, f)), x); ve('Fútbol, ' + nm + ': el marcador más probable contra Hoy', Math.abs(s(Q, f) - s(M, f)), x); });
   }));
+  /* MLB: la curva de carreras de la app contra Paso a paso, y que cada dato empuje para su lado */
+  const ix = leer('index.html'), B = mlb(ix), PS = require('../pasoapaso.js');
+  [.42, .5, .58, .67].forEach(p => [7.5, 8, 8.5, 9.5].forEach(T => {
+    let a = .2, b = .8; for (let i = 0; i < 30; i++) { const f = (a + b) / 2, e = B.matriz(T * (1 - f), T * f, (v, l) => v === l); if (B.matriz(T * (1 - f), T * f, (v, l) => l > v) + e / 2 < p) a = f; else b = f; }
+    const la = T * (1 - a), lh = T * a, P = f => B.matriz(la, lh, f), g = PS.golesDe2(p, T, null, true), o = {}, x = 'local ' + P1(p) + ', total ' + T, fav = p >= .5; n++;
+    PS.opcionesUS('mlb', 'L', 'V', p, null, T, PS.matriz(g.L, g.V, 28, true)).forEach(z => { o[z[0]] = z[1]; });
+    [[(fav ? 'L' : 'V') + ' gana por 2 o más', 'gana por 2 o más', P((v, l) => fav ? l - v >= 2 : v - l >= 2)], ['Más de ' + T + ' carreras', 'Más de la línea', P((v, l) => v + l > T)], ['Menos de ' + T + ' carreras', 'Menos de la línea', P((v, l) => v + l < T)], ['Más de ' + (T - 1) + ' carreras', 'Más de la línea menos 1', P((v, l) => v + l > T - 1)]].forEach(([k, nm, q]) => ve('MLB, ' + nm + ': Paso a paso contra la app', Math.abs(o[k] - q), x));
+  }));
+  const base = { eraA: 4, eraH: 4, rgA: 4.5, rgH: 4.5, raA: 4.2, raH: 4.2, kbbA: .14, kbbH: .14, k3A: .14, k3H: .14 }, p0 = B.ventaja(base).pct;
+  [['eraH', -1], ['eraA', 1], ['rgH', .5], ['rgA', -.5], ['raH', -.5], ['raA', .5], ['kbbH', .05], ['kbbA', -.05], ['k3H', .05], ['k3A', -.05]].forEach(([k, d]) => { n++; if (!(B.ventaja(Object.assign({}, base, { [k]: base[k] + d })).pct > p0)) out.push({ k: 'mlb-signo|' + k, t: 'MLB: mejorar «' + k + '» para el local no le sube el %: la fórmula tiene un signo al revés.' }); });
+  /* tenis: la app contra el robot, con jugadores de verdad */
+  const te = tenis(leer); te.pares.forEach(([a, b, t, ev, mj]) => { n++; ve('Tenis, quién gana: la app contra el robot de la liga', Math.abs(te.app(a, b, t, ev, mj) - te.robot(a, b, t, ev, mj)), te.nom(a) + ' – ' + te.nom(b) + ', ' + ev); });
   Object.keys(peor).forEach(k => { if (!(peor[k].d <= TOL)) out.push({ k: 'cuenta|' + k, t: k + ': hasta ' + (100 * peor[k].d).toFixed(1) + ' puntos de diferencia (' + peor[k].x + ').' }); });
   return { malas: out, n: n, peor: Math.max(...Object.values(peor).map(x => x.d)) };
 }
@@ -148,16 +227,17 @@ function comparar(hoy, antes, ahora) {
 function informe(o) {
   const L = ['# Inspector de OVA', '', 'Revisado: ' + new Date(o.ahora).toLocaleString('es-US', { timeZone: 'America/Chicago' }) + ' (Houston). Solo mira; no cambia nada.', '', o.malas.length ? '## ⚠️ ' + o.malas.length + ' por revisar' : '## ✅ Todo cuadra', ''];
   o.malas.forEach(x => L.push('- ' + x.t)); if (o.nov.length) { L.push('', '## 📌 Para medir', ''); o.nov.forEach(x => L.push('- ' + x.t)); }
-  L.push('', '## Qué miró', '', '- ' + PESOS.length + ' pesos que se repiten en varios archivos', '- ' + o.cu.n + ' precios inventados en todas las piezas; la mayor diferencia fue de ' + (100 * o.cu.peor).toFixed(1) + ' puntos (tope 2.5)', '- ' + o.items + ' juegos de la liga y ' + o.picks + ' jugadas del récord', '- ' + o.pa.n + ' jugadas de Hoy contra la liga a la misma hora; la mayor diferencia fue de ' + (100 * o.pa.mx).toFixed(1) + ' puntos (tope 5)', '- Historial fijo: ' + o.hi.n + ' líneas · retiradas calificadas ' + o.hi.g.retirada.n + ' y las que se quedaron ' + o.hi.g.ultima.n + ' (hacen falta ' + MIN_HIST + ' de cada una)', '', '## ¿El % cumple?', '', '| Deporte | Juegos | Dice | Acierta | z |', '|---|---|---|---|---|');
+  if (o.cambios.length) { L.push('', '## 🔧 Cambió desde la última revisión', ''); o.cambios.forEach(x => L.push('- ' + x.t)); }
+  L.push('', '## Qué miró', '', '- ' + PESOS.length + ' pesos que se repiten en varios archivos', '- ' + o.cu.n + ' precios inventados en todas las piezas; la mayor diferencia fue de ' + (100 * o.cu.peor).toFixed(1) + ' puntos (tope 2.5)', '- ' + o.fotos + ' cuentas fijas de los seis modelos, comparadas con la última foto', '- ' + o.id.zonas + ' zonas de juego buscando dónde falla el %' + (o.id.cerca.length ? '; la que más se separa: ' + o.id.cerca[0].k + ' (dice ' + P1(o.id.cerca[0].dice) + ', pasa ' + P1(o.id.cerca[0].pasa) + ', z ' + o.id.cerca[0].z.toFixed(1) + (o.id.lista.some(x => x.k === 'idea|' + o.id.cerca[0].k) ? ')' : ': puede ser suerte)') : ''), '- ' + o.items + ' juegos de la liga y ' + o.picks + ' jugadas del récord', '- ' + o.pa.n + ' jugadas de Hoy contra la liga a la misma hora; la mayor diferencia fue de ' + (100 * o.pa.mx).toFixed(1) + ' puntos (tope 5)', '- Historial fijo: ' + o.hi.n + ' líneas · retiradas calificadas ' + o.hi.g.retirada.n + ' y las que se quedaron ' + o.hi.g.ultima.n + ' (hacen falta ' + MIN_HIST + ' de cada una)', '', '## ¿El % cumple?', '', '| Deporte | Juegos | Dice | Acierta | z |', '|---|---|---|---|---|');
   o.cp.filas.forEach(f => L.push('| ' + [f.nom, f.n, P1(f.dice), P1(f.pasa), f.z.toFixed(1)].join(' | ') + ' |')); L.push('', 'z entre −2 y +2 es lo normal. Avisa con 100 juegos o más y z de 3.');
   return L.join('\n') + '\n';
 }
 function mensaje(d, nov) {
   const L = []; if (d.nuevas.length) L.push('Encontré ' + d.nuevas.length + (d.nuevas.length === 1 ? ' cosa' : ' cosas') + ' por revisar:'); d.nuevas.slice(0, 5).forEach(x => L.push('⚠️ ' + x.t)); if (d.nuevas.length > 5) L.push('… y ' + (d.nuevas.length - 5) + ' más en el informe.');
-  nov.forEach(x => L.push('📌 ' + x.t)); d.listas.slice(0, 3).forEach(x => L.push('✅ Arreglado: ' + x.t)); if (d.nuevas.length || nov.length) L.push('Pásaselo a Claude para que lo revise. No cambié nada.');
+  nov.forEach(x => L.push((x.k === 'foto' ? '🔧 ' : '📌 ') + x.t)); d.listas.slice(0, 3).forEach(x => L.push('✅ Arreglado: ' + x.t)); if (d.nuevas.length || nov.length) L.push('Pásaselo a Claude para que lo revise. No cambié nada.');
   return L.join('\n');
 }
-function correr(dirLiga, dirUno, previo, salida, ahora, dif) {
+function correr(dirLiga, dirUno, previo, salida, ahora, dif, vivo) {
   const prev = previo && previo !== '-' && fs.existsSync(previo) ? JSON.parse(fs.readFileSync(previo, 'utf8')) : {}, antes = prev.abiertas || {};
   const items = lista(JSON.parse(fs.readFileSync(path.join(dirLiga, 'liga-registro.json'), 'utf8')).items), R = JSON.parse(fs.readFileSync(path.join(dirUno, 'uno-registro.json'), 'utf8')), picks = lista(R.picks).concat(lista(R.hem));
   const dh = path.join(dirUno, 'historial'), hist = fs.existsSync(dh) ? fs.readdirSync(dh).filter(f => /\.jsonl$/.test(f)).sort().flatMap(f => fs.readFileSync(path.join(dh, f), 'utf8').split('\n').filter(Boolean).map(x => { try { return JSON.parse(x); } catch (e) { return {}; } })) : [];
@@ -165,16 +245,18 @@ function correr(dirLiga, dirUno, previo, salida, ahora, dif) {
   let cu; try { cu = cuentas(leerRepo); } catch (e) { cu = { n: 0, peor: NaN, malas: [{ k: 'cuenta-rota', t: 'No pude comparar las cuentas de las piezas (' + e.message + '): alguna cambió de forma y hay que actualizar el inspector.' }] }; }
   const pa = pantallas(items, lista(R.picks)), cp = cumple(items, antes), hi = historial(dirUno, hist, prev.sello);
   const cv = copiasViejas(dif, arch, leerRepo); Object.keys(antes).forEach(k => { const m = k.match(/^copia\|(\w+)$/), x = m && antes[k].t.match(/cambió de (-?[\d.]+)/); if (m && x && !cv.some(c => c.k === k)) { const s = arch.filter(f => new RegExp('\\b' + m[1] + '\\s*[:=]\\s*' + x[1].replace(/\./g, '\\.') + '0*\\b(?!\\.)').test(leerRepo(f))); if (s.length) cv.push({ k, t: antes[k].t }); } });
-  const malas = [].concat(pesos(leerRepo), cv, cu.malas, limpieza(items, picks, hist, ahora), pa.malas, cp.malas, hi.malas), d = comparar(malas, antes, ahora), dichas = prev.dichas || {}, nov = hi.nov.filter(x => !dichas[x.k]); nov.forEach(x => { dichas[x.k] = ahora; });
+  const LJ = (() => { try { return JSON.parse(fs.readFileSync(path.join(dirLiga, 'liga.json'), 'utf8')); } catch (e) { return {}; } })(), id = ideas(items, LJ.deportes, JSON.parse(leerRepo('scripts/vigilancia.json')).lista, ahora, +vivo || 0);
+  let ft = null, fr = []; try { ft = foto(leerRepo); fr = compararFoto(ft, prev.foto); } catch (e) { cu.malas.push({ k: 'foto-rota', t: 'No pude sacar la foto de los cálculos (' + e.message + '): alguna pieza cambió de forma.' }); ft = prev.foto || null; }
+  const malas = [].concat(pesos(leerRepo), cv, cu.malas, limpieza(items, picks, hist, ahora), raros(items, lista(R.picks), ahora), pa.malas, cp.malas, hi.malas), d = comparar(malas, antes, ahora), dichas = prev.dichas || {}, todas = hi.nov.concat(id.lista), nov = todas.filter(x => !dichas[x.k]).concat(fr); nov.forEach(x => { if (x.k !== 'foto') dichas[x.k] = ahora; });
   fs.mkdirSync(salida, { recursive: true });
-  fs.writeFileSync(path.join(salida, 'inspector.json'), JSON.stringify({ v: 1, generado: new Date(ahora).toISOString(), abiertas: d.act, dichas, sello: hi.sello, cumple: cp.filas }, null, 1));
-  fs.writeFileSync(path.join(salida, 'INSPECTOR.md'), informe({ ahora, malas, nov: hi.nov, cu, items: items.length, picks: picks.length, pa, hi, cp }));
+  fs.writeFileSync(path.join(salida, 'inspector.json'), JSON.stringify({ v: 1, generado: new Date(ahora).toISOString(), abiertas: d.act, dichas, sello: hi.sello, foto: ft, cumple: cp.filas }, null, 1));
+  fs.writeFileSync(path.join(salida, 'INSPECTOR.md'), informe({ ahora, malas, nov: todas, cambios: fr, id, fotos: Object.keys(ft || {}).length, cu, items: items.length, picks: picks.length, pa, hi, cp }));
   const av = d.nuevas.length || nov.length || d.listas.length ? mensaje(d, nov) : ''; fs.writeFileSync(path.join(salida, 'aviso.txt'), av);
   console.log(malas.length ? malas.map(x => '⚠️ ' + x.t).join('\n') : '✅ Todo cuadra'); console.log(av ? 'aviso:\n' + av : 'sin novedades');
   return { malas, d, nov };
 }
 if (require.main === module) {
   const [, , l, u, p, s] = process.argv; if (!l || !u || !s) { console.log('Uso: node scripts/inspector.js <liga> <uno> <previo.json|-> <salida>'); process.exit(1); }
-  correr(l, u, p, s, Date.now(), process.env.DIF && fs.existsSync(process.env.DIF) ? fs.readFileSync(process.env.DIF, 'utf8') : '');
+  correr(l, u, p, s, Date.now(), process.env.DIF && fs.existsSync(process.env.DIF) ? fs.readFileSync(process.env.DIF, 'utf8') : '', process.env.VIVO);
 }
-module.exports = { pesos, copiasViejas, cuentas, limpieza, pantallas, cumple, historial, comparar, mensaje, correr, leerRepo, PESOS };
+module.exports = { pesos, copiasViejas, cuentas, limpieza, pantallas, cumple, historial, comparar, mensaje, foto, compararFoto, raros, ideas, correr, leerRepo, PESOS };

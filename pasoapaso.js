@@ -33,9 +33,13 @@
 
   /* ---- Poisson ---- */
   function pmf(l, k) { var p = Math.exp(-l); for (var i = 1; i <= k; i++) p *= l / i; return p; }
-  function matriz(lL, lV, max) {
-    max = max || 12; var a = [], b = [], i, j;
-    for (i = 0; i <= max; i++) { a.push(pmf(lL, i)); b.push(pmf(lV, i)); }
+  /* MLB: las carreras varían más que Poisson. La misma curva ancha (binomial negativa) y el mismo DISP 2.3 que usa la app en index.html. Medido el 21-dic-2026
+     en 9,693 juegos (docs/MEDICION-PASO-MLB-2026-12.md): «gana por 2 o más» pasó 41.8%; Poisson decía 37.2% y esta curva 42.8% */
+  var DISP_MLB = 2.3;
+  function pmfC(l, k) { var r = l / (DISP_MLB - 1), q = l / (r + l), p = Math.pow(r / (r + l), r); for (var i = 1; i <= k; i++) p *= (i - 1 + r) / i * q; return p; }
+  function matriz(lL, lV, max, mlb) {
+    max = max || 12; var a = [], b = [], i, j, f = mlb ? pmfC : pmf;
+    for (i = 0; i <= max; i++) { a.push(f(lL, i)); b.push(f(lV, i)); }
     var r = { L: 0, E: 0, V: 0, tot: [], btts: 0, anL: 1 - a[0], anV: 1 - b[0], dif: {} };
     for (i = 0; i <= 2 * max; i++) r.tot.push(0);
     for (i = 0; i <= max; i++) for (j = 0; j <= max; j++) {
@@ -47,6 +51,7 @@
     return r;
   }
   function pMas(r, linea) { var s = 0; for (var k = 0; k < r.tot.length; k++) if (k > linea) s += r.tot[k]; return s; }
+  function pMenos(r, linea) { return 1 - pMas(r, linea % 1 ? linea : linea - 1); }   /* menos de 8 = 7 o menos: el 8 exacto no cuenta */
   /* margen del local ≥ k (k puede ser negativo: «pierde por menos de…») */
   function pDif(r, k) { var s = 0; for (var d in r.dif) if (+d >= k) s += r.dif[d]; return s; }
   /* fútbol: goles esperados que cuadran con el 1X2 del mercado (local y visita) y, si hay, con el Más de 2.5 */
@@ -67,15 +72,15 @@
     return best ? { L: Math.round(best.L * 100) / 100, V: Math.round(best.V * 100) / 100, conTotal: pMas25 != null } : null;
   }
   /* NHL / MLB: goles o carreras con el ganador a 2 lados (el empate se decide a moneda en tiempo extra) y el total */
-  function golesDe2(pL, total, pMasTot) {
-    var best = null, T = total || 6;
-    for (var s = Math.max(0.5, T - 1.6); s <= T + 1.6; s += 0.05) {
-      var lo = 0.05, hi = 0.95, f = 0.5;
-      for (var it = 0; it < 22; it++) { f = (lo + hi) / 2; var r0 = matriz(s * f, s * (1 - f), 16); if (r0.L + r0.E / 2 < pL) lo = f; else hi = f; }
-      var r = matriz(s * f, s * (1 - f), 16), e = pMasTot == null ? Math.abs(s - T) : Math.abs(pMas(r, total) - pMasTot);
+  function golesDe2(pL, total, pMasTot, mlb) {
+    var best = null, T = total || 6, mx = mlb ? 28 : 16;
+    var cuadra = function (s) { var lo = 0.05, hi = 0.95, f = 0.5; for (var it = 0; it < 22; it++) { f = (lo + hi) / 2; var r0 = matriz(s * f, s * (1 - f), mx, mlb); if (r0.L + r0.E / 2 < pL) lo = f; else hi = f; } return f; };
+    if (pMasTot == null) { var f0 = cuadra(T); return { L: Math.round(T * f0 * 100) / 100, V: Math.round(T * (1 - f0) * 100) / 100, conTotal: false }; }
+    for (var s = Math.max(0.5, T - 1.6); s <= T + (mlb ? 2.6 : 1.6); s += mlb ? 0.1 : 0.05) {
+      var f = cuadra(s), r = matriz(s * f, s * (1 - f), mx, mlb), e = Math.abs(pMas(r, total) / (1 - (r.tot[total] || 0)) - pMasTot);   /* con línea entera el empate devuelve: el % de la casa es sin él */
       if (!best || e < best.e) best = { e: e, s: s, f: f };
     }
-    return best ? { L: Math.round(best.s * best.f * 100) / 100, V: Math.round(best.s * (1 - best.f) * 100) / 100, conTotal: pMasTot != null } : null;
+    return best ? { L: Math.round(best.s * best.f * 100) / 100, V: Math.round(best.s * (1 - best.f) * 100) / 100, conTotal: true } : null;
   }
   /* NBA / NFL: puntos con el hándicap del local (negativo = favorito) y el total */
   function puntosDe(sp, tot) { if (sp == null || tot == null) return null; return { L: (tot - sp) / 2, V: (tot + sp) / 2 }; }
@@ -141,7 +146,7 @@
     } else if (r) {
       var q = dep === 'mlb' ? 'carreras' : 'goles', fav2 = pL >= 0.5 ? nL : nV, favL = pL >= 0.5;
       o.push([fav2 + ' gana por 2 o más', favL ? pDif(r, 2) : 1 - pDif(r, -1)], [(favL ? nV : nL) + ' gana o pierde por 1', favL ? 1 - pDif(r, 2) : pDif(r, -1)]);
-      if (tot != null) o.push(['Más de ' + tot + ' ' + q, pMas(r, tot)], ['Menos de ' + tot + ' ' + q, 1 - pMas(r, tot)], ['Más de ' + (tot - 1) + ' ' + q, pMas(r, tot - 1)], ['Menos de ' + (tot + 1) + ' ' + q, 1 - pMas(r, tot + 1)]);
+      if (tot != null) o.push(['Más de ' + tot + ' ' + q, pMas(r, tot)], ['Menos de ' + tot + ' ' + q, pMenos(r, tot)], ['Más de ' + (tot - 1) + ' ' + q, pMas(r, tot - 1)], ['Menos de ' + (tot + 1) + ' ' + q, pMenos(r, tot + 1)]);
     }
     return o;
   }
@@ -251,7 +256,7 @@
       /* ---------- 2) lo que espera la casa ---------- */
       var r = null, ex = null, pt = null;
       if (dep === 'fut' && Array.isArray(P)) { ex = golesDe1x2(P[0], P[2], c.pMas25); if (ex) r = matriz(ex.L, ex.V, 10); }
-      else if ((dep === 'nhl' || dep === 'mlb') && P != null) { ex = golesDe2(P, c.tot, c.pMasTot); if (ex) r = matriz(ex.L, ex.V, 16); }
+      else if ((dep === 'nhl' || dep === 'mlb') && P != null) { ex = golesDe2(P, c.tot, c.pMasTot, dep === 'mlb'); if (ex) r = matriz(ex.L, ex.V, dep === 'mlb' ? 28 : 16, dep === 'mlb'); }
       if (dep !== 'tenis') {
         o += '<h3>2) Lo que espera ' + (c.sinMercado && dep !== 'nba' && dep !== 'nfl' ? 'el modelo' : 'la casa') + '</h3>';
         if (dep === 'nba' || dep === 'nfl') {
@@ -271,7 +276,7 @@
             (c.modL != null && c.modV != null && !c.sinMercado ? '<div class="psMod"><b>¿Y los del modelo de OVA?</b> El modelo espera ' + nL + ' ' + (+c.modL).toFixed(2) + ' · ' + nV + ' ' + (+c.modV).toFixed(2) + ' ' + q + '. ' +
               'No son los mismos: los de arriba salen de la <b>cuota</b> (lo que cree la casa) y los del modelo salen de lo que cada equipo <b>ha metido y recibido</b>. ' +
               (Math.abs(c.modL - ex.L) + Math.abs(c.modV - ex.V) >= 0.35 ? 'Aquí se separan bastante: cuando pasa, la casa suele tener razón (sabe de bajas y alineaciones; el modelo no).' : 'Aquí casi coinciden.') + '</div>' : '') +
-            plegado('¿De dónde sale?', 'Se buscan los ' + q + ' de cada equipo que dan exactamente el % del ganador' + (ex.conTotal ? ' y el del Más/Menos' : (dep === 'fut' ? ' (sin precio del total se toma la media de las grandes ligas, 2.65 goles)' : (dep === 'mlb' && !c.totCasa ? ' con el total de OVA (todavía no hay total de la casa para este juego)' : ' con el total de la casa'))) + ', con la fórmula de Poisson (la que usan casi todos los modelos de ' + (dep === 'fut' ? 'fútbol' : (dep === 'mlb' ? 'conteo; en béisbol las carreras varían más que eso, así que las opciones de «por 2 o más» son aproximadas' : 'hockey')) + '). De ahí salen las opciones del punto 4.');
+            plegado('¿De dónde sale?', 'Se buscan los ' + q + ' de cada equipo que dan exactamente el % del ganador' + (ex.conTotal ? ' y el del Más/Menos' : (dep === 'fut' ? ' (sin precio del total se toma la media de las grandes ligas, 2.65 goles)' : (dep === 'mlb' && !c.totCasa ? ' con el total de OVA (todavía no hay total de la casa para este juego)' : ' con el total de la casa'))) + (dep === 'mlb' ? ', con la misma curva de carreras de la app (más ancha que Poisson: en béisbol hay más palizas y más ceros)' : ', con la fórmula de Poisson (la que usan casi todos los modelos de ' + (dep === 'fut' ? 'fútbol' : 'hockey') + ')') + '. De ahí salen las opciones del punto 4.');
           corto.push((c.sinMercado ? 'El modelo espera ~' : 'La casa espera ~') + ex.L.toFixed(1) + ' a ' + ex.V.toFixed(1) + ' ' + q + (dep === 'fut' ? ': algo como ' + mc.slice(0, 2).map(function (m) { return m[0]; }).join(' o ') : '') + '.');
         } else o += '<div class="nota">Sin precio suficiente para despejarlo.</div>';
       }

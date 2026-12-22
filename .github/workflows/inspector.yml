@@ -5,6 +5,10 @@ name: Inspector
 # arreglado. El informe queda en la rama «inspector» (INSPECTOR.md). Si el aviso no sale, no guarda: asi lo vuelve a intentar.
 on:
   workflow_dispatch:
+    inputs:
+      probar:
+        description: "si = manda un aviso de prueba al telefono"
+        default: "no"
   schedule:
     - cron: "37 14 * * *"
   push:
@@ -39,6 +43,8 @@ jobs:
           mkdir -p /tmp/liga /tmp/uno /tmp/res
           for r in liga uno; do git fetch -q --depth=1 origin $r && git archive FETCH_HEAD | tar x -C /tmp/$r; done
           if git ls-remote --exit-code --heads origin inspector >/dev/null; then git fetch -q --depth=1 origin inspector && git show FETCH_HEAD:inspector.json > /tmp/previo.json; else echo "primera corrida"; fi
+          # partidos de futbol grabados en vivo (solo los nombres, sin bajar los archivos)
+          git fetch -q --depth=1 --filter=blob:none origin vivo && git ls-tree -r --name-only FETCH_HEAD | grep -cE '^20[0-9-]+/.*json' > /tmp/vivo.txt || echo 0 > /tmp/vivo.txt
       - name: Que cambio en esta subida
         env:
           ANTES: ${{ github.event.before }}
@@ -48,7 +54,7 @@ jobs:
       - name: Revisar
         env:
           DIF: /tmp/dif.txt
-        run: node scripts/inspector.js /tmp/liga /tmp/uno /tmp/previo.json /tmp/res && cat /tmp/res/INSPECTOR.md >> "$GITHUB_STEP_SUMMARY"
+        run: VIVO=$(cat /tmp/vivo.txt) node scripts/inspector.js /tmp/liga /tmp/uno /tmp/previo.json /tmp/res && cat /tmp/res/INSPECTOR.md >> "$GITHUB_STEP_SUMMARY"
       - name: Avisar si hay algo nuevo
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -56,6 +62,15 @@ jobs:
           if [ -s /tmp/res/aviso.txt ] && [ -n "$NTFY_TOPIC" ]; then
             curl -sf -H "Title: Inspector de OVA" -H "Tags: mag" --data-binary @/tmp/res/aviso.txt "https://ntfy.sh/$NTFY_TOPIC" >/dev/null && echo "aviso enviado"
           else echo "sin novedades: no avisa"; fi
+      - name: Aviso de prueba
+        if: github.event.inputs.probar == 'si'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          [ -n "$NTFY_TOPIC" ] || { echo "falta el tema"; exit 1; }
+          printf 'Esto es una prueba. Si lo ves, el Inspector te puede avisar.\nCuando encuentre algo de verdad te llega por aqui: mandame captura.' > /tmp/prueba.txt
+          curl -sf -H "Title: Inspector de OVA (prueba)" -H "Tags: mag" --data-binary @/tmp/prueba.txt "https://ntfy.sh/$NTFY_TOPIC" >/dev/null && echo "prueba enviada"
+          sleep 3; N=$(curl -sf "https://ntfy.sh/$NTFY_TOPIC/json?poll=1&since=1m" | grep -c "Inspector de OVA (prueba)" || true); echo "el canal la tiene: $N"; [ "$N" -ge 1 ]
       - name: Guardar el informe
         run: |
           rm -f /tmp/res/aviso.txt && cd /tmp/res && git init -q -b inspector && git config user.name "inspector-ova" && git config user.email "inspector-ova@users.noreply.github.com"
