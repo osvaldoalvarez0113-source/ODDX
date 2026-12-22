@@ -1,0 +1,33 @@
+2022 juegos 2430
+500
+1000
+1500
+2000
+fallaron 0 otros eventos {"field_out":73564,"force_out":3828,"grounded_into_double_play":3381,"fielders_choice_out":282,"field_error":1138,"fielders_choice":383,"double_play":397,"triple_play":6}
+savant 2022-04-07 462
+savant 2022-04-14 463
+savant 2022-04-21 466
+savant 2022-04-28 452
+savant 2022-05-05 443
+savant 2022-05-12 448
+savant 2022-05-19 432
+savant 2022-05-26 454
+savant 2022-06-02 441
+savant 2022-06-09 448
+savant 2022-06-16 434
+savant 2022-06-23 413
+savant 2022-06-30 446
+savant 2022-07-07 436
+savant 2022-07-14 354
+savant 2022-07-21 419
+savant 2022-07-28 429
+savant 2022-08-04 420
+savant 2022-08-11 419
+savant 2022-08-18 428
+savant 2022-08-25 421
+savant 2022-09-01 454
+savant 2022-09-08 446
+savant 2022-09-15 444
+savant 2022-09-22 428
+savant 2022-09-29 462
+columnas pitches,player_id,player_name,total_pitches,pitch_percent,ba,iso,babip,slg,woba,xwoba,xba,hits,abs,launch_speed,launch_angle,spin_rate,velocity,effective_speed,whiffs,swings,takes,eff_min_vel,release_extension,pos3_int_start_distance,pos4_int_start_distance,pos5_int_start_distance,pos6_int_start_distance,pos7_int_start_distance,pos8_int_start_distance,pos9_int_start_distance,pitcher_run_exp,run_exp,bat_speed,swing_length,miss_distance,pa,bip,singles,doubles,triples,hrs,so,k_percent,bb,bb_percent,api_break_z_with_gravity,api_break_z_induced,api_break_x_arm,api_break_x_batter_in,hyper_speed,bbdist,hardhit_percent,barrels_per_bbe_percent,barrels_per_pa_percent,release_pos_z,release_pos_x,plate_x,plate_z,obp
