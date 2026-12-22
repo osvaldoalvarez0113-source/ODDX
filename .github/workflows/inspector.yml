@@ -1,0 +1,62 @@
+name: Inspector
+
+# Revisa el modelo desde adentro (scripts/inspector.js): pesos repetidos, la misma jugada con el mismo %, datos limpios, si el % cumple y el
+# historial fijo. Corre con cada cambio de codigo y una vez al dia (8:37 a. m. de Houston en invierno). Solo lee; avisa por ntfy lo NUEVO y lo
+# arreglado. El informe queda en la rama «inspector» (INSPECTOR.md). Si el aviso no sale, no guarda: asi lo vuelve a intentar.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 14 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "*.js"
+      - "*.html"
+      - "README.md"
+      - "scripts/**"
+      - ".github/workflows/inspector.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inspector
+  cancel-in-progress: false
+
+jobs:
+  inspector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Traer los datos
+        run: |
+          mkdir -p /tmp/liga /tmp/uno /tmp/res
+          for r in liga uno; do git fetch -q --depth=1 origin $r && git archive FETCH_HEAD | tar x -C /tmp/$r; done
+          if git ls-remote --exit-code --heads origin inspector >/dev/null; then git fetch -q --depth=1 origin inspector && git show FETCH_HEAD:inspector.json > /tmp/previo.json; else echo "primera corrida"; fi
+      - name: Que cambio en esta subida
+        env:
+          ANTES: ${{ github.event.before }}
+        run: |
+          touch /tmp/dif.txt
+          if [ -n "$ANTES" ]; then (git diff "$ANTES" HEAD -- '*.js' '*.html' ':!pruebas.js' || git diff HEAD~1 HEAD -- '*.js' '*.html' ':!pruebas.js') > /tmp/dif.txt; fi
+      - name: Revisar
+        env:
+          DIF: /tmp/dif.txt
+        run: node scripts/inspector.js /tmp/liga /tmp/uno /tmp/previo.json /tmp/res && cat /tmp/res/INSPECTOR.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Avisar si hay algo nuevo
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -s /tmp/res/aviso.txt ] && [ -n "$NTFY_TOPIC" ]; then
+            curl -sf -H "Title: Inspector de OVA" -H "Tags: mag" --data-binary @/tmp/res/aviso.txt "https://ntfy.sh/$NTFY_TOPIC" >/dev/null && echo "aviso enviado"
+          else echo "sin novedades: no avisa"; fi
+      - name: Guardar el informe
+        run: |
+          rm -f /tmp/res/aviso.txt && cd /tmp/res && git init -q -b inspector && git config user.name "inspector-ova" && git config user.email "inspector-ova@users.noreply.github.com"
+          git add -A && git commit -q -m "inspector $(date -u +%FT%TZ)" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" inspector
