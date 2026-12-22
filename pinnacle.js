@@ -103,15 +103,15 @@
       if(!d||!c||typeof eraUsado!=='function'||typeof MULT==='undefined') return null;
       var fa=esFalso(d.sea,d.l5a,d.oa), fh=esFalso(d.seh,d.l5h,d.oh);
       if(!fa&&!fh) return null;
-      var delta=(c.pH-50)/MULT, quien=[], w, u, ef;
+      var delta=(c.pH-50)/MULT, quien=[], w, u, ef, pE=typeof PESO_ERA==='number'?PESO_ERA:0.20;   /* el mismo peso del ERA que la formula (hasta el 21-dic-2026 quedaba el 0.65 de la vieja) */
       if(fa){
         u=eraUsado(d.sea,d.l5a);
-        if(u!=null&&d.ba&&d.ba.era!=null){ w=Math.max(0.15,Math.min(1,fa.ipx/6)); ef=w*u+(1-w)*d.ba.era; delta+=0.65*(ef-u); }
+        if(u!=null&&d.ba&&d.ba.era!=null){ w=Math.max(0.15,Math.min(1,fa.ipx/6)); ef=w*u+(1-w)*d.ba.era; delta+=pE*(ef-u); }
         quien.push({nombre:(d.pa&&d.pa.fullName)||'el abridor visitante',eq:c.nomA,gs:fa.gs,ipx:fa.ipx});
       }
       if(fh){
         u=eraUsado(d.seh,d.l5h);
-        if(u!=null&&d.bh&&d.bh.era!=null){ w=Math.max(0.15,Math.min(1,fh.ipx/6)); ef=w*u+(1-w)*d.bh.era; delta+=0.65*(u-ef); }
+        if(u!=null&&d.bh&&d.bh.era!=null){ w=Math.max(0.15,Math.min(1,fh.ipx/6)); ef=w*u+(1-w)*d.bh.era; delta+=pE*(u-ef); }
         quien.push({nombre:(d.ph&&d.ph.fullName)||'el abridor local',eq:c.nomH,gs:fh.gs,ipx:fh.ipx});
       }
       var nuevo=Math.max(22,Math.min(78,50+delta*MULT));

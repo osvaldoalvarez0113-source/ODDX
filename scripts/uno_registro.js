@@ -1,18 +1,21 @@
 'use strict';
 /* EL RÉCORD DE OVA UNO (pedido por Osvaldo el 17-dic-2026: «que OVA Uno guarde sus picks él solo, por deporte, y ver cuántos acierta»).
    Lo corre la liga cada 30 minutos (liga.yml). Usa la misma regla que la app (calculadora.js → mejorDeTodas y decide), con los mismos precios de Kalshi.
-   1. Juegos que empiezan en los próximos 75 minutos: guarda la jugada que la app da en ese momento. Cada corrida la vuelve a escribir hasta que el juego empieza;
+   1. Juegos que empiezan en las próximas 6 horas: guarda la jugada que la app da en ese momento. Cada corrida la vuelve a escribir hasta que el juego empieza;
       así queda la última antes de empezar (con la alineación y las bajas ya fuera). Si ya no se sostiene, se borra. Una vez empezado, no se toca.
+      (20-dic-2026: antes eran 75 minutos y, si GitHub se saltaba una corrida de la liga, ese juego no quedaba en el récord. Con 6 horas ya está guardado
+      desde temprano; si falla la última vuelta, queda la de la vuelta anterior.)
    2. Califica los que ya terminaron con el marcador de ESPN (uno.js → nota: a 90 minutos en fútbol; total igual a la línea entera = no cuenta).
    3. Resume por deporte, por tipo de jugada, por tramo de %, y «la mejor de cada día» (C.escoger en modo aciertos: la más probable de 70¢ o menos de ese día, solo días ya terminados).
    4. La hembra del día (19-dic-2026): guarda aparte, en «hem», cada no favorito de 40 a 50% que Kalshi vende a su % o menos (C.esHembra) en los juegos por empezar,
       para ver con juegos de verdad si gana lo que dice. No cuenta en «todo»: no es una jugada de la regla.
+   5. Aparte, el historial fijo (historial_fijo.js, 21-dic-2026): anota sin borrar nunca cada jugada que sale, cambia o se retira. Si falla, el récord sigue igual.
    Uso: node scripts/uno_registro.js carpeta   (escribe uno-registro.json, todo, y uno.json, lo que lee la app, en la rama «uno») */
 const fs = require('fs'), path = require('path'), f0 = global.fetch;
 /* en el teléfono valores-nba.json se pide al mismo sitio; aquí se lee del repo */
 global.fetch = (u, o) => /^valores-nba\.json/.test(String(u)) ? Promise.resolve(new Response(fs.readFileSync(path.join(__dirname, '../valores-nba.json')))) : f0(u, o);
-const C = require('../calculadora.js'), T = require('../tiempo.js'), U = require('../uno.js');
-const DIR = process.argv[2] || '.', REG = path.join(DIR, 'uno-registro.json'), VENTANA = 75 * 6e4, DIA = ts => new Date(ts - 6 * 36e5).toISOString().slice(0, 10);   /* día de Houston */
+const C = require('../calculadora.js'), T = require('../tiempo.js'), U = require('../uno.js'), HF = require('./historial_fijo.js');
+const DIR = process.argv[2] || '.', REG = path.join(DIR, 'uno-registro.json'), VENTANA = 6 * 36e5, DIA = ts => new Date(ts - 6 * 36e5).toISOString().slice(0, 10);   /* día de Houston */
 const leer = () => { let R; try { R = JSON.parse(fs.readFileSync(REG, 'utf8')); } catch (e) { R = { desde: Date.now(), picks: {} }; } if (!R.hem) R.hem = {}; return R; };
 
 /* la jugada como se guarda: lo mínimo para calificar y enseñar */
@@ -37,7 +40,25 @@ function resumen(R, ahora) {
   Object.keys(dias).sort().forEach(d => { const x = dias[d]; if (x.some(p => p.res == null) || d >= DIA(ahora)) return; const e = C.escoger(x.filter(p => p.res !== 'x').map(p => ({ g: { key: p.key }, j: p })), true); if (e) mejor.push(e.mejor.j); });
   const fin = l.filter(p => p.res === 0 || p.res === 1).sort((a, b) => b.ts - a.ts);
   return { hecho: ahora, desde: R.desde, todo: suma(l), dep, tipo, tramo, mejor: suma(mejor), verde: suma(l.filter(p => p.dice === 'si')), hembra: Object.assign(suma(hem), { abiertos: hem.filter(p => p.res == null).length }), abiertos: l.filter(p => p.res == null).length,
+    ayer: ayerDe(l, ahora), siete: sieteDe(l, ahora), semdep: semDep(l, ahora), semana: suma(l.filter(p => p.ts > ahora - 7 * 864e5 && p.ts <= ahora)),
     ult: fin.slice(0, 15).map(p => ({ t: p.t, par: p.par, dep: p.dep, ts: p.ts, p: p.p, c: p.c, res: p.res, fin: p.fin })), prox: l.filter(p => p.res == null).sort((a, b) => a.ts - b.ts).slice(0, 10).map(p => ({ t: p.t, par: p.par, dep: p.dep, ts: p.ts, p: p.p, c: p.c, dice: p.dice })) };
+}
+/* los últimos 7 días de Houston (de más viejo a hoy) y cada deporte en esos 7 días, para la portada (21-dic-2026) */
+function sieteDe(l, ahora) {
+  const out = [];
+  for (let i = 6; i >= 0; i--) { const d = DIA(ahora - i * 864e5), x = l.filter(p => DIA(p.ts) === d && p.res !== 'x'); out.push(Object.assign(suma(x), { dia: d, abiertos: x.filter(p => p.res == null).length })); }
+  return out;
+}
+function semDep(l, ahora) {
+  const des = DIA(ahora - 6 * 864e5), o = {};
+  ['fut', 'nba', 'nhl', 'nfl', 'mlb'].forEach(d => { const s = suma(l.filter(p => p.dep === d && DIA(p.ts) >= des && p.ts <= ahora)); if (s.n) o[d] = { n: s.n, si: s.si, esp: s.esp }; });
+  return o;
+}
+/* el día de ayer (Houston) para la portada: cuántas acertó y una bolita por jugada, en orden de hora (1 sí, 0 no, null todavía sin calificar) */
+function ayerDe(l, ahora) {
+  const d = DIA(ahora - 864e5), x = l.filter(p => DIA(p.ts) === d && p.res !== 'x').sort((a, b) => a.ts - b.ts);
+  return Object.assign(suma(x), { dia: d, r: x.map(p => p.res === 0 || p.res === 1 ? p.res : null),
+    l: x.map(p => ({ t: p.t, par: p.par, dep: p.dep, ts: p.ts, p: p.p, c: p.c, res: p.res === 0 || p.res === 1 ? p.res : null, fin: p.fin || null })) });   /* la lista, para abrirla en la portada */
 }
 async function calificar(R, ahora) {
   const ab = Object.values(R.picks).concat(Object.values(R.hem || {})).filter(p => p.res == null && ahora - p.ts > 90 * 6e4), q = {}; let n = 0;
@@ -58,7 +79,9 @@ async function correr(ahora) {
   Object.values(hn).forEach(f => { const v = R.hem[f.key]; if (!v || v.ts > ahora) R.hem[f.key] = f; });
   const cal = await calificar(R, ahora), res = resumen(R, ahora);
   fs.writeFileSync(REG, JSON.stringify(R)); fs.writeFileSync(path.join(DIR, 'uno.json'), JSON.stringify(res));
-  console.log('OVA Uno récord: miré ' + x.juegos + ' juegos que empiezan en 75 min · guardé ' + puso + ' · quité ' + quito + ' · califiqué ' + cal + ' · total ' + res.todo.si + ' de ' + res.todo.n + ' (esperaba ' + res.todo.esp + ') · abiertos ' + res.abiertos);
+  console.log('OVA Uno récord: miré ' + x.juegos + ' juegos que empiezan en 6 horas · guardé ' + puso + ' · quité ' + quito + ' · califiqué ' + cal + ' · total ' + res.todo.si + ' de ' + res.todo.n + ' (esperaba ' + res.todo.esp + ') · abiertos ' + res.abiertos);
+  try { const h = await HF.vuelta(DIR, { p: nuevos, h: hn }, x.ve, calificar, Date.now()); console.log('Historial fijo: ' + h.nuevas + ' líneas nuevas · ' + h.resultados + ' resultados · motor ' + h.ver); }
+  catch (e) { console.log('::warning::Historial fijo: falló ' + e.message); }
 }
 if (require.main === module) correr(Date.now()).catch(e => { console.log('OVA Uno récord: falló', e.message); process.exit(1); });
-module.exports = { fila, suma, resumen, calificar, DIA, tipoDe, tramoDe, TRAMOS };
+module.exports = { fila, suma, resumen, ayerDe, sieteDe, semDep, VENTANA, calificar, DIA, tipoDe, tramoDe, TRAMOS };

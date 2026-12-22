@@ -651,13 +651,36 @@ function clubeloWeb(html) {
 function taElo(html) {
   const filas = String(html || '').split(/<tr[\s>]/i).slice(1).map(tr => tr.split(/<t[dh][^>]*>/i).slice(1).map(c => c.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim()));
   const i0 = filas.findIndex(f => f.indexOf('Player') >= 0 && f.indexOf('hElo') >= 0); if (i0 < 0) return {};
-  const H = filas[i0], ix = n => H.indexOf(n), iP = ix('Player'), iE = ix('Elo'), iH = ix('hElo'), iC = ix('cElo'), iG = ix('gElo'), m = {};
+  /* 20-dic-2026 Tennis Abstract cambió la página (ahora cgi-bin/elo-ratings.cgi) y el título trae «Elo ▼»: se limpian los títulos a solo letras */
+  const H = filas[i0].map(c => c.replace(/[^A-Za-z]/g, '')), ix = n => H.indexOf(n), iP = ix('Player'), iE = ix('Elo'), iH = ix('hElo'), iC = ix('cElo'), iG = ix('gElo'), m = {};
   filas.slice(i0 + 1).forEach(f => {
     const nom = f[iP]; if (!nom) return;
     const e = { E: parseFloat(f[iE]), H: parseFloat(f[iH]), C: parseFloat(f[iC]), G: parseFloat(f[iG]) };
     if (isFinite(e.E)) m[tokens(nom).join(' ')] = e;
   });
   return m;
+}
+/* 21-dic-2026: Tennis Abstract movió la tabla (cgi-bin/elo-ratings.cgi, 100 por página, 16 páginas). Sus ratings cambian una vez por semana:
+   se bajan las 6 primeras páginas de cada circuito UNA vez al día y se guardan en ta-elo.json (rama liga), para no pedirle 12 páginas cada media hora. */
+async function taCache(dir, getTexto, ahora, pausa) {
+  ahora = ahora || Date.now(); pausa = pausa == null ? 2500 : pausa;
+  const f = path.join(dir, 'ta-elo.json'); let c = null; try { c = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { }
+  c = c || {}; const n = x => x ? Object.keys(x).length : 0;
+  /* cada circuito con su hora: completo (300+) vale 20 h, a medias 3 h. Por corrida se refresca A LO MÁS UN circuito (el sitio deja de contestar con muchos pedidos seguidos) */
+  const vence = t => (c['t' + t] || 0) + (n(c[t]) >= 300 ? 20 : 3) * 36e5;
+  const toca = ['a', 'w'].filter(t => vence(t) < ahora).sort((x, y) => vence(x) - vence(y))[0];
+  if (toca) {
+    const dormir = ms => new Promise(r => setTimeout(r, ms)), m = {};
+    for (let pg = 1; pg <= 6; pg++) {
+      if (pg > 1) await dormir(pausa);
+      const tx = await getTexto('https://tennisabstract.com/cgi-bin/elo-ratings.cgi?t=' + (toca === 'a' ? 'atp' : 'wta') + '&v=elo' + (pg > 1 ? '&d=desc&page=' + pg : ''));
+      const x = tx ? taElo(tx) : {}; if (!n(x)) break; Object.assign(m, x);
+    }
+    if (n(m) >= n(c[toca]) || n(m) >= 300) c[toca] = m;
+    c['t' + toca] = ahora;
+    try { fs.writeFileSync(f, JSON.stringify(c)); } catch (e) { }
+  }
+  return { a: n(c.a) ? c.a : null, w: n(c.w) ? c.w : null };
 }
 function taBuscar(m, nombre) {
   if (!m) return null;
@@ -1026,7 +1049,7 @@ function proximos(reg, tabla, ahora) {
   });
 }
 
-module.exports = { contraBase, titularEn, sellarTitular, mismosJuegos, marcador90, corregir90, DEPS, REGLAS, NOMBRES, arr, pickDe, zonaDe, mismo, consenso, partidosDe, resultadoDe, competidores, registrar, calificar,
+module.exports = { taCache, contraBase, titularEn, sellarTitular, mismosJuegos, marcador90, corregir90, DEPS, REGLAS, NOMBRES, arr, pickDe, zonaDe, mismo, consenso, partidosDe, resultadoDe, competidores, registrar, calificar,
   pendientes, resumen, duelos, ascensos, mapa, proximos, prediccionPolymarket, modelosUS, modeloTenis, ymdUTC,
   ARCHIVO, mesesDesde, finalesDe, ajustarMezcla, mezclar, MEZCLA_MIN, rasgosViaje, mco, calendarioFut, descansoDe, medirDescanso, epaDeCSV, modeloEPA, pasa, ponerFabrica: f => { FAB = f; }, ponerLesiones: l => { LES_NBA = l; }, ajusteBajas, mercadosExtra, lineasModelo, resultadoMercado, resumenMercados, modeloNBA, motorFutbol, modeloFutbol, nfeloMapa, clubeloLista, clubeloWeb, clubeloPara, taElo, taBuscar, probTA, mismoClub };
 if (require.main !== module) return;
@@ -1154,12 +1177,10 @@ async function predictorESPN(core, ext) {
     }
     return null;
   }
-  const [txNf, txCe, txTa, txTw] = await Promise.all([
+  const [txNf, txCe] = await Promise.all([
     getTexto('https://raw.githubusercontent.com/greerreNFL/nfelo/main/output_data/prediction_tracker.csv'),
-    getTexto('https://clubelo.com/Fixtures'),   // la API se cayó el 21-nov-2026; la página web sigue con el 1X2 de hoy y mañana
-    getTexto('https://tennisabstract.com/reports/atp_elo_ratings.html'),
-    getTexto('https://tennisabstract.com/reports/wta_elo_ratings.html')]);
-  const ext = { nfelo: txNf ? nfeloMapa(txNf) : null, clubelo: txCe ? clubeloWeb(txCe) : null, ta: { a: txTa ? taElo(txTa) : null, w: txTw ? taElo(txTw) : null } };
+    getTexto('https://clubelo.com/Fixtures')]);   // la API se cayó el 21-nov-2026; la página web sigue con el 1X2 de hoy y mañana
+  const ext = { nfelo: txNf ? nfeloMapa(txNf) : null, clubelo: txCe ? clubeloWeb(txCe) : null, ta: await taCache(dir, getTexto) };
   let supT = null; try { const T = require('../modelo-tenis.js'); supT = p => T.superficie(p.evNombre, p.ts); } catch (e) { }
   log.push('afuera: nfelo ' + (ext.nfelo ? Object.keys(ext.nfelo).length + ' juegos' : 'NO') + ' · ClubElo ' + (ext.clubelo ? ext.clubelo.length + ' partidos' : 'NO') +
     (txCe && !(ext.clubelo || []).length ? ' (ClubElo trajo ' + txCe.length + ' letras, ' + (txCe.match(/data-live-status-game-id/g) || []).length + ' juegos, ' + (txCe.match(/min641/g) || []).length + ' nombres, ' + (txCe.match(/min1081/g) || []).length + ' %; muestra: ' + (txCe.slice(Math.max(0, txCe.indexOf('data-live-status-game-id') - 20)).slice(0, 1400)).replace(/\s+/g, ' ') + ')' : '') +

@@ -9,6 +9,7 @@
 var doc=root.document, html=doc&&doc.documentElement;
 var KEY='ova_interior';
 var UIS=[
+ {id:'color',n:'Noche color',d:'Noche, con el partido por dentro como la portada: tarjetas, barras y el color de cada deporte',sw:'linear-gradient(90deg,#0A0908 0 16%,#FF8A3D 16% 30%,#0A0908 30% 36%,#7FB7FF 36% 58%,#0A0908 58% 64%,#3DD68C 64% 84%,#0A0908 84%)'},
  {id:'noche',n:'Noche',d:'Negro liso como la pantalla Hoy: letra Archivo, líneas finas, dorado y azul. Sin brillos ni colores de fondo',sw:'linear-gradient(135deg,#0A0908 0 62%,#F0CE6B 62% 70%,#6B6250 70% 78%,#7FB7FF 78%)'},
  {id:'clasico',n:'Oro negro',d:'Negro con dorado, sobrio y elegante',sw:'linear-gradient(135deg,#0A0908,#3b2d10 60%,#C9A24A)'},
  {id:'cristal',n:'Cristal',d:'Vidrio sobre aurora que se mueve',sw:'radial-gradient(circle at 22% 28%,#35d6c4aa,transparent 50%),radial-gradient(circle at 80% 30%,#ff5fa8aa,transparent 48%),radial-gradient(circle at 70% 80%,#ffb347aa,transparent 50%),linear-gradient(165deg,#1b1147,#3a1a5e 48%,#5e2742)'},
@@ -34,8 +35,9 @@ var BY={};UIS.forEach(function(u){BY[u.id]=u;});
 /* 8-nov-2026: Osvaldo eligió quedarse con cuatro: Oro negro (Clásico con el tema Oro negro), Cristal, Paneles y Bento.
    Los demás ya no se ofrecen; quien tenía uno guardado pasa a Paneles. Oro negro y Cristal ponen su tema de color solos. */
 /* 20-dic-2026: Osvaldo pidió adentro el mismo look oscuro de la pantalla Hoy (uno.html) → diseño «Noche», el primero de la lista y el suyo por defecto una vez (ova_ui_noche1). */
-var VIS=['noche','clasico','cristal','paneles','bento'];
-var TEMA={noche:'oro',clasico:'oro',cristal:'cristal'};
+/* 21-dic-2026: «Noche color» = Noche + html[data-col]; lo de color vive en partido.js (Decidir, Jugadas y Números). Es el suyo una vez (ova_ui_color1) si tenía Noche. */
+var VIS=['color','noche','clasico','cristal','paneles','bento'];
+var TEMA={color:'oro',noche:'oro',clasico:'oro',cristal:'cristal'};
 
 var CSS=`
 .uiSec .uiSeg{display:none}
@@ -71,6 +73,24 @@ html[data-ui="noche"] .diaBtn.on{background:#F0CE6B!important;border-color:#F0CE
 html[data-ui="noche"] .btnAncho:not(.sec){background:#F0CE6B!important;color:#14110A!important}
 html[data-ui="noche"] .bar .h,html[data-ui="noche"] .bar .lead{background:#F0CE6B!important;box-shadow:none!important}
 html[data-ui="noche"] .rv,html[data-ui="noche"] .fcard,html[data-ui="noche"] .v4Caja,html[data-ui="noche"] details.comoLee,html[data-ui="noche"] .rz{box-shadow:none!important}
+html:not([data-ui="noche"]) .game .eq>.ab,html:not([data-ui="noche"]) .game .eq>.rc{display:none}
+html[data-ui="noche"] .game>.head:has(.eq>.ab){display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:10px 8px;padding:16px 16px 14px!important;position:relative}
+html[data-ui="noche"] .game>.head:has(.eq>.ab)>*{grid-column:1/-1;justify-self:center}
+html[data-ui="noche"] .game>.head:has(.eq>.ab) .crestpair{display:contents!important}
+html[data-ui="noche"] .game>.head:has(.eq>.ab) .crestpair>.eq{grid-row:1;display:flex!important;flex-direction:column;gap:3px;min-width:0;background:none!important;border:0!important;padding:0!important}
+html[data-ui="noche"] .game>.head:has(.eq>.ab) .crestpair>.eq:first-child{grid-column:1;justify-self:start;align-items:flex-start;text-align:left}
+html[data-ui="noche"] .game>.head:has(.eq>.ab) .crestpair>.eq:last-child{grid-column:3;justify-self:end;align-items:flex-end;text-align:right}
+html[data-ui="noche"] .game>.head:has(.eq>.ab) .eq>img{order:0;width:52px!important;height:52px!important;object-fit:contain;margin:0 0 6px!important;border-radius:0!important;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.35))!important;background:none!important;padding:0!important;border:0!important;box-shadow:none!important}
+html[data-ui="noche"] .game>.head:has(.eq>.ab) .eq>span:not(.tag){display:none!important}
+html[data-ui="noche"] .game>.head .eq>.ab{order:1;display:block;font:700 17px/1.1 Archivo,"Helvetica Neue",sans-serif;letter-spacing:.02em!important;color:var(--txt)}
+html[data-ui="noche"] .game>.head .eq>.rc{order:2;display:block;letter-spacing:0!important;font:400 13px/1.2 Archivo,"Helvetica Neue",sans-serif;color:var(--mut);font-variant-numeric:normal!important;font-feature-settings:normal!important}
+html[data-ui="noche"] .game>.head .eq>.rc:empty{display:none}
+html[data-ui="noche"] .game>.head:has(.eq>.ab) .eq>.tag{order:3;margin:2px 0 0!important;font-size:9px!important;letter-spacing:.12em;color:var(--dim,#857B66)!important;background:none!important;border:0!important;padding:0!important}
+html[data-ui="noche"] .game>.head:has(.eq>.ab)>.hora{grid-column:2;grid-row:1;justify-self:center;align-self:center;text-align:center;background:none!important;border:0!important;padding:0!important;font:600 20px/1.15 Archivo,"Helvetica Neue",sans-serif!important;color:var(--txt);white-space:nowrap;font-variant-numeric:tabular-nums}
+html[data-ui="noche"] .game>.head:has(.eq>.ab)>.hora small{display:block;font:500 11px/1.3 Archivo,sans-serif!important;color:inherit;margin-top:3px}
+html[data-ui="noche"] .game>.head:has(.eq>.ab)>.chev{display:none!important}
+html[data-ui="noche"] .game>.head:has(.eq>.ab)>.gnLp{grid-row:2;flex-direction:row;gap:6px;margin:0!important;border:1px solid var(--line2);border-radius:999px;padding:4px 11px}
+html[data-ui="noche"] .game.open>.body .pvHead .cu{display:none}
 
 /* =========================================================== CRISTAL =========================================================== */
 html[data-ui="cristal"] body{background-attachment:fixed;background-image:radial-gradient(120% 55% at 10% -8%,rgba(80,120,255,.2),transparent 55%),radial-gradient(90% 45% at 100% 18%,rgba(170,90,255,.15),transparent 55%),radial-gradient(80% 40% at 50% 110%,rgba(34,211,238,.1),transparent 60%)}
@@ -685,6 +705,7 @@ function colorear(){
 /* ===================================================================== selector */
 var ST={id:'clasico'};
 function leer(){ try{ if(!root.localStorage.getItem('ova_ui_noche1')){ root.localStorage.setItem('ova_ui_noche1','1'); root.localStorage.setItem('ova_ui_r6','1'); root.localStorage.setItem(KEY,'noche'); root.localStorage.setItem('ova_skin','oro'); }
+ if(!root.localStorage.getItem('ova_ui_color1')){ root.localStorage.setItem('ova_ui_color1','1'); if(root.localStorage.getItem(KEY)==='noche') root.localStorage.setItem(KEY,'color'); }
  if(!root.localStorage.getItem('ova_ui_r6')){ root.localStorage.setItem('ova_ui_r6','1'); root.localStorage.setItem(KEY,'clasico'); } var v=root.localStorage.getItem(KEY); if(VIS.indexOf(v)>=0) return v; if(v&&BY[v]){ root.localStorage.setItem(KEY,'paneles'); return 'paneles'; } return 'clasico'; }catch(e){ return 'clasico'; } }
 function inyectar(){
   if(doc.getElementById('uiInteriorCss')) return;
@@ -693,8 +714,9 @@ function inyectar(){
 function aplicar(id,opts){
   opts=opts||{}; if(!BY[id]) id='clasico'; ST.id=id; inyectar();
   if(opts.guardar!==false){ try{ root.localStorage.setItem(KEY,id); }catch(e){} }
-  if(id==='clasico') html.removeAttribute('data-ui'); else html.setAttribute('data-ui',id);
-  if(id==='noche'&&!doc.getElementById('uiArchivo')){ try{ var lk=doc.createElement('link'); lk.id='uiArchivo'; lk.rel='stylesheet'; lk.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,300..800&display=swap'; (doc.head||html).appendChild(lk); }catch(e){} }
+  if(id==='clasico') html.removeAttribute('data-ui'); else html.setAttribute('data-ui',id==='color'?'noche':id);
+  if(id==='color') html.setAttribute('data-col','1'); else html.removeAttribute('data-col');
+  if((id==='noche'||id==='color')&&!doc.getElementById('uiArchivo')){ try{ var lk=doc.createElement('link'); lk.id='uiArchivo'; lk.rel='stylesheet'; lk.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,300..800&display=swap'; (doc.head||html).appendChild(lk); }catch(e){} }
   if(!opts.inicial){ iconos(); colorear(); marcar(); ponerTema(id); }
   /* cambiar de diseño cambia si la cabecera del juego es pegajosa: se vuelve a medir para que las pestañas no queden flotando */
   try{ root.requestAnimationFrame(function(){ if(typeof root.medirHead==='function') [].forEach.call(doc.querySelectorAll('.game.open'),root.medirHead); }); }catch(e){}

@@ -14,6 +14,7 @@
 <title>NBA — OVA</title>
 <script src="interior.js"></script>
 <script src="interior2.js"></script>
+<script src="marcador.js"></script>
 <script src="periodos.js"></script>
 <script src="jugadores.js"></script>
 <script src="posiciones.js"></script>
@@ -465,7 +466,7 @@ function parseEventos(j){
     const hs=numE(h.score), as=numE(a.score);
     const ty=parseInt(e.season&&e.season.type,10)||2;
     const allstar=/all.?star|rising stars|celebrity/i.test((e.name||'')+(e.shortName||'')+((e.season&&e.season.slug)||''));
-    [h,a].forEach(function(x){ TEAMS[x.team.id]={n:x.team.displayName||x.team.name,ab:x.team.abbreviation||'',logo:x.team.logo||''}; });
+    [h,a].forEach(function(x){ var vj=TEAMS[x.team.id]||{}, rc=recDe(x)||vj.rec||''; TEAMS[x.team.id]={n:x.team.displayName||x.team.name,ab:x.team.abbreviation||'',logo:x.team.logo||'',rec:rc}; });
     out.push({id:String(e.id),ts:ts,h:String(h.team.id),a:String(a.team.id),hs:hs,as:as,
       done:st.completed===true&&hs!==null&&as!==null,live:st.state==='in',detail:st.shortDetail||'',
       ty:ty,skip:allstar||ty===1,pre:ty===1,odds:parseOdds(c,h.team.abbreviation)});
@@ -487,12 +488,14 @@ async function bajarDia(d){
 }
 // Un mes de golpe (rango de fechas); si ESPN no lo respeta, se baja dia por dia.
 async function bajarTrozo(ini,fin){
-  try{
+  /* 21-dic-2026 (auditoría): ESPN ya no acepta rangos (400). Si falla una vez, se recuerda y se va directo día por día: antes eran ~15 pedidos perdidos al abrir */
+  let soloDia=false; try{ soloDia=localStorage.getItem('ova_nba_espn_modo')==='dia'; }catch(e){}
+  if(!soloDia) try{
     const j=await getJSON(ESPN+'scoreboard?dates='+ymd(ini)+'-'+ymd(fin)+'&limit=1000');
     const ev=parseEventos(j), dias=Math.round((fin-ini)/864e5)+1;
     const dentro=ev.every(g=>g.ts>=ini.getTime()-2*864e5&&g.ts<=fin.getTime()+3*864e5);
     if(dentro&&(ev.length>0||dias<=7)){ DIAG.stat.rango++; return ev; }
-  }catch(e){ DIAG.errores.push('rango '+ymd(ini)+': '+e.message); }
+  }catch(e){ DIAG.errores.push('rango '+ymd(ini)+': '+e.message); if(/\b4\d\d\b/.test(String(e.message))) try{ localStorage.setItem('ova_nba_espn_modo','dia'); }catch(e2){} }
   DIAG.stat.dia++;
   const ds=[]; for(let d=new Date(ini);d<=fin;d.setDate(d.getDate()+1)) ds.push(new Date(d));
   return [].concat(...await pool(ds.map(d=>()=>bajarDia(d)),10));
@@ -661,10 +664,10 @@ function pintarJuegos(){
     const k=localDay(g.ts);
     if(k!==prev){ html+=`<div class="diaHead">${esc(etiquetaDia(g.ts))}</div>`; prev=k; }
     const H=T(g.h),A=T(g.a);
-    const hora=g.live?`<div class="hora" style="color:var(--bad)">🔴 ${g.as}–${g.hs}<br><small style="font-size:9px">${esc(g.detail)}</small></div>`:`<div class="hora">${horaTxt(g.ts)}</div>`;
+    const hora=g.live?`<div class="hora">${window.OVAMarcador.html(g.as,g.hs,g.detail)}</div>`:`<div class="hora">${horaTxt(g.ts)}</div>`;
     html+=`<div class="game" data-i="${i}" data-id="${g.id}" data-h="${g.h}" data-a="${g.a}" data-ab-a="${esc(A.ab)}" data-ab-h="${esc(H.ab)}"><div class="head"><div class="crestpair">
-      <div class="eq"><img src="${esc(A.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(A.n)}</span></div>
-      <div class="eq"><img src="${esc(H.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(H.n)}</span><span class="tag">LOCAL</span></div>
+      <div class="eq"><img src="${esc(A.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(A.n)}</span>${eqExtra(A)}</div>
+      <div class="eq"><img src="${esc(H.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(H.n)}</span><span class="tag">LOCAL</span>${eqExtra(H)}</div>
       </div>${hora}<div class="chev">▾</div></div><div class="body"></div></div>`;
   });
   cont.innerHTML=html;
@@ -680,6 +683,10 @@ function pintarJuegos(){
   });
 }
 
+/* récord de la temporada de ESPN («11-16»), solo números y guiones */
+function recDe(x){ var r=(x&&x.records)||[], t=r.filter(function(y){ return y&&(y.type==='total'||/overall|total/i.test(y.name||'')); })[0]||r[0]; return t&&/^[0-9]{1,3}(-[0-9]{1,3}){1,2}$/.test(String(t.summary||''))?String(t.summary):''; }
+/* sigla y récord para la tarjeta tipo Apple Sports (diseño Noche); en los otros diseños no se ven */
+function eqExtra(t){ return `<b class="ab">${esc(t.ab||'')}</b><small class="rc">${esc(t.rec||'')}</small>`; }
 function ringSvg(pA,pH){
   const g=1.4, d='M 50 8 A 42 42 0 1 1 49.99 8';
   const seg=(p,cls,ini)=>`<path class="sg ${cls}" d="${d}" pathLength="100" style="stroke-dasharray:${Math.max(0.1,p*100-g).toFixed(2)} 100;stroke-dashoffset:-${(ini*100+g/2).toFixed(2)}"/>`;
@@ -1235,7 +1242,7 @@ iniciar();
     }
     const el=document.querySelector('#juegos .game[data-id="'+e.id+'"]'); if(!el) return;
     const b=el.querySelector('.hora'); if(!b) return;
-    if(e.live){ b.style.color='var(--bad)'; b.innerHTML='🔴 '+e.as+'–'+e.hs+'<br><small style="font-size:9px">'+esc(e.detail)+'</small>'; }
+    if(e.live)window.OVAMarcador.poner(b,e.as,e.hs,e.detail);
     else if(e.done){ b.style.color=''; b.innerHTML='Final '+e.as+'–'+e.hs; }
    });
   }catch(e){}

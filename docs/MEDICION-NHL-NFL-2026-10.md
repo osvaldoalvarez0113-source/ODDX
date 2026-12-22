@@ -40,7 +40,7 @@ Misma prueba que se le hizo a MLB, fútbol y NBA: el modelo de cada deporte se c
 - Con 1,449 juegos el margen de error de cualquier ROI es de ±6 a ±10 puntos: hacen falta varias temporadas más para concluir algo sobre reglas finas.
 
 ## Qué se cambió en el código por esta medición
-- `usdeporte.js` (núcleo de `nhl.html` y `nfl.html`): `LAM_M = 0.05`; `LAM_T` NHL 0.5, NFL 0.05; `ESC_SIG` NFL ≈ 0.96 (qué tanto confía en el margen del mercado).
+- `usdeporte.js` (núcleo de `nhl.html` y `nfl.html`): `LAM_M = 0.05`; `LAM_T` NHL 0.5 (**0 desde el 21-dic-2026**: `MEDICION-LINEAS-MEZCLA-2026-12.md`), NFL 0.05; `ESC_SIG` NFL ≈ 0.96 (qué tanto confía en el margen del mercado).
 - `modelo-nhl.js`: `kM 0.015`, `kT 0.008`, `H 0.2`, `R 0.25`, `Q 0.25`, `KT 0.023`.
 - `modelo-nfl.js`: `kM 0.08`, `kT 0.04`, `H 2.0`, `Rs 1.0`, `Bb 0.8`.
 - Corrección del medidor: la fila «Normal» del hándicap de la NFL usaba por error los números clave (`cubreN`).

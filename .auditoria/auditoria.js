@@ -6,7 +6,7 @@ const log = []; const L = (...a) => { const t = a.map(x => typeof x === 'string'
 const espera = ms => new Promise(r => setTimeout(r, ms));
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1';
 async function abrir(b, pagina) {
-  const ctx = await b.newContext({ viewport: { width: 430, height: 932 }, deviceScaleFactor: 1, userAgent: UA, isMobile: true, hasTouch: true });
+  const ctx = await b.newContext({ viewport: { width: 440, height: 956 }, deviceScaleFactor: 1.5, userAgent: UA, isMobile: true, hasTouch: true });
   const pg = await ctx.newPage(), errs = [], fallas = [];
   pg.on('pageerror', e => errs.push(e.message.slice(0, 200)));
   pg.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 200)); });
@@ -29,6 +29,7 @@ const texto = async (el, n) => ((await el.innerText()) || '').replace(/\s+/g, ' 
     const { pg, ctx, errs, fallas } = x;
     try {
     L('==========', nombre, '==========');
+    L(nombre, 'diseño:', await pg.evaluate(() => [document.documentElement.getAttribute('data-ui'), document.documentElement.getAttribute('data-col'), document.documentElement.getAttribute('data-app'), localStorage.getItem('ova_interior')].join(' | ')));
     L(nombre, 'pantalla:', await texto(await pg.$('body'), 2500));
     await foto(pg, nombre + '-0inicio');
     // vistas de la barra de abajo
@@ -48,7 +49,7 @@ const texto = async (el, n) => ((await el.innerText()) || '').replace(/\s+/g, ' 
       L(nombre, 'pestañas del juego:', nombres);
       await foto(pg, nombre + '-g0', g);
       L('--- juego abierto', nombre, await texto(g, 4000));
-      for (let i = 0; i < tabs.length && i < 10; i++) { try { await tabs[i].click({ timeout: 5000 }); await espera(i === 0 ? 9000 : 5000); L('--- pestaña', nombre, nombres[i], await texto(g, 3000)); await foto(pg, nombre + '-t' + i, g); } catch (e) { L('pestaña falló', nombres[i], e.message.slice(0, 80)); } }
+      for (let i = 0; i < tabs.length && i < 10; i++) { try { await tabs[i].click({ timeout: 5000 }); await espera(i === 0 ? 9000 : 5000); L('--- pestaña', nombre, nombres[i], await texto(g, 3000)); await foto(pg, nombre + '-t' + i, g); L('ancho de más', nombre, nombres[i], await g.evaluate(e => { const W = document.documentElement.clientWidth; return [...e.querySelectorAll('.pane.on *')].filter(x => { const r = x.getBoundingClientRect(); return r.width > 0 && r.right > W + 2 && !x.closest('.pvFil,.tabs'); }).slice(0, 3).map(x => (x.className && x.className.baseVal === undefined ? x.className : x.tagName) + ':' + x.textContent.trim().slice(0, 40)); })); if (i === tabs.length - 1) fs.writeFileSync(out + '/' + nombre + '.html', await pg.evaluate(() => document.documentElement.outerHTML.replace(/<script[\s\S]*?<\/script>/g, ''))); } catch (e) { L('pestaña falló', nombres[i], e.message.slice(0, 80)); } }
       const alto = await g.evaluate(e => e.scrollHeight); L(nombre, 'alto del juego abierto (px):', alto);
     }
     } catch (e) { L(nombre, 'ERROR en la app', e.message.slice(0, 200)); }

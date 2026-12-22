@@ -26,6 +26,8 @@ button,select,textarea{font:inherit;color:inherit}button{background:none;border:
 :focus-visible{outline:3px solid var(--bt);outline-offset:2px;border-radius:8px}
 a{color:inherit;font-weight:600;text-underline-offset:3px}p{margin:0 0 10px}
 header{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:0 0 10px}
+/* 20-dic-2026: flecha para volver a la portada (antes había que ir a Más y buscar) */
+header .vuelve{display:flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;margin:0 10px 0 -4px;border:1px solid var(--ln,#2A251B);border-radius:50%;font-size:24px;line-height:1;color:var(--tx,#F7F2E7);text-decoration:none;padding-bottom:3px;box-sizing:border-box}
 header strong{font-weight:800;font-stretch:115%;font-size:19px;letter-spacing:-.01em}header .logo{font-weight:900;font-size:24px;letter-spacing:.16em;color:var(--bt)}#fecha{flex:1;margin-left:10px;font-size:14px;color:var(--mut)}header .vu{min-height:44px;display:flex;align-items:center;padding:0 12px 0 0;font-weight:700;color:inherit;text-decoration:none}
 header button{min-height:44px;padding:0 2px 0 14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 h1,h2{font-stretch:112%;letter-spacing:-.018em;text-wrap:balance}
@@ -60,6 +62,7 @@ h3{margin:16px 0 4px;font-weight:700;font-size:16.5px}
 .gl .gt td{border-top:1px solid var(--raya)}
 .gl .gt th:not(:first-child),.gl .gt td:not(:first-child){width:26%}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.li{margin:0 0 10px;padding-left:20px}.li li{margin:5px 0;padding-left:2px}.li li::marker{color:var(--mut)}
 .paso{display:flex;align-items:center;gap:10px;font-weight:600;font-variant-numeric:tabular-nums}.paso i{width:11px;height:11px;border-radius:50%;background:var(--bt);animation:la .8s ease-in-out infinite alternate}
+#record{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
 .sec{margin:0 0 32px}.sec>p{color:var(--mut)}
 .ls{background:var(--hoja);border-radius:18px;padding:0 14px;margin-top:10px}
 .fl{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--raya)}.ls>:last-child{border-bottom:0}
@@ -131,7 +134,7 @@ details.sec{margin:0 0 6px;border-top:1px solid var(--raya)}details.sec[open]{ma
 </style>
 </head>
 <body>
-<header><strong class="logo">OVA</strong><span id="fecha"></span><button type="button" data-a="guia">Cómo se usa</button></header>
+<header><a class="vuelve" href="hub.html?apps=1" aria-label="Volver a la portada de OVA">‹</a><strong class="logo">OVA</strong><span id="fecha"></span><button type="button" data-a="guia">Cómo se usa</button></header>
 <main id="uno"></main>
 <nav id="nav" aria-label="Secciones"><div>
  <button type="button" data-a="vista" data-v="hoy">Hoy</button>
@@ -145,6 +148,7 @@ details.sec{margin:0 0 6px;border-top:1px solid var(--raya)}details.sec[open]{ma
 <script src="kalshivivo.js"></script>
 <script src="tiempo.js"></script>
 <script src="calculadora.js"></script>
+<script src="tuspicks.js"></script>
 <script src="uno.js"></script>
 <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 </body>

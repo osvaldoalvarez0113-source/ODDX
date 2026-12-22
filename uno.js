@@ -222,7 +222,7 @@ function medida(){ return `<section class="sec"><h2>Cuánto acierta esta regla</
 const NOMD={fut:'Fútbol',nba:'NBA',nhl:'NHL',nfl:'NFL',mlb:'MLB'}, TIPO={gana:'Ganador',doble:'Gana o empata',total:'Más/Menos del juego',ambos:'Ambos anotan',t1:'Gol en el 1er tiempo',equipo:'Goles o puntos de un equipo',hand:'Hándicap'};
 function record(){
  const R=S.rec; if(!R||!R.todo) return ''; const fila=(n,s)=>s&&s.n?`<tr><td>${n}</td><td>${s.n}</td><td>${s.esp.toFixed(1)}</td><td><b>${s.si}</b></td></tr>`:'', desde=new Date(R.desde).toLocaleDateString('es-US',{day:'numeric',month:'long'});
- let h=`<section class="sec"><h2>Su récord con juegos de verdad</h2><p>Desde el ${esc(desde)}, la app guarda sola la jugada que da justo antes de cada juego y la califica cuando termina. Nadie la toca.</p>`;
+ let h=`<section class="sec" id="record"><h2>Su récord con juegos de verdad</h2><p>Desde el ${esc(desde)}, la app guarda sola la jugada que da justo antes de cada juego y la califica cuando termina. Nadie la toca.</p>`;
  if(!R.todo.n) h+=`<p><b>Todavía no termina ninguna.</b> ${R.abiertos?R.abiertos+(R.abiertos===1?' está por jugarse.':' están por jugarse.'):'La primera se guarda una hora antes del próximo juego.'}</p>`;
  else h+=`<table><thead><tr><th></th><th>Jugadas</th><th>Esperaba</th><th>Acertó</th></tr></thead><tbody>${Object.keys(NOMD).map(d=>fila(NOMD[d],R.dep&&R.dep[d])).join('')}${fila('Todas',R.todo)}${fila('La mejor de cada día',R.mejor)}${fila('Solo las de punto verde',R.verde)}${fila('La hembra (aparte)',R.hembra)}</tbody></table><p>${esc(comoVa(R.todo)||'Con menos de 10 terminadas todavía no se puede decir si va bien o mal.')}${R.abiertos?' Por jugarse: '+R.abiertos+'.':''}</p>`;
  /* por tipo de jugada y por tramo de % (19-dic-2026): para ver con juegos de verdad qué clase de jugada cumple. Cada fila opina solo con 10 o más */
@@ -280,7 +280,7 @@ async function cargarDia(n){
  o.carga=false; o.mal=!bien; if(bien) o.l=Object.values(m).sort((a,b)=>a.ts-b.ts||(a.key<b.key?-1:1)); if(!bien) o.t=0; pintaSi('juegos');
 }
 const REC='https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/uno/uno.json';
-async function cargarRec(){ if(S.rec&&Date.now()-S.recT<6e5) return; try{ S.rec=await C.pedir(REC+'?v='+Math.floor(Date.now()/3e5)); S.recT=Date.now(); poner('uno_rec_v1',S.rec); }catch(e){} pintaSi('hoy'); pintaSi('mis'); pintaSi('mas'); }
+async function cargarRec(){ if(S.rec&&Date.now()-S.recT<6e5) return; try{ S.rec=await C.pedir(REC+'?v='+Math.floor(Date.now()/3e5)); S.recT=Date.now(); poner('uno_rec_v1',S.rec); }catch(e){} pintaSi('hoy'); pintaSi('mis'); pintaSi('mas'); alRecord(); }
 async function cargarLiga(){ if(S.lg&&Date.now()-S.lgT<6e5) return S.lg; try{ S.lg=await C.pedir(LIGA+'?v='+Math.floor(Date.now()/3e5)); S.lgT=Date.now(); }catch(e){} return S.lg; }
 const tenis=n=>((S.lg&&S.lg.proximos)||[]).filter(x=>x.dep==='tenis'&&x.ts>Date.now()&&dias(x.ts,Date.now())===n&&x.p>0);
 function filaG(g){
@@ -405,12 +405,21 @@ function filaP(p){
  const ab=p.res==null, est=ab?(p.ts>Date.now()?mas(cuando(p.ts,Date.now())):'Esperando el final'):p.res==='x'?'No cuenta: '+(p.fin?'terminó '+p.fin:'suspendido'):(p.res?'Acertó':'Falló')+', terminó '+(p.fin||''), on=!!S.comb[p.id];
  return `<div class="fl"><div class="ir">${ficha(p.p,p.c,ab?'no':p.res===1?'si':p.res===0?'ma':'no')}<span class="tx"><b>${esc(p.t)}</b><span>${esc(p.par)}</span><span>${esc(est)}${p.cuando&&p.cuando!=='antes'?', guardada en vivo ('+esc(p.cuando)+')':''}</span></span></div><div class="ac">${ab&&p.ts>Date.now()?`<button type="button" class="mas q${on?' ya':''}" data-a="comb" data-k="${esc(p.id)}" aria-pressed="${on}">${on?'Junta':'Juntar'}</button>`:''}<button type="button" class="mas q" data-a="borra" data-k="${esc(p.id)}" data-n="${p.anot}" aria-label="Borrar ${esc(p.t)}">Borrar</button></div></div>`;
 }
+/* 20-dic-2026: los picks que guardaste DENTRO de cada app (fútbol, NBA, NHL, NFL, MLB) también salen aquí, con tuspicks.js. Se califican cuando abres esa app. */
+const APPNOM={fut:'Fútbol',nba:'NBA',nhl:'NHL',nfl:'NFL',mlb:'MLB'};
+function deApps(){
+ try{ const P=window.OVAPicks; if(!P) return ''; const l=P.todos(localStorage).filter(x=>x.src==='app'); if(!l.length) return '';
+  const r=P.record(l), ab=l.filter(x=>!x.est).sort((a,b)=>(a.ts||0)-(b.ts||0)).slice(0,20), ce=l.filter(x=>x.est).slice(0,15), est={G:'Acertó',P:'Falló',E:'Devuelta'};
+  const fila=x=>`<div class="fl"><span class="tx"><b>${esc(x.sel)}</b><span>${esc(x.juego)} · ${esc(APPNOM[x.app]||'')}</span><span>${x.est?est[x.est]:x.ts&&x.ts>Date.now()?mas(cuando(x.ts,Date.now())):'Por terminar'}</span></span></div>`;
+  return `<section class="sec"><h2>En las apps</h2><p>Los que guardaste dentro de cada deporte: <b>${r.g} ${r.g===1?'acertado':'acertados'} y ${r.p} ${r.p===1?'fallado':'fallados'}</b>${r.e?', '+r.e+' devueltos':''}${r.pend?', '+r.pend+' por terminar':''}. Cada uno se califica cuando abres su app.</p>${ab.length?`<div class="ls">${ab.map(fila).join('')}</div>`:''}${ce.length?`<details class="sec"><summary>Terminados en las apps</summary><div class="ls">${ce.map(fila).join('')}</div></details>`:''}</section>`;
+ }catch(e){ return ''; }
+}
 function vistaMis(){
  const o=cuenta(S.picks), ab=S.picks.filter(p=>p.res==null), ce=S.picks.filter(p=>p.res!=null); let h='<h1 class="ti">Mis picks</h1>';
- if(!S.picks.length) return h+nada('Todavía no has guardado ninguna','Toca «Guardar en Mis picks» o el + al lado de una jugada. Cuando termina el juego se califica sola.','<button type="button" class="bt pr" data-a="vista" data-v="hoy">Ver la de hoy</button>')+respaldo();
+ if(!S.picks.length) return h+nada('Todavía no has guardado ninguna','Toca «Guardar en Mis picks» o el + al lado de una jugada. Cuando termina el juego se califica sola.','<button type="button" class="bt pr" data-a="vista" data-v="hoy">Ver la de hoy</button>')+deApps()+respaldo();
  const RA=S.rec&&S.rec.todo; if(o.n) h+=`<section class="cu"><div class="gd"><b>${o.si} de ${o.n}</b><span>acertadas</span></div><p>Se esperaban ${o.esperado.toFixed(1)}. ${comoVas(S.picks)}</p>${RA&&RA.n?`<p>La app sola, con todas sus jugadas: ${RA.si} de ${RA.n} (esperaba ${RA.esp.toFixed(1)}).</p>`:''}${o.con?`<p>Con $10 en cada una: <b>${plata(o.plata)}</b>${o.con<o.n?' (contando '+(o.con===1?'la única que tenía':'las '+o.con+' que tenían')+' precio)':''}, ya con la comisión.</p>`:''}${(a=>a[0].n&&a[1].n?`<p>Las que escogió la app: ${a[0].si} de ${a[0].n}. Las tuyas: ${a[1].si} de ${a[1].n}.</p>`:'')([cuenta(S.picks.filter(p=>p.app)),cuenta(S.picks.filter(p=>!p.app))])}</section>`;
  if(ab.length){ h+=`<section class="sec"><h2>Por terminar</h2>${ab.filter(p=>p.ts>Date.now()).length>1?'<p>Toca «Juntar» en dos o más para ver cuánto sale la combinada.</p>':''}<div class="ls">${ab.map(filaP).join('')}</div>${(x=>x?x.mal?`<p class="er">${x.mal}</p>`:`<div class="co">${ficha(x.p,x.c,'es')}<p><b>Las ${x.n} juntas salen ${pct(x.p)}.</b> Falla ${Math.round(100-100*x.p)} de cada 100. ${x.c?'Por separado cuestan como '+Math.round(x.c)+'¢: si Kalshi cobra más por la combinada, no vale la pena.':'A alguna le falta el precio.'}</p></div>`:'')(combinada(ab.filter(p=>S.comb[p.id]&&p.ts>Date.now())))}</section>`; }
- if(ce.length) h+=`<section class="sec"><h2>Terminadas</h2><div class="ls">${ce.slice(0,60).map(filaP).join('')}</div></section>`; return h+respaldo();
+ if(ce.length) h+=`<section class="sec"><h2>Terminadas</h2><div class="ls">${ce.slice(0,60).map(filaP).join('')}</div></section>`; return h+deApps()+respaldo();
 }
 const respaldo=()=>`<section class="sec"><h2>Respaldo</h2><p>Los picks viven solo en este teléfono. Copia el respaldo y guárdalo en Notas.</p><div class="bts">${S.picks.length?'<button type="button" class="bt" data-a="copia">Copiar respaldo</button>':''}<button type="button" class="bt" data-a="resp" aria-expanded="${S.resp}">Traer un respaldo</button></div>${S.resp?'<label class="sl2">Pega aquí el texto<textarea id="txR" rows="4"></textarea></label><button type="button" class="bt pr" data-a="trae">Traer</button>':''}</section>`;
 
@@ -447,5 +456,8 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(
 document.addEventListener('change',e=>{ if(e.target.id==='liga'){ S.liga=e.target.value; e.target.blur(); pinta(); } });
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) entrar(); });
 setInterval(()=>{ ciclo(); if(S.v==='hoy'&&!S.abre&&!document.hidden) buscar(); },2e4);
-pinta(); entrar(); calificarTodo();
+/* 20-dic-2026: la portada Noche manda aquí con #record («Ver el récord completo»): abre Más y baja directo a «Su récord con juegos de verdad» */
+const alRecord=()=>{ if(!S.irRec) return; const e=document.getElementById('record'); if(e){ S.irRec=false; e.scrollIntoView({block:'start'}); } };
+if(/record/.test(location.hash||'')){ S.v='mas'; S.irRec=true; try{ history.replaceState(null,'',location.pathname); }catch(e){} }
+pinta(); entrar(); calificarTodo(); alRecord();
 })(typeof window!=='undefined'?window:globalThis);

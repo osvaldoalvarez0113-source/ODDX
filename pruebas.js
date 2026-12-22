@@ -10,7 +10,7 @@ function sec(t){console.log('\n== '+t);}
 const rd=f=>fs.readFileSync(D+f,'utf8');
 function scriptsInline(f){const h=rd(f),out=[],re=/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;let m;while((m=re.exec(h)))out.push(m[1]);return out;}
 const APPS=['hub.html','panel.html','index.html','futbol.html','nba.html','nhl.html','nfl.html'];
-const JS=['veredicto4.js','partido.js','ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','reloj.js','relojus.js','tiempo.js','kalshivivo.js','calculadora.js','uno.js','lajugada.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','jugfutbol.js','scripts/medicion/props_futbol.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js','masprobable.js','scripts/jugadas.js'].filter(f=>fs.existsSync(D+f));
+const JS=['veredicto4.js','partido.js','marcador.js','tuspicks.js','ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','reloj.js','relojus.js','tiempo.js','kalshivivo.js','calculadora.js','uno.js','lajugada.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','jugfutbol.js','scripts/medicion/props_futbol.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js','masprobable.js','scripts/jugadas.js'].filter(f=>fs.existsSync(D+f));
 
 /* ---------------- 1. sintaxis ---------------- */
 sec('Sintaxis');
@@ -83,13 +83,13 @@ sec('Cruce de nombres de equipos (worldfootball ↔ ESPN)');
 {
  const h=rd('futbol.html'),nm=h.slice(h.indexOf('var TOKENS_FUERA'),h.indexOf('function parseFecha'));
  const blk=h.slice(h.indexOf('<!--OVAPATCH:ENVIVO:BEGIN-->'),h.indexOf('<!--OVAPATCH:ENVIVO:END-->')).replace(/<!--[^>]*-->/g,'').replace(/<\/?script>/g,'');
- const badge={innerHTML:'',style:{}},game={getAttribute:k=>({'data-local':'Olympique Lyonnais','data-visita':'Olympique Marseille','data-idx':'0'}[k]),querySelector:s=>s==='.hora'?badge:null,setAttribute(){}};
+ const badge={innerHTML:'',style:{},querySelector:()=>null},game={getAttribute:k=>({'data-local':'Olympique Lyonnais','data-visita':'Olympique Marseille','data-idx':'0'}[k]),querySelector:s=>s==='.hora'?badge:null,setAttribute(){}};
  const doc={hidden:false,getElementById:id=>id==='juegos'?{querySelectorAll:()=>[game]}:null,querySelectorAll:()=>[game]};
  const ev=st=>({events:[{competitions:[{competitors:[{homeAway:'home',score:'2',team:{displayName:'Lyon'}},{homeAway:'away',score:'1',team:{displayName:'Marseille'}}]}],status:{type:{state:st,shortDetail:"67'"}}}]});
- const run=st=>new Promise(r=>{badge.innerHTML='';const ctx={document:doc,ESPN_SLUG:{ligue1:'fra.1'},LIGA_ACTUAL:'ligue1',ESPN_BASE:'x/',pintarJuegos:()=>{},fetch:()=>Promise.resolve({ok:true,json:()=>Promise.resolve(ev(st))}),setInterval:()=>{},setTimeout:f=>{f();},Date,String};vm.createContext(ctx);vm.runInContext(nm+';var ymd=function(){return "20260101"};',ctx);vm.runInContext(blk,ctx);setTimeout(()=>r(badge.innerHTML),30);});
+ const run=st=>new Promise(r=>{badge.innerHTML='';const ctx={document:doc,window:{OVAMarcador:require(path.join(__dirname,'marcador.js'))},ESPN_SLUG:{ligue1:'fra.1'},LIGA_ACTUAL:'ligue1',ESPN_BASE:'x/',pintarJuegos:()=>{},fetch:()=>Promise.resolve({ok:true,json:()=>Promise.resolve(ev(st))}),setInterval:()=>{},setTimeout:f=>{f();},Date,String};vm.createContext(ctx);vm.runInContext(nm+';var ymd=function(){return "20260101"};',ctx);vm.runInContext(blk,ctx);setTimeout(()=>r(badge.innerHTML),30);});
 t_envivo=async()=>{
   sec('Fútbol: marcador en vivo');
-  const a=await run('in');ok('en juego muestra 2–1 (local–visitante)',/🔴 2–1/.test(a),a);
+  const a=await run('in');ok('en juego muestra 2–1 (local–visitante) con el minuto y el punto rojo',a.replace(/<br>/g,' ').replace(/<[^>]+>/g,'')==='2–1 67′'&&/class="d"/.test(a),a);
   const b=await run('post');ok('terminado muestra 2–1',/Terminó 2–1/.test(b),b);
  };
 }
@@ -378,8 +378,8 @@ sec('Presentaciones del hub (6 diseños)');
  globalThis.addEventListener=()=>{};globalThis.removeEventListener=()=>{};
  globalThis.document=D;globalThis.localStorage=mk();globalThis.sessionStorage=mk();globalThis.location={search:'',pathname:'/hub.html',reload(){recargas++;}};
  const HB=require(path.join(__dirname,'hubestilos.js'));
- const IDS=['oro','carrusel','orbita','paneles','mazo','tablero','cartas','deportiva','lujo','retro'];
- ok('hay 10 diseños: '+IDS.join(', '),JSON.stringify(HB.ESTILOS.map(e=>e.id))===JSON.stringify(IDS));
+ const IDS=['oro','noche','carrusel','orbita','paneles','mazo','tablero','cartas','deportiva','lujo','retro'];
+ ok('hay 11 diseños: '+IDS.join(', '),JSON.stringify(HB.ESTILOS.map(e=>e.id))===JSON.stringify(IDS));
  ok('los 6 deportes llevan a MLB, fútbol, NBA, NHL, NFL y tenis, y «Lo mejor» a uno.html (19-dic-2026: una sola app)',HB.TOP.href==='uno.html'&&fs.existsSync(D0('uno.html'))&&/pnTop/.test(HB._html.paneles())&&JSON.stringify(HB.DEP.map(d=>d.href))===JSON.stringify(['index.html','futbol.html','nba.html','nhl.html','nfl.html','tenis.html'])&&HB.DEP.every(d=>fs.existsSync(D0(d.href))));
  function D0(f){return path.join(__dirname,f);}
  IDS.slice(1).forEach(id=>{const h=HB._html[id]();ok('diseño '+id+': arma sus 6 enlaces y el logo para cambiar de diseño',['index.html','futbol.html','nba.html','nhl.html','nfl.html','tenis.html'].every(x=>h.indexOf('href="'+x+'"')>=0)&&h.indexOf('hl-brand')>=0);});
@@ -430,7 +430,7 @@ sec('Hub: avisos de las tarjetas y portada con el robot de la liga');
 sec('Diseño interior de las apps (Clásico · Cristal · Broadcast · Pro · Boleto · Prensa · Radar)');
 {
  const UI=require(path.join(__dirname,'interior.js'));
-ok('20 diseños: Noche (20-dic-2026, el look de Hoy), los 8 de siempre, los 5 de la segunda tanda (historias, duelo, bento, agenda, radar de valor), los 5 de la tercera (cromos, campo, telemetría, marcador, recibo) y Paneles',JSON.stringify(UI.UIS.map(u=>u.id))===JSON.stringify(['noche','clasico', 'cristal', 'broadcast', 'pro', 'boleto', 'boletonoche', 'prensa', 'radar', 'historias', 'duelo', 'bento', 'agenda', 'radarvalor', 'cromos', 'campo', 'telemetria', 'marcador', 'recibo', 'paneles']));
+ok('21 diseños: Noche color (21-dic-2026), Noche (20-dic-2026, el look de Hoy), los 8 de siempre, los 5 de la segunda tanda (historias, duelo, bento, agenda, radar de valor), los 5 de la tercera (cromos, campo, telemetría, marcador, recibo) y Paneles',JSON.stringify(UI.UIS.map(u=>u.id))===JSON.stringify(['color','noche','clasico', 'cristal', 'broadcast', 'pro', 'boleto', 'boletonoche', 'prensa', 'radar', 'historias', 'duelo', 'bento', 'agenda', 'radarvalor', 'cromos', 'campo', 'telemetria', 'marcador', 'recibo', 'paneles']));
  ok('Boleto: los dos diseños definen sus colores y comparten la forma',/html\[data-ui="boleto"\]\{--bzBg1/.test(UI.css)&&/html\[data-ui="boletonoche"\]\{--bzBg1/.test(UI.css)&&/html\[data-ui\^="boleto"\] \.bzSello/.test(UI.css));
  ok('Boleto: el ticket tiene muescas (máscara) y en la barra de abajo solo la pestaña activa lleva nombre',/\.game\.bzOn \.head\{-webkit-mask:radial-gradient/.test(UI.css)&&/\.tbar-btn:not\(\.on\) \.lb\{position:absolute/.test(UI.css));
  ok('Boleto: los botones que la app oculta con display:none siguen ocultos',!/\.tabbar \.tbar-btn\{[^}]*display:flex!important/.test(UI.css));
@@ -517,6 +517,9 @@ sec('Herramientas: banca, marcador, comparador de casas, avisos y abridor cambia
  ok('marcador: la curva acumula en orden de fecha',(c=>c.pts.length===5&&Math.abs(c.final-R.u)<1e-9)(H.curva(items)));
  ok('marcador: racha cuenta ganados o perdidos seguidos',(r=>r&&r.n>=1)(H.racha(items)));
  ok('marcador: sin picks no falla',H.resumir(H.normalizar(()=>null)).n===0&&H.curva([]).pts.length===1);
+ { const lh={uno_picks_v1:JSON.stringify([{key:'nba/1',dep:'nba',ts:1766000000000,par:'Wizards – Nets',t:'Nets +4.5',lado:'PL',l:4.5,p:.72,c:68,res:1},{key:'fut/eng.1/2',dep:'fut',ts:1766000000001,par:'A – B',t:'A gana',lado:'L',p:.6,c:60,res:0},{key:'nhl/3',dep:'nhl',ts:1766000000002,par:'C – D',t:'D gana',lado:'V',p:.6,c:55,res:'x'},{key:'nfl/4',dep:'nfl',ts:1766000000003,par:'E – F',t:'F gana',lado:'L',p:.7,c:70,res:null},{bad:1}])};
+   const ih=H.normalizar(k=>lh[k]||null), w=ih.find(x=>x.app==='nba');
+   ok('marcador: también junta los picks de Hoy (uno_picks_v1) con su deporte; gana a 68¢ = +0.47 u menos la comisión, pierde = -1 y la comisión, anulado = 0',ih.length===4&&ih.every(x=>x.hoy)&&Math.abs(w.u-(32/68-0.07*0.32))<1e-9&&w.res==='G'&&Math.abs(ih.find(x=>x.app==='fut').u-(-(1+0.07*0.4)))<1e-9&&ih.find(x=>x.app==='nhl').u===0&&ih.find(x=>x.app==='nfl').res===null&&w.cuota==='68¢'); }
  /* ---- avisos del robot ---- */
  const t0=Date.parse('2026-10-12T20:00:00Z'), mk=(pk,pa,ph,extra)=>Object.assign({gamePk:pk,gameDate:'2026-10-12T23:08:00Z',status:{abstractGameState:'Preview'},
    teams:{away:{team:{abbreviation:'LAD',name:'Los Angeles Dodgers'},probablePitcher:pa},home:{team:{abbreviation:'SD',name:'San Diego Padres'},probablePitcher:ph}}},extra||{});
@@ -615,9 +618,9 @@ sec('Ajustes organizado (ajustes.js + pestañas de Apariencia)');
  ok('ajustes.js mueve los bloques que ya existen, no los recrea (ningún innerHTML con texto de la app)',/appendChild\(b\)/.test(rd('ajustes.js'))&&!/\.manual.*innerHTML/.test(rd('ajustes.js')));
  ok('index.html carga ajustes.js después de diseno.js y el service worker lo guarda',rd('index.html').indexOf('ajustes.js')>rd('index.html').indexOf('diseno.js')&&/'ajustes\.js'/.test(rd('sw.js')));
  ok('los botones del menú no son <button> (los diseños con !important no los pueden pintar de amarillo)',/mk\('div','ajRow'\)/.test(rd('ajustes.js')));
- ok('Apariencia: los diseños que eligió Osvaldo (Noche desde el 20-dic-2026, Oro negro, Cristal, Paneles, Bento); el tema de color va con el diseño',JSON.stringify(require(path.join(__dirname,'interior.js')).VIS)===JSON.stringify(['noche','clasico','cristal','paneles','bento'])&&/\.uiSec \.uiSeg\{display:none\}/.test(ic)&&/var TEMA=\{noche:'oro',clasico:'oro',cristal:'cristal'\}/.test(ic));
+ ok('Apariencia: los diseños que eligió Osvaldo (Noche desde el 20-dic-2026, Oro negro, Cristal, Paneles, Bento); el tema de color va con el diseño',JSON.stringify(require(path.join(__dirname,'interior.js')).VIS)===JSON.stringify(['color','noche','clasico','cristal','paneles','bento'])&&/\.uiSec \.uiSeg\{display:none\}/.test(ic)&&/var TEMA=\{color:'oro',noche:'oro',clasico:'oro',cristal:'cristal'\}/.test(ic));
  ok('Clásico se llama Oro negro y un diseño viejo guardado pasa a Paneles',/\{id:'clasico',n:'Oro negro'/.test(ic)&&/root\.localStorage\.setItem\(KEY,'paneles'\); return 'paneles';/.test(ic));
- ok('Presentación del inicio: Oro negro, Paneles, Cartas y las revistas Deportiva, Lujo y Retro 70 (lo demás vuelve a Oro negro)',JSON.stringify(require(path.join(__dirname,'hubestilos.js')).VIS)===JSON.stringify(['oro','paneles','cartas','deportiva','lujo','retro'])&&/VIS\.indexOf\(v\)>=0\?v:'oro'/.test(rd('hubestilos.js')));
+ ok('Presentación del inicio: Noche, Oro negro, Paneles, Cartas y las revistas Deportiva, Lujo y Retro 70 (lo demás vuelve a Oro negro)',JSON.stringify(require(path.join(__dirname,'hubestilos.js')).VIS)===JSON.stringify(['noche','oro','paneles','cartas','deportiva','lujo','retro'])&&/VIS\.indexOf\(v\)>=0\?v:'oro'/.test(rd('hubestilos.js')));
  ok('fútbol y NBA: Ajustes tiene la entrada Apariencia que abre la hoja 🎨',/dsApar/.test(dj)&&/#ovaSheet/.test(dj));
 }
 
@@ -2557,6 +2560,9 @@ sec('Liga de modelos');
   const ta=LG.taElo('<table><tr><th>Elo Rank</th><th>Player</th><th>Age</th><th>Elo</th><th>hElo</th><th>Rank hElo</th><th>cElo</th><th>Rank cElo</th><th>gElo</th></tr><tr><td>1</td><td><a href="x">Elena Rybakina</a></td><td>27</td><td>2159.2</td><td>2143.1</td><td>1</td><td>2020</td><td>5</td><td>1902</td></tr><tr><td>2</td><td>Aryna Sabalenka</td><td>28</td><td>2139</td><td>2113.3</td><td>2</td><td>2062.7</td><td>1</td><td>1948</td></tr></table>');
   const ot=LG.competidores('tenis',{tour:'w',local:'E. Rybakina',visita:'Aryna Sabalenka',ts:Date.now()+H},{ta:{w:ta},sup:()=>'C'});
   ok('Tennis Abstract: lee la tabla por nombre de columna, usa el Elo de la superficie y encuentra «E. Rybakina»',!!ot.tennisabstract&&ot.tennisabstract[0]<0.5);
+  const ta2=LG.taElo('<table><tr><th scope="col" class="num">Elo Rank</th><th><a href="x">Player</a></th><th>Age</th><th><a href="y">Elo</a> <span>▼</span></th><th>hElo Rank</th><th><a>hElo</a></th><th>cElo Rank</th><th>cElo</th><th>gElo Rank</th><th>gElo</th></tr><tr><td>1</td><td><a href="p">Jannik Sinner</a></td><td>24.8</td><td>2292.2</td><td>1</td><td>2221.9</td><td>1</td><td>2171.7</td><td>1</td><td>2011.3</td></tr></table>');
+  ok('Tennis Abstract (página nueva del 20-dic-2026, títulos con enlaces y «Elo ▼»): sigue leyendo cada columna',ta2['jannik sinner']&&ta2['jannik sinner'].E===2292.2&&ta2['jannik sinner'].H===2221.9&&ta2['jannik sinner'].G===2011.3);
+  ok('Tennis Abstract se baja despacio, un circuito por corrida, y se guarda en ta-elo.json (completo vale 20 h; a medias 3 h)',typeof LG.taCache==='function'&&/elo-ratings\.cgi\?t=/.test(rd('scripts/liga.js'))&&/>= 300 \? 20 : 3\) \* 36e5/.test(rd('scripts/liga.js'))&&/await dormir\(pausa\)/.test(rd('scripts/liga.js')));
  }
  {
   let sd=7; const rn=()=>(sd=(sd*16807)%2147483647)/2147483647, its=[];
@@ -2975,7 +2981,161 @@ console.log('\n· Pantalla nueva del partido de fútbol (partido.js)');
  ok('la pantalla nueva no calcula la jugada: la pide a lajugada.js (datos) → calculadora.js (jugadaDatos), y apaga la de antes para no pedirla dos veces',/L\.datos\(x\)/.test(pj)&&/OVACalculadora\.jugadaDatos\(x\)/.test(rd('lajugada.js'))&&/querySelectorAll\('\[data-jugada\]'\)/.test(pj)&&/async function jugadaDe\(x\)\{ const z=await leerJugada\(x\)/.test(rd('calculadora.js')));
  ok('Decidir lleva data-t="ver" (el repintado cuando llega la cuota de DraftKings sigue funcionando) y el resto de pestañas son Jugadas, Números y Equipos',/\['ver', 'dec', 'Decidir'\], \['jgs', 'jgs', 'Jugadas'\], \['nums', 'nums', 'Números'\], \['pveq', 'pveq', 'Equipos'\]/.test(pj));
 }
-(async()=>{ await t_envivo(); await t_cierre(); await t_respaldo(); await t_sw(); await t_publico(); })().then(()=>{
+console.log('\n· Tus picks todos juntos (tuspicks.js), la portada Noche y el récord que no pierde juegos');
+console.log('\n· Noche color (21-dic-2026): el partido por dentro como la portada');
+{ const P=require(path.join(__dirname,'partido.js')), it=rd('interior.js'), pj=rd('partido.js');
+ ok('va encima de Noche (data-ui sigue en noche, así la lista y Equipos no cambian) y al escoger otro se quita',/setAttribute\('data-ui',id==='color'\?'noche':id\)/.test(it)&&/if\(id==='color'\) html\.setAttribute\('data-col','1'\); else html\.removeAttribute\('data-col'\)/.test(it));
+ ok('se estrena UNA vez y solo a quien tenía Noche: si escoge otro, no se lo vuelve a poner',/if\(!root\.localStorage\.getItem\('ova_ui_color1'\)\)\{ root\.localStorage\.setItem\('ova_ui_color1','1'\); if\(root\.localStorage\.getItem\(KEY\)==='noche'\)/.test(it));
+ ok('lo que solo es de Noche color está escondido en los demás diseños',/'\.pvBs,\.pvIc,\.pvBl,\.pvU5\{display:none\}'/.test(pj)&&['pvBs','pvIc','pvBl','pvU5'].every(k=>pj.indexOf("K + '."+k+'{display:')>0));
+ const h=P.ultimos5([['Blues',[12,9,3,8,7]],['Lightning',[9,8,7,6,5]]],6.5,'goles',true);
+ ok('últimos 5 contra la línea: cuenta bien los que la pasan y apaga los que no',/4 de 5 pasaron la línea/.test(h)&&/3 de 5 pasaron la línea/.test(h)&&(h.match(/class="no"/g)||[]).length===3&&/línea 6\.5/.test(h));
+ ok('una línea entera que queda justo no cuenta como pasada; sin línea no dice nada de ella',/0 de 3 pasaron/.test(P.ultimos5([['A',[6,6,5]],['B',[7,7,7]]],6,'goles',true))&&!/pasaron|- - línea/.test(P.ultimos5([['A',[6,6,5]],['B',[7,7,7]]],null,'goles',true)));
+ ok('con menos de 3 juegos no hay gráfico, y si las barras no empiezan en 0 lo dice',P.ultimos5([['A',[1,2]],['B',[1,2,3]]],2.5,'goles',true)===''&&/no empiezan en 0/.test(P.ultimos5([['A',[220,231,214]],['B',[208,240,226]]],221.5,'puntos',false))&&!/no empiezan en 0/.test(h));
+ const js=[{id:'1',h:'a',a:'b',hs:3,as:2,ts:1e12,so:true,done:true},{id:'2',h:'a',a:'b',hs:4,as:2,ts:2e12,done:true},{id:'3',h:'b',a:'a',hs:1,as:0,ts:3e12,done:true},{id:'4',h:'b',a:'a',hs:9,as:9,ts:9e12,done:true}];
+ const u=P.barrasUS({idL:'a',idV:'b',izq:'V',local:'A',visita:'B',ts:4e12,dep:'nhl',linTot:5.5},js,null,'goles');
+ ok('EE. UU.: el gol del shootout no cuenta, van del más viejo al más nuevo y no entra un juego posterior',/>4<\/i><i[^>]*>6<\/i><i[^>]*>1<\/i>/.test(u)&&!/>18<\/i>/.test(u)); }
+{ const P=require(path.join(__dirname,'tuspicks.js')), PA=require(path.join(__dirname,'partido.js')), m={}, ls={getItem:k=>m[k]==null?null:m[k]}, A=Date.parse('2026-12-20T20:00:00Z');
+ m.ventaja_picks_v1=JSON.stringify([{juego:'Yankees @ Red Sox',m:'Yankees ML',f:'2026-09-01',res:'G'}]);
+ m.ova_futbol_registro_v1=JSON.stringify([{liga:'laliga',local:'Rayo',visita:'Málaga',fecha:'20.12.2026',mercado:'1X2',seleccion:'Rayo',estado:'pendiente'},{liga:'pl',local:'A',visita:'B',fecha:'19.12.2026',mercado:'OU2.5',seleccion:'Menos de 2.5',estado:'ganado'},{liga:'pl',local:'C',visita:'D',fecha:'18.12.2026',mercado:'J',jid:'Lg2',seleccion:'C mete 2+',estado:'perdido'}]);
+ m.ova_nba_registro_v1=JSON.stringify([{hId:17,aId:27,hN:'Nets',aN:'Wizards',ts:A,mercado:'SPR',side:'A',linea:-4.5,seleccion:'Wizards +4.5',estado:'pendiente'}]);
+ m.ova_nhl_registro_v1=JSON.stringify([{hId:1,aId:2,hN:'Lightning',aN:'Red Wings',ts:A-864e5,mercado:'J',jid:'M',linea:5.5,seleccion:'Más de 5.5',estado:'push'}]);
+ m.ova_tenis_registro_v1=JSON.stringify([{x:1}]);
+ m.uno_picks_v1=JSON.stringify([{key:'fut/esp.1/777',dep:'fut',ts:A-36e5,par:'Rayo – Málaga',t:'Rayo o empate',lado:'LE',l:null,p:.83,res:null},{key:'nba/55',dep:'nba',ts:A-2*864e5,par:'Wizards – Nets',t:'Nets gana',lado:'L',p:.6,res:1},{key:'nba/56',dep:'nba',ts:A-3*864e5,par:'Wizards – Nets',t:'x',lado:'L',p:.6,res:'x'},{bad:1}]);
+ const L=P.todos(ls), R=P.record(L), de=(s,a)=>L.filter(x=>x.src===s&&x.app===a);
+ ok('tus picks: junta MLB, fútbol, NBA, NHL, NFL y los de Hoy en un solo formato (tenis no: esos los guarda la app sola)',L.length===9&&de('app','mlb').length===1&&de('app','fut').length===3&&de('hoy','fut').length===1&&de('hoy','nba').length===2&&!L.some(x=>x.app==='ten'||x.app==='tenis'),L.length);
+ ok('tus picks: récord junto (ganados, perdidos, devueltos o que no cuentan, por terminar)',R.g===3&&R.p===1&&R.e===2&&R.pend===3&&R.n===9,JSON.stringify(R));
+ ok('tus picks: cada jugada queda con su código (1X2 por nombre, Menos de 2.5, gol por equipo, hándicap de la visita con su +, Hoy con su lado y su partido)',
+  de('app','fut').map(x=>x.cod+':'+x.l).join()==='L:null,N:2.5,GL:1.5'&&de('app','nba')[0].cod==='PV'&&de('app','nba')[0].l===4.5&&de('app','nba')[0].hid==='17'&&de('hoy','fut')[0].ev==='777'&&de('hoy','fut')[0].slug==='esp.1'&&de('hoy','fut')[0].loc==='Rayo'&&de('hoy','nba')[0].loc==='Nets',L.map(x=>x.cod+':'+x.l).join());
+ m.uno_picks_v1=JSON.stringify([{key:'fut/esp.1/777',dep:'fut',ts:Date.parse('2026-12-20T12:00:00'),par:'Rayo – Málaga',t:'Rayo gana',lado:'L',l:null,p:.6,res:null}]);
+ ok('tus picks: el mismo pick guardado en Hoy y en la app cuenta una vez',P.todos(ls).filter(x=>x.app==='fut'&&x.cod==='L').length===1);
+ /* cómo va en vivo = misma regla que la calificación de partido.js (EE. UU. y fútbol) */
+ const US=['L','V','M','N','ML','MV','PL','PV','GL','GV','UL','UV'], E={ganado:'G',perdido:'P',push:'E'}; let igual=true;
+ for(let h=0;h<5;h++) for(let a=0;a<5;a++){ US.forEach(c=>[0.5,1.5,2,3.5].forEach(l=>{ if(P.va(c,l,h,a)!==E[PA.calificarUS(c,l,h,a)]) igual=false; }));
+  Object.entries({L:['L'],V:['V'],E:['E'],LX:['LE'],XV:['VE'],bt:['A'],nbt:['NA'],o25:['M',2.5],u15:['N',1.5],Lg1:['GL',0.5],Vg2:['GV',1.5],Ldnb:['ML',0],Vdnb:['MV',0]}).forEach(([id,[c,l]])=>{ if(P.va(c,l,h,a,true)!==E[PA.calificar(id,null,h,a)]) igual=false; }); }
+ ok('cómo va tu pick en vivo usa la misma regla que Mis picks (partido.js) en todas las jugadas, con cualquier marcador',igual);
+ ok('cómo va: en fútbol el empate es ir perdiendo un «gana»; en EE. UU. es justa (tiempo extra); primer tiempo y MLB sin cuenta (no se inventa)',P.va('L',null,1,1,true)==='P'&&P.va('L',null,99,99)==='E'&&P.va('H',0.5,1,0)===null&&P.va(null,null,1,0)===null);
+ ok('el día del marcador de ESPN es el de hace 5 horas (juegos del oeste pasada la medianoche)',P.diaJuego(Date.parse('2026-12-21T04:30:00Z'))==='20261220'&&P.diaJuego(Date.parse('2026-12-21T06:00:00Z'))==='20261221');
+ const g=P.leerEv({id:'777',date:'2026-12-20T20:00Z',status:{type:{state:'in',shortDetail:"63'"}},competitions:[{competitors:[{homeAway:'home',score:'1',team:{id:'9',shortDisplayName:'Rayo',displayName:'Rayo Vallecano'}},{homeAway:'away',score:'0',team:{id:'8',shortDisplayName:'Málaga',displayName:'Málaga CF'}}]}]});
+ ok('ESPN: lee el marcador en vivo y empareja por id del juego (Hoy), por id de los equipos (NBA/NHL/NFL) o por nombre (fútbol de la app)',g.st==='in'&&g.h.sc===1&&g.det==="63'"&&P.casa({ev:'777'},g)&&!P.casa({ev:'778'},g)&&P.casa({hid:'9',aid:'8'},g)&&P.casa({loc:'Rayo',vis:'Málaga'},g)&&!P.casa({loc:'Málaga',vis:'Rayo'},g));
+ const cs=P.candidatos(P.todos(ls),Date.parse('2026-12-20T13:00:00'));
+ const prV=P.vivos([{app:'fut',slug:'esp.1',ev:'777',ts:Date.parse('2026-12-20T12:00:00'),cod:'LE',l:null,est:null,sel:'Rayo o empate'}],Date.parse('2026-12-20T13:00:00'),u=>Promise.resolve(/soccer\/esp\.1\/scoreboard/.test(u)?{events:[{id:'777',date:'2026-12-20T18:00Z',status:{type:{state:'in',shortDetail:"63'"}},competitions:[{competitors:[{homeAway:'home',score:'0',team:{id:'9',shortDisplayName:'Rayo'}},{homeAway:'away',score:'1',team:{id:'8',shortDisplayName:'Málaga'}}]}]}]}:{events:[]}));
+ ok('tus picks de hoy por terminar son los que se buscan en ESPN (los terminados y los de otro día no)',cs.length===2&&cs.some(x=>x.ev==='777')&&cs.every(x=>!x.est));
+ prV.then(r=>ok('En vivo: trae el marcador de ESPN y dice cómo va (Rayo o empate, 0-1 al 63\' = va perdiendo)',r.length===1&&r[0].va==='P'&&r[0].g.det==="63'"&&r[0].g.a.sc===1));
+ const hu=rd('hubestilos.js'), hb=rd('hub.html'), un=rd('uno.js'), sw=rd('sw.js');
+ ok('portada Noche: está en la lista, se ve primero en la pulsación larga y se estrena sola UNA vez (ova_hub_noche_v1), sin que después la pisen Deportiva ni Cartas',/\{id:'noche',n:'Noche'/.test(hu)&&/var VIS=\['noche',/.test(hu)&&/getItem\('ova_hub_noche_v1'\)!=='1'\)\{[^}]*setItem\('ova_hub_revista_v1','1'\)[^}]*setItem\('ova_hub_cartas_v1','1'\)[^}]*id='noche'/.test(hu)&&hu.indexOf("ova_hub_noche_v1")<hu.indexOf("getItem('ova_hub_revista_v1')"));
+ ok('portada Noche: el hub carga tuspicks.js antes de hubestilos.js, y sw.js lo trae rápido (RAPIDO) y en SHELL',hb.indexOf('src="tuspicks.js"')>0&&hb.indexOf('src="tuspicks.js"')<hb.indexOf('src="hubestilos.js"')&&/RAPIDO = \[[^\]]*'tuspicks\.js'/.test(sw)&&/SHELL = \[[^\]]*'tuspicks\.js'/.test(sw));
+ ok('Hoy → Mis picks enseña también los que guardaste en las apps (tuspicks.js cargado antes de uno.js)',/function deApps\(\)/.test(un)&&(un.match(/deApps\(\)\+respaldo\(\)/g)||[]).length===2&&rd('uno.html').indexOf('src="tuspicks.js"')<rd('uno.html').indexOf('src="uno.js"'));
+}
+{ const RG=require(path.join(__dirname,'scripts/uno_registro.js')), A=Date.parse('2026-12-20T20:00:00Z'), pk=(k,ts,res,p)=>({key:k,dep:'nba',ts,p,c:60,res,dice:'si',t:'x',par:'a – b',lado:'L'});
+ const pi={a:pk('a',Date.parse('2026-12-19T19:00:00Z'),1,.6),b:pk('b',Date.parse('2026-12-19T23:00:00Z'),0,.7),c:pk('c',Date.parse('2026-12-20T02:00:00Z'),1,.65),d:pk('d',Date.parse('2026-12-19T21:00:00Z'),'x',.6),e:pk('e',Date.parse('2026-12-18T20:00:00Z'),1,.6),f:pk('f',A+36e5,null,.6),g:pk('g',Date.parse('2026-12-10T20:00:00Z'),0,.6)};
+ const r=RG.resumen({desde:1,picks:pi,hem:{}},A);
+ ok('récord de OVA Uno: guarda la jugada desde 6 horas antes (antes 75 min: si GitHub se saltaba la última corrida, el juego no quedaba)',RG.VENTANA===6*36e5);
+ ok('récord: «ayer» es el día de Houston de ayer, en orden de hora, sin los que no cuentan (el de las 8 p. m. de Houston del 19 cuenta en el 19)',r.ayer.dia==='2026-12-19'&&r.ayer.n===3&&r.ayer.si===2&&r.ayer.r.join()==='1,0,1',JSON.stringify(r.ayer));
+ ok('récord: «ayer» trae también la lista de cada jugada (para abrirla en la portada)',r.ayer.l.length===3&&r.ayer.l.map(x=>x.res).join()==='1,0,1'&&r.ayer.l[0].t==='x');
+ ok('portada Noche: tocar «Ayer OVA acertó» abre la lista ahí mismo (no cambia de pantalla) y trae el enlace al récord completo',/data-nc-abre="rec"/.test(rd('hubestilos.js'))&&/NC_ST\.rec=!NC_ST\.rec/.test(rd('hubestilos.js'))&&!/<a class="nc-rc/.test(rd('hubestilos.js')));
+ ok('«Ver el récord completo» abre Hoy en Más y baja directo al récord (uno.html#record), no la pantalla de Hoy',/#record\">Ver el récord completo/.test(rd('hubestilos.js'))&&/id="record"/.test(rd('uno.js'))&&/if\(\/record\/\.test\(location\.hash\|\|''\)\)\{ S\.v='mas'; S\.irRec=true;/.test(rd('uno.js')));
+ ok('récord: «esta semana» suma los últimos 7 días ya jugados (no el de hace 10 días ni el que no ha empezado)',r.semana.n===4&&r.semana.si===3,JSON.stringify(r.semana));
+ const hu=rd('hubestilos.js'); ok('portada Noche lee ayer y semana del récord (uno.json, el mismo cache uno_rec_v1 que Hoy)',/ay\.si\+'<small> de '\+ay\.n/.test(hu)&&/UNO_KEY='uno_rec_v1'/.test(hu));
+}
+console.log('\n· Equipos tipo Apple Sports (diseño Noche): logo, sigla y récord a cada lado; hora o marcador en el medio');
+{ const nb=rd('nba.html'), us=rd('usdeporte.js'), fu=rd('futbol.html'), it=rd('interior.js');
+ const rec=new Function(nb.match(/function recDe\(x\)\{[^\n]*\}/)[0]+'; return recDe;')();
+ ok('récord de ESPN: toma el total («11-16», «18-10-4») y no deja pasar texto raro',rec({records:[{type:'home',summary:'5-8'},{type:'total',summary:'11-16'}]})==='11-16'&&rec({records:[{name:'overall',summary:'18-10-4'}]})==='18-10-4'&&rec({records:[{type:'total',summary:'<b>'}]})===''&&rec({})==='');
+ ok('las tarjetas de NBA, NHL/NFL y fútbol llevan la sigla y el récord (b.ab, small.rc) dentro de cada equipo, sin tocar el nombre que leen las otras piezas',(nb.match(/\$\{eqExtra\([AH]\)\}/g)||[]).length===2&&(us.match(/<b class="ab">\$\{esc\([AH]\.ab\)\}<\/b><small class="rc">/g)||[]).length===2&&(fu.match(/eqExtraF\(p\.ab[LV],p\.rc[LV],p\.(local|visita)\)/g)||[]).length===2&&/<span class="n">\$\{esc\(A\.n\)\}<\/span>/.test(nb));
+ ok('en los otros diseños la sigla y el récord no se ven; en Noche la tarjeta es de 3 columnas y el nombre largo se esconde',/^html:not\(\[data-ui="noche"\]\) \.game \.eq>\.ab,html:not\(\[data-ui="noche"\]\) \.game \.eq>\.rc\{display:none\}$/m.test(it)&&/html\[data-ui="noche"\] \.game>\.head:has\(\.eq>\.ab\)\{display:grid!important;grid-template-columns:minmax\(0,1fr\) auto minmax\(0,1fr\)/.test(it)&&/:has\(\.eq>\.ab\) \.eq>span:not\(\.tag\)\{display:none!important\}/.test(it));
+ ok('adentro del partido no se repite la hora (ya está en la tarjeta de arriba)',/html\[data-ui="noche"\] \.game\.open>\.body \.pvHead \.cu\{display:none\}/.test(it));
+ ok('las piezas que leen los nombres siguen leyendo span (la sigla va en <b> y el récord en <small>, que asistente.js no toma)',/\.head \.eq span:not\(\.tag\):not\(\.esc\)/.test(rd('asistente.js')));
+}
+ok('Hoy (uno.html) tiene flecha ‹ arriba para volver a la portada sin pasar por Más (hub.html?apps=1: no rebota a Hoy)',/<header><a class="vuelve" href="hub\.html\?apps=1"/.test(rd('uno.html')));
+ok('portada Noche: si hoy ya no quedan juegos no manda a Hoy, lo dice claro',/Hoy ya no quedan juegos\. La jugada de mañana sale aquí temprano\./.test(rd('hubestilos.js')));
+{ const RG=require(path.join(__dirname,'scripts/uno_registro.js')), A=Date.parse('2026-12-21T06:00:00Z'), pk=(k,ts,res,dep)=>({key:k,dep,ts,p:.65,c:60,res,t:'x',par:'a – b',lado:'L'});
+ const r=RG.resumen({desde:1,picks:{a:pk('a',Date.parse('2026-12-19T20:00:00Z'),1,'nba'),b:pk('b',Date.parse('2026-12-20T20:00:00Z'),0,'fut'),c:pk('c',Date.parse('2026-12-10T20:00:00Z'),1,'fut'),d:pk('d',A+36e5,null,'nhl')},hem:{}},A);
+ ok('récord: los últimos 7 días de Houston, de más viejo a hoy, con lo que acertó cada día (para la portada)',r.siete.length===7&&r.siete[0].dia==='2026-12-15'&&r.siete[6].dia==='2026-12-21'&&r.siete[4].n===1&&r.siete[4].si===1&&r.siete[5].si===0&&r.siete[6].abiertos===1,JSON.stringify(r.siete.map(d=>d.n)));
+ ok('récord: cada deporte en los últimos 7 días (sin lo de hace 10 días)',JSON.stringify(r.semdep)==='{"fut":{"n":1,"si":0,"esp":0.7},"nba":{"n":1,"si":1,"esp":0.7}}',JSON.stringify(r.semdep));
+ const hu=rd('hubestilos.js');
+ ok('portada Noche: abajo trae Mañana, Los últimos 7 días y Por deporte (con «pocas» bajo 10), y se repintan cada minuto',/data-nc="mas">'\+ncManana\(a\)\+ncSiete\(\)\+ncDeps\(\)/.test(hu)&&/var x=q\('mas'\); if\(x\) x\.innerHTML=ncManana\(a\)\+ncSiete\(\)\+ncDeps\(\);/.test(hu)&&/o\.n<10\?' · pocas'/.test(hu));
+}
+ok('portada Noche cabe en una pantalla: sin el botón grande de «Ver todo lo de hoy» (va arriba como «Ver todo ›» y la jugada entera se toca), barras de 7 días bajas y deportes en cuadrícula de 2',!/class="nc-btn"/.test(rd('hubestilos.js'))&&/<a class="nc-vt" href="'\+TOP\.href\+'">Ver todo ›<\/a>/.test(rd('hubestilos.js'))&&/<a class="nc-mj" href="'\+TOP\.href/.test(rd('hubestilos.js'))&&/var NC_BH=50;/.test(rd('hubestilos.js'))&&/class="nc-dg"/.test(rd('hubestilos.js')));
+ok('portada Noche llena la pantalla sin pasarse: mide dónde termina lo último (no scrollHeight), y si sobra espacio crecen las barras de 7 días y se separan las tarjetas',/function ajustar\(\)/.test(rd('hubestilos.js'))&&/sc\.lastElementChild/.test(rd('hubestilos.js'))&&/height:var\(--nc-bh,50px\)/.test(rd('hubestilos.js'))&&/ajustar\(\); return;/.test(rd('hubestilos.js')));
+ok('auditoría 21-dic: al puente de Kalshi van máximo 4 pedidos a la vez (más despacio tras un 429) y un 429 se reintenta (Hoy recibía 429 y salían jugadas sin precio)',/KMAX=4/.test(rd('calculadora.js'))&&/KCOLA\.lento=Date\.now\(\)\+15e3/.test(rd('calculadora.js'))&&/!=='429'\|\|i>=3/.test(rd('calculadora.js'))&&/indexOf\(K\.PUENTE\)===0\?pedirK\(u\):pedir1\(u\)/.test(rd('calculadora.js')));
+ok('auditoría 21-dic: NBA recuerda que ESPN no acepta rangos de fechas y va directo día por día (antes ~15 pedidos perdidos con 400)',/ova_nba_espn_modo/.test(rd('nba.html'))&&/if\(!soloDia\) try\{/.test(rd('nba.html')));
+ok('auditoría 21-dic: Lo mejor de hoy de la portada usa también el escaneo de Hoy si tiene menos de 45 min (el robot solo mira 6 horas)',/uno_scan_v1/.test(rd('hubestilos.js'))&&/sc\.t>ahora-45\*6e4/.test(rd('hubestilos.js')));
+ok('Jugadas: solo el filtro escogido sale dorado (el tema Oro negro pintaba los cinco)',/\.pvFil button\{[^}]*background:none!important[^}]*color:var\(--mut\)!important/.test(rd('partido.js'))&&/\.pvFil button\.on\{background:var\(--hot\)!important/.test(rd('partido.js')));
+console.log('\n· Marcador en vivo de la tarjeta (marcador.js)');
+{ const M=require(path.join(__dirname,'marcador.js')), t=x=>M.tiempo(x).t+(M.tiempo(x).p?'*':'');
+ ok('marcador: el tiempo sale en español y sabe cuándo está parado',[['HT','Descanso*'],['Halftime','Descanso*'],["67'",'67′'],["45'+2'",'45+2′'],['7:12 - 2nd','2.º · 7:12'],['0:03.5','0:03.5'],['End of 1st','Fin del 1.º*'],['3:20 - OT','Prórroga · 3:20'],['','En vivo'],['Delayed','Demorado*']].every(([a,b])=>t(a)===b),['HT',"67'","45'+2'",'7:12 - 2nd','End of 1st','3:20 - OT'].map(t).join(' | '));
+ const h=M.html('0','2','HT'), v=M.html('0','2',"67'");
+ ok('marcador: guarda el <br> escondido entre marcador y minuto (diseno.js y obsidiana.js lo usan para no pegar «0–267′»)',/<br>/.test(v)&&/\.mv br\{display:none\}/.test(rd('marcador.js')));
+ ok('marcador: el que pierde sale apagado; punto rojo solo jugando; empate sin apagar; texto raro de ESPN escapado',/<span class="q">0<\/span>/.test(h)&&!/class="d"/.test(h)&&/class="d"/.test(v)&&!/class="q"/.test(M.html(1,1,"5'"))&&!/<img/.test(M.html('<img src=x>','2','<img src=x>')));
+ ok('fútbol, NBA, NHL y NFL usan el marcador nuevo y ya no pintan todo de rojo',['futbol.html','nba.html','nhl.html','nfl.html'].every(f=>/<script src="marcador\.js">/.test(rd(f)))&&['futbol.html','nba.html','usdeporte.js'].every(f=>/OVAMarcador\.poner\(/.test(rd(f))&&/OVAMarcador\.html\(/.test(rd(f))&&!/style="color:var\(--bad\)">🔴/.test(rd(f))));
+ ok('cabecera del partido: ya empezado dice «Antes del juego» o, si el precio es en vivo, «Precio de ahora»',/vivo \? 'Precio de ahora' : 'Antes del juego'/.test(rd('partido.js')));
+}
+console.log('\n· Historial fijo: lo que OVA dijo y cuándo, sin borrar');
+async function t_historial(){ const HF=require(path.join(__dirname,'scripts/historial_fijo.js')), os=require('os'), d=fs.mkdtempSync(path.join(os.tmpdir(),'hf-')), T0=Date.parse('2026-12-22T00:00:00Z'), ini=T0+3*36e5, m=6e4;
+ const f=(key,o)=>Object.assign({key,dep:'nba',liga:'NBA',ts:ini,par:'A – B',t:'Gana B',lado:'L',l:null,p:.62,c:63,kal:true,dice:'si'},o), arch=()=>fs.readdirSync(d+'/historial').sort().map(x=>fs.readFileSync(d+'/historial/'+x,'utf8')).join(''), evs=()=>arch().trim().split('\n').map(x=>JSON.parse(x)), nada=async()=>0, op={ver:'v1',commit:'c1'};
+ await HF.vuelta(d,{p:{a:f('a'),b:f('b')},h:{z:f('z',{p:.42,c:41})}},{a:'si',b:'si',z:'no'},nada,T0,op); const uno=arch();
+ ok('historial fijo: la primera vuelta anota el motor y cada jugada con %, precio, hora y versión',evs().map(x=>x.e).join()==='motor,sale,sale,sale'&&evs()[1].p===.62&&evs()[1].c===63&&evs()[1].a==='2026-12-22T00:00:00Z'&&evs()[1].ver==='v1');
+ await HF.vuelta(d,{p:{a:f('a',{p:.625}),b:f('b')},h:{z:f('z',{p:.42,c:41})}},{a:'si',b:'si',z:'no'},nada,T0+30*m,op);
+ ok('historial fijo: si nada cambió (menos de 1 punto y mismo precio) no agrega líneas',arch()===uno);
+ await HF.vuelta(d,{p:{a:f('a',{t:'Menos de 220.5',lado:'N',l:220.5,p:.6,c:61})},h:{}},{a:'si',b:'no'},nada,T0+60*m,op);
+ ok('historial fijo: otra jugada en el mismo juego = «cambia»; la que ya no se sostiene = «retira»; un juego que no se pudo mirar (z) NO se da por retirado',evs().slice(4).map(x=>x.e+x.key).join()==='cambiaa,retirab');
+ ok('historial fijo: lo viejo queda letra por letra igual',arch().indexOf(uno)===0);
+ await HF.vuelta(d,{p:{a:f('a',{p:.9})},h:{}},{a:'si'},nada,ini+m,op);
+ ok('historial fijo: ya empezado el juego no se anota nada antes de tiempo ni después',evs().length===6);
+ let pidio=[]; await HF.vuelta(d,{p:{},h:{}},{},async R=>{ Object.values(R.picks).forEach(p=>{ pidio.push(p.key+p.lado); if(p.ts!==ini) throw 1; p.res=p.lado==='N'?1:0; p.fin='100–99'; }); },ini+4*36e5,Object.assign({},op,{ver:'v2'}));
+ const re=evs().filter(x=>x.e==='resultado');
+ ok('historial fijo: califica TODAS las que se dieron, también la cambiada y la retirada',pidio.sort().join()==='aL,aN,bL,zL'&&re.length===4&&re.filter(x=>x.res===1).length===1);
+ ok('historial fijo: si cambia el motor queda anotado',evs().filter(x=>x.e==='motor').map(x=>x.ver).join()==='v1,v2');
+ const g=HF.grupos(evs()); ok('historial fijo: separa la primera, la última, la cambiada y la retirada',g.primera.n===2&&g.ultima.n===1&&g.ultima.si===1&&g.cambiada.n===1&&g.retirada.n===1&&g.sinprecio.n===0,JSON.stringify(g));
+ const antes=arch(); await HF.vuelta(d,{p:{},h:{}},{},async()=>{ throw new Error('no debía pedir nada'); },ini+5*36e5,Object.assign({},op,{ver:'v2'}));
+ ok('historial fijo: lo ya calificado no se vuelve a pedir ni a anotar',arch()===antes);
+ const bien=HF.revisar(d).ok, fx=d+'/historial/'+fs.readdirSync(d+'/historial').sort()[0], tx=fs.readFileSync(fx,'utf8');
+ fs.writeFileSync(fx,tx.replace('"p":0.62','"p":0.72')); const mal1=HF.revisar(d).ok; fs.writeFileSync(fx,tx.split('\n').filter((_,i)=>i!==2).join('\n')); const mal2=HF.revisar(d).ok; fs.writeFileSync(fx,tx);
+ ok('historial fijo: la cadena cuadra, y se nota si alguien cambia un % o borra una línea',bien&&!mal1&&!mal2);
+ ok('historial fijo: la versión del motor es la huella de los archivos que calculan, y todos existen',/^[0-9a-f]{10}$/.test(HF.version())&&HF.version()===HF.version()&&['calculadora.js','uno.js','kalshivivo.js'].every(x=>HF.MOTOR.includes(x)));
+ const ur=rd('scripts/uno_registro.js'); ok('historial fijo: va después de guardar el récord y, si falla, el récord sigue igual',ur.indexOf('fs.writeFileSync(REG')<ur.indexOf('HF.vuelta(')&&/try \{ const h = await HF\.vuelta/.test(ur));
+ fs.rmSync(d,{recursive:true});
+}
+console.log('\n· Arreglos de la auditoría de cálculos (21-dic-2026)');
+{ const sacarF=(txt,n)=>{const i=txt.indexOf('function '+n+'(');let d=0;for(let k=txt.indexOf('{',i);k<txt.length;k++){if(txt[k]==='{')d++;else if(txt[k]==='}'){d--;if(!d)return txt.slice(i,k+1);}}};
+ const NHm=require(D+'modelo-nhl.js'), us=rd('usdeporte.js'), P=NHm.PDEF;
+ let peor=0; [[.45,5.5],[.52,6],[.6,6.5],[.38,6.5],[.5,5]].forEach(([p,L])=>[-1,0,.6].forEach(pm=>{ const c=NHm.pOver(NHm.dist(pm,NHm.ptDeOver(p,L,pm,P),P),L); peor=Math.max(peor,Math.abs(c.w/(1-c.p)-p)); }));
+ ok('NHL: ptDeOver devuelve justo el % del Más que se le pide, con línea entera o media',peor<1e-6,peor);
+ const hacer=(odds,pin,mk)=>new Function('M','DEP','PIN0','MK',"const T0=0,ESTADO={},PARAMS=M.PDEF,SP={},PIN=PIN0,LAM_M=0.05,LAM_T="+us.match(/etq: \['menos de 55%'[^}]*LAM_T: ([\d.]+)/)[1]+",ESC_SIG=1;const pinDe=()=>PIN0,mkPk=()=>MK,diasDesde=()=>3,ultimoDia=()=>0,predecir=()=>({pm:0.4,pt:7.2,pH:0.6});const clampP=x=>x,logitP=x=>x,sigP=x=>x;"+sacarF(us,'impProb')+sacarF(us,'masMk')+sacarF(us,'prediccion')+';return prediccion')(NHm,'nhl',pin,mk)({odds});
+ const pc=(r,L)=>{ const c=r.over(L); return c.w/(1-c.p); }, r1=hacer({total:6.5,toO:120,toU:-140},null,{p:.6}), dk=(100/220)/((100/220)+(140/240));
+ ok('NHL: el Más/Menos que enseña la app es el del precio, sin mezclar el modelo (el mismo de «Lo más probable»)',Math.abs(pc(r1,6.5)-dk)<1e-4,pc(r1,6.5)+' '+dk);
+ ok('NHL: el ganador sigue igual (95% mercado, 5% modelo)',r1.pH>.595&&r1.pH<.605,r1.pH);
+ ok('NHL: manda DraftKings; si ESPN no trae precio usa el de Pinnacle en la misma línea; sin precio, la línea vale 50/50; sin línea, el modelo solo',Math.abs(pc(hacer({total:6.5,toO:120,toU:-140},{tot:{l:6.5,p:[.6,.4]}},{p:.6}),6.5)-dk)<1e-4&&Math.abs(pc(hacer({total:6},{tot:{l:6,p:[.56,.44]}},null),6)-.56)<1e-4&&Math.abs(pc(hacer({total:6},{tot:{l:6.5,p:[.56,.44]}},null),6)-.5)<1e-4&&hacer({},null,null).pt===7.2);
+ const pn=rd('pinnacle.js'); ok('MLB: el juego de bullpen usa el mismo peso del ERA que la fórmula (PESO_ERA), no el 0.65 viejo',!/delta\+=0\.65/.test(pn)&&(pn.match(/delta\+=pE\*/g)||[]).length===2&&/typeof PESO_ERA==='number'\?PESO_ERA:0\.20/.test(pn)&&/^var PESO_ERA=0\.20/m.test(rd('index.html')));
+ ok('ova_formula.py queda marcado como viejo',/^# VIEJA, NO USAR/.test(rd('scripts/ova_formula.py')));
+}
+console.log('\n· Inspector: ¿agarra los errores que tiene que agarrar?');
+{ const IN=require(path.join(__dirname,'scripts/inspector.js')), con=(f,a,b)=>x=>{ const t=IN.leerRepo(x); if(x!==f) return t; const r=t.replace(a,b); if(r===t) throw new Error('la prueba no cambió '+f); return r; }, ks=l=>l.map(x=>x.k);
+ ok('inspector: el código de hoy no tiene pesos distintos ni cuentas distintas',IN.pesos(IN.leerRepo).length===0&&IN.cuentas(IN.leerRepo).malas.length===0,JSON.stringify(IN.pesos(IN.leerRepo).concat(IN.cuentas(IN.leerRepo).malas)));
+ ok('inspector: agarra el error de MLB del 14-nov (0.65 suelto en el juego de bullpen)',ks(IN.pesos(con('pinnacle.js','delta+=pE*(ef-u)','delta+=0.65*(ef-u)'))).includes('suelto|pinnacle.js'));
+ const mal=con('usdeporte.js','LAM_T: 0, ESC_SIG: 1','LAM_T: 0.5, ESC_SIG: 1'); ok('inspector: agarra el error de NHL del 17-dic (la app mezclaba 50% del modelo en el Más/Menos), por el peso y por la cuenta',ks(IN.pesos(mal)).includes('nhl-total')&&IN.cuentas(mal).malas.some(x=>/^cuenta\|NHL: el Más\/Menos/.test(x.k)));
+ ok('inspector: agarra un peso cambiado en un solo sitio y uno que se perdió',ks(IN.pesos(con('index.html','PESO_ERA=0.20','PESO_ERA=0.25'))).includes('peso|MLB: peso del ERA')&&ks(IN.pesos(con('reloj.js','var RHO=-0.06','var RHO=-0.09'))).some(k=>/^peso\|ajuste de marcadores/.test(k))&&ks(IN.pesos(con('scripts/liga.js','const W_BPI = 0.70','const W_BPX = 0.70'))).some(k=>/^peso-perdido/.test(k)));
+ ok('inspector: fútbol, si el marcador más probable usa otra corrección con el mismo precio, sale',IN.cuentas(con('partido.js','var rho = -0.06, M','var rho = -0.35, M')).malas.some(x=>/marcador más probable/.test(x.k)));
+ const F={'a.js':'const PESO_X = 0.25;','b.js':'var PESO_X=0.20;','c.js':'var OTRO_X=0.20;'}; ok('inspector: si cambias una constante y queda otra copia con el valor viejo, lo dice; si no queda, no',ks(IN.copiasViejas('--- a/a.js\n+++ b/a.js\n-const PESO_X = 0.20;\n+const PESO_X = 0.25;',Object.keys(F),f=>F[f])).join()==='copia|PESO_X'&&IN.copiasViejas('-const PESO_X = 0.20;\n+const PESO_X = 0.25;',['a.js','c.js'],f=>F[f]).length===0);
+ const T0=Date.parse('2026-12-22T00:00:00Z'), it=(o)=>Object.assign({id:'x',dep:'nba',ext:'1',ts:T0,p:{mercado:[.6,.4,0]},t:{mercado:T0-1e5},res:'L',gl:3,gv:1},o), li=(a,b,c)=>ks(IN.limpieza(a,b||[],c||[],T0+864e5)).join();
+ ok('inspector: datos limpios no avisan; guardado tarde, suma mala, resultado que no cuadra, repetido y colgado sí',li([it()])===''&&li([it({t:{mercado:T0+1}})])==='dato|tarde'&&li([it({p:{mercado:[.6,.5,0]}})])==='dato|suma'&&li([it({res:'A'})])==='dato|res'&&li([it(),it()])==='dato|doble'&&li([it({res:null,ts:T0-20*864e5,t:{}})])==='dato|colgado'&&li([],[{key:'k',visto:T0+1,ts:T0,res:1}])==='dato|uno-tarde'&&li([],[],[{e:'sale',key:'k',a:'2026-12-22T00:01:00Z',ts:'2026-12-22T00:00:00Z'}])==='dato|hist-tarde');
+ const pk={key:'nba/1',lado:'L',l:null,p:.61,t:'Gana A',visto:T0-1e5,ts:T0}; ok('inspector: Hoy contra la liga a la misma hora: 1 punto no avisa, 9 sí, y a horas distintas no se comparan',IN.pantallas([it()],[pk]).malas.length===0&&IN.pantallas([it()],[Object.assign({},pk,{p:.69})]).malas.length===1&&IN.pantallas([it()],[Object.assign({},pk,{p:.69,visto:T0-1e7})]).n===0);
+ const J=(n,g)=>Array.from({length:n},(_,i)=>({dep:'nhl',res:i<g?'L':'A',p:{ova:[.6,.4,0],mercado:[.6,.4,0]}})); ok('inspector: el % que no cumple avisa solo con 100+ juegos y z de 3; ya avisado, se quita al bajar de 2',IN.cumple(J(200,85),{}).malas.length===1&&IN.cumple(J(200,105),{}).malas.length===0&&IN.cumple(J(200,105),{'cumple|nhl':1}).malas.length===1&&IN.cumple(J(200,115),{'cumple|nhl':1}).malas.length===0&&IN.cumple(J(60,20),{}).malas.length===0);
+ const a={k:'a',t:'A'},b={k:'b',t:'B'}, c1=IN.comparar([a],{},1), c2=IN.comparar([a],c1.act,2), c3=IN.comparar([b],c2.act,3); ok('inspector: avisa una sola vez lo mismo y avisa cuando se arregla',c1.nuevas.length===1&&c2.nuevas.length===0&&c2.act.a.desde===1&&c3.nuevas[0].k==='b'&&c3.listas[0].t==='A'&&/✅ Arreglado: A/.test(IN.mensaje(c3,[])));
+ /* segunda parte (21-dic-2026): MLB, tenis, la foto, lo raro y las ideas */
+ ok('inspector: MLB, agarra que Paso a paso use otra curva de carreras que la app',IN.cuentas(con('index.html','var DISP=2.3;','var DISP=1.0;')).malas.some(x=>/MLB, gana por 2 o más/.test(x.k)));
+ ok('inspector: MLB, agarra un signo al revés en la fórmula',ks(IN.cuentas(con('index.html','(d.eraA-d.eraH)*PESO_ERA','(d.eraH-d.eraA)*PESO_ERA')).malas).includes('mlb-signo|eraH'));
+ ok('inspector: tenis, agarra que la app o el robot dejen de mezclar la base larga',IN.cuentas(con('tenis.js','const p3 = T.conBase(pAj, A.largo, B.largo, sup, P.larga, m.ts);','const p3 = pAj;')).malas.some(x=>/^cuenta\|Tenis/.test(x.k))&&IN.cuentas(con('scripts/liga.js','pm = T.conBase(pm, A.largo, B.largo, sup, P.larga, p.ts);','')).malas.some(x=>/^cuenta\|Tenis/.test(x.k)));
+ const f0=IN.foto(IN.leerRepo), nul=Object.keys(f0).filter(k=>f0[k]===null); ok('inspector: la foto saca cuentas de los seis deportes, ninguna vacía y siempre igual',Object.keys(f0).length>=45&&nul.length===0&&['NHL','NFL','NBA','Fútbol','MLB','Tenis','Hoy','Lo más probable'].every(d=>Object.keys(f0).some(k=>k.indexOf(d)===0))&&JSON.stringify(f0)===JSON.stringify(IN.foto(IN.leerRepo)),nul.join());
+ const cam=(f,a,b)=>(IN.compararFoto(IN.foto(con(f,a,b)),f0)[0]||{}).t||''; ok('inspector: la foto nota cambios que nadie le enseñó a buscar (local de la NBA, corrección del fútbol, carreras de MLB) y no dice nada si todo sigue igual',/NBA/.test(cam('nba.html','H:2.4','H:2.9'))&&/Fútbol/.test(cam('futbol.html','if(i===1 && j===1) return 1 - rho;','if(i===1 && j===1) return 1;'))&&/MLB/.test(cam('index.html','PESO_OF=0.75','PESO_OF=0.80'))&&IN.compararFoto(f0,f0).length===0&&IN.compararFoto(f0,null).length===0);
+ const rr=(o)=>Object.assign(it({ts:T0+1e6,t:{mercado:T0,polymarket:T0},local:'A',visita:'B'}),{p:o}); ok('inspector: precio al revés entre fuentes avisa, una diferencia normal no; costo de Kalshi que no pega con el % avisa',/al revés/.test((IN.raros([rr({mercado:[.6,.4,0],polymarket:[.4,.6,0]})],[],T0)[0]||{}).t)&&IN.raros([rr({mercado:[.6,.4,0],polymarket:[.52,.48,0]})],[],T0).length===0&&IN.raros([],[Object.assign({},pk,{kal:true,c:64})],T0).length===0&&IN.raros([],[Object.assign({},pk,{kal:true,c:38})],T0).length===1);
+ const JJ=(n,g,rep)=>Array.from({length:n},(_,i)=>({id:'j'+i,dep:'nba',jg:Array.from({length:rep},()=>({g:'lin',p:.55,r:i<g?1:0}))})), idea=(a,d,v,vv)=>IN.ideas(a,d,v,T0,vv).lista.map(x=>x.k); ok('inspector: propone medir una zona solo si falla de verdad, y contar 4 jugadas del mismo juego no la infla',idea(JJ(150,50,1)).some(k=>/^idea\|NBA/.test(k))&&idea(JJ(150,72,1)).length===0&&IN.ideas(JJ(150,72,4),null,null,T0).cerca[0].z.toFixed(4)===IN.ideas(JJ(150,72,1),null,null,T0).cerca[0].z.toFixed(4));
+ ok('inspector: recuerda lo que quedó en vigilancia cuando le toca, y un competidor que va ganando',idea([],{tenis:{nombre:'Tenis',modelos:{x:{nombre:'X'}},duelos:{x:{n:41,z:2.1,gana:28,pierde:13}}}},[{id:'a',desde:'2026-12-01T00:00:00Z',que:'q'},{id:'b',desde:'2027-12-01T00:00:00Z',que:'q'},{id:'c',duelos:['tenis','x',40],que:'q'},{id:'d',vivo:150,que:'q'}],149).join()==='rival|tenis|x,toca|a,toca|c');
+ const vg=JSON.parse(rd('scripts/vigilancia.json')).lista; ok('vigilancia.json: cada pendiente tiene cuándo y su documento existe',vg.length>=6&&vg.every(v=>v.id&&v.que&&(isFinite(Date.parse(v.desde))||v.duelos||v.vivo)&&(!v.doc||fs.existsSync(D+'docs/'+v.doc))));
+ const wf=rd('.github/workflows/inspector.yml'), sr=rd('scripts/inspector.js'); ok('inspector: solo lee (escribe nada más en su carpeta de salida y sube solo a la rama inspector)',(sr.match(/writeFileSync\(/g)||[]).length===(sr.match(/writeFileSync\(path\.join\(salida/g)||[]).length&&(wf.match(/git push/g)||[]).length===1&&/git push -q -f "[^"]+" inspector$/m.test(wf));
+}
+{ const PS=require(D+'pasoapaso.js'), r=PS.matriz(4,4.6,28,true), o={}; PS.opcionesUS('mlb','L','V',.55,null,8,r).forEach(x=>o[x[0]]=x[1]); ok('Paso a paso de MLB: la curva suma 100, «Menos de 8» no cuenta el 8 exacto y el Más/Menos cuadra con el precio de la casa sin contar el empate',Math.abs(r.L+r.E+r.V-1)<.002&&Math.abs(o['Más de 8 carreras']+o['Menos de 8 carreras']+r.tot[8]-1)<.002&&(g=>{const q=PS.matriz(g.L,g.V,28,true);return Math.abs(PS.pMas(q,8)/(1-q.tot[8])-.52)<.012;})(PS.golesDe2(.55,8,.52,true))); }
+(async()=>{ await t_historial(); await t_envivo(); await t_cierre(); await t_respaldo(); await t_sw(); await t_publico(); })().then(()=>{
  console.log('\n'+(fallas?'✗ '+fallas+' FALLAS de '+total+' pruebas':'✓ TODO BIEN: '+total+' pruebas pasaron'));
  process.exit(fallas?1:0);
 }).catch(e=>{console.log('ERROR en pruebas',e);process.exit(1);});
