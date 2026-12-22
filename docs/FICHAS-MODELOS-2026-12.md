@@ -16,6 +16,9 @@ Lo pidió el plan de ChatGPT («auditoría técnica de los cálculos existentes,
 
 ## Lo que se encontró
 
+**Arreglado el 21-dic-2026 con el sí de Osvaldo:** el 1 (`PESO_ERA`), el 2 (el Más/Menos de NHL sale solo del precio, `masMk` + `ptDeOver`) y el 4 (marcado como viejo). El 3 y el 5 se dejan a propósito; el 6 queda como idea.
+Detalle del 2: antes la app tomaba la línea como si fuera la media de goles; ahora busca los goles esperados con los que el Más sale igual que el precio. En 227 juegos: línea media 6.23, goles esperados 6.27, reales 6.33 (con el gol del shootout).
+
 1. **MLB, juego de bullpen: quedó un peso viejo.** `pinnacle.js` (`ajusteBullpen`) cambia el ERA del abridor que casi no lanza por el del bullpen con peso 0.65, el de la fórmula vieja; desde el 14-nov-2026 el ERA pesa 0.20.
    Solo afecta el número alterno del aviso «Juego de bullpen». Medido en 2,293 juegos (`scripts/medicion/juego_de_bullpen.py`): mueve 1.7 puntos en vez de 0.5 y los aciertos quedan casi iguales (58.6% contra 58.5%; sin ajuste, 58.0%). **Es una inconsistencia, no una pérdida.** Arreglo: usar `PESO_ERA`.
 2. **NHL, Más/Menos: dos % distintos para lo mismo.** La app mezcla 50% del modelo (`LAM_T` en `usdeporte.js`) y «Lo más probable» usa solo el mercado desde el 17-dic-2026. En 242 juegos la diferencia es de 1.5 puntos de media y 5.3 la mayor. La medición más nueva (5,530 juegos) no apoya la mezcla: con 35% de OVA, +0.23 milésimas, z +0.6, y 19 aciertos menos. Arreglo: solo mercado en los dos sitios.

@@ -1,5 +1,7 @@
+# VIEJA, NO USAR (marcada el 21-dic-2026): es la formula de MLB de antes del 14-nov-2026 (ERA x 0.65, localia 0.59, sin K-BB%).
+# La de hoy esta en index.html (ventaja(), PESO_ERA 0.20 y K-BB%). Ningun robot usa este archivo; se guarda solo como historia.
 # ova_formula.py — fórmula de OVA portada a Python, versión corregida
-# FUENTE DE VERDAD: index.html. Si cambia una constante allá (BONO_LOCAL, MULT, PRIOR_ERA...), cámbiala aquí y en el servidor Railway.
+# Antes se copiaba a mano de index.html; ya no se mantiene.
 # Diferencias conocidas con la app: no tiene la penalización de bullpen quemado y ultimas_5_salidas usa todo el game log (la app usa solo aperturas, gameType=R).
 # Replica index.html: eraUsado() (regresión en dos capas vía FIP-ancla),
 # rgUsado() + splits de mano, y el cálculo de un solo delta (perspectiva local).

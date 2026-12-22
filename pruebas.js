@@ -3084,6 +3084,19 @@ async function t_historial(){ const HF=require(path.join(__dirname,'scripts/hist
  const ur=rd('scripts/uno_registro.js'); ok('historial fijo: va después de guardar el récord y, si falla, el récord sigue igual',ur.indexOf('fs.writeFileSync(REG')<ur.indexOf('HF.vuelta(')&&/try \{ const h = await HF\.vuelta/.test(ur));
  fs.rmSync(d,{recursive:true});
 }
+console.log('\n· Arreglos de la auditoría de cálculos (21-dic-2026)');
+{ const sacarF=(txt,n)=>{const i=txt.indexOf('function '+n+'(');let d=0;for(let k=txt.indexOf('{',i);k<txt.length;k++){if(txt[k]==='{')d++;else if(txt[k]==='}'){d--;if(!d)return txt.slice(i,k+1);}}};
+ const NHm=require(D+'modelo-nhl.js'), us=rd('usdeporte.js'), P=NHm.PDEF;
+ let peor=0; [[.45,5.5],[.52,6],[.6,6.5],[.38,6.5],[.5,5]].forEach(([p,L])=>[-1,0,.6].forEach(pm=>{ const c=NHm.pOver(NHm.dist(pm,NHm.ptDeOver(p,L,pm,P),P),L); peor=Math.max(peor,Math.abs(c.w/(1-c.p)-p)); }));
+ ok('NHL: ptDeOver devuelve justo el % del Más que se le pide, con línea entera o media',peor<1e-6,peor);
+ const hacer=(odds,pin,mk)=>new Function('M','DEP','PIN0','MK',"const T0=0,ESTADO={},PARAMS=M.PDEF,SP={},PIN=PIN0,LAM_M=0.05,LAM_T="+us.match(/etq: \['menos de 55%'[^}]*LAM_T: ([\d.]+)/)[1]+",ESC_SIG=1;const pinDe=()=>PIN0,mkPk=()=>MK,diasDesde=()=>3,ultimoDia=()=>0,predecir=()=>({pm:0.4,pt:7.2,pH:0.6});const clampP=x=>x,logitP=x=>x,sigP=x=>x;"+sacarF(us,'impProb')+sacarF(us,'masMk')+sacarF(us,'prediccion')+';return prediccion')(NHm,'nhl',pin,mk)({odds});
+ const pc=(r,L)=>{ const c=r.over(L); return c.w/(1-c.p); }, r1=hacer({total:6.5,toO:120,toU:-140},null,{p:.6}), dk=(100/220)/((100/220)+(140/240));
+ ok('NHL: el Más/Menos que enseña la app es el del precio, sin mezclar el modelo (el mismo de «Lo más probable»)',Math.abs(pc(r1,6.5)-dk)<1e-4,pc(r1,6.5)+' '+dk);
+ ok('NHL: el ganador sigue igual (95% mercado, 5% modelo)',r1.pH>.595&&r1.pH<.605,r1.pH);
+ ok('NHL: manda DraftKings; si ESPN no trae precio usa el de Pinnacle en la misma línea; sin precio, la línea vale 50/50; sin línea, el modelo solo',Math.abs(pc(hacer({total:6.5,toO:120,toU:-140},{tot:{l:6.5,p:[.6,.4]}},{p:.6}),6.5)-dk)<1e-4&&Math.abs(pc(hacer({total:6},{tot:{l:6,p:[.56,.44]}},null),6)-.56)<1e-4&&Math.abs(pc(hacer({total:6},{tot:{l:6.5,p:[.56,.44]}},null),6)-.5)<1e-4&&hacer({},null,null).pt===7.2);
+ const pn=rd('pinnacle.js'); ok('MLB: el juego de bullpen usa el mismo peso del ERA que la fórmula (PESO_ERA), no el 0.65 viejo',!/delta\+=0\.65/.test(pn)&&(pn.match(/delta\+=pE\*/g)||[]).length===2&&/typeof PESO_ERA==='number'\?PESO_ERA:0\.20/.test(pn)&&/^var PESO_ERA=0\.20/m.test(rd('index.html')));
+ ok('ova_formula.py queda marcado como viejo',/^# VIEJA, NO USAR/.test(rd('scripts/ova_formula.py')));
+}
 (async()=>{ await t_historial(); await t_envivo(); await t_cierre(); await t_respaldo(); await t_sw(); await t_publico(); })().then(()=>{
  console.log('\n'+(fallas?'✗ '+fallas+' FALLAS de '+total+' pruebas':'✓ TODO BIEN: '+total+' pruebas pasaron'));
  process.exit(fallas?1:0);

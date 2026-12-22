@@ -74,6 +74,14 @@
     return (lo + hi) / 2;
   }
 
+  /* el total esperado con el que el Mas de L sale pO (sin contar el push), dado el margen: asi los totales de la app dicen lo mismo que el precio
+     (21-dic-2026; antes se tomaba la linea como media y se mezclaba 50% del modelo) */
+  function ptDeOver(pO, L, pm, P) {
+    let lo = 1.5, hi = 13;
+    for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2, c = pOver(dist(pm, mid, P), L); if (c.w / (1 - c.p) < pO) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+
   function paso(S, g, P, cb) {
     const sk = seasonOf(g.ts);
     if (S.season !== null && sk !== S.season) {
@@ -176,7 +184,7 @@
     return best;
   }
 
-  const api = { PDEF: PDEF, OTG: OTG, NMAX: NMAX, seasonOf: seasonOf, dayKey: dayKey, dist: dist, pCoverM: pCoverM, pOver: pOver, mediaTotal: mediaTotal, mediaMargen: mediaMargen, pmDeProb: pmDeProb,
+  const api = { PDEF: PDEF, OTG: OTG, NMAX: NMAX, seasonOf: seasonOf, dayKey: dayKey, dist: dist, pCoverM: pCoverM, pOver: pOver, mediaTotal: mediaTotal, mediaMargen: mediaMargen, pmDeProb: pmDeProb, ptDeOver: ptDeOver,
     nuevoEstado: nuevoEstado, paso: paso, correr: correr, predecir: predecir, evaluar: evaluar, dif: dif, verdTxt: verdTxt, gridMargen: gridMargen, gridTotal: gridTotal, pendiente: pendiente, zRecomendado: zRecomendado };
   root.OVA_NHL = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

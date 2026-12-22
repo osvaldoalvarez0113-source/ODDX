@@ -116,7 +116,7 @@
     nfl: { nombre: 'NFL', emo: '🏈', u: 'puntos', uc: 'pts', espn: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/', logo: 'https://a.espncdn.com/i/teamlogos/nfl/500/', minPas: 200, minCal: 200, minAct: 60, dec: 1,
       etq: ['menos de 60%', '60–70%', '70–80%', '80% o más'], stepTot: 2, jugadas: 'partidos', LAM_M: 0.05, LAM_T: 0.05, ESC_SIG: 0.96, tipLinea: '-3.5', tipTot: '44.5', tipMed: 'puntos', diasMax: 9 },
     nhl: { nombre: 'NHL', emo: '🏒', u: 'goles', uc: 'goles', espn: 'https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/', logo: 'https://a.espncdn.com/i/teamlogos/nhl/500/', minPas: 800, minCal: 800, minAct: 150, dec: 2,
-      etq: ['menos de 55%', '55–62%', '62–70%', '70% o más'], stepTot: 0.5, jugadas: 'partidos', LAM_M: 0.05, LAM_T: 0.5, ESC_SIG: 1, tipLinea: '-1.5', tipTot: '6.5', tipMed: 'goles', diasMax: 9 }
+      etq: ['menos de 55%', '55–62%', '62–70%', '70% o más'], stepTot: 0.5, jugadas: 'partidos', LAM_M: 0.05, LAM_T: 0, ESC_SIG: 1, tipLinea: '-1.5', tipTot: '6.5', tipMed: 'goles', diasMax: 9 }
   }[DEP];
   const K = { params: 'ova_' + DEP + '_params_v1', ver: 'ova_' + DEP + '_ver_v1', reg: 'ova_' + DEP + '_registro_v1', hist: 'ova_' + DEP + '_hist_v2' };
   const { PDEF, seasonOf, dayKey, correr, predecir, evaluar, dif, verdTxt, gridMargen, gridTotal, pendiente, zRecomendado } = M;
@@ -302,6 +302,15 @@
   }
   function pmDeProbN(p, s) { let lo = -40, hi = 40; for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; if (M.pML(mid, s) < p) lo = mid; else hi = mid; } return (lo + hi) / 2; }
 
+  // el Mas/Menos del mercado: {l: linea, p: % del Mas sin margen (null si solo hay linea)}. DraftKings (ESPN) primero, igual que «Lo mas probable»; Pinnacle si no hay
+  function masMk(g) {
+    const o = g.odds || {}, pin = pinDe(g) || {}, l = o.total !== undefined && isFinite(o.total) ? +o.total : (pin.tot ? pin.tot.l : null);
+    if (l === null) return null;
+    const a = l === o.total && o.toO && o.toU ? impProb(o.toO) : null, b = a !== null ? impProb(o.toU) : null;
+    const p = a && b ? a / (a + b) : (pin.tot && pin.tot.l === l && pin.tot.p ? pin.tot.p[0] : null);
+    return { l: l, p: p > 0.15 && p < 0.85 ? p : null };
+  }
+
   /* Peso del modelo cuando hay mercado: el backtest (docs/MEDICION-NHL-NFL-2026-10.md) mostró que la línea acierta más que el modelo en ganador y margen. */
   function prediccion(g) {
     const gH = diasDesde(g.h, g.ts), gA = diasDesde(g.a, g.ts);
@@ -331,9 +340,11 @@
       pr = predecir(ESTADO, PARAMS, base, { dH: ultimoDia(g.h, g.ts), dA: ultimoDia(g.a, g.ts) });
       pr.pmMod = pr.pm; pr.ptMod = pr.pt; pr.pHMod = pr.pH; pr.conLinea = false; pr.conML = false; pr.gH = gH; pr.gA = gA;
       let pm = pr.pm, pt = pr.pt; const pm0 = pm;
-      const tot = o && o.total !== undefined && isFinite(o.total) ? o.total : (PIN && pinDe(g) && pinDe(g).tot ? pinDe(g).tot.l : null);
-      if (tot !== null) { pt = tot + LAM_T * (pt - tot); }
+      // el total sale del precio (LAM_T 0: con el modelo dentro el % empeoraba, docs/MEDICION-LINEAS-MEZCLA-2026-12.md); sin precio, la linea se toma como 50/50
+      const tk = masMk(g), ptMk = m => { const x = M.ptDeOver(tk.p === null ? 0.5 : tk.p, tk.l, m, PARAMS); return x + LAM_T * (pr.ptMod - x); };
+      if (tk) { pt = ptMk(pm); pr.linT = tk.l; }
       if (mk) { const pmM = M.pmDeProb(mk.p, pt, PARAMS); pm = pmM + LAM_M * (pm0 - pmM); pr.conML = true; pr.conLinea = true; }
+      if (tk) pt = ptMk(pm);
       pm += adj;
       pr.pm = pm; pr.pt = pt; pr.D = M.dist(pm, pt, PARAMS); pr.pH = pr.D.pH;
       pr.cover = Lh => M.pCoverM(pr.D, Lh); pr.over = Lt => M.pOver(pr.D, Lt);
@@ -611,9 +622,7 @@
       const mk = pr.mk || mkPk(g), o = g.odds || {}, pin = pinDe(g) || {}, F = window.OVAForma;
       const src = mk ? (mk.src === 'pin' ? 'Pinnacle' : (mk.src === 'espn' ? 'ESPN (DraftKings)' : (mk.live ? 'Polymarket, en vivo' : 'Polymarket'))) : '';
       const sp = isFinite(o.spread) ? +o.spread : (pin.sp ? pin.sp.l : null), tot = isFinite(o.total) ? +o.total : (pin.tot ? pin.tot.l : null);
-      let pMas = null;
-      if (pin.tot && pin.tot.l === tot && pin.tot.p) pMas = pin.tot.p[0];
-      else if (o.toO && o.toU) { const a = impProb(o.toO), b = impProb(o.toU); if (a && b) pMas = a / (a + b); }
+      const mt = DEP === 'nhl' ? masMk(g) : null, pMas = mt ? mt.p : null;
       return window.OVAPaso.html({ dep: DEP, nL: H.n, nV: A.n, p: mk ? mk.p : pr.pH, sinMercado: !mk, mkTxt: src,
         cuotas: (o.mlH && o.mlA) ? { tipo: 'am', v: [o.mlH, o.mlA], casa: 'DraftKings (ESPN)', misma: !!mk && mk.src === 'espn' } : null, abre: (o.mlHo && o.mlAo && !(mk && mk.live)) ? [o.mlHo, o.mlAo] : null,
         sp: sp, tot: tot, pMasTot: DEP === 'nhl' ? pMas : null, modM: DEP === 'nfl' ? pr.pm : null, modT: DEP === 'nfl' ? pr.pt : null, modL: DEP === 'nhl' ? (pr.pt + pr.pm) / 2 : null, modV: DEP === 'nhl' ? (pr.pt - pr.pm) / 2 : null, bajasL: g._an && g._an.bajasH ? g._an.bajasH : null, bajasV: g._an && g._an.bajasA ? g._an.bajasA : null,
@@ -644,7 +653,7 @@
      <div class="nota">Resta ${SP.u} al equipo al que le falta el jugador (ejemplo: ${DEP === 'nhl' ? '−0.3 si falta el portero titular' : '−4 si falta el mariscal titular'}).</div></details>
      <details class="comoLee"><summary>¿Cómo se lee y qué tan confiable es?</summary><div class="nota">
       <b>Los dos porcentajes de arriba</b> son la probabilidad de que gane cada equipo${DEP === 'nhl' ? ' (con tiempo extra y shootout)' : ''}. <b>Margen esperado</b> es por cuántos ${SP.u} se espera que gane el favorito. <b>${DEP === 'nfl' ? 'Hándicap justo' : 'Línea de gol justa'}</b> y <b>Total justo</b> son las líneas que pondría el modelo: si la casa pone otra muy distinta, desconfía del modelo, no de la casa. <b>Cuota justa</b> es la cuota que corresponde a ese % (sin la ganancia de la casa).<br><br>
-      <b>Qué tan confiable es:</b> ${DEP === 'nfl' ? 'en 1,449 juegos de 7 temporadas (2019–2025) la línea de cierre acertó mucho más que el modelo (pérdida 0.598 contra 0.642); la NFL es el deporte donde el mercado sabe más (mariscal titular, lesionados, clima).' : 'en 4,577 juegos de 4 temporadas (2022–2025) la línea de cierre acertó más que el modelo en ganador y margen; solo en el total de goles el modelo aportó algo (pesa ' + Math.round(LAM_T * 100) + '%).'} Por eso la app se apoya en la línea cuando existe. Es una referencia, no una ventaja.<br><br>
+      <b>Qué tan confiable es:</b> ${DEP === 'nfl' ? 'en 1,449 juegos de 7 temporadas (2019–2025) la línea de cierre acertó mucho más que el modelo (pérdida 0.598 contra 0.642); la NFL es el deporte donde el mercado sabe más (mariscal titular, lesionados, clima).' : 'en 4,577 juegos de 4 temporadas (2022–2025) la línea de cierre acertó más que el modelo en ganador y margen; en el total de goles tampoco mejora al precio (5,530 juegos), así que el Más/Menos sale solo del mercado.'} Por eso la app se apoya en la línea cuando existe. Es una referencia, no una ventaja.<br><br>
       <b>Detalles técnicos:</b> ${DEP === 'nfl' ? 'Ratings en puntos con arrastre entre temporadas' : 'Ratings en goles y en tiros a puerta (los tiros pesan ' + (PARAMS.Ws || 0) + ' goles por tiro de diferencia; datos de la API oficial de la NHL) con arrastre entre temporadas y goles Poisson (con tiempo extra decidido casi a moneda)'} (parámetros ${PARAMS.calibrado ? 'calibrados con datos reales' : 'de arranque, sin calibrar: Backtest → Calibrar'}). ${DEP === 'nfl' ? 'Ventaja de local ' + PARAMS.H + ' pts; semana corta −' + PARAMS.Rs + ' pts; bye +' + PARAMS.Bb + ' pts. Desviación típica del margen ' + pr.sM.toFixed(1) + ' pts, del total ' + pr.sT.toFixed(1) + '.' : 'Ventaja de local ' + PARAMS.H + ' goles; back-to-back ' + PARAMS.R + '.'} ${pr.conLinea ? 'Base: la línea del mercado (el modelo pesa ' + Math.round(LAM_M * 100) + '% en el ganador' + (LAM_T !== LAM_M ? ' y ' + Math.round(LAM_T * 100) + '% en el total' : '') + '); tus ajustes de lesiones se suman encima.' : 'Sin línea todavía: aquí es el modelo solo (referencia; cuando salga la línea, ella manda).'}</div></details>`;
 
     g._rank = {};
@@ -711,7 +720,8 @@
        <div class="nota">Cada línea: probabilidad de que el local cubra / de que el total pase, y su cuota justa. El gol del shootout no cuenta para los totales. Con línea entera (5 ó 6) hay "push" y se muestra aparte.</div>`;
     }
     // por tramos (1er cuarto / 1a mitad / 1er periodo): periodos.js
-    if (window.OVAPeriodos) num = window.OVAPeriodos.html(DEP, { pm: pr.pm, pt: pr.pt, pH: pr.pH }, nomH, nomA) + num;
+    // en la NHL «Por tramos» se ajustó con la línea de la casa (docs/MEDICION-PERIODOS-2026-11.md), no con los goles esperados
+    if (window.OVAPeriodos) num = window.OVAPeriodos.html(DEP, { pm: pr.pm, pt: pr.linT || pr.pt, pH: pr.pH }, nomH, nomA) + num;
     const forPane = `<h3>Forma reciente</h3>${formaHtml(g.a, A)}${formaHtml(g.h, H)}
     <h3>Cara a cara</h3>${caraHtml(g.a, g.h, A, H)}
      <h3>Lesionados (ESPN)</h3><div data-k="les" class="nota">Archivo grande (${DEP === 'nfl' ? 'unos 9 MB' : 'más de 1 MB'}): solo se baja cuando tú lo pides.</div><button class="btnAncho sec" data-a="les" style="margin-top:6px">Cargar lesionados</button>
@@ -784,7 +794,7 @@
     const tolM = DEP === 'nfl' ? 3 : 0.35, tolT = DEP === 'nfl' ? 4 : 0.5;
     const okM = (!hayS && !hayP) || Math.abs(dm) < tolM, okT = !hayT || Math.abs(dt) < tolT;
     if (hayS || hayP) av.push(okM ? 'En quién gana coinciden (dif. ' + sig(dm) + ' ' + SP.uc + ').' : 'En quién gana, el mercado dice <strong>' + quien(hayS ? mer : pmM) + '</strong> y el modelo solo dice <strong>' + quien(pr.pmMod) + '</strong>: <strong>' + Math.abs(dm).toFixed(SP.dec) + ' ' + SP.uc + '</strong> de diferencia en el margen del partido (no es porcentaje). Tómalo como aviso de que el modelo anda dudoso, no como ventaja.');
-    if (hayT) av.push(okT ? 'En el total también (dif. ' + sig(dt) + ' ' + SP.uc + ').' : 'En el total el mercado dice <strong>' + lineaT.toFixed(1) + '</strong> y el modelo solo <strong>' + pr.ptMod.toFixed(1) + '</strong> (<strong>' + Math.abs(dt).toFixed(SP.dec) + ' ' + SP.uc + '</strong>): ' + (DEP === 'nhl' ? 'en hockey el modelo sí aportó algo en totales (por eso pesa más ahí), pero una diferencia grande suele ser portero o ritmo que él no ve.' : 'al inicio de temporada el modelo usa ratings viejos, así que <strong>no apuestes Over/Under por eso</strong>.'));
+    if (hayT) av.push(okT ? 'En el total también (dif. ' + sig(dt) + ' ' + SP.uc + ').' : 'En el total el mercado dice <strong>' + lineaT.toFixed(1) + '</strong> y el modelo solo <strong>' + pr.ptMod.toFixed(1) + '</strong> (<strong>' + Math.abs(dt).toFixed(SP.dec) + ' ' + SP.uc + '</strong>): ' + (DEP === 'nhl' ? 'la app se queda con el mercado; una diferencia grande suele ser portero o ritmo que el modelo no ve.' : 'al inicio de temporada el modelo usa ratings viejos, así que <strong>no apuestes Over/Under por eso</strong>.'));
     const lado = (hayS || hayP) && Math.abs(pr.pmMod) >= 0.05 && Math.sign(hayS ? mer : pmM) === Math.sign(pr.pmMod);   /* mismo favorito aunque el margen no cuadre */
     const tit = okM && okT ? '🟢 El modelo y el mercado coinciden' : (okM ? '🟡 Coinciden en quién gana, no en el total' : (lado ? '🟡 Coinciden en quién gana, no en por cuánto' + (okT ? '' : ' ni en el total') : '🟡 El modelo y el mercado no coinciden'));
     /* si todo coincide, la tabla repite lo de arriba: una sola línea con los números */
@@ -792,7 +802,7 @@
     return `<div class="rv"><h4>Línea del mercado</h4>
     <div class="pick${okM && okT ? '' : ' no'}"><b>${tit}</b>${av.join(' ')}</div>
     <table class="tabla-bt"><tr><th></th><th>Mercado</th><th>Modelo solo</th><th>La app usa</th></tr>${filas}</table>
-    <div class="nota">«La app usa» es ${Math.round((1 - LAM_M) * 100)}% mercado y ${Math.round(LAM_M * 100)}% modelo en quién gana${LAM_T !== LAM_M ? ' y ' + Math.round((1 - LAM_T) * 100) + '% mercado / ' + Math.round(LAM_T * 100) + '% modelo en el total' : ''}: ${DEP === 'nfl' ? 'en 1,452 juegos medidos (7 temporadas) la línea acertó más que el modelo.' : 'en 4,577 juegos medidos (4 temporadas) la línea acertó más que el modelo en el ganador.'}</div></div>`;
+    <div class="nota">«La app usa» es ${Math.round((1 - LAM_M) * 100)}% mercado y ${Math.round(LAM_M * 100)}% modelo en quién gana${LAM_T !== LAM_M ? ' y ' + Math.round((1 - LAM_T) * 100) + '% mercado / ' + Math.round(LAM_T * 100) + '% modelo en el total' : ''}: ${DEP === 'nfl' ? 'en 1,452 juegos medidos (7 temporadas) la línea acertó más que el modelo.' : 'en 4,577 juegos medidos (4 temporadas) la línea acertó más que el modelo en el ganador.' + (hayT ? ' En el total, «La app usa» son los goles esperados que salen de la línea y su precio; por eso puede no ser igual a la línea.' : '')}</div></div>`;
   }
   function caraHtml(a, h, A, H) {
     const js = GAMES.filter(x => (x.h === a && x.a === h) || (x.h === h && x.a === a)).sort((p, q) => q.ts - p.ts).slice(0, 8);
