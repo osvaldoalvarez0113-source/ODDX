@@ -482,9 +482,13 @@ function trozos(desde,hasta){
   }
   return out;
 }
+/* 22-dic-2026: si un día falla se prueba otra vez y, si sigue fallando, se apunta en DIA_MAL para volver a buscarlo la próxima vez.
+   Antes se perdía para siempre (la copia guardaba «hasta hoy» y solo repasaba los últimos 3 días): al teléfono de Osvaldo le faltaba un juego de Wizards */
+const DIA_MAL=[];
 async function bajarDia(d){
-  try{ return parseEventos(await getJSON(ESPN+'scoreboard?dates='+ymd(d)+'&limit=300')); }
-  catch(e){ DIAG.errores.push(ymd(d)+': '+e.message); return []; }
+  let err=null;
+  for(let k=0;k<2;k++){ try{ return parseEventos(await getJSON(ESPN+'scoreboard?dates='+ymd(d)+'&limit=300')); }catch(e){ err=e; if(!k) await new Promise(r=>setTimeout(r,700)); } }
+  DIAG.errores.push(ymd(d)+': '+err.message); DIA_MAL.push(+d); return [];
 }
 // Un mes de golpe (rango de fechas); si ESPN no lo respeta, se baja dia por dia.
 async function bajarTrozo(ini,fin){
@@ -509,7 +513,8 @@ async function temporada(sk,prog){
   if(c&&c.g){
     c.g.forEach(r=>base.set(r[0],r)); Object.assign(TEAMS,c.t||{});
     if(c.completa&&pasada) return [...base.values()].map(unpack);
-    if(c.hasta){ const hh=new Date(c.hasta); hh.setDate(hh.getDate()-3); if(hh>ini) desde=hh; }
+    if(c.hasta&&(c.v===2||pasada)){   /* v 2 = copia sin huecos; la de esta temporada sin v se repasa entera una sola vez */
+     const hh=new Date(c.hasta); hh.setDate(hh.getDate()-3); if(hh>ini) desde=hh; }
   }
   if(desde>fin) return [...base.values()].map(unpack);
   const ts=trozos(desde,fin); let hechos=0;
@@ -519,7 +524,8 @@ async function temporada(sk,prog){
   if(arr.length){
     const ids=new Set(); arr.forEach(r=>{ids.add(String(r[2]));ids.add(String(r[3]));});
     const tm={}; ids.forEach(id=>{ if(TEAMS[id]) tm[id]=TEAMS[id]; });
-    LS.set(key,{g:arr,t:tm,hasta:hoy.toISOString(),completa:pasada&&arr.length>900});
+    const mal=DIA_MAL.filter(t=>t>=+ini&&t<=+fin);   /* con días fallidos, la próxima vez se empieza desde el primero que falló */
+    LS.set(key,{g:arr,t:tm,v:2,hasta:(mal.length?new Date(Math.min(...mal)):hoy).toISOString(),completa:pasada&&!mal.length&&arr.length>900});
   }
   return arr.map(unpack);
 }

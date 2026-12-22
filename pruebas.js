@@ -2994,6 +2994,24 @@ console.log('\n· Noche color (21-dic-2026): el partido por dentro como la porta
  const js=[{id:'1',h:'a',a:'b',hs:3,as:2,ts:1e12,so:true,done:true},{id:'2',h:'a',a:'b',hs:4,as:2,ts:2e12,done:true},{id:'3',h:'b',a:'a',hs:1,as:0,ts:3e12,done:true},{id:'4',h:'b',a:'a',hs:9,as:9,ts:9e12,done:true}];
  const u=P.barrasUS({idL:'a',idV:'b',izq:'V',local:'A',visita:'B',ts:4e12,dep:'nhl',linTot:5.5},js,null,'goles');
  ok('EE. UU.: el gol del shootout no cuenta, van del más viejo al más nuevo y no entra un juego posterior',/>4<\/i><i[^>]*>6<\/i><i[^>]*>1<\/i>/.test(u)&&!/>18<\/i>/.test(u)); }
+console.log('\n· NBA sin huecos y juego parejo (22-dic-2026)');
+var T_NBA; { const h=rd('nba.html'), P=require(path.join(__dirname,'partido.js')), pj=rd('partido.js');
+ ok('confianza por el % que se ve: 69.6 se lee 70% y es Alta; 59.6 es Media; 59.4 es Baja',P.conf(.696)[0]==='Alta'&&P.conf(.596)[0]==='Media'&&P.conf(.594)[0]==='Baja'&&P.conf(.694)[0]==='Media');
+ ok('a 50-52% en EE. UU. «En corto» dice juego parejo y no «es favorito»; en fútbol no cambia',/var moneda = !c\.empate && pf <= 52/.test(pj)&&/moneda \? 'Juego parejo: gana cualquiera/.test(pj));
+ ok('la jugada dice arriba qué comprar en Kalshi (Sí o No y el mercado) y la barra de guardar no lo repite',/pvKs">En Kalshi: el <b>' \+ d\.kal\.s/.test(pj)&&/'Kalshi · compras el <b>' \+ k\.s/.test(pj)&&(pj.match(/En Kalshi: el <b>/g)||[]).length===1);
+ ok('Números: lo largo sale plegado solo en Noche color',/if \(D\.documentElement\.hasAttribute\('data-col'\)\) plegar\(pNum\)/.test(pj));
+ const trozo=(a,b)=>{const i=h.indexOf(a),j=h.indexOf(b,i); if(i<0||j<0) throw new Error('no encontré '+a); return h.slice(i,j);};
+ const cod=trozo('async function pool(tareas,n){','const numE=')+trozo('function trozos(','async function rellenarOdds')+'\nreturn {temporada};';
+ const corre=async(guardado,falla)=>{ const mem=guardado?{ova_nba_temp_2026:guardado}:{}, pedidos=[]; const F=class extends Date{ constructor(...a){ if(a.length) super(...a); else super(2026,9,20,12); } static now(){ return +new Date(2026,9,20,12); } };
+  const g=new Function('LS','TEAMS','DIAG','ESPN','ymd','getJSON','parseEventos','localStorage','Date','setTimeout',cod)({get:k=>mem[k],set:(k,v)=>{mem[k]=JSON.parse(JSON.stringify(v));}},{},{errores:[],stat:{rango:0,dia:0}},'',d=>''+(d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()),
+   async u=>{ const k=u.match(/dates=(\d+)&/)[1]; pedidos.push(k); if(falla(k,pedidos.filter(x=>x===k).length)) throw new Error('HTTP 500'); return k; }, k=>[{id:k,ts:+new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6),20),h:'1',a:'2',hs:1,as:0,ty:2,done:true}],{getItem:()=>'dia',setItem(){}},F,f=>f());
+  const r=await g.temporada(2026); return {n:r.length,pedidos,g:mem.ova_nba_temp_2026}; };
+ T_NBA=(async()=>{
+  const a=await corre(null,(k,v)=>k==='20261005'&&v===1); ok('NBA: un día que falla una vez se prueba otra vez y entra',a.n===20&&a.pedidos.filter(k=>k==='20261005').length===2&&a.g.v===2);
+  const b=await corre(null,k=>k==='20261005'); ok('NBA: si sigue fallando, la próxima vez se empieza desde ese día',b.n===19&&new Date(b.g.hasta).getDate()===5&&new Date(b.g.hasta).getMonth()===9);
+  const c=await corre(b.g,()=>false); ok('NBA: y entonces el juego que faltaba aparece',c.n===20&&c.g.v===2);
+  const v=JSON.parse(JSON.stringify(b.g)); delete v.v; v.hasta=new Date(2026,9,20).toISOString(); const d=await corre(v,()=>false); ok('NBA: una copia vieja con hueco se repasa entera una sola vez y queda completa',d.n===20&&d.pedidos.length===20);
+  const e=await corre(d.g,()=>false); ok('NBA: después de eso vuelve a pedir solo los últimos días',e.n===20&&e.pedidos.length<=5); }); }
 { const P=require(path.join(__dirname,'tuspicks.js')), PA=require(path.join(__dirname,'partido.js')), m={}, ls={getItem:k=>m[k]==null?null:m[k]}, A=Date.parse('2026-12-20T20:00:00Z');
  m.ventaja_picks_v1=JSON.stringify([{juego:'Yankees @ Red Sox',m:'Yankees ML',f:'2026-09-01',res:'G'}]);
  m.ova_futbol_registro_v1=JSON.stringify([{liga:'laliga',local:'Rayo',visita:'Málaga',fecha:'20.12.2026',mercado:'1X2',seleccion:'Rayo',estado:'pendiente'},{liga:'pl',local:'A',visita:'B',fecha:'19.12.2026',mercado:'OU2.5',seleccion:'Menos de 2.5',estado:'ganado'},{liga:'pl',local:'C',visita:'D',fecha:'18.12.2026',mercado:'J',jid:'Lg2',seleccion:'C mete 2+',estado:'perdido'}]);
@@ -3135,7 +3153,7 @@ console.log('\n· Inspector: ¿agarra los errores que tiene que agarrar?');
  const wf=rd('.github/workflows/inspector.yml'), sr=rd('scripts/inspector.js'); ok('inspector: solo lee (escribe nada más en su carpeta de salida y sube solo a la rama inspector)',(sr.match(/writeFileSync\(/g)||[]).length===(sr.match(/writeFileSync\(path\.join\(salida/g)||[]).length&&(wf.match(/git push/g)||[]).length===1&&/git push -q -f "[^"]+" inspector$/m.test(wf));
 }
 { const PS=require(D+'pasoapaso.js'), r=PS.matriz(4,4.6,28,true), o={}; PS.opcionesUS('mlb','L','V',.55,null,8,r).forEach(x=>o[x[0]]=x[1]); ok('Paso a paso de MLB: la curva suma 100, «Menos de 8» no cuenta el 8 exacto y el Más/Menos cuadra con el precio de la casa sin contar el empate',Math.abs(r.L+r.E+r.V-1)<.002&&Math.abs(o['Más de 8 carreras']+o['Menos de 8 carreras']+r.tot[8]-1)<.002&&(g=>{const q=PS.matriz(g.L,g.V,28,true);return Math.abs(PS.pMas(q,8)/(1-q.tot[8])-.52)<.012;})(PS.golesDe2(.55,8,.52,true))); }
-(async()=>{ await t_historial(); await t_envivo(); await t_cierre(); await t_respaldo(); await t_sw(); await t_publico(); })().then(()=>{
+(async()=>{ await t_historial(); await t_envivo(); await t_cierre(); await t_respaldo(); await t_sw(); await t_publico(); await T_NBA(); })().then(()=>{
  console.log('\n'+(fallas?'✗ '+fallas+' FALLAS de '+total+' pruebas':'✓ TODO BIEN: '+total+' pruebas pasaron'));
  process.exit(fallas?1:0);
 }).catch(e=>{console.log('ERROR en pruebas',e);process.exit(1);});
