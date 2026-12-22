@@ -19,7 +19,8 @@
   function mas1(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
 
   /* confianza por el % (lo único que dice: qué tan seguido sale) */
-  function conf(p) { return p >= 0.7 ? ['Alta', 'al'] : p >= 0.6 ? ['Media', 'me'] : ['Baja', 'ba']; }
+  function conf(p) { p = Math.round(100 * p) / 100;   /* por el % que se ve: un 69.6 se lee «70%» y es Alta */
+    return p >= 0.7 ? ['Alta', 'al'] : p >= 0.6 ? ['Media', 'me'] : ['Baja', 'ba']; }
   function chip(p) { var c = conf(p); return '<span class="pvChip ' + c[1] + '"><i></i>' + c[0] + '</span>'; }
 
   /* grupos de jugadas (ids de calculadora.js) */
@@ -215,6 +216,7 @@
     K + '.pvCm .bb,' + K + '.pvCm .bb i{height:9px;border-radius:9px}' + K + '.pvCm .bb>div{background:#0A0908;border-radius:9px}' +
     K + '.pvCm .bb>div:first-child i{background:var(--pI);opacity:.42}' + K + '.pvCm .bb>div:last-child i{background:var(--pD);opacity:.42}' + K + '.pvCm .bb i.wl,' + K + '.pvCm .bb i.wv{opacity:1!important}' +
     K + '.pvEq .l{color:var(--pI)}' + K + '.pvEq .v{color:var(--pD)}' +
+    K + '.pvPl>summary{list-style:none;margin:0;align-items:center;min-height:28px;cursor:pointer}.pvPl>summary::-webkit-details-marker{display:none}.pvPl>summary::after{content:"▾";font-size:14px;letter-spacing:0;color:#F0CE6B;transition:transform .2s}.pvPl[open]>summary::after{transform:rotate(180deg)}.pvPl[open]>summary{margin-bottom:12px!important}' + K + '.pvPl>summary small{margin-left:8px}' +
     K + '.pvU5{display:block}.pvU5 .gs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px}.pvU5 .bs{position:relative;display:flex;align-items:flex-end;gap:5px;height:130px}' +
     '.pvU5 .bs>i{flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center;border-radius:7px;padding-bottom:6px;box-sizing:border-box;font-style:normal;font-size:13px;font-weight:600;color:#14110A;transform-origin:bottom;animation:pvSube .7s ease both}' +
     '.pvU5 .bs>i.no{color:#F7F2E7;background:var(--line2)!important}.pvU5 .bs>u{position:absolute;left:0;right:0;border-top:2px dashed #F0CE6B}.pvU5 .g0 .bs>i{background:var(--pI)}.pvU5 .g1 .bs>i{background:var(--pD)}' +
@@ -311,7 +313,7 @@
     if (!j) return '<div class="pvJug">' + aro(c.u[c.fi], 'no', 'del favorito') + '<div class="t"><div class="k">LA JUGADA</div><h3>Aquí no hay una que se sostenga</h3>' +
       '<div class="pvEst no"><i></i>No</div><div class="s">Ninguna sale 55% o más, a buen precio y con razones. Dejarlo pasar también es buena decisión.</div></div></div>';
     return '<div class="pvJug">' + aro(j.p, d.est === 'si' ? 'si' : '') + '<div class="t"><div class="k">LA JUGADA</div><h3>' + j.n + '</h3>' +
-      '<div class="pvEst ' + d.est + '"><i></i>' + tit + ' · confianza ' + conf(j.p)[0].toLowerCase() + '</div><div class="s">Se pierde si ' + j.pierde + '.</div></div></div>' +
+      '<div class="pvEst ' + d.est + '"><i></i>' + tit + ' · confianza ' + conf(j.p)[0].toLowerCase() + '</div>' + (d.kal ? '<div class="s pvKs">En Kalshi: el <b>' + d.kal.s + '</b> de «' + esc(d.kal.m) + '»</div>' : '') + '<div class="s">Se pierde si ' + j.pierde + '.</div></div></div>' +
       (d.aviso ? '<div class="pvAviso">' + esc(d.aviso) + '</div>' : '');
   }
   function tresHtml(c, d) {
@@ -344,11 +346,12 @@
   function cortoHtml(c, d) {
     if (!c.u) return '';
     var fav = '<b>' + esc(c.fav) + '</b>', pf = pc(c.u[c.fi]), s;
-    s = c.u[c.fi] < 0.5 ? 'Partido parejo: ' + fav + ' es el favorito pero no llega a 50% (' + pf + '%).' : fav + ' es favorito (' + pf + '%).';
-    if (c.f && c.mod) { var mismo = (c.mod[0] >= c.mod[2]) === (c.fi === 0); s += mismo ? ' El Modelo OVA dice lo mismo.' : ' El Modelo OVA lo ve distinto: le da más al otro.'; }
+    var moneda = !c.empate && pf <= 52;   /* EE. UU. a 50-52%: no hay favorito de verdad, y el Ganador (cuota de DraftKings) puede salir el otro */
+    s = moneda ? 'Juego parejo: gana cualquiera (' + fav + ' ' + pf + '%).' : c.u[c.fi] < 0.5 ? 'Partido parejo: ' + fav + ' es el favorito pero no llega a 50% (' + pf + '%).' : fav + ' es favorito (' + pf + '%).';
+    if (c.f && c.mod && !moneda) { var mismo = (c.mod[0] >= c.mod[2]) === (c.fi === 0); s += mismo ? ' El Modelo OVA dice lo mismo.' : ' El Modelo OVA lo ve distinto: le da más al otro.'; }
     if (d && d.j) {
       var j = d.j, esGan = j.id === 'L' || j.id === 'V';
-      s += ' Lo más seguro es <b>' + j.n + '</b> (' + pc(j.p) + '%)' + (esGan || c.u[c.fi] < 0.4 ? '.' : '; ganar solo ' + esc(c.fav) + ' paga más, pero falla ' + (100 - +pf) + ' de cada 100.');
+      s += ' Lo más seguro es <b>' + j.n + '</b> (' + pc(j.p) + '%)' + (esGan || moneda || c.u[c.fi] < 0.4 ? '.' : '; ganar solo ' + esc(c.fav) + ' paga más, pero falla ' + (100 - +pf) + ' de cada 100.');
     } else if (d && d.js) s += ' Ninguna jugada se sostiene a buen precio: no hace falta jugarlo.';
     return '<div class="pvCorto"><b>En corto:</b> ' + s + '</div>';
   }
@@ -361,7 +364,8 @@
   function barraHtml(c, d) {
     var j = d && (d.j || (d.t && d.t.gan)); if (!j) return '';
     var k = d.j ? d.kal : null, cu = Math.round(j.c), ok = (c.empate ? seCalifica(j.id) : calificarUS(j.id, 1.5, 1, 0) !== null) && americana(j.c) != null && !!c.guardar;
-    var arriba = k ? 'En Kalshi: el <b>' + k.s + '</b> de «' + esc(k.m) + '»' : (j.kal ? 'Kalshi' : 'La casa') + ' · ' + j.n;
+    var arriba = k ? 'Kalshi · compras el <b>' + k.s + '</b>' :   /* el mercado completo ya sale arriba, en la jugada */
+      (j.kal ? 'Kalshi' : 'La casa') + ' · ' + j.n;
     var tope = d.j ? ' <small>no más de ' + j.tope + '¢</small>' : '';
     return '<div class="pvBar"><div><small>' + arriba + (d.j ? '' : ' (el favorito)') + '</small><b>' + cu + '¢' + tope + '</b>' +
       (d.j ? '<small>De cada 10 así, acierta cerca de ' + Math.round(10 * j.p) + '.</small>' : '') + '</div>' +
@@ -474,6 +478,14 @@
       '<section class="pvSec" data-pv-mod><div class="pvEt">El Modelo OVA · segunda opinión</div></section><div data-pv-numx></div></div>';
   }
 
+  /* Noche color (22-dic-2026): lo largo de Números (paso a paso, tramos, escaleras) sale plegado; las barras, el mercado y el modelo quedan a la vista */
+  function plegar(pNum) {
+    var D = root.document, l = [].slice.call(pNum.querySelectorAll('[data-pv-numx]>.pvSec')), pp = pNum.querySelector('[data-pv-paso]'); if (pp) l.unshift(pp.parentNode);
+    l.forEach(function (x) { var et = x.querySelector('.pvEt'); if (!et || x.style.display === 'none') return;
+      var d = D.createElement('details'), m = D.createElement('summary'); d.className = 'pvSec pvPl'; m.className = 'pvEt'; m.innerHTML = '<span>' + et.innerHTML + '</span>'; x.removeChild(et); d.appendChild(m);
+      while (x.firstChild) d.appendChild(x.firstChild); x.parentNode.replaceChild(d, x); });
+  }
+
   /* ---------- EQUIPOS ---------- */
   function equipos(paneFor, w, ctxV4, eL, eV) {
     var hijos = [].slice.call(paneFor.childNodes), grupos = [], cur = null;
@@ -548,6 +560,7 @@
     try { if (o.numMover) o.numMover(pNum.querySelector('[data-pv-numx]')); } catch (e) { }
     [].forEach.call(ver.querySelectorAll('details.comoLee'), function (x) { if (/Cómo se lee|confiable/i.test(x.textContent.slice(0, 80))) pNum.querySelector('.pvW').appendChild(x); });
     if (!o.paso) { var pp = pNum.querySelector('[data-pv-paso]'); if (pp) pp.parentNode.style.display = 'none'; }
+    if (D.documentElement.hasAttribute('data-col')) plegar(pNum);
     /* 5) Equipos: lo de Forma de antes + el contexto del paso 3 (cómo vienen jugando, memoria, observaciones) */
     var ctxV4 = []; try { var det = cajas[2] && cajas[2].querySelector('details[data-v4-ctx]'); if (det) ctxV4 = [].slice.call(det.childNodes).filter(function (n) { return !(n.tagName === 'SUMMARY'); });
       var sen = cajas[2] && [].slice.call(cajas[2].childNodes).filter(function (n) { return n !== det && n.nodeType === 1 && !/v4Paso|v4Tit/.test(n.className || '') && n.textContent.trim(); });
