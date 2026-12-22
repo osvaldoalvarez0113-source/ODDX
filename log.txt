@@ -1,0 +1,35 @@
+2024 juegos 2429
+500
+1000
+1500
+2000
+fallaron 0 otros eventos {"field_out":73822,"field_error":1112,"grounded_into_double_play":3222,"force_out":3479,"double_play":339,"fielders_choice":378,"fielders_choice_out":313,"triple_play":2}
+savant 2024-03-20 24
+savant 2024-03-27 395
+savant 2024-04-03 414
+savant 2024-04-10 424
+savant 2024-04-17 409
+savant 2024-04-24 417
+savant 2024-05-01 419
+savant 2024-05-08 407
+savant 2024-05-15 412
+savant 2024-05-22 409
+savant 2024-05-29 414
+savant 2024-06-05 417
+savant 2024-06-12 409
+savant 2024-06-19 416
+savant 2024-06-26 410
+savant 2024-07-03 424
+savant 2024-07-10 405
+savant 2024-07-17 388
+savant 2024-07-24 437
+savant 2024-07-31 407
+savant 2024-08-07 434
+savant 2024-08-14 410
+savant 2024-08-21 430
+savant 2024-08-28 441
+savant 2024-09-04 442
+savant 2024-09-11 441
+savant 2024-09-18 431
+savant 2024-09-25 407
+columnas pitches,player_id,player_name,total_pitches,pitch_percent,ba,iso,babip,slg,woba,xwoba,xba,hits,abs,launch_speed,launch_angle,spin_rate,velocity,effective_speed,whiffs,swings,takes,eff_min_vel,release_extension,pos3_int_start_distance,pos4_int_start_distance,pos5_int_start_distance,pos6_int_start_distance,pos7_int_start_distance,pos8_int_start_distance,pos9_int_start_distance,pitcher_run_exp,run_exp,bat_speed,swing_length,miss_distance,pa,bip,singles,doubles,triples,hrs,so,k_percent,bb,bb_percent,api_break_z_with_gravity,api_break_z_induced,api_break_x_arm,api_break_x_batter_in,hyper_speed,bbdist,hardhit_percent,barrels_per_bbe_percent,barrels_per_pa_percent,release_pos_z,release_pos_x,plate_x,plate_z,obp
