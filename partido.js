@@ -463,7 +463,7 @@
   function abrev(n) { n = String(n || ''); var w = n.split(/\s+/).filter(function (x) { return x.length > 2; }); return (w.length ? w[w.length - 1] : n).slice(0, 3).toUpperCase(); }
   function jugadasBase(c, conJug) {
     var f = c.filtros || [['todas', 'Todas'], ['gan', 'Ganador'], ['gol', 'Goles'], ['amb', 'Ambos'], ['t1', '1er tiempo']];
-    if (conJug) f.push(['jug', 'Jugadores']);
+    if (conJug && !f.some(function (x) { return x[0] === 'jug'; })) f.push(['jug', 'Jugadores']);   /* en NBA, NHL y NFL ya venía: salía dos veces */
     return '<div class="pvW" data-pv-jgs data-f="todas"><div class="pvFil">' + f.map(function (x) { return '<button type="button" data-f="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       '<div class="pvEt" style="margin-top:12px"><span>De más a menos probable</span><small>sale · cuesta</small></div>' +
       '<div data-pv-lista><div class="pvCarg">Leyendo las jugadas…</div></div>' + marcadorHtml(c) +
@@ -597,7 +597,7 @@
     tabs.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.tb[data-pv-t]'); if (!b) return; e.stopPropagation(); mostrar(b.getAttribute('data-pv-t')); });
     if (bodyEl._pvClick) bodyEl.removeEventListener('click', bodyEl._pvClick);   /* al repintar no se apilan los toques */
     bodyEl.addEventListener('click', bodyEl._pvClick = function (e) {
-      var t = e.target.closest && e.target.closest('[data-pv-ir],[data-pv-guardar],[data-pv-otra],.pvFil button'); if (!t || !bodyEl.contains(t)) return; e.stopPropagation();
+      var t = e.target.closest && e.target.closest('[data-pv-ir],[data-pv-guardar],[data-pv-otra],.pvFil button,.lcB'); if (!t || !bodyEl.contains(t)) return; e.stopPropagation();
       if (t.hasAttribute('data-pv-ir')) { var k = t.getAttribute('data-pv-ir'); if (k === 'evv') { var eb = tabs.querySelector('.evTabBtn'); if (eb) eb.click(); } else mostrar(k); return; }
       if (t.hasAttribute('data-pv-otra')) { pintarDecidir(pDec, c, null); pDec.querySelector('[data-pv-jug]').innerHTML = jugadaEsperando(c); cargarDecidir(pDec, c); return; }
       if (t.hasAttribute('data-pv-guardar')) { guardar(t, pDec._pvD, c); return; }
@@ -608,6 +608,8 @@
     cargarDecidir(pDec, c);
     /* las barras pueden mejorar cuando llegan los tiros a puerta */
     if (!c.barras) { var reb = setInterval(function () { if (!D.contains(pDec)) { clearInterval(reb); return; } if (pDec._pvListo) { clearInterval(reb); if (!(pDec._pvD && pDec._pvD.i)) return; var bb = pNum.querySelector('[data-pv-barras]'); if (bb) bb.innerHTML = barras(c, pDec._pvD); } }, 1500); }
+    /* 8) Noche color: Jugadas, Números y Equipos ordenados para leer el partido (lectura.js) */
+    try { if (root.OVALectura && D.documentElement.hasAttribute('data-col')) root.OVALectura.aplicar(bodyEl); } catch (e) { if (root.console) root.console.error('lectura.js', e); }
     return P;
   }
 
