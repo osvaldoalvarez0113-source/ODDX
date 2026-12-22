@@ -9,6 +9,7 @@
 var doc=root.document, html=doc&&doc.documentElement;
 var KEY='ova_interior';
 var UIS=[
+ {id:'color',n:'Noche color',d:'Noche, con el partido por dentro como la portada: tarjetas, barras y el color de cada deporte',sw:'linear-gradient(90deg,#0A0908 0 16%,#FF8A3D 16% 30%,#0A0908 30% 36%,#7FB7FF 36% 58%,#0A0908 58% 64%,#3DD68C 64% 84%,#0A0908 84%)'},
  {id:'noche',n:'Noche',d:'Negro liso como la pantalla Hoy: letra Archivo, líneas finas, dorado y azul. Sin brillos ni colores de fondo',sw:'linear-gradient(135deg,#0A0908 0 62%,#F0CE6B 62% 70%,#6B6250 70% 78%,#7FB7FF 78%)'},
  {id:'clasico',n:'Oro negro',d:'Negro con dorado, sobrio y elegante',sw:'linear-gradient(135deg,#0A0908,#3b2d10 60%,#C9A24A)'},
  {id:'cristal',n:'Cristal',d:'Vidrio sobre aurora que se mueve',sw:'radial-gradient(circle at 22% 28%,#35d6c4aa,transparent 50%),radial-gradient(circle at 80% 30%,#ff5fa8aa,transparent 48%),radial-gradient(circle at 70% 80%,#ffb347aa,transparent 50%),linear-gradient(165deg,#1b1147,#3a1a5e 48%,#5e2742)'},
@@ -34,8 +35,9 @@ var BY={};UIS.forEach(function(u){BY[u.id]=u;});
 /* 8-nov-2026: Osvaldo eligió quedarse con cuatro: Oro negro (Clásico con el tema Oro negro), Cristal, Paneles y Bento.
    Los demás ya no se ofrecen; quien tenía uno guardado pasa a Paneles. Oro negro y Cristal ponen su tema de color solos. */
 /* 20-dic-2026: Osvaldo pidió adentro el mismo look oscuro de la pantalla Hoy (uno.html) → diseño «Noche», el primero de la lista y el suyo por defecto una vez (ova_ui_noche1). */
-var VIS=['noche','clasico','cristal','paneles','bento'];
-var TEMA={noche:'oro',clasico:'oro',cristal:'cristal'};
+/* 21-dic-2026: «Noche color» = Noche + html[data-col]; lo de color vive en partido.js (Decidir, Jugadas y Números). Es el suyo una vez (ova_ui_color1) si tenía Noche. */
+var VIS=['color','noche','clasico','cristal','paneles','bento'];
+var TEMA={color:'oro',noche:'oro',clasico:'oro',cristal:'cristal'};
 
 var CSS=`
 .uiSec .uiSeg{display:none}
@@ -703,6 +705,7 @@ function colorear(){
 /* ===================================================================== selector */
 var ST={id:'clasico'};
 function leer(){ try{ if(!root.localStorage.getItem('ova_ui_noche1')){ root.localStorage.setItem('ova_ui_noche1','1'); root.localStorage.setItem('ova_ui_r6','1'); root.localStorage.setItem(KEY,'noche'); root.localStorage.setItem('ova_skin','oro'); }
+ if(!root.localStorage.getItem('ova_ui_color1')){ root.localStorage.setItem('ova_ui_color1','1'); if(root.localStorage.getItem(KEY)==='noche') root.localStorage.setItem(KEY,'color'); }
  if(!root.localStorage.getItem('ova_ui_r6')){ root.localStorage.setItem('ova_ui_r6','1'); root.localStorage.setItem(KEY,'clasico'); } var v=root.localStorage.getItem(KEY); if(VIS.indexOf(v)>=0) return v; if(v&&BY[v]){ root.localStorage.setItem(KEY,'paneles'); return 'paneles'; } return 'clasico'; }catch(e){ return 'clasico'; } }
 function inyectar(){
   if(doc.getElementById('uiInteriorCss')) return;
@@ -711,8 +714,9 @@ function inyectar(){
 function aplicar(id,opts){
   opts=opts||{}; if(!BY[id]) id='clasico'; ST.id=id; inyectar();
   if(opts.guardar!==false){ try{ root.localStorage.setItem(KEY,id); }catch(e){} }
-  if(id==='clasico') html.removeAttribute('data-ui'); else html.setAttribute('data-ui',id);
-  if(id==='noche'&&!doc.getElementById('uiArchivo')){ try{ var lk=doc.createElement('link'); lk.id='uiArchivo'; lk.rel='stylesheet'; lk.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,300..800&display=swap'; (doc.head||html).appendChild(lk); }catch(e){} }
+  if(id==='clasico') html.removeAttribute('data-ui'); else html.setAttribute('data-ui',id==='color'?'noche':id);
+  if(id==='color') html.setAttribute('data-col','1'); else html.removeAttribute('data-col');
+  if((id==='noche'||id==='color')&&!doc.getElementById('uiArchivo')){ try{ var lk=doc.createElement('link'); lk.id='uiArchivo'; lk.rel='stylesheet'; lk.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,300..800&display=swap'; (doc.head||html).appendChild(lk); }catch(e){} }
   if(!opts.inicial){ iconos(); colorear(); marcar(); ponerTema(id); }
   /* cambiar de diseño cambia si la cabecera del juego es pegajosa: se vuelve a medir para que las pestañas no queden flotando */
   try{ root.requestAnimationFrame(function(){ if(typeof root.medirHead==='function') [].forEach.call(doc.querySelectorAll('.game.open'),root.medirHead); }); }catch(e){}
