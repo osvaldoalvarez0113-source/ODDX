@@ -98,7 +98,7 @@
       });
     });
     c.sort(function (a, b) { return (b.s - a.s) || (b.tit - a.tit); });
-    var out = [], us = {}; c.forEach(function (x) { if (out.length < 2 && !us[x.id]) { us[x.id] = 1; x.respaldo = !!(x.t && x.t.n >= 5 && x.t.h / x.t.n >= 0.6); out.push(x); } });
+    var out = [], us = {}; c.forEach(function (x) { if (out.length < 3 && !us[x.id]) { us[x.id] = 1; x.respaldo = !!(x.t && x.t.n >= 5 && x.t.h / x.t.n >= 0.6); out.push(x); } });
     return out;
   }
   /* pick guardado + resumen final → ganado / perdido / push (no jugó) / null (todavía no se sabe) */
@@ -159,7 +159,7 @@
       var sub = function (a) { var s = {}; Object.keys(a).forEach(function (i) { if (acc[i]) s[i] = a[i]; }); return s; };
       var pr = d.pr, hh = salio ? hoy : null, idsH = principales(sub(H.acc), pr, 3, hh), idsA = principales(sub(A.acc), pr, 3, hh), todos = idsH.concat(idsA);
       var hay = todos.some(function (i) { return pr[i]; }), top = jugadas(todos.filter(function (i) { return arranca(acc[i], hh); }), acc, pr);
-      var h = '<h3 style="margin-top:0">⭐ Las 2 jugadas del partido</h3>';
+      var h = '<h3 style="margin-top:0">⭐ Las 3 jugadas del partido</h3>';
       if (!hay) h += '<div class="aviso">Todavía no hay líneas de la casa (salen pocos días antes). Por ahora, solo lo que cada jugador hizo en sus últimos partidos.</div>';
       else if (!salio) h += '<div class="nota">Los % son <b>si sale de titular</b>. La alineación sale cerca de 1 hora antes: vuelve a mirar.</div>';
       if (!top.length) h += '<div class="pick no"><b>Nada claro aquí</b>Ningún titular fijo da una jugada clara.</div>';

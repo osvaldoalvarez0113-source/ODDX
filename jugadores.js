@@ -4,7 +4,7 @@
    principales de cada equipo con:
      · la probabilidad de cada línea (precio sin margen = lo que mejor predice, medido),
      · cuántas veces la pasó en sus últimos juegos y su promedio de la temporada,
-     · «Las 2 jugadas del juego»: las 2 líneas más probables, de jugadores distintos (sin las de cuota peor que −250).
+     · «Las 3 jugadas del juego»: las 3 líneas más probables, de jugadores distintos (sin las de cuota peor que −250).
    NBA: puntos, rebotes, asistencias, triples, pts+reb+ast · NHL: puntos, asistencias, tiros a puerta (y atajadas)
    NFL: yardas de pase / carrera / recepción, pases de TD y recepciones. En la NFL ESPN trae la línea pero NO el precio:
    ahí la jugada sale solo del historial del jugador y se avisa.
@@ -160,14 +160,14 @@
     });
     return c;
   }
-  /* las 2 jugadas del juego: más probables según el precio (hasta 72%); si empatan, la que más veces pasó.
+  /* las 3 jugadas del juego (eran 2 hasta el 22-dic-2026): más probables según el precio (hasta 72%); si empatan, la que más veces pasó.
      Sin precio: la que más veces pasó (con 4+ juegos). Nunca dos del mismo jugador. «respaldo» = la pasó 6+ de cada 10 (5+ juegos). */
   function jugadas(cands) {
     var r = function (x) { return x.t && x.t.n ? x.t.h / x.t.n : 0.5; };
     var s = function (x) { return x.p !== null ? x.p : (x.t.h + 1) / (x.t.n + 2); };
     var l = cands.filter(function (x) { return x.p !== null ? x.p <= TOPE : (x.t && x.t.n >= 4); }).sort(function (a, b) { return (s(b) - s(a)) || (r(b) - r(a)); });
     var out = [], usados = {};
-    l.forEach(function (x) { if (out.length < 2 && !usados[x.id]) { usados[x.id] = 1; x.respaldo = !!(x.t && x.t.n >= 5 && x.t.h / x.t.n >= 0.6); out.push(x); } });
+    l.forEach(function (x) { if (out.length < 3 && !usados[x.id]) { usados[x.id] = 1; x.respaldo = !!(x.t && x.t.n >= 5 && x.t.h / x.t.n >= 0.6); out.push(x); } });
     return out;
   }
   /* boxscore del summary → {atleta: {mercado: valor}} solo de los que jugaron */
@@ -238,7 +238,7 @@
       (sinPrecio ? '<b>En este juego ESPN trae la línea pero no el precio</b>, así que no hay % de la casa: el lado sale solo de cuántas veces el jugador la pasó en sus últimos juegos. Son muy pocos juegos; tómalo como una pista, no como una probabilidad. '
         : 'El % es el precio <b>sin el margen de la casa</b>: medido en ' + d.medido + ', lo que dice ese número pasa casi exacto, así que es la mejor probabilidad que hay. ') +
       '«Pasó» es cuántas veces el jugador pasó ese lado en sus últimos juegos (hasta 10) y «prom.» su promedio de la temporada: sirven de respaldo, no mejoran el precio. ' +
-      '«Las 2 jugadas» deja fuera las líneas de más de 72% (cuota peor que −250) porque casi no pagan. ' +
+      '«Las 3 jugadas» deja fuera las líneas de más de 72% (cuota peor que −250) porque casi no pagan. ' +
       '<b>Ojo:</b> en esa misma medición, apostar todas las props perdía por el margen de la casa (6-8%). Lo más probable no es lo mismo que rentable. ' +
       'Si el jugador no juega, la casa devuelve la apuesta y aquí cuenta como «push».</details>';
   }
@@ -261,7 +261,7 @@
         var cands = candidatas(props, todos, logs, dep), top = jugadas(cands);
         var sinPrecio = todos.every(function (id) { return Object.keys(props[id]).every(function (k) { return props[id][k].pO === null; }); });
         var nm = function (id) { return (nom[id] && nom[id].n) || ('Jugador ' + id); };
-        var h = '<h3 style="margin-top:0">⭐ Las 2 jugadas del juego</h3>';
+        var h = '<h3 style="margin-top:0">⭐ Las 3 jugadas del juego</h3>';
         if (sinPrecio) h += '<div class="aviso">ESPN no trae el precio de estas líneas: salen solo del historial del jugador.</div>';
         if (!top.length) h += '<div class="pick no"><b>Nada claro aquí</b>' + (sinPrecio ? 'Todavía hay muy pocos juegos de estos jugadores para elegir un lado.' : 'Las líneas de este juego no dan una jugada dentro del tope.') + '</div>';
         top.forEach(function (x, i) {
