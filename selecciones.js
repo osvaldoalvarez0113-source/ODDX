@@ -103,7 +103,7 @@ function urlSegura(u){ u=String(u||''); return /^https?:\/\/[^\s"'<>`]+$/.test(u
      escudoLocal: urlSegura(h.team.logo), escudoVisita: urlSegura(a.team.logo),
      hrefLocal: null, hrefVisita: null,
      ts: ts, fecha: fechaPunto(d), hora: '',
-     horaLocal: d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
+     horaLocal: d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}),
      terminado: terminado, enVivo: enVivo && !terminado,
      marcadorVivo: (enVivo && !terminado && gl !== null && gv !== null) ? {l:gl, v:gv} : null,
      golesLocal: terminado ? gl : null, golesVisita: terminado ? gv : null
@@ -479,7 +479,7 @@ function urlSegura(u){ u=String(u||''); return /^https?:\/\/[^\s"'<>`]+$/.test(u
     return (j.prox||[]).filter(function(x){ return x.d > Date.now()-2.5*3600e3; }).map(function(x){
      var d = new Date(x.d);
      return {id:x.id, local:nomSeguro(x.h), visita:nomSeguro(x.a), escudoLocal:urlSegura(x.eh), escudoVisita:urlSegura(x.ea), hrefLocal:null, hrefVisita:null,
-      ts:x.d, fecha:fechaPunto(d), hora:'', horaLocal:d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
+      ts:x.d, fecha:fechaPunto(d), hora:'', horaLocal:d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}),
       terminado:false, enVivo:false, marcadorVivo:null, golesLocal:null, golesVisita:null, sl:x.sl, tipo:x.t, tipoTxt:tipoTxt[x.t]||x.t, neutral:!!x.n};
     });
    }, function(e){ errores.push('hist-selecciones.json: '+e.message); return []; }) : bajarSlug(SEL[clave].slugs[0], dias, errores);

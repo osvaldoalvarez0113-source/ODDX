@@ -65,7 +65,8 @@ html[data-ui="noche"] h3{border-bottom:1px solid var(--line)!important;font-fami
 html[data-ui="noche"] .tabs{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important}
 html[data-ui="noche"] .tabs .tb{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--mut)!important}
 html[data-ui="noche"] .tabs .tb.on{color:#F0CE6B!important;box-shadow:inset 0 -2px 0 #F0CE6B!important;background:none!important}
-html[data-ui="noche"] .navbar,html[data-ui="noche"] .tabbar{background:rgba(10,9,8,.97)!important;border-top:1px solid var(--line)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-ui="noche"] .navbar,html[data-ui="noche"] .tabbar{background:#0A0908!important;border-top:1px solid var(--line)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-ui="noche"] .navbar button,html[data-ui="noche"] .navbar button span,html[data-ui="noche"] .tabbar .tbar-btn .lb{font-weight:500!important}
 html[data-ui="noche"] .navbar button.on,html[data-ui="noche"] .tabbar .tbar-btn.on{color:#F0CE6B!important;background:none!important;box-shadow:none!important}
 html[data-ui="noche"] .navbar button.on svg,html[data-ui="noche"] .tabbar .tbar-btn.on svg{filter:none!important}
 html[data-ui="noche"] .diaBtn{background:none!important;border:1px solid var(--line2)!important;color:var(--mut)!important}

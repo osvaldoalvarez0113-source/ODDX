@@ -630,7 +630,7 @@ function etiquetaDia(ts){
   if(df===0) return 'Hoy'; if(df===1) return 'Mañana'; if(df===-1) return 'Ayer';
   return DIAS[d.getDay()]+' '+d.getDate()+' '+MESES[d.getMonth()];
 }
-const horaTxt=ts=>new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+const horaTxt=ts=>new Date(ts).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 function hace(ts){ const n=Math.floor((Date.now()-ts)/864e5); return n<=0?'hoy':(n<45?'hace '+n+' d':new Date(ts).getDate()+'/'+(new Date(ts).getMonth()+1)); }
 
 // ---------- juegos ----------

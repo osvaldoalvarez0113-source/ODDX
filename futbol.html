@@ -1143,7 +1143,7 @@ function extraerPartidos(html){
     var clave = nombreLocal+'|'+nombreVisita+'|'+fecha+'|'+hora;
     if(partidos.some(function(p){ return p.clave===clave; })) return;
     var horaDt = (!esFinal && fecha && hora) ? horaLocalDispositivo(fecha, hora) : null;
-    var horaLocalTxt = horaDt ? horaDt.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : '';
+    var horaLocalTxt = horaDt ? horaDt.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : '';
     partidos.push({
       clave: clave, local: nomSeguro(nombreLocal), visita: nomSeguro(nombreVisita),
       escudoLocal: escudos[0].src, escudoVisita: escudos[1].src,
@@ -1328,7 +1328,7 @@ function pendientesDesdeESPN(slug){
           if(c.homeAway==='home'){ logoL = urlSegura(c.team && c.team.logo); abL = sig(c); rcL = rec(c); }
           else if(c.homeAway==='away'){ logoV = urlSegura(c.team && c.team.logo); abV = sig(c); rcV = rec(c); }
         });
-        var dt = new Date(p.ts), hl = dt.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+        var dt = new Date(p.ts), hl = dt.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
         out.push({clave:p.local+'|'+p.visita+'|'+p.fecha+'|ESPN', local:p.local, visita:p.visita, escudoLocal:logoL, escudoVisita:logoV, abL:abL, abV:abV, rcL:rcL, rcV:rcV,
           hrefLocal:null, hrefVisita:null, hora:hl, horaLocal:hl, fecha:p.fecha, terminado:false, enVivo:false, marcadorVivo:null,
           golesLocal:null, golesVisita:null, ts:p.ts});
