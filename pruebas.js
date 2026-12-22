@@ -3058,7 +3058,33 @@ console.log('\n· Marcador en vivo de la tarjeta (marcador.js)');
  ok('fútbol, NBA, NHL y NFL usan el marcador nuevo y ya no pintan todo de rojo',['futbol.html','nba.html','nhl.html','nfl.html'].every(f=>/<script src="marcador\.js">/.test(rd(f)))&&['futbol.html','nba.html','usdeporte.js'].every(f=>/OVAMarcador\.poner\(/.test(rd(f))&&/OVAMarcador\.html\(/.test(rd(f))&&!/style="color:var\(--bad\)">🔴/.test(rd(f))));
  ok('cabecera del partido: ya empezado dice «Antes del juego» o, si el precio es en vivo, «Precio de ahora»',/vivo \? 'Precio de ahora' : 'Antes del juego'/.test(rd('partido.js')));
 }
-(async()=>{ await t_envivo(); await t_cierre(); await t_respaldo(); await t_sw(); await t_publico(); })().then(()=>{
+console.log('\n· Historial fijo: lo que OVA dijo y cuándo, sin borrar');
+async function t_historial(){ const HF=require(path.join(__dirname,'scripts/historial_fijo.js')), os=require('os'), d=fs.mkdtempSync(path.join(os.tmpdir(),'hf-')), T0=Date.parse('2026-12-22T00:00:00Z'), ini=T0+3*36e5, m=6e4;
+ const f=(key,o)=>Object.assign({key,dep:'nba',liga:'NBA',ts:ini,par:'A – B',t:'Gana B',lado:'L',l:null,p:.62,c:63,kal:true,dice:'si'},o), arch=()=>fs.readdirSync(d+'/historial').sort().map(x=>fs.readFileSync(d+'/historial/'+x,'utf8')).join(''), evs=()=>arch().trim().split('\n').map(x=>JSON.parse(x)), nada=async()=>0, op={ver:'v1',commit:'c1'};
+ await HF.vuelta(d,{p:{a:f('a'),b:f('b')},h:{z:f('z',{p:.42,c:41})}},{a:'si',b:'si',z:'no'},nada,T0,op); const uno=arch();
+ ok('historial fijo: la primera vuelta anota el motor y cada jugada con %, precio, hora y versión',evs().map(x=>x.e).join()==='motor,sale,sale,sale'&&evs()[1].p===.62&&evs()[1].c===63&&evs()[1].a==='2026-12-22T00:00:00Z'&&evs()[1].ver==='v1');
+ await HF.vuelta(d,{p:{a:f('a',{p:.625}),b:f('b')},h:{z:f('z',{p:.42,c:41})}},{a:'si',b:'si',z:'no'},nada,T0+30*m,op);
+ ok('historial fijo: si nada cambió (menos de 1 punto y mismo precio) no agrega líneas',arch()===uno);
+ await HF.vuelta(d,{p:{a:f('a',{t:'Menos de 220.5',lado:'N',l:220.5,p:.6,c:61})},h:{}},{a:'si',b:'no'},nada,T0+60*m,op);
+ ok('historial fijo: otra jugada en el mismo juego = «cambia»; la que ya no se sostiene = «retira»; un juego que no se pudo mirar (z) NO se da por retirado',evs().slice(4).map(x=>x.e+x.key).join()==='cambiaa,retirab');
+ ok('historial fijo: lo viejo queda letra por letra igual',arch().indexOf(uno)===0);
+ await HF.vuelta(d,{p:{a:f('a',{p:.9})},h:{}},{a:'si'},nada,ini+m,op);
+ ok('historial fijo: ya empezado el juego no se anota nada antes de tiempo ni después',evs().length===6);
+ let pidio=[]; await HF.vuelta(d,{p:{},h:{}},{},async R=>{ Object.values(R.picks).forEach(p=>{ pidio.push(p.key+p.lado); if(p.ts!==ini) throw 1; p.res=p.lado==='N'?1:0; p.fin='100–99'; }); },ini+4*36e5,Object.assign({},op,{ver:'v2'}));
+ const re=evs().filter(x=>x.e==='resultado');
+ ok('historial fijo: califica TODAS las que se dieron, también la cambiada y la retirada',pidio.sort().join()==='aL,aN,bL,zL'&&re.length===4&&re.filter(x=>x.res===1).length===1);
+ ok('historial fijo: si cambia el motor queda anotado',evs().filter(x=>x.e==='motor').map(x=>x.ver).join()==='v1,v2');
+ const g=HF.grupos(evs()); ok('historial fijo: separa la primera, la última, la cambiada y la retirada',g.primera.n===2&&g.ultima.n===1&&g.ultima.si===1&&g.cambiada.n===1&&g.retirada.n===1&&g.sinprecio.n===0,JSON.stringify(g));
+ const antes=arch(); await HF.vuelta(d,{p:{},h:{}},{},async()=>{ throw new Error('no debía pedir nada'); },ini+5*36e5,Object.assign({},op,{ver:'v2'}));
+ ok('historial fijo: lo ya calificado no se vuelve a pedir ni a anotar',arch()===antes);
+ const bien=HF.revisar(d).ok, fx=d+'/historial/'+fs.readdirSync(d+'/historial').sort()[0], tx=fs.readFileSync(fx,'utf8');
+ fs.writeFileSync(fx,tx.replace('"p":0.62','"p":0.72')); const mal1=HF.revisar(d).ok; fs.writeFileSync(fx,tx.split('\n').filter((_,i)=>i!==2).join('\n')); const mal2=HF.revisar(d).ok; fs.writeFileSync(fx,tx);
+ ok('historial fijo: la cadena cuadra, y se nota si alguien cambia un % o borra una línea',bien&&!mal1&&!mal2);
+ ok('historial fijo: la versión del motor es la huella de los archivos que calculan, y todos existen',/^[0-9a-f]{10}$/.test(HF.version())&&HF.version()===HF.version()&&['calculadora.js','uno.js','kalshivivo.js'].every(x=>HF.MOTOR.includes(x)));
+ const ur=rd('scripts/uno_registro.js'); ok('historial fijo: va después de guardar el récord y, si falla, el récord sigue igual',ur.indexOf('fs.writeFileSync(REG')<ur.indexOf('HF.vuelta(')&&/try \{ const h = await HF\.vuelta/.test(ur));
+ fs.rmSync(d,{recursive:true});
+}
+(async()=>{ await t_historial(); await t_envivo(); await t_cierre(); await t_respaldo(); await t_sw(); await t_publico(); })().then(()=>{
  console.log('\n'+(fallas?'✗ '+fallas+' FALLAS de '+total+' pruebas':'✓ TODO BIEN: '+total+' pruebas pasaron'));
  process.exit(fallas?1:0);
 }).catch(e=>{console.log('ERROR en pruebas',e);process.exit(1);});

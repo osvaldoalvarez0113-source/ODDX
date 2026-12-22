@@ -9,11 +9,12 @@
    3. Resume por deporte, por tipo de jugada, por tramo de %, y «la mejor de cada día» (C.escoger en modo aciertos: la más probable de 70¢ o menos de ese día, solo días ya terminados).
    4. La hembra del día (19-dic-2026): guarda aparte, en «hem», cada no favorito de 40 a 50% que Kalshi vende a su % o menos (C.esHembra) en los juegos por empezar,
       para ver con juegos de verdad si gana lo que dice. No cuenta en «todo»: no es una jugada de la regla.
+   5. Aparte, el historial fijo (historial_fijo.js, 21-dic-2026): anota sin borrar nunca cada jugada que sale, cambia o se retira. Si falla, el récord sigue igual.
    Uso: node scripts/uno_registro.js carpeta   (escribe uno-registro.json, todo, y uno.json, lo que lee la app, en la rama «uno») */
 const fs = require('fs'), path = require('path'), f0 = global.fetch;
 /* en el teléfono valores-nba.json se pide al mismo sitio; aquí se lee del repo */
 global.fetch = (u, o) => /^valores-nba\.json/.test(String(u)) ? Promise.resolve(new Response(fs.readFileSync(path.join(__dirname, '../valores-nba.json')))) : f0(u, o);
-const C = require('../calculadora.js'), T = require('../tiempo.js'), U = require('../uno.js');
+const C = require('../calculadora.js'), T = require('../tiempo.js'), U = require('../uno.js'), HF = require('./historial_fijo.js');
 const DIR = process.argv[2] || '.', REG = path.join(DIR, 'uno-registro.json'), VENTANA = 6 * 36e5, DIA = ts => new Date(ts - 6 * 36e5).toISOString().slice(0, 10);   /* día de Houston */
 const leer = () => { let R; try { R = JSON.parse(fs.readFileSync(REG, 'utf8')); } catch (e) { R = { desde: Date.now(), picks: {} }; } if (!R.hem) R.hem = {}; return R; };
 
@@ -79,6 +80,8 @@ async function correr(ahora) {
   const cal = await calificar(R, ahora), res = resumen(R, ahora);
   fs.writeFileSync(REG, JSON.stringify(R)); fs.writeFileSync(path.join(DIR, 'uno.json'), JSON.stringify(res));
   console.log('OVA Uno récord: miré ' + x.juegos + ' juegos que empiezan en 6 horas · guardé ' + puso + ' · quité ' + quito + ' · califiqué ' + cal + ' · total ' + res.todo.si + ' de ' + res.todo.n + ' (esperaba ' + res.todo.esp + ') · abiertos ' + res.abiertos);
+  try { const h = await HF.vuelta(DIR, { p: nuevos, h: hn }, x.ve, calificar, Date.now()); console.log('Historial fijo: ' + h.nuevas + ' líneas nuevas · ' + h.resultados + ' resultados · motor ' + h.ver); }
+  catch (e) { console.log('::warning::Historial fijo: falló ' + e.message); }
 }
 if (require.main === module) correr(Date.now()).catch(e => { console.log('OVA Uno récord: falló', e.message); process.exit(1); });
 module.exports = { fila, suma, resumen, ayerDe, sieteDe, semDep, VENTANA, calificar, DIA, tipoDe, tramoDe, TRAMOS };

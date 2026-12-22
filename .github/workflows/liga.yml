@@ -16,6 +16,7 @@ on:
       - "scripts/disparo-pinnacle.js"
       - "scripts/disparo-otros.js"
       - "scripts/uno_registro.js"
+      - "scripts/historial_fijo.js"
       - ".github/workflows/liga.yml"
 
 permissions:
@@ -62,7 +63,13 @@ jobs:
           (git init -q -b uno && git fetch -q --depth 1 "$URL" uno && git checkout -q -B uno FETCH_HEAD) || echo "primera corrida"
           cd "$GITHUB_WORKSPACE" && node scripts/uno_registro.js /tmp/uno
           cd /tmp/uno && git config user.name "liga-ova" && git config user.email "liga-ova@users.noreply.github.com"
-          git add -A && git commit -q -m "uno $(date -u +%FT%TZ)" || exit 0
+          # El historial fijo solo crece: si una vuelta le quitara o cambiara una linea, se deja como estaba y se avisa.
+          git add -A
+          if git diff --cached --numstat -- historial | awk '$2 != 0 {m=1} END {exit !m}' || ! node "$GITHUB_WORKSPACE/scripts/historial_fijo.js" revisar .; then
+            echo "::warning::Historial fijo: la vuelta tocaba lineas viejas o no cuadra; se deja como estaba"
+            git reset -q -- historial || true; git checkout -q -- historial 2>/dev/null || true; git clean -fdq historial
+          fi
+          git commit -q -m "uno $(date -u +%FT%TZ)" || exit 0
           for i in 1 2 3 4; do git push -q "$URL" HEAD:uno && exit 0; sleep 5; git pull -q --rebase "$URL" uno || true; done; exit 1
       - name: Disparar los escaneres de Pinnacle (NHL/NFL y futbol/NBA)
         # GitHub atrasaba sus horarios propios hasta 18 h. La liga corre a su hora (cron-job.org), asi que ella los dispara:
