@@ -190,6 +190,23 @@
     K + '.pvHead .br i:first-child{background:var(--pI)}' + K + '.pvHead .br i:last-child,' + K + '.pvHead .br.dos i:nth-child(2){background:var(--pD);border-radius:12px}' +
     K + '.pvHead .ps b{font-size:36px}' + K + '[data-pv-fav="i"] .pvHead .ps div:first-child b{color:var(--dep)}' + K + '[data-pv-fav="d"] .pvHead .ps div:last-child b{color:var(--dep)}' +
     K + '.game.open>.head .gnLp{display:none!important}' +   /* el % ya sale grande abajo */
+    /* 22-dic-2026: al abrir un partido, los dos equipos grandes y cada % debajo del suyo */
+    K + '.game.open>.head:has(.eq>.ab){grid-template-columns:repeat(3,minmax(0,1fr))!important;padding:18px 8px 0!important}' +
+    K + '.game.open>.head:has(.eq>.ab) .crestpair>.eq:first-child,html[data-col] .game.open>.head:has(.eq>.ab) .crestpair>.eq:last-child{justify-self:center!important;align-items:center!important;text-align:center!important}' +
+    K + '.game.open>.head:has(.eq>.ab) .eq>img{width:84px!important;height:84px!important;margin:0 0 8px!important}' +
+    K + '.game.open>.head .eq>.ab{display:none!important}' +
+    K + '.game.open>.head .eq>.rc{font-size:14px!important}' +
+    K + '.pvHead{display:flex;flex-direction:column;padding-top:6px}' +
+    K + '.pvHead .ps,html[data-col] .pvHead .ps.dos{order:1;margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}' +
+    K + '.pvHead .ps.dos div:last-child{grid-column:3}' +
+    K + '.pvHead .ps div,html[data-col] .pvHead .ps div:last-child,html[data-col] .pvHead .ps.dos div:last-child{display:flex;flex-direction:column-reverse;text-align:center}' +
+    K + '.pvHead .ps span{font-size:17px;font-weight:600;color:var(--txt);white-space:normal;line-height:1.15;margin-bottom:3px}' +
+    K + '.pvHead .ps b{font-size:42px;font-weight:700}' +
+    K + '.pvHead .ps:not(.dos) div:nth-child(2) span{font-size:14px;font-weight:400;color:var(--mut)}' +
+    K + '.pvHead .ps:not(.dos) div:nth-child(2) b{font-size:26px;color:var(--mut)}' +
+    K + '.pvHead .an{order:0;margin:0 0 6px}' +
+    K + '.pvHead .br{order:2;margin-top:12px}' +
+    K + '.pvHead .fu{order:3;font-size:13px;color:var(--mut);margin-top:9px}' +
     /* pestañas en pastilla */
     K + '.body .tabs.pvTabs{gap:3px!important;background:var(--bg1)!important;border:1px solid var(--line2)!important;border-radius:14px!important;padding:4px!important;margin:14px 0!important}' +
     K + '.body .tabs.pvTabs .tb{flex:1 0 auto!important;border:0!important;border-radius:10px!important;min-height:42px!important;padding:0 8px!important;font-size:13px!important}' +

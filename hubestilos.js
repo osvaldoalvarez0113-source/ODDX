@@ -386,11 +386,11 @@ html[data-hub="noche"],html[data-hub="noche"] body{background:#0A0908}
 .L-noche .nc-b>span{position:relative;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 46%,transparent),color-mix(in srgb,var(--c) 14%,transparent) 72%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 66%,transparent)}
 .L-noche .nc-b em{position:absolute;top:-3px;right:-5px;min-width:19px;height:19px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:#3DD68C;color:#08130D;font:700 11px/1 Archivo,Inter,sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center;border:2px solid #0A0908}
 .L-noche .nc-b small{font-size:11.5px;color:#F7F2E7}
-.L-noche .nc-b.off{opacity:.4;filter:saturate(.3)}
-.L-noche .nc-b.off small{color:#857B66}
+.L-noche .nc-b.off>span{opacity:.62;filter:saturate(.45)}
+.L-noche .nc-b.off small{color:#B8AD95}
 .L-noche .nc-card{margin:22px 16px 0;background:#15130F;border:1px solid #2A251B;border-radius:20px;padding:18px 18px 16px}
 .L-noche .nc-h{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.16em;color:#F0CE6B}
-.L-noche .nc-h span+span{letter-spacing:0;color:#857B66}
+.L-noche .nc-h span+span{letter-spacing:0;color:#ADA28A}
 .L-noche .nc-mj{display:flex;align-items:center;gap:16px;margin-top:14px}
 .L-noche .nc-aro{position:relative;width:96px;height:96px;flex:none}
 .L-noche .nc-aro svg{display:block}
@@ -405,14 +405,14 @@ html[data-hub="noche"],html[data-hub="noche"] body{background:#0A0908}
 .L-noche .nc-ch .si i,.L-noche .nc-ch .es i{width:6px;height:6px;border-radius:50%;background:currentColor}
 .L-noche .nc-btn{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:14px;border-radius:12px;background:#F0CE6B;color:#14110A!important;font-size:14px;font-weight:600}
 .L-noche .nc-vh{display:flex;justify-content:space-between;align-items:center;margin:24px 20px 10px;font-size:11px;letter-spacing:.16em;color:#B8AD95}
-.L-noche .nc-vh span+span{letter-spacing:0;color:#857B66}
+.L-noche .nc-vh span+span{letter-spacing:0;color:#ADA28A}
 .L-noche .nc-vh i{font-style:normal;color:#FF6B5E}
 .L-noche .nc-vl{display:flex;gap:10px;overflow-x:auto;padding:0 16px 2px;scrollbar-width:none;touch-action:pan-x pan-y}
 .L-noche .nc-vl::-webkit-scrollbar{display:none}
 .L-noche .nc-v{flex:none;width:232px;background:#15130F;border:1px solid #2A251B;border-radius:18px;padding:13px 14px;box-sizing:border-box}
 .L-noche .nc-v .hd{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#B8AD95;gap:8px}
 .L-noche .nc-v .hd b{font-weight:500;color:#FF6B5E;white-space:nowrap}
-.L-noche .nc-v .hd b.fin{color:#857B66}
+.L-noche .nc-v .hd b.fin{color:#ADA28A}
 .L-noche .nc-v .sc{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:4px;margin-top:10px;font-size:15px}
 .L-noche .nc-v .sc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .L-noche .nc-v .sc b{font-weight:600}
@@ -434,7 +434,7 @@ html[data-hub="noche"],html[data-hub="noche"] body{background:#0A0908}
 .L-noche .nc-dt i.pe{border-style:dashed}
 .L-noche .nc-rc .ft{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px;color:#B8AD95}
 .L-noche .nc-rc .ft b{color:#F7F2E7}
-.L-noche .nc-no{margin:16px 20px 0;font-size:10.5px;color:#857B66;text-align:center}
+.L-noche .nc-no{margin:16px 20px 0;font-size:12px;color:#ADA28A;text-align:center}
 .L-noche.in .nc-e{animation:hlNcUp .55s cubic-bezier(.2,1,.3,1) both;animation-delay:calc(var(--i) * .06s)}
 .L-noche .nc-rc{cursor:pointer}
 .L-noche .nc-tg{margin-top:10px;padding-top:9px;border-top:1px solid #1F1B14;font-size:12px;color:#F0CE6B;text-align:center}
@@ -449,11 +449,11 @@ html[data-hub="noche"],html[data-hub="noche"] body{background:#0A0908}
 .L-noche .nc-lf em{flex:none;font-style:normal;font-size:12px;text-align:right;color:#B8AD95}
 .L-noche .nc-lf em.si{color:#3DD68C}
 .L-noche .nc-lf em.no{color:#FF6B5E}
-.L-noche .nc-lf em small{display:block;font-size:11px;color:#857B66;margin-top:2px}
+.L-noche .nc-lf em small{display:block;font-size:11px;color:#ADA28A;margin-top:2px}
 .L-noche .nc-mas{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:13px;color:#F0CE6B!important}
 .L-noche .nc-x{margin:18px 16px 0;background:#15130F;border:1px solid #2A251B;border-radius:18px;padding:14px 16px}
 .L-noche .nc-xt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:11px;letter-spacing:.16em;color:#B8AD95}
-.L-noche .nc-xt span+span{letter-spacing:0;font-size:12px;color:#857B66;text-align:right}
+.L-noche .nc-xt span+span{letter-spacing:0;font-size:12px;color:#ADA28A;text-align:right}
 .L-noche .nc-xp{margin:12px 0 0;font-size:12.5px;color:#B8AD95;line-height:1.4}
 .L-noche .nc-xp b{color:#F7F2E7;font-weight:500}
 .L-noche .nc-mf{display:flex;gap:8px;margin-top:12px}
@@ -1018,7 +1018,7 @@ function ncRecHtml(){
       var e=x.res===1?['Acertó','si']:x.res===0?['Falló','no']:['Sin final','pe'];
       return '<div class="nc-lf"><i class="'+e[1]+'"></i><div><b>'+rvEsc(x.t)+'</b><span>'+rvEsc((x.par||'')+' · '+(APPN[NC_DEP[x.dep]]||'')+' · '+Math.round(x.p*100)+'%'+(x.c>0?' · '+Math.round(x.c)+'¢':''))+'</span></div><em class="'+e[1]+'">'+e[0]+(x.fin?'<small>'+rvEsc(x.fin)+'</small>':'')+'</em></div>';
     }).join(''):'<p class="nc-s">La lista de cada jugada sale desde la próxima vuelta del robot (cada 30 minutos).</p>')+
-      '<a class="nc-mas" href="'+TOP.href+'#record">Ver el récord completo ›</a></div>';
+      '<a class="nc-mas" href="historial.html">Ver el récord completo ›</a></div>';
   }
   return '<div class="nc-rc" role="button" tabindex="0" aria-expanded="'+(ab?'true':'false')+'" data-nc-abre="rec">'+o+'<div class="ft"><div>'+sem+(sem&&tus?'<br>':'')+tus+'</div><span class="nc-tg">'+(ab?'Cerrar ▴':(ay&&ay.r&&ay.r.length?'Ver jugadas ▾':''))+'</span></div></div>'+lista;
 }

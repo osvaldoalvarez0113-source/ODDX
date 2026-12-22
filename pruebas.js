@@ -10,7 +10,7 @@ function sec(t){console.log('\n== '+t);}
 const rd=f=>fs.readFileSync(D+f,'utf8');
 function scriptsInline(f){const h=rd(f),out=[],re=/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;let m;while((m=re.exec(h)))out.push(m[1]);return out;}
 const APPS=['hub.html','panel.html','index.html','futbol.html','nba.html','nhl.html','nfl.html'];
-const JS=['veredicto4.js','partido.js','marcador.js','tuspicks.js','ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','reloj.js','relojus.js','tiempo.js','kalshivivo.js','calculadora.js','uno.js','lajugada.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','jugfutbol.js','scripts/medicion/props_futbol.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js','masprobable.js','scripts/jugadas.js'].filter(f=>fs.existsSync(D+f));
+const JS=['historial.js','historial-datos.js','veredicto4.js','partido.js','marcador.js','tuspicks.js','ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','reloj.js','relojus.js','tiempo.js','kalshivivo.js','calculadora.js','uno.js','lajugada.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','jugfutbol.js','scripts/medicion/props_futbol.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js','masprobable.js','scripts/jugadas.js'].filter(f=>fs.existsSync(D+f));
 
 /* ---------------- 1. sintaxis ---------------- */
 sec('Sintaxis');
@@ -3012,6 +3012,21 @@ var T_NBA; { const h=rd('nba.html'), P=require(path.join(__dirname,'partido.js')
   const c=await corre(b.g,()=>false); ok('NBA: y entonces el juego que faltaba aparece',c.n===20&&c.g.v===2);
   const v=JSON.parse(JSON.stringify(b.g)); delete v.v; v.hasta=new Date(2026,9,20).toISOString(); const d=await corre(v,()=>false); ok('NBA: una copia vieja con hueco se repasa entera una sola vez y queda completa',d.n===20&&d.pedidos.length===20);
   const e=await corre(d.g,()=>false); ok('NBA: después de eso vuelve a pedir solo los últimos días',e.n===20&&e.pedidos.length<=5); }); }
+/* ---------- Récord (historial.html, 22-dic-2026) ---------- */
+{ const lee=f=>fs.readFileSync(path.join(__dirname,f),'utf8'); globalThis.OVAForma=globalThis.OVAForma||require(path.join(__dirname,'forma.js')); globalThis.OVAEdge=globalThis.OVAEdge||require(path.join(__dirname,'ovaedge.js')); require(path.join(__dirname,'historial-datos.js'));
+ const M=globalThis.OVARecDatos,I=globalThis.OVARec,hj=lee('historial.js'),hd=lee('historial-datos.js'),hh=lee('historial.html');
+ const it=(id,p,res,o)=>Object.assign({id,dep:'nba',ruta:'basketball/nba',ext:id,ts:1e12,local:'Boston Celtics',visita:'Miami Heat',tit:'ova',p:{ova:p,modelo:p,mercado:p},res},o), pa=M.partidos({items:{a:it('a',[.7,.3,0],'L',{gl:100,gv:90}),b:it('b',[.4,.6,0],'L',{gl:99,gv:98}),c:it('c',[.8,.2,0],null),d:it('d',[.9,.1,0],'X')}},{}), m=M.mide(pa);
+ ok('Récord: lo pendiente y lo suspendido no cuentan en los aciertos',m.n===2&&m.w===1&&m.pend===1&&m.anul===1);
+ ok('Récord: el Brier es el mismo de la liga (suma de todos los resultados)',Math.abs(m.brier-(.18+.72)/2)<1e-9);
+ ok('Récord: el ROI solo usa jugadas con precio de Kalshi',(()=>{const z=M.mide([{r:1,p:.5,c:50,kal:true},{r:0,p:.6,c:60,kal:true},{r:1,p:.9,c:10,kal:false}]);return Math.abs(z.roi)<1e-9&&z.roiN===2;})());
+ ok('Récord: con menos de 30 dice que son pocas',M.mide(pa).nivel==='pocas');
+ ok('Récord: el buscador no mira tildes',M.filtra([{local:'Atlético',visita:''}],{q:'atletico'}).length===1);
+ const x={dep:'nba',local:'Oklahoma City Thunder',visita:'Phoenix Suns'},k=q=>{const r=I.enKalshi(q,x);return [r.s,r.k||'',r.e||r.m].join('|');};
+ ok('Récord: las jugadas se dicen como en Kalshi (el +, el Menos y «o empate» son un No)',k('Suns +6.5')==='No|ganaPor|Thunder'&&k('Menos de 220.5 puntos')==='No||Más de 220.5 puntos'&&k('Suns o empate')==='No|gana|Thunder'&&k('Gana Suns')==='Sí||Gana Suns');
+ ok('Récord: solo lee: no guarda, no borra y no manda nada',!/setItem|removeItem|localStorage|POST/.test(hj+hd));
+ ok('Récord: pide código de acceso, vuelve a la portada y se abre desde la portada y desde Más',/<script src="acceso\.js">/.test(hh)&&/id="vuelve"/.test(hh)&&/href="historial\.html">Ver el récord completo/.test(lee('hubestilos.js'))&&/a\.href='historial\.html'/.test(lee('uno.html')));
+ ok('el menú de Hoy lleva un icono en cada botón',(lee('uno.html').match(/data-a="vista" data-v="(hoy|vivo|mis|mas)"><svg/g)||[]).length===4);
+}
 { const P=require(path.join(__dirname,'tuspicks.js')), PA=require(path.join(__dirname,'partido.js')), m={}, ls={getItem:k=>m[k]==null?null:m[k]}, A=Date.parse('2026-12-20T20:00:00Z');
  m.ventaja_picks_v1=JSON.stringify([{juego:'Yankees @ Red Sox',m:'Yankees ML',f:'2026-09-01',res:'G'}]);
  m.ova_futbol_registro_v1=JSON.stringify([{liga:'laliga',local:'Rayo',visita:'Málaga',fecha:'20.12.2026',mercado:'1X2',seleccion:'Rayo',estado:'pendiente'},{liga:'pl',local:'A',visita:'B',fecha:'19.12.2026',mercado:'OU2.5',seleccion:'Menos de 2.5',estado:'ganado'},{liga:'pl',local:'C',visita:'D',fecha:'18.12.2026',mercado:'J',jid:'Lg2',seleccion:'C mete 2+',estado:'perdido'}]);
@@ -3051,7 +3066,7 @@ var T_NBA; { const h=rd('nba.html'), P=require(path.join(__dirname,'partido.js')
  ok('récord: «ayer» es el día de Houston de ayer, en orden de hora, sin los que no cuentan (el de las 8 p. m. de Houston del 19 cuenta en el 19)',r.ayer.dia==='2026-12-19'&&r.ayer.n===3&&r.ayer.si===2&&r.ayer.r.join()==='1,0,1',JSON.stringify(r.ayer));
  ok('récord: «ayer» trae también la lista de cada jugada (para abrirla en la portada)',r.ayer.l.length===3&&r.ayer.l.map(x=>x.res).join()==='1,0,1'&&r.ayer.l[0].t==='x');
  ok('portada Noche: tocar «Ayer OVA acertó» abre la lista ahí mismo (no cambia de pantalla) y trae el enlace al récord completo',/data-nc-abre="rec"/.test(rd('hubestilos.js'))&&/NC_ST\.rec=!NC_ST\.rec/.test(rd('hubestilos.js'))&&!/<a class="nc-rc/.test(rd('hubestilos.js')));
- ok('«Ver el récord completo» abre Hoy en Más y baja directo al récord (uno.html#record), no la pantalla de Hoy',/#record\">Ver el récord completo/.test(rd('hubestilos.js'))&&/id="record"/.test(rd('uno.js'))&&/if\(\/record\/\.test\(location\.hash\|\|''\)\)\{ S\.v='mas'; S\.irRec=true;/.test(rd('uno.js')));
+ ok('«Ver el récord completo» abre la pantalla Récord (historial.html, 22-dic-2026) y uno.html#record sigue abriendo Más en el récord',/href="historial\.html">Ver el récord completo/.test(rd('hubestilos.js'))&&/id="record"/.test(rd('uno.js'))&&/if\(\/record\/\.test\(location\.hash\|\|''\)\)\{ S\.v='mas'; S\.irRec=true;/.test(rd('uno.js')));
  ok('récord: «esta semana» suma los últimos 7 días ya jugados (no el de hace 10 días ni el que no ha empezado)',r.semana.n===4&&r.semana.si===3,JSON.stringify(r.semana));
  const hu=rd('hubestilos.js'); ok('portada Noche lee ayer y semana del récord (uno.json, el mismo cache uno_rec_v1 que Hoy)',/ay\.si\+'<small> de '\+ay\.n/.test(hu)&&/UNO_KEY='uno_rec_v1'/.test(hu));
 }

@@ -127,7 +127,7 @@ summary{min-height:48px;display:flex;align-items:center;justify-content:space-be
 .ap1{display:flex;align-items:center;justify-content:center;text-decoration:none;margin:6px 0 10px}
 details.sec{margin:0 0 6px;border-top:1px solid var(--raya)}details.sec[open]{margin-bottom:22px}
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#0F0D0A;padding:6px 10px calc(env(safe-area-inset-bottom,0px) + 6px);box-shadow:0 -1px 0 var(--raya)}#nav div{display:flex;gap:4px;max-width:620px;margin:0 auto}
-#nav button{flex:1 1 auto;min-height:50px;border-radius:13px;text-align:center;font-weight:600;font-size:15.5px;white-space:nowrap;color:var(--mutH)}#nav .on{background:#221E16;color:var(--bt);font-weight:800}
+#nav button{flex:1 1 0;min-height:54px;padding:5px 0 4px;border-radius:13px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.2;white-space:nowrap;color:var(--mutH)}#nav svg{display:block;width:24px;height:24px;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#nav .on{background:#221E16;color:var(--bt);font-weight:800}
 #aviso{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 78px);z-index:6;max-width:608px;margin:0 auto;padding:14px 16px;border-radius:14px;background:var(--bt);color:var(--btx);font-weight:600;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}#aviso.on{opacity:1;transform:none}
 @media (max-width:350px){.fl{gap:8px}.ir{gap:9px}th,td{padding:9px 4px}td{font-size:15px}.ul{gap:4px}.ul span{font-size:11.5px}.ul b{font-size:11px}.ju{grid-template-columns:52px 1fr auto}.fi:not(.gr),.ve{width:90px}.fi:not(.gr) b{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -137,10 +137,10 @@ details.sec{margin:0 0 6px;border-top:1px solid var(--raya)}details.sec[open]{ma
 <header><a class="vuelve" href="hub.html?apps=1" aria-label="Volver a la portada de OVA">‹</a><strong class="logo">OVA</strong><span id="fecha"></span><button type="button" data-a="guia">Cómo se usa</button></header>
 <main id="uno"></main>
 <nav id="nav" aria-label="Secciones"><div>
- <button type="button" data-a="vista" data-v="hoy">Hoy</button>
- <button type="button" data-a="vista" data-v="vivo">En vivo<span id="nV"></span></button>
- <button type="button" data-a="vista" data-v="mis">Mis picks</button>
- <button type="button" data-a="vista" data-v="mas">Más</button>
+ <button type="button" data-a="vista" data-v="hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.800v2.400M12 18.800v2.400M2.800 12h2.400M18.800 12h2.400M5.500 5.500l1.700 1.700M16.800 16.800l1.700 1.700M18.500 5.500l-1.700 1.700M7.200 16.800l-1.700 1.700"/></svg>Hoy</button>
+ <button type="button" data-a="vista" data-v="vivo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.300"/><path d="M7.800 16.200a6 6 0 0 1 0-8.400M16.200 7.800a6 6 0 0 1 0 8.400M4.900 19.100a10 10 0 0 1 0-14.200M19.100 4.900a10 10 0 0 1 0 14.200"/></svg>En vivo<span id="nV"></span></button>
+ <button type="button" data-a="vista" data-v="mis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17l-6-4.300-6 4.300z"/><path d="m9.200 9.600 2 2 3.700-3.800"/></svg>Mis picks</button>
+ <button type="button" data-a="vista" data-v="mas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.800"/></svg>Más</button>
 </div></nav>
 <div id="aviso" role="status"></div>
 <script src="reloj.js"></script>
@@ -150,6 +150,10 @@ details.sec{margin:0 0 6px;border-top:1px solid var(--raya)}details.sec[open]{ma
 <script src="calculadora.js"></script>
 <script src="tuspicks.js"></script>
 <script src="uno.js"></script>
+<script>
+/* 22-dic-2026: en Más, debajo del récord, el enlace a historial.html. Va aquí y no en uno.js porque uno.js entra en la huella del motor (scripts/historial_fijo.js) y esto es solo un enlace */
+(function(){ var m=document.getElementById('uno'); function pon(){ var s=document.getElementById('record'); if(!s||s.querySelector('.irRec')) return; var a=document.createElement('a'); a.className='bt otro irRec'; a.href='historial.html'; a.style.cssText='display:flex;align-items:center;justify-content:center;text-decoration:none'; a.textContent='Ver el récord completo ›'; s.appendChild(a); } if(m&&window.MutationObserver) new MutationObserver(pon).observe(m,{childList:true,subtree:true}); pon(); })();
+</script>
 <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 </body>
 </html>
