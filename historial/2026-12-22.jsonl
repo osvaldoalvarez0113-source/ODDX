@@ -98,3 +98,11 @@
 {"e":"resultado","a":"2026-12-23T02:51:15Z","tipo":"p","key":"nhl/401892987","ts":"2026-12-23T00:00:00Z","t":"Más de 5.5","lado":"M","l":5.5,"res":1,"fin":"3–4","h":"1b5e89765cc83d44"}
 {"e":"cambia","a":"2026-12-23T03:21:09Z","tipo":"p","key":"nba/401910171","ts":"2026-12-23T03:30:00Z","dep":"nba","liga":"NBA","par":"Mavericks – Warriors","t":"Mavericks más de 105.5 puntos","lado":"GV","l":105.5,"p":0.749,"c":75,"kal":true,"dice":"si","ver":"e161cca6ab","h":"5798e3cfbb416f8a"}
 {"e":"resultado","a":"2026-12-23T03:21:09Z","tipo":"p","key":"nhl/401892983","ts":"2026-12-23T00:00:00Z","t":"Blues más de 1.5 goles","lado":"GV","l":1.5,"res":1,"fin":"2–1","h":"027bebd4a8deb5bf"}
+{"e":"resultado","a":"2026-12-23T03:51:04Z","tipo":"p","key":"nba/401910170","ts":"2026-12-23T01:00:00Z","t":"Thunder más de 103.5 puntos","lado":"GL","l":103.5,"res":1,"fin":"127–117","h":"0729a518d215c102"}
+{"e":"resultado","a":"2026-12-23T03:51:04Z","tipo":"p","key":"nhl/401892989","ts":"2026-12-23T01:00:00Z","t":"Gana Predators","lado":"L","l":null,"res":0,"fin":"3–2","h":"665cadb9048b04b6"}
+{"e":"resultado","a":"2026-12-23T03:51:04Z","tipo":"p","key":"nhl/401892990","ts":"2026-12-23T01:00:00Z","t":"Gana Stars","lado":"L","l":null,"res":1,"fin":"2–5","h":"2c56315bf6713627"}
+{"e":"resultado","a":"2026-12-23T03:51:04Z","tipo":"p","key":"nhl/401892991","ts":"2026-12-23T01:00:00Z","t":"Gana Wild","lado":"L","l":null,"res":0,"fin":"9–3","h":"bd8012d923a4f31f"}
+{"e":"resultado","a":"2026-12-23T03:51:04Z","tipo":"h","key":"nba/401910170","ts":"2026-12-23T01:00:00Z","t":"Gana Pistons","lado":"V","l":null,"res":1,"fin":"127–117","h":"57f31e40cc3fd45a"}
+{"e":"resultado","a":"2026-12-23T03:51:04Z","tipo":"h","key":"nhl/401892989","ts":"2026-12-23T01:00:00Z","t":"Gana Jets","lado":"V","l":null,"res":1,"fin":"3–2","h":"9a6db272ae6cbc68"}
+{"e":"resultado","a":"2026-12-23T03:51:04Z","tipo":"p","key":"nba/401910170","ts":"2026-12-23T01:00:00Z","t":"Thunder +5.5","lado":"PL","l":5.5,"res":0,"fin":"127–117","h":"6902997714d14366"}
+{"e":"resultado","a":"2026-12-23T03:51:04Z","tipo":"p","key":"nba/401910170","ts":"2026-12-23T01:00:00Z","t":"Pistons más de 102.5 puntos","lado":"GV","l":102.5,"res":1,"fin":"127–117","h":"b51ed7ecf671d0b9"}
