@@ -62,12 +62,19 @@
     /* «Guardar» toca el 💾 de siempre: guarda la misma pieza, igual que antes */
     top.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-lcsv]'), v = b && z.bt && z.bt[+b.getAttribute('data-lcsv')]; if (!b) return; e.stopPropagation(); if (v && !v.disabled) { v.click(); if (v.disabled) { b.disabled = true; b.textContent = '✓ Guardado'; } } }); if (Q(et, 'span')) Q(et, 'span').textContent = 'Todas, de más a menos probable'; return z;
   }
+  /* por qué estas no son la de Decidir, y que un «no gana por» de cada equipo puede salir a la vez */
+  function nota3(js) {
+    var t = js.slice(0, 3), e = js.filter(function (j) { return j.ova; })[0], h = '', dos = t.map(function (j) { return (j.n.match(/^(.+) \+\d+\.5$/) || [])[1]; }).filter(Boolean);
+    if (e) h += t.indexOf(e) >= 0 ? ' <b>La que escoge OVA está aquí.</b>' : ' <b>OVA escoge ' + esc(e.v) + ' (' + e.p + '%)</b>, con más razones o mejor precio.';
+    if (dos.length > 1 && dos[0] !== dos[1]) h += ' Las dos de «no gana por» pueden salir a la vez: basta con un juego cerrado.';
+    return h;
+  }
   function pintaJugadas(z, o) {
-    var js = A(z.w, '.pvJl').map(function (x) { var n = Q(x, '.n'), s = T(Q(n, 'small')), P = Q(x, '.p'); return { n: T(n).slice(s.length).trim(), g: x.getAttribute('data-g'), p: num(T(P)), c: T(Q(P, 'small')), k: /al/.test(P.className) ? 'al' : /me/.test(P.className) ? 'me' : '' }; }), h = '';
+    var js = A(z.w, '.pvJl').map(function (x) { var n = Q(x, '.n'), s = T(Q(n, 'small')), P = Q(x, '.p'); return { n: x.getAttribute('data-n') || T(n).slice(s.length).trim(), v: T(n).slice(s.length).trim(), ova: x.classList.contains('ova'), g: x.getAttribute('data-g'), p: num(T(P)), c: T(Q(P, 'small')), k: /al/.test(P.className) ? 'al' : /me/.test(P.className) ? 'me' : '' }; }), h = '';
     var eq = js.map(function (j) { var m = j.g === 'gan' && j.n.match(/^Gana (.+)$/); return m && m[1]; }).filter(Boolean);
     if (js.length > 3) { var g70 = js.filter(function (j) { return j.p >= 70; }).length;
-      h += '<section class="lcC"><div class="lcE">Las 3 más probables</div><p class="lcQ">' + (g70 ? g70 + ' de las ' + js.length + ' jugadas ' + (g70 === 1 ? 'llega' : 'llegan') + ' a 70%.' : 'Ninguna llega a 70%.') + '</p>' +
-        js.slice(0, 3).map(function (j) { var ks = /^\d+¢$/.test(j.c), k = ks ? kalshi(j.n, o, eq) : ''; return filaJ(j.n, k ? 'En Kalshi: ' + k : '', ks ? 'cuesta ' + j.c : /casa/.test(j.c) ? j.c.replace(' casa', '') + ' en la casa; Kalshi no la trae' : j.c, j.p + '%', j.k); }).join('') + '</section>'; }
+      h += '<section class="lcC"><div class="lcE">Las 3 más probables</div><p class="lcQ">' + (g70 ? g70 + ' de las ' + js.length + ' jugadas ' + (g70 === 1 ? 'llega' : 'llegan') + ' a 70%.' : 'Ninguna llega a 70%.') + nota3(js) + '</p>' +
+        js.slice(0, 3).map(function (j) { var ks = /^\d+¢$/.test(j.c), k = ks ? kalshi(j.n, o, eq) : ''; return filaJ(j.v, k ? 'En Kalshi: ' + k : '', ks ? 'cuesta ' + j.c : /casa/.test(j.c) ? j.c.replace(' casa', '') + ' en la casa; Kalshi no la trae' : j.c, j.p + '%', j.k); }).join('') + '</section>'; }
     var todo = A(z.w, '[data-pv-jugc] .linea').map(linea).filter(Boolean);
     if (todo.length) {
       /* las que escogió la app (jugadores.js y jugfutbol.js: en fútbol solo titulares), una sola vez y con su botón de guardar; las de abajo se esconden */
@@ -175,7 +182,8 @@
     if (bj.length === 2) {   /* esta lista sale visita-local */
       bj = o.dos(bj); var nf = bj.map(function (l) { return l.filter(function (x) { return !x.d; }).length; }); Object.keys(val).sort(function (x, y) { return val[y] - val[x]; }).some(function (n) { [0, 1].forEach(function (i) { if (bj[i].some(function (x) { return x.n === n; })) { pe = n; qe = i; } }); return pe; });
       pesa = bj.map(function (l) { return l.reduce(function (t, x) { return t + (val[x.n] || 0); }, 0); });
-      z.p2.g.innerHTML = (nf[0] === nf[1] ? nf[0] ? '<b>A los dos les ' + (nf[0] === 1 ? 'falta 1' : 'faltan ' + nf[0]) + '.</b>' : '<b>Nadie confirmado fuera.</b>' : '<b>' + esc(L[nf[0] > nf[1] ? 0 : 1]) + ' tiene más bajas:</b> ' + Math.max(nf[0], nf[1]) + ' contra ' + Math.min(nf[0], nf[1]) + '.') + (pe ? ' La que más pesa es la de ' + esc(pe) + ' (' + esc(L[qe]) + '): unos ' + val[pe] + ' puntos.' : '');
+      var sinM = !!pe && bj.some(function (l) { return l.some(function (x) { return !x.d && !val[x.n]; }); });
+      z.p2.g.innerHTML = (nf[0] === nf[1] ? nf[0] ? '<b>A los dos les ' + (nf[0] === 1 ? 'falta 1' : 'faltan ' + nf[0]) + '.</b>' : '<b>Nadie confirmado fuera.</b>' : '<b>' + esc(L[nf[0] > nf[1] ? 0 : 1]) + ' tiene más bajas:</b> ' + Math.max(nf[0], nf[1]) + ' contra ' + Math.min(nf[0], nf[1]) + '.') + (pe ? (sinM ? ' De las que se pueden medir, la que más pesa es la de ' : ' La que más pesa es la de ') + esc(pe) + ' (' + esc(L[qe]) + '): unos ' + val[pe] + ' puntos.' + (sinM ? ' Los que no dicen «pesa», la app no los puede medir.' : '') : '');
       z.p2.h.innerHTML = dos(function (n, i) { return '<b>' + esc(n) + '</b><ul class="lcU">' + (bj[i].sort(function (x, y) { return x.d - y.d; }).map(function (x) { return '<li class="' + (x.d ? 'du' : '') + '"><span>' + esc(x.n) + '</span><em>' + (x.d ? 'en duda' : 'fuera') + (val[x.n] ? ' · pesa ' + val[x.n] + ' pts' : '') + '</em></li>'; }).join('') || '<li><span>Sin bajas en la lista</span></li>') + '</ul>'; }) + (av ? '<ul class="lcA lcAv">' + av + '</ul>' : '');
       if (z.les.parentNode !== z.p2.d) z.p2.d.insertBefore(z.les, z.p2.d.children[1] || null);
     } else if (z.les) { z.p2.g.innerHTML = z.car ? 'La lista de bajas de ESPN es pesada y <b>no baja sola</b>. Toca el botón para verla.' : 'Leyendo las bajas de ESPN…'; z.p2.h.innerHTML = av ? '<ul class="lcA lcAv">' + av + '</ul>' : ''; }

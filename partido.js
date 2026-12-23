@@ -55,6 +55,17 @@
     }
     return null;   /* primer tiempo: no hay marcador del descanso en el registro */
   }
+  /* 23-dic-2026: decide() devuelve COPIAS de las jugadas y un juego puede traer dos líneas de la misma clase («más de 103.5» y «más de 106.5»).
+     Para saber si es la misma se miran la clase Y la línea: buscando solo por la clase, «Guardar pick» guardaba la otra línea */
+  function lin(j) { return j.l == null ? '' : String(j.l); }
+  function misma(a, b) { return !!a && !!b && a.id === b.id && lin(a) === lin(b); }
+  /* el hándicap dicho como se compra en Kalshi: {t: «Pistons no gana por 6 o más», s: «Thunder +5.5»}; las demás jugadas ya se entienden solas */
+  function claro(j, c) {
+    var m = /^([MP])([LV])$/.exec(j.id || ''); if (!m || !(j.l > 0) || !c) return { t: j.n, s: '' };
+    var n = Math.ceil(j.l), L = esc(c.local), V = esc(c.visita), eq = m[2] === 'L' ? L : V, otro = m[2] === 'L' ? V : L;
+    return m[1] === 'P' ? { t: otro + ' no gana por ' + n + ' o más', s: eq + ' +' + j.l } : { t: eq + ' gana por ' + n + ' o más', s: eq + ' −' + j.l };
+  }
+  function falla(p) { return 'falla ' + (100 - pc(p)) + ' de 100'; }
   function seCalifica(id) { return calificar(id, null, 1, 0) !== null; }
   /* EE. UU.: marcador final del local (sL) y la visita (sV); l = la línea (siempre .5 en Kalshi; si es entera y empata, se devuelve) */
   function calificarUS(id, l, sL, sV) {
@@ -101,8 +112,8 @@
     '.body .tabs.pvTabs .tb.on{color:var(--hot)!important;border-bottom-color:var(--hot)!important;font-weight:600!important;background:none!important}' +
     '.pvW{font-variant-numeric:tabular-nums;color:var(--txt)}' +
     '.pvW .pvSec{margin:26px 0 0}.pvW .pvSec:first-child{margin-top:6px}' +
-    '.pvW .pvEt{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:500}' +
-    '.pvW .pvEt small{letter-spacing:0;text-transform:none;font-size:11px;color:var(--mut2)}' +
+    '.pvW .pvEt{display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:500}' +
+    '.pvW .pvEt small{letter-spacing:0;text-transform:none;font-size:12px;color:var(--mut2)}' +
     '.pvW .pvNota{font-size:12px;color:var(--mut2);line-height:1.5;margin:8px 0 0}' +
     /* la jugada */
     '.pvJug{display:flex;align-items:center;gap:16px}' +
@@ -111,36 +122,36 @@
     '.pvAro.si .fg{stroke:var(--good)}.pvAro.no .fg{stroke:var(--mut2)}' +
     '.pvAro .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}' +
     '.pvAro .c b{font-size:34px;font-weight:300;line-height:1}.pvAro .c b small{font-size:14px;color:var(--mut)}.pvAro .c span{font-size:10px;color:var(--mut);margin-top:4px}' +
-    '.pvJug .t{flex:1;min-width:0}.pvJug .k{font-size:11px;letter-spacing:.14em;color:var(--mut)}' +
+    '.pvJug .t{flex:1;min-width:0}.pvJug .k{font-size:12px;letter-spacing:.14em;color:var(--mut)}' +
     '.pvJug h3{font-size:20px;font-weight:500;line-height:1.2;margin:4px 0 0;color:var(--txt);letter-spacing:0;text-transform:none;border:0!important;padding:0!important;background:none!important}.pvJug h3::before,.pvJug h3::after{display:none!important}' +
     '.pvJug .s{font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.4}' +
-    '.pvEst{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;border:1px solid currentColor;border-radius:999px;padding:3px 10px;margin-top:8px}' +
+    '.pvEst{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid currentColor;border-radius:999px;padding:3px 10px;margin-top:8px}' +
     '.pvEst i{width:6px;height:6px;border-radius:50%;background:currentColor}.pvEst.si{color:var(--good)}.pvEst.es,.pvEst.casi{color:var(--hot)}.pvEst.no{color:var(--mut)}' +
     '.pvAviso{margin:14px 0 0;padding:10px 12px;border:1px solid var(--hot);border-radius:10px;font-size:12.5px;line-height:1.45;color:var(--hot)}' +
     '.pvTres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;text-align:center;margin-top:16px}' +
     '.pvTres>div{padding:0 4px;min-width:0}.pvTres>div+div{border-left:1px solid var(--line)}' +
-    '.pvTres small{display:block;font-size:10px;letter-spacing:.04em}.pvTres .g small{color:var(--hot)}.pvTres .s small{color:var(--good)}.pvTres .v small{color:var(--pvV,var(--acc2,var(--acc)))}' +
+    '.pvTres small{display:block;font-size:12px;letter-spacing:.04em}.pvTres .g small{color:var(--hot)}.pvTres .s small{color:var(--good)}.pvTres .v small{color:var(--pvV,var(--acc2,var(--acc)))}' +
     '.pvTres b{display:block;font-size:13.5px;font-weight:500;margin-top:3px;line-height:1.25;overflow-wrap:anywhere}.pvTres span{display:block;font-size:12px;color:var(--mut);margin-top:2px}.pvTres .nada b,.pvTres .nada span{color:var(--mut2)}' +
     /* opiniones */
     '.pvOp{position:relative;height:50px;margin-top:4px}.pvOp .ln{position:absolute;left:0;right:0;top:23px;height:2px;background:var(--line2);border-radius:1px}' +
     '.pvOp .tr{position:absolute;top:23px;height:2px;background:var(--hot)}' +
-    '.pvOp .mk{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:10.5px;white-space:nowrap}' +
+    '.pvOp .mk{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:12px;white-space:nowrap}' +
     '.pvOp .mk.a{top:0;color:var(--hot)}.pvOp .mk.a i{width:9px;height:9px;border-radius:50%;background:var(--hot);margin-top:5px}' +
     '.pvOp .mk.b{top:19px;color:var(--mut)}.pvOp .mk.b i{width:9px;height:9px;border-radius:50%;border:2px solid var(--mut);background:var(--bg);margin-bottom:3px}' +
-    '.pvOp .e{position:absolute;top:31px;font-size:10px;color:var(--mut2)}' +
+    '.pvOp .e{position:absolute;top:31px;font-size:12px;color:var(--mut2)}' +
     '.pvOk{color:var(--good)}.pvMal{color:var(--bad)}' +
     /* razones */
     '.pvRz{display:grid;grid-template-columns:minmax(0,1fr) 108px;row-gap:11px;column-gap:10px;align-items:center;font-size:13.5px;line-height:1.35}' +
     '.pvRz .b{display:flex;height:4px}.pvRz .b>div{flex:1;display:flex}.pvRz .b>i{width:1px;background:var(--line2)}' +
     '.pvRz .b .f{width:70%;height:4px;background:var(--good);border-radius:0 2px 2px 0}.pvRz .b .k{width:70%;height:4px;background:var(--bad);border-radius:2px 0 0 2px;margin-left:auto}' +
-    '.pvRzP{display:flex;justify-content:flex-end;font-size:10px;color:var(--mut2);margin-top:8px}.pvRzP span{width:54px;text-align:center}' +
+    '.pvRzP{display:flex;justify-content:flex-end;font-size:12px;color:var(--mut2);margin-top:8px}.pvRzP span{width:54px;text-align:center}' +
     '.pvLs{list-style:none;margin:0;padding:0}.pvLs li{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.4}.pvLs li:last-child{border-bottom:0}' +
     '.pvCorto{margin-top:16px;font-size:14.5px;line-height:1.55}.pvCorto b{font-weight:600}' +
     '.pvMas{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:18px;padding-top:12px}' +
-    '.pvMas small{display:block;font-size:11px;color:var(--mut)}.pvMas b{font-size:14px;font-weight:500}' +
+    '.pvMas small{display:block;font-size:12px;color:var(--mut)}.pvMas b{font-size:14px;font-weight:500}' +
     '.pvLink{background:none!important;box-shadow:none!important;border:0!important;color:var(--hot)!important;font:inherit;font-size:13.5px;min-height:44px;padding:0 2px;cursor:pointer;white-space:nowrap}' +
     '.pvBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:11px 11px 11px 15px;border:1px solid var(--line2);border-radius:16px;background:var(--bg1)}' +
-    '.pvBar small{display:block;font-size:11px;color:var(--mut);line-height:1.35}.pvBar b{font-size:15px;font-weight:600}.pvBar b small{display:inline;font-weight:400}' +
+    '.pvBar small{display:block;font-size:12px;color:var(--mut);line-height:1.35}.pvBar b{font-size:15px;font-weight:600}.pvBar b small{display:inline;font-weight:400}' +
     '.pvBtn{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--hot);color:var(--hotTx,#111);font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}.pvBtn[disabled]{opacity:.55}' +
     /* jugadas */
     '.pvFil{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 6px}.pvFil::-webkit-scrollbar{display:none}' +
@@ -148,19 +159,20 @@
     /* !important: el tema Oro negro pinta de dorado todos los botones (futbol.html) y salían los cinco como escogidos */
     '.pvFil button.on{background:var(--hot)!important;border-color:var(--hot)!important;color:var(--hotTx,#111)!important}' +
     '.pvJl{display:grid;grid-template-columns:minmax(0,1fr) auto 52px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}' +
-    '.pvJl .n{font-size:14px;font-weight:500;line-height:1.3}.pvJl .n small{display:block;font-size:11px;font-weight:400;color:var(--mut);margin-bottom:2px}.pvJl .n em{font-style:normal;color:var(--good)}' +
-    '.pvJl .p{text-align:right;font-size:16px;font-weight:600}.pvJl .p small{display:block;font-size:11px;font-weight:400;color:var(--mut)}' +
-    '.pvChip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;border:1px solid currentColor;border-radius:999px;padding:2px 8px;white-space:nowrap}.pvChip i{width:5px;height:5px;border-radius:50%;background:currentColor}' +
+    '.pvJl .n{font-size:14px;font-weight:500;line-height:1.3}.pvJl .n small{display:block;font-size:12px;font-weight:400;color:var(--mut);margin-bottom:2px}.pvJl .n em{font-style:normal;color:var(--good)}' +
+    '.pvJl .p{text-align:right;font-size:16px;font-weight:600}.pvJl .p small{display:block;font-size:12px;font-weight:400;color:var(--mut)}' +
+    '.pvChip{display:inline-flex;align-items:center;gap:5px;font-size:12px;border:1px solid currentColor;border-radius:999px;padding:2px 8px;white-space:nowrap}.pvChip i{width:5px;height:5px;border-radius:50%;background:currentColor}' +
+    '.pvBtS{background:transparent!important;color:var(--mut)!important;border:1px solid var(--line)!important}.pvAl{color:var(--mut)}.pvJl.ova{background:rgba(61,220,140,.07);box-shadow:-10px 0 0 rgba(61,220,140,.07),10px 0 0 rgba(61,220,140,.07)}' +
     '.pvChip.al{color:var(--good)}.pvChip.me{color:var(--hot)}.pvChip.ba{color:var(--mut)}' +
     '.pvGr{display:grid;grid-template-columns:30px repeat(4,minmax(0,1fr));gap:3px;font-size:12px}' +
     '.pvGr>span{display:flex;align-items:center;justify-content:center;min-height:30px;color:var(--mut)}.pvGr>b{display:flex;align-items:center;justify-content:center;min-height:30px;border-radius:6px;background:var(--bg1);font-weight:400}' +
     '.pvGr>b.t1{background:var(--hot);color:var(--hotTx,#111);font-weight:600}.pvGr>b.t2{outline:1px solid var(--hot);color:var(--hot)}' +
-    '.pvGx{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.pvGx div+div{text-align:right}.pvGx small{display:block;font-size:11px;color:var(--mut)}.pvGx b{font-size:22px;font-weight:300}' +
+    '.pvGx{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.pvGx div+div{text-align:right}.pvGx small{display:block;font-size:12px;color:var(--mut)}.pvGx b{font-size:22px;font-weight:300}' +
     /* barras de la temporada */
     '.pvCm{margin-bottom:13px}.pvCm .r{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}.pvCm .r span{font-size:12px;color:var(--mut);text-align:center;padding:0 6px}.pvCm .r b{font-weight:400;color:var(--mut)}.pvCm .r b.w{font-weight:600;color:var(--txt)}' +
     '.pvCm .bb{display:flex;gap:4px;margin-top:6px;height:3px}.pvCm .bb>div{flex:1;background:var(--bg1);border-radius:2px;display:flex}.pvCm .bb>div:first-child{justify-content:flex-end}' +
     '.pvCm .bb i{display:block;height:3px;border-radius:2px;background:var(--line2)}.pvCm .bb i.wl{background:var(--hot)}.pvCm .bb i.wv{background:var(--pvV,var(--acc2,var(--acc)))}' +
-    '.pvEq{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}.pvEq .l{color:var(--hot)}.pvEq .v{color:var(--pvV,var(--acc2,var(--acc)))}' +
+    '.pvEq{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}.pvEq .l{color:var(--hot)}.pvEq .v{color:var(--pvV,var(--acc2,var(--acc)))}' +
     /* lo movido de la pantalla de antes: más fino, sin cajas gruesas */
     '.pvW .v4Caja{background:none!important;border:0!important;border-radius:0!important;padding:0!important}' +
     '.pvW .fcard{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:10px 0!important;box-shadow:none!important}' +
@@ -175,7 +187,7 @@
     '@keyframes pvCrece{from{transform:scaleX(0)}}@media (prefers-reduced-motion:reduce){.pvHead .br i{animation:none}}' +
     '.pvHead .ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}.pvHead .ps div{min-width:0}.pvHead .ps div:nth-child(2){text-align:center}.pvHead .ps div:last-child{text-align:right}' +
     '.pvHead .ps b{display:block;font-size:30px;font-weight:600;line-height:1.05;letter-spacing:-.01em}.pvHead .ps span{display:block;font-size:15px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-    '.pvHead .fu{text-align:center;font-size:11.5px;color:var(--mut2);margin-top:8px}' +
+    '.pvHead .fu{text-align:center;font-size:12px;color:var(--mut2);margin-top:8px}' +
     '.pvHead .br.dos i:nth-child(2){border-radius:2px 6px 6px 2px;background:var(--pvV,var(--acc2,var(--acc)))}.pvHead .ps.dos{grid-template-columns:1fr 1fr}.pvHead .ps.dos div:last-child{text-align:right}';
   /* ---------- DISEÑO «Noche color» (21-dic-2026, escogido por Osvaldo): el estilo de la portada en Decidir, Jugadas y Números. Va encima de Noche:
      interior.js pone html[data-col] además de data-ui="noche". Equipos y la lista de juegos se quedan como en Noche. Solo cambia cómo se ve.
@@ -328,19 +340,28 @@
     if (!d || d.sin) return '<div class="pvJug">' + aro(c.u[c.fi], 'no', 'del favorito') + '<div class="t"><div class="k">LA JUGADA</div><h3>Todavía no hay cuotas</h3><div class="s">Sin precio no se puede escoger una jugada. ' + esc(c.fav) + ' es el favorito (' + pc(c.u[c.fi]) + '%). Vuelve a mirar más cerca de la hora.</div></div></div>';
     var j = d.j, tit = { si: 'Sí', es: 'Espera', casi: 'Espera el precio', no: 'No' }[d.est];
     if (!j) return '<div class="pvJug">' + aro(c.u[c.fi], 'no', 'del favorito') + '<div class="t"><div class="k">LA JUGADA</div><h3>Aquí no hay una que se sostenga</h3>' +
-      '<div class="pvEst no"><i></i>No</div><div class="s">Ninguna sale 55% o más, a buen precio y con razones. Dejarlo pasar también es buena decisión.</div></div></div>';
-    return '<div class="pvJug">' + aro(j.p, d.est === 'si' ? 'si' : '') + '<div class="t"><div class="k">LA JUGADA</div><h3>' + j.n + '</h3>' +
-      '<div class="pvEst ' + d.est + '"><i></i>' + tit + ' · confianza ' + conf(j.p)[0].toLowerCase() + '</div>' + (d.kal ? '<div class="s pvKs">En Kalshi: el <b>' + d.kal.s + '</b> de «' + esc(d.kal.m) + '»</div>' : '') + '<div class="s">Se pierde si ' + j.pierde + '.</div></div></div>' +
+      '<div class="pvEst no"><i></i>No</div><div class="s">' + noTxt(d) + ' Dejarlo pasar también es buena decisión.</div></div></div>';
+    var q = claro(j, c);
+    return '<div class="pvJug">' + aro(j.p, d.est === 'si' ? 'si' : '') + '<div class="t"><div class="k">LA JUGADA</div><h3>' + q.t + '</h3>' + (q.s ? '<div class="s pvAl">Es lo mismo que ' + q.s + '</div>' : '') +
+      '<div class="pvEst ' + d.est + '"><i></i>' + tit + ' · ' + falla(j.p) + '</div>' + (d.kal ? '<div class="s pvKs">En Kalshi: el <b>' + d.kal.s + '</b> de «' + esc(d.kal.m) + '»</div>' : '') + '<div class="s">Se pierde si ' + j.pierde + '.</div></div></div>' +
       (d.aviso ? '<div class="pvAviso">' + esc(d.aviso) + '</div>' : '');
+  }
+  function noTxt(d) {
+    var a = (d.js || []).filter(function (j) { return j.p >= 0.7; }).length;
+    return a ? (a === 1 ? 'Hay una que sale' : 'Hay ' + a + ' que salen') + ' 70% o más, pero ' + (a === 1 ? 'cuesta demasiado o no tiene' : 'cuestan demasiado o no tienen') + ' razones suficientes.' : 'Ninguna sale 55% o más, a buen precio y con razones.';
   }
   function tresHtml(c, d) {
     if (!d || !d.t) return '';
     var t = d.t, P = function (j) { return pc(j.p) + '%' + (j.c > 0 && j.c < 100 ? ' · ' + Math.round(j.c) + '¢' : ''); };
     var g = t.gan, gt = g ? (g.p < 0.5 ? 'G · Favorito' : 'G · Ganador') : 'G · Ganador';
+    /* el ganador sale de DraftKings y los % de arriba, de Pinnacle: en un juego parejo pueden nombrar a equipos distintos, y se dice */
+    var otro = g && c.f && !c.empate && (g.id === 'L') !== (c.fi === 0);
     return '<div class="pvTres">' +
       '<div class="g' + (g ? '' : ' nada') + '"><small>' + gt + '</small><b>' + (g ? g.n.replace(/^Gana /, '') : 'No hay') + '</b><span>' + (g ? P(g) : '—') + '</span></div>' +
-      '<div class="s' + (t.seg ? '' : ' nada') + '"><small>S · Más segura</small><b>' + (t.seg ? t.seg.n : 'Ninguna') + '</b><span>' + (t.seg ? P(t.seg) : 'no se sostiene') + '</span></div>' +
-      '<div class="v' + (t.val ? '' : ' nada') + '"><small>V · De valor</small><b>' + (t.val ? t.val.j.n : 'No hay') + '</b><span>' + (t.val ? P(t.val.j) + ' · paga ' + (Math.floor(t.val.v * 100 + 1e-9) / 100).toFixed(2) : 'todo a su precio') + '</span></div></div>' +
+      '<div class="s' + (t.seg ? '' : ' nada') + '"><small>★ La de OVA</small><b>' + (t.seg ? claro(t.seg, c).t : 'Ninguna') + '</b><span>' + (t.seg ? P(t.seg) : 'no se sostiene') + '</span></div>' +
+      '<div class="v' + (t.val ? '' : ' nada') + '"><small>V · De valor</small><b>' + (t.val ? claro(t.val.j, c).t : 'No hay') + '</b><span>' + (t.val ? P(t.val.j) + ' · paga ' + (Math.floor(t.val.v * 100 + 1e-9) / 100).toFixed(2) : 'todo a su precio') + '</span></div></div>' +
+      (otro ? '<p class="pvNota">Juego parejo: arriba ' + esc(c.fuente) + ' pone a ' + esc(c.fav) + ' y DraftKings a ' + g.n.replace(/^Gana /, '') + '. Aquí no hay favorito claro.</p>' : '') +
+      (function () { var n = t.seg ? (d.js || []).filter(function (j) { return pc(j.p) > pc(t.seg.p); }).length : 0; return n ? '<p class="pvNota">★ no es la de más %: ' + (n === 1 ? 'otra sale' : 'otras ' + n + ' salen') + ' más, pero con menos razones o peor precio. Están en Jugadas.</p>' : ''; })() +
       (g && g.p < 0.5 && t.em ? '<p class="pvNota">Ninguno llega a 50%: el empate sale ' + pc(t.em.p) + '%.</p>' : '') +
       (t.val && t.val.j.p < 0.5 ? '<p class="pvNota">La de valor falla más de la mitad: paga más, no acierta más.</p>' : '');
   }
@@ -348,7 +369,7 @@
     if (!d || !d.i) return '';
     var j = d.j, f, k;
     if (j) { f = (j.f || []).slice(0, 4); k = (j.k || []).slice(0, 3); }
-    else { var rz = d.i.rz || []; if (!rz.length) return sec('Por qué', '<ul class="pvLs"><li>No encontré nada a favor de ninguno fuera de la cuota. «Es el favorito» no es una razón.</li></ul>'); return sec('Lo que encontré', '<ul class="pvLs">' + rz.slice(0, 6).map(function (x) { return '<li>' + esc(mas1(x.t)) + '.</li>'; }).join('') + '</ul>'); }
+    else { var rz = d.i.rz || []; if (!rz.length) return sec('Por qué', '<ul class="pvLs"><li>No encontré nada a favor de ninguno fuera de la cuota. «Es el favorito» no es una razón.</li></ul>'); return sec('Lo que encontré', '<ul class="pvLs">' + rz.map(function (x) { return mas1(x.t); }).filter(function (t, i, l) { return l.indexOf(t) === i; }).slice(0, 6).map(function (t) { return '<li>' + esc(t) + '.</li>'; }).join('') + '</ul>'); }
     var fila = function (x, a) { return '<span class="' + (a ? '' : 'en') + '"><i class="pvIc" aria-hidden="true">' + (a ? icono(x.t) : '⚠️') + '</i><span>' + esc(mas1(x.t)) + '</span></span><div class="b"><div>' + (a ? '' : '<div class="k"></div>') + '</div><i></i><div>' + (a ? '<div class="f"></div>' : '') + '</div></div>'; };
     var h = '<div class="pvRz">' + f.map(function (x) { return fila(x, true); }).join('') + k.map(function (x) { return fila(x, false); }).join('') + '</div>' +
       '<div class="pvRzP"><span>en contra</span><span>a favor</span></div>' + (k.length ? '' : '<p class="pvNota">En contra: no encontré nada fuerte.</p>');
@@ -368,25 +389,25 @@
     if (c.f && c.mod && !moneda) { var mismo = (c.mod[0] >= c.mod[2]) === (c.fi === 0); s += mismo ? ' El Modelo OVA dice lo mismo.' : ' El Modelo OVA lo ve distinto: le da más al otro.'; }
     if (d && d.j) {
       var j = d.j, esGan = j.id === 'L' || j.id === 'V';
-      s += ' Lo más seguro es <b>' + j.n + '</b> (' + pc(j.p) + '%)' + (esGan || moneda || c.u[c.fi] < 0.4 ? '.' : '; ganar solo ' + esc(c.fav) + ' paga más, pero falla ' + (100 - +pf) + ' de cada 100.');
+      s += ' OVA escoge <b>' + claro(j, c).t + '</b> (' + pc(j.p) + '%)' + (esGan || moneda || c.u[c.fi] < 0.4 ? '.' : '; ganar solo ' + esc(c.fav) + ' paga más, pero falla ' + (100 - +pf) + ' de cada 100.');
     } else if (d && d.js) s += ' Ninguna jugada se sostiene a buen precio: no hace falta jugarlo.';
     return '<div class="pvCorto"><b>En corto:</b> ' + s + '</div>';
   }
-  function masHtml(d) {
+  function masHtml(c, d) {
     if (!d || !d.js || !d.js.length) return '';
-    var otras = d.js.filter(function (j) { return j !== d.j && j.p >= 0.5; }).sort(function (a, b) { return b.p - a.p; }).slice(0, 2);
+    var otras = d.js.filter(function (j) { return !misma(j, d.j) && j.p >= 0.5; }).sort(function (a, b) { return b.p - a.p; }).slice(0, 2);
     if (!otras.length) return '';
-    return '<div class="pvMas"><div><small>Más jugadas de este partido</small><b>' + otras.map(function (j) { return j.n + ' ' + pc(j.p) + '%'; }).join(' · ') + '</b></div><button type="button" class="pvLink" data-pv-ir="jgs">Ver todas ›</button></div>';
+    return '<div class="pvMas"><div><small>Más jugadas de este partido</small><b>' + otras.map(function (j) { return claro(j, c).t + ' ' + pc(j.p) + '%'; }).join(' · ') + '</b></div><button type="button" class="pvLink" data-pv-ir="jgs">Ver todas ›</button></div>';
   }
   function barraHtml(c, d) {
     var j = d && (d.j || (d.t && d.t.gan)); if (!j) return '';
     var k = d.j ? d.kal : null, cu = Math.round(j.c), ok = (c.empate ? seCalifica(j.id) : calificarUS(j.id, 1.5, 1, 0) !== null) && americana(j.c) != null && !!c.guardar;
     var arriba = k ? 'Kalshi · compras el <b>' + k.s + '</b>' :   /* el mercado completo ya sale arriba, en la jugada */
-      (j.kal ? 'Kalshi' : 'La casa') + ' · ' + j.n;
+      (j.kal ? 'Kalshi' : 'La casa') + ' · ' + claro(j, c).t;
     var tope = d.j ? ' <small>no más de ' + j.tope + '¢</small>' : '';
-    return '<div class="pvBar"><div><small>' + arriba + (d.j ? '' : ' (el favorito)') + '</small><b>' + cu + '¢' + tope + '</b>' +
+    return '<div class="pvBar"><div><small>' + arriba + (d.j ? '' : ' · OVA no la escoge') + '</small><b>' + cu + '¢' + tope + '</b>' +
       (d.j ? '<small>De cada 10 así, acierta cerca de ' + Math.round(10 * j.p) + '.</small>' : '') + '</div>' +
-      (ok ? '<button type="button" class="pvBtn" data-pv-guardar="' + esc(j.id) + '">Guardar pick</button>' : '<small style="max-width:120px">Esta no se califica sola: anótala tú</small>') + '</div>';
+      (ok ? '<button type="button" class="pvBtn' + (d.j ? '' : ' pvBtS') + '" data-pv-guardar="' + esc(j.id) + '" data-pv-l="' + esc(lin(j)) + '">' + (d.j ? 'Guardar pick' : 'Guardar igual') + '</button>' : '<small style="max-width:120px">Esta no se califica sola: anótala tú</small>') + '</div>';
   }
   function pintarDecidir(pane, c, d) {
     var dec = pane.querySelector('[data-pv-dec]'); if (!dec) return;
@@ -395,7 +416,7 @@
     dec.querySelector('[data-pv-op]').innerHTML = tresHtml(c, dd) + opiniones(c, dd);
     var liga = dec.querySelector('.ovaLiga');   /* la 🏆 de la liga (liga.js la llena) se queda donde está */
     var resto = dec.querySelector('[data-pv-resto]');
-    resto.innerHTML = porQueHtml(dd) + numerosJug(dd) + cortoHtml(c, dd) + '<div data-pv-liga></div>' + masHtml(dd) + barraHtml(c, dd);
+    resto.innerHTML = porQueHtml(dd) + numerosJug(dd) + cortoHtml(c, dd) + '<div data-pv-liga></div>' + masHtml(c, dd) + barraHtml(c, dd);
     if (liga) resto.querySelector('[data-pv-liga]').appendChild(liga);
     pane._pvD = dd; if (d !== undefined && d !== null || dd) pane._pvListo = true;
   }
@@ -424,10 +445,10 @@
     return o;
   }
   function filaJugada(j, d, c) {
-    var tag = d && d.j === j ? '<em>La más segura · </em>' : d && d.t && d.t.val && d.t.val.j === j ? '<em>De valor · </em>' : '';
+    var q = claro(j, c), tag = d && misma(d.j, j) ? '<em>★ La de OVA · </em>' : d && d.t && d.t.val && d.t.val.j === j ? '<em>De valor · </em>' : '';
     var precio = j.c > 0 && j.c < 100 ? Math.round(j.c) + '¢' + (j.kal ? '' : ' casa') : (j.mod ? 'modelo' : 'sin precio');
     var gn = GRUPO[j.id] === 'han' && c && c.dep === 'nhl' ? 'Línea de gol' : GNOM[GRUPO[j.id]] || 'Jugada';
-    return '<div class="pvJl" data-g="' + (GRUPO[j.id] || 'gol') + '"><div class="n"><small>' + tag + gn + '</small>' + j.n + '</div>' + chip(j.p) + '<div class="p ' + conf(j.p)[1] + '">' + pc(j.p) + '%<small>' + precio + '</small></div><div class="pvBl ' + conf(j.p)[1] + '" aria-hidden="true"><i style="width:' + pc(j.p) + '%"></i></div></div>';
+    return '<div class="pvJl' + (d && misma(d.j, j) ? ' ova' : '') + '" data-n="' + esc(txt(j.n)) + '" data-g="' + (GRUPO[j.id] || 'gol') + '"><div class="n"><small>' + tag + gn + (q.s ? ' · ' + q.s : '') + '</small>' + q.t + '</div>' + chip(j.p) + '<div class="p ' + conf(j.p)[1] + '">' + pc(j.p) + '%<small>' + precio + '</small></div><div class="pvBl ' + conf(j.p)[1] + '" aria-hidden="true"><i style="width:' + pc(j.p) + '%"></i></div></div>';
   }
   function pintarJugadas(cont, c, d) {
     var pane = cont && cont.querySelector('[data-pv-jgs]'); if (!pane) return;
@@ -631,8 +652,8 @@
       eqArmar: function (w, ctxV4) { equipos(pFor, w, ctxV4, eL, eV); } });
   }
   function guardar(btn, d, c) {
-    var id = btn.getAttribute('data-pv-guardar'); if (!d || !d.js || !c.guardar) return;
-    var j = d.js.filter(function (x) { return x.id === id; })[0]; if (!j || americana(j.c) == null) return;
+    var id = btn.getAttribute('data-pv-guardar'), l = btn.getAttribute('data-pv-l') || ''; if (!d || !d.js || !c.guardar) return;
+    var j = d.js.filter(function (x) { return x.id === id && lin(x) === l; })[0]; if (!j || americana(j.c) == null) return;
     if (c.guardar(j) !== false) { btn.textContent = '✓ Guardado'; btn.disabled = true; }
   }
 

@@ -545,10 +545,11 @@ async function rellenarOdds(){
     if(cambio) LS.set(K,mem);
   }catch(e){}
 }
+let FALLO=false;
 async function cargarProximos(){
   const hoy=new Date(), dias=[];
   for(let k=0;k<=9;k++) dias.push(new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+k));
-  const arr=await pool(dias.map(d=>()=>bajarDia(d)),5);
+  const antes=DIAG.errores.length, arr=await pool(dias.map(d=>()=>bajarDia(d)),5); FALLO=DIAG.errores.length-antes>=dias.length;   /* ningún día contestó: no es que no haya juegos */
   const vistos=new Set(); PEND=[];
   [].concat(...arr).forEach(g=>{ if(vistos.has(g.id)||g.done||g.skip&&!g.pre) return; vistos.add(g.id); PEND.push(g); });
   PEND.sort((a,b)=>a.ts-b.ts);
@@ -663,7 +664,7 @@ function pintarJuegos(){
   const cont=$('juegos');
   const lista=listaActual();
   if(!lista.length){
-    cont.innerHTML=vacioHtml('Sin partidos todavía','No hay juegos en los próximos 10 días. La temporada regular arranca normalmente a finales de octubre; mientras tanto Ajustes → Avanzado → Ratings ya muestra los equipos con el arrastre de la temporada pasada.');
+    cont.innerHTML=FALLO?vacioHtml('No pude leer los juegos','ESPN no contestó. No quiere decir que no haya juegos: revisa la conexión y vuelve a abrir.'):vacioHtml('Sin partidos todavía','No hay juegos en los próximos 10 días. La temporada regular arranca normalmente a finales de octubre; mientras tanto Ajustes → Avanzado → Ratings ya muestra los equipos con el arrastre de la temporada pasada.');
     return;
   }
   let html='', prev=null;
@@ -1198,6 +1199,7 @@ async function iniciar(){
     pintarSelector(); pintarJuegos(); pintarRank();
     verificarRegistro();
     const s=sigmas(ESTADO);
+    if(FALLO) return setEstado('✗ ESPN no contestó: no pude leer los próximos juegos. Revisa la conexión y vuelve a abrir.','bad');
     setEstado('✓ NBA · '+PEND.length+' próximos juegos · actualizado '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),'ok');
   }catch(e){ setEstado('✗ No se pudo cargar la NBA: '+e.message+'. Toca 🔍 Diagnóstico.','bad'); }
 }

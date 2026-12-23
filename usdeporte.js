@@ -241,10 +241,11 @@
     if (!PRED || !window.OVAPred) return;
     PEND.forEach(g => { const h = T(g.h), a = T(g.a); const p = window.OVAPred.buscar(PRED, h.n, a.n, g.ts); g.pred = p && !(p.edad !== null && p.edad > (vivoJ(g) ? 40 : 240) * 60000) ? p : null; });
   }
+  let FALLO = false;
   async function cargarProximos() {
     const hoy = new Date(), dias = [];
     for (let k = 0; k <= SP.diasMax; k++) dias.push(new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + k));
-    const arr = await pool(dias.map(d => () => bajarDia(ymd(d))), 5);
+    const antes = DIAG.errores.length, arr = await pool(dias.map(d => () => bajarDia(ymd(d))), 5); FALLO = DIAG.errores.length - antes >= dias.length;   /* ningún día contestó: no es que no haya juegos */
     const vistos = new Set(); PEND = [];
     [].concat(...arr).forEach(g => { if (vistos.has(g.id) || g.done || (g.skip && !g.pre)) return; vistos.add(g.id); PEND.push(g); });
     PEND.sort((a, b) => a.ts - b.ts);
@@ -395,7 +396,7 @@
     pintarAlGane();
     const cont = $('juegos'), lista = listaActual();
     if (!lista.length) {
-      cont.innerHTML = vacioHtml('Sin partidos todavía', DEP === 'nfl' ? 'No hay juegos en los próximos 10 días (la temporada regular va de septiembre a enero). Ajustes → Avanzado → Ratings muestra los equipos con lo que se sabe de la temporada.' : 'No hay juegos en los próximos 10 días (la temporada regular va de octubre a abril). Ajustes → Avanzado → Ratings muestra los equipos con lo que se sabe de la temporada.');
+      cont.innerHTML = FALLO ? vacioHtml('No pude leer los juegos', 'ESPN no contestó. No quiere decir que no haya juegos: revisa la conexión y vuelve a abrir.') : vacioHtml('Sin partidos todavía', DEP === 'nfl' ? 'No hay juegos en los próximos 10 días (la temporada regular va de septiembre a enero). Ajustes → Avanzado → Ratings muestra los equipos con lo que se sabe de la temporada.' : 'No hay juegos en los próximos 10 días (la temporada regular va de octubre a abril). Ajustes → Avanzado → Ratings muestra los equipos con lo que se sabe de la temporada.');
       return;
     }
     let html = '', prev = null;
@@ -1033,6 +1034,7 @@
       await cargarProximos();
       pintarSelector(); pintarJuegos(); pintarRank();
       verificarRegistro();
+      if (FALLO) return setEstado('✗ ESPN no contestó: no pude leer los próximos juegos. Revisa la conexión y vuelve a abrir.', 'bad');
       setEstado('✓ ' + SP.nombre + ' · ' + PEND.length + ' próximos juegos · actualizado ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), 'ok');
     } catch (e) { setEstado('✗ No se pudo cargar ' + SP.nombre + ': ' + e.message + '. Toca 🔍 Diagnóstico.', 'bad'); }
   }

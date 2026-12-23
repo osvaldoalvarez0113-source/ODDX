@@ -205,7 +205,7 @@ function tresDe(js,r){
 function tresPicks(js,r,g){
  const P=j=>Math.round(100*j.p)+'%'+(j.c>0&&j.c<100?', '+Math.round(j.c)+'¢':''), t=tresDe(js,r), gan=t.gan, em=t.em, seg=t.seg, val=t.val;
  const li=[gan?`🏆 <b>${gan.p<0.5?'Favorito (no llega a 50%)':'Ganador'}:</b> ${gan.n}, ${P(gan)}${g&&g.dep==='fut'&&gan.p<0.5&&em?` (el empate sale ${Math.round(100*em.p)}%)`:''}.`:null,
-  `🎯 <b>La más segura:</b> ${seg?`${seg.n}, ${P(seg)}${r.casi?', espera el precio':''}.`:'ninguna se sostiene (abajo el porqué).'}`,
+  `★ <b>La que escoge OVA:</b> ${seg?`${seg.n}, ${P(seg)}${r.casi?', espera el precio':''}.`:'ninguna se sostiene (abajo el porqué).'}`,
   `💰 <b>De valor:</b> ${val?`${val.j.n}, ${P(val.j)}, paga ${(Math.floor(val.v*100+1e-9)/100).toFixed(2)}.${val.j.p<0.5?' Falla más de la mitad: juega poco.':' Paga más, no acierta más.'}`:'ninguna ahora: todo está a su precio.'}`].filter(Boolean);
  return '<ul class="nu tres">'+li.map(t=>'<li>'+t+'</li>').join('')+'</ul>';
 }
@@ -216,7 +216,7 @@ function tarjeta(i,js,g){
  if(!j) return `<div class="rz nv"><h3>No: aquí no hay una jugada que se sostenga</h3>${tresPicks(js,r,g||{})}${i.rz.length?'<p><b>Lo que encontré:</b></p>'+li(i.rz)+'<p>No alcanza para apoyar una jugada que salga 55% o más a buen precio.</p>':'<p>No encontré nada a favor de ninguno fuera de la cuota. «Es el favorito» no es una razón.</p>'}${ot}</div>`;
  const nu=i.eq?numerosDe(j,i):null, quien=j.kal?'Kalshi la vende':'la casa la da', ya=Math.round(j.c), es=r.casi?'Cuesta '+ya+'¢ y el tope es '+j.tope+'¢. Si baja a '+j.tope+'¢ o menos, es Sí.':avisoDe(i,j);
  const pr=r.casi?'Está cara por '+Math.max(1,ya-j.tope)+'¢':j.d<0.5?'Buen precio':'Precio decente: '+Math.max(1,Math.round(j.d))+'¢ más que su %';
- return `<div class="rz ${es?'es':'si'}"><h3>${r.casi?'Espera el precio':es?'Espera':'Sí'}: ${j.n}</h3>${tresPicks(js,r,g||{})}${es?`<p>${esc(es)}</p>`:''}<p><b>Por qué la más segura:</b></p>${li(j.f)}${numerosHtml(nu)}<p><b>En contra:</b>${j.k.length?'</p>'+li(j.k):enContraNu(nu)?' ninguna razón fuerte, pero mira lo que tiene ⚠️ en los números.</p>':' no encontré nada.</p>'}<p><b>Se pierde si</b> ${j.pierde}.${nu&&nu.pierde?' '+esc(nu.pierde):''}</p>${kalshiTxt(g,j)}<p><b>${pr}.</b> Sale ${pc(j.p,0)} y ${quien} a ${ya}¢. No pagues más de ${j.tope}¢. De cada 10 así, acierta cerca de ${Math.round(10*j.p)}.</p>${ot}</div>`;
+ return `<div class="rz ${es?'es':'si'}"><h3>${r.casi?'Espera el precio':es?'Espera':'Sí'}: ${j.n}</h3>${tresPicks(js,r,g||{})}${es?`<p>${esc(es)}</p>`:''}<p><b>Por qué la escoge:</b></p>${li(j.f)}${numerosHtml(nu)}<p><b>En contra:</b>${j.k.length?'</p>'+li(j.k):enContraNu(nu)?' ninguna razón fuerte, pero mira lo que tiene ⚠️ en los números.</p>':' no encontré nada.</p>'}<p><b>Se pierde si</b> ${j.pierde}.${nu&&nu.pierde?' '+esc(nu.pierde):''}</p>${kalshiTxt(g,j)}<p><b>${pr}.</b> Sale ${pc(j.p,0)} y ${quien} a ${ya}¢. No pagues más de ${j.tope}¢. De cada 10 así, acierta cerca de ${Math.round(10*j.p)}.</p>${ot}</div>`;
 }
 /* dos lados (ganador, total, hándicap): [{n, a: [nombre, cuota, paga], b: [...]}] en decimal y lo que paga como texto */
 function dosLados(q,k,g){
