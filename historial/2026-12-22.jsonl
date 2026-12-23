@@ -83,3 +83,16 @@
 {"e":"cambia","a":"2026-12-23T01:21:05Z","tipo":"p","key":"nhl/401892992","ts":"2026-12-23T02:40:00Z","dep":"nhl","liga":"NHL","par":"Sharks – Kraken","t":"Sharks más de 2.5 goles","lado":"GV","l":2.5,"p":0.703,"c":70,"kal":true,"dice":"si","ver":"e8080a4432","h":"cc2104c6a36bf614"}
 {"e":"cambia","a":"2026-12-23T02:21:11Z","tipo":"p","key":"nba/401910171","ts":"2026-12-23T03:30:00Z","dep":"nba","liga":"NBA","par":"Mavericks – Warriors","t":"Mavericks más de 105.5 puntos","lado":"GV","l":105.5,"p":0.749,"c":74,"kal":true,"dice":"si","ver":"e8080a4432","h":"a3c7faeb3a8957d4"}
 {"e":"retira","a":"2026-12-23T02:21:11Z","tipo":"h","key":"nhl/401892992","ts":"2026-12-23T02:40:00Z","t":"Gana Kraken","lado":"L","l":null,"por":"si","ver":"e8080a4432","h":"3f7a662c89e0cb5e"}
+{"e":"motor","a":"2026-12-23T02:51:15Z","ver":"e161cca6ab","commit":"e2748c22f4a12be375f38c8c3526e9cdcfcfc237","h":"d2982bf349aeb60e"}
+{"e":"cambia","a":"2026-12-23T02:51:15Z","tipo":"p","key":"nba/401910171","ts":"2026-12-23T03:30:00Z","dep":"nba","liga":"NBA","par":"Mavericks – Warriors","t":"Mavericks más de 105.5 puntos","lado":"GV","l":105.5,"p":0.749,"c":74,"kal":true,"dice":"si","ver":"e161cca6ab","h":"d3958344bb628ac5"}
+{"e":"resultado","a":"2026-12-23T02:51:15Z","tipo":"p","key":"nba/401910169","ts":"2026-12-23T00:00:00Z","t":"Wizards +6.5","lado":"PL","l":6.5,"res":1,"fin":"102–109","h":"066151813d970053"}
+{"e":"resultado","a":"2026-12-23T02:51:15Z","tipo":"p","key":"nhl/401892985","ts":"2026-12-23T00:00:00Z","t":"Gana Devils","lado":"V","l":null,"res":0,"fin":"2–3","h":"4bc2a61e6bbd2b90"}
+{"e":"resultado","a":"2026-12-23T02:51:15Z","tipo":"p","key":"nhl/401892988","ts":"2026-12-23T00:00:00Z","t":"Gana Red Wings","lado":"L","l":null,"res":1,"fin":"3–6","h":"2bd2de61637517b7"}
+{"e":"resultado","a":"2026-12-23T02:51:15Z","tipo":"h","key":"nhl/401892986","ts":"2026-12-23T00:00:00Z","t":"Gana Penguins","lado":"L","l":null,"res":0,"fin":"4–3","h":"e64ea6e26e1ab78d"}
+{"e":"resultado","a":"2026-12-23T02:51:15Z","tipo":"h","key":"nhl/401892987","ts":"2026-12-23T00:00:00Z","t":"Gana Blue Jackets","lado":"L","l":null,"res":1,"fin":"3–4","h":"13a056ba972bdb46"}
+{"e":"resultado","a":"2026-12-23T02:51:15Z","tipo":"p","key":"nhl/401892985","ts":"2026-12-23T00:00:00Z","t":"Devils menos de 4.5 goles","lado":"UV","l":4.5,"res":1,"fin":"2–3","h":"a509caf1fe9fea9d"}
+{"e":"resultado","a":"2026-12-23T02:51:15Z","tipo":"p","key":"nba/401910169","ts":"2026-12-23T00:00:00Z","t":"Wizards +9.5","lado":"PL","l":9.5,"res":1,"fin":"102–109","h":"81bee7bef88e0a1a"}
+{"e":"resultado","a":"2026-12-23T02:51:15Z","tipo":"h","key":"nhl/401892984","ts":"2026-12-23T00:00:00Z","t":"Gana Islanders","lado":"L","l":null,"res":1,"fin":"2–5","h":"f85ba0facd116e65"}
+{"e":"resultado","a":"2026-12-23T02:51:15Z","tipo":"h","key":"nhl/401892985","ts":"2026-12-23T00:00:00Z","t":"Gana Rangers","lado":"L","l":null,"res":1,"fin":"2–3","h":"697aafe686564b11"}
+{"e":"resultado","a":"2026-12-23T02:51:15Z","tipo":"h","key":"nhl/401892988","ts":"2026-12-23T00:00:00Z","t":"Gana Maple Leafs","lado":"V","l":null,"res":0,"fin":"3–6","h":"e5a4bf4ff1649aea"}
+{"e":"resultado","a":"2026-12-23T02:51:15Z","tipo":"p","key":"nhl/401892987","ts":"2026-12-23T00:00:00Z","t":"Más de 5.5","lado":"M","l":5.5,"res":1,"fin":"3–4","h":"1b5e89765cc83d44"}
