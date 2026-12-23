@@ -96,3 +96,5 @@
 {"e":"resultado","a":"2026-12-23T02:51:15Z","tipo":"h","key":"nhl/401892985","ts":"2026-12-23T00:00:00Z","t":"Gana Rangers","lado":"L","l":null,"res":1,"fin":"2–3","h":"697aafe686564b11"}
 {"e":"resultado","a":"2026-12-23T02:51:15Z","tipo":"h","key":"nhl/401892988","ts":"2026-12-23T00:00:00Z","t":"Gana Maple Leafs","lado":"V","l":null,"res":0,"fin":"3–6","h":"e5a4bf4ff1649aea"}
 {"e":"resultado","a":"2026-12-23T02:51:15Z","tipo":"p","key":"nhl/401892987","ts":"2026-12-23T00:00:00Z","t":"Más de 5.5","lado":"M","l":5.5,"res":1,"fin":"3–4","h":"1b5e89765cc83d44"}
+{"e":"cambia","a":"2026-12-23T03:21:09Z","tipo":"p","key":"nba/401910171","ts":"2026-12-23T03:30:00Z","dep":"nba","liga":"NBA","par":"Mavericks – Warriors","t":"Mavericks más de 105.5 puntos","lado":"GV","l":105.5,"p":0.749,"c":75,"kal":true,"dice":"si","ver":"e161cca6ab","h":"5798e3cfbb416f8a"}
+{"e":"resultado","a":"2026-12-23T03:21:09Z","tipo":"p","key":"nhl/401892983","ts":"2026-12-23T00:00:00Z","t":"Blues más de 1.5 goles","lado":"GV","l":1.5,"res":1,"fin":"2–1","h":"027bebd4a8deb5bf"}
