@@ -79,3 +79,4 @@
 {"e":"retira","a":"2026-12-22T23:51:30Z","tipo":"h","key":"nhl/401892985","ts":"2026-12-23T00:00:00Z","t":"Gana Rangers","lado":"L","l":null,"por":"si","ver":"e8080a4432","h":"587b3823167dfd57"}
 {"e":"retira","a":"2026-12-22T23:51:30Z","tipo":"h","key":"nhl/401892988","ts":"2026-12-23T00:00:00Z","t":"Gana Maple Leafs","lado":"V","l":null,"por":"si","ver":"e8080a4432","h":"c3c6006e90c4b572"}
 {"e":"cambia","a":"2026-12-23T00:21:50Z","tipo":"p","key":"nba/401910170","ts":"2026-12-23T01:00:00Z","dep":"nba","liga":"NBA","par":"Pistons – Thunder","t":"Thunder +5.5","lado":"PL","l":5.5,"p":0.709,"c":66,"kal":true,"dice":"si","ver":"e8080a4432","h":"f8a5cafd584987ab"}
+{"e":"cambia","a":"2026-12-23T00:51:13Z","tipo":"p","key":"nba/401910170","ts":"2026-12-23T01:00:00Z","dep":"nba","liga":"NBA","par":"Pistons – Thunder","t":"Pistons más de 102.5 puntos","lado":"GV","l":102.5,"p":0.734,"c":74,"kal":true,"dice":"si","ver":"e8080a4432","h":"57190545e5b45a36"}
