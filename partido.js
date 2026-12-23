@@ -162,6 +162,7 @@
     '.pvJl .n{font-size:14px;font-weight:500;line-height:1.3}.pvJl .n small{display:block;font-size:12px;font-weight:400;color:var(--mut);margin-bottom:2px}.pvJl .n em{font-style:normal;color:var(--good)}' +
     '.pvJl .p{text-align:right;font-size:16px;font-weight:600}.pvJl .p small{display:block;font-size:12px;font-weight:400;color:var(--mut)}' +
     '.pvChip{display:inline-flex;align-items:center;gap:5px;font-size:12px;border:1px solid currentColor;border-radius:999px;padding:2px 8px;white-space:nowrap}.pvChip i{width:5px;height:5px;border-radius:50%;background:currentColor}' +
+    '.pvTres>div{cursor:pointer}.pvTres>div[aria-expanded="true"]{box-shadow:inset 0 0 0 1px #F0CE6B}.pvTres .q small,.pvMs.q>b{color:#F0A35E}.pvMs{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.pvMs:not([hidden])~.pvTq{display:none}.pvMs[hidden]{display:none}.pvMs>b{font-weight:500;font-size:14px}.pvMs.g>b{color:var(--hot)}.pvMs.v>b{color:var(--pvV,var(--acc2,var(--acc)))}.pvMs p{margin:5px 0 0;font-size:13.5px;line-height:1.42;color:var(--mut)}' +
     '.pvBtS{background:transparent!important;color:var(--mut)!important;border:1px solid var(--line)!important}.pvAl{color:var(--mut)}.pvJl.ova{background:rgba(61,220,140,.07);box-shadow:-10px 0 0 rgba(61,220,140,.07),10px 0 0 rgba(61,220,140,.07)}' +
     '.pvChip.al{color:var(--good)}.pvChip.me{color:var(--hot)}.pvChip.ba{color:var(--mut)}' +
     '.pvGr{display:grid;grid-template-columns:30px repeat(4,minmax(0,1fr));gap:3px;font-size:12px}' +
@@ -342,28 +343,35 @@
     if (!j) return '<div class="pvJug">' + aro(c.u[c.fi], 'no', 'del favorito') + '<div class="t"><div class="k">LA JUGADA</div><h3>Aquí no hay una que se sostenga</h3>' +
       '<div class="pvEst no"><i></i>No</div><div class="s">' + noTxt(d) + ' Dejarlo pasar también es buena decisión.</div></div></div>';
     var q = claro(j, c);
-    return '<div class="pvJug">' + aro(j.p, d.est === 'si' ? 'si' : '') + '<div class="t"><div class="k">LA JUGADA</div><h3>' + q.t + '</h3>' + (q.s ? '<div class="s pvAl">Es lo mismo que ' + q.s + '</div>' : '') +
-      '<div class="pvEst ' + d.est + '"><i></i>' + tit + ' · ' + falla(j.p) + '</div>' + (d.kal ? '<div class="s pvKs">En Kalshi: el <b>' + d.kal.s + '</b> de «' + esc(d.kal.m) + '»</div>' : '') + '<div class="s">Se pierde si ' + j.pierde + '.</div></div></div>' +
+    return '<div class="pvJug">' + aro(j.p, d.est === 'si' ? 'si' : '') + '<div class="t"><div class="k">★ LA JUGADA DE OVA</div><h3>' + q.t + '</h3>' + (q.s ? '<div class="s pvAl">Es lo mismo que ' + q.s + '</div>' : '') +
+      '<div class="pvEst ' + d.est + '"><i></i>' + tit + ' · ' + falla(j.p) + '</div>' + (d.kal ? '<div class="s pvKs">En Kalshi: el <b>' + d.kal.s + '</b> de «' + esc(d.kal.m) + '»</div>' : '') + '<div class="s">Cuesta ' + Math.round(j.c) + '¢ · ' + gana10(j) + '</div><div class="s">Se pierde si ' + j.pierde + '.</div></div></div>' +
       (d.aviso ? '<div class="pvAviso">' + esc(d.aviso) + '</div>' : '');
   }
   function noTxt(d) {
     var a = (d.js || []).filter(function (j) { return j.p >= 0.7; }).length;
     return a ? (a === 1 ? 'Hay una que sale' : 'Hay ' + a + ' que salen') + ' 70% o más, pero ' + (a === 1 ? 'cuesta demasiado o no tiene' : 'cuestan demasiado o no tienen') + ' razones suficientes.' : 'Ninguna sale 55% o más, a buen precio y con razones.';
   }
+  /* 23-dic-2026: 3 recuadros (pedido de Osvaldo: limpio, sin ocupar más). La ★ va arriba, en la tarjeta grande, así que su recuadro lo usa la ◆.
+     Al tocar uno sale debajo qué se compra, cuánto deja y cómo se pierde; al tocarlo otra vez se cierra */
+  function gana10(j) { return 'con $10 ganas $' + (1000 / j.c - 10).toFixed(2); }
   function tresHtml(c, d) {
     if (!d || !d.t) return '';
-    var t = d.t, P = function (j) { return pc(j.p) + '%' + (j.c > 0 && j.c < 100 ? ' · ' + Math.round(j.c) + '¢' : ''); };
-    var g = t.gan, gt = g ? (g.p < 0.5 ? 'G · Favorito' : 'G · Ganador') : 'G · Ganador';
-    /* el ganador sale de DraftKings y los % de arriba, de Pinnacle: en un juego parejo pueden nombrar a equipos distintos, y se dice */
+    var t = d.t, g = t.gan, v = t.val && t.val.j, e = t.eq, igual = !!e && misma(e, t.seg), C = root.OVACalculadora;
     var otro = g && c.f && !c.empate && (g.id === 'L') !== (c.fi === 0);
+    var caja = function (k, tit, nom, pie, no) { return '<div class="' + k + (no ? ' nada' : '') + '" role="button" tabindex="0" aria-expanded="false" data-pv-caja="' + k + '"><small>' + tit + '</small><b>' + nom + '</b><span>' + pie + '</span></div>'; };
+    var P = function (j) { return pc(j.p) + '% · ' + Math.round(j.c) + '¢'; };
+    var mas = function (k, para, j, extra) {
+      var q = j && C && C.enKalshi && d.g ? C.enKalshi(d.g, j) : null;
+      return '<div class="pvMs ' + k + '" data-pv-mas="' + k + '" hidden><b>' + para + '</b>' + (j ? '<p>Sale ' + pc(j.p) + ' de 100. Cuesta ' + Math.round(j.c) + '¢: ' + gana10(j) + ', sin la comisión.</p><p>' + (q ? 'Compra el <b>' + q.s + '</b> de «' + esc(q.m) + '» en Kalshi. ' : '') + 'Se pierde si ' + j.pierde + '.</p>' : '') + (extra ? '<p>' + extra + '</p>' : '') + '</div>'; };
+    var gx = !g ? 'No hay precio para el ganador.' : (g.p < 0.5 && t.em ? 'Ninguno llega a 50%: el empate sale ' + pc(t.em.p) + '%.' : g.p < 0.55 ? 'Casi una moneda al aire.' : '') + (otro ? ' ' + esc(c.fuente) + ' ve de favorito a ' + esc(c.fav) + ', y DraftKings al otro.' : '');
     return '<div class="pvTres">' +
-      '<div class="g' + (g ? '' : ' nada') + '"><small>' + gt + '</small><b>' + (g ? g.n.replace(/^Gana /, '') : 'No hay') + '</b><span>' + (g ? P(g) : '—') + '</span></div>' +
-      '<div class="s' + (t.seg ? '' : ' nada') + '"><small>★ La de OVA</small><b>' + (t.seg ? claro(t.seg, c).t : 'Ninguna') + '</b><span>' + (t.seg ? P(t.seg) : 'no se sostiene') + '</span></div>' +
-      '<div class="v' + (t.val ? '' : ' nada') + '"><small>V · De valor</small><b>' + (t.val ? claro(t.val.j, c).t : 'No hay') + '</b><span>' + (t.val ? P(t.val.j) + ' · paga ' + (Math.floor(t.val.v * 100 + 1e-9) / 100).toFixed(2) : 'todo a su precio') + '</span></div></div>' +
-      (otro ? '<p class="pvNota">Juego parejo: arriba ' + esc(c.fuente) + ' pone a ' + esc(c.fav) + ' y DraftKings a ' + g.n.replace(/^Gana /, '') + '. Aquí no hay favorito claro.</p>' : '') +
-      (function () { var n = t.seg ? (d.js || []).filter(function (j) { return pc(j.p) > pc(t.seg.p); }).length : 0; return n ? '<p class="pvNota">★ no es la de más %: ' + (n === 1 ? 'otra sale' : 'otras ' + n + ' salen') + ' más, pero con menos razones o peor precio. Están en Jugadas.</p>' : ''; })() +
-      (g && g.p < 0.5 && t.em ? '<p class="pvNota">Ninguno llega a 50%: el empate sale ' + pc(t.em.p) + '%.</p>' : '') +
-      (t.val && t.val.j.p < 0.5 ? '<p class="pvNota">La de valor falla más de la mitad: paga más, no acierta más.</p>' : '');
+      caja('g', g && g.p < 0.5 ? 'G · Favorito' : 'G · Ganador', g ? g.n.replace(/^Gana /, '') : 'No hay', g ? P(g) : '—', !g) +
+      caja('q', '◆ Equilibrada', igual ? 'La misma ★' : e ? claro(e, c).t : 'No hay', e ? P(e) : 'en este juego', !e) +
+      caja('v', 'V · De valor', v ? claro(v, c).t : 'No hay', v ? P(v) : 'todo a su precio', !v) + '</div>' +
+      mas('g', 'Solo quién gana.', g, gx) +
+      mas('q', 'Paga más que la ★, pero falla más.', igual ? null : e, igual ? 'Hoy es la misma de arriba.' : e ? 'No la juntes con la ★: muchas veces se caen las dos.' : 'Ninguna sale de 55 a 61% con buen precio y razones.') +
+      mas('v', 'Cuesta menos de lo que vale.', v, v ? (v.p < 0.5 ? 'Falla más de la mitad de las veces.' : 'Si está muy barata, busca la noticia antes.') : 'Ahora todas cuestan lo que valen.') +
+      '<p class="pvNota pvTq">Toca un recuadro para ver qué se compra y cómo se pierde.</p>';
   }
   function porQueHtml(d) {
     if (!d || !d.i) return '';
@@ -618,7 +626,10 @@
     tabs.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.tb[data-pv-t]'); if (!b) return; e.stopPropagation(); mostrar(b.getAttribute('data-pv-t')); });
     if (bodyEl._pvClick) bodyEl.removeEventListener('click', bodyEl._pvClick);   /* al repintar no se apilan los toques */
     bodyEl.addEventListener('click', bodyEl._pvClick = function (e) {
-      var t = e.target.closest && e.target.closest('[data-pv-ir],[data-pv-guardar],[data-pv-otra],.pvFil button,.lcB'); if (!t || !bodyEl.contains(t)) return; e.stopPropagation();
+      var t = e.target.closest && e.target.closest('[data-pv-caja],[data-pv-ir],[data-pv-guardar],[data-pv-otra],.pvFil button,.lcB'); if (!t || !bodyEl.contains(t)) return; e.stopPropagation();
+      if (t.hasAttribute('data-pv-caja')) { var kc = t.getAttribute('data-pv-caja'), ab = t.getAttribute('aria-expanded') === 'true', bx = t.parentNode.parentNode;
+        [].forEach.call(bx.querySelectorAll('[data-pv-caja]'), function (x) { x.setAttribute('aria-expanded', String(x === t && !ab)); });
+        [].forEach.call(bx.querySelectorAll('[data-pv-mas]'), function (x) { x.hidden = ab || x.getAttribute('data-pv-mas') !== kc; }); return; }
       if (t.hasAttribute('data-pv-ir')) { var k = t.getAttribute('data-pv-ir'); if (k === 'evv') { var eb = tabs.querySelector('.evTabBtn'); if (eb) eb.click(); } else mostrar(k); return; }
       if (t.hasAttribute('data-pv-otra')) { pintarDecidir(pDec, c, null); pDec.querySelector('[data-pv-jug]').innerHTML = jugadaEsperando(c); cargarDecidir(pDec, c); return; }
       if (t.hasAttribute('data-pv-guardar')) { guardar(t, pDec._pvD, c); return; }

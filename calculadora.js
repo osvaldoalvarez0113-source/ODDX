@@ -197,10 +197,16 @@ const kalshiTxt=(g,j)=>{ const k=enKalshi(g,j); return k?`<p class="rzK">En Kals
    · De valor: la de más valor con precio de Kalshi, 40% o más y valor de 1.05 a 1.15 (lo mismo que «Con ventaja en el precio» de la mejor de todas;
      de 40% para arriba el % cumple, medido; más de 1.15 suele ser una noticia). Paga más, no acierta más: se dice. */
 /* los 3 picks como datos (los usa tresPicks y la pantalla nueva del partido, partido.js): {gan, em, seg, casi, val:{j,v}} */
+/* LA EQUILIBRADA (23-dic-2026, pedida por Osvaldo: «otra entre valor y acierto»): sale de 55 a 61%, cuesta 62¢ o menos y tiene 2 razones o más y más que en contra.
+   Medido en 5,456 juegos de cinco deportes: decía 57.8% y acertó 58.0%. Paga cerca de $7 por cada $10 (la ★, $5). No da más ganancia a la larga: paga más porque falla más. */
+function equilibrada(r){
+ const e=j=>j&&j.kal&&j.p>=0.55&&j.p<0.615&&j.c<=62&&j.c-100*j.p<=3.05&&j.a!=='-2.5'&&j.id!=='nbt'&&(j.f||[]).length>=2&&(j.k||[]).length<j.f.length;
+ return [r.va].concat(r.otras||[]).filter(e).sort((a,b)=>(b.f.length-b.k.length)-(a.f.length-a.k.length)||b.p-a.p)[0]||null;
+}
 function tresDe(js,r){
  const gan=js.filter(j=>j.id==='L'||j.id==='V').sort((a,b)=>b.p-a.p)[0]||null, em=js.find(j=>j.id==='E')||null, seg=r.va||r.casi||null;
  const val=js.filter(j=>j.kal&&juega(j.p)&&j.c>0&&j.c<100).map(j=>({j,v:valorDe(j)})).filter(z=>z.v>=1.05&&z.v<=1.15).sort((a,b)=>b.v-a.v)[0]||null;
- return {gan,em,seg,casi:!!r.casi,val};
+ return {gan,em,seg,casi:!!r.casi,val,eq:equilibrada(r)};
 }
 function tresPicks(js,r,g){
  const P=j=>Math.round(100*j.p)+'%'+(j.c>0&&j.c<100?', '+Math.round(j.c)+'¢':''), t=tresDe(js,r), gan=t.gan, em=t.em, seg=t.seg, val=t.val;
@@ -415,9 +421,9 @@ async function mejorDeTodas(horas,aviso){
  await enFila(dias.flatMap(d=>LIGAS.map(l=>[l,d])),6,async([l,d])=>{ const j=await pedir(url.dia(l,d)); leidas++; T.leerJuegos(j,l).forEach(g=>{ if(g.st==='pre'&&!g.anulado&&g.ts>t&&g.ts<fin) m[g.key]=g; }); });
  if(!leidas) throw new Error('ESPN');   /* sin internet no se dice «no hay jugada» */
  const gs=Object.values(m); let n=0, con=0; const ser=[...new Set(gs.map(serie).filter(Boolean))]; await enFila(ser,4,s=>callado(kalshi(gs.find(g=>serie(g)===s))));
- const ventaja=[], hem=[], ve={}, jg={}, pasan=(await enFila(gs,5,async g=>{ const [li,k]=await Promise.all([callado(pedir(url.linea(g))),callado(kalshi(g))]); di('Leyendo precios: '+(++n)+' de '+gs.length); if(li) lineas++; const q=cuotas(li); ve[g.key]='sin'; if(!q||(g.dep==='fut'&&q.d==null)) return null; const js=candDe(g,q,k); if(!js) return null; ve[g.key]='no'; con++; jg[g.key]=resumenJuego(g,js); js.forEach(j=>{ const v=valorDe(j); if(j.kal&&juega(j.p)&&v>=1.05&&v<=1.15) ventaja.push({g,j,v}); if(esHembra(g,j)) hem.push({g,j}); }); return js.some(entra)?{g,q,k}:null; })).filter(Boolean);
- let a=0; const l=(await enFila(pasan,3,async({g,q,k})=>{ const r=await pedir(url.resumen(g)), z=await razonar(g,r,q,k); di('Buscando razones: '+(++a)+' de '+pasan.length); const d=z&&decide(z.js,z.i.rz); if(d&&d.va) ve[g.key]='si'; return d&&d.va?{g,j:d.va,once:z.i.once,eq:z.i.eq}:null; })).filter(Boolean);
- if(gs.length&&!lineas) throw new Error('ESPN'); return {juegos:gs.length,con,pasan:pasan.length,hora:Date.now(),r:escoger(l),ve,jg,hembra:hembraDe(hem),hembras:hem.length,hems:hem,ventaja:ventaja.sort((x,y)=>y.v-x.v)};
+ const ventaja=[], hem=[], eqs=[], ve={}, jg={}, pasan=(await enFila(gs,5,async g=>{ const [li,k]=await Promise.all([callado(pedir(url.linea(g))),callado(kalshi(g))]); di('Leyendo precios: '+(++n)+' de '+gs.length); if(li) lineas++; const q=cuotas(li); ve[g.key]='sin'; if(!q||(g.dep==='fut'&&q.d==null)) return null; const js=candDe(g,q,k); if(!js) return null; ve[g.key]='no'; con++; jg[g.key]=resumenJuego(g,js); js.forEach(j=>{ const v=valorDe(j); if(j.kal&&juega(j.p)&&v>=1.05&&v<=1.15) ventaja.push({g,j,v}); if(esHembra(g,j)) hem.push({g,j}); }); return js.some(entra)?{g,q,k}:null; })).filter(Boolean);
+ let a=0; const l=(await enFila(pasan,3,async({g,q,k})=>{ const r=await pedir(url.resumen(g)), z=await razonar(g,r,q,k); di('Buscando razones: '+(++a)+' de '+pasan.length); const d=z&&decide(z.js,z.i.rz); if(d&&d.va) ve[g.key]='si'; const eq=d&&equilibrada(d); if(eq) eqs.push({g,j:eq,once:z.i.once}); return d&&d.va?{g,j:d.va,once:z.i.once,eq:z.i.eq}:null; })).filter(Boolean);
+ if(gs.length&&!lineas) throw new Error('ESPN'); return {juegos:gs.length,con,pasan:pasan.length,hora:Date.now(),r:escoger(l),ve,jg,hembra:hembraDe(hem),hembras:hem.length,hems:hem,eqs,ventaja:ventaja.sort((x,y)=>y.v-x.v)};
 }
 const cuando=ts=>{ const d=new Date(ts), h=new Date(), k=d.toLocaleTimeString('es-US',{hour:'numeric',minute:'2-digit'}); return (d.toDateString()===h.toDateString()?'hoy ':d.toDateString()===new Date(h.getTime()+864e5).toDateString()?'mañana ':d.toLocaleDateString('es-US',{weekday:'long'})+' ')+k; };
 const quienes=g=>esc(g.dep==='fut'?g.h.c+' – '+g.a.c:g.a.c+' – '+g.h.c);
@@ -428,7 +434,7 @@ function tarjetaMejor(x,horas){
  const m=r.mejor, j=m.j, espera=clave(j)?mas1(clave(j).t)+': confirma quién arranca.':m.g.dep==='fut'&&!m.once?'Falta la alineación: confírmala 1 hora antes.':(m.g.dep==='nba'||m.g.dep==='nhl')&&m.g.ts-Date.now()>54e5?'Puede salir una baja: confírmala 1 hora antes.':'', otra=(t,z)=>z.g.key===m.g.key&&z.j.n===j.n?'':`<p><b>${t}:</b> ${z.j.n}, ${quienes(z.g)}. Sale ${Math.round(100*z.j.p)}% y cuesta ${Math.round(z.j.c)}¢.</p>`;
  return `<div class="rz ${espera?'es':'si'}" data-mejor="${esc(m.g.key)}"><h3>La mejor: ${j.n}</h3><p>${quienes(m.g)}, ${cuando(m.g.ts)}</p>${espera?`<p>${espera}</p>`:''}<p>Sale <b>${Math.round(100*j.p)}%</b> y ${j.kal?'Kalshi la vende':'la casa la da'} a <b>${Math.round(j.c)}¢</b>. No pagues más de ${j.tope}¢. Valor ${vt(m)}${m.v<1?', precio normal sin ventaja':''}.</p>${kalshiTxt(m.g,j)}<p><b>Por qué:</b></p><ul>${j.f.slice(0,4).map(z=>'<li>'+esc(z.t.charAt(0).toUpperCase()+z.t.slice(1))+'.</li>').join('')}</ul>${j.k.length?`<p><b>En contra:</b></p><ul>${j.k.slice(0,3).map(z=>'<li>'+esc(z.t.charAt(0).toUpperCase()+z.t.slice(1))+'.</li>').join('')}</ul>`:''}<p><b>Se pierde si</b> ${j.pierde}.</p>${r.facil===r.precio?otra('La más fácil de acertar y la mejor pagada',r.facil):otra('La más fácil de acertar',r.facil)+otra('La mejor pagada',r.precio)}${ve}${r.todas.length>1?`<details><summary>Las ${r.todas.length} que se sostienen</summary><ul>${r.todas.slice(0,15).map(z=>`<li><b>${z.j.n}</b>, ${quienes(z.g)}, ${cuando(z.g.ts)}: ${Math.round(100*z.j.p)}% a ${Math.round(z.j.c)}¢.</li>`).join('')}</ul></details>`:''}${pie}</div>`;
 }
-const API={tresPicks,tresDe,leerJugada,datosJugada,jugadaDatos,resumenJuego,valorDel,enKalshi,tirosDe,eqDe,numerosDe,numerosHtml,enContraNu,dec,show,maxCent,juega,mat,add,goals,PL,TODAS,partido,prob,LIGAS,COPAS,DIAS,DEPN,url,cuotas,serie,pagosKalshi,medioKalshi,plantel,dosLados,noticias,ultimos,gente,faltan,faltaTxt,estado,razones,ausentes,decide,tope,LADO,candDos,candFut,tarjeta,buscarJuego,jugadaDe,cuotaDe,candLineas,lamUS,esHembra,hembraDe,valorDe,escoger,entra,mejorDeTodas,tarjetaMejor,avisoDe,clave,bajasNba,idsPlantilla,juegoCompleto,noticiasDe,kalshi,pedir,callado,enFila,esc};
+const API={tresPicks,tresDe,leerJugada,datosJugada,jugadaDatos,resumenJuego,valorDel,enKalshi,tirosDe,eqDe,numerosDe,numerosHtml,enContraNu,dec,show,maxCent,juega,mat,add,goals,PL,TODAS,partido,prob,LIGAS,COPAS,DIAS,DEPN,url,cuotas,serie,pagosKalshi,medioKalshi,plantel,dosLados,noticias,ultimos,gente,faltan,faltaTxt,estado,razones,ausentes,decide,tope,LADO,candDos,candFut,tarjeta,buscarJuego,jugadaDe,cuotaDe,candLineas,lamUS,equilibrada,esHembra,hembraDe,valorDe,escoger,entra,mejorDeTodas,tarjetaMejor,avisoDe,clave,bajasNba,idsPlantilla,juegoCompleto,noticiasDe,kalshi,pedir,callado,enFila,esc};
 root.OVACalculadora=API; if(nodo) module.exports=API;
 if(!root.document||!root.document.getElementById('slip')) return;
 
