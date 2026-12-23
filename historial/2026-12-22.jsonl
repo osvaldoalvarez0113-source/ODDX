@@ -106,3 +106,5 @@
 {"e":"resultado","a":"2026-12-23T03:51:04Z","tipo":"h","key":"nhl/401892989","ts":"2026-12-23T01:00:00Z","t":"Gana Jets","lado":"V","l":null,"res":1,"fin":"3–2","h":"9a6db272ae6cbc68"}
 {"e":"resultado","a":"2026-12-23T03:51:04Z","tipo":"p","key":"nba/401910170","ts":"2026-12-23T01:00:00Z","t":"Thunder +5.5","lado":"PL","l":5.5,"res":0,"fin":"127–117","h":"6902997714d14366"}
 {"e":"resultado","a":"2026-12-23T03:51:04Z","tipo":"p","key":"nba/401910170","ts":"2026-12-23T01:00:00Z","t":"Pistons más de 102.5 puntos","lado":"GV","l":102.5,"res":1,"fin":"127–117","h":"b51ed7ecf671d0b9"}
+{"e":"resultado","a":"2026-12-23T05:51:32Z","tipo":"p","key":"nhl/401892992","ts":"2026-12-23T02:40:00Z","t":"Sharks más de 2.5 goles","lado":"GV","l":2.5,"res":1,"fin":"5–2","h":"2e61de179018a5da"}
+{"e":"resultado","a":"2026-12-23T05:51:32Z","tipo":"h","key":"nhl/401892992","ts":"2026-12-23T02:40:00Z","t":"Gana Kraken","lado":"L","l":null,"res":0,"fin":"5–2","h":"58264e3db0c4c2d1"}
