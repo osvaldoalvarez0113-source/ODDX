@@ -4,8 +4,8 @@ nba viajes: {"pesos":{"altura":-0.151,"kmVisita":-0.766,"kmLocal":-0.847,"husoVi
 futbol descanso: {"peso":0,"partidos":3533,"pruebas":[{"ajuste":2024,"medido":2025,"peso":0,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.51,"perdidaSin":1.0018,"perdidaCon":1.0018},{"ajuste":2024,"medido":2026,"peso":0,"juegos":744,"aciertosSin":53.76,"aciertosCon":53.76,"perdidaSin":0.9805,"perdidaCon":0.9805},{"ajuste":2025,"medido":2024,"peso":0,"juegos":1038,"aciertosSin":51.16,"aciertosCon":51.16,"perdidaSin":0.9991,"perdidaCon":0.9991},{"ajuste":2025,"medido":2026,"peso":0,"juegos":744,"aciertosSin":53.76,"aciertosCon":53.76,"perdidaSin":0.9805,"perdidaCon":0.9805},{"ajuste":2026,"medido":2024,"peso":-0.03,"juegos":1038,"aciertosSin":51.16,"aciertosCon":50.87,"perdidaSin":0.9991,"perdidaCon":1.0027},{"ajuste":2026,"medido":2025,"peso":-0.03,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.8,"perdidaSin":1.0018,"perdidaCon":1.005}],"entra":false}
 nfl epa: entra false · peso 0.72
 afuera: nfelo 16 juegos · ClubElo 50 partidos · Tennis Abstract 400/300 jugadores
-nba: mezcla {"mercado":0.183,"espn":0.12,"polymarket":0.151,"modelo-solo":0.127,"modelo":0.121,"ova":0.179,"modelo-viajes":0.119}
-nhl: mezcla {"mercado":0.254,"polymarket":0.274,"modelo":0.221,"ova":0.251}
+nba: mezcla {"mercado":0.183,"espn":0.12,"polymarket":0.15,"modelo-solo":0.127,"modelo":0.122,"ova":0.178,"modelo-viajes":0.119}
+nhl: mezcla {"mercado":0.252,"polymarket":0.27,"modelo":0.228,"ova":0.25}
 nfl: mezcla esperando (72 de 150 calificados)
 mlb: mezcla esperando (0 de 150 calificados)
 futbol: mezcla {"mercado":0.431,"polymarket":0.227,"modelo":0.138,"clubelo":0.204}
@@ -19,6 +19,5 @@ futbol: con modelo de afuera 0
 futbol: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
 tenis: con modelo de afuera 0
 tenis: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
-récord: 1 juegos sellados con el titular de ese momento
 avisos: tema privado sí · pendientes 0 · problemas del vigilante 0 · detective 0 grupos
-calificados ahora: 7 · ascensos: 0 · total guardados: 1209
+calificados ahora: 0 · ascensos: 0 · total guardados: 1209
