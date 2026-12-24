@@ -2,3 +2,4 @@
 {"e":"motor","a":"2026-12-24T07:39:23Z","ver":"ecb0ff026e","commit":"812e8d137a351924de9fb48ccf89bd6cc5f1a5a4","h":"e79ea0612eb3dd18"}
 {"e":"motor","a":"2026-12-24T08:58:18Z","ver":"2a1f041919","commit":"61cf5f03d062e6a15aaa326d4513a8113810e33c","h":"88ddd2692f2a25b5"}
 {"e":"motor","a":"2026-12-24T17:21:14Z","ver":"eef019cc6c","commit":"85015147ccbe37bfe9788728bc0688107cb78a8e","h":"9e806ba9b7990eaf"}
+{"e":"sale","a":"2026-12-24T19:21:22Z","tipo":"p","key":"nfl/401873140","ts":"2026-12-25T01:15:00Z","dep":"nfl","liga":"NFL","par":"Texans – Eagles","t":"Gana Texans","lado":"V","l":null,"p":0.721,"c":73,"kal":true,"dice":"si","ver":"eef019cc6c","h":"d84698135b7a6083"}
