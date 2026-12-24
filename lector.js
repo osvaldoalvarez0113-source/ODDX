@@ -178,7 +178,7 @@
   /* una línea para Decidir: lo que los goles esconden, si es grande y el titular no lo dijo ya. '' = nada que decir */
   function delPeligro(x, hs, T) {
     var h = hs.filter(function (q) { return (q.k === 'crea' || q.k === 'deja') && q !== T.pro && q !== T.con; })[0]; if (!h) return ''; var z = x[h.q].pe, c = x[h.q].c, bien = h.a === h.q;
-    return h.k === 'crea' ? c + (bien ? ' crea para ' + n1(z.x) + ' y mete ' + n1(z.gf) + ': perdona mucho.' : ' mete ' + n1(z.gf) + ' creando para ' + n1(z.x) + ': suele bajar.') : 'A ' + c + (bien ? ' le meten ' + n1(z.gc) + ' y le crean ' + n1(z.xc) + ': mala suerte.' : ' le crean ' + n1(z.xc) + ' y le meten ' + n1(z.gc) + ': se salva.');
+    return h.k === 'crea' ? c + (bien ? ' crea para ' + n1(z.x) + ' y mete ' + n1(z.gf) + ': perdona mucho.' : ' mete ' + n1(z.gf) + ' creando para ' + n1(z.x) + ': suele bajar.') : c + (bien ? ' tiene mala suerte atrás: ' : ' tiene suerte atrás: ') + 'le crean ' + n1(z.xc) + ' y le meten ' + n1(z.gc) + '.';
   }
 
   /* ---------- la jugada que se enseña ----------
