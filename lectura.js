@@ -161,6 +161,28 @@
     var AN = root.OVAAnalista, dep = (D.documentElement.getAttribute('data-app') || 'nba').toLowerCase(), t = A(ul, '.observ').filter(function (x) { return corto(T(x), o) === o.L[i]; })[0], l = t && t.nextElementSibling;
     return l && l.classList.contains('lineas') ? A(l, '.linea').map(function (x) { var q = Q(x, '.forma span'), sm = T(Q(x, 'small')), s = T(Q(x, 'span')), m = s.slice(T(q).length, s.length - sm.length).trim().match(/^(vs|@) ?(.+)$/); return q && m ? { r: T(q), m: T(Q(x, 'b')), v: m[1] + ' ' + (AN && AN.corto ? AN.corto(m[2], dep) : m[2]), c: sm } : null; }).filter(Boolean) : [];
   }
+  /* 24-dic-2026 · lo que encontró lector.js (solo fútbol, antes del partido): el descanso en «Cómo llegan», suspendidos y titulares que faltan en «Quién falta»
+     (la lista de bajas de ESPN en fútbol casi siempre viene vacía) y sus hechos en «Qué inclina la balanza» */
+  function leidoEquipos(z, o, lt, dos) {
+    var X = root.OVALector, x = lt.x, K = ['l', 'v'], E = K.map(function (k) { return x[k].ex; }), min = function (h) { return esc(X.mas1(h.v)) + '.'; };
+    if (E[0] && E[1]) {
+      var de = E.map(function (e) { return e.ult[0] && x.ts ? Math.round((x.ts - e.ult[0].ts) / 864e5) : null; });
+      if (de[0] > 0 && de[1] > 0 && de[0] < 15 && de[1] < 15) z.p1.g.innerHTML += ' ' + (de[0] === de[1] ? 'Los dos descansaron ' + de[0] + ' días.' : esc(x.l.c) + ' descansó ' + de[0] + (de[0] === 1 ? ' día' : ' días') + ' y ' + esc(x.v.c) + ' ' + de[1] + '.');
+      var fuera = E.map(function (e) { var s = (e.sus || []).map(function (p) { return { n: p.n, t: 'suspendido por ' + p.por, g: e.gol[p.id] || 0 }; }); return s.concat((e.fal || []).filter(function (f) { return !(e.sus || []).some(function (p) { return p.id === f.id; }); }).map(function (f) { return { n: X.apellido(f.n), t: { 'no está': x.once ? 'no está hoy' : 'no juega', banca: 'empieza en la banca', ultimo: 'faltó al último: confirma' }[f.q], g: e.gol[f.id] || 0, d: f.q !== 'no está' }; })); }), n = fuera.map(function (l) { return l.filter(function (p) { return !p.d; }).length; });
+      /* lesionados que leyó el agente en las noticias y que ESPN no trae */
+      var af = lt.ag && lt.ag.f, ya = function (l, nm) { var w = String(nm).split(' ').pop().toLowerCase(); return l.filter(function (p) { return p.n.toLowerCase().indexOf(w) >= 0; })[0]; };
+      if (af) K.forEach(function (k, i) { (af[k] || []).filter(function (p) { return !/^disponible/i.test(p[1]); }).forEach(function (p) { var h = ya(fuera[i], p[0]); if (h) { if (h.d) { h.t = p[1]; h.d = /duda/i.test(p[1]); } } else fuera[i].push({ n: p[0], t: p[1], g: 0, d: /duda/i.test(p[1]) }); }); fuera[i].sort(function (a, b) { return (a.d ? 1 : 0) - (b.d ? 1 : 0); }); }); n = fuera.map(function (l) { return l.filter(function (p) { return !p.d; }).length; });
+      if (fuera[0].length || fuera[1].length) {
+        var gd = fuera.map(function (l, i) { return l.filter(function (p) { return p.g >= 3; }).map(function (p) { return esc(p.n) + ' lleva ' + p.g + ' de los ' + x[K[i]].d.todo.gf + ' goles de ' + esc(x[K[i]].c); }); }).reduce(function (a, b) { return a.concat(b); }, []);
+        z.p2.g.innerHTML = (n[0] + n[1] ? n[0] && n[0] === n[1] ? '<b>A cada uno le ' + (n[0] === 1 ? 'falta 1 seguro' : 'faltan ' + n[0] + ' seguros') + '.</b>' : '<b>' + K.map(function (k, i) { return n[i] ? esc(x[k].c) + ' tiene ' + n[i] + (n[i] === 1 ? ' baja segura' : ' bajas seguras') : ''; }).filter(Boolean).join(' y ') + '.</b>' : '<b>Nadie seguro fuera, pero hay dudas.</b>') + (gd.length ? ' ' + gd.join('. ') + '.' : '') + (x.once ? '' : ' La alineación sale cerca de 1 hora antes.');
+        z.p2.h.innerHTML = dos(function (nm, i) { return '<b>' + esc(nm) + '</b><ul class="lcU">' + (fuera[i].map(function (p) { return '<li class="' + (p.d ? 'du' : '') + '"><span>' + esc(p.n) + '</span><em>' + esc(p.t) + '</em></li>'; }).join('') || '<li><span>Nadie que yo vea</span></li>') + '</ul>'; }) + '<p class="lcX">' + (af ? 'Sale de las tarjetas y alineaciones de ESPN y de las noticias que leyó el agente.' : 'Sale de las tarjetas y las alineaciones de ESPN. No ve a un lesionado que ya llevaba varios partidos fuera.') + '</p>'; if (z.fl) A(z.p2.v, 'p,div,small').forEach(function (e) { if (!e.children.length && /^ESPN no reporta bajas/i.test(T(e))) e.style.display = 'none'; });
+      } else if (/no reporta bajas/i.test(T(z.p2.g))) z.p2.g.innerHTML = '<b>No veo suspendidos ni titulares fijos que falten.</b>' + (x.once ? '' : ' Confirma la alineación, cerca de 1 hora antes.');
+    }
+    var de4 = K.map(function (k) { return lt.hs.filter(function (h) { return h.a === k; }).slice(0, 5); }), em = lt.hs.filter(function (h) { return h.a === 'x'; });
+    z.p4.g.innerHTML = '<b>' + esc(lt.T.t) + '</b>';
+    z.p4.h.innerHTML = dos(function (nm, i) { return '<b>A favor de ' + esc(nm) + '</b><ul class="lcA">' + (de4[i].map(function (h) { return '<li>' + (h.q === K[i] ? min(h) : esc(X.dicho(h, x)) + '.') + '</li>'; }).join('') || '<li>Nada que se salga de lo normal.</li>') + '</ul>'; }) +
+      (em.length ? '<p class="lcX"><b>Ojo con el empate:</b> ' + em.map(function (h) { return esc(X.dicho(h, x)); }).join(' y ') + '.</p>' : '') + '<p class="lcX">Esto explica el partido; no cambia el %.</p>';
+  }
   function pintaEquipos(z, o, body) {
     var L = o.L, dos = function (f) { return '<div class="lc2">' + L.map(function (n, i) { return '<div class="' + (i ? 'd' : 'i') + '">' + f(n, i) + '</div>'; }).join('') + '</div>'; };
     /* 1 · cómo llegan */
@@ -200,6 +222,7 @@
     var pq = me < 0 ? [] : [me !== o.casa ? 'juega fuera' : '', qe === me && pe && pesa[me] - pesa[1 - me] >= .5 ? 'le falta ' + esc(pe) : ''].filter(Boolean);
     z.p4.g.innerHTML = me >= 0 && me !== o.fav ? '<b>' + esc(L[me]) + ' tiene mejores números' + (pq.length ? ', pero ' + lista(pq) : ', pero no es el favorito') + '.</b> ' + o.q + ' lo deja ' + (o.par ? 'casi parejo: ' : 'en ') + pr + '.' : o.par && !o.fut ? '<b>Está casi parejo: ' + pr + '.</b>' + (me === o.fav ? ' Los números van con ' + esc(L[me]) + ', el favorito por poco.' : ' Y los números tampoco se deciden.') : '<b>' + o.q + ' va con ' + esc(L[o.fav]) + ': ' + o.p[o.fav] + '%.</b>' + (me === o.fav ? ' Los números van por el mismo lado.' : me < 0 ? ' Los números están repartidos.' : '');
     z.p4.h.innerHTML = dos(function (n, i) { return '<b>A favor de ' + esc(n) + '</b><ul class="lcA">' + (an[i].map(function (x) { return '<li>' + x + '</li>'; }).join('') || '<li>Nada especial.</li>') + '</ul>'; }) + '<p class="lcX">Esto explica el partido; no cambia el %.</p>';
+    if (o.fut && body._lt && root.OVALector) try { leidoEquipos(z, o, body._lt, dos); } catch (e) { if (root.console) root.console.error('lectura.js lector', e); }
     /* lo demás */
     var cT = T(z.m.cc), h = cT.match(/Últimos (\d+): (\S+) (\d+) · (\S+) (\d+)/), sg = A(body.parentNode, '.eq .ab').map(T), fh = cT.match(/^\D*?(\d+)(.+?)(\d+)Empates(\d+)(.+?)(\d+) partidos/);
     if (z.m.cc) { if (h) { var g3 = +h[3], g5 = +h[5], s = g3 >= g5 ? h[2] : h[4]; pon(z.m.cc, g3 === g5 ? 'Repartidos en los últimos ' + h[1] + '.' : esc(L[sg.indexOf(s)] || s) + ' ganó ' + Math.max(g3, g5) + ' de los últimos ' + h[1] + '.', Math.max(g3, g5) + '–' + Math.min(g3, g5)); } else pon(z.m.cc, /No se han enfrentado/i.test(cT) ? 'No se han enfrentado en los juegos guardados.' : (h = cT.match(/(\d+) partidos · ([\d.]+) goles por partido/)) ? h[1] + ' partidos entre ellos, con ' + h[2] + ' goles por partido.' : 'Los últimos entre ellos.'); }
@@ -246,7 +269,7 @@
     var ob = null, t = 0, pinta = function () { t = 0; if (ob) ob.disconnect(); if (!body.contains(marca)) return; var d = datos(body); if (d) F.forEach(function (x) { if (z[x[0]]) try { x[2](z[x[0]], d, body); } catch (e) { fallo(x[0], e); } });
       if (ob) F.forEach(function (x) { var p = S(x[0]); if (p) ob.observe(p, { childList: true, subtree: true, characterData: true }); }); };
     if (root.MutationObserver) ob = new root.MutationObserver(function () { if (!t) t = setTimeout(pinta, 80); });
-    pinta();
+    marca._lcPinta = pinta; pinta();
   }
   var API = { aplicar: aplicar, kalshi: kalshi, nivel: nivel };
   root.OVALectura = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;

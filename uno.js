@@ -137,7 +137,8 @@ function explicar(g,x,s){
  /* 1 · cómo llegan */
  const est={l:x.est&&x.est[0],v:x.est&&x.est[1]}, ll=[];
  par(g).forEach(e=>{ const k=e===g.h?'l':'v', z=est[k]; if(!z) return; const q=[], u=z.ult||[];
-  if(z.rec) q.push('va '+z.rec.join('-')); if(z.pos) q.push(z.pos+'.º '+(!F&&z.n&&z.n<=8?'de su división':(z.n?'de '+z.n+' ':'')+'en la tabla'));   /* en EE. UU. ESPN da la tabla de la división (5 equipos), no la de la conferencia */
+  if(z.rec&&!F) q.push('va '+z.rec.join('-'));   /* en fútbol z.rec son ganados y EMPATADOS: «va 6-7» parecía 7 perdidos (24-dic-2026) */
+  if(z.pos) q.push(z.pos+'.º '+(!F&&z.n&&z.n<=8?'de su división':(z.n?'de '+z.n+' ':'')+'en la tabla'));   /* en EE. UU. ESPN da la tabla de la división (5 equipos), no la de la conferencia */
   if(u.length>=3){ const w=u.filter(y=>y.gf>y.gc).length, p=u.filter(y=>y.gf<y.gc).length, d=u.length-w-p; q.push('de sus últimos '+u.length+' ganó '+w+(F?', empató '+d:'')+(p?' y perdió '+p:' y no perdió ninguno')); }
   const lc=k==='l'?z.casa:z.fuera; if(!F&&lc) q.push(lc.join('-')+(k==='l'?' en casa':' fuera'));
   if(q.length) ll.push('<b>'+esc(e.c)+'</b> '+(k==='l'?'(en casa)':'(de visita)')+': '+esc(q.join(', '))+'.'); });
@@ -224,7 +225,7 @@ function record(){
  const R=S.rec; if(!R||!R.todo) return ''; const fila=(n,s)=>s&&s.n?`<tr><td>${n}</td><td>${s.n}</td><td>${s.esp.toFixed(1)}</td><td><b>${s.si}</b></td></tr>`:'', desde=new Date(R.desde).toLocaleDateString('es-US',{day:'numeric',month:'long'});
  let h=`<section class="sec" id="record"><h2>Su récord con juegos de verdad</h2><p>Desde el ${esc(desde)}, la app guarda sola la jugada que da justo antes de cada juego y la califica cuando termina. Nadie la toca.</p>`;
  if(!R.todo.n) h+=`<p><b>Todavía no termina ninguna.</b> ${R.abiertos?R.abiertos+(R.abiertos===1?' está por jugarse.':' están por jugarse.'):'La primera se guarda una hora antes del próximo juego.'}</p>`;
- else h+=`<table><thead><tr><th></th><th>Jugadas</th><th>Esperaba</th><th>Acertó</th></tr></thead><tbody>${Object.keys(NOMD).map(d=>fila(NOMD[d],R.dep&&R.dep[d])).join('')}${fila('Todas',R.todo)}${fila('La mejor de cada día',R.mejor)}${fila('Solo las de punto verde',R.verde)}${fila('La ◆ Equilibrada (aparte)',R.equi)}${fila('La hembra (aparte)',R.hembra)}</tbody></table><p>${esc(comoVa(R.todo)||'Con menos de 10 terminadas todavía no se puede decir si va bien o mal.')}${R.abiertos?' Por jugarse: '+R.abiertos+'.':''}</p>`;
+ else h+=`<table><thead><tr><th></th><th>Jugadas</th><th>Esperaba</th><th>Acertó</th></tr></thead><tbody>${Object.keys(NOMD).map(d=>fila(NOMD[d],R.dep&&R.dep[d])).join('')}${fila('Todas',R.todo)}${fila('La mejor de cada día',R.mejor)}${fila('Solo las de punto verde',R.verde)}${fila('La ◆ Equilibrada (aparte)',R.equi)}${fila('La que más sale (aparte)',R.mas)}${fila('La hembra (aparte)',R.hembra)}</tbody></table><p>${esc(comoVa(R.todo)||'Con menos de 10 terminadas todavía no se puede decir si va bien o mal.')}${R.abiertos?' Por jugarse: '+R.abiertos+'.':''}</p>`;
  /* por tipo de jugada y por tramo de % (19-dic-2026): para ver con juegos de verdad qué clase de jugada cumple. Cada fila opina solo con 10 o más */
  const tt=R.tipo&&Object.keys(TIPO).filter(k=>R.tipo[k]&&R.tipo[k].n), tr=(R.tramo||[]).filter(x=>x.n), op=breve;
  const tb=(t,l)=>`<h3>${t}</h3><table><thead><tr><th></th><th>Jugadas</th><th>Esperaba</th><th>Acertó</th><th>Cómo va</th></tr></thead><tbody>${l.map(x=>`<tr><td>${x[0]}</td><td>${x[1].n}</td><td>${x[1].esp.toFixed(1)}</td><td><b>${x[1].si}</b></td><td>${op(x[1])}</td></tr>`).join('')}</tbody></table>`;
