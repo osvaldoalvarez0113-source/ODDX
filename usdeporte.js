@@ -179,10 +179,12 @@
     }
     if (desde) {
       if (hoy - desde > 400 * 864e5) desde = hoy - 400 * 864e5;
+      const conTiros = mapa.size ? new Map([...mapa].filter(([, g]) => g.sh != null)) : null;   // ESPN no trae los tiros en el marcador: al repasar los últimos días se perdían
       const dias = []; for (let t = desde; t <= hoy; t += 864e5) dias.push(ymdUTC(t));
       const uni = [...new Set(dias)]; DIAG.topUp = uni.length; let hechos = 0;
       const res = await pool(uni.map(ds => async () => { const r = await bajarDia(ds); hechos++; if (uni.length > 15) prog('ESPN: ' + hechos + ' de ' + uni.length + ' días…'); return r; }), 6);
-      [].concat(...res).forEach(g => { if (g.done && !g.skip) mapa.set(g.id, g); });
+      /* tl/tv = los tiros del archivo, solo para «El peligro» (lectorus.js). El modelo sigue leyendo sh/sa, sin esos 3 días, hasta que Osvaldo decida */
+      [].concat(...res).forEach(g => { if (g.done && !g.skip) { const v = conTiros && conTiros.get(g.id); if (v && g.sh == null) { g.tl = v.sh; g.tv = v.sa; } mapa.set(g.id, g); } });
     }
     return [...mapa.values()].filter(g => g.done && !g.skip && g.ty !== 1).sort((a, b) => a.ts - b.ts);
   }

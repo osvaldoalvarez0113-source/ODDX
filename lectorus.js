@@ -51,7 +51,7 @@
   var PEL = { nba: { min: 15, h: 3, ve: 1.5 }, nfl: { min: 6, h: 3, ve: 2 }, nhl: { min: 15, h: 0.35, ve: 0.25 } };
   function peligroUS(dep, l, P) {
     var o = {}, q = 0, f = [], su = function (t, k, v) { t[k] = (t[k] || 0) + v; };
-    if (dep === 'nhl') { var a = 0, b = 0; l.forEach(function (m) { if (!(m.sh > 0) || !(m.sa > 0)) return; var gh = m.hs - (m.so && m.hs > m.as ? 1 : 0), ga = m.as - (m.so && m.as > m.hs ? 1 : 0); a += gh + ga; b += m.sh + m.sa; f.push([m.h, m.a, gh, ga, m.sh, m.sa, m.sh, m.sa, 0, 0]); }); if (!b) return o; q = a / b; f.forEach(function (r) { r[4] *= q; r[5] *= q; }); }
+    if (dep === 'nhl') { var a = 0, b = 0; l.forEach(function (m) { var tl = m.sh || m.tl, tv = m.sa || m.tv; if (!(tl > 0) || !(tv > 0)) return; var gh = m.hs - (m.so && m.hs > m.as ? 1 : 0), ga = m.as - (m.so && m.as > m.hs ? 1 : 0); a += gh + ga; b += tl + tv; f.push([m.h, m.a, gh, ga, tl, tv, tl, tv, 0, 0]); }); if (!b) return o; q = a / b; f.forEach(function (r) { r[4] *= q; r[5] *= q; }); }
     else { if (!P) return o; l.forEach(function (m) { var r = P[String(m.id)]; if (r) f.push([m.h, m.a, r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10]]); }); }
     var jg = {}; l.forEach(function (m) { su(jg, m.h, 1); su(jg, m.a, 1); });
     f.forEach(function (r) { [0, 1].forEach(function (i) { var t = o[r[i]] = o[r[i]] || { n: 0 }, k = 1 - i; su(t, 'n', 1); su(t, 'gf', r[2 + i]); su(t, 'gc', r[2 + k]); su(t, 'x', r[4 + i]); su(t, 'xc', r[4 + k]); su(t, 'a', r[6 + i]); su(t, 'ac', r[6 + k]); su(t, 'b', r[8 + i]); su(t, 'bc', r[8 + k]); }); });
