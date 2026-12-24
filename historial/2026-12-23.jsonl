@@ -96,3 +96,10 @@
 {"e":"resultado","a":"2026-12-24T03:21:10Z","tipo":"p","key":"nba/401910178","ts":"2026-12-24T00:30:00Z","t":"Gana Knicks","lado":"L","l":null,"res":0,"fin":"127–114","h":"d5927e66327e7225"}
 {"e":"resultado","a":"2026-12-24T03:21:10Z","tipo":"p","key":"nba/401910175","ts":"2026-12-24T00:30:00Z","t":"Celtics gana por más de 6.5","lado":"ML","l":6.5,"res":0,"fin":"104–107","h":"86ab6d45341d6b20"}
 {"e":"resultado","a":"2026-12-24T03:21:10Z","tipo":"p","key":"nba/401910177","ts":"2026-12-24T00:30:00Z","t":"Heat gana por más de 4.5","lado":"ML","l":4.5,"res":0,"fin":"143–110","h":"19c31fa1488f85f6"}
+{"e":"resultado","a":"2026-12-24T03:51:26Z","tipo":"p","key":"nba/401910180","ts":"2026-12-24T01:00:00Z","t":"Gana Grizzlies","lado":"L","l":null,"res":1,"fin":"104–141","h":"3232bb6c862f5a49"}
+{"e":"resultado","a":"2026-12-24T03:51:26Z","tipo":"p","key":"nba/401910182","ts":"2026-12-24T01:00:00Z","t":"Thunder +4.5","lado":"PV","l":4.5,"res":1,"fin":"108–98","h":"749595032232b23b"}
+{"e":"resultado","a":"2026-12-24T03:51:26Z","tipo":"h","key":"nba/401910182","ts":"2026-12-24T01:00:00Z","t":"Gana Pelicans","lado":"L","l":null,"res":0,"fin":"108–98","h":"7041454b3b4b3fbb"}
+{"e":"resultado","a":"2026-12-24T03:51:26Z","tipo":"p","key":"nba/401910180","ts":"2026-12-24T01:00:00Z","t":"Grizzlies +1.5","lado":"PL","l":1.5,"res":1,"fin":"104–141","h":"9a8afc809cc3cabc"}
+{"e":"resultado","a":"2026-12-24T03:51:26Z","tipo":"p","key":"nba/401910181","ts":"2026-12-24T01:00:00Z","t":"Timberwolves gana por más de 4.5","lado":"MV","l":4.5,"res":1,"fin":"104–96","h":"14748a5a0acabdd2"}
+{"e":"resultado","a":"2026-12-24T03:51:26Z","tipo":"p","key":"nba/401910181","ts":"2026-12-24T01:00:00Z","t":"Timberwolves gana por más de 7.5","lado":"MV","l":7.5,"res":1,"fin":"104–96","h":"32692c369e18fc40"}
+{"e":"resultado","a":"2026-12-24T03:51:26Z","tipo":"p","key":"nba/401910181","ts":"2026-12-24T01:00:00Z","t":"Bucks más de 100.5 puntos","lado":"GL","l":100.5,"res":0,"fin":"104–96","h":"24663971b54defbe"}
