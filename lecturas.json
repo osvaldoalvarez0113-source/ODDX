@@ -1,5 +1,113 @@
 {
  "partidos": {
+  "401873140": {
+   "t": 1798112351362,
+   "n1": 1798112351362,
+   "l": [
+    "Los dos ya están eliminados, así que esto es más de orgullo que de tabla. Philadelphia sale con Tanner McKee de mariscal: Jalen Hurts está en la lista de lesionados y Joe Milton se lastimó el tobillo contra Seattle. Tampoco está Saquon Barkley, y Will Shipley sigue fuera, así que la carrera queda casi toda para Tank Bigsby, con A.J. Dillon recién subido al equipo. Lo lógico es que intenten correr, soltar la pelota rápido y apoyarse en DeVonta Smith y en Dallas Goedert, que vuelve.",
+    "El problema es que esa línea ha dejado que le tumben mucho al mariscal, y enfrente viene Will Anderson Jr. Houston tiene la mejor defensa en ese duelo, pero su ataque tampoco convence: casi no corre bien, C.J. Stroud perdió tres balones la semana pasada y en sus tres derrotas seguidas no pasó de 19 puntos. Lo que le puede ayudar es que a los Eagles les falta Riq Woolen y tienen en duda a otros dos esquineros y a Jalen Carter.",
+    "Además se espera lluvia y viento. Me imagino un juego cerrado y trabado, con Houston un poco mejor por su defensa, pero sin una lluvia de puntos. Lo que no cuadra: Philadelphia metió 38 y 39 en dos juegos hace poco, aunque fue antes de quedarse sin Milton. El riesgo es que McKee regale balones cerca de su zona y Houston anote fácil."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jalen Hurts",
+      "lista de lesionados"
+     ],
+     [
+      "Joe Milton III",
+      "tobillo"
+     ],
+     [
+      "Saquon Barkley",
+      "cuello"
+     ],
+     [
+      "Will Shipley",
+      "abdomen"
+     ],
+     [
+      "Darius Cooper",
+      "rodilla"
+     ],
+     [
+      "Riq Woolen",
+      "muslo"
+     ],
+     [
+      "Byron Young",
+      "pectoral"
+     ],
+     [
+      "Jalen Carter",
+      "en duda, cuello"
+     ],
+     [
+      "Kelee Ringo",
+      "en duda, muslo"
+     ],
+     [
+      "Jonathan Jones",
+      "en duda, tobillo"
+     ],
+     [
+      "Dallas Goedert",
+      "disponible"
+     ]
+    ],
+    "v": [
+     [
+      "Ed Ingram",
+      "tobillo"
+     ],
+     [
+      "Tommy Togiai",
+      "cadera"
+     ],
+     [
+      "Henry To'oTo'o",
+      "mano y hombro"
+     ],
+     [
+      "Marlin Klein",
+      "conmoción"
+     ],
+     [
+      "David Montgomery",
+      "lista de lesionados, pie"
+     ],
+     [
+      "Tank Dell",
+      "en duda, abdomen"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Tanner McKee será el mariscal titular de los Eagles porque Joe Milton no puede jugar por el tobillo.",
+     "f": "Philadelphia Eagles",
+     "u": "https://www.philadelphiaeagles.com/news/texans-vs-eagles-injury-report-2026-week-16-christmas-eve"
+    },
+    {
+     "t": "Se espera lluvia en Philadelphia, y Houston llega como uno de los equipos que menos corre de la liga.",
+     "f": "Sports Talk Florida",
+     "u": "https://sportstalkflorida.com/nfl/nfl-christmas-eve-game-texans-vs-eagles-how-to-watch-preview/"
+    },
+    {
+     "t": "Los dos equipos ya están fuera de los playoffs y se habla del futuro de sus dos técnicos.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nfl/article/nfl-christmas-eve-preview-texans-and-eagles-playing-out-disappointing-seasons-161822909.html"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 24.5,
+    "t": "Houston casi no corre, no pasó de 19 puntos en sus últimas tres derrotas y se espera lluvia con viento, así que le veo difícil llegar a 25.",
+    "p": 0.63,
+    "c": 65,
+    "n": "Texans menos de 24.5 puntos"
+   }
+  },
   "401878731": {
    "t": 1798095844491,
    "n1": 1798095844491,
@@ -449,5 +557,5 @@
    }
   }
  },
- "hecho": 1798102382574
+ "hecho": 1798112351362
 }
