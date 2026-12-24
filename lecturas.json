@@ -1,0 +1,409 @@
+{
+ "partidos": {
+  "401878731": {
+   "t": 1798095844491,
+   "n1": 1798095844491,
+   "l": [
+    "Dos equipos en su peor momento. Tottenham no gana en diciembre y Bournemouth se cayó después de una racha muy buena, así que ninguno llega para fiarse.",
+    "A Tottenham le falta mucha gente de ataque: Simons, Odobert, Mudryk y Sávio. A favor tiene que juega en casa, que Williams-Barnett vuelve descansado y que a Bournemouth fuera le meten más de dos por partido.",
+    "Le doy un poquito más a Tottenham por eso último, pero no me jugaría que gane. Este es de los que se miran."
+   ],
+   "f": {
+    "l": [
+     [
+      "Simons",
+      "lesión larga"
+     ],
+     [
+      "Odobert",
+      "lesión larga"
+     ],
+     [
+      "Mudryk",
+      "lesión"
+     ],
+     [
+      "Sávio",
+      "lesión"
+     ],
+     [
+      "Tosin",
+      "lesión"
+     ],
+     [
+      "Williams-Barnett",
+      "disponible"
+     ]
+    ],
+    "v": [
+     [
+      "Alex Scott",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Tottenham no cuenta con Odobert, Simons, Mudryk ni Sávio; Tosin tampoco está.",
+     "f": "Spurs Web",
+     "u": "https://www.spurs-web.com/spurs-news/how-to-watch-tottenham-vs-bournemouth-on-boxing-day-kick-off-time-tv-channel-team-news-predictions/"
+    },
+    {
+     "t": "Williams-Barnett, que descansó en Liverpool por cansancio, sí estará.",
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/spurs/injury-news/news/de-zerbi-reveals-spurs-fitness-boost-in-four-man-injury-update_611652.html"
+    }
+   ]
+  },
+  "401878732": {
+   "t": 1798095844491,
+   "n1": 1798095844491,
+   "l": [
+    "City llega casi completo y con Haaland, que ha metido casi la mitad de los goles del equipo. Newcastle llega con la defensa remendada: sin Livramento, y con Burn, Dedić y Botman en duda. Mal día para eso.",
+    "Pero Newcastle en su casa mete y se crece, aunque le falte Wissa por suspensión. No es un equipo que se encierre, y eso le deja espacio a City para correr.",
+    "Por eso me gustan más los goles que el ganador. Si uno de los dos pega temprano, el otro no se va a quedar atrás."
+   ],
+   "f": {
+    "l": [
+     [
+      "Wissa",
+      "suspendido"
+     ],
+     [
+      "Livramento",
+      "lesión"
+     ],
+     [
+      "Burn",
+      "en duda"
+     ],
+     [
+      "Dedić",
+      "en duda"
+     ],
+     [
+      "Botman",
+      "en duda"
+     ]
+    ],
+    "v": [
+     [
+      "Kovačić",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "City solo tiene en duda a Kovačić.",
+     "f": "AOL",
+     "u": "https://www.aol.co.uk/articles/man-city-xi-vs-newcastle-142239000.html"
+    },
+    {
+     "t": "Newcastle no tiene a Livramento ni a Wissa; Burn, Dedić y Botman son duda.",
+     "f": "Squawka",
+     "u": "https://www.squawka.com/ca/news/premier-league/match-preview-newcastle-vs-manchester-city-26-12-26-premier-league/"
+    }
+   ]
+  },
+  "401878733": {
+   "t": 1798095844491,
+   "n1": 1798095844491,
+   "l": [
+    "Cuidado con este. Liverpool es más, pero va a un campo donde todavía no ha ganado ningún visitante: Hull suma tres victorias y cinco empates en su casa.",
+    "Y Liverpool puede llegar con la defensa remendada. Araujo está suspendido, Van Dijk es duda seria por la rodilla y Gravenberch sigue sin poder ponerse las botas sin dolor. A Hull también le duele lo suyo: sin McBurnie pierde a su goleador.",
+    "Lo veo trabajado. Liverpool lo puede ganar, pero si a la hora siguen empatados, la presión se le cae encima. El empate aquí es más real de lo que parece."
+   ],
+   "f": {
+    "l": [
+     [
+      "McBurnie",
+      "fuera hasta el año que viene"
+     ],
+     [
+      "Targett",
+      "fuera hasta el año que viene"
+     ],
+     [
+      "Stroud",
+      "fuera hasta el año que viene"
+     ],
+     [
+      "Morita",
+      "fuera hasta el año que viene"
+     ]
+    ],
+    "v": [
+     [
+      "Araujo",
+      "suspendido"
+     ],
+     [
+      "Gravenberch",
+      "molestias en el talón"
+     ],
+     [
+      "Van Dijk",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Van Dijk es duda seria: no entrenó con el grupo esta semana por la rodilla.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/soccer/articles/andoni-iraola-admits-virgil-van-164700115.html"
+    },
+    {
+     "t": "Hull podría tener siete bajas.",
+     "f": "Hull Live",
+     "u": "https://uk.sports.yahoo.com/news/hull-city-could-without-seven-080000860.html"
+    },
+    {
+     "t": "Araujo no juega por suspensión y Hull tiene a varios fuera hasta el año que viene, entre ellos McBurnie.",
+     "f": "Dave",
+     "u": "https://dave.sport/news/hull-vs-liverpool-injury-news/"
+    }
+   ]
+  },
+  "401878734": {
+   "t": 1798095844491,
+   "n1": 1798095844491,
+   "l": [
+    "Brighton es mucho más equipo, pero fuera de su casa se le apaga el ataque: lleva tres viajes de liga sin meter. Eso es lo único que le da aire a Fulham.",
+    "Porque Fulham llega roto. Robinson y Charles suspendidos, y Sessegnon, Bobb y King lesionados. Son cinco que normalmente contarían, y viene de ocho partidos sin ganar.",
+    "Lo veo de Brighton o empate. Que Fulham gane pide que casi todo le salga bien."
+   ],
+   "f": {
+    "l": [
+     [
+      "Robinson",
+      "suspendido"
+     ],
+     [
+      "Shea Charles",
+      "suspendido"
+     ],
+     [
+      "Sessegnon",
+      "lesión"
+     ],
+     [
+      "Bobb",
+      "lesión"
+     ],
+     [
+      "Josh King",
+      "lesión"
+     ],
+     [
+      "Smith Rowe",
+      "en duda"
+     ]
+    ],
+    "v": [
+     [
+      "Dunk",
+      "en duda"
+     ],
+     [
+      "Mitoma",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Fulham sigue sin Sessegnon, Bobb y King por lesión.",
+     "f": "Squawka",
+     "u": "https://www.squawka.com/ca/news/premier-league/match-preview-fulham-vs-brighton-26-12-26-premier-league/"
+    },
+    {
+     "t": "Brighton no ha metido gol en sus últimas tres visitas de liga.",
+     "f": "Flashscore",
+     "u": "https://www.flashscore.ca/game/soccer/brighton-2XrRecc3/fulham-69ZiU2Om/"
+    },
+    {
+     "t": "Dunk y Mitoma son duda en Brighton.",
+     "f": "WhoScored",
+     "u": "https://www.whoscored.com/matches/1983736/preview/england-premier-league-2026-2027-fulham-brighton"
+    }
+   ]
+  },
+  "401878737": {
+   "t": 1798095844491,
+   "n1": 1798095844491,
+   "l": [
+    "Villa llega con la confianza de no perder hace rato, pero Villa Park no le ha sido fácil: ahí le cuesta meter y ya empató la mitad. Leeds es lo contrario de un equipo que se abre fuera; se para bien, casi no regala nada y espera.",
+    "Los dos pierden a uno de los suyos en el medio, João Gomes y Ampadu, y eso puede romper un partido que Leeds quisiera tener amarrado. Arriba, Leeds llega corto: sin Aaronson y con Okafor en duda, todo cae en Calvert-Lewin, que fuera casi no ha metido.",
+    "Yo lo veo de pocos goles y con Villa empujando al final. Si Leeds pega primero, se le hace muy largo a Villa."
+   ],
+   "f": {
+    "l": [
+     [
+      "João Gomes",
+      "suspendido"
+     ],
+     [
+      "Goretzka",
+      "lesión, vuelve en enero"
+     ],
+     [
+      "Onana",
+      "lesión larga"
+     ],
+     [
+      "Lindelöf",
+      "lesión, vuelve en enero"
+     ]
+    ],
+    "v": [
+     [
+      "Aaronson",
+      "lesión larga"
+     ],
+     [
+      "Joseph",
+      "lesión"
+     ],
+     [
+      "Okafor",
+      "en duda"
+     ],
+     [
+      "Gudmundsson",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Leeds viaja con seis jugadores que podrían faltar; Aaronson estará fuera un par de meses.",
+     "f": "Leeds United News",
+     "u": "https://www.leedsunited.news/match-coverage/six-leeds-united-players-could-miss-aston-villa-trip-as-farke-drops-okafor-update/"
+    },
+    {
+     "t": "Okafor puede tener que pasar una prueba de última hora. En Villa, Goretzka y Lindelöf no vuelven hasta enero.",
+     "f": "Opta Analyst",
+     "u": "https://theanalyst.com/articles/aston-villa-vs-leeds-united-prediction-premier-league-preview-12-2026"
+    }
+   ]
+  },
+  "401879196": {
+   "t": 1798095844491,
+   "n1": 1798095844491,
+   "l": [
+    "Aquí lo más importante no está en los números: Ipswich se quedó sin técnico después del 4-0 en Brighton. Un equipo así puede salir con rabia o terminar de caerse, y eso no hay cómo medirlo.",
+    "Brentford es mejor, pero viaja con su portero suplente porque Kelleher está suspendido, y fuera empata demasiado. A Ipswich le meten en todos los partidos, así que ocasiones va a tener.",
+    "Me gusta Brentford, sin volverme loco. Si Ipswich aguanta los primeros 30 minutos, la gente se mete y el partido cambia."
+   ],
+   "f": {
+    "l": [
+     [
+      "Palacios",
+      "lesión"
+     ],
+     [
+      "Furlong",
+      "lesión"
+     ],
+     [
+      "Leif Davis",
+      "en duda"
+     ]
+    ],
+    "v": [
+     [
+      "Kelleher",
+      "suspendido"
+     ],
+     [
+      "Schuster",
+      "lesión"
+     ],
+     [
+      "Collins",
+      "lesión"
+     ],
+     [
+      "Hickey",
+      "lesión"
+     ],
+     [
+      "Henry",
+      "lesión"
+     ],
+     [
+      "Wilson",
+      "lesión"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Ipswich y Gary O'Neil se separaron después del 4-0 en Brighton.",
+     "f": "OG",
+     "u": "https://og.com/learn/ipswich-vs-brentford-prediction"
+    },
+    {
+     "t": "Valdimarsson sería el portero de Brentford por la suspensión de Kelleher.",
+     "f": "Brentford FC",
+     "u": "https://www.brentfordfc.com/en/news/first-team-ipswich-town-v-brentford-team-news-caoimhin-kelleher-hakon-valdimarsson"
+    }
+   ]
+  },
+  "401879197": {
+   "t": 1798095844491,
+   "n1": 1798095844491,
+   "l": [
+    "Everton no gana desde hace seis partidos, pero en su casa se ha defendido y solo ha perdido una vez. Sunderland viaja mal y encima llega con media enfermería: su técnico no sabe si recupera a Isidor y a Le Fée, y Brobbey volvió a caer.",
+    "El problema de Everton es que pierde a Garner, el que le ordena el medio, y sin él cuesta más llegar arriba. Así que no lo veo como paseo.",
+    "Me imagino a Everton con la pelota y Sunderland aguantando con lo que tiene. Un gol lo puede decidir."
+   ],
+   "f": {
+    "l": [
+     [
+      "Garner",
+      "suspendido"
+     ],
+     [
+      "Nørgaard",
+      "lesión larga"
+     ]
+    ],
+    "v": [
+     [
+      "Brobbey",
+      "lesión"
+     ],
+     [
+      "Isidor",
+      "en duda"
+     ],
+     [
+      "Le Fée",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Sunderland podría tener hasta 10 jugadores fuera.",
+     "f": "Brit Brief",
+     "u": "https://britbrief.co.uk/sports/football/everton-vs-sunderland-12-players-could-miss-boxing-day-clash.html"
+    },
+    {
+     "t": "Brobbey, delantero de Sunderland, recayó de una lesión en el muslo.",
+     "f": "Brit Brief",
+     "u": "https://britbrief.co.uk/sports/football/sunderland-injury-blow-brobbey-out-several-doubts-for-everton.html"
+    },
+    {
+     "t": "Everton solo ha perdido un partido de liga en su estadio.",
+     "f": "Flashscore",
+     "u": "https://www.flashscoreusa.com/game/soccer/everton-KluSTr9s/sunderland-WSzc94ws/"
+    }
+   ]
+  }
+ },
+ "hecho": 1798095844491
+}
