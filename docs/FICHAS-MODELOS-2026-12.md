@@ -69,6 +69,7 @@ Ninguno se sale de lo normal todavía. NBA y fútbol van por debajo, y el mercad
 - **Variables:** rating de goles, rating de tiros a puerta, local 0.2 goles, segundo día seguido 0.25.
 - **Fórmula:** goles de cada equipo con Poisson; el tiempo extra se inclina un poco hacia el mejor.
 - **Medido:** 4,577 juegos: 58.2% contra 60.0%.
+- **Arreglado el 24-dic-2026:** la app perdía los tiros de los últimos 3 días (ESPN no los trae en el marcador) y el robot no. Movía 1.1 puntos de media y 3.4 como máximo.
 - **Límite:** el portero no entra. Se midió y no mejoró; Decidir avisa cuando falta.
 
 ## NFL · `modelo-nfl.js`
