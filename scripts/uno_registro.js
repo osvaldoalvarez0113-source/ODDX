@@ -10,7 +10,7 @@
    4. La hembra del día (19-dic-2026): guarda aparte, en «hem», cada no favorito de 40 a 50% que Kalshi vende a su % o menos (C.esHembra) en los juegos por empezar,
       para ver con juegos de verdad si gana lo que dice. No cuenta en «todo»: no es una jugada de la regla.
    La ◆ Equilibrada (23-dic-2026) va igual, aparte, en «eq»: la que da C.equilibrada en cada juego por empezar. Tampoco cuenta en «todo».
-   La que más sale (24-dic-2026, fútbol, cuando OVA no escoge ninguna) va igual, en «mas»: la que da C.masSale.
+   La que más sale (24-dic-2026, fútbol, NBA, NHL y NFL, cuando OVA no escoge ninguna) va igual, en «mas»: la que da C.masSale.
    5. Aparte, el historial fijo (historial_fijo.js, 21-dic-2026): anota sin borrar nunca cada jugada que sale, cambia o se retira. Si falla, el récord sigue igual.
    Uso: node scripts/uno_registro.js carpeta   (escribe uno-registro.json, todo, y uno.json, lo que lee la app, en la rama «uno») */
 const fs = require('fs'), path = require('path'), f0 = global.fetch;

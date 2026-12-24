@@ -173,7 +173,7 @@
         const res = await pool(tareas.map(([sk, t, w]) => () => getJSON(SP.espn + 'scoreboard?dates=' + sk + '&seasontype=' + t + '&week=' + w + '&limit=100').then(evs)), 6);
         [].concat(...res).forEach(g => { if (g.done && !g.skip) mapa.set(g.id, g); });
       } else {
-        desde = Date.UTC(cur - 1, 9, 1);
+        desde = Date.UTC(cur - 1, 8, 15);
       }
       if (DEP === 'nfl') desde = hoy - 20 * 864e5;
     }

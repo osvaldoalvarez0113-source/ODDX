@@ -348,7 +348,7 @@
     if (c.fin) {
       var gl = c.fin[0], gv = c.fin[1];
       return '<div class="pvJug">' + (c.u ? aro(c.u[c.fi], 'no', 'antes del partido') : '') + '<div class="t"><div class="k">PARTIDO TERMINADO</div><h3>' + (c.izq === 'V' ? V + ' ' + gv + ' – ' + gl + ' ' + L : L + ' ' + (gl != null ? gl : '') + ' – ' + (gv != null ? gv : '') + ' ' + V) + '</h3>' +
-        '<div class="s">El aro dice lo que daba el mercado a ' + esc(c.fav) + ' antes del partido.</div></div></div>' + (function () { var X = root.OVALector, rp = X && c.empate ? X.repaso(c, [gl, gv], calificar) : null; return rp ? '<div class="ltR ltFn">' + (rp.si ? IC.ok : IC.no) + '<div>' + esc(rp.t) + '<small>Lo que enseñaba cuando lo miraste</small></div></div>' : ''; })();
+        '<div class="s">El aro dice lo que daba el mercado a ' + esc(c.fav) + ' antes del partido.</div></div></div>' + (function () { var X = root.OVALector, rp = X ? X.repaso(c, [gl, gv], c.empate ? calificar : calificarUS) : null; return rp ? '<div class="ltR ltFn">' + (rp.si ? IC.ok : IC.no) + '<div>' + esc(rp.t) + '<small>Lo que enseñaba cuando lo miraste</small></div></div>' : ''; })();
     }
     if (d === 'empezo' || (!d && c.ts && c.ts < Date.now() - 3e5)) {
       return '<div class="pvJug">' + aro(c.u[c.fi], 'no', 'antes del partido') + '<div class="t"><div class="k">LA JUGADA</div><h3>Este partido ya empezó</h3>' +
@@ -468,14 +468,14 @@
       pintarDecidir(pane, c, d == null ? 'nada' : d);
       pintarJugadas(pane.parentNode, c, d);
       var X = root.OVALector; c._id = (c.p && c.p.id) || (d && d.g && d.g.id) || ''; if (X && c._id) { var otra = function () { if (!root.document.contains(pane)) return; pintarDecidir(pane, c, pane._pvRaw); pintarJugadas(pane.parentNode, c, pane._pvD); };
-        if (c.empate) X.extra(c).then(function (e) { if (e) { c._ex = e; otra(); } }); X.agente(c._id).then(function (a) { if (a) { c._ag = a; otra(); } }); }
+        var XE = c.empate ? X : root.OVALectorUS; if (XE) XE.extra(c).then(function (e) { if (e) { c._ex = e; otra(); } }); X.agente(c._id).then(function (a) { if (a) { c._ag = a; otra(); } }); }
     }, function () { if (root.document.contains(pane)) pintarDecidir(pane, c, 'error'); });
   }
 
-  /* ---------- EL LECTOR (24-dic-2026, lector.js): solo fútbol y antes del partido. Primero la lectura, después la jugada y cómo se pierde ---------- */
+  /* ---------- EL LECTOR (24-dic-2026): lector.js en fútbol, lectorus.js en NBA, NHL y NFL; antes del partido. Primero la lectura, después la jugada y cómo se pierde ---------- */
   function lecturaDe(c, d) {
-    var X = root.OVALector; if (!X || !c.empate || c.fin || !c.u || !(c.ts > Date.now() - 3e5)) return null;
-    try { return X.leer(c, d, c._ex, calificar, c._ag); } catch (e) { if (root.console) root.console.error('lector.js', e); return null; }
+    var X = c.empate ? root.OVALector : root.OVALectorUS; if (!X || !root.OVALector || c.fin || !c.u || !(c.ts > Date.now() - 3e5)) return null;
+    try { return X.leer(c, d, c._ex, c.empate ? calificar : calificarUS, c._ag); } catch (e) { if (root.console) root.console.error('lector.js', e); return null; }
   }
   var ESTL = { si: ['si', 'OVA escoge una'], es: ['es', 'Espera'], casi: ['es', 'Espera el precio'], no: ['no', 'OVA no escoge ninguna'] };   /* verde va, ámbar espera, gris no la escoge (Osvaldo, 24-dic-2026: los tres ámbar confundían) */
   function lecturaHtml(c, d, lt) {
@@ -513,7 +513,7 @@
     var q = lt.pq.map(function (z) { return '<details class="ltQ"><summary>' + esc(z.q) + '</summary><p>' + esc(z.r) + '</p></details>'; }).join(''), voz = !!(root.speechSynthesis && root.SpeechSynthesisUtterance);
     return '<details class="pvSec ltC"' + (abierta ? ' open' : '') + ' data-lt-todo><summary><span>Leer el partido completo</span></summary>' + (voz ? '<button type="button" class="ltV" data-lt-voz>' + VOZ[hablando(c) ? 1 : 0] + '</button>' : '') + h + (q ? '<div class="ltT"><h4>Pregúntale al partido</h4>' + q + '</div>' : '') + '<p class="pvNota">Esto explica el partido. El % sale del precio y no cambia con lo que dice aquí.</p></details>';
   }
-  /* NBA, NHL y NFL: solo lo que escribió el agente (el lector de números es de fútbol). Sin lectura no sale nada */
+  /* NBA, NHL y NFL cuando no hay juegos suficientes para el lector (principio de temporada): solo lo que escribió el agente */
   function agenteUS(c, abierta) {
     var a = c._ag, X = root.OVALector; if (!a || c.empate || c.fin || !(a.l || []).length) return ''; var F = a.f || {}, voz = !!(root.speechSynthesis && root.SpeechSynthesisUtterance);
     var li = function (n, l) { return l && l.length ? '<p class="n"><b>' + esc(n) + ':</b> ' + l.filter(function (p) { return !/^disponible/i.test(p[1]); }).map(function (p) { return esc(p[0]) + ' (' + esc(p[1]) + ')'; }).join(', ') + '</p>' : ''; }, fal = li(c.visita, F.v) + li(c.local, F.l);
@@ -532,10 +532,18 @@
   }
   /* Números: el guion (reloj.js) y casa contra fuera */
   function guionLt(c, lt, i) {
-    var g = lt.x.guion; if (!g) return ''; i = i || 0; var e = g[i], x = lt.x, X = root.OVALector, jg = lt.jg, pj = jg && (i ? X.enEscena(jg.j, e, c.gL, c.gV, calificar) : jg.j.p), N = ['Antes de empezar', x.l.c + ' mete primero', x.v.c + ' mete primero', '0-0 al descanso'], P = e.p.map(pc), mx = P.indexOf(Math.max.apply(null, P));
+    var g = lt.x.guion; if (!g) return ''; if (lt.us) return guionUS(c, lt, i || 0); i = i || 0; var e = g[i], x = lt.x, X = root.OVALector, jg = lt.jg, pj = jg && (i ? X.enEscena(jg.j, e, c.gL, c.gV, calificar) : jg.j.p), N = ['Antes de empezar', x.l.c + ' mete primero', x.v.c + ' mete primero', '0-0 al descanso'], P = e.p.map(pc), mx = P.indexOf(Math.max.apply(null, P));
     var fr = i === 0 ? 'Así está el partido ahora.' : i === 3 ? 'Queda medio partido. ' + (P[1] >= P[0] && P[1] >= P[2] ? 'Lo que más sale es el empate.' : x[mx === 0 ? 'l' : 'v'].c + ' todavía sale un poco más, pero el empate sube a ' + P[1] + '%.') : 'Con el gol en el minuto 20, ' + (P[mx] >= 50 ? (mx === 1 ? 'lo que más sale es el empate' : x[mx === 0 ? 'l' : 'v'].c + ' queda con ' + P[mx] + '%') : 'nadie llega a la mitad') + '.';
     return '<section class="pvSec"><div class="pvEt"><span>El guion del partido</span></div><div class="ltG">' + N.map(function (n, k) { return '<button type="button" data-lt-g="' + k + '" aria-pressed="' + (k === i) + '" class="' + (k === i ? 'on' : '') + '">' + esc(n) + '</button>'; }).join('') + '</div>' +
       '<div class="ltB" aria-hidden="true"><i style="flex:' + P[0] + ' 1 0"></i><i style="flex:' + P[1] + ' 1 0"></i><i style="flex:' + P[2] + ' 1 0"></i></div><div class="ltN"><span>' + esc(x.l.c) + ' <b>' + P[0] + '%</b></span><span>Empate <b>' + P[1] + '%</b></span><span>' + esc(x.v.c) + ' <b>' + P[2] + '%</b></span></div><p class="ltS">' + esc(fr) + '</p>' +
+      (jg && pj != null ? '<div class="ltY"><span>' + (jg.ova ? 'La jugada de OVA' : 'La que más sale') + ' (' + claro(jg.j, c).t + ')</span><b>' + pc(pj) + '%</b></div>' : '') + '</section>';
+  }
+  /* EE. UU. (lectorus.js): sin empate, la visita a la izquierda. NBA sale de relojus.js; NFL y NHL de docs/MEDICION-GUION-US-2026-12.md */
+  function guionUS(c, lt, i) {
+    var g = lt.x.guion, e = g[i], x = lt.x, S = root.OVALectorUS.D[x.dep], jg = lt.jg, pj = jg ? root.OVALectorUS.enEscena(jg.j, e) : null, cu = x.dep === 'nhl' ? 'tras el 1.º' : 'al descanso', P = [pc(e.p[2]), 0]; P[1] = 100 - P[0]; var m = P[0] >= P[1] ? 0 : 1, N = ['Antes de empezar', x.v.c + ' +' + S.ven + ' ' + cu, x.l.c + ' +' + S.ven + ' ' + cu, 'Iguales ' + cu];
+    var fr = i === 0 ? 'Así está el juego ahora.' : P[m] <= 52 ? 'Queda casi parejo.' : [x.v.c, x.l.c][m] + (i === 3 ? ' sigue con un poco más: ' : ' queda con ') + P[m] + '%.';
+    return '<section class="pvSec"><div class="pvEt"><span>El guion del juego</span></div><div class="ltG">' + N.map(function (n, k) { return '<button type="button" data-lt-g="' + k + '" aria-pressed="' + (k === i) + '" class="' + (k === i ? 'on' : '') + '">' + esc(n) + '</button>'; }).join('') + '</div>' +
+      '<div class="ltB" aria-hidden="true"><i style="flex:' + P[0] + ' 1 0"></i><i style="flex:' + P[1] + ' 1 0"></i></div><div class="ltN"><span>' + esc(x.v.c) + ' <b>' + P[0] + '%</b></span><span>' + esc(x.l.c) + ' <b>' + P[1] + '%</b></span></div><p class="ltS">' + esc(fr) + '</p>' +
       (jg && pj != null ? '<div class="ltY"><span>' + (jg.ova ? 'La jugada de OVA' : 'La que más sale') + ' (' + claro(jg.j, c).t + ')</span><b>' + pc(pj) + '%</b></div>' : '') + '</section>';
   }
   function campoLt(lt) {
@@ -547,7 +555,7 @@
   }
   function pintarLt(cont, c, lt) {   /* lo que va en Números y lo que lee Equipos */
     if (lt) lt.ag = c._ag || null;
-    var n = cont && cont.querySelector('[data-lt-num]'); if (n) n.innerHTML = lt ? guionLt(c, lt, n._g || 0) + campoLt(lt) : '';
+    var n = cont && cont.querySelector('[data-lt-num]'); if (n) n.innerHTML = lt ? guionLt(c, lt, n._g || 0) + (lt.us ? '' : campoLt(lt)) : '';
     var b = c._body; if (b) { b._lt = lt; var m = b.querySelector('[data-pv-p="pveq"]'); if (m && m._lcPinta) m._lcPinta(); }
   }
   /* combinar dos o más jugadas DE ESTE partido: se cuentan juntas en la cuadrícula de marcadores, no se multiplican */
@@ -570,7 +578,7 @@
     return o;
   }
   function filaJugada(j, d, c, lt, sel) {
-    var pie = '', bt = ''; if (lt && c.empate) { var ps = root.OVALector.pasoEn(j, lt.x, calificar); pie = '<div class="ltPi">' + (j.pierde ? 'Se pierde si ' + j.pierde + '. ' : '') + (ps ? 'Pasó en ' + ps.si + ' de ' + ps.n + '.' : '') + '</div>'; if (seCalifica(j.id) && !j.l) bt = '<button type="button" class="ltMas' + (sel && sel.some(function (x) { return misma(x, j); }) ? ' on' : '') + '" data-lt-j="' + j.id + '" aria-label="Juntar ' + esc(txt(j.n)) + '">' + (sel && sel.some(function (x) { return misma(x, j); }) ? '✓' : '＋') + '</button>'; }
+    var pie = '', bt = ''; if (lt) { var ps = lt.us ? root.OVALectorUS.pasoEn(j, lt.x, calificarUS) : root.OVALector.pasoEn(j, lt.x, calificar); pie = '<div class="ltPi">' + (j.pierde ? 'Se pierde si ' + j.pierde + '. ' : '') + (ps ? 'Pasó en ' + ps.si + ' de ' + ps.n + '.' : '') + '</div>'; if (c.empate && seCalifica(j.id) && !j.l) bt = '<button type="button" class="ltMas' + (sel && sel.some(function (x) { return misma(x, j); }) ? ' on' : '') + '" data-lt-j="' + j.id + '" aria-label="Juntar ' + esc(txt(j.n)) + '">' + (sel && sel.some(function (x) { return misma(x, j); }) ? '✓' : '＋') + '</button>'; }
     var q = claro(j, c), tag = d && misma(d.j, j) ? '<em>★ La de OVA · </em>' : d && d.t && d.t.val && d.t.val.j === j ? '<em>De valor · </em>' : '';
     var precio = j.c > 0 && j.c < 100 ? Math.round(j.c) + '¢' + (j.kal ? '' : ' casa') : (j.mod ? 'modelo' : 'sin precio');
     var gn = GRUPO[j.id] === 'han' && c && c.dep === 'nhl' ? 'Línea de gol' : GNOM[GRUPO[j.id]] || 'Jugada';
@@ -581,7 +589,7 @@
     var conPrecio = d && d.js && d.js.length, l = conPrecio ? d.js.slice() : jugadasDesdeModelo(c);
     l = l.filter(function (j) { return j.p >= 0.05; }).sort(function (a, b) { return b.p - a.p; });
     var lt = conPrecio ? lecturaDe(c, d) : null, sel = pane._sel = (pane._sel || []).map(function (s) { return l.filter(function (j) { return misma(j, s); })[0]; }).filter(Boolean); pane._l = l;
-    var cb = pane.querySelector('[data-lt-comb]'); if (cb) { cb.style.display = lt ? '' : 'none'; cb.classList.toggle('fijo', sel.length > 0); cb.querySelector('[data-lt-cc]').innerHTML = lt ? combinaHtml(c, sel) : ''; }
+    var cb = pane.querySelector('[data-lt-comb]'); if (cb) { cb.style.display = lt && c.empate ? '' : 'none'; cb.classList.toggle('fijo', sel.length > 0); cb.querySelector('[data-lt-cc]').innerHTML = lt && c.empate ? combinaHtml(c, sel) : ''; }
     pane.querySelector('[data-pv-lista]').innerHTML = (l.length ? l.map(function (j) { return filaJugada(j, d, c, lt, sel); }).join('') : '<div class="pvCarg">Sin jugadas con precio todavía.</div>') +
       (conPrecio ? '<p class="pvNota">El % sale de la cuota de DraftKings; el precio, de Kalshi si la vende (si dice «casa», de la casa). Confianza: Alta 70%+, Media 60-69, Baja menos de 60.</p>'
         : '<p class="pvNota">Todavía sin precios de Kalshi' + (c.empate ? ': el ganador sale ' + (c.f ? 'del mercado' : 'del modelo') + ' y las de goles del Modelo OVA (solo referencia).' : ' (o el juego ya empezó): aquí solo va el ganador, ' + (c.f ? 'del mercado' : 'del modelo') + '.') + '</p>');
@@ -638,7 +646,7 @@
     return sec('La temporada <small>esta competencia</small>', h) + ultimos5([c.local, c.visita].map(function (n) { return [n, (c.terminados || []).filter(function (m) { return (c.mismo(m.local, n) || c.mismo(m.visita, n)) && m.golesLocal != null && m.golesVisita != null; }).sort(function (x, y) { return tsDe(y) - tsDe(x); }).slice(0, 5).reverse().map(function (m) { return +m.golesLocal + +m.golesVisita; })]; }), 2.5, 'goles', true);
   }
   function numerosBase(c) {
-    return '<div class="pvW" data-pv-nums>' + (c.empate ? '<div data-lt-num></div>' : '') + '<div data-pv-barras>' + (c.barras ? c.barras(null) : barras(c, null)) + '</div>' +
+    return '<div class="pvW" data-pv-nums>' + '<div data-lt-num></div>' + '<div data-pv-barras>' + (c.barras ? c.barras(null) : barras(c, null)) + '</div>' +
       '<section class="pvSec"><div class="pvEt">De dónde sale el % <small>paso a paso</small></div><div data-pv-paso><div class="pvCarg">Se arma al abrir esta pestaña.</div></div></section>' +
       '<section class="pvSec" data-pv-merc><div class="pvEt">El mercado da el %</div></section>' +
       '<section class="pvSec" data-pv-mod><div class="pvEt">El Modelo OVA · segunda opinión</div></section><div data-pv-numx></div></div>';
@@ -844,9 +852,11 @@
     if (k.dep === 'nhl') c.filtros = c.filtros.map(function (f) { return f[0] === 'han' ? ['han', 'Línea de gol'] : f; });
     if (pS != null) { c.u = [pS, 0, 1 - pS]; c.fi = pS >= 0.5 ? 0 : 2; c.fav = c.fi === 0 ? c.local : c.visita; }
     if (mk) { c.f = [mk.p, 0, 1 - mk.p]; c.fuente = mk.src === 'pin' ? 'Pinnacle' : mk.src === 'pred' ? (mk.live ? 'Polymarket en vivo' : 'Polymarket') : 'ESPN'; }
-    if (pr) { c.mod = [pr.pH, 0, 1 - pr.pH]; c.extraCab = 'margen ' + (pr.pm >= 0 ? c.local : c.visita) + ' ' + Math.abs(pr.pm).toFixed(1) + ' · total ' + pr.pt.toFixed(1); }
+    if (pr) { var mS = pr.pHMod != null ? pr.pHMod : pr.pH;   /* el modelo SOLO: pr.pH ya trae casi todo el precio, y «coinciden» salía siempre (arreglado el 24-dic-2026) */
+      c.mod = [mS, 0, 1 - mS]; c.pm = pr.pm; c.pt = pr.pt; c.extraCab = 'margen ' + (pr.pm >= 0 ? c.local : c.visita) + ' ' + Math.abs(pr.pm).toFixed(1) + ' · total ' + pr.pt.toFixed(1); }
     try { if (g.odds && isFinite(g.odds.total)) c.linTot = +g.odds.total; } catch (e) { }
     if (g.done && g.hs != null) { c.fin = [g.hs, g.as]; c.ts = 0; }
+    c.juegos = k.juegos || []; c.temp = k.temp || null;
     c.barras = function () { try { return barrasUS(c, k.juegos || [], k.temp || null, k.unid || 'puntos'); } catch (e) { return ''; } };
     c.guardar = k.guardar ? function (j) { k.guardar({ hId: g.h, aId: g.a, hN: H.n, aN: A.n, ts: g.ts, mercado: 'J', jid: j.id, linea: j.l == null ? null : j.l, side: j.a, seleccion: txt(j.n), cuota: americana(j.c), prob: j.p, centavos: Math.round(j.c), fuente: 'partido' }); return true; } : null;
     var posEl = null, adj = [].filter.call(ver.querySelectorAll('details.comoLee'), function (x) { return /Ajuste manual/i.test(x.textContent.slice(0, 60)); })[0];

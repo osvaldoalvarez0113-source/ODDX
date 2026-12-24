@@ -233,7 +233,7 @@
     var P = root.OVAPartido, ms = ''; if (P && P.marcadores && x.gL > 0) { var M = P.marcadores(x.gL, x.gV), l = []; M.forEach(function (f, i) { f.forEach(function (p, k) { l.push([p, i + '-' + k]); }); }); l.sort(function (p, q) { return q[0] - p[0]; }); ms = 'El marcador que más me sale es ' + l[0][1] + ', y detrás ' + l[1][1] + ' y ' + l[2][1] + '. Ninguno pasa de ' + Math.ceil(100 * l[0][0]) + '%.'; }
     pon('Mi marcador', ms);
     if (jg) { var fu = pj && pj.co[0], fa = pj && pj.fa[0], ch = pj && pj.cof >= 1.6, j = jg.j, min = function (t) { return /^(Solo|No|Pasó|Ninguno)/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; };
-      pon('Con qué me quedo', (jg.ova ? 'OVA escoge «' + limpio(j.n) + '». ' + (ch ? 'Yo iría con cuidado: ' + min(fu) : 'Me cuadra' + (fa ? ': ' + min(fa) : '.')) : 'OVA no escoge ninguna. La que más sale a buen precio es «' + limpio(j.n) + '»' + (fa ? ': ' + min(fa) : '.') + (ch ? ' Pero ojo: ' + min(fu) : '')) + ' Sale ' + pc(j.p) + ' de cada 100, así que también falla ' + (100 - pc(j.p)) + '.' +
+      pon('Con qué me quedo', (jg.ova ? (jg.est === 'casi' ? 'A OVA le gusta «' + limpio(j.n) + '», pero espera que baje a ' + Math.min(TOPE, Math.floor(100 * j.p + 3.05)) + '¢. ' : 'OVA escoge «' + limpio(j.n) + '». ') + (ch ? 'Yo iría con cuidado: ' + min(fu) : 'Me cuadra' + (fa ? ': ' + min(fa) : '.')) : 'OVA no escoge ninguna. La que más sale a buen precio es «' + limpio(j.n) + '»' + (fa ? ': ' + min(fa) : '.') + (ch ? ' Pero ojo: ' + min(fu) : '')) + ' Sale ' + pc(j.p) + ' de cada 100, así que también falla ' + (100 - pc(j.p)) + '.' +
         (x.once ? '' : ' Si cambia la alineación o el precio pasa de ' + Math.min(TOPE, Math.floor(100 * j.p + 3.05)) + '¢, la vuelvo a mirar.')); }
     return o;
   }
@@ -317,7 +317,7 @@
   /* al terminar: lo que enseñaba OVA cuando lo miraste y si salió. fin = [local, visita] */
   function repaso(c, fin, cal) {
     var a = guardado()[llave(c)]; if (!a || !a.j || !fin) return null; var r = cal(a.j.id, a.j.l, fin[0], fin[1]); if (r !== 'ganado' && r !== 'perdido') return null;
-    var f = a.u[0] >= a.u[2] ? 0 : 2, g = fin[0] > fin[1] ? 0 : fin[0] < fin[1] ? 2 : 1; return { si: r === 'ganado', t: (a.j.ova ? 'OVA escogía ' : 'La que más salía era ') + a.j.n + ' (' + a.j.p + '%): ' + (r === 'ganado' ? 'salió.' : 'no salió.') + ' ' + (g === f ? 'Ganó el favorito.' : g === 1 ? 'Empataron, que daba ' + a.u[1] + '%.' : 'Ganó el que tenía ' + a.u[g] + '%.') };
+    var f = a.u[0] >= a.u[2] ? 0 : 2, g = fin[0] > fin[1] ? 0 : fin[0] < fin[1] ? 2 : 1; return { si: r === 'ganado', t: (a.j.ova ? 'OVA escogía ' : 'La que más salía era ') + a.j.n + ' (' + a.j.p + '%): ' + (r === 'ganado' ? 'salió.' : 'no salió.') + ' ' + (g === f ? 'Ganó el favorito.' : g === 1 ? 'Empataron' + (a.u[1] ? ', que daba ' + a.u[1] + '%.' : '.') : 'Ganó el que tenía ' + a.u[g] + '%.') };
   }
   /* lo que dejó escrito el agente (rama lecturas, lecturas.json; sirve para fútbol, NBA, NHL y NFL): {hecho, partidos: {id de ESPN: {t: cuándo, x: lo que cambia el partido, n: [{t, f: fuente, u: enlace}]}}} */
   var LEC = null;

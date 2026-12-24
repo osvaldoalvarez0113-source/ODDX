@@ -67,9 +67,9 @@ function lineaCore(j) {
 }
 
 /* ---------- ventanas de temporada ---------- */
-// NHL: del 1-oct al 30-jun; NFL: del 1-sep al 28-feb (los juegos de enero y febrero son de la temporada que empezo el ano anterior)
+// NHL: del 15-sep al 30-jun (la 2026-27 empezo el 29-sep y se perdian esos 8 juegos; la pretemporada viene marcada y no entra); NFL: del 1-sep al 28-feb (los juegos de enero y febrero son de la temporada que empezo el ano anterior)
 function ventana(dep, sk) {
-  return dep === 'nhl' ? [new Date(Date.UTC(sk, 9, 1)), new Date(Date.UTC(sk + 1, 5, 30))] : [new Date(Date.UTC(sk, 8, 1)), new Date(Date.UTC(sk + 1, 1, 28))];
+  return dep === 'nhl' ? [new Date(Date.UTC(sk, 8, 15)), new Date(Date.UTC(sk + 1, 5, 30))] : [new Date(Date.UTC(sk, 8, 1)), new Date(Date.UTC(sk + 1, 1, 28))];
 }
 async function bajarDia(dep, d, DIAG) {
   try { return parseEventos(await L.pedir(ESPN[dep] + 'scoreboard?dates=' + ymdU(d) + '&limit=300'), dep); }
@@ -114,6 +114,7 @@ async function actualizar(dep, sk, previo, DIAG) {
   const viejo = new Map(((previo && previo.juegos) || []).map(g => [g.id, g]));
   let desde = null; const hechos = [...viejo.values()].filter(g => g.done);
   if (hechos.length && dep === 'nhl') desde = new Date(Math.max(...hechos.map(g => g.ts)) - 4 * 864e5);
+  if (desde && !hechos.some(g => g.ts < Date.UTC(sk, 9, 1))) desde = null;   /* una sola vez: repasa la temporada entera para traer lo de septiembre */
   const nuevos = await temporada(dep, sk, DIAG, desde);
   nuevos.forEach(g => { const v = viejo.get(g.id); if (v && v.linea !== undefined && g.done) g.linea = v.linea; viejo.set(g.id, g); });
   return [...viejo.values()];
