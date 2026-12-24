@@ -89,3 +89,10 @@
 {"e":"resultado","a":"2026-12-24T02:51:05Z","tipo":"h","key":"nba/401910172","ts":"2026-12-24T00:00:00Z","t":"Gana Pistons","lado":"V","l":null,"res":0,"fin":"102–129","h":"5712c9caa9e7e23f"}
 {"e":"resultado","a":"2026-12-24T02:51:05Z","tipo":"h","key":"nba/401910173","ts":"2026-12-24T00:00:00Z","t":"Gana Hornets","lado":"V","l":null,"res":1,"fin":"129–114","h":"9759e77f4af149e5"}
 {"e":"resultado","a":"2026-12-24T02:51:05Z","tipo":"p","key":"nba/401910174","ts":"2026-12-24T00:00:00Z","t":"Cavaliers gana por más de 3.5","lado":"MV","l":3.5,"res":1,"fin":"125–112","h":"7b4741a0ebee6d68"}
+{"e":"resultado","a":"2026-12-24T03:21:10Z","tipo":"p","key":"nba/401910175","ts":"2026-12-24T00:30:00Z","t":"Celtics gana por más de 3.5","lado":"ML","l":3.5,"res":0,"fin":"104–107","h":"6e7bb5a462a5a71e"}
+{"e":"resultado","a":"2026-12-24T03:21:10Z","tipo":"p","key":"nba/401910176","ts":"2026-12-24T00:30:00Z","t":"Spurs gana por más de 7.5","lado":"MV","l":7.5,"res":0,"fin":"94–90","h":"3011c818e99d0cdd"}
+{"e":"resultado","a":"2026-12-24T03:21:10Z","tipo":"p","key":"nba/401910177","ts":"2026-12-24T00:30:00Z","t":"Heat gana por más de 2.5","lado":"ML","l":2.5,"res":0,"fin":"143–110","h":"5463f570761b9e1c"}
+{"e":"resultado","a":"2026-12-24T03:21:10Z","tipo":"p","key":"nba/401910178","ts":"2026-12-24T00:30:00Z","t":"Knicks +1.5","lado":"PL","l":1.5,"res":0,"fin":"127–114","h":"a19397451ce264e6"}
+{"e":"resultado","a":"2026-12-24T03:21:10Z","tipo":"p","key":"nba/401910178","ts":"2026-12-24T00:30:00Z","t":"Gana Knicks","lado":"L","l":null,"res":0,"fin":"127–114","h":"d5927e66327e7225"}
+{"e":"resultado","a":"2026-12-24T03:21:10Z","tipo":"p","key":"nba/401910175","ts":"2026-12-24T00:30:00Z","t":"Celtics gana por más de 6.5","lado":"ML","l":6.5,"res":0,"fin":"104–107","h":"86ab6d45341d6b20"}
+{"e":"resultado","a":"2026-12-24T03:21:10Z","tipo":"p","key":"nba/401910177","ts":"2026-12-24T00:30:00Z","t":"Heat gana por más de 4.5","lado":"ML","l":4.5,"res":0,"fin":"143–110","h":"19c31fa1488f85f6"}
