@@ -10,7 +10,7 @@ function sec(t){console.log('\n== '+t);}
 const rd=f=>fs.readFileSync(D+f,'utf8');
 function scriptsInline(f){const h=rd(f),out=[],re=/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;let m;while((m=re.exec(h)))out.push(m[1]);return out;}
 const APPS=['hub.html','panel.html','index.html','futbol.html','nba.html','nhl.html','nfl.html'];
-const JS=['cambio.js','historial.js','historial-datos.js','veredicto4.js','lectura.js','lector.js','lectorus.js','partido.js','marcador.js','tuspicks.js','ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','reloj.js','relojus.js','tiempo.js','kalshivivo.js','calculadora.js','uno.js','lajugada.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','jugfutbol.js','scripts/medicion/props_futbol.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js','masprobable.js','scripts/jugadas.js'].filter(f=>fs.existsSync(D+f));
+const JS=['bajas.js','cambio.js','historial.js','historial-datos.js','veredicto4.js','lectura.js','lector.js','lectorus.js','partido.js','marcador.js','tuspicks.js','ganadores.js','top5.js','ovaextra.js','hubestilos.js','interior.js','interior2.js','ajustes.js','asistente.js','reloj.js','relojus.js','tiempo.js','kalshivivo.js','calculadora.js','uno.js','lajugada.js','envivo.js','cierre.js','obsidiana.js','mejoras.js','selecciones.js','railway.js','diseno.js','ovaedge.js','autoregistro.js','herramientas.js','sw.js','usdeporte.js','jugadores.js','jugfutbol.js','scripts/medicion/props_futbol.js','forma.js','prediccion.js','modelo-nhl.js','modelo-nfl.js','periodos.js','sello.js','publico.js','analista.js','pasoapaso.js','memoria.js','observaciones.js','mlbextra.js','liga.js','posiciones.js','animar.js','masprobable.js','scripts/jugadas.js'].filter(f=>fs.existsSync(D+f));
 
 /* ---------------- 1. sintaxis ---------------- */
 sec('Sintaxis');
@@ -1569,6 +1569,16 @@ sec('Auditoría 3: pestaña Salud, cancha de cada deporte, íconos y repartició
 }
 
 /* ---------------- Lesionados dentro de las apps ---------------- */
+sec('Bajas de hoy (bajas.js): reemplaza al Escáner en fútbol, NBA, NHL y NFL');
+{ const B=require(path.join(__dirname,'bajas.js')), t=Date.parse('2026-12-24T23:00Z'), les={bajas:[{eq:'A',n:'Chico Uno',v:'2026-12-24T10:00Z'},{eq:'A',n:'Viejo Dos',v:'2026-12-20T10:00Z'}],equipos:{A:{id:'1',l:[{n:'Chico Uno',p:'G',s:'Out',d:'Ankle · Sprain',f:'2026-12-24T09:00Z'},{n:'Viejo Dos',p:'F',s:'Out',d:'Knee',f:'2026-12-20T09:00Z'},{n:'Estrella Tres',p:'F',s:'Day-To-Day',d:'Knee - MCL · Surgery',f:'2026-12-24T09:00Z'},{n:'Largo',p:'F',s:'Injured Reserve',d:'Knee',f:'2026-10-01T09:00Z'},{n:'Banca',p:'F',s:'Out',c:"Coach's decision",f:'2026-12-24T09:00Z'}]}}}, val={eq:{'1':[['9','Estrella Tres',18,34],['8','Viejo Dos',40,12]]}};
+ const e=B.deEquipo('nba',les,val,'1',t), r=B.resumen('nba',[{a:e,b:null}]);
+ ok('bajas: primero el que más pesa, después lo nuevo; la lista larga vieja y la decisión técnica no salen',e.l.map(x=>x.n).join()==='Estrella Tres,Chico Uno,Viejo Dos'&&e.largos===1&&e.l[1].nueva&&!e.l[2].nueva&&e.l[0].e==='duda');
+ ok('bajas: la barra dice cuántas son nuevas y quién pesa',r.t==='1 baja nueva'&&/En duda: Estrella Tres/.test(r.s));
+ ok('bajas: sin nada nuevo ni nadie que pese en duda, la barra no sale',B.resumen('nba',[{a:{l:[e.l[2]]},b:{l:[]}}])===null&&B.resumen('nhl',[])===null&&B.resumen('fut',[])===null&&B.deEquipo('nba',les,val,'99',t)===null);
+ ok('bajas: la lesión en español, y si no se conoce no se inventa',B.lesion('Knee - MCL · Surgery')==='rodilla, operado'&&B.lesion('Zzz')===''&&B.lesion('')==='');
+ const f=B.deAgente([['Uno','en duda, tobillo'],['Dos','suspendido'],['Tres','disponible']]); ok('bajas de fútbol: salen de lo que confirmó el agente; el que está disponible no cuenta',f.length===2&&f[0].n==='Dos'&&f[1].e==='duda'&&f[1].t==='tobillo'&&/1 baja confirmada en 1 partido/.test(B.resumen('fut',[{a:{l:f},b:{l:[]}}]).t));
+ ok('mariscal y portero pesan; un suplente cualquiera no',B.deEquipo('nfl',{equipos:{Q:{id:'5',l:[{n:'Q',p:'QB',s:'Out'},{n:'R',p:'RB',s:'Out'}]}}},null,'5',t).l.map(x=>x.v>=.75).join()==='true,false');
+ ok('las cuatro apps la cargan y el Escáner queda solo en MLB',['futbol','nba','nhl','nfl'].every(k=>rd(k+'.html').includes('src="bajas.js"'))&&!rd('index.html').includes('src="bajas.js"')&&/APP!=='mlb'\) return;/.test(rd('asistente.js'))&&!/innerHTML/.test(rd('bajas.js'))); }
 sec('Lesionados: robot de ESPN (scripts/lesiones.js) y avisos dentro del Escáner (asistente.js)');
 {
  const LE=require(path.join(__dirname,'scripts','lesiones.js')),AS=require(path.join(__dirname,'asistente.js'));

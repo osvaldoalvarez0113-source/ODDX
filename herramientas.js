@@ -434,8 +434,8 @@ function pantallaAvisos(cont){
       el('li',{text:'📈 La cuota de Pinnacle se mueve 3 puntos o más entre dos revisiones del escáner (que corre 3 veces al día): alguien con información está apostando.'})]),
     el('p',{class:'nota',text:'Cada aviso se manda una sola vez. Si no te llegan, revisa en GitHub → Actions que el robot «Avisos MLB» esté corriendo y que el secreto NTFY_TOPIC exista.'})]));
   cont.appendChild(el('div',{class:'caja'},[el('h3',{text:'🩹 Lesionados dentro de NBA, NHL y NFL'}),
-    el('p',{class:'nota',text:'Un robot en GitHub baja la lista de lesionados de ESPN cada 3 horas y la deja en un archivo chico. En el Escáner de cada app, cada juego muestra quién está fuera y quién es dudoso de los dos equipos, y la barra «Escáner del día» te dice cuántos son nuevos sin abrirla.'}),
-    el('ul',{class:'lis'},[el('li',{text:'🆕 = no estaba la última vez que abriste el Escáner. La primera vez solo guarda la lista de hoy como base.'}),
+    el('p',{class:'nota',text:'Un robot en GitHub baja la lista de lesionados de ESPN cada 3 horas y la deja en un archivo chico. Encima de los juegos sale una barra solo cuando hay bajas nuevas o alguien que pesa está en duda. Tócala y verás quién falta en cada juego, con los que más pesan primero.'}),
+    el('ul',{class:'lis'},[el('li',{text:'«Nueva» = salió en las últimas 36 horas.'}),
       el('li',{text:'Los jugadores que no juegan por decisión técnica no cuentan como lesionados.'}),
       el('li',{text:'Si el secreto NTFY_TOPIC existe, el robot además te manda UN aviso al teléfono por corrida con los Out y Doubtful nuevos de equipos que juegan hoy o mañana.'}),
       el('li',{text:'La línea del mercado ya trae las lesiones conocidas: el aviso sirve para saber qué cambió, no para sumarle al número.'})])]));

@@ -645,7 +645,7 @@ function avisoBarra(){
 }
 function armar(){
  if($('.msBarra')) return;
- APP=appActual();
+ APP=appActual(); if(APP!=='mlb') return;     /* 24-dic-2026: en fútbol, NBA, NHL y NFL lo reemplaza «Bajas de hoy» (bajas.js) */
  var s=mk('style'); s.id='msCss'; s.textContent=CSS; (doc.head||doc.documentElement).appendChild(s);
  fab=boton('msBarra','',abrir); fab.appendChild(mk('b','','🔍'));
  var tx=mk('div'); tx.appendChild(doc.createTextNode('Escáner del día')); tx.appendChild(mk('span','','Analiza todos los juegos: ordena, filtra y calcula el valor con tu cuota'));

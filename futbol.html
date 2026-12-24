@@ -1329,7 +1329,7 @@ function pendientesDesdeESPN(slug){
           else if(c.homeAway==='away'){ logoV = urlSegura(c.team && c.team.logo); abV = sig(c); rcV = rec(c); }
         });
         var dt = new Date(p.ts), hl = dt.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
-        out.push({clave:p.local+'|'+p.visita+'|'+p.fecha+'|ESPN', local:p.local, visita:p.visita, escudoLocal:logoL, escudoVisita:logoV, abL:abL, abV:abV, rcL:rcL, rcV:rcV,
+        out.push({eid:p.id, clave:p.local+'|'+p.visita+'|'+p.fecha+'|ESPN', local:p.local, visita:p.visita, escudoLocal:logoL, escudoVisita:logoV, abL:abL, abV:abV, rcL:rcL, rcV:rcV,
           hrefLocal:null, hrefVisita:null, hora:hl, horaLocal:hl, fecha:p.fecha, terminado:false, enVivo:false, marcadorVivo:null,
           golesLocal:null, golesVisita:null, ts:p.ts});
       });
@@ -3590,7 +3590,7 @@ document.getElementById('ligaSel').addEventListener('change', function(){
   try{
    document.querySelectorAll("#juegos .game").forEach(function(g){
     var idx=+g.getAttribute("data-idx"); var p=partidos[idx]; if(!p) return;
-    g.setAttribute("data-local", p.local); g.setAttribute("data-visita", p.visita);
+    g.setAttribute("data-local", p.local); g.setAttribute("data-visita", p.visita); if(p.eid||p.id) g.setAttribute("data-eid", p.eid||p.id);
    });
   }catch(e){}
  }
@@ -3744,6 +3744,7 @@ h3{display:flex;align-items:center;gap:6px}
 <script src="ovaextra.js"></script>
 <script src="diseno.js"></script>
 <script src="asistente.js"></script>
+<script src="bajas.js"></script>
 <script src="aciertos.js"></script>
 <script src="autoregistro.js"></script>
 <script src="ganadores.js"></script>
