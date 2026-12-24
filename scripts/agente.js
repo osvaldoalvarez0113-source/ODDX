@@ -2,7 +2,7 @@
 /* EL AGENTE QUE LEE LOS PARTIDOS (24-dic-2026): lo que no necesita pensar lo hace este guion; el agente solo lee noticias y escribe. Instrucciones: docs/AGENTE-LECTURA.md
    node scripts/agente.js pendientes lecturas.json         → los partidos que tocan en esta vuelta, con lo que ya se sabe de cada uno (o «NADA»)
    node scripts/agente.js guarda lecturas.json nuevas.json → revisa lo que escribió el agente y lo junta; si algo está mal no guarda nada y dice qué
-   Toca un partido si: empieza en menos de 14 horas y no tiene lectura, o empieza en menos de 100 minutos y la suya tiene más de 70 (ya salió la alineación o la lista de bajas).
+   Toca un partido si: empieza en menos de 14 horas y no tiene lectura, la suya se escribió antes de esas 14 horas (ya es vieja y puede no traer pick), o empieza en menos de 80 minutos y la suya es de antes (ya salió la alineación o la lista de bajas).
    Topes: 4 por vuelta y 24 lecturas nuevas por día de Houston, para no gastar el plan.
    EL AGENTE 2, el que la ataca (24-dic-2026, instrucciones: docs/AGENTE-ATACA.md):
    node scripts/agente.js ataca ataques.json              → las jugadas que escoge OVA y le tocan (o «NADA»)
@@ -18,8 +18,10 @@ global.OVACalculadora = C; global.OVAReloj = global.OVAReloj || require(R + '/re
 const X = require(R + '/lector.js'), dia = t => new Date(t).toLocaleDateString('en-CA'), RAW = 'https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/';
 const GRANDES = { 'uefa.champions': 5, 'eng.1': 5, 'esp.1': 5, 'ita.1': 4, 'ger.1': 4, 'fra.1': 3, 'uefa.europa': 3, 'mex.1': 2, 'eng.fa': 1, 'esp.copa_del_rey': 1 }, PESO = { nfl: 6, nba: 4, nhl: 3 };
 const leer = f => { try { const j = JSON.parse(fs.readFileSync(f, 'utf8')); return j && j.partidos ? j : { partidos: {} }; } catch (e) { return { partidos: {} }; } };
+/* cerca del juego: una sola vez en los últimos 80 minutos. Con una vuelta por hora siempre cae una ahí dentro, y a los 80 ya salió la alineación (con 100, el de las 9:00 se refrescaba a las 7:37, antes de la alineación, y a las 8:37 ya no) */
+const cerca = (ts, t, ahora) => ts - ahora < 80 * 6e4 && t < ts - 80 * 6e4 && ahora - t > 40 * 6e4;
 /* ¿le toca? 'nueva' | 'fresca' | '' */
-function toca(ts, z, ahora) { const f = ts - ahora; if (f < 6e5) return ''; if (!z || !z.t) return f < 14 * H ? 'nueva' : ''; return f < 100 * 6e4 && ahora - z.t > 70 * 6e4 ? 'fresca' : ''; }
+function toca(ts, z, ahora) { const f = ts - ahora; if (f < 6e5) return ''; if (!z || !z.t || z.t < ts - 14.5 * H) return f < 14 * H ? 'nueva' : ''; return cerca(ts, z.t, ahora) ? 'fresca' : ''; }
 /* primero lo que está por empezar y ya tenía lectura; después lo que escogió OVA, y luego por tamaño y hora */
 function orden(l) { const v = g => (g.toca === 'fresca' ? 100 : 0) + (g.ova ? 20 : 0) + (g.falta < 3 ? 6 : 0) + g.peso; return l.sort((a, b) => v(b) - v(a) || a.ts - b.ts); }
 async function datosFut(g) {
@@ -71,7 +73,7 @@ const pickDe = (p, op) => { if (!p) return undefined; const d = deClave(p.j), o 
 /* ---------- el agente 2 ---------- */
 /* ¿le toca atacarla? nueva (menos de 14 h), cambio (OVA ahora va por otro lado) o fresca (cerca del juego y la suya ya tiene rato) */
 function tocaA(ts, z, id, ahora) { const f = ts - ahora; if (f < 6e5 || f > 14 * H) return ''; if (!z || !z.t) return 'nueva'; if (X.ladoJ(z.j.id) !== X.ladoJ(id)) return 'cambio'; if (z.v === 'dato' && ahora - z.t > 4 * H) return 'fresca';   /* la paró por algo sin confirmar: se vuelve a mirar cada 4 horas */
-  return f < 100 * 6e4 && ahora - z.t > 70 * 6e4 ? 'fresca' : ''; }
+  return cerca(ts, z.t, ahora) ? 'fresca' : ''; }
 async function ataca(f, ahora) {
   const J = leer(f), hoy = Object.values(J.partidos).filter(z => z.n1 && dia(z.n1) === dia(ahora)).length, x = await C.mejorDeTodas(14); let l = ((x.r && x.r.todas) || []).filter(z => z.g.dep !== 'mlb').map(z => ({ g: z.g, j: z.j, toca: tocaA(z.g.ts, J.partidos[z.g.id], z.j.id, ahora) })).filter(z => z.toca);
   const total = l.length, v = { fresca: 0, cambio: 1, nueva: 2 }; let nv = 0; l = l.sort((a, b) => v[a.toca] - v[b.toca] || a.g.ts - b.g.ts || b.j.p - a.j.p).filter(z => z.toca !== 'nueva' || nv++ < Math.max(0, MAXD - hoy)).slice(0, MAXA);
@@ -87,7 +89,7 @@ function revisaA(N) {
   return m;
 }
 function juntaA(J, N, ahora) { Object.keys(J.partidos).forEach(k => { if (!(ahora - J.partidos[k].t < 4 * 24 * H)) delete J.partidos[k]; }); Object.keys(N.partidos).forEach(k => { const z = N.partidos[k], v = J.partidos[k]; J.partidos[k] = { t: ahora, n1: v && v.n1 || ahora, j: deClave(z.j), v: z.v, c: z.c, m: z.m, d: z.d, n: z.n || [] }; }); J.hecho = ahora; return J; }
-function junta(J, N, ahora, JG) { Object.keys(J.partidos).forEach(k => { if (!(ahora - J.partidos[k].t < 4 * 24 * H)) delete J.partidos[k]; }); Object.keys(N.partidos).forEach(k => { const z = N.partidos[k], v = J.partidos[k]; J.partidos[k] = { t: ahora, n1: v && v.n1 || ahora, l: z.l, f: z.f || { l: [], v: [] }, n: z.n || [], p: pickDe(z.p, JG && JG[k]) }; }); J.hecho = ahora; return J; }
+function junta(J, N, ahora, JG) { Object.keys(J.partidos).forEach(k => { if (!(ahora - J.partidos[k].t < 4 * 24 * H)) delete J.partidos[k]; }); Object.keys(N.partidos).forEach(k => { const z = N.partidos[k], v = J.partidos[k]; J.partidos[k] = { t: ahora, n1: v && v.n1 && ahora - v.n1 < 15 * H ? v.n1 : ahora, l: z.l, f: z.f || { l: [], v: [] }, n: z.n || [], p: pickDe(z.p, JG && JG[k]) }; }); J.hecho = ahora; return J; }
 if (require.main === module) (async () => {
   const [q, f, n] = process.argv.slice(2), ahora = process.env.AHORA ? Date.parse(process.env.AHORA) : Date.now();   /* AHORA=… solo para probar otra hora */
   if (process.env.AHORA) Date.now = () => ahora;
