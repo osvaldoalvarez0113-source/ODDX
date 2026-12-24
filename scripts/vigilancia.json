@@ -48,6 +48,12 @@
    "doc": "MEDICION-TENIS-BASE-LARGA-2026-12.md"
   },
   {
+   "id": "xg-futbol",
+   "desde": "2027-03-15T14:00:00Z",
+   "que": "comparar «Modelo OVA + xG» con el Modelo OVA en los mismos partidos (Herramientas → Liga); con menos de 200 no se decide nada",
+   "doc": "MEDICION-PELIGRO-2026-12.md"
+  },
+  {
    "id": "vivo-fut",
    "vivo": 150,
    "que": "medir si el precio en vivo se pasa tras un gol o una roja, ya hay 150 partidos grabados",

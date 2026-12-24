@@ -13,8 +13,8 @@ Sportsbook») → `MEDICION-MOVIMIENTO-2026-11.md`; sesgo favorito-perro de NBA/
 
 ## En vigilancia
 
-- **xG real en el fútbol** (mitad goles, mitad xG): señal chiquita a favor en 7 de 9 temporadas. Repetir cuando haya xG de 2025-26 en adelante
-  y de Bundesliga/Ligue 1, y si aparece una fuente de xG en vivo que la app pueda leer (`xg_futbol.js`).
+- **xG real en el fútbol** (mitad goles, mitad xG): señal chiquita a favor en 7 de 9 temporadas. Desde el 24-dic-2026 hay fuente al día (ESPN, `scripts/peligro.js`)
+  y compite en la liga como «Modelo OVA + xG». En 2026-27 hasta Navidad no sube los aciertos (`MEDICION-PELIGRO-2026-12.md`). Repetir al final de la temporada.
 
 - **Reloj del cuerpo NFL** (equipo del oeste de visita a la 1 p. m. del este): pasó la regla al revés de la literatura (+9.7 pts, 107
   juegos, z 2.2). Revisar en enero de 2027 SOLO con los juegos de la temporada 2026 que no estaban en la medición (`reloj_nfl.py`).

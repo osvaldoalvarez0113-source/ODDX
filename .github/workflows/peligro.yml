@@ -1,0 +1,43 @@
+name: Peligro (xG) de futbol
+
+# Baja de ESPN lo que valian las ocasiones de cada partido jugado (xG) y las ocasiones claras, y lo deja en xg.json en la rama «peligro».
+# Lo leen la app de futbol, los dos agentes y la liga de modelos. No usa OddsPapi. La primera vez baja la temporada entera; despues, los ultimos 4 dias.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 3,8,16,19,22 * * *"
+  push:
+    branches: [main]
+    paths:
+      - scripts/peligro.js
+      - .github/workflows/peligro.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: peligro
+  cancel-in-progress: false
+
+jobs:
+  peligro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Traer el peligro de ESPN
+        run: |
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          mkdir -p /tmp/peligro && cd /tmp/peligro && git init -q -b peligro
+          git fetch -q --depth 1 "$URL" peligro 2>/dev/null && git checkout -q FETCH_HEAD -- . 2>/dev/null || echo "primera corrida"
+          cd "$GITHUB_WORKSPACE" && node scripts/peligro.js /tmp/peligro
+      - name: Guardar en la rama peligro
+        run: |
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          cd /tmp/peligro
+          git config user.name "peligro-ova" && git config user.email "peligro-ova@users.noreply.github.com"
+          git add -A && git commit -q -m "peligro $(date -u +%FT%TZ)"
+          git push -q -f "$URL" HEAD:peligro

@@ -29,9 +29,11 @@ async function datosFut(g) {
   (await Promise.all([g.h, g.a].map(e => C.callado(C.pedir(S + g.slug + '/teams/' + e.id + '/schedule?season=' + y))))).forEach(j => ((j && j.events) || []).forEach(e => { const c = e.competitions[0]; if (v[e.id] || !c.status.type.completed) return; v[e.id] = 1; const q = k => c.competitors.find(z => z.homeAway === k), s = z => +(z.score && z.score.value != null ? z.score.value : z.score), h = q('home'), a = q('away'); if (h && a) ter.push({ id: e.id, local: h.team.id, visita: a.team.id, golesLocal: s(h), golesVisita: s(a), ts: Date.parse(e.date) }); }));
   const q = C.cuotas(await C.callado(C.pedir(C.url.linea(g)))); if (!q || q.d == null) return null; const us = x => C.dec(x, 'us'), pt = C.partido([q.h, q.d, q.a].map(us), us(q.mas), us(q.menos), q.linea || 2.5); if (!pt || pt.bad) return null;
   const o = pt.q ? C.prob(pt, C.TODAS.find(z => z[0] === 'o25')) : null, gl = global.OVAReloj.goles(pt.t[0], pt.t[2], 2.5, o), c = { p: { id: g.id }, slug: g.slug, local: g.h.id, visita: g.a.id, terminados: ter, mismo: (a, b) => a === b, u: pt.t.slice(), gL: gl && gl.l, gV: gl && gl.v, ts: g.ts, empate: true };
-  const ex = await X.extra(c), r = X.leer(c, null, ex, P.calificar); if (!r) return null;
+  const pel = await C.callado(C.pedir(RAW + 'peligro/xg.json')), ex = await X.extra(c), r = X.leer(c, null, ex, P.calificar, null, pel && g.ts - pel.hecho < 8 * 24 * H ? pel.p : null); if (!r) return null;
   [r.x.l, r.x.v].forEach((t, i) => { t.c = [g.h, g.a][i].c; }); const r2 = X.titular(r.x, r.hs);
-  return { titular: r2.t, hechos: r.hs.map(h => X.dicho(h, r.x)), alineacion: !!(ex && ex.once), suspendidos: ex ? { [g.h.c]: ex.l.sus.map(s => s.n), [g.a.c]: ex.v.sus.map(s => s.n) } : null };
+  /* el peligro: lo que valían sus ocasiones contra los goles, por partido */
+  const d1 = v => v == null ? null : Math.round(v * 10) / 10, pg = t => t.pe ? { partidos: t.pe.n, crea: d1(t.pe.x), mete: d1(t.pe.gf), le_crean: d1(t.pe.xc), le_meten: d1(t.pe.gc), ocasiones_claras: d1(t.pe.b), ocasiones_claras_que_permite: d1(t.pe.bc), crea_donde_juega_hoy: t.pe.aqui ? d1(t.pe.aqui.x) : null, le_crean_donde_juega_hoy: t.pe.aqui ? d1(t.pe.aqui.xc) : null } : null;
+  return { peligro: r.x.l.pe && r.x.v.pe ? { [g.h.c]: pg(r.x.l), [g.a.c]: pg(r.x.v) } : null, titular: r2.t, hechos: r.hs.map(h => X.dicho(h, r.x)), alineacion: !!(ex && ex.once), suspendidos: ex ? { [g.h.c]: ex.l.sus.map(s => s.n), [g.a.c]: ex.v.sus.map(s => s.n) } : null };
 }
 async function datosUS(g) {
   const r = await C.callado(C.pedir(C.url.resumen(g)).then(x => C.conBajas(g, x))); if (!r) return null; const o = {};

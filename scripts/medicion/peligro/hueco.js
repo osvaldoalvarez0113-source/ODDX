@@ -1,0 +1,5 @@
+// ¿El que mete menos de lo que crea mejora después? Uso: node scripts/medicion/peligro/hueco.js xg.json   (rama «peligro»; las 5 ligas)
+const P = Object.values(JSON.parse(require('fs').readFileSync(process.argv[2])).p).filter(r => /^(eng|esp|ita|ger|fra)\.1$/.test(r[0]) && r[6] != null).sort((a, b) => a[1] - b[1]), T = {}, U = { ataque: [], defensa: [] };
+P.forEach(r => [[2, 4, 6, 5, 7], [3, 5, 7, 4, 6]].forEach(([e, g, x, gc, xc]) => { const l = T[r[0] + r[e]] = T[r[0] + r[e]] || [], m = i => l.reduce((s, z) => s + z[i], 0) / l.length;
+  if (l.length >= 8) { U.ataque.push([m(0) - m(1), m(0), m(1), r[g]]); U.defensa.push([m(2) - m(3), m(2), m(3), r[gc]]); } l.push([r[g], r[x], r[gc], r[xc]]); }));
+Object.keys(U).forEach(k => [['-0.4 o menos', x => x <= -0.4], ['-0.15 a 0.15', x => Math.abs(x) < 0.15], ['0.4 o más', x => x >= 0.4]].forEach(([n, f]) => { const q = U[k].filter(z => f(z[0])), a = i => (q.reduce((s, z) => s + z[i], 0) / q.length).toFixed(2); console.log(k, n, 'casos ' + q.length, 'goles ' + a(1), 'ocasiones ' + a(2), 'después ' + a(3)); }));

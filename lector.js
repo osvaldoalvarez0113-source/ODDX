@@ -34,6 +34,19 @@
     return o;
   }
 
+  /* ---------- EL PELIGRO (xG, 24-dic-2026) ----------
+     Lo que valían las ocasiones de cada partido, de la rama «peligro» (scripts/peligro.js → xg.json). l = lista() del equipo, P = xg.json → p. Los goles se cuentan en los MISMOS partidos que tienen el dato.
+     → {n, x: crea, xc: le crean, gf, gc, b: ocasiones claras, bc: las que permite, aqui: {n, x, xc}} por partido, o null con menos de 5.
+     Medido (docs/MEDICION-PELIGRO-2026-12.md): el que mete 0.4 menos de lo que crea mete más después (0.98 → 1.33) y al revés baja (2.40 → 1.99). El % del ganador no mejora: aquí solo explica. */
+  var HUECO = 0.4;
+  function peligroDe(l, casa, P) {
+    var o = { n: 0, x: 0, xc: 0, gf: 0, gc: 0, b: 0, bc: 0, aqui: { n: 0, x: 0, xc: 0 } }, nb = 0; if (!P) return null;
+    l.forEach(function (m) { var r = P[String(m.id)]; if (!r || r[6] == null || r[7] == null) return; var i = m.casa ? 6 : 7, k = m.casa ? 7 : 6; o.n++; o.x += r[i]; o.xc += r[k]; o.gf += m.gf; o.gc += m.gc;
+      if (r[8] != null && r[9] != null) { nb++; o.b += r[i + 2]; o.bc += r[k + 2]; } if (m.casa === casa) { o.aqui.n++; o.aqui.x += r[i]; o.aqui.xc += r[k]; } });
+    if (o.n < 5 || o.n < 0.7 * l.length) return null; ['x', 'xc', 'gf', 'gc'].forEach(function (k) { o[k] /= o.n; }); if (nb) { o.b /= nb; o.bc /= nb; } else o.b = o.bc = null;
+    if (o.aqui.n >= 3) { o.aqui.x /= o.aqui.n; o.aqui.xc /= o.aqui.n; } else o.aqui = null; return o;
+  }
+
   /* ---------- quién no puede jugar por tarjetas ----------
      ult = la gente de su último partido DE ESTA LIGA [{id, n, am, ro}] (ro = roja en ese partido, am = amarilla); tot = amarillas de la temporada por id; n = partidos de liga jugados por el equipo.
      Roja en el último = fuera. Amarillas: solo si vio una en el último y con ella llegó justo al número que suspende en esa liga. */
@@ -85,8 +98,14 @@
       /* una goleada que infla lo reciente */
       var u = E.ult || [], gu = sum(u, 'gf'), mx = u.reduce(function (m, y) { return y.gf > m.gf ? y : m; }, { gf: 0, gc: 0 });
       if (u.length >= 4 && (mx.gf >= 6 || mx.gf >= 4 && mx.gf / gu >= 0.5) && mx.gf / gu >= 0.4) pon('infla', yo, el, 0.9, 'tiene los goles inflados: ' + mx.gf + ' de sus últimos ' + gu + ' fueron en un solo juego');
-      /* mete más de lo que tira: eso no suele durar */
-      if (E.tiro && E.tiro.g >= 8 && E.tiro.t > 0 && E.tiro.g / E.tiro.t >= 0.5) pon('punteria', yo, el, 0.8 + (E.tiro.g / E.tiro.t - 0.5) * 3, 'viene con mucha puntería: ' + E.tiro.g + ' goles con ' + E.tiro.t + ' tiros a puerta, y eso suele bajar');
+      /* el peligro contra los goles: el que falla mucho suele mejorar y al que le sale todo suele bajar */
+      var pe = T.pe, da = pe ? pe.gf - pe.x : 0, dd = pe ? pe.gc - pe.xc : 0, mide = pe && pe.n >= 8, fz = function (z) { return Math.min(2, 1 + (Math.abs(z) - HUECO) * 1.5); };
+      if (mide && da <= -HUECO) pon('crea', yo, yo, fz(da), 'crea más de lo que mete: sus ocasiones valían ' + n1(pe.x) + ' goles por partido y metió ' + n1(pe.gf), 'crea más peligro del que dicen sus goles');
+      else if (mide && da >= HUECO) pon('crea', yo, el, fz(da), 'mete más de lo que crea: ' + n1(pe.gf) + ' por partido con ocasiones de ' + n1(pe.x) + ', y eso suele bajar', 'está metiendo más de lo que crea');
+      if (mide && dd <= -HUECO) pon('deja', yo, el, fz(dd), 'defiende peor de lo que parece: le crean ' + n1(pe.xc) + ' por partido y solo le meten ' + n1(pe.gc), 'defiende peor de lo que dicen sus goles');
+      else if (mide && dd >= HUECO) pon('deja', yo, yo, fz(dd), 'defiende mejor de lo que parece: le meten ' + n1(pe.gc) + ' por partido, pero le crean ' + n1(pe.xc), 'defiende mejor de lo que dicen sus goles');
+      /* mete más de lo que tira: eso no suele durar (si ya lo dijo el peligro, no se repite) */
+      if (!(mide && da >= HUECO) && E.tiro && E.tiro.g >= 8 && E.tiro.t > 0 && E.tiro.g / E.tiro.t >= 0.5) pon('punteria', yo, el, 0.8 + (E.tiro.g / E.tiro.t - 0.5) * 3, 'viene con mucha puntería: ' + E.tiro.g + ' goles con ' + E.tiro.t + ' tiros a puerta, y eso suele bajar');
       /* bajas: suspendidos y titulares fijos que faltan */
       var G = E.gol || {}, nom = function (p) { var g = G[p.id] || 0; return p.n + (g >= 3 ? ' (' + g + ' goles)' : ''); }, peso = function (p) { return (G[p.id] || 0) / Math.max(8, t.gf); };
       var quien = function (p) { return (p.po ? 'su portero ' : '') + nom(p); }, port = function (p) { return p.po ? 0.6 : 0; };
@@ -118,6 +137,8 @@
       case 'cero': return bien ? 'A ' + T + ' casi no le meten' : 'A ' + T + ' le meten demasiado, ' + n1(d.todo.gc / d.todo.n) + ' por partido';
       case 'ataque': return bien ? T + ' mete mucho, ' + n1(d.todo.gf / d.todo.n) + ' por partido' : T + ' casi no mete goles';
       case 'seco': return T + ' se queda sin meter en la mitad de sus partidos ' + en;
+      case 'crea': return bien ? elige([T + ' crea más peligro del que dicen sus goles', T + ' está fallando mucho: crea para ' + n1(x[h.q].pe.x) + ' por partido y mete ' + n1(x[h.q].pe.gf)], n, 8) : T + ' está metiendo más de lo que crea, y eso suele bajar';
+      case 'deja': return bien ? T + ' defiende mejor de lo que dicen sus goles en contra' : 'A ' + T + ' le crean más de lo que le meten';
       case 'sus': case 'falta': return T + ' ' + h.c;
     }
     return T + ' ' + h.c;
@@ -132,6 +153,8 @@
       case 'huecos': return (mismo ? '' : 'a ' + T + ' ') + en + ' le meten mucho';
       case 'cero': return bien ? 'a ' + T + ' casi no le meten' : mismo ? 'le meten demasiado' : 'a ' + T + ' le meten demasiado';
       case 'ataque': return bien ? S + 'mete mucho' : S + 'casi no mete';
+      case 'crea': return S + (bien ? 'crea más de lo que mete' : 'mete más de lo que crea, y eso suele bajar');
+      case 'deja': return bien ? S + 'defiende mejor de lo que parece' : (mismo ? '' : 'a ' + T + ' ') + 'le crean más de lo que le meten';
       case 'seco': return S + 'se queda sin meter en la mitad ' + (casa ? 'de sus partidos en casa' : 'de sus viajes');
     }
     return S + h.c;
@@ -150,6 +173,12 @@
     else if (con) t = elige([F.c + ' es el favorito, pero ' + (con.q === fav ? pero(con, x, true, n) : c2), 'El precio va con ' + F.c + ', pero ' + c2], n);
     else t = pf < 0.45 ? 'Ninguno llega con ventaja: los dos vienen normales y esto lo decide un detalle' : F.c + ' es mejor en el papel, pero no encuentro nada que lo separe de verdad';
     return { t: mas1(t) + '.', pro: pro || null, con: con || null, fav: fav, pf: pf, nivel: pf < 0.45 ? 'Parejo' : pf < 0.55 ? 'Favorito leve' : pf < 0.7 ? 'Favorito' : 'Favorito claro' };
+  }
+
+  /* una línea para Decidir: lo que los goles esconden, si es grande y el titular no lo dijo ya. '' = nada que decir */
+  function delPeligro(x, hs, T) {
+    var h = hs.filter(function (q) { return (q.k === 'crea' || q.k === 'deja') && q !== T.pro && q !== T.con; })[0]; if (!h) return ''; var z = x[h.q].pe, c = x[h.q].c, bien = h.a === h.q;
+    return h.k === 'crea' ? c + (bien ? ' crea para ' + n1(z.x) + ' y mete ' + n1(z.gf) + ': perdona mucho.' : ' mete ' + n1(z.gf) + ' creando para ' + n1(z.x) + ': suele bajar.') : 'A ' + c + (bien ? ' le meten ' + n1(z.gc) + ' y le crean ' + n1(z.xc) + ': mala suerte.' : ' le crean ' + n1(z.xc) + ' y le meten ' + n1(z.gc) + ': se salva.');
   }
 
   /* ---------- la jugada que se enseña ----------
@@ -173,13 +202,13 @@
     var solo = /^[LV]g/.test(j.id);   /* «mete gol»: solo cuenta lo del gol */
     hs.forEach(function (h) {
       if (s) {
-        if (solo && !/gol|seco|cero|ataque|sus|falta|infla|punteria|huecos/.test(h.k)) return;
+        if (solo && !/gol|seco|cero|ataque|sus|falta|infla|punteria|huecos|crea|deja/.test(h.k)) return;
         if (h.a === s) A(fa, h.f, dicho(h, x)); else if (h.a === el) A(co, h.f, dicho(h, x));
         else if (h.a === 'x' && !solo) A(j.id === 'LX' || j.id === 'XV' ? fa : co, h.f, dicho(h, x));
       } else {
-        var mas = /^(o|bt|h)/.test(j.id), g = { ataque: 1, cero: 1, seco: 1, gol: 1, huecos: 1 }[h.k]; if (!g) return;
+        var mas = /^(o|bt|h)/.test(j.id), g = { ataque: 1, cero: 1, seco: 1, gol: 1, huecos: 1, crea: 1, deja: 1 }[h.k]; if (!g) return;
         /* más goles: ataca bien o recibe mucho; menos: no mete o deja en cero */
-        var sube = h.k === 'ataque' ? h.a === h.q : h.k === 'cero' ? h.a !== h.q : h.k === 'gol' ? h.a === h.q : h.k === 'huecos'; A(sube === mas ? fa : co, h.f * 0.9, dicho(h, x));
+        var sube = h.k === 'ataque' || h.k === 'crea' ? h.a === h.q : h.k === 'cero' || h.k === 'deja' ? h.a !== h.q : h.k === 'gol' ? h.a === h.q : h.k === 'huecos'; A(sube === mas ? fa : co, h.f * 0.9, dicho(h, x));
       }
     });
     if (!s && x.goleadas && /^u/.test(j.id)) A(co, 1, x.goleadas);
@@ -215,6 +244,12 @@
       }
       p1 += ' ' + (tt >= 3 ? elige(['Lo veo abierto, de unos 3 goles.', 'Huele a partido con goles, unos 3.'], n, 2) : tt <= 2.35 ? elige(['Lo veo trancado, de 2 goles o menos.', 'Pinta cerrado: 2 goles o menos.'], n, 2) : elige(['Lo veo de 2 o 3 goles.', 'En goles lo espero normal, 2 o 3.', 'No lo veo loco ni trancado: 2 o 3 goles.'], n, 2)); pon('Cómo lo veo', p1);
     }
+    /* 1b · el peligro: lo que crean de verdad, y si los goles lo están escondiendo */
+    if (F.pe && O.pe) {
+      var va = function (T) { var z = T.pe, i = z.gf - z.x, k = z.gc - z.xc, t = i <= -0.3 ? T.c + ' mete ' + n1(z.gf) + ' y crea para ' + n1(z.x) + ', así que está fallando mucho.' : i >= 0.3 ? T.c + ' mete ' + n1(z.gf) + ' creando para ' + n1(z.x) + ', y esa puntería suele bajar.' : '';
+        var a = t ? ' Atrás ' : 'A ' + T.c + ' '; return t + (k <= -0.3 ? a + 'le crean para ' + n1(z.xc) + ' y solo le meten ' + n1(z.gc) + ', o sea que se está salvando.' : k >= 0.3 ? a + 'le meten ' + n1(z.gc) + ' cuando le crean para ' + n1(z.xc) + ', un castigo exagerado.' : ''); }, q1 = va(F), q2 = va(O), dx = F.pe.x - O.pe.x, mx = dx >= 0 ? F : O, mn = dx >= 0 ? O : F;
+      pon('El peligro', (Math.abs(dx) < 0.15 ? 'Los dos crean casi lo mismo: ocasiones para ' + n1(F.pe.x) + ' y ' + n1(O.pe.x) + ' goles por partido.' : mx.c + ' crea más: ocasiones para ' + n1(mx.pe.x) + ' goles por partido, contra ' + n1(mn.pe.x) + ' de ' + mn.c + '.') + ' ' + (q1 || q2 ? [q1, q2].filter(Boolean).join(' ') : 'Y los dos meten y reciben más o menos lo que dicen sus ocasiones: sus números no engañan.'));
+    }
     /* 2 · la clave: el primer gol, unido a lo que peor hace el que se quede abajo */
     var g = x.guion; if (g) {
       var iF = kf === 'l' ? 0 : 2, gfv = g[kf === 'l' ? 1 : 2], gov = g[kf === 'l' ? 2 : 1], pf = pc(gfv.p[iF]), po = pc(gov.p[iF]), pO = pc(gov.p[2 - iF]), so = de('seco', ko), go = de('gol', ko), sf = de('seco', kf), gf2 = de('gol', kf), mal = function (h, gl, Tn, en, q) { return h ? en + ' se quedó sin meter en ' + q.seco + ' de ' + q.n : gl && gl.a !== gl.q ? 'justo ' + en + ' es donde menos mete' : ''; }, mO = mal(so, go, O.c, eO, b), mF = mal(sf, gf2, F.c, eF, a);
@@ -222,7 +257,7 @@
       var ef = de('empate', kf), eo = de('empate', ko); p2 += ' Y si llegan 0-0 al descanso, el empate sube a ' + pc(g[3].p[1]) + '%' + (ef || eo ? ', que es a lo que ' + (ef && eo ? 'los dos están' : (ef ? F.c : O.c) + ' está') + ' más que acostumbrado' + (ef && eo ? 's' : '') + '.' : '.'); pon('La clave', p2);
     }
     /* 3 · lo que me frena */
-    var con = hs.filter(function (h) { return h.a === ko && h.k !== 'sus' && h.k !== 'falta' || h.a === 'x'; }).slice(0, 3), C = ['', ' Además, ', ' Y '];
+    var con = hs.filter(function (h) { return h.a === ko && h.k !== 'sus' && h.k !== 'falta' || h.a === 'x'; }), c0 = con.filter(function (h) { return h.k !== 'crea' && h.k !== 'deja'; }); con = (c0.length ? c0 : con).slice(0, 3); var C = ['', ' Además, ', ' Y '];
     pon('Lo que me frena con ' + F.c, con.length ? con.map(function (h, i) { var t = i && h.q === con[i - 1].q ? (h.q ? h.v : dicho(h, x)) : dicho(h, x); return (i ? C[i] : '') + (i ? t : mas1(t)) + '.'; }).join('') : elige(['Nada fuerte. Queda lo normal del fútbol: aun así no gana ' + (100 - pc(T.pf)) + ' de cada 100.', 'No le encuentro un punto débil claro, pero con ' + pc(T.pf) + '% se queda sin ganar ' + (100 - pc(T.pf)) + ' de cada 100 veces.'], n, 5));
     /* 4 · los que pesan */
     var quien = function (Q) { var E = Q.ex, G = E && E.tops && E.tops[0]; if (!E) return ''; var fu = (E.sus || []).concat(E.fal || []), no = G && fu.some(function (z) { return z.id === G.id; }), sus = (E.sus || []).map(function (z) { return z.n; }), t = '';
@@ -258,11 +293,12 @@
     if (!e || !l || !l.length) return e; var o = {}, k, dice = function (f) { var w = String(f.n).split(' ').pop().toLowerCase(), z = l.filter(function (p) { return String(p[0]).toLowerCase().indexOf(w) >= 0; })[0]; return z ? String(z[1]) : ''; }; for (k in e) o[k] = e[k];
     o.fal = (e.fal || []).map(function (f) { var m = dice(f), g = {}; if (!m || /duda/i.test(m)) return f; if (/^disponible/i.test(m)) return null; for (var q in f) g[q] = f[q]; if (f.q === 'ultimo') g.q = 'no está'; return g; }).filter(Boolean); return o;
   }
-  function leer(c, d, ex, cal, ag) {
+  function leer(c, d, ex, cal, ag, pel) {   /* pel = xg.json → p (o nada): el peligro */
     if (ex && ag && ag.f) ex = { l: conAgente(ex.l, ag.f.l), v: conAgente(ex.v, ag.f.v), once: ex.once, h2h: ex.h2h };
     if (!c || !c.u || !c.empate) return null; var a = lista(c, c.local), b = lista(c, c.visita); if (a.length < 5 || b.length < 5) return null;
     var g = d && d.g, x = { l: { c: g ? g.h.c : c.local, d: equipo(a, true), ex: ex && ex.l }, v: { c: g ? g.a.c : c.visita, d: equipo(b, false), ex: ex && ex.v }, u: c.u, mod: c.mod, gL: c.gL, gV: c.gV, ts: c.ts, h2h: ex && ex.h2h, once: !!(ex && ex.once) };
     var gr = ['l', 'v'].map(function (k) { var n = x[k].d.l.slice(0, 5).filter(function (m) { return m.gf + m.gc >= 4; }).length; return n >= 2 ? x[k].c + ' tuvo ' + n + ' juegos de 4 goles o más en sus últimos 5' : ''; }).filter(Boolean); x.goleadas = gr[0] || '';
+    if (pel) { x.l.pe = peligroDe(a, true, pel); x.v.pe = peligroDe(b, false, pel); }
     x.guion = guion(c.gL, c.gV, c.u);
     var hs = hechos(x), T = titular(x, hs), jg = jugada(d), pj = jg ? paraJugada(jg.j, x, hs, cal) : null; return { x: x, hs: hs, T: T, jg: jg, pj: pj, tx: texto(x, hs, T, jg, pj), pq: preguntas(x, T, jg, cal) };
   }
@@ -345,6 +381,9 @@
   }
   var ATQ = null, RAMA = 'https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/lecturas/';
   function ataque(id) { if (!root.fetch) return Promise.resolve(null); if (!ATQ || Date.now() - ATQ.t > 6e5) { ATQ = { t: Date.now(), p: pide(RAMA + 'ataques.json?v=' + Math.floor(Date.now() / 6e5)) }; } return ATQ.p.then(function (j) { var z = j && j.partidos && j.partidos[String(id)]; return z && z.t && z.j && Date.now() - z.t < DIA ? z : null; }); }
+  /* el archivo del peligro: el robot lo pone al día varias veces al día. Si lleva más de 8 días parado no se usa: diría la temporada a medias */
+  var PEL = null;
+  function peligro() { if (!root.fetch) return Promise.resolve(null); if (!PEL || Date.now() - PEL.t > 18e5) { PEL = { t: Date.now(), p: pide('https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/peligro/xg.json?v=' + Math.floor(Date.now() / 18e5)) }; PEL.p.then(function (j) { if (!j) PEL = null; }); } return PEL.p.then(function (j) { return j && j.p && Date.now() - j.hecho < 8 * DIA ? j.p : null; }); }
   var LEC = null;
   function agente(id) { if (!root.fetch) return Promise.resolve(null); if (!LEC || Date.now() - LEC.t > 6e5) { LEC = { t: Date.now(), p: pide('https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/lecturas/lecturas.json?v=' + Math.floor(Date.now() / 6e5)) }; } return LEC.p.then(function (j) { var z = j && j.partidos && j.partidos[String(id)]; return z && z.t && Date.now() - z.t < 3 * DIA ? z : null; }); }
 
@@ -364,6 +403,6 @@
   /* ¿se leyeron los dos archivos y los agentes siguen trabajando? Si no hay internet o están apagados no se promete nada */
   function vivos() { return Promise.all([agente('0'), ataque('0')]).then(function () { return Promise.all([LEC && LEC.p, ATQ && ATQ.p]); }).then(function (a) { return !!(a[0] && a[1]) && Date.now() - Math.max(a[0].hecho || 0, a[1].hecho || 0) < 2 * DIA; }); }
 
-  var API = { turno: turno, vivos: vivos, AGLIGA: AGLIGA, filtros: filtros, ladoJ: ladoJ, ataque: ataque, conAgente: conAgente, masSale: masSale, abre: abre, pero: pero, memoria: memoria, cambios: cambios, repaso: repaso, equipo: equipo, resumen: resumen, suspendidos: suspendidos, hechos: hechos, dicho: dicho, titular: titular, jugada: jugada, pasoEn: pasoEn, paraJugada: paraJugada, guion: guion, enEscena: enEscena, juntas: juntas, texto: texto, preguntas: preguntas, leer: leer, lista: lista, extra: extra, agente: agente, apellido: apellido, esc: esc, mas1: mas1, y2: y2, TOPE: TOPE };
+  var API = { delPeligro: delPeligro, peligro: peligro, peligroDe: peligroDe, turno: turno, vivos: vivos, AGLIGA: AGLIGA, filtros: filtros, ladoJ: ladoJ, ataque: ataque, conAgente: conAgente, masSale: masSale, abre: abre, pero: pero, memoria: memoria, cambios: cambios, repaso: repaso, equipo: equipo, resumen: resumen, suspendidos: suspendidos, hechos: hechos, dicho: dicho, titular: titular, jugada: jugada, pasoEn: pasoEn, paraJugada: paraJugada, guion: guion, enEscena: enEscena, juntas: juntas, texto: texto, preguntas: preguntas, leer: leer, lista: lista, extra: extra, agente: agente, apellido: apellido, esc: esc, mas1: mas1, y2: y2, TOPE: TOPE };
   root.OVALector = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

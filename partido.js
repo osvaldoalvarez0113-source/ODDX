@@ -268,6 +268,7 @@
     '.ltD{border-top:1px solid var(--line2);padding-top:12px;margin-top:4px}.ltD>p{margin:0 0 10px;font-size:13.5px;color:var(--mut)}.ltW{display:grid;grid-template-columns:1fr 1fr;gap:20px}.ltW small{display:block;font-size:14px;margin-bottom:6px}.ltH{display:grid;grid-template-columns:52px minmax(0,1fr) 26px;gap:7px;align-items:center;font-size:13px;color:var(--mut);margin-top:6px}.ltH i{height:5px;border-radius:5px;background:#0A0908}.ltH u{display:block;height:5px;border-radius:5px}.ltW .i u{background:var(--pI,#3DD68C)}.ltW .d u{background:var(--pD,#7FB7FF)}.ltH b{font-weight:400;color:var(--txt);text-align:right}' +
     '.ltLn{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px}.ltPi{font-size:13px;line-height:1.4;color:var(--mut)}.pvW .ltMas{flex:none;width:44px!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0!important;border:1px solid var(--line2)!important;border-radius:12px!important;background:none!important;box-shadow:none!important;color:#F0CE6B!important;font-size:16px!important;font-weight:400!important}.pvW .ltMas.on{background:#F0CE6B!important;color:#14110A!important}' +
     '.ltX{border:1px solid var(--line2);border-radius:16px;background:var(--bg1);padding:12px 14px;margin:0 0 6px}.ltX .ltS{margin:0}.ltX.fijo{position:sticky;top:calc(var(--barra,64px) + 4px);z-index:4;border-color:#5A4A1F;box-shadow:0 10px 24px rgba(0,0,0,.6)}.ltX .pvLink{margin-top:4px}' +
+    '.ltPf{font-size:16px;line-height:1.42;margin:0 0 16px;color:var(--txt)}.ltPf b{font-weight:500;color:#F0CE6B}.ltPe .ltH{grid-template-columns:62px minmax(0,1fr) 26px}' +
     '.ltCb{font-size:14.5px;line-height:1.45;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line2);color:#F0CE6B}.ltFn{border-top:1px solid var(--line2);margin-top:14px;padding-top:12px}.ltAg p+p{margin-top:11px}.ltAg p:not(.m){font-size:16px;color:var(--txt)}.ltN2{margin-top:18px;border-bottom:1px solid var(--line2)}.ltN2>.ltT:first-of-type{margin-top:4px}.ltN2>.ltT:last-child{padding-bottom:16px}' +
     '.pvW .ltV{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:14px 0 0!important;padding:0 16px!important;border:1px solid var(--line2)!important;border-radius:22px!important;background:none!important;box-shadow:none!important;color:#F0CE6B!important;font-family:inherit;font-size:14.5px!important;font-weight:400!important;width:auto!important}' +
     '.fi>summary .fiR{font-size:17px;line-height:1.3}.fi>summary .fiR small{display:block;font-size:14.5px;line-height:1.42;color:#D9CFB8;margin-top:4px}.fi3{display:flex;gap:5px;flex:none;margin:0 10px 0 auto;padding-left:12px}.fiD{margin-top:14px;border-top:1px solid var(--line2);padding-top:12px}.fiQ{color:var(--mut)}.ltR small.fiT{font-size:14px;line-height:1.42;color:#D9CFB8;margin-top:3px}' +
@@ -471,20 +472,21 @@
       pintarDecidir(pane, c, d == null ? 'nada' : d);
       pintarJugadas(pane.parentNode, c, d);
       var X = root.OVALector; c._id = (c.p && c.p.id) || (d && d.g && d.g.id) || ''; if (X && c._id) { var otra = function () { if (!root.document.contains(pane)) return; pintarDecidir(pane, c, pane._pvRaw); pintarJugadas(pane.parentNode, c, pane._pvD); };
-        var XE = c.empate ? X : root.OVALectorUS; if (XE) XE.extra(c).then(function (e) { if (e) { c._ex = e; otra(); } }); X.agente(c._id).then(function (a) { if (a) { c._ag = a; otra(); } }); X.ataque(c._id).then(function (a) { if (a) { c._aq = a; otra(); } }); if (X.vivos) X.vivos().then(function (s) { if (s) { c._av = 1; if (X_turno(c)) otra(); } }); }
+        var XE = c.empate ? X : root.OVALectorUS; if (XE) XE.extra(c).then(function (e) { if (e) { c._ex = e; otra(); } }); if (c.empate && X.peligro) X.peligro().then(function (p) { if (p) { c._pel = p; otra(); } }); X.agente(c._id).then(function (a) { if (a) { c._ag = a; otra(); } }); X.ataque(c._id).then(function (a) { if (a) { c._aq = a; otra(); } }); if (X.vivos) X.vivos().then(function (s) { if (s) { c._av = 1; if (X_turno(c)) otra(); } }); }
     }, function () { if (root.document.contains(pane)) pintarDecidir(pane, c, 'error'); });
   }
 
   /* ---------- EL LECTOR (24-dic-2026): lector.js en fútbol, lectorus.js en NBA, NHL y NFL; antes del partido. Primero la lectura, después la jugada y cómo se pierde ---------- */
   function lecturaDe(c, d) {
     var X = c.empate ? root.OVALector : root.OVALectorUS; if (!X || !root.OVALector || c.fin || !c.u || !(c.ts > Date.now() - 3e5)) return null;
-    try { return X.leer(c, d, c._ex, c.empate ? calificar : calificarUS, c._ag); } catch (e) { if (root.console) root.console.error('lector.js', e); return null; }
+    try { return X.leer(c, d, c._ex, c.empate ? calificar : calificarUS, c._ag, c._pel); } catch (e) { if (root.console) root.console.error('lector.js', e); return null; }
   }
   var ESTL = { si: ['si', 'OVA escoge una'], es: ['es', 'Espera'], casi: ['es', 'Espera el precio'], no: ['no', 'OVA no escoge ninguna'] };   /* verde va, ámbar espera, gris no la escoge (Osvaldo, 24-dic-2026: los tres ámbar confundían) */
   function lecturaHtml(c, d, lt) {
     var e = ESTL[d ? d.est : ''] || ['no', 'Sin precio todavía'], m = ''; if (lt.fi && d.est === 'si' && (lt.fi.r === 'es' || lt.fi.r === 'div')) e = lt.fi.r === 'es' ? ['es', 'Espera: un agente la para'] : ['es', 'Dividido'];   /* el pick se queda, pero deja de salir en verde */
     if (c.f && c.mod) { var a = pc(c.f[c.fi]), b = pc(c.mod[c.fi]), mismo = (c.mod[0] >= c.mod[2]) === (c.fi === 0);
       m = !mismo ? 'Tu modelo ve distinto: le da más al otro.' : Math.abs(a - b) <= 4 ? 'Tu modelo ve casi lo mismo que el precio: ' + b + '% y ' + a + '%.' : 'Tu modelo le da ' + b + '% y el precio ' + a + '%.'; }
+    var pl = c.empate && root.OVALector.delPeligro ? root.OVALector.delPeligro(lt.x, lt.hs, lt.T) : ''; if (pl) m = /casi lo mismo/.test(m) || !m ? pl : m + ' ' + pl;   /* si el modelo y el precio dicen lo mismo, esa línea la ocupa el peligro */
     var emp = lt.T.pf < 0.5 && lt.T.con && lt.T.con.a === 'x' ? 'Ojo con el empate si te gusta ' + lt.x[lt.T.fav].c + '. ' : '';
     var cb = root.OVALector.cambios(c, lt, c._mem);
     return '<p class="ltE ' + e[0] + '"><i></i>' + lt.T.nivel + '. ' + e[1] + '</p><p class="ltL">' + esc(lt.T.t) + '</p>' + (emp || m ? '<p class="ltS">' + esc(emp + m) + '</p>' : '') + (cb ? '<p class="ltCb">' + esc(cb) + '</p>' : '');
@@ -574,9 +576,20 @@
       fila('Ganó, empató y perdió', A.g + '-' + A.e + '-' + A.p, B.g + '-' + B.e + '-' + B.p) + fila('Mete por partido', f(A.gf, A.n), f(B.gf, B.n)) + fila('Recibe por partido', f(A.gc, A.n), f(B.gc, B.n)) + fila('Dejó al rival en cero', A.cero + ' de ' + A.n, B.cero + ' de ' + B.n) + fila('Se quedó sin meter', A.seco + ' de ' + A.n, B.seco + ' de ' + B.n) +
       '<div class="ltD"><p>Goles que mete por partido</p><div class="ltW">' + bar(a, A, U, true) + bar(b, B, W, false) + '</div></div></section>';
   }
+  /* el peligro (xG, 24-dic-2026): lo que crea contra lo que mete, y lo que le crean contra lo que le meten. Sale de lector.js → peligroDe; no mueve ningún % */
+  function peligroLt(lt) {
+    var a = lt.x.l, b = lt.x.v, A = a.pe, B = b.pe; if (!A || !B) return ''; var f = function (z) { return z == null ? '—' : z.toFixed(1); }, fila = function (t, x, y) { return '<div class="ltF"><b>' + x + '</b><span>' + t + '</span><b>' + y + '</b></div>'; };
+    var di = function (T) { var z = T.pe, i = z.gf - z.x, k = z.gc - z.xc, N = '<b>' + esc(T.c) + '</b>', t = i <= -0.3 ? N + ' perdona mucho: crea más de lo que mete.' : i >= 0.3 ? N + ' mete más de lo que crea, y eso suele bajar.' : '', a = t ? ' Atrás ' : 'A ' + N + ' ';
+      return t + (k <= -0.3 ? a + 'le crean más de lo que le meten: se está salvando.' : k >= 0.3 ? a + 'le meten más de lo que le crean.' : ''); };
+    var m = Math.max(A.x, A.gf, A.xc, A.gc, B.x, B.gf, B.xc, B.gc) || 1, r = function (l, v) { return '<div class="ltH"><span>' + l + '</span><i><u style="width:' + Math.round(100 * v / m) + '%"></u></i><b>' + f(v) + '</b></div>'; }, bl = function (T, k) { var z = T.pe; return '<div class="' + k + '"><small>' + esc(T.c) + '</small>' + r('Crea', z.x) + r('Mete', z.gf) + '<div style="height:9px"></div>' + r('Le crean', z.xc) + r('Le meten', z.gc) + '</div>'; };
+    var fr = [di(a), di(b)].filter(Boolean).join(' ') || '<b>Sus números no engañan:</b> los dos meten y reciben más o menos lo que dicen sus ocasiones.';
+    return '<section class="pvSec ltPe" data-lt-peligro><div class="pvEt"><span>El peligro</span><small>goles por partido</small></div><p class="ltPf">' + fr + '</p><div class="ltW">' + bl(a, 'i') + bl(b, 'd') + '</div><div style="height:12px"></div>' +
+      (A.b != null && B.b != null ? fila('Ocasiones claras', f(A.b), f(B.b)) + fila('Claras que permite', f(A.bc), f(B.bc)) : '') + (A.aqui && B.aqui ? fila('Crea en casa · fuera', f(A.aqui.x), f(B.aqui.x)) + fila('Le crean en casa · fuera', f(A.aqui.xc), f(B.aqui.xc)) : '') +
+      '<p class="pvNota">«Crea» son los goles que valían sus ocasiones (xG de ESPN, ' + A.n + ' y ' + B.n + ' partidos). Explica el partido; no mueve el %.</p></section>';
+  }
   function pintarLt(cont, c, lt) {   /* lo que va en Números y lo que lee Equipos */
     if (lt) lt.ag = c._ag || null;
-    var n = cont && cont.querySelector('[data-lt-num]'); if (n) n.innerHTML = lt ? guionLt(c, lt, n._g || 0) + (lt.us ? '' : campoLt(lt)) : '';
+    var n = cont && cont.querySelector('[data-lt-num]'); if (n) n.innerHTML = lt ? guionLt(c, lt, n._g || 0) + (lt.us ? '' : campoLt(lt) + peligroLt(lt)) : '';
     var b = c._body; if (b) { b._lt = lt; var m = b.querySelector('[data-pv-p="pveq"]'); if (m && m._lcPinta) m._lcPinta(); }
   }
   /* combinar dos o más jugadas DE ESTE partido: se cuentan juntas en la cuadrícula de marcadores, no se multiplican */
