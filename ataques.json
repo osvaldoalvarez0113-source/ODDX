@@ -1,5 +1,52 @@
 {
  "partidos": {
+  "401873140": {
+   "t": 1798113521991,
+   "n1": 1798113521991,
+   "j": {
+    "id": "MV",
+    "l": 3.5
+   },
+   "v": "pasa",
+   "c": "Es cierto: Milton no juega y entra McKee, el suplente",
+   "m": "Las bajas de Eagles se confirman y Stroud está para jugar. Lo mejor en contra es que Texans anota poco y viene de tres derrotas, pero no alcanza para tumbarla.",
+   "d": [
+    [
+     "Mariscal de Eagles",
+     "Milton está fuera por el tobillo. Arranca Tanner McKee, que perdió sus tres salidas anteriores de esta temporada; Hurts tampoco está."
+    ],
+    [
+     "Otras bajas de Eagles",
+     "El equipo da fuera a Barkley, Shipley, Woolen, Young y Cooper. Jalen Carter está en duda y no practicó."
+    ],
+    [
+     "Texans",
+     "Stroud no está lesionado y se espera que juegue. Faltan Ingram, To'oTo'o, Togiai y Klein; Tank Dell está en duda."
+    ],
+    [
+     "Lo que puede fallar",
+     "Texans corre muy poco con el balón, no llegó a 20 puntos en sus últimos tres juegos y perdió tres balones en el último. Los dos equipos ya están eliminados."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Philadelphia Eagles",
+     "u": "https://www.philadelphiaeagles.com/news/texans-vs-eagles-injury-report-2026-week-16-christmas-eve"
+    },
+    {
+     "f": "NBC Sports Philadelphia",
+     "u": "https://www.nbcsportsphiladelphia.com/nfl/philadelphia-eagles/nick-sirianni-finally-announces-starting-qb-texans-game-tanner-mckee/776112/"
+    },
+    {
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nfl/texans-final-week-16-injury-report-for-christmas-eve-game"
+    },
+    {
+     "f": "Delaware News Journal",
+     "u": "https://sports.yahoo.com/nfl/articles/eagles-long-injury-list-upset-114929307.html"
+    }
+   ]
+  },
   "401909099": {
    "t": 1798102382613,
    "n1": 1798102382613,
@@ -36,5 +83,5 @@
    ]
   }
  },
- "hecho": 1798102382613
+ "hecho": 1798113521991
 }
