@@ -99,4 +99,4 @@ if (require.main === module) (async () => {
   else if (q === 'guardaA') { const N = JSON.parse(fs.readFileSync(n, 'utf8')), m = revisaA(N); if (m.length) { console.log('NO GUARDÉ:\n- ' + m.join('\n- ')); process.exit(1); } fs.writeFileSync(f, JSON.stringify(juntaA(leer(f), N, ahora), null, 1)); console.log('Guardado: ' + Object.keys(N.partidos).length); }
   else { console.log('uso: pendientes lecturas.json | guarda lecturas.json nuevas.json | ataca ataques.json | guardaA ataques.json nuevas.json'); process.exit(1); }
 })().catch(e => { console.log('FALLÓ: ' + e.message); process.exit(1); });
-module.exports = { toca, tocaA, orden, revisa, revisaP, revisaA, junta, juntaA, deClave, clave, MAXV, MAXD, MAXA };
+module.exports = { GRANDES, PESO, toca, tocaA, orden, revisa, revisaP, revisaA, junta, juntaA, deClave, clave, MAXV, MAXD, MAXA };

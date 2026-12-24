@@ -114,6 +114,7 @@
     '.pvW .pvSec{margin:26px 0 0}.pvW .pvSec:first-child{margin-top:6px}' +
     '.pvW .pvEt{display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:500}' +
     '.pvW .pvEt small{letter-spacing:0;text-transform:none;font-size:12px;color:var(--mut2)}' +
+    '.pvW .pvNota[data-lt-turno]{font-size:13.5px;color:var(--mut);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}' +
     '.pvW .pvNota{font-size:12px;color:var(--mut2);line-height:1.5;margin:8px 0 0}' +
     /* la jugada */
     '.pvJug{display:flex;align-items:center;gap:16px}' +
@@ -445,7 +446,7 @@
       var tod = dec.querySelector('[data-lt-todo]'), lg = dec.querySelector('.ovaLiga'), rs = dec.querySelector('[data-pv-resto]'), abt = [].map.call(dec.querySelectorAll('[data-pv-caja][aria-expanded="true"]'), function (x) { return x.getAttribute('data-pv-caja'); })[0], gu = dec.querySelector('.pvBtn[disabled]');
       var fi = dd && lt.jg && lt.jg.ova && root.OVALector.filtros ? root.OVALector.filtros(dd, c._ag, c._aq) : null; lt.fi = fi;
       dec.querySelector('[data-pv-jug]').innerHTML = lecturaHtml(c, dd, lt);
-      dec.querySelector('[data-pv-op]').innerHTML = dd ? '<section class="pvSec">' + jugadaLt(c, dd, lt) + '</section>' + (fi ? filtrosHtml(c, dd, lt, fi, !!(dec.querySelector('[data-lt-fi]') || {}).open) : razonesLt(lt)) + tresHtml(c, dd) : '<section class="pvSec">' + jugadaHtml(c, d) + '</section>';
+      dec.querySelector('[data-pv-op]').innerHTML = dd ? '<section class="pvSec">' + jugadaLt(c, dd, lt) + '</section>' + (fi ? filtrosHtml(c, dd, lt, fi, !!(dec.querySelector('[data-lt-fi]') || {}).open) : razonesLt(lt, c._av && lt.jg && lt.jg.ova && X_turno(c))) + tresHtml(c, dd) : '<section class="pvSec">' + jugadaHtml(c, d) + '</section>';
       lt._g = dd && dd.g || null; rs.innerHTML = completaLt(c, lt, !!(tod && tod.open), !!(dec.querySelector('[data-lt-prop]') || {}).open) + '<div data-pv-liga></div>' + (dd ? barraHtml(c, dd, lt.jg) : '');
       if (lg) rs.querySelector('[data-pv-liga]').appendChild(lg); if (abt) { var bx = dec.querySelector('[data-pv-caja="' + abt + '"]'), ms = dec.querySelector('[data-pv-mas="' + abt + '"]'); if (bx && ms) { bx.setAttribute('aria-expanded', 'true'); ms.hidden = false; } }
       if (gu) { var bg = dec.querySelector('.pvBtn[data-pv-guardar="' + gu.getAttribute('data-pv-guardar') + '"]'); if (bg) { bg.disabled = true; bg.textContent = '✓ Guardado'; } }
@@ -470,7 +471,7 @@
       pintarDecidir(pane, c, d == null ? 'nada' : d);
       pintarJugadas(pane.parentNode, c, d);
       var X = root.OVALector; c._id = (c.p && c.p.id) || (d && d.g && d.g.id) || ''; if (X && c._id) { var otra = function () { if (!root.document.contains(pane)) return; pintarDecidir(pane, c, pane._pvRaw); pintarJugadas(pane.parentNode, c, pane._pvD); };
-        var XE = c.empate ? X : root.OVALectorUS; if (XE) XE.extra(c).then(function (e) { if (e) { c._ex = e; otra(); } }); X.agente(c._id).then(function (a) { if (a) { c._ag = a; otra(); } }); X.ataque(c._id).then(function (a) { if (a) { c._aq = a; otra(); } }); }
+        var XE = c.empate ? X : root.OVALectorUS; if (XE) XE.extra(c).then(function (e) { if (e) { c._ex = e; otra(); } }); X.agente(c._id).then(function (a) { if (a) { c._ag = a; otra(); } }); X.ataque(c._id).then(function (a) { if (a) { c._aq = a; otra(); } }); if (X.vivos) X.vivos().then(function (s) { if (s) { c._av = 1; if (X_turno(c)) otra(); } }); }
     }, function () { if (root.document.contains(pane)) pintarDecidir(pane, c, 'error'); });
   }
 
@@ -515,9 +516,11 @@
       ((f.a2.d || []).length ? '<div class="ltT"><h4>Qué revisó el agente 2</h4>' + f.a2.d.map(function (x) { return '<p class="n"><b>' + esc(x[0]) + '.</b> ' + esc(x[1]) + '</p>'; }).join('') + (links ? '<p class="m">' + links + '</p>' : '') + '</div>' : '') +
       '<p class="pvNota">Los agentes son Claude y opinan: no cambian la jugada ni el %. De acuerdo no es seguro: falla ' + (100 - pc(j.p)) + ' de cada 100.</p></div></details>';
   }
-  function razonesLt(lt) {
+  /* mientras los agentes no la han mirado, cuándo pasan (lector.js → turno) */
+  function X_turno(c) { var X = root.OVALector, x = c.x || {}; return X && X.turno && !c.fin ? X.turno(c.ts, x.dep || c.dep || 'fut', x.slug || c.slug) : ''; }
+  function razonesLt(lt, tn) {
     var p = lt.pj; if (!p) return ''; var fila = function (ic, t, k) { return '<div class="ltR">' + ic + '<div>' + esc(t) + '<small>' + k + '</small></div></div>'; };
-    return '<section class="pvSec">' + fila(IC.ok, p.fa[0] || 'Fuera del precio, no encontré nada fuerte a favor.', 'A favor de esta jugada') + fila(IC.no, p.co[0] || 'No encontré nada fuerte en contra. Aun así falla ' + (100 - pc(lt.jg.j.p)) + ' de cada 100.', 'En contra') + '</section>';
+    return '<section class="pvSec">' + fila(IC.ok, p.fa[0] || 'Fuera del precio, no encontré nada fuerte a favor.', 'A favor de esta jugada') + fila(IC.no, p.co[0] || 'No encontré nada fuerte en contra. Aun así falla ' + (100 - pc(lt.jg.j.p)) + ' de cada 100.', 'En contra') + (tn ? '<p class="pvNota" data-lt-turno>' + esc(tn) + '</p>' : '') + '</section>';
   }
   function hace(t) { var h = Math.round((Date.now() - t) / 36e5); return h < 1 ? 'hace un rato' : h < 24 ? 'hace ' + h + (h === 1 ? ' hora' : ' horas') : 'hace ' + Math.round(h / 24) + (Math.round(h / 24) === 1 ? ' día' : ' días'); }
   function pickAg(c, lt) { var p = c._ag && c._ag.p, C = root.OVACalculadora, g = lt._g; if (!p) return ''; var k = p.id !== 'ninguna' && C && C.enKalshi && g ? C.enKalshi(g, { id: p.id, l: p.l, kal: true }) : null; return p.id !== 'ninguna' && !k ? '' : '<div class="ltT"><h4>Su pick</h4><p>' + (k ? k.s + ' a «' + esc(k.m) + '». ' : 'No entra con ninguna. ') + esc(p.t || '') + '</p></div>'; }
