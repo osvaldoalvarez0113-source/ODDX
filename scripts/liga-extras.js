@@ -77,6 +77,8 @@ const VIGILAR = [
   ['liga', 'Liga de modelos', 'liga/liga.json', 12, null],
   ['les-nba', 'Lesionados', 'datos/lesiones-nba.json', 9, null],
   ['peligro', 'Peligro (xG) de fútbol', 'peligro/xg.json', 36, [8, 9, 10, 11, 12, 1, 2, 3, 4, 5]],
+  ['peligro-nba', 'Peligro de la NBA', 'peligro/us-nba.json', 36, [11, 12, 1, 2, 3, 4, 5, 6]],
+  ['peligro-nfl', 'Peligro de la NFL', 'peligro/us-nfl.json', 36, [9, 10, 11, 12, 1]],
   ['hist-nhl', 'Archivo NHL', 'main/hist-nhl.json', 40, [10, 11, 12, 1, 2, 3, 4, 5, 6]],
   ['hist-nfl', 'Archivo NFL', 'main/hist-nfl.json', 8 * 24, [9, 10, 11, 12, 1, 2]],
   ['copas', 'Fuerza de copas', 'main/fuerza-copas.json', 40, null],

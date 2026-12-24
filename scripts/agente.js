@@ -38,6 +38,11 @@ async function datosFut(g) {
 async function datosUS(g) {
   const r = await C.callado(C.pedir(C.url.resumen(g)).then(x => C.conBajas(g, x))); if (!r) return null; const o = {};
   [g.h, g.a].forEach(e => { const s = C.estado(r, e.id), b = ((r.injuries || []).find(z => String((z.team || {}).id) === e.id) || {}).injuries || []; o[e.c] = { record: s.rec, enCasa: s.casa, fuera: s.fuera, ultimos5: s.ult.map(u => (u.gf > u.gc ? 'G' : 'P') + ' ' + u.gf + '-' + u.gc), descanso: s.ult[0] ? Math.round((g.ts - s.ult[0].ts) / (24 * H)) + ' días' : null, bajas: b.slice(0, 18).map(i => ((i.athlete || {}).displayName || '') + ' (' + (i.status || '') + (C.vuelve(i, g.ts) ? ', pero puede volver hoy: confírmalo' : '') + ')') }; });
+  /* el peligro: lo que anota contra lo que debió según sus tiros o yardas. NBA y NFL de la rama «peligro»; NHL de los tiros de hist-nhl.json */
+  try { const U = require(R + '/lectorus.js'); let l = [], P = null; const tp = t => { const d = new Date(t); return d.getUTCFullYear() - (d.getUTCMonth() < 7 ? 1 : 0); };
+    if (g.dep === 'nhl') l = JSON.parse(fs.readFileSync(R + '/hist-nhl.json', 'utf8')).g.filter(z => z.length > 10 && z[6] !== 1 && z[4] != null && tp(z[1]) === tp(g.ts)).map(z => ({ id: z[0], h: z[2], a: z[3], hs: z[4], as: z[5], so: !!(z[7] & 1), sh: z[9], sa: z[10] }));
+    else { const j = await C.callado(C.pedir(RAW + 'peligro/us-' + g.dep + '.json')); if (j && j.p && g.ts - j.hecho < 8 * 24 * H) { P = j.p; l = Object.keys(P).map(k => ({ id: k, h: P[k][1], a: P[k][2] })); } }
+    const pu = U.peligroUS(g.dep, l, P), d1 = v => Math.round(v * 10) / 10; [g.h, g.a].forEach(e => { const z = pu[e.id]; if (z) o[e.c].peligro = Object.assign({ juegos: z.n, anota: d1(z.gf), debio_anotar: d1(z.x), recibe: d1(z.gc), debio_recibir: d1(z.xc) }, Object.fromEntries(z.ex)); }); } catch (e) { }
   return o;
 }
 /* las jugadas que se pueden escoger, sin decir cuál escogió OVA: la clave es la clase y la línea (MV3.5) */

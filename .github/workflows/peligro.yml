@@ -1,5 +1,6 @@
-name: Peligro (xG) de futbol
+name: Peligro (xG, tiros y yardas)
 
+# Tambien NBA y NFL (scripts/peligro_us.js: us-nba.json y us-nfl.json); la NHL lo calcula la app con los tiros que ya tiene.
 # Baja de ESPN lo que valian las ocasiones de cada partido jugado (xG) y las ocasiones claras, y lo deja en xg.json en la rama «peligro».
 # Lo leen la app de futbol, los dos agentes y la liga de modelos. No usa OddsPapi. La primera vez baja la temporada entera; despues, los ultimos 4 dias.
 on:
@@ -10,6 +11,7 @@ on:
     branches: [main]
     paths:
       - scripts/peligro.js
+      - scripts/peligro_us.js
       - .github/workflows/peligro.yml
 
 permissions:
@@ -33,7 +35,8 @@ jobs:
           URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           mkdir -p /tmp/peligro && cd /tmp/peligro && git init -q -b peligro
           git fetch -q --depth 1 "$URL" peligro 2>/dev/null && git checkout -q FETCH_HEAD -- . 2>/dev/null || echo "primera corrida"
-          cd "$GITHUB_WORKSPACE" && node scripts/peligro.js /tmp/peligro
+          cd "$GITHUB_WORKSPACE" && node scripts/peligro.js /tmp/peligro || echo "::warning::futbol: ESPN no contesto, se queda lo de antes"
+          node scripts/peligro_us.js /tmp/peligro || echo "::warning::NBA o NFL: ESPN no contesto, se queda lo de antes"
       - name: Guardar en la rama peligro
         run: |
           URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
