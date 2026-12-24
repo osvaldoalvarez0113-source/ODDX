@@ -78,12 +78,21 @@ function pagosKalshi(k){
 }
 /* el % de Kalshi para ganador, empate y visita (precio medio entre compra y venta, sumando 1); null si falta alguno */
 function medioKalshi(k){ const m=['L','E','V'].map(x=>{ const p=K.precio(k,x); return p&&p.m; }); if(m.some(x=>!(x>0))) return null; const s=m[0]+m[1]+m[2]; return s>0.8&&s<1.25?m.map(x=>x/s):null; }
+/* ---- lesionados (24-dic-2026) ----
+   1. El resumen de ESPN manda máximo 5 por equipo (a OVA se le escapó que Barkley estaba fuera): si alguno trae 5, se baja la lista completa de la liga y se usa esa.
+   2. «Out» con fecha de regreso de ese día o antes = la baja era del juego anterior (LeBron, 23-dic): está en duda, no fuera. ESPN pone la fecha del próximo juego cuando no sabe. */
+const vuelve=(i,ts)=>{ const d=i&&i.details&&i.details.returnDate; return !!(ts&&/^\d{4}-\d\d-\d\d$/.test(d||'')&&/^(out|injured reserve|ir\b)/i.test(String(i.status||''))&&d<=new Date(ts-18e6).toISOString().slice(0,10)); };
+const LISTA={};
+async function conBajas(g,r){
+ const l=(r&&r.injuries)||[]; if(!r||g.dep==='fut'||!RUTA[g.dep]||!l.some(x=>(x.injuries||[]).length>=5)) return r; let c=LISTA[g.dep]; if(!c||Date.now()-c.t>6e5){ c=LISTA[g.dep]={t:Date.now(),p:callado(pedir(SITIO+RUTA[g.dep][0]+'/injuries'))}; c.p.then(j=>{ if(!j) delete LISTA[g.dep]; }); }
+ const j=await c.p, t=(j&&j.injuries)||[]; if(!t.length) return r; return Object.assign({},r,{injuries:l.map(x=>{ const id=String((x.team&&x.team.id)||''), y=t.find(z=>String(z.id)===id); return y&&(y.injuries||[]).length>=(x.injuries||[]).length?{team:x.team,injuries:y.injuries.filter(i=>!/^active/i.test(String(i.status||'')))}:x; })});
+}
 /* alineaciones (fútbol) y los que no juegan (NBA, NHL, NFL, MLB) */
 function plantel(j,g){
  const o={once:false,news:[]};
  if(g.dep==='fut'){ const r=((j&&j.rosters)||[]).map(x=>({h:x.homeAway==='home',l:(x.roster||[]).filter(p=>p.starter===true).map(p=>String((p.athlete&&(p.athlete.shortName||p.athlete.displayName))||''))})).filter(x=>x.l.length===11);
   if(r.length===2){ o.once=true; r.forEach(x=>o.news.push({t:'Arrancan con '+(x.h?g.h.c:g.a.c)+': '+x.l.join(', ')+'.',s:x.h?'l':'v',e:true})); } }
- else ((j&&j.injuries)||[]).forEach(x=>{ const id=String((x.team&&x.team.id)||''), n=(x.injuries||[]).filter(i=>/^(out|injured reserve|doubtful)/i.test(String(i.status||''))).map(i=>String((i.athlete&&i.athlete.displayName)||'')).filter(Boolean); if(n.length) o.news.push({t:'No juegan con '+(id===g.h.id?g.h.c:g.a.c)+': '+n.slice(0,12).join(', ')+(n.length>12?' y '+(n.length-12)+' más':'')+'.',s:'',e:false}); });
+ else ((j&&j.injuries)||[]).forEach(x=>{ const id=String((x.team&&x.team.id)||''), n=(x.injuries||[]).filter(i=>/^(out|injured reserve|doubtful)/i.test(String(i.status||''))&&!vuelve(i,g.ts)).map(i=>String((i.athlete&&i.athlete.displayName)||'')).filter(Boolean); if(n.length) o.news.push({t:'No juegan con '+(id===g.h.id?g.h.c:g.a.c)+': '+n.slice(0,12).join(', ')+(n.length>12?' y '+(n.length-12)+' más':'')+'.',s:'',e:false}); });
  return o;
 }
 /* ---- noticias y titulares que faltan ---- */
@@ -149,10 +158,15 @@ function razones(x){
 }
 /* los que no juegan y pesan: en NBA, 20 o más de producción (valores-nba.json); en NFL el mariscal; en NHL el portero */
 const limpia=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f.'’]/g,'').toLowerCase().trim();
-function ausentes(j,id,dep,val){
- const x=((j&&j.injuries)||[]).find(x=>String((x.team&&x.team.id)||'')===id), l=((x&&x.injuries)||[]).filter(i=>/^(out|injured reserve|ir\b)/i.test(String(i.status||''))).map(i=>({n:String((i.athlete&&i.athlete.displayName)||''),p:String((i.athlete&&i.athlete.position&&i.athlete.position.abbreviation)||'')}));
+function principal(j,id,dep){
+ if(dep==='nfl'){ const t=((j&&j.leaders)||[]).find(x=>String((x.team&&x.team.id)||'')===id), l=t&&(t.leaders||[]).find(x=>x.name==='passingYards'), a=l&&l.leaders&&l.leaders[0]; return a&&a.athlete?limpia(a.athlete.displayName):''; }
+ const g=(j&&j.goalies)||{}, t=[g.homeTeam,g.awayTeam].find(x=>x&&String(x.teamId)===id), n=a=>{ const s=(a.statistics||[]).find(z=>z.name==='games'); return s?parseFloat(s.displayValue)||0:0; }, l=((t&&t.athletes)||[]).slice().sort((a,b)=>n(b)-n(a)); return l.length&&n(l[0])?limpia(l[0].displayName):'';
+}
+function ausentes(j,id,dep,val,ts){
+ const x=((j&&j.injuries)||[]).find(x=>String((x.team&&x.team.id)||'')===id), l=((x&&x.injuries)||[]).filter(i=>/^(out|injured reserve|ir\b)/i.test(String(i.status||''))&&!vuelve(i,ts)).map(i=>({n:String((i.athlete&&i.athlete.displayName)||''),p:String((i.athlete&&i.athlete.position&&i.athlete.position.abbreviation)||'')}));
  if(dep==='nba'){ const V=(val&&val.eq&&val.eq[id])||[]; return l.map(i=>{ const v=V.find(z=>limpia(z[1])===limpia(i.n)); return {n:i.n,v:v?v[2]:0}; }).filter(i=>i.v>=20).sort((a,b)=>b.v-a.v); }
- return l.filter(i=>(dep==='nfl'&&i.p==='QB')||(dep==='nhl'&&i.p==='G')).map(i=>({n:i.n,v:0}));
+ /* con la lista completa salen también los suplentes: solo cuenta el mariscal que más yardas lleva y el portero que más ha jugado; sin ese dato, como antes */
+ const f=principal(j,id,dep); return l.filter(i=>((dep==='nfl'&&i.p==='QB')||(dep==='nhl'&&i.p==='G'))&&(!f||limpia(i.n)===f)).map(i=>({n:i.n,v:0}));
 }
 const LADO={L:'l',LX:'l',Ldnb:'l',V:'v',XV:'v',Vdnb:'v',o15:'+1.5',o25:'+2.5',o35:'+3.5',bt:'+2.5',h05:'+2.5',h15:'+2.5',Lg1:'+2.5',Lg2:'+2.5',Vg1:'+2.5',Vg2:'+2.5',u25:'-2.5',u35:'-3.5',nbt:'-2.5'}, contra=a=>a==='l'?'v':a==='v'?'l':(a[0]==='+'?'-':'+')+a.slice(1);
 /* «Menos de 2.5» nunca se recomienda: con 2 razones a favor decía 62% y acertó 52% en 389 partidos (6 de 8 temporadas por debajo). Los equipos que vienen con pocos goles vuelven a lo normal */
@@ -314,7 +328,7 @@ const MARCA={a:'✅',c:'⚠️'};
 /* el bloque para la tarjeta; f = cómo escapar (la tarjeta escapa con esc) */
 function numerosHtml(nu){ if(!nu||!nu.l.length) return ''; return '<p><b>Los números</b> (últimos 5; ✅ apoya, ⚠️ va en contra, 📊 dato; medido: no cambian el acierto, el % ya los trae):</p><ul class="nu">'+nu.l.map(x=>'<li>'+(MARCA[x.m]||'📊')+' '+esc(x.t.charAt(0).toUpperCase()+x.t.slice(1))+'.</li>').join('')+'</ul>'; }
 const enContraNu=nu=>!!(nu&&nu.l.some(x=>x.m==='c'));
-function razonesDe(g,r,linea,f,val){ const un=(e,k)=>({c:e.c,e:estado(r,e.id),falta:f?f[k].l:null,sin:f?[]:ausentes(r,e.id,g.dep,val)}); return razones({dep:g.dep,linea:linea,ts:g.ts,h:un(g.h,0),a:un(g.a,1)}); }
+function razonesDe(g,r,linea,f,val){ const un=(e,k)=>({c:e.c,e:estado(r,e.id),falta:f?f[k].l:null,sin:f?[]:ausentes(r,e.id,g.dep,val,g.ts)}); return razones({dep:g.dep,linea:linea,ts:g.ts,h:un(g.h,0),a:un(g.a,1)}); }
 /* el juego de ESPN que corresponde al que abriste en OVA: por id, o por los dos nombres y la hora más cercana */
 function buscarJuego(l,x){
  if(x.id){ const g=l.find(g=>g.id===String(x.id)); if(g) return g; }
@@ -331,7 +345,7 @@ const SIN_CUOTAS='<div class="rz nv"><h3>Todavía no hay cuotas</h3><p>Sin preci
 /* lo mismo que jugadaDe, pero en datos y no en HTML: null (ya empezó o no está), {sin:1} sin cuotas, o {g, js, i}. Un solo cerebro para la tarjeta y la pantalla nueva */
 async function leerJugada(x){
  if(!(x.ts>Date.now()-3e5)) return null; const l={dep:x.dep,slug:x.slug||'',n:'',k:x.dep+'/'+(x.slug||'')}, g=buscarJuego(T.leerJuegos(await pedir(url.dia(l,T.diaJuego(x.ts))),l),x); if(!g||g.st!=='pre'||g.anulado) return null;
- const [li,r,k]=await Promise.all([callado(pedir(url.linea(g))),callado(pedir(url.resumen(g))),callado(kalshi(g))]), q=cuotas(li); if(!r||!li) throw new Error('ESPN'); if(!q||(g.dep==='fut'&&q.d==null)) return {sin:1};
+ const [li,r,k]=await Promise.all([callado(pedir(url.linea(g))),callado(pedir(url.resumen(g)).then(r=>conBajas(g,r))),callado(kalshi(g))]), q=cuotas(li); if(!r||!li) throw new Error('ESPN'); if(!q||(g.dep==='fut'&&q.d==null)) return {sin:1};
  const z=await razonar(g,r,q,k); return z?{g,js:z.js,i:z.i}:null;
 }
 /* PANTALLA NUEVA DEL PARTIDO (partido.js, 20-dic-2026): la jugada en datos. Mismas cuentas que la tarjeta (decide, tresDe, avisoDe, enKalshi, numerosDe): no cambia la regla.
@@ -380,7 +394,7 @@ function bajasNba(r,g,val,ros){
  const o=[], eq=(val&&val.eq)||{}, ya=n=>Object.keys(eq).find(t=>eq[t].some(z=>limpia(z[1])===limpia(n)));
  [g.h,g.a].forEach(e=>{
   const x=((r&&r.injuries)||[]).find(x=>String((x.team&&x.team.id)||'')===e.id), V=eq[e.id]||[], fu=[], ll=[];
-  ((x&&x.injuries)||[]).filter(i=>/^(out|injured reserve|doubtful)/i.test(String(i.status||''))).forEach(i=>{ const n=String((i.athlete&&i.athlete.displayName)||''); if(!n) return; const v=V.find(z=>limpia(z[1])===limpia(n)), t=v?null:ya(n); if(t&&t!==e.id) ll.push(n); else fu.push(n+(v&&v[2]>=10?' ('+v[2].toFixed(1)+' de producción)':'')); });
+  ((x&&x.injuries)||[]).filter(i=>/^(out|injured reserve|doubtful)/i.test(String(i.status||''))&&!vuelve(i,g.ts)).forEach(i=>{ const n=String((i.athlete&&i.athlete.displayName)||''); if(!n) return; const v=V.find(z=>limpia(z[1])===limpia(n)), t=v?null:ya(n); if(t&&t!==e.id) ll.push(n); else fu.push(n+(v&&v[2]>=10?' ('+v[2].toFixed(1)+' de producción)':'')); });
   if(fu.length) o.push('No juegan con '+e.c+': '+fu.slice(0,10).join(', ')+'.');
   if(ll.length) o.push('Llegaron a '+e.c+' en un cambio y todavía no juegan: '+ll.join(', ')+'. No es una baja: no habían jugado con ellos.');
   const pl=ros&&ros[e.id]; if(pl&&pl.length>=8){ const se=V.filter(z=>z[2]>=10&&pl.indexOf(String(z[0]))<0).map(z=>z[1]); if(se.length) o.push('Ya no está con '+e.c+': '+se.join(', ')+'. Se fue en un cambio o lo dejaron ir.'); }
@@ -390,7 +404,7 @@ function bajasNba(r,g,val,ros){
 url.plantilla=(g,id)=>SITIO+RUTA[g.dep][0]+'/teams/'+id+'/roster?_='+Date.now();
 const idsPlantilla=j=>((j&&j.athletes)||[]).flatMap(a=>a&&a.items?a.items:[a]).map(a=>String((a&&a.id)||'')).filter(Boolean);
 async function juegoCompleto(g){
- const [li,r,k]=await Promise.all([callado(pedir(url.linea(g))),callado(pedir(url.resumen(g))),callado(kalshi(g))]); if(!li&&!r) throw new Error('ESPN');
+ const [li,r,k]=await Promise.all([callado(pedir(url.linea(g))),callado(pedir(url.resumen(g)).then(r=>conBajas(g,r))),callado(kalshi(g))]); if(!li&&!r) throw new Error('ESPN');
  const q=cuotas(li), once=plantel(r,g).once, [falta,val]=await Promise.all([leerFaltan(g,r,once),leerValores(g)]), js=q&&!(g.dep==='fut'&&q.d==null)?candDe(g,q,k):null, i={rz:r?razonesDe(g,r,q&&q.linea||null,falta,val):[],dep:g.dep,ts:g.ts,once,eq:r?eqDe(g,r,falta):null};
  let fuera=r?plantel(r,g).news.map(x=>x.t):[]; if(r&&g.dep==='nba'){ const p=await Promise.all([g.h,g.a].map(e=>callado(pedir(url.plantilla(g,e.id))))), ros={}; [g.h,g.a].forEach((e,n)=>{ ros[e.id]=idsPlantilla(p[n]); }); fuera=bajasNba(r,g,val,ros); }
  return {g,q,k,js,i,d:js?decide(js,i.rz):null,falta,est:r?[estado(r,g.h.id),estado(r,g.a.id)]:null,fuera};
@@ -425,7 +439,7 @@ async function mejorDeTodas(horas,aviso){
  if(!leidas) throw new Error('ESPN');   /* sin internet no se dice «no hay jugada» */
  const gs=Object.values(m); let n=0, con=0; const ser=[...new Set(gs.map(serie).filter(Boolean))]; await enFila(ser,4,s=>callado(kalshi(gs.find(g=>serie(g)===s))));
  const ventaja=[], hem=[], eqs=[], mas={}, ve={}, jg={}, pasan=(await enFila(gs,5,async g=>{ const [li,k]=await Promise.all([callado(pedir(url.linea(g))),callado(kalshi(g))]); di('Leyendo precios: '+(++n)+' de '+gs.length); if(li) lineas++; const q=cuotas(li); ve[g.key]='sin'; if(!q||(g.dep==='fut'&&q.d==null)) return null; const js=candDe(g,q,k); if(!js) return null; ve[g.key]='no'; con++; jg[g.key]=resumenJuego(g,js); if(g.dep!=='mlb'){ const m=masSale(js); if(m) mas[g.key]={g,j:m}; } js.forEach(j=>{ const v=valorDe(j); if(j.kal&&juega(j.p)&&v>=1.05&&v<=1.15) ventaja.push({g,j,v}); if(esHembra(g,j)) hem.push({g,j}); }); return js.some(entra)?{g,q,k}:null; })).filter(Boolean);
- let a=0; const l=(await enFila(pasan,3,async({g,q,k})=>{ const r=await pedir(url.resumen(g)), z=await razonar(g,r,q,k); di('Buscando razones: '+(++a)+' de '+pasan.length); const d=z&&decide(z.js,z.i.rz); if(d&&d.va) ve[g.key]='si'; if(d&&(d.va||d.casi)) delete mas[g.key]; const eq=d&&equilibrada(d); if(eq) eqs.push({g,j:eq,once:z.i.once}); return d&&d.va?{g,j:d.va,once:z.i.once,eq:z.i.eq}:null; })).filter(Boolean);
+ let a=0; const l=(await enFila(pasan,3,async({g,q,k})=>{ const r=await conBajas(g,await pedir(url.resumen(g))), z=await razonar(g,r,q,k); di('Buscando razones: '+(++a)+' de '+pasan.length); const d=z&&decide(z.js,z.i.rz); if(d&&d.va) ve[g.key]='si'; if(d&&(d.va||d.casi)) delete mas[g.key]; const eq=d&&equilibrada(d); if(eq) eqs.push({g,j:eq,once:z.i.once}); return d&&d.va?{g,j:d.va,once:z.i.once,eq:z.i.eq}:null; })).filter(Boolean);
  if(gs.length&&!lineas) throw new Error('ESPN'); return {juegos:gs.length,con,pasan:pasan.length,hora:Date.now(),r:escoger(l),ve,jg,hembra:hembraDe(hem),hembras:hem.length,hems:hem,eqs,mas:Object.values(mas),ventaja:ventaja.sort((x,y)=>y.v-x.v)};
 }
 const cuando=ts=>{ const d=new Date(ts), h=new Date(), k=d.toLocaleTimeString('es-US',{hour:'numeric',minute:'2-digit'}); return (d.toDateString()===h.toDateString()?'hoy ':d.toDateString()===new Date(h.getTime()+864e5).toDateString()?'mañana ':d.toLocaleDateString('es-US',{weekday:'long'})+' ')+k; };
@@ -437,7 +451,7 @@ function tarjetaMejor(x,horas){
  const m=r.mejor, j=m.j, espera=clave(j)?mas1(clave(j).t)+': confirma quién arranca.':m.g.dep==='fut'&&!m.once?'Falta la alineación: confírmala 1 hora antes.':(m.g.dep==='nba'||m.g.dep==='nhl')&&m.g.ts-Date.now()>54e5?'Puede salir una baja: confírmala 1 hora antes.':'', otra=(t,z)=>z.g.key===m.g.key&&z.j.n===j.n?'':`<p><b>${t}:</b> ${z.j.n}, ${quienes(z.g)}. Sale ${Math.round(100*z.j.p)}% y cuesta ${Math.round(z.j.c)}¢.</p>`;
  return `<div class="rz ${espera?'es':'si'}" data-mejor="${esc(m.g.key)}"><h3>La mejor: ${j.n}</h3><p>${quienes(m.g)}, ${cuando(m.g.ts)}</p>${espera?`<p>${espera}</p>`:''}<p>Sale <b>${Math.round(100*j.p)}%</b> y ${j.kal?'Kalshi la vende':'la casa la da'} a <b>${Math.round(j.c)}¢</b>. No pagues más de ${j.tope}¢. Valor ${vt(m)}${m.v<1?', precio normal sin ventaja':''}.</p>${kalshiTxt(m.g,j)}<p><b>Por qué:</b></p><ul>${j.f.slice(0,4).map(z=>'<li>'+esc(z.t.charAt(0).toUpperCase()+z.t.slice(1))+'.</li>').join('')}</ul>${j.k.length?`<p><b>En contra:</b></p><ul>${j.k.slice(0,3).map(z=>'<li>'+esc(z.t.charAt(0).toUpperCase()+z.t.slice(1))+'.</li>').join('')}</ul>`:''}<p><b>Se pierde si</b> ${j.pierde}.</p>${r.facil===r.precio?otra('La más fácil de acertar y la mejor pagada',r.facil):otra('La más fácil de acertar',r.facil)+otra('La mejor pagada',r.precio)}${ve}${r.todas.length>1?`<details><summary>Las ${r.todas.length} que se sostienen</summary><ul>${r.todas.slice(0,15).map(z=>`<li><b>${z.j.n}</b>, ${quienes(z.g)}, ${cuando(z.g.ts)}: ${Math.round(100*z.j.p)}% a ${Math.round(z.j.c)}¢.</li>`).join('')}</ul></details>`:''}${pie}</div>`;
 }
-const API={tresPicks,tresDe,leerJugada,datosJugada,jugadaDatos,resumenJuego,valorDel,enKalshi,tirosDe,eqDe,numerosDe,numerosHtml,enContraNu,dec,show,maxCent,juega,mat,add,goals,PL,TODAS,partido,prob,LIGAS,COPAS,DIAS,DEPN,url,cuotas,serie,pagosKalshi,medioKalshi,plantel,dosLados,noticias,ultimos,gente,faltan,faltaTxt,estado,razones,ausentes,decide,tope,LADO,candDos,candFut,tarjeta,buscarJuego,jugadaDe,cuotaDe,candLineas,lamUS,equilibrada,masSale,esHembra,hembraDe,valorDe,escoger,entra,mejorDeTodas,tarjetaMejor,avisoDe,clave,bajasNba,idsPlantilla,juegoCompleto,noticiasDe,kalshi,pedir,callado,enFila,esc};
+const API={conBajas,vuelve,tresPicks,tresDe,leerJugada,datosJugada,jugadaDatos,resumenJuego,valorDel,enKalshi,tirosDe,eqDe,numerosDe,numerosHtml,enContraNu,dec,show,maxCent,juega,mat,add,goals,PL,TODAS,partido,prob,LIGAS,COPAS,DIAS,DEPN,url,cuotas,serie,pagosKalshi,medioKalshi,plantel,dosLados,noticias,ultimos,gente,faltan,faltaTxt,estado,razones,ausentes,decide,tope,LADO,candDos,candFut,tarjeta,buscarJuego,jugadaDe,cuotaDe,candLineas,lamUS,equilibrada,masSale,esHembra,hembraDe,valorDe,escoger,entra,mejorDeTodas,tarjetaMejor,avisoDe,clave,bajasNba,idsPlantilla,juegoCompleto,noticiasDe,kalshi,pedir,callado,enFila,esc};
 root.OVACalculadora=API; if(nodo) module.exports=API;
 if(!root.document||!root.document.getElementById('slip')) return;
 

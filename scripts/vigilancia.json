@@ -2,6 +2,12 @@
  "_": "Lo que quedó «en vigilancia» en docs/ y cuándo toca volver a medirlo. Lo lee scripts/inspector.js y avisa una vez. desde = fecha; duelos = [deporte, competidor, cuántos]; vivo = partidos de fútbol grabados en la rama vivo. Quita la línea cuando se mida.",
  "lista": [
   {
+   "id": "los-3-filtros",
+   "desde": "2027-01-24T14:00:00Z",
+   "que": "mirar el récord de los agentes (uno.json → fil y agente): si las que para el agente 2 fallan más que las de «tres de acuerdo». Con menos de 200 no se decide nada",
+   "doc": "LECTOR-2026-12.md"
+  },
+  {
    "id": "reloj-nfl",
    "desde": "2027-01-12T14:00:00Z",
    "que": "medir el «reloj del cuerpo» en la NFL solo con los juegos de esta temporada",

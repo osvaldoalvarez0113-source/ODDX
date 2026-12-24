@@ -320,9 +320,34 @@
     var f = a.u[0] >= a.u[2] ? 0 : 2, g = fin[0] > fin[1] ? 0 : fin[0] < fin[1] ? 2 : 1; return { si: r === 'ganado', t: (a.j.ova ? 'OVA escogía ' : 'La que más salía era ') + a.j.n + ' (' + a.j.p + '%): ' + (r === 'ganado' ? 'salió.' : 'no salió.') + ' ' + (g === f ? 'Ganó el favorito.' : g === 1 ? 'Empataron' + (a.u[1] ? ', que daba ' + a.u[1] + '%.' : '.') : 'Ganó el que tenía ' + a.u[g] + '%.') };
   }
   /* lo que dejó escrito el agente (rama lecturas, lecturas.json; sirve para fútbol, NBA, NHL y NFL): {hecho, partidos: {id de ESPN: {t: cuándo, x: lo que cambia el partido, n: [{t, f: fuente, u: enlace}]}}} */
+  /* ---------- LOS 3 FILTROS (24-dic-2026, idea de Osvaldo): OVA, el agente 1 (propone, lecturas.json → p) y el agente 2 (la ataca, ataques.json) ----------
+     Los agentes no cambian la jugada ni ningún %: el pick se queda y se dice si están de acuerdo. Misma función para la pantalla (partido.js) y para el récord (scripts/uno_registro.js) */
+  function ladoJ(id) {   /* a qué lado apunta una jugada: dos de clase distinta y mismo lado se apoyan en lo mismo */
+    id = String(id || ''); var m = /^([GU])([LV])$/.exec(id); if (m) return (m[1] === 'G' ? '+' : '-') + m[2]; m = /^([LV])g[12]$/.exec(id); if (m) return '+' + m[1];
+    return /^(L|LX|Ldnb|ML|PL)$/.test(id) ? 'L' : /^(V|XV|Vdnb|MV|PV)$/.test(id) ? 'V' : id === 'E' ? 'E' : /^(M|o\d+|bt)$/.test(id) ? '+' : /^(N|u\d+|nbt)$/.test(id) ? '-' : /^h\d+$/.test(id) ? '+h' : '';
+  }
+  function mismaJ(a, b) { return a.id === b.id && (a.l == null ? null : +a.l) === (b.l == null ? null : +b.l); }
+  /* d = datosJugada (hace falta la que escogió OVA), a1 = lecturas.json → partidos[id], a2 = ataques.json → partidos[id]. Con ninguno de los dos no hay filtros (null)
+     → {r: 'si' | 'casi' | 'div' | 'es' | 'falta', c: la razón corta, a1: {k, q, t}, a2: {k, q, t, d, n, para}, ova: 'si' | 'es'} ; k = 'si' | 'no' | 'nada'; para = un dato falso o sin confirmar */
+  function filtros(d, a1, a2) {
+    var j = d && d.j, p = a1 && a1.p, x = null, y = null, r, c; if (!j || !p && !a2) return null; var ls = ladoJ(j.id);
+    if (!p) x = { k: 'nada', q: 'Todavía no la ha visto', t: '' };
+    else if (p.id === 'ninguna') x = { k: 'no', q: 'No entra con ninguna', t: p.t };
+    else if (mismaJ(p, j)) x = { k: 'si', q: 'Entra con la misma', t: p.t };
+    else if (ladoJ(p.id) === ls) x = { k: 'si', q: 'Va por el mismo lado', t: p.t };
+    else x = { k: 'no', q: 'Prefiere otra', t: p.t, otra: { id: p.id, l: p.l } };
+    if (!a2) y = { k: 'nada', q: 'Todavía no la ha mirado', t: '' };
+    else if (ladoJ(a2.j.id) !== ls) y = { k: 'nada', q: 'Miró otra jugada', t: 'OVA cambió de jugada después. La vuelve a mirar en su próxima vuelta.' };
+    else y = { k: a2.v === 'pasa' ? 'si' : 'no', para: a2.v === 'dato', q: a2.v === 'pasa' ? 'No pudo tumbarla' : a2.v === 'dato' ? 'La para' : 'No le gusta', t: a2.m, d: a2.d || [], n: a2.n || [] };
+    r = y.para ? 'es' : x.k === 'no' || y.k === 'no' ? 'div' : x.k === 'nada' || y.k === 'nada' ? 'falta' : d.est === 'casi' ? 'casi' : 'si';
+    c = y.k === 'no' ? a2.c : x.k === 'no' ? 'El agente 1 ' + (p.id === 'ninguna' ? 'no entra con ninguna.' : 'prefiere otra.') : y.k === 'nada' ? 'Falta el agente que la ataca.' : x.k === 'nada' ? 'Falta el agente que propone.' : a2.c;
+    return { r: r, c: c, a1: x, a2: y, ova: d.est === 'casi' ? 'es' : 'si', t1: a1 && a1.t, t2: a2 && a2.t };
+  }
+  var ATQ = null, RAMA = 'https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/lecturas/';
+  function ataque(id) { if (!root.fetch) return Promise.resolve(null); if (!ATQ || Date.now() - ATQ.t > 6e5) { ATQ = { t: Date.now(), p: pide(RAMA + 'ataques.json?v=' + Math.floor(Date.now() / 6e5)) }; } return ATQ.p.then(function (j) { var z = j && j.partidos && j.partidos[String(id)]; return z && z.t && z.j && Date.now() - z.t < DIA ? z : null; }); }
   var LEC = null;
   function agente(id) { if (!root.fetch) return Promise.resolve(null); if (!LEC || Date.now() - LEC.t > 6e5) { LEC = { t: Date.now(), p: pide('https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/lecturas/lecturas.json?v=' + Math.floor(Date.now() / 6e5)) }; } return LEC.p.then(function (j) { var z = j && j.partidos && j.partidos[String(id)]; return z && z.t && Date.now() - z.t < 3 * DIA ? z : null; }); }
 
-  var API = { conAgente: conAgente, masSale: masSale, abre: abre, pero: pero, memoria: memoria, cambios: cambios, repaso: repaso, equipo: equipo, resumen: resumen, suspendidos: suspendidos, hechos: hechos, dicho: dicho, titular: titular, jugada: jugada, pasoEn: pasoEn, paraJugada: paraJugada, guion: guion, enEscena: enEscena, juntas: juntas, texto: texto, preguntas: preguntas, leer: leer, lista: lista, extra: extra, agente: agente, apellido: apellido, esc: esc, mas1: mas1, y2: y2, TOPE: TOPE };
+  var API = { filtros: filtros, ladoJ: ladoJ, ataque: ataque, conAgente: conAgente, masSale: masSale, abre: abre, pero: pero, memoria: memoria, cambios: cambios, repaso: repaso, equipo: equipo, resumen: resumen, suspendidos: suspendidos, hechos: hechos, dicho: dicho, titular: titular, jugada: jugada, pasoEn: pasoEn, paraJugada: paraJugada, guion: guion, enEscena: enEscena, juntas: juntas, texto: texto, preguntas: preguntas, leer: leer, lista: lista, extra: extra, agente: agente, apellido: apellido, esc: esc, mas1: mas1, y2: y2, TOPE: TOPE };
   root.OVALector = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

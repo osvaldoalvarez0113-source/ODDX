@@ -269,6 +269,7 @@
     '.ltX{border:1px solid var(--line2);border-radius:16px;background:var(--bg1);padding:12px 14px;margin:0 0 6px}.ltX .ltS{margin:0}.ltX.fijo{position:sticky;top:calc(var(--barra,64px) + 4px);z-index:4;border-color:#5A4A1F;box-shadow:0 10px 24px rgba(0,0,0,.6)}.ltX .pvLink{margin-top:4px}' +
     '.ltCb{font-size:14.5px;line-height:1.45;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line2);color:#F0CE6B}.ltFn{border-top:1px solid var(--line2);margin-top:14px;padding-top:12px}.ltAg p+p{margin-top:11px}.ltAg p:not(.m){font-size:16px;color:var(--txt)}.ltN2{margin-top:18px;border-bottom:1px solid var(--line2)}.ltN2>.ltT:first-of-type{margin-top:4px}.ltN2>.ltT:last-child{padding-bottom:16px}' +
     '.pvW .ltV{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:14px 0 0!important;padding:0 16px!important;border:1px solid var(--line2)!important;border-radius:22px!important;background:none!important;box-shadow:none!important;color:#F0CE6B!important;font-family:inherit;font-size:14.5px!important;font-weight:400!important;width:auto!important}' +
+    '.fi>summary .fiR{font-size:17px;line-height:1.3}.fi>summary .fiR small{display:block;font-size:14.5px;line-height:1.42;color:#D9CFB8;margin-top:4px}.fi3{display:flex;gap:5px;flex:none;margin:0 10px 0 auto;padding-left:12px}.fiD{margin-top:14px;border-top:1px solid var(--line2);padding-top:12px}.fiQ{color:var(--mut)}.ltR small.fiT{font-size:14px;line-height:1.42;color:#D9CFB8;margin-top:3px}' +
     '.ltU{display:flex;gap:16px;align-items:flex-start}.ltU>b{font-weight:300;font-size:38px;line-height:1;color:#F0CE6B}.ltU p{margin:0;font-size:15px;line-height:1.42}.ltU p.m{font-size:14px;margin-top:5px}@media (prefers-reduced-motion:reduce){.ltB i{transition:none}}';
   /* icono de una razón, por lo que dice (solo adorno) */
   function icono(t) {
@@ -442,9 +443,10 @@
     if (lt) {
       if (dd && c._ex && !c._memv) { c._memv = 1; try { c._mem = root.OVALector.memoria(c, lt); } catch (e) { } }
       var tod = dec.querySelector('[data-lt-todo]'), lg = dec.querySelector('.ovaLiga'), rs = dec.querySelector('[data-pv-resto]'), abt = [].map.call(dec.querySelectorAll('[data-pv-caja][aria-expanded="true"]'), function (x) { return x.getAttribute('data-pv-caja'); })[0], gu = dec.querySelector('.pvBtn[disabled]');
+      var fi = dd && lt.jg && lt.jg.ova && root.OVALector.filtros ? root.OVALector.filtros(dd, c._ag, c._aq) : null; lt.fi = fi;
       dec.querySelector('[data-pv-jug]').innerHTML = lecturaHtml(c, dd, lt);
-      dec.querySelector('[data-pv-op]').innerHTML = dd ? '<section class="pvSec">' + jugadaLt(c, dd, lt) + '</section>' + razonesLt(lt) + tresHtml(c, dd) : '<section class="pvSec">' + jugadaHtml(c, d) + '</section>';
-      rs.innerHTML = completaLt(c, lt, !!(tod && tod.open), !!(dec.querySelector('[data-lt-prop]') || {}).open) + '<div data-pv-liga></div>' + (dd ? barraHtml(c, dd, lt.jg) : '');
+      dec.querySelector('[data-pv-op]').innerHTML = dd ? '<section class="pvSec">' + jugadaLt(c, dd, lt) + '</section>' + (fi ? filtrosHtml(c, dd, lt, fi, !!(dec.querySelector('[data-lt-fi]') || {}).open) : razonesLt(lt)) + tresHtml(c, dd) : '<section class="pvSec">' + jugadaHtml(c, d) + '</section>';
+      lt._g = dd && dd.g || null; rs.innerHTML = completaLt(c, lt, !!(tod && tod.open), !!(dec.querySelector('[data-lt-prop]') || {}).open) + '<div data-pv-liga></div>' + (dd ? barraHtml(c, dd, lt.jg) : '');
       if (lg) rs.querySelector('[data-pv-liga]').appendChild(lg); if (abt) { var bx = dec.querySelector('[data-pv-caja="' + abt + '"]'), ms = dec.querySelector('[data-pv-mas="' + abt + '"]'); if (bx && ms) { bx.setAttribute('aria-expanded', 'true'); ms.hidden = false; } }
       if (gu) { var bg = dec.querySelector('.pvBtn[data-pv-guardar="' + gu.getAttribute('data-pv-guardar') + '"]'); if (bg) { bg.disabled = true; bg.textContent = '✓ Guardado'; } }
       pane._pvD = dd; pane._pvListo = true; return;
@@ -468,7 +470,7 @@
       pintarDecidir(pane, c, d == null ? 'nada' : d);
       pintarJugadas(pane.parentNode, c, d);
       var X = root.OVALector; c._id = (c.p && c.p.id) || (d && d.g && d.g.id) || ''; if (X && c._id) { var otra = function () { if (!root.document.contains(pane)) return; pintarDecidir(pane, c, pane._pvRaw); pintarJugadas(pane.parentNode, c, pane._pvD); };
-        var XE = c.empate ? X : root.OVALectorUS; if (XE) XE.extra(c).then(function (e) { if (e) { c._ex = e; otra(); } }); X.agente(c._id).then(function (a) { if (a) { c._ag = a; otra(); } }); }
+        var XE = c.empate ? X : root.OVALectorUS; if (XE) XE.extra(c).then(function (e) { if (e) { c._ex = e; otra(); } }); X.agente(c._id).then(function (a) { if (a) { c._ag = a; otra(); } }); X.ataque(c._id).then(function (a) { if (a) { c._aq = a; otra(); } }); }
     }, function () { if (root.document.contains(pane)) pintarDecidir(pane, c, 'error'); });
   }
 
@@ -479,7 +481,7 @@
   }
   var ESTL = { si: ['si', 'OVA escoge una'], es: ['es', 'Espera'], casi: ['es', 'Espera el precio'], no: ['no', 'OVA no escoge ninguna'] };   /* verde va, ámbar espera, gris no la escoge (Osvaldo, 24-dic-2026: los tres ámbar confundían) */
   function lecturaHtml(c, d, lt) {
-    var e = ESTL[d ? d.est : ''] || ['no', 'Sin precio todavía'], m = '';
+    var e = ESTL[d ? d.est : ''] || ['no', 'Sin precio todavía'], m = ''; if (lt.fi && d.est === 'si' && (lt.fi.r === 'es' || lt.fi.r === 'div')) e = lt.fi.r === 'es' ? ['es', 'Espera: un agente la para'] : ['es', 'Dividido'];   /* el pick se queda, pero deja de salir en verde */
     if (c.f && c.mod) { var a = pc(c.f[c.fi]), b = pc(c.mod[c.fi]), mismo = (c.mod[0] >= c.mod[2]) === (c.fi === 0);
       m = !mismo ? 'Tu modelo ve distinto: le da más al otro.' : Math.abs(a - b) <= 4 ? 'Tu modelo ve casi lo mismo que el precio: ' + b + '% y ' + a + '%.' : 'Tu modelo le da ' + b + '% y el precio ' + a + '%.'; }
     var emp = lt.T.pf < 0.5 && lt.T.con && lt.T.con.a === 'x' ? 'Ojo con el empate si te gusta ' + lt.x[lt.T.fav].c + '. ' : '';
@@ -492,23 +494,39 @@
     var j = g.j, C = root.OVACalculadora, k = j.kal && C && C.enKalshi && d.g ? C.enKalshi(d.g, j) : null, q = claro(j, c), full = d.js.filter(function (x) { return misma(x, j); })[0] || j, no = '';
     if (!g.ova) { var z = d.d ? (d.d.otras || []).filter(function (x) { return misma(x, j); })[0] : null, f = z && z.f ? z.f.length : 0, en = z && z.k ? z.k.length : 0;
       no = !z ? '' : j.c - 100 * j.p > 3.05 ? 'cuesta más de lo que vale' : f < 2 ? 'pide 2 razones a favor y ' + (f ? 'solo encontró ' + f : 'no encontró ninguna') : en >= f ? 'tiene tantas razones en contra como a favor' : 'no pasa su regla'; }
-    return '<div class="pvJug">' + aro(j.p, d.est === 'si' ? 'si' : '') + '<div class="t"><div class="k">' + (g.ova ? '★ LA JUGADA DE OVA' : 'LA QUE MÁS SALE') + '</div><div class="ltJ">' + (k ? '<span class="ltK">' + k.s + '</span> a «' + esc(k.m) + '»' : q.t) + '</div>' +
+    return '<div class="pvJug">' + aro(j.p, d.est === 'si' && !(lt.fi && /^(es|div)$/.test(lt.fi.r)) ? 'si' : '') + '<div class="t"><div class="k">' + (g.ova ? '★ LA JUGADA DE OVA' : 'LA QUE MÁS SALE') + '</div><div class="ltJ">' + (k ? '<span class="ltK">' + k.s + '</span> a «' + esc(k.m) + '»' : q.t) + '</div>' +
       '<div class="s">' + (k ? 'En Kalshi cuesta ' : 'En la casa cuesta ') + Math.round(j.c) + '¢: ' + gana10(j) + '</div></div></div>' +
       '<div class="ltP"><p><b>Se pierde si</b> ' + full.pierde + ': ' + (100 - pc(j.p)) + ' de cada 100.</p>' + (no ? '<p class="m">OVA no la escoge porque ' + no + '.</p>' : '') + '</div>' + (d.aviso ? '<div class="pvAviso">' + esc(d.aviso) + '</div>' : '');
   }
   var IC = { ok: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3DD68C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.6L16 9.6"/></svg>',
     no: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF8A7F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.4M12 16.3v.1"/></svg>' };
+  /* los 3 filtros (lector.js → filtros): cerrado, el resultado, una razón y los tres circulitos (OVA, agente 1, agente 2); al tocarlo, qué dijo cada uno. Va en el sitio de «A favor / En contra» */
+  var FILT = { si: ['#3DD68C', 'Los tres de acuerdo'], casi: ['#FFB224', 'De acuerdo, falta el precio'], div: ['#FFB224', 'Dividido'], es: ['#FFB224', 'Espera'], falta: ['var(--mut)', 'Falta una opinión'] };
+  function filtrosHtml(c, d, lt, f, abierta) {
+    var col = { si: '#3DD68C', es: '#FFB224', no: '#FF8A7F', nada: '#6B6250' }, pt = { si: '<path d="M8 12.4l2.7 2.6L16 9.6"/>', es: '<path d="M12 7.5V12l3 2"/>', no: '<path d="M9 9l6 6M15 9l-6 6"/>', nada: '<path d="M9 12h6"/>' }, NQ = { si: 'de acuerdo', es: 'espera', no: 'en contra', nada: 'sin opinión' };
+    var sv = function (k, t, q) { return '<svg width="' + t + '" height="' + t + '" viewBox="0 0 24 24" fill="none" stroke="' + col[k] + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ' + (q ? 'role="img" aria-label="' + q + ': ' + NQ[k] + '"' : 'aria-hidden="true"') + '><circle cx="12" cy="12" r="9"/>' + pt[k] + '</svg>'; };
+    var fila = function (k, quien, q, t, pie) { return '<div class="ltR">' + sv(k, 24) + '<div><span class="fiQ">' + quien + '</span> · ' + q + (t ? '<small class="fiT">' + esc(t) + '</small>' : '') + (pie ? '<small>' + pie + '</small>' : '') + '</div></div>'; };
+    var C = root.OVACalculadora, ot = f.a1.otra && C && C.enKalshi && d.g ? C.enKalshi(d.g, { id: f.a1.otra.id, l: f.a1.otra.l, kal: true }) : null, j = lt.jg.j, R = FILT[f.r];
+    var links = (f.a2.n || []).filter(function (n) { return /^https:\/\//.test(n.u || ''); }).map(function (n) { return '<a href="' + esc(n.u) + '" target="_blank" rel="noopener">' + esc(n.f || 'Ver') + '</a>'; }).join(' · ');
+    return '<details class="pvSec ltC fi"' + (abierta ? ' open' : '') + ' data-lt-fi><summary><span class="fiR" style="color:' + R[0] + '">' + R[1] + '<small>' + esc(f.c || '') + '</small></span><span class="fi3">' + sv(f.ova, 22, 'OVA') + sv(f.a1.k, 22, 'Agente 1') + sv(f.a2.k, 22, 'Agente 2') + '</span></summary><div class="fiD">' +
+      fila(f.ova, 'OVA', f.ova === 'es' ? 'Le gusta, espera el precio' : 'La escoge', 'Sale ' + pc(j.p) + '% y cuesta ' + Math.round(j.c) + '¢.') +
+      fila(f.a1.k, 'Agente 1, propone', f.a1.q + (ot ? ': ' + ot.s + ' a «' + esc(ot.m) + '»' : ''), f.a1.t, f.a1.k !== 'nada' && f.t1 ? mas1(hace(f.t1)) : '') +
+      fila(f.a2.k, 'Agente 2, la ataca', f.a2.q, f.a2.t, f.a2.k !== 'nada' && f.t2 ? mas1(hace(f.t2)) : '') +
+      ((f.a2.d || []).length ? '<div class="ltT"><h4>Qué revisó el agente 2</h4>' + f.a2.d.map(function (x) { return '<p class="n"><b>' + esc(x[0]) + '.</b> ' + esc(x[1]) + '</p>'; }).join('') + (links ? '<p class="m">' + links + '</p>' : '') + '</div>' : '') +
+      '<p class="pvNota">Los agentes son Claude y opinan: no cambian la jugada ni el %. De acuerdo no es seguro: falla ' + (100 - pc(j.p)) + ' de cada 100.</p></div></details>';
+  }
   function razonesLt(lt) {
     var p = lt.pj; if (!p) return ''; var fila = function (ic, t, k) { return '<div class="ltR">' + ic + '<div>' + esc(t) + '<small>' + k + '</small></div></div>'; };
     return '<section class="pvSec">' + fila(IC.ok, p.fa[0] || 'Fuera del precio, no encontré nada fuerte a favor.', 'A favor de esta jugada') + fila(IC.no, p.co[0] || 'No encontré nada fuerte en contra. Aun así falla ' + (100 - pc(lt.jg.j.p)) + ' de cada 100.', 'En contra') + '</section>';
   }
   function hace(t) { var h = Math.round((Date.now() - t) / 36e5); return h < 1 ? 'hace un rato' : h < 24 ? 'hace ' + h + (h === 1 ? ' hora' : ' horas') : 'hace ' + Math.round(h / 24) + (Math.round(h / 24) === 1 ? ' día' : ' días'); }
+  function pickAg(c, lt) { var p = c._ag && c._ag.p, C = root.OVACalculadora, g = lt._g; if (!p) return ''; var k = p.id !== 'ninguna' && C && C.enKalshi && g ? C.enKalshi(g, { id: p.id, l: p.l, kal: true }) : null; return p.id !== 'ninguna' && !k ? '' : '<div class="ltT"><h4>Su pick</h4><p>' + (k ? k.s + ' a «' + esc(k.m) + '». ' : 'No entra con ninguna. ') + esc(p.t || '') + '</p></div>'; }
   /* la lectura completa: si el agente la escribió, primero la suya; la que arma OVA con sus números va siempre */
   function completaLt(c, lt, abierta, prop) {
     var ag = c._ag, P = function (l) { return l.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''); }, h = '', nt = '';
     var ova = lt.tx.map(function (z) { return '<div class="ltT"><h4>' + esc(z.t) + '</h4><p>' + esc(z.p) + '</p></div>'; }).join('');
     if (ag && (ag.n || []).length) nt = '<div class="ltT"><h4>Lo que dicen las noticias</h4>' + (ag.l ? '' : '<p>' + esc(ag.x || '') + '</p>') + ag.n.map(function (n) { return '<p class="n">' + esc(n.t) + (/^https:\/\//.test(n.u || '') ? ' <a href="' + esc(n.u) + '" target="_blank" rel="noopener">' + esc(n.f || 'Ver') + '</a>' : '') + '</p>'; }).join('') + '</div>';
-    if (ag && (ag.l || []).length) h = '<div class="ltT ltAg">' + P(ag.l) + '<p class="m">La escribió el agente ' + hace(ag.t) + (lt.x.once ? ', antes de la alineación' : '') + '.</p></div>' + nt + '<details class="ltQ ltN2"' + (prop ? ' open' : '') + ' data-lt-prop><summary>Cómo lo lee OVA con sus números</summary>' + ova + '</details>';
+    if (ag && (ag.l || []).length) h = '<div class="ltT ltAg">' + P(ag.l) + '<p class="m">La escribió el agente ' + hace(ag.t) + (lt.x.once ? ', antes de la alineación' : '') + '.</p></div>' + pickAg(c, lt) + nt + '<details class="ltQ ltN2"' + (prop ? ' open' : '') + ' data-lt-prop><summary>Cómo lo lee OVA con sus números</summary>' + ova + '</details>';
     else h = ova + nt;
     var q = lt.pq.map(function (z) { return '<details class="ltQ"><summary>' + esc(z.q) + '</summary><p>' + esc(z.r) + '</p></details>'; }).join(''), voz = !!(root.speechSynthesis && root.SpeechSynthesisUtterance);
     return '<details class="pvSec ltC"' + (abierta ? ' open' : '') + ' data-lt-todo><summary><span>Leer el partido completo</span></summary>' + (voz ? '<button type="button" class="ltV" data-lt-voz>' + VOZ[hablando(c) ? 1 : 0] + '</button>' : '') + h + (q ? '<div class="ltT"><h4>Pregúntale al partido</h4>' + q + '</div>' : '') + '<p class="pvNota">Esto explica el partido. El % sale del precio y no cambia con lo que dice aquí.</p></details>';

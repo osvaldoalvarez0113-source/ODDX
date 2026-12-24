@@ -11,14 +11,17 @@
       para ver con juegos de verdad si gana lo que dice. No cuenta en «todo»: no es una jugada de la regla.
    La ◆ Equilibrada (23-dic-2026) va igual, aparte, en «eq»: la que da C.equilibrada en cada juego por empezar. Tampoco cuenta en «todo».
    La que más sale (24-dic-2026, fútbol, NBA, NHL y NFL, cuando OVA no escoge ninguna) va igual, en «mas»: la que da C.masSale.
+   Los agentes (24-dic-2026, rama lecturas): a cada jugada de OVA se le anota qué decían antes del juego (fi: 'si' los tres de acuerdo, 'div' dividido, 'es' la paran por un dato) con la misma
+      función de la app (lector.js → filtros), y en «ag» va el pick propio del agente 1. No cambian qué jugada se guarda: con unas 200 se verá si las que paran fallan más.
    5. Aparte, el historial fijo (historial_fijo.js, 21-dic-2026): anota sin borrar nunca cada jugada que sale, cambia o se retira. Si falla, el récord sigue igual.
    Uso: node scripts/uno_registro.js carpeta   (escribe uno-registro.json, todo, y uno.json, lo que lee la app, en la rama «uno») */
 const fs = require('fs'), path = require('path'), f0 = global.fetch;
 /* en el teléfono valores-nba.json se pide al mismo sitio; aquí se lee del repo */
 global.fetch = (u, o) => /^valores-nba\.json/.test(String(u)) ? Promise.resolve(new Response(fs.readFileSync(path.join(__dirname, '../valores-nba.json')))) : f0(u, o);
-const C = require('../calculadora.js'), T = require('../tiempo.js'), U = require('../uno.js'), HF = require('./historial_fijo.js');
+const C = require('../calculadora.js'), T = require('../tiempo.js'), U = require('../uno.js'), HF = require('./historial_fijo.js'), LX = require('../lector.js');
+const RAMA = 'https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/lecturas/', idE = k => k.slice(k.lastIndexOf('/') + 1), leeA = async n => { const j = await C.callado(C.pedir(RAMA + n + '?v=' + Date.now())); return (j && j.partidos) || {}; };
 const DIR = process.argv[2] || '.', REG = path.join(DIR, 'uno-registro.json'), VENTANA = 6 * 36e5, DIA = ts => new Date(ts - 6 * 36e5).toISOString().slice(0, 10);   /* día de Houston */
-const leer = () => { let R; try { R = JSON.parse(fs.readFileSync(REG, 'utf8')); } catch (e) { R = { desde: Date.now(), picks: {} }; } if (!R.hem) R.hem = {}; if (!R.eq) R.eq = {}; if (!R.mas) R.mas = {}; return R; };
+const leer = () => { let R; try { R = JSON.parse(fs.readFileSync(REG, 'utf8')); } catch (e) { R = { desde: Date.now(), picks: {} }; } if (!R.hem) R.hem = {}; if (!R.eq) R.eq = {}; if (!R.mas) R.mas = {}; if (!R.ag) R.ag = {}; return R; };
 
 /* la jugada como se guarda: lo mínimo para calificar y enseñar */
 function fila(g, j, once, ahora) {
@@ -34,14 +37,14 @@ function tipoDe(p) { const z = p.lado; return z === 'L' || z === 'V' ? 'gana' : 
 const TRAMOS = [[0.55, 0.6], [0.6, 0.65], [0.65, 0.7], [0.7, 0.75], [0.75, 1.01]], tramoDe = p => TRAMOS.findIndex(t => p.p >= t[0] - 1e-9 && p.p < t[1]);
 /* lo que lee la app: por deporte, por tipo, por tramo, la mejor de cada día, las de punto verde, la hembra y las últimas 15 */
 function resumen(R, ahora) {
-  const l = Object.values(R.picks), dep = {}, dias = {}, mejor = [], tipo = {}, hem = Object.values(R.hem || {}), eq = Object.values(R.eq || {}), mas = Object.values(R.mas || {});
+  const l = Object.values(R.picks), dep = {}, dias = {}, mejor = [], tipo = {}, hem = Object.values(R.hem || {}), eq = Object.values(R.eq || {}), mas = Object.values(R.mas || {}), ag = Object.values(R.ag || {}), FI = k => { const x = l.filter(p => p.fi === k); return Object.assign(suma(x), { abiertos: x.filter(p => p.res == null).length }); };
   ['fut', 'nba', 'nhl', 'nfl', 'mlb'].forEach(d => { const s = suma(l.filter(p => p.dep === d)); if (s.n || l.some(p => p.dep === d)) dep[d] = Object.assign(s, { abiertos: l.filter(p => p.dep === d && p.res == null).length }); });
   TIPOS.forEach(t => { const s = suma(l.filter(p => tipoDe(p) === t)); if (s.n) tipo[t] = s; });
   const tramo = TRAMOS.map((t, i) => Object.assign(suma(l.filter(p => tramoDe(p) === i)), { de: t[0] }));
   l.forEach(p => { (dias[DIA(p.ts)] = dias[DIA(p.ts)] || []).push(p); });
   Object.keys(dias).sort().forEach(d => { const x = dias[d]; if (x.some(p => p.res == null) || d >= DIA(ahora)) return; const e = C.escoger(x.filter(p => p.res !== 'x').map(p => ({ g: { key: p.key }, j: p })), true); if (e) mejor.push(e.mejor.j); });
   const fin = l.filter(p => p.res === 0 || p.res === 1).sort((a, b) => b.ts - a.ts);
-  return { hecho: ahora, desde: R.desde, todo: suma(l), dep, tipo, tramo, mejor: suma(mejor), verde: suma(l.filter(p => p.dice === 'si')), hembra: Object.assign(suma(hem), { abiertos: hem.filter(p => p.res == null).length }), equi: Object.assign(suma(eq), { abiertos: eq.filter(p => p.res == null).length }), mas: Object.assign(suma(mas), { abiertos: mas.filter(p => p.res == null).length }), abiertos: l.filter(p => p.res == null).length,
+  return { hecho: ahora, desde: R.desde, todo: suma(l), dep, tipo, tramo, mejor: suma(mejor), verde: suma(l.filter(p => p.dice === 'si')), hembra: Object.assign(suma(hem), { abiertos: hem.filter(p => p.res == null).length }), equi: Object.assign(suma(eq), { abiertos: eq.filter(p => p.res == null).length }), mas: Object.assign(suma(mas), { abiertos: mas.filter(p => p.res == null).length }), fil: { si: FI('si'), div: FI('div'), es: FI('es') }, agente: Object.assign(suma(ag), { abiertos: ag.filter(p => p.res == null).length }), abiertos: l.filter(p => p.res == null).length,
     ayer: ayerDe(l, ahora), siete: sieteDe(l, ahora), semdep: semDep(l, ahora), semana: suma(l.filter(p => p.ts > ahora - 7 * 864e5 && p.ts <= ahora)),
     ult: fin.slice(0, 15).map(p => ({ t: p.t, par: p.par, dep: p.dep, ts: p.ts, p: p.p, c: p.c, res: p.res, fin: p.fin })), prox: l.filter(p => p.res == null).sort((a, b) => a.ts - b.ts).slice(0, 10).map(p => ({ t: p.t, par: p.par, dep: p.dep, ts: p.ts, p: p.p, c: p.c, dice: p.dice })) };
 }
@@ -63,7 +66,7 @@ function ayerDe(l, ahora) {
     l: x.map(p => ({ t: p.t, par: p.par, dep: p.dep, ts: p.ts, p: p.p, c: p.c, res: p.res === 0 || p.res === 1 ? p.res : null, fin: p.fin || null })) });   /* la lista, para abrirla en la portada */
 }
 async function calificar(R, ahora) {
-  const ab = Object.values(R.picks).concat(Object.values(R.hem || {}), Object.values(R.eq || {}), Object.values(R.mas || {})).filter(p => p.res == null && ahora - p.ts > 90 * 6e4), q = {}; let n = 0;
+  const ab = Object.values(R.picks).concat(Object.values(R.hem || {}), Object.values(R.eq || {}), Object.values(R.mas || {}), Object.values(R.ag || {})).filter(p => p.res == null && ahora - p.ts > 90 * 6e4), q = {}; let n = 0;
   ab.forEach(p => { q[p.key.slice(0, p.key.lastIndexOf('/')) + '|' + T.diaJuego(p.ts)] = 1; });
   const g = {}; await C.enFila(Object.keys(q), 4, async k => { const [s, d] = k.split('|'), l = C.LIGAS.find(x => x.k === s); if (l) T.leerJuegos(await C.pedir(C.url.dia(l, d)), l).forEach(x => { g[x.key] = x; }); });
   ab.forEach(p => { const x = g[p.key]; if (x && x.st === 'post') { const r = U.nota(p, x); if (r != null) { p.res = r; p.fin = (x.dep === 'fut' ? [x.h, x.a] : [x.a, x.h]).map(e => e.sc).join('–'); n++; } }
@@ -72,7 +75,8 @@ async function calificar(R, ahora) {
 }
 async function correr(ahora) {
   const R = leer(), x = await C.mejorDeTodas(VENTANA / 36e5), nuevos = {}; let puso = 0, quito = 0;
-  ((x.r && x.r.todas) || []).forEach(z => { const f = fila(z.g, z.j, z.once, ahora); if (f) nuevos[f.key] = f; });
+  const [A1, A2] = await Promise.all([leeA('lecturas.json'), leeA('ataques.json')]);
+  ((x.r && x.r.todas) || []).forEach(z => { const f = fila(z.g, z.j, z.once, ahora); if (!f) return; nuevos[f.key] = f; const i = idE(f.key), fi = LX.filtros({ j: z.j, est: 'si' }, A1[i], A2[i]); if (fi) { f.fi = fi.r; f.a1 = fi.a1.k; f.a2 = fi.a2.k; } });
   Object.keys(x.ve || {}).forEach(k => { const v = R.picks[k]; if (v && v.ts > ahora && !nuevos[k]) { delete R.picks[k]; quito++; } });   /* ya no se sostiene */
   Object.values(nuevos).forEach(f => { const v = R.picks[f.key]; if (!v || v.ts > ahora) { R.picks[f.key] = f; puso++; } });
   /* la hembra: la misma vuelta de antes de empezar; si ya no es hembra (subió de precio o pasó de 50%), se quita */
@@ -87,9 +91,11 @@ async function correr(ahora) {
   const mn = {}; (x.mas || []).forEach(z => { const f = fila(z.g, z.j, null, ahora); if (f) { f.dice = 'mas'; mn[f.key] = f; } });
   Object.keys(R.mas).forEach(k => { const v = R.mas[k]; if (v.ts > ahora && x.ve && x.ve[k] && !mn[k]) delete R.mas[k]; });
   Object.values(mn).forEach(f => { const v = R.mas[f.key]; if (!v || v.ts > ahora) R.mas[f.key] = f; });
+  /* el pick propio del agente 1, con el % y el precio de cuando lo escogió; escoja o no OVA ese juego */
+  Object.values(x.jg || {}).forEach(({ g }) => { const p = (A1[idE(g.key)] || {}).p, v = R.ag[g.key]; if (v && v.ts <= ahora) return; delete R.ag[g.key]; if (!p || p.id === 'ninguna' || !p.p) return; const f = fila(g, { id: p.id, l: p.l, n: p.n || p.id, p: p.p, c: p.c, kal: true }, null, ahora); if (f) { f.dice = 'ag'; R.ag[g.key] = f; } });
   const cal = await calificar(R, ahora), res = resumen(R, ahora);
   fs.writeFileSync(REG, JSON.stringify(R)); fs.writeFileSync(path.join(DIR, 'uno.json'), JSON.stringify(res));
-  console.log('OVA Uno récord: miré ' + x.juegos + ' juegos que empiezan en 6 horas · guardé ' + puso + ' · quité ' + quito + ' · califiqué ' + cal + ' · total ' + res.todo.si + ' de ' + res.todo.n + ' (esperaba ' + res.todo.esp + ') · abiertos ' + res.abiertos + ' · equilibrada ' + res.equi.si + ' de ' + res.equi.n + ', abiertas ' + res.equi.abiertos + ' · la que más sale ' + res.mas.si + ' de ' + res.mas.n + ', abiertas ' + res.mas.abiertos);
+  console.log('OVA Uno récord: miré ' + x.juegos + ' juegos que empiezan en 6 horas · guardé ' + puso + ' · quité ' + quito + ' · califiqué ' + cal + ' · total ' + res.todo.si + ' de ' + res.todo.n + ' (esperaba ' + res.todo.esp + ') · abiertos ' + res.abiertos + ' · equilibrada ' + res.equi.si + ' de ' + res.equi.n + ', abiertas ' + res.equi.abiertos + ' · la que más sale ' + res.mas.si + ' de ' + res.mas.n + ', abiertas ' + res.mas.abiertos + ' · tres de acuerdo ' + res.fil.si.si + ' de ' + res.fil.si.n + ', dividido ' + res.fil.div.si + ' de ' + res.fil.div.n + ', la paran ' + res.fil.es.si + ' de ' + res.fil.es.n + ' · agente ' + res.agente.si + ' de ' + res.agente.n + ', abiertas ' + res.agente.abiertos);
   try { const h = await HF.vuelta(DIR, { p: nuevos, h: hn }, x.ve, calificar, Date.now()); console.log('Historial fijo: ' + h.nuevas + ' líneas nuevas · ' + h.resultados + ' resultados · motor ' + h.ver); }
   catch (e) { console.log('::warning::Historial fijo: falló ' + e.message); }
 }

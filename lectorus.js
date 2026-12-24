@@ -46,11 +46,11 @@
 
   /* ---------- lo de ESPN: quién falta, porteros y líderes ----------
      → {baj: [{n, d: en duda, v: cuánto pesa 0-1, t: qué hace}], pt: portero de hoy {n, sv, gaa, g, conf}, lid: [{k, n, v}]} */
-  function bajas(j, id, dep, val) {
+  function bajas(j, id, dep, val, ts) {
     var x = ((j && j.injuries) || []).filter(function (z) { return String((z.team || {}).id || '') === id; })[0], eq = (val && val.eq) || {}, V = eq[id] || [], L = lideres(j, id), gJ = {}, gM = 1e9;
     if (dep === 'nhl') { porteros(j, id).forEach(function (z) { gJ[limpia(z.displayName)] = est(z, 'games') || 0; }); gM = Math.max.apply(null, [1].concat(Object.keys(gJ).map(function (k) { return gJ[k]; }))); }   /* solo pesa si es el que más ha jugado */
     return ((x && x.injuries) || []).map(function (i) {
-      var s = String(i.status || ''), a = i.athlete || {}, n = String(a.displayName || ''), po = String((a.position || {}).abbreviation || ''), fuera = /^(out|injured reserve|ir\b|suspen|doubtful)/i.test(s), d = /^(day|quest)/i.test(s), v = 0, t = '';
+      var s = String(i.status || ''), a = i.athlete || {}, n = String(a.displayName || ''), po = String((a.position || {}).abbreviation || ''), fuera = /^(out|injured reserve|ir\b|suspen|doubtful)/i.test(s), d = /^(day|quest)/i.test(s) || !!(root.OVACalculadora && root.OVACalculadora.vuelve && root.OVACalculadora.vuelve(i, ts)), v = 0, t = '';
       if (!n || !(fuera || d)) return null;
       if (dep === 'nba') { var z = V.filter(function (q) { return limpia(q[1]) === limpia(n); })[0]; if (z) { v = z[2] < 10 ? 0.1 : Math.min(1, (z[2] - 6) / 28); t = 'juega ' + Math.round(z[3]) + ' minutos'; } }
       else if (dep === 'nfl') { var y = L.filter(function (q) { return limpia(q.n) === limpia(n); }); if (y.some(function (q) { return q.k === 'passingYards'; })) { v = y[0].num >= 1500 ? 1 : 0.45; t = 'mariscal'; } else if (y.length) { v = 0.4; t = { rushingYards: 'su mejor corredor', receivingYards: 'su mejor receptor', sacks: 'el que más sacks tiene', totalTackles: 'el que más tacklea' }[y[0].k] || ''; } else v = 0.08; }
@@ -72,11 +72,11 @@
   }
   var RUTA = { nba: 'basketball/nba', nhl: 'hockey/nhl', nfl: 'football/nfl' }, MEM = {};
   function pide(u) { return root.fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () { return null; }); }
-  function arma(c, r, val, pro) { var u = function (id) { return { baj: bajas(r, id, c.dep, val), lid: lideres(r, id), pt: c.dep === 'nhl' ? portero(r, id, pro) : null }; }; return { l: u(String(c.idL)), v: u(String(c.idV)), once: false }; }
+  function arma(c, r, val, pro) { var u = function (id) { return { baj: bajas(r, id, c.dep, val, c.ts), lid: lideres(r, id), pt: c.dep === 'nhl' ? portero(r, id, pro) : null }; }; return { l: u(String(c.idL)), v: u(String(c.idV)), once: false }; }
   function extra(c) {
     var id = String(c._id || ''), k = c.dep + '|' + id, m = MEM[k]; if (!id || !RUTA[c.dep] || !root.fetch) return Promise.resolve(null); if (m && Date.now() - m.t < 6e5) return m.p;
     var S = 'https://site.api.espn.com/apis/site/v2/sports/' + RUTA[c.dep] + '/', d = new Date(c.ts - 5 * 36e5), ymd = d.getUTCFullYear() * 1e4 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
-    var p = Promise.all([pide(S + 'summary?event=' + id), c.dep === 'nba' ? pide('valores-nba.json?v=' + Math.floor(Date.now() / 36e5)) : null, c.dep === 'nhl' ? pide(S + 'scoreboard?dates=' + ymd + '&limit=300') : null]).then(function (z) {
+    var p = Promise.all([pide(S + 'summary?event=' + id).then(function (r) { var C = root.OVACalculadora; return r && C && C.conBajas ? C.conBajas({ dep: c.dep }, r) : r; }), c.dep === 'nba' ? pide('valores-nba.json?v=' + Math.floor(Date.now() / 36e5)) : null, c.dep === 'nhl' ? pide(S + 'scoreboard?dates=' + ymd + '&limit=300') : null]).then(function (z) {
       if (!z[0]) return null; var pro = {}, e = ((z[2] && z[2].events) || []).filter(function (q) { return String(q.id) === id; })[0];
       ((((e && e.competitions) || [])[0] || {}).competitors || []).forEach(function (q) { var g = (q.probables || [])[0]; if (g && g.playerId) pro[String((q.team || {}).id || q.id)] = { id: String(g.playerId), conf: /confirm/i.test((g.status || {}).name || '') }; });
       return arma(c, z[0], z[1], pro);
