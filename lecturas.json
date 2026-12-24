@@ -403,7 +403,51 @@
      "u": "https://www.flashscoreusa.com/game/soccer/everton-KluSTr9s/sunderland-WSzc94ws/"
     }
    ]
+  },
+  "401909099": {
+   "t": 1798102382574,
+   "n1": 1798102382574,
+   "l": [
+    "Lakers quiere jugar con el balón en las manos de Doncic, pero ahí está el problema: salió golpeado en un muslo contra Denver y no volvió. Todavía no se sabe si juega en Navidad.",
+    "76ers llega mal, con más derrotas que victorias en estos días y sin Embiid, que no será revisado hasta después del juego. LeBron descansó por la espalda el miércoles y se espera que vuelva para su regreso a Los Ángeles, aunque no es seguro.",
+    "Con Doncic, Lakers tiene con qué mandar en su casa. Sin él, esto se empareja y Maxey puede llevarse el partido. Yo esperaría la lista de bajas antes de mirar nada."
+   ],
+   "f": {
+    "l": [
+     [
+      "Luka Doncic",
+      "en duda"
+     ]
+    ],
+    "v": [
+     [
+      "Joel Embiid",
+      "tobillo"
+     ],
+     [
+      "LeBron James",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Doncic salió del juego contra Denver con un golpe en el muslo y no regresó.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/luka-doncic-exits-lakers-game-063817772.html"
+    },
+    {
+     "t": "LeBron no jugó el miércoles por la espalda; FOX espera que esté listo para Navidad.",
+     "f": "FOX Sports",
+     "u": "https://www.foxsports.com/nba/lebron-james-player"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 3.5,
+    "t": "76ers va sin Embiid y Lakers juega en su casa; con margen aguanta mejor si Doncic no está entero."
+   }
   }
  },
- "hecho": 1798095844491
+ "hecho": 1798102382574
 }

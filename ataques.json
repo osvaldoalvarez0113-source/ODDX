@@ -1,0 +1,40 @@
+{
+ "partidos": {
+  "401909099": {
+   "t": 1798102382613,
+   "n1": 1798102382613,
+   "j": {
+    "id": "PL",
+    "l": 3.5
+   },
+   "v": "dato",
+   "c": "Falta saber si juegan Doncic y LeBron.",
+   "m": "Doncic salió golpeado anoche y no se sabe si juega. LeBron estaba fuera, pero esa baja era para el juego del miércoles.",
+   "d": [
+    [
+     "Lo mejor en contra",
+     "Doncic se golpeó el muslo contra Denver y no volvió. El equipo no ha dicho si juega en Navidad."
+    ],
+    [
+     "Dato que no cuadra",
+     "ESPN todavía tiene a LeBron fuera. FOX espera que juegue y Yahoo dice que está en duda."
+    ],
+    [
+     "Dato comprobado",
+     "Embiid no juega: no lo revisan hasta el 27."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/luka-doncic-exits-lakers-game-063817772.html"
+    },
+    {
+     "f": "FOX Sports",
+     "u": "https://www.foxsports.com/nba/lebron-james-player"
+    }
+   ]
+  }
+ },
+ "hecho": 1798102382613
+}
