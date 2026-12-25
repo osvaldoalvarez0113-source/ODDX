@@ -1,0 +1,23 @@
+name: Muestra MLB (temporal)
+on:
+  push:
+    branches: [robot-muestra-mlb]
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright-core@1.49.0
+      - run: node .muestra/abridores.js
+      - run: node .muestra/grabar.js
+      - name: Guardar en datos-muestra-mlb
+        run: |
+          mkdir /tmp/s && cp salida/* /tmp/s/ && cd /tmp/s && ls -la
+          git init -q -b datos-muestra-mlb && git config user.name muestra-mlb && git config user.email muestra-mlb@users.noreply.github.com
+          git add -A && git commit -qm "Muestra de MLB: juegos y abridores (temporal)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" datos-muestra-mlb
