@@ -860,12 +860,12 @@
    }
   },
   "401909098": {
-   "t": 1798195212949,
+   "t": 1798223939543,
    "n1": 1798195212949,
    "l": [
-    "Boston llega con diez victorias seguidas y casi completo: solo falta Amari Williams, que es suplente. Los Celtics juegan despacio, cuidan bien su aro y buscan el triple, y Miami es de los que más triples permite. En casa solo han perdido dos veces.",
-    "Miami quiere lo contrario: correr. Es el equipo que juega más rápido de la liga y tiene a Giannis Antetokounmpo y Bam Adebayo para castigar por dentro. Andrew Wiggins estaba con molestias en la espalda y aparece disponible. El problema es que viene de una paliza en su casa contra Chicago y que su defensa deja muchos puntos.",
-    "La clave es quién pone el ritmo. En Boston me imagino un juego más lento de lo que le gusta a Miami, con los Celtics arriba al final. No espero paliza: varias victorias recientes de Boston fueron por muy poco, y su última salió por tres. El riesgo es que pierda balones, porque Miami los roba bien y ahí corre con Giannis."
+    "Boston llega con diez victorias seguidas y casi completo: solo falta Amari Williams, que es suplente. Se espera que salga con White, Tatum, Paul George, Walsh y Queta, aunque ese quinteto todavía no está confirmado. Los Celtics juegan despacio, cuidan bien su aro y buscan el triple, y Miami es de los que más triples permite. En casa solo han perdido dos veces.",
+    "Miami quiere correr y tiene a Giannis Antetokounmpo y Bam Adebayo para castigar por dentro, con muchos cortes al aro, que es algo que a Boston le cuesta defender. Andrew Wiggins sigue disponible tras las molestias en la espalda, pero últimamente sale de la banca. Ojo: Miami corre mucho, pero no saca buen provecho de sus contraataques, y viene de una paliza en su casa contra Chicago.",
+    "La clave es quién pone el ritmo. Me imagino un juego más lento de lo que le gusta a Miami, con los Celtics arriba al final. No espero paliza: Boston necesitó tiempo extra para ganarle a Portland por tres, con mala puntería. El riesgo es que Miami le ponga zona, que la usa mucho, y los triples de Boston sigan sin entrar."
    ],
    "f": {
     "l": [
@@ -883,14 +883,14 @@
    },
    "n": [
     {
-     "t": "Boston solo tiene fuera a Amari Williams; Wiggins figura disponible con Miami.",
-     "f": "TalkBasket",
-     "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
+     "t": "El reporte de la mañana mantiene a Wiggins disponible y a Amari Williams fuera; Wiggins ha perdido su puesto de titular con Larsson.",
+     "f": "ClutchPoints",
+     "u": "https://clutchpoints.com/nba/miami-heat/is-andrew-wiggins-playing-today-heat-vs-celtics-injury-report"
     },
     {
-     "t": "Boston suma diez triunfos seguidos y juega de los más lentos; Miami es el más rápido y viene de caer feo con Chicago.",
-     "f": "Covers",
-     "u": "https://covers.com/nba/heat-vs-celtics-prediction-picks-dec-25-2026"
+     "t": "Miami es de los que más usan la zona y el mejor cortando al aro; Boston viene de ganar en tiempo extra tirando mal.",
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/nba/celtics/onsi/celtics-put-10-game-win-streak-on-the-line-vs-giannis-heat-on-christmas-3-keys-injury-report-prediction-01maq007xj0h"
     }
    ],
    "p": {
@@ -1134,5 +1134,5 @@
    }
   }
  },
- "hecho": 1798220311780
+ "hecho": 1798223939543
 }
