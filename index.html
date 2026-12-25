@@ -2041,7 +2041,7 @@ function ligaEra(year){
   return pedirStats(API+'/teams/stats?__R__&group=pitching&season='+year+'&sportIds=1&gameType=R',year).then(function(d){
     var sp=(d.stats&&d.stats[0]&&d.stats[0].splits)||[];
     var er=0, ip=0;
-    sp.forEach(function(s){ er+=+(s.stat.earnedRuns||0); ip+=ipToNum(s.stat.inningsPitched); });
+    window.OVA_PIT={}; sp.forEach(function(s){ er+=+(s.stat.earnedRuns||0); ip+=ipToNum(s.stat.inningsPitched); if(s.team) window.OVA_PIT[s.team.id]=s.stat; });   /* OVA_PIT y OVA_BATE: los lee El peligro (partidomlb.js) */
     LIGA_ERA = ip>0 ? er*9/ip : 4.10;
     return LIGA_ERA;
   }).catch(function(){ LIGA_ERA=4.10; return LIGA_ERA; });
@@ -2258,8 +2258,9 @@ function kLiga(year){
   if(K_LIGA!=null) return Promise.resolve(K_LIGA);
   return pedirStats(API+'/teams/stats?__R__&group=hitting&season='+year+'&sportIds=1&gameType=R',year).then(function(d){
     var sp=(d.stats&&d.stats[0]&&d.stats[0].splits)||[];
-    var pa=0, so=0, rr=0, gg=0;
+    var pa=0, so=0, rr=0, gg=0; window.OVA_BATE={};
     sp.forEach(function(s){
+      if(s.team) window.OVA_BATE[s.team.id]=s.stat;
       pa+=+(s.stat.plateAppearances||0); so+=+(s.stat.strikeOuts||0);
       rr+=+(s.stat.runs||0);            gg+=+(s.stat.gamesPlayed||0);
     });
@@ -4759,6 +4760,7 @@ function pintarBug(el,g){
   var det=(g.status&&g.status.detailedState)||'';
   var ls=g.linescore||{};
   var html='', textoReloj=null, claseReloj='';
+  if(window.OVAPartidoMlb&&window.OVAPartidoMlb.tarjeta) window.OVAPartidoMlb.tarjeta(el,g);   /* la tarjeta de Noche: equipos a los lados y el marcador en el medio */
   if(est==='Live'){
     html=bugVivoHtml(el,g,ls,det);
     textoReloj='EN VIVO'; claseReloj='vivo';
@@ -5199,6 +5201,7 @@ document.addEventListener('visibilitychange',function(){
 <script src="prediccion.js"></script>
 <script src="lector.js"></script>
 <script src="partido.js"></script>
+<script src="marcador.js"></script>
 <script src="partidomlb.js"></script>
 <script src="mlbextra.js"></script>
 <script src="sello.js"></script>

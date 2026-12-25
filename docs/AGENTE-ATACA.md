@@ -23,6 +23,8 @@ No borra ni cambia nada: el pick se queda a la vista y la app dice si los tres e
 
 ## Reglas
 
+- **MLB:** comprueba primero que los dos `abridor` siguen anunciados y que no hay retraso por lluvia. Si el abridor de la jugada cambió, eso es «dato».
+
 - Mira `peligro` (lo que valían sus ocasiones, tiros o yardas contra lo que anotó, por partido): si OVA se apoya en goles que el equipo no está creando, o en una defensa a la que le crean mucho y le meten poco, esa es una razón seria para «opinion». Nunca para «dato», y nunca sola: hace falta otra cosa que la apoye (una baja, el rival, el descanso), porque el agente 1 y OVA ven el mismo número.
 - No leas `lecturas.json`: es del agente 1. Si los dos se copian, no sirve de nada que haya dos.
 - No la tumbes por costumbre ni la dejes pasar por quedar bien. «Viene perdiendo» no basta: el precio ya lo sabe. «Dato» solo si lo viste escrito.

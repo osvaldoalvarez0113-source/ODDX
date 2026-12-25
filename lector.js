@@ -389,7 +389,7 @@
 
   /* ---------- Cuándo pasan los agentes (24-dic-2026): Osvaldo abrió un juego de dos días después y no sabía por qué no salían los filtros. Mismas horas que las dos tareas y misma lista que scripts/agente.js (hay prueba) ---------- */
   var AGLIGA = ['uefa.champions', 'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1', 'uefa.europa', 'mex.1', 'eng.fa', 'esp.copa_del_rey'], AGH = [4, 21], AGM = 37, AGV = 14 * 36e5, TZ = 'America/Chicago';
-  function agMira(dep, slug) { return dep === 'fut' ? AGLIGA.indexOf(slug) >= 0 : /^(nba|nhl|nfl)$/.test(dep || ''); }
+  function agMira(dep, slug) { return dep === 'fut' ? AGLIGA.indexOf(slug) >= 0 : /^(nba|nhl|nfl|mlb)$/.test(dep || ''); }
   function enHou(t, o) { o.timeZone = TZ; return new Date(t).toLocaleString('es-US', o); }
   function horaHou(t) { var p = new Date(t).toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }).split(/\s/); return p[0] + (/^a/i.test(p[1]) ? ' a.m.' : ' p.m.'); }
   /* la próxima vuelta del agente 1 que alcanza a este juego, o 0 si ya no le da tiempo */

@@ -1,11 +1,12 @@
 /* OVA · Marcador en vivo de la tarjeta (21-dic-2026, idea A escogida por Osvaldo: «solo en rojo el círculo y lo demás más claro»).
-   Lo usan fútbol, NBA, NHL y NFL dentro de .hora: números claros (el que va perdiendo, más apagado), el minuto debajo y un punto rojo que late
+   Lo usan fútbol, NBA, NHL, NFL y MLB dentro de .hora: números claros (el que va perdiendo, más apagado), el minuto debajo y un punto rojo que late
    solo mientras se juega (en el descanso no sale). Antes todo iba en rojo y «HT» en inglés. No pide nada ni toca los %: solo pinta lo que le dan. */
 (function (root) {
   'use strict';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   /* detalle corto de ESPN → {t: texto en español, p: parado (descanso, entre periodos, demorado)} */
   function tiempo(d) {
+    if (d && d.t) return d;   /* MLB (partidomlb.js) ya lo trae en español: {t, p} */
     var s = String(d == null ? '' : d).trim(), m;
     if (!s) return { t: 'En vivo', p: false };
     if (/^(ht|half ?-?time)$/i.test(s)) return { t: 'Descanso', p: true };

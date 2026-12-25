@@ -32,10 +32,10 @@ Tiene: su fórmula, El análisis, memoria, forma, Observaciones, Veredicto en 4 
 - [x] Pantalla del partido con las 4 pestañas (24-dic-2026, `partidomlb.js`), probada con juegos de 2026 y precios de Kalshi simulados
 - [x] Recuadros de Decidir: Ganador siempre, ◆ y V solo si hay jugada
 - [x] La lectura contada (titular y razones en `partidomlb.js`). Sin `lectura.js`
-- [ ] Los 3 filtros: los agentes no miran MLB
-- [ ] El peligro en su contexto (hits y bases contra carreras): medir como explicación, no para el %
+- [x] Los 3 filtros: los agentes miran MLB (25-dic-2026). Falta verlos con juegos en directo
+- [x] El peligro en su contexto (hits y bases contra carreras): medido, solo explica (`MEDICION-PELIGRO-MLB-2026-12.md`)
 - [x] Diseño Noche color dentro del partido
-- [ ] Tarjeta con marcador nuevo
+- [x] Tarjeta con marcador nuevo (Noche, `tarjeta` en `partidomlb.js`)
 - [ ] Comprobar con juegos de 2027: Jugadores y su cierre solo, el reloj en vivo y el cruce con Kalshi (`KXMLBGAME`)
 - [x] Mezclar los números del equipo con 20 juegos de la temporada pasada (`previa`/`conPrevia` en `index.html`, 24-dic-2026, `MEDICION-ARRANQUE-MLB-2026-12.md`). No sabe de los cambios del invierno
 - [x] La pantalla y la lectura se prueban con juegos de 2026, sin esperar a la temporada (pedido el 24-dic-2026)

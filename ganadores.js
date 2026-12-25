@@ -378,7 +378,7 @@ function ponerPct(){
   var x=deLaLista(items,app,ahora,textoDe(h)); if(!x) return;
   var c=mk('div','gnLp'+(x.conMercado?'':' mo')); c.appendChild(mk('b','',Math.round(x.p*100)+'%')); c.appendChild(mk('small','',corto(g,x)+(x.conMercado?'':' · mod.')));
   c.title=x.fav+' gana: '+Math.round(x.p*100)+'%'+(x.conMercado?' (mercado)':' (solo tu modelo)');
-  var ref=h.querySelector('.hora')||h.querySelector('.chev'); if(ref) h.insertBefore(c,ref); else h.appendChild(c);
+  var ref=h.querySelector('.hora')||h.querySelector('.chev'); if(ref&&ref.parentNode===h) h.insertBefore(c,ref); else h.appendChild(c);
  });
 }
 function arrancarPct(){

@@ -1,6 +1,6 @@
 # El agente que lee los partidos (agente 1, el que propone)
 
-Es una tarea programada de Claude («Agente de lecturas de OVA»): cada hora de 4:37 a. m. a 9:37 p. m., hora de Houston. Gasta del plan de Claude; si no toca ningún partido termina enseguida. Tope: 4 por vuelta y 24 lecturas nuevas al día (`MAXV` y `MAXD` en `scripts/agente.js`). Fútbol, NBA, NHL y NFL. La app lo lee de la rama `lecturas`.
+Es una tarea programada de Claude («Agente de lecturas de OVA»): cada hora de 4:37 a. m. a 9:37 p. m., hora de Houston. Gasta del plan de Claude; si no toca ningún partido termina enseguida. Tope: 4 por vuelta y 24 lecturas nuevas al día (`MAXV` y `MAXD` en `scripts/agente.js`). Fútbol, NBA, NHL, NFL y MLB. La app lo lee de la rama `lecturas`.
 
 ## Pasos de cada vuelta
 
@@ -16,6 +16,8 @@ Es una tarea programada de Claude («Agente de lecturas de OVA»): cada hora de 
 6. En la carpeta de la rama: commit «lecturas: N partidos» y `git push origin lecturas`. Si otro subió antes, `git pull --rebase` y otra vez.
 
 ## Reglas
+
+- **MLB:** `abridor` trae el anunciado, con su mano y su ERA. Lo primero es confirmar los dos abridores en MLB.com o ESPN y si hay lluvia; después, la alineación, que sale de 2 a 4 horas antes. Un cambio de abridor cambia el juego entero: dilo. En `peligro`, `debio_anotar` son las carreras que valían sus hits y sus bases.
 
 - `peligro` (fútbol) = lo que valían sus ocasiones (xG) contra los goles, por partido. Si crea más de lo que mete, está fallando y suele mejorar; si mete más de lo que crea, suele bajar; lo mismo atrás con lo que le crean. Úsalo cuando los goles engañan y dilo en palabras («crea mucho y perdona»). En NBA, NFL y NHL viene en cada equipo: `debio_anotar` es lo que valían sus tiros o sus yardas, contra lo que `anota` (y lo mismo recibiendo). En la NBA solo se corrige la mitad, porque meter triples también es talento; en la NFL lo que más se corrige es la defensa. No sube el acierto por sí solo: no escojas una jugada solo por eso.
 - Ningún % ni precio, ni cuánto apostar: eso lo pone OVA (el guion lo rechaza).
