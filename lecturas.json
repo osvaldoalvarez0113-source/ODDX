@@ -638,12 +638,12 @@
    ]
   },
   "401878737": {
-   "t": 1798095844491,
-   "n1": 1798095844491,
+   "t": 1798238355293,
+   "n1": 1798238355293,
    "l": [
-    "Villa llega con la confianza de no perder hace rato, pero Villa Park no le ha sido fácil: ahí le cuesta meter y ya empató la mitad. Leeds es lo contrario de un equipo que se abre fuera; se para bien, casi no regala nada y espera.",
-    "Los dos pierden a uno de los suyos en el medio, João Gomes y Ampadu, y eso puede romper un partido que Leeds quisiera tener amarrado. Arriba, Leeds llega corto: sin Aaronson y con Okafor en duda, todo cae en Calvert-Lewin, que fuera casi no ha metido.",
-    "Yo lo veo de pocos goles y con Villa empujando al final. Si Leeds pega primero, se le hace muy largo a Villa."
+    "Aston Villa viene de ganarle 2-0 a Chelsea el lunes y no pierde en la liga hace 12 partidos, pero su casa ha sido otra historia: de 8 juegos ahí ganó 2 y empató 4. Va a querer la pelota y atacar por fuera, solo que le falta medio campo: João Gomes está suspendido y Onana y Goretzka siguen lesionados. Atrás tampoco está Lindelöf; su técnico, Emery, dijo que tiene las mismas bajas del lunes.",
+    "Leeds es de los que cuidan bien su arco, y sus rivales le meten menos de lo que valen las ocasiones que le crean. Su problema es viajar: fuera mete muy poco y se quedó en cero en la mitad de esos juegos. Además llega sin Ampadu, que le ordena el medio, sin Aaronson, y con Stach y Gudmundsson muy en duda. Con Okafor las fuentes no coinciden: una lo da fuera, otra en duda y otra dice que ya entrena con el grupo.",
+    "Me lo imagino parejo y trabado, con Leeds esperando atrás y buscando a Calvert-Lewin. Lo que no cuadra es la racha de Villa: gana mucho fuera y se atora en casa, así que el empate está muy vivo. Lo que más me cuesta ver es a Leeds llevándose el partido con tantas piezas del medio en el aire."
    ],
    "f": {
     "l": [
@@ -652,49 +652,69 @@
       "suspendido"
      ],
      [
-      "Goretzka",
-      "lesión, vuelve en enero"
+      "Victor Lindelöf",
+      "lesión muscular en el muslo"
      ],
      [
-      "Onana",
-      "lesión larga"
+      "Amadou Onana",
+      "lesión de rodilla"
      ],
      [
-      "Lindelöf",
-      "lesión, vuelve en enero"
+      "Leon Goretzka",
+      "lesión en el muslo"
      ]
     ],
     "v": [
      [
-      "Aaronson",
-      "lesión larga"
+      "Ethan Ampadu",
+      "suspendido"
      ],
      [
-      "Joseph",
-      "lesión"
+      "Brenden Aaronson",
+      "lesión de tobillo o pie"
      ],
      [
-      "Okafor",
+      "Mateo Joseph",
+      "lesión de rodilla"
+     ],
+     [
+      "Anton Stach",
       "en duda"
      ],
      [
-      "Gudmundsson",
+      "Gabriel Gudmundsson",
+      "en duda"
+     ],
+     [
+      "Noah Okafor",
+      "en duda"
+     ],
+     [
+      "Bahoya",
       "en duda"
      ]
     ]
    },
    "n": [
     {
-     "t": "Leeds viaja con seis jugadores que podrían faltar; Aaronson estará fuera un par de meses.",
-     "f": "Leeds United News",
-     "u": "https://www.leedsunited.news/match-coverage/six-leeds-united-players-could-miss-aston-villa-trip-as-farke-drops-okafor-update/"
+     "t": "Emery dijo que Villa tiene las mismas bajas del lunes y que Lindelöf quizá vuelva después de este partido.",
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/aston-villa-vs-leeds-united-lineups-team-news-gomes-ampadu-26-december.html"
     },
     {
-     "t": "Okafor puede tener que pasar una prueba de última hora. En Villa, Goretzka y Lindelöf no vuelven hasta enero.",
-     "f": "Opta Analyst",
-     "u": "https://theanalyst.com/articles/aston-villa-vs-leeds-united-prediction-premier-league-preview-12-2026"
+     "t": "Leeds pierde a Ampadu por suspensión y a Aaronson y Joseph por lesión; Stach, Okafor, Bahoya y Gudmundsson están en duda.",
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/aston-villa/injury-news/team-news/aston-villa-vs-leeds-injury-suspension-list-predicted-xis_611734.html"
     }
-   ]
+   ],
+   "p": {
+    "id": "LX",
+    "l": null,
+    "t": "Leeds casi no mete fuera, llega con el medio campo roto y Villa no pierde en la liga hace 12 partidos; el empate también sirve.",
+    "p": 0.712,
+    "c": 73,
+    "n": "Aston Villa o empate"
+   }
   },
   "401879196": {
    "t": 1798095844491,
@@ -1167,5 +1187,5 @@
    }
   }
  },
- "hecho": 1798234758228
+ "hecho": 1798238355293
 }
