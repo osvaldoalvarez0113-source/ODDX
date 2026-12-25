@@ -23,3 +23,4 @@
 {"e":"resultado","a":"2026-12-25T19:51:46Z","tipo":"p","key":"nba/401909097","ts":"2026-12-25T17:00:00Z","t":"Spurs +1.5","lado":"PV","l":1.5,"res":1,"fin":"93–91","h":"2ed467380441edeb"}
 {"e":"resultado","a":"2026-12-25T19:51:46Z","tipo":"p","key":"nba/401909097","ts":"2026-12-25T17:00:00Z","t":"Spurs +2.5","lado":"PV","l":2.5,"res":1,"fin":"93–91","h":"be10005fd9a02138"}
 {"e":"cambia","a":"2026-12-25T20:21:02Z","tipo":"p","key":"nba/401909099","ts":"2026-12-25T22:00:00Z","dep":"nba","liga":"NBA","par":"76ers – Lakers","t":"Lakers +5.5","lado":"PL","l":5.5,"p":0.709,"c":66,"kal":true,"dice":"es","ver":"e84df0a1d3","h":"604f805d2a42f2ce"}
+{"e":"cambia","a":"2026-12-25T20:47:19Z","tipo":"p","key":"nba/401909099","ts":"2026-12-25T22:00:00Z","dep":"nba","liga":"NBA","par":"76ers – Lakers","t":"Lakers más de 103.5 puntos","lado":"GL","l":103.5,"p":0.72,"c":72,"kal":true,"dice":"si","ver":"e84df0a1d3","h":"2b8599286f08ba0a"}
