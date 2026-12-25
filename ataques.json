@@ -43,6 +43,49 @@
     }
    ]
   },
+  "401909097": {
+   "t": 1798171188103,
+   "n1": 1798171188103,
+   "j": {
+    "id": "PV",
+    "l": 1.5
+   },
+   "v": "pasa",
+   "c": "Los datos son ciertos y Wembanyama no sale como baja",
+   "m": "Récords, rachas y bajas coinciden en otras fuentes. Lo mejor en contra: a Spurs le faltan Fox y Keldon Johnson, y Knicks tiene sano a su quinteto.",
+   "d": [
+    [
+     "Spurs",
+     "Fox y Keldon Johnson siguen fuera por el muslo. Wembanyama, Castle, Harper y Vassell no aparecen lesionados."
+    ],
+    [
+     "Knicks",
+     "Brunson volvió ante Utah tras tratarse la muñeca. McBride, Shamet, Clarkson y Diawara siguen como bajas; los tres primeros tenían regreso estimado para hoy: confírmalo."
+    ],
+    [
+     "Rachas",
+     "Knicks perdió sus últimos tres, el último en casa ante Utah. Spurs ganó cuatro de cinco y es fuerte de visita."
+    ],
+    [
+     "En contra",
+     "Knicks le ganó la final pasada a Spurs, con varios juegos muy apretados. Pesa algo, pero no alcanza para tumbarla."
+    ]
+   ],
+   "n": [
+    {
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401909097/spurs-knicks"
+    },
+    {
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/san-antonio-spurs/injury-report-vs-knicks-december-25/"
+    },
+    {
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/basketball/san-antonio-spurs/preview/san-antonio-spurs-vs-new-york-knicks-player-props-injury-report-and-prediction--nba_611733.html"
+    }
+   ]
+  },
   "401909099": {
    "t": 1798102382613,
    "n1": 1798102382613,
@@ -79,5 +122,5 @@
    ]
   }
  },
- "hecho": 1798156775611
+ "hecho": 1798171188103
 }
