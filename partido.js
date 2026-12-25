@@ -233,6 +233,8 @@
     K + '.pvAro .bg,' + K + '.pvAro .fg{stroke-width:9}' + K + '.pvAro .c b{font-weight:500}' + K + '.pvJug h3{font-size:21px;font-weight:600;border:0!important}' + K + '[data-pv-dec] .ovaLiga{margin:12px 0 0!important;border-radius:20px!important}' + K + '.pvBar small b{font-size:inherit}' + K + '.pvJug .k{color:#F0CE6B}' +
     K + '.pvTres{gap:8px;border:0;padding:0;margin-top:12px}' + K + '.pvTres>div{background:var(--bg1);border:1px solid var(--line2)!important;border-radius:16px;padding:12px 6px}' +
     K + '.pvTres b{font-weight:600}' +
+    '.pvTres.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.pvTres.n1{grid-template-columns:minmax(0,1fr)}.pvTres.n1>div{display:flex;align-items:baseline;gap:10px;text-align:left}.pvTres.n1 small{flex:none}.pvTres.n1 b{flex:1;min-width:0;margin:0!important}.pvTres.n1 span{flex:none;margin:0}.pvTres.n1 span::after{content:"▾";margin-left:8px;color:var(--mut2)}.pvTres.n1>div[aria-expanded="true"] span::after{content:"▴"}' +
+    K + '.pvTres.n1>div{padding:12px 16px}' +
     K + '.pvOp{display:none}' + K + '.pvBs{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}' +
     '.pvBs i{display:block;height:9px;border-radius:9px;background:#0A0908}.pvBs i u{display:block;height:9px;border-radius:9px;transform-origin:left;animation:pvCrece .8s ease both}.pvBs b{font-weight:600}' +
     '.pvBs .me{background:#F0CE6B}.pvBs .mo{background:var(--dep)}' +
@@ -385,14 +387,16 @@
       var q = j && C && C.enKalshi && d.g ? C.enKalshi(d.g, j) : null;
       return '<div class="pvMs ' + k + '" data-pv-mas="' + k + '" hidden><b>' + para + '</b>' + (j ? '<p>Sale ' + pc(j.p) + ' de 100. Cuesta ' + Math.round(j.c) + '¢: ' + gana10(j) + ', sin la comisión.</p><p>' + (q ? 'Compra el <b>' + q.s + '</b> de «' + esc(q.m) + '» en Kalshi. ' : '') + 'Se pierde si ' + j.pierde + '.</p>' : '') + (extra ? '<p>' + extra + '</p>' : '') + '</div>'; };
     var gx = !g ? 'No hay precio para el ganador.' : (g.p < 0.5 && t.em ? 'Ninguno llega a 50%: el empate sale ' + pc(t.em.p) + '%.' : g.p < 0.55 ? 'Casi una moneda al aire.' : '') + (otro ? ' ' + esc(c.fuente) + ' ve de favorito a ' + esc(c.fav) + ', y DraftKings al otro.' : '');
-    return '<div class="pvTres">' +
+    /* 24-dic-2026 (Osvaldo): la ◆ y la V solo salen cuando hay jugada; el Ganador solo queda en una línea */
+    var hq = igual || !!e, hv = !!v, nc = 1 + (hq ? 1 : 0) + (hv ? 1 : 0);
+    return '<div class="pvTres n' + nc + '">' +
       caja('g', g && g.p < 0.5 ? 'G · Favorito' : 'G · Ganador', g ? g.n.replace(/^Gana /, '') : 'No hay', g ? P(g) : '—', !g) +
-      caja('q', '◆ Equilibrada', igual ? 'La misma ★' : e ? claro(e, c).t : 'No hay', e ? P(e) : 'en este juego', !e) +
-      caja('v', 'V · De valor', v ? claro(v, c).t : 'No hay', v ? P(v) : 'todo a su precio', !v) + '</div>' +
+      (hq ? caja('q', '◆ Equilibrada', igual ? 'La misma ★' : claro(e, c).t, P(e)) : '') +
+      (hv ? caja('v', 'V · De valor', claro(v, c).t, P(v)) : '') + '</div>' +
       mas('g', 'Solo quién gana.', g, gx) +
-      mas('q', 'Paga más que la ★, pero falla más.', igual ? null : e, igual ? 'Hoy es la misma de arriba.' : e ? 'No la juntes con la ★: muchas veces se caen las dos.' : 'Ninguna sale de 55 a 61% con buen precio y razones.') +
-      mas('v', 'Cuesta menos de lo que vale.', v, v ? (v.p < 0.5 ? 'Falla más de la mitad de las veces.' : 'Si está muy barata, busca la noticia antes.') : 'Ahora todas cuestan lo que valen.') +
-      '<p class="pvNota pvTq">Toca un recuadro para ver qué se compra y cómo se pierde.</p>';
+      (hq ? mas('q', 'Paga más que la ★, pero falla más.', igual ? null : e, igual ? 'Hoy es la misma de arriba.' : 'No la juntes con la ★: muchas veces se caen las dos.') : '') +
+      (hv ? mas('v', 'Cuesta menos de lo que vale.', v, v.p < 0.5 ? 'Falla más de la mitad de las veces.' : 'Si está muy barata, busca la noticia antes.') : '') +
+      (nc > 1 ? '<p class="pvNota pvTq">Toca un recuadro para ver qué se compra y cómo se pierde.</p>' : '');
   }
   function porQueHtml(d) {
     if (!d || !d.i) return '';
