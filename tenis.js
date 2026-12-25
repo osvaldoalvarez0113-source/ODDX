@@ -32,12 +32,14 @@
   const LAM_M = 0.05;
   const MER_BANDAS = [[.5, .55, 920, .501], [.55, .6, 1262, .571], [.6, .65, 1197, .642], [.65, .7, 1033, .686], [.7, .75, 908, .709], [.75, .8, 742, .782], [.8, .85, 586, .84], [.85, .9, 421, .898], [.9, 1.01, 437, .961]];
   // Kalshi del partido: mismo día (±1) y los dos apellidos. Devuelve {cA, cB} en centavos de compra y el % sin margen para A
+  /* el mismo jugador aunque ESPN y Kalshi volteen el nombre («Zhang Shuai» y «Shuai Zhang») */
+  const mismoJ = (n1, n2) => { const a = T.normNombre(n1), b = T.normNombre(n2); return !!a && (apellido(a) === apellido(b) || a.split(' ').sort().join(' ') === b.split(' ').sort().join(' ')); };
   function kalshiDe(m) {
     const a = apellido(m.a.nombre), b = apellido(m.b.nombre); if (!a || !b || a === b) return null;
     const d0 = Date.parse(new Date(m.ts).toISOString().slice(0, 10));
-    const g = KAL.find(x => Math.abs(Date.parse(x.d) - d0) <= 864e5 && x.e.length === 2 && x.e.some(e => apellido(e.n) === a) && x.e.some(e => apellido(e.n) === b));
+    const g = KAL.find(x => Math.abs(Date.parse(x.d) - d0) <= 864e5 && x.e.length === 2 && ((mismoJ(x.e[0].n, m.a.nombre) && mismoJ(x.e[1].n, m.b.nombre)) || (mismoJ(x.e[1].n, m.a.nombre) && mismoJ(x.e[0].n, m.b.nombre))));
     if (!g) return null;
-    const eA = g.e.find(e => apellido(e.n) === a), eB = g.e.find(e => apellido(e.n) === b);
+    const der = mismoJ(g.e[0].n, m.a.nombre) && mismoJ(g.e[1].n, m.b.nombre), eA = der ? g.e[0] : g.e[1], eB = der ? g.e[1] : g.e[0];
     return { cA: eA.c, cB: eB.c, pA: Math.min(Math.max((eA.c + 100 - eB.c) / 200, 0.01), 0.99), vol: (eA.vol || 0) + (eB.vol || 0) };
   }
   let PART = [];             // partidos de ESPN (ayer a pasado mañana)
@@ -234,8 +236,14 @@
         cuotas: k && k.cA && k.cB ? { tipo: 'cent', v: [k.cA, k.cB], casa: 'Kalshi', misma: true } : null, bo: an.bestOf === 5 ? 5 : 3 });
     } catch (e) { return '<div class="nota">No se pudo armar el paso a paso de este partido.</div>'; }
   }
+  const RONDA = { 'Final': 'Final', 'Semifinal': 'Semifinal', 'Quarterfinal': 'Cuartos de final', 'Round 1': '1.ª ronda', 'Round 2': '2.ª ronda', 'Round 3': '3.ª ronda', 'Round 4': '4.ª ronda', 'Round of 16': 'Octavos de final', 'Round Robin': 'Fase de grupos', 'Qualifying Final': 'Final de la clasificación' };
+  const rondaTxt = r => RONDA[r] || String(r || '').replace(/^Qualifying.*/i, 'Clasificación');
+  function enlazarSup(el, m, tab) { const sel = el.querySelector('.supSel'); if (sel) sel.onchange = () => { const o = LS.get(K.sup) || {}; o[m.ev.id] = sel.value; LS.set(K.sup, o); PART.forEach(x => { if (x.ev.id === m.ev.id) x._an = null; }); pintarJuegos(); const g = document.querySelector('#juegos .game[data-id="' + m.id + '"]'); if (g) { g.classList.add('open'); pintarCuerpo(g.querySelector('.body'), m, tab); } }; }
   function pintarCuerpo(bd, m, tab) {
     const an = analisis(m);
+    /* pantalla nueva del partido (partidotenis.js); con «Pantalla del partido: la de antes» sigue la de abajo */
+    try { if (window.OVAPartidoTenis && window.OVAPartidoTenis.montar(bd, m, an, { cansado, marcador: marcadorTxt, ronda: rondaTxt, paso: htmlPaso, mercados: htmlMercados, veredicto: htmlVeredicto, kpi: kpiOculto })) { enlazarSup(bd, m, 'ver'); return; } } catch (e) { if (window.console) console.error('partidotenis.js', e); }
+    bd.onclick = null; bd.removeAttribute('data-pv-fav');
     const tabs = [['ver', 'Veredicto'], ['paso', 'Paso a paso'], ['mer', 'Sets y games'], ['jug', 'Jugadores']];
     bd.innerHTML = `<div class="tabs">${tabs.map(([k, n]) => `<button class="tb${k === tab ? ' on' : ''}" data-t="${k}">${n}</button>`).join('')}</div><div class="pane on"></div>${kpiOculto(an)}`;
     bd.querySelector('.tabs').onclick = e => { const b = e.target.closest('.tb'); if (b) pintarCuerpo(bd, m, b.dataset.t); };
@@ -244,8 +252,7 @@
     if (tab === 'paso') { pane.innerHTML = htmlPaso(m, an); if (window.OVAPaso) window.OVAPaso.enlazar(pane); }   /* 📐 Paso a paso: pasoapaso.js */
     if (tab === 'mer') pane.innerHTML = htmlMercados(m, an);
     if (tab === 'jug') pane.innerHTML = htmlJugadores(m, an);
-    const sel = pane.querySelector('.supSel');
-    if (sel) sel.onchange = () => { const o = LS.get(K.sup) || {}; o[m.ev.id] = sel.value; LS.set(K.sup, o); PART.forEach(x => { if (x.ev.id === m.ev.id) x._an = null; }); pintarJuegos(); const g = document.querySelector('#juegos .game[data-id="' + m.id + '"]'); if (g) { g.classList.add('open'); pintarCuerpo(g.querySelector('.body'), m, tab); } };
+    enlazarSup(pane, m, tab);
     const inp = pane.querySelector('.cuotaIn');
     if (inp) inp.oninput = () => {
       const out = pane.querySelector('.rvVal'), v = +inp.value;

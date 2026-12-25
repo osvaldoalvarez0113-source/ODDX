@@ -6,7 +6,7 @@
    =================================================================== */
 const fs = require('fs');
 const API = 'https://api.elections.kalshi.com/trade-api/v2';
-const SERIES = { nba: 'KXNBAGAME', nhl: 'KXNHLGAME', nfl: 'KXNFLGAME', tenis: ['KXATPMATCH', 'KXWTAMATCH'] };   // tenis: ATP y WTA juntos (n = nombre del jugador)
+const SERIES = { nba: 'KXNBAGAME', nhl: 'KXNHLGAME', nfl: 'KXNFLGAME', tenis: ['KXATPMATCH', 'KXWTAMATCH', 'KXWTACHALLENGERMATCH'] };   // tenis: ATP y WTA juntos, y los WTA 125 (ESPN los trae y salían sin precio) (n = nombre del jugador)
 const MES = { JAN: '01', FEB: '02', MAR: '03', APR: '04', MAY: '05', JUN: '06', JUL: '07', AUG: '08', SEP: '09', OCT: '10', NOV: '11', DEC: '12' };
 
 /* la API trae centavos (yes_ask) o dólares en texto (yes_ask_dollars), según la versión */

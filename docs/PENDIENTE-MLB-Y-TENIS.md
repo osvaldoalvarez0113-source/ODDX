@@ -11,14 +11,17 @@ Osvaldo preguntó si se estaba guardando todo para esos dos deportes. Esta es la
 
 Tiene: modelo propio con base larga, Kalshi (ganador), Veredicto en 4 pasos, forma, memoria, Paso a paso, liga de modelos, Tennis Abstract y sus aciertos.
 
-- [ ] Pantalla del partido con Decidir · Jugadas · Números · Equipos (aquí «Jugadores»), `partido.js`. `tenis.js` repinta todo el cuerpo en cada pestaña
-- [ ] La jugada de OVA con Sí / Espera / No: `calculadora.js` no tiene tenis. Solo hay ganador; `scripts/jugadas.js` devuelve vacío
-- [ ] Más jugadas (sets, juegos): primero ver qué ofrece Kalshi y medir si el % cumple
-- [ ] La lectura contada (`lector.js` / `lectorus.js`) y la pantalla ordenada para leer (`lectura.js`)
+- [x] Pantalla del partido con Decidir · Jugadas · Números · Jugadores (24-dic-2026, `partidotenis.js`). Comprobarla con partidos en directo desde el 3-ene
+- [x] La jugada de OVA (solo ganador, `decide` en `partidotenis.js`). `calculadora.js` y Hoy siguen sin tenis
+- [x] Precio de Kalshi en los WTA 125 (`KXWTACHALLENGERMATCH`) y nombres volteados («Zhang Shuai»)
+- [ ] El «#» junto al nombre es a veces el puesto en el torneo (cabeza de serie) y no el ranking: `curatedRank` de ESPN. Con jugadores sin partidos en la base entra en `T.prior(rk)` y puede inflar su %. Comprobar y medir antes de tocarlo
+- [ ] Precio de sets y games: Kalshi vende `KXATPSETWINNER`, `KXATPGTOTAL` y `KXATPGSPREAD` (vistos en nov y dic de 2026; en la WTA no salió ninguno). Leerlos y medir si el % cumple
+- [x] La lectura contada (`lectura` en `partidotenis.js`)
 - [ ] Los 3 filtros: los agentes 1 y 2 no miran tenis (`scripts/agente.js`)
 - [ ] El peligro en su contexto (saque y resto): ver si hay datos y medir
 - [ ] Bajas de hoy: retirados y tocados
-- [ ] Diseño Noche color dentro del partido, tarjeta con marcador nuevo (`marcador.js`)
+- [x] Diseño Noche color dentro del partido
+- [ ] Tarjeta con marcador nuevo (`marcador.js`)
 - [ ] En Hoy sale solo el % del modelo; no entra en su récord (`uno_registro.js`) ni en `tuspicks.js`
 - [ ] Reloj en vivo: no existe para tenis
 
