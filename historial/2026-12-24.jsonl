@@ -6,3 +6,5 @@
 {"e":"cambia","a":"2026-12-24T23:51:14Z","tipo":"p","key":"nfl/401873140","ts":"2026-12-25T01:15:00Z","dep":"nfl","liga":"NFL","par":"Texans – Eagles","t":"Gana Texans","lado":"V","l":null,"p":0.708,"c":73,"kal":true,"dice":"si","ver":"eef019cc6c","h":"f98e2e70e921c7f6"}
 {"e":"cambia","a":"2026-12-25T00:51:11Z","tipo":"p","key":"nfl/401873140","ts":"2026-12-25T01:15:00Z","dep":"nfl","liga":"NFL","par":"Texans – Eagles","t":"Texans +1.5","lado":"PV","l":1.5,"p":0.752,"c":75,"kal":true,"dice":"si","ver":"eef019cc6c","h":"272c9e2b832c37a5"}
 {"e":"motor","a":"2026-12-25T02:51:04Z","ver":"dd9d7bd9d8","commit":"55025bbe15118f4838894603b60e9adaedcb1f1b","h":"6bbd5c15c5f5f3ff"}
+{"e":"resultado","a":"2026-12-25T04:21:02Z","tipo":"p","key":"nfl/401873140","ts":"2026-12-25T01:15:00Z","t":"Gana Texans","lado":"V","l":null,"res":1,"fin":"17–13","h":"f39e4419ad5d18cb"}
+{"e":"resultado","a":"2026-12-25T04:21:02Z","tipo":"p","key":"nfl/401873140","ts":"2026-12-25T01:15:00Z","t":"Texans +1.5","lado":"PV","l":1.5,"res":1,"fin":"17–13","h":"82953dc0680c64da"}
