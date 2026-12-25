@@ -14,11 +14,12 @@ tenis: mezcla {"modelo":0.343,"tennisabstract":0.657}
 nba: 13 partidos vistos · 12 guardados/refrescados antes de empezar · ESPN 12
 nhl: 11 partidos vistos · 11 guardados/refrescados antes de empezar · ESPN 0
 nfl: con modelo de afuera 16
-nfl: 16 partidos vistos · 15 guardados/refrescados antes de empezar · ESPN 15
+nfl: 16 partidos vistos · 14 guardados/refrescados antes de empezar · ESPN 14
 mlb: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
 futbol: con modelo de afuera 6
 futbol: 7 partidos vistos · 7 guardados/refrescados antes de empezar · ESPN 0
 tenis: con modelo de afuera 0
 tenis: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
+récord: 1 juegos sellados con el titular de ese momento
 avisos: tema privado sí · pendientes 2 · problemas del vigilante 2 · detective 0 grupos
 calificados ahora: 0 · ascensos: 0 · total guardados: 1255
