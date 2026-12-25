@@ -215,6 +215,49 @@
     }
    ]
   },
+  "401909100": {
+   "t": 1798228805369,
+   "n1": 1798228805369,
+   "j": {
+    "id": "PV",
+    "l": 11.5
+   },
+   "v": "pasa",
+   "c": "Kuminga está fuera de verdad y Thunder tiene a Shai y a Caruso",
+   "m": "La baja de Kuminga es de este juego. Lo mejor en contra: a Thunder le faltan seis jugadores y DiVincenzo podría debutar, pero no basta para tumbarla.",
+   "d": [
+    [
+     "Kuminga",
+     "Amaneció en duda por el pie derecho y hoy lo pasaron a fuera. Edwards tampoco juega."
+    ],
+    [
+     "Bajas de Thunder",
+     "Sin Holmgren, Jalen Williams, Wallace, Mitchell, Sorber ni Jaylin Williams. Es la mejor razón para temer una paliza."
+    ],
+    [
+     "Quién sí está en Thunder",
+     "Shai no sale con ninguna lesión y Caruso aparece disponible después de perderse cuatro juegos."
+    ],
+    [
+     "DiVincenzo",
+     "Sigue en duda; sería su primer juego de la temporada después de la lesión del talón de Aquiles."
+    ]
+   ],
+   "n": [
+    {
+     "f": "CBS Sports",
+     "u": "https://www.cbssports.com/fantasy/basketball/news/timberwolves-jonathan-kuminga-wont-play-christmas-day/"
+    },
+    {
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/minnesota-timberwolves/timberwolves-thunder-injury-report-anthony-edwards-jalen-williams/"
+    },
+    {
+     "f": "Predictem",
+     "u": "https://www.predictem.com/nba/thunder-at-timberwolves-christmas-day-nba-preview-who-plays/"
+    }
+   ]
+  },
   "401909101": {
    "t": 1798217953637,
    "n1": 1798217953637,
@@ -259,5 +302,5 @@
    ]
   }
  },
- "hecho": 1798225132010
+ "hecho": 1798228805369
 }
