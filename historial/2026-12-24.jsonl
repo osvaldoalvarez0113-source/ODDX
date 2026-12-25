@@ -4,3 +4,4 @@
 {"e":"motor","a":"2026-12-24T17:21:14Z","ver":"eef019cc6c","commit":"85015147ccbe37bfe9788728bc0688107cb78a8e","h":"9e806ba9b7990eaf"}
 {"e":"sale","a":"2026-12-24T19:21:22Z","tipo":"p","key":"nfl/401873140","ts":"2026-12-25T01:15:00Z","dep":"nfl","liga":"NFL","par":"Texans – Eagles","t":"Gana Texans","lado":"V","l":null,"p":0.721,"c":73,"kal":true,"dice":"si","ver":"eef019cc6c","h":"d84698135b7a6083"}
 {"e":"cambia","a":"2026-12-24T23:51:14Z","tipo":"p","key":"nfl/401873140","ts":"2026-12-25T01:15:00Z","dep":"nfl","liga":"NFL","par":"Texans – Eagles","t":"Gana Texans","lado":"V","l":null,"p":0.708,"c":73,"kal":true,"dice":"si","ver":"eef019cc6c","h":"f98e2e70e921c7f6"}
+{"e":"cambia","a":"2026-12-25T00:51:11Z","tipo":"p","key":"nfl/401873140","ts":"2026-12-25T01:15:00Z","dep":"nfl","liga":"NFL","par":"Texans – Eagles","t":"Texans +1.5","lado":"PV","l":1.5,"p":0.752,"c":75,"kal":true,"dice":"si","ver":"eef019cc6c","h":"272c9e2b832c37a5"}
