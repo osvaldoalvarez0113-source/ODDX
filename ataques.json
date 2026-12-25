@@ -43,6 +43,49 @@
     }
    ]
   },
+  "401873141": {
+   "t": 1798196358836,
+   "n1": 1798196358836,
+   "j": {
+    "id": "PL",
+    "l": 1.5
+   },
+   "v": "pasa",
+   "c": "Bears recupera gente y Packers llega corto atrás",
+   "m": "La defensa de pases de Bears tiene varias bajas y ese es el mejor argumento en contra, pero Packers tiene el mismo problema y Bears recupera piezas.",
+   "d": [
+    [
+     "Caleb Williams",
+     "No sale en el reporte de lesionados. Packers ganó el primer cruce del año, pero él no jugó ese día."
+    ],
+    [
+     "Zaga de Bears",
+     "Fuera Gordon, Bryant, Hicks y Phillips. Thieneman ya pasó el protocolo de conmoción y puede jugar."
+    ],
+    [
+     "Esquineros de Packers",
+     "Fuera Cisse y Hadden; le quedan tres disponibles."
+    ],
+    [
+     "Regresos",
+     "Loveland vuelve con Bears. En Packers, Parsons y Jacobs salen sin restricción."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/nfl/packers/onsi/analyzing-final-packers-bears-injury-report-gamble-and-meaning-of-roster-moves"
+    },
+    {
+     "f": "Chicago Bears",
+     "u": "https://chicagobears.com/news/injury-update-colston-loveland-among-three-key-bears-players-expected-to-return-against-packers"
+    },
+    {
+     "f": "Fox 32 Chicago",
+     "u": "https://www.fox32chicago.com/sports/chicago-bears-dillon-thieneman-clears-concuccsion-protocol-packers-christmas-day-game"
+    }
+   ]
+  },
   "401909097": {
    "t": 1798171188103,
    "n1": 1798171188103,
@@ -87,40 +130,48 @@
    ]
   },
   "401909099": {
-   "t": 1798102382613,
+   "t": 1798196358836,
    "n1": 1798102382613,
    "j": {
     "id": "PL",
-    "l": 3.5
+    "l": 5.5
    },
-   "v": "dato",
-   "c": "Falta saber si juegan Doncic y LeBron.",
-   "m": "Doncic salió golpeado anoche y no se sabe si juega. LeBron estaba fuera, pero esa baja era para el juego del miércoles.",
+   "v": "pasa",
+   "c": "Embiid sigue fuera y Lakers ya ganó sin Doncic",
+   "m": "Las bajas en que se apoya OVA son de este juego. Lo que más pesa en contra es que LeBron apunta a volver con 76ers, pero no alcanza para tumbarla.",
    "d": [
     [
-     "Lo mejor en contra",
-     "Doncic se golpeó el muslo contra Denver y no volvió. El equipo no ha dicho si juega en Navidad."
+     "Embiid",
+     "Fuera por el tobillo izquierdo; sería otro juego seguido sin él."
     ],
     [
-     "Dato que no cuadra",
-     "ESPN todavía tiene a LeBron fuera. FOX espera que juegue y Yahoo dice que está en duda."
+     "Doncic",
+     "Descartado por un golpe en el muslo. Este mes Lakers ganó en Denver y a New Orleans sin él, con Reaves al frente."
     ],
     [
-     "Dato comprobado",
-     "Embiid no juega: no lo revisan hasta el 27."
+     "LeBron",
+     "Aparece como probable por la espalda. Faltó el miércoles; todavía no está confirmado que juegue."
+    ],
+    [
+     "Pívots de 76ers",
+     "Hukporti fuera y Bona probable con molestias atrás del muslo."
     ]
    ],
    "n": [
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/luka-doncic-exits-lakers-game-063817772.html"
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/los-angeles-lakers/injury-report-vs-76ers-december-25/"
     },
     {
-     "f": "FOX Sports",
-     "u": "https://www.foxsports.com/nba/lebron-james-player"
+     "f": "Lakers Daily",
+     "u": "https://lakersdaily.com/lakers-get-encouraging-news-on-luka-despite-ruling-him-out-for-christmas-day/"
+    },
+    {
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
     }
    ]
   }
  },
- "hecho": 1798171188103
+ "hecho": 1798196358836
 }
