@@ -216,45 +216,45 @@
    ]
   },
   "401909100": {
-   "t": 1798228805369,
+   "t": 1798243158919,
    "n1": 1798228805369,
    "j": {
     "id": "PV",
-    "l": 11.5
+    "l": 7.5
    },
    "v": "pasa",
-   "c": "Kuminga está fuera de verdad y Thunder tiene a Shai y a Caruso",
-   "m": "La baja de Kuminga es de este juego. Lo mejor en contra: a Thunder le faltan seis jugadores y DiVincenzo podría debutar, pero no basta para tumbarla.",
+   "c": "Bajas confirmadas; el primer cruce acabó por 7",
+   "m": "Kuminga y Edwards no juegan y Shai sí está. En contra: DiVincenzo ya quedó disponible y a Thunder le siguen faltando seis, pero no basta para tumbarla.",
    "d": [
     [
      "Kuminga",
-     "Amaneció en duda por el pie derecho y hoy lo pasaron a fuera. Edwards tampoco juega."
-    ],
-    [
-     "Bajas de Thunder",
-     "Sin Holmgren, Jalen Williams, Wallace, Mitchell, Sorber ni Jaylin Williams. Es la mejor razón para temer una paliza."
-    ],
-    [
-     "Quién sí está en Thunder",
-     "Shai no sale con ninguna lesión y Caruso aparece disponible después de perderse cuatro juegos."
+     "El equipo ya lo dio por fuera para este juego. Edwards tampoco está."
     ],
     [
      "DiVincenzo",
-     "Sigue en duda; sería su primer juego de la temporada después de la lesión del talón de Aquiles."
+     "Lo que faltaba por saber: quedó disponible y debuta hoy. Es ayuda nueva para Timberwolves, aunque vuelve de una lesión larga."
+    ],
+    [
+     "Thunder",
+     "Siguen fuera los mismos seis, con Holmgren y Jalen Williams. Shai, Hartenstein y Caruso salen en el quinteto, sin confirmar todavía."
+    ],
+    [
+     "Cruce del año",
+     "Timberwolves ganó 113-106 el 25 de noviembre en casa de Thunder: por 7, justo sin llegar a 8."
     ]
    ],
    "n": [
     {
-     "f": "CBS Sports",
-     "u": "https://www.cbssports.com/fantasy/basketball/news/timberwolves-jonathan-kuminga-wont-play-christmas-day/"
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-25/divincenzo-achilles-officially-available-friday"
     },
     {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/minnesota-timberwolves/timberwolves-thunder-injury-report-anthony-edwards-jalen-williams/"
+     "f": "Last Word on Sports",
+     "u": "https://lastwordonsports.com/basketball/2026/12/25/timberwolves-injury-rep/"
     },
     {
-     "f": "Predictem",
-     "u": "https://www.predictem.com/nba/thunder-at-timberwolves-christmas-day-nba-preview-who-plays/"
+     "f": "FantasyData",
+     "u": "https://fantasydata.com/nba/starting-lineups"
     }
    ]
   },
@@ -302,5 +302,5 @@
    ]
   }
  },
- "hecho": 1798232331769
+ "hecho": 1798243158919
 }
