@@ -89,3 +89,4 @@ Auditorías, mediciones y rondas de diseño de OVA, por tema.
 - [MEDICION-MOTIVACION-2026-12.md](MEDICION-MOTIVACION-2026-12.md): motivación (lo que se juega cada equipo) en ligas, NBA y copas; existe al final de temporada pero el precio ya la trae; no entra al %.
 - [MEDICION-EQUILIBRADA-2026-12.md](MEDICION-EQUILIBRADA-2026-12.md): la ◆ Equilibrada (55 a 61%, 62¢ o menos, con razones): decía 57.8% y pasó 58.0% en 5,456 juegos; paga más que la ★ porque falla más. También: entre jugadas parecidas la ★ acierta lo mismo que las otras.
 - El lector del partido y el agente: `LECTOR-2026-12.md`, `AGENTE-LECTURA.md` (agente 1, propone) y `AGENTE-ATACA.md` (agente 2, la ataca) (24-dic-2026). Cuánto cambia el juego si uno se va arriba (NHL y NFL): `MEDICION-GUION-US-2026-12.md`.
+- [PENDIENTE-MLB-Y-TENIS.md](PENDIENTE-MLB-Y-TENIS.md): **lista única de lo que falta llevar a MLB y a tenis**, con sus fechas (24-dic-2026).
