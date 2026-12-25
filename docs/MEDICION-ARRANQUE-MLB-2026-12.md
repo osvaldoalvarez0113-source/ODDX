@@ -52,7 +52,7 @@ El precio sigue por delante: 59.2% en las dos primeras semanas, contra 54.5% de 
 
 ## Lectura
 
-Ayuda mucho en las primeras dos semanas, cuando la app mira promedios de tres o cuatro juegos, y muy poco después. **Pasa la medición, pendiente del sí de Osvaldo para subirla a la app:** se propone mezclar la ofensiva y las carreras permitidas con 20 juegos de la temporada pasada, jalada 35% a la liga.
+Ayuda mucho en las primeras dos semanas, cuando la app mira promedios de tres o cuatro juegos, y muy poco después. **Pasa la medición y está en la app desde el 24-dic-2026, con el sí de Osvaldo:** mezcla la ofensiva y las carreras permitidas con 20 juegos de la temporada pasada, jalada 35% a la liga.
 
 Límites: el peso 0.65 de la temporada pasada se fijó de antemano; el simulador no lleva el 30% de los últimos 14 días que sí usa la app; no sabe de cambios de jugadores en el invierno.
 

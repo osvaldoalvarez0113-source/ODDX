@@ -482,6 +482,7 @@
 
   /* ---------- EL LECTOR (24-dic-2026): lector.js en fútbol, lectorus.js en NBA, NHL y NFL; antes del partido. Primero la lectura, después la jugada y cómo se pierde ---------- */
   function lecturaDe(c, d) {
+    if (c.leer) { if (c.fin || !c.u || !(c.ts > Date.now() - 3e5)) return null; try { return c.leer(c, d); } catch (e) { if (root.console) root.console.error('lectura', e); return null; } }   /* MLB: partidomlb.js */
     var X = c.empate ? root.OVALector : root.OVALectorUS; if (!X || !root.OVALector || c.fin || !c.u || !(c.ts > Date.now() - 3e5)) return null;
     try { return X.leer(c, d, c._ex, c.empate ? calificar : calificarUS, c._ag, c._pel); } catch (e) { if (root.console) root.console.error('lector.js', e); return null; }
   }
@@ -500,7 +501,7 @@
     var g = lt.jg; if (!g) return '<p class="ltS">Ahora mismo no hay ninguna que salga 55% o más por 75¢ o menos en Kalshi.</p>';
     var j = g.j, C = root.OVACalculadora, k = j.kal && C && C.enKalshi && d.g ? C.enKalshi(d.g, j) : null, q = claro(j, c), full = d.js.filter(function (x) { return misma(x, j); })[0] || j, no = '';
     if (!g.ova) { var z = d.d ? (d.d.otras || []).filter(function (x) { return misma(x, j); })[0] : null, f = z && z.f ? z.f.length : 0, en = z && z.k ? z.k.length : 0;
-      no = !z ? '' : j.c - 100 * j.p > 3.05 ? 'cuesta más de lo que vale' : f < 2 ? 'pide 2 razones a favor y ' + (f ? 'solo encontró ' + f : 'no encontró ninguna') : en >= f ? 'tiene tantas razones en contra como a favor' : 'no pasa su regla'; }
+      no = !z ? '' : j.c - 100 * j.p > 3.05 ? 'cuesta más de lo que vale' : f < 2 ? c.leer ? 'su regla pide 2 razones en cómo vienen jugando los equipos y ' + (f ? 'solo hay ' + f : 'no hay ninguna') : 'pide 2 razones a favor y ' + (f ? 'solo encontró ' + f : 'no encontró ninguna') : en >= f ? 'tiene tantas razones en contra como a favor' : 'no pasa su regla'; }
     return '<div class="pvJug">' + aro(j.p, d.est === 'si' && !(lt.fi && /^(es|div)$/.test(lt.fi.r)) ? 'si' : '') + '<div class="t"><div class="k">' + (g.ova ? '★ LA JUGADA DE OVA' : 'LA QUE MÁS SALE') + '</div><div class="ltJ">' + (k ? '<span class="ltK">' + k.s + '</span> a «' + esc(k.m) + '»' : q.t) + '</div>' +
       '<div class="s">' + (k ? 'En Kalshi cuesta ' : 'En la casa cuesta ') + Math.round(j.c) + '¢: ' + gana10(j) + '</div></div></div>' +
       '<div class="ltP"><p><b>Se pierde si</b> ' + full.pierde + ': ' + (100 - pc(j.p)) + ' de cada 100.</p>' + (no ? '<p class="m">OVA no la escoge porque ' + no + '.</p>' : '') + '</div>' + (d.aviso ? '<div class="pvAviso">' + esc(d.aviso) + '</div>' : '');
@@ -641,7 +642,7 @@
     return o;
   }
   function filaJugada(j, d, c, lt, sel) {
-    var pie = '', bt = ''; if (lt) { var ps = lt.us ? root.OVALectorUS.pasoEn(j, lt.x, calificarUS) : root.OVALector.pasoEn(j, lt.x, calificar); pie = '<div class="ltPi">' + (j.pierde ? 'Se pierde si ' + j.pierde + '. ' : '') + (ps ? 'Pasó en ' + ps.si + ' de ' + ps.n + '.' : '') + '</div>'; if (c.empate && seCalifica(j.id) && !j.l) bt = '<button type="button" class="ltMas' + (sel && sel.some(function (x) { return misma(x, j); }) ? ' on' : '') + '" data-lt-j="' + j.id + '" aria-label="Juntar ' + esc(txt(j.n)) + '">' + (sel && sel.some(function (x) { return misma(x, j); }) ? '✓' : '＋') + '</button>'; }
+    var pie = '', bt = ''; if (lt) { var ps = lt.x.dep === 'mlb' ? null : lt.us ? root.OVALectorUS.pasoEn(j, lt.x, calificarUS) : root.OVALector.pasoEn(j, lt.x, calificar); pie = '<div class="ltPi">' + (j.pierde ? 'Se pierde si ' + j.pierde + '. ' : '') + (ps ? 'Pasó en ' + ps.si + ' de ' + ps.n + '.' : '') + '</div>'; if (c.empate && seCalifica(j.id) && !j.l) bt = '<button type="button" class="ltMas' + (sel && sel.some(function (x) { return misma(x, j); }) ? ' on' : '') + '" data-lt-j="' + j.id + '" aria-label="Juntar ' + esc(txt(j.n)) + '">' + (sel && sel.some(function (x) { return misma(x, j); }) ? '✓' : '＋') + '</button>'; }
     var q = claro(j, c), tag = d && misma(d.j, j) ? '<em>★ La de OVA · </em>' : d && d.t && d.t.val && d.t.val.j === j ? '<em>De valor · </em>' : '';
     var precio = j.c > 0 && j.c < 100 ? Math.round(j.c) + '¢' + (j.kal ? '' : ' casa') : (j.mod ? 'modelo' : 'sin precio');
     var gn = GRUPO[j.id] === 'han' && c && c.dep === 'nhl' ? 'Línea de gol' : GNOM[GRUPO[j.id]] || 'Jugada';

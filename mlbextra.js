@@ -174,7 +174,8 @@
     } catch (e) { return '<div class="nota">No se pudo armar el paso a paso de este juego.</div>'; }
   }
   function listo() { return !!GAMES; }
-  var API = { cargar: cargar, paso: paso, espnDe: espnDe, buscarEspn: buscarEspn, oddsDe: oddsDe, jugadores: jugadores, resolverProp: resolverProp, ctx: ctx, analisis: analisis, bloques: bloques, listo: listo, razonesMlb: razonesMlb, _set: function (j) { GAMES = leer(j); } };
+  function juegos() { return GAMES; }
+  var API = { cargar: cargar, paso: paso, espnDe: espnDe, buscarEspn: buscarEspn, oddsDe: oddsDe, jugadores: jugadores, resolverProp: resolverProp, ctx: ctx, analisis: analisis, bloques: bloques, juegos: juegos, listo: listo, razonesMlb: razonesMlb, _set: function (j) { GAMES = leer(j); } };
   root.OVAMlbExtra = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   try { if (typeof document !== 'undefined') cargar(); } catch (e) { }

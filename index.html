@@ -2063,6 +2063,23 @@ function standings(year){
     STAND=o; return o;
   }).catch(function(){ STAND={}; return STAND; });
 }
+/* ARRANQUE DE TEMPORADA (25-dic-2026, docs/MEDICION-ARRANQUE-MLB-2026-12.md): con pocos juegos, las carreras por juego de este año son casi suerte.
+   Se mezclan con 20 juegos de la temporada pasada (jalada 35% a la liga). Medido en 2022-2026: en las dos primeras semanas acierta 55.0% en vez de 52.3%.
+   Si la temporada pasada no carga, todo queda como antes. */
+var PREVIA_N=20, PREVIA_K=0.65, PREVIA_C={};
+function previa(year){
+  var y=year-1; if(PREVIA_C[y]) return PREVIA_C[y];
+  return (PREVIA_C[y]=j(API+'/standings?leagueId=103,104&season='+y+'&standingsTypes=regularSeason').then(function(d){
+    var o={eq:{}}, rs=0, n=0;
+    (d.records||[]).forEach(function(rec){ (rec.teamRecords||[]).forEach(function(t){ var g=(+t.wins||0)+(+t.losses||0); if(!t.team||g<50||t.runsScored==null||t.runsAllowed==null) return;
+      o.eq[t.team.id]={rs:t.runsScored/g, ra:t.runsAllowed/g}; rs+=+t.runsScored; n+=g; }); });
+    if(!n) throw new Error('sin temporada pasada'); o.L=rs/n; return o;
+  }).catch(function(){ delete PREVIA_C[y]; return null; }));
+}
+function conPrevia(v,g,prev,id,campo){
+  if(!prev) return v; var t=prev.eq[id], b=t?prev.L+PREVIA_K*(t[campo]-prev.L):prev.L; g=+g||0;
+  return (v==null||!isFinite(v)||!(g>0))?b:(v*g+b*PREVIA_N)/(g+PREVIA_N);
+}
 function mano(id){
   if(cache.mano[id]) return Promise.resolve(cache.mano[id]);
   return j(API+'/people/'+id).then(function(d){
@@ -3397,7 +3414,7 @@ function fila(g,year){
   var hora=new Date(g.gameDate).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
   var el=document.createElement('div');
   el.className='game';
-  el._pk=g.gamePk;
+  el._pk=g.gamePk; el._g=g;
   el._ts=Date.parse(g.gameDate); el._nom={a:(g.teams.away.team&&g.teams.away.team.name)||'', h:(g.teams.home.team&&g.teams.home.team.name)||''};   /* los usa el registro automático (autoregistro.js) */
   el._pit={a:{id:pa?pa.id:null,n:pa?pa.fullName:''},h:{id:pih?pih.id:null,n:pih?pih.fullName:''}};   /* abridor visita / local: lo usan las fotos de interior2.js */
   el.innerHTML='<div class="head"><div class="hrow"><div class="match">'+
@@ -3441,7 +3458,7 @@ function fila(g,year){
       quemados(a.team.id,fecha),quemados(h.team.id,fecha),
       standings(year),historial(a.team.id,fecha),historial(h.team.id,fecha),
       ofensiva14(a.team.id,fecha,year),ofensiva14(h.team.id,fecha,year),
-      kbb3(pa.id,+year),kbb3(pih.id,+year)])
+      kbb3(pa.id,+year),kbb3(pih.id,+year),previa(+year)])
     .then(function(r){
       var mA=r[11], mH=r[12];
       return Promise.all([splitEquipo(a.team.id,mH,year), splitEquipo(h.team.id,mA,year)])
@@ -3451,7 +3468,7 @@ function fila(g,year){
                  techo:techo, cerrado:cerrado,
                  manoA:mA, manoH:mH, splitA:sp[0], splitH:sp[1],
                  qa:r[13], qh:r[14],
-                 stand:r[15], hia:r[16], hih:r[17], o14a:r[18], o14h:r[19], k3a:r[20], k3h:r[21],
+                 stand:r[15], hia:r[16], hih:r[17], o14a:r[18], o14h:r[19], k3a:r[20], k3h:r[21], prev:r[22],
                  gamePk:g.gamePk, fecha:fecha, year:year};
           pintar(el);
           return el._d;
@@ -3525,7 +3542,9 @@ function detalle(x){
   var idA=a.team.id, idH=h.team.id;
   var eA=eraUsado(sea,l5a), eH=eraUsado(seh,l5h);
   var cA=eraCrudo(sea,l5a), cH=eraCrudo(seh,l5h);
-  var rgSeasonA=rgUsado(oa,x.o14a), rgSeasonH=rgUsado(oh,x.o14h);
+  var rgSeasonA=conPrevia(rgUsado(oa,x.o14a),oa.g,x.prev,idA,'rs'), rgSeasonH=conPrevia(rgUsado(oh,x.o14h),oh.g,x.prev,idH,'rs');
+  /* primera salida del año o primer día: sin número propio se usa el de la liga (antes el juego salía sin pronóstico) */
+  if(x.prev){ var LG0=(LIGA_ERA!=null?LIGA_ERA:4.10); if(eA==null) eA=LG0; if(eH==null) eH=LG0; if(ba.era==null) ba={era:LG0,aprox:true}; if(bh.era==null) bh={era:LG0,aprox:true}; }
   if(eA==null||eH==null||rgSeasonA==null||rgSeasonH==null||ba.era==null||bh.era==null)
     return '<div class="status err">Faltan datos de temporada para este juego. Métele los números a mano abajo.</div>';
 
@@ -3538,7 +3557,7 @@ function detalle(x){
   var rgA=rgSeasonA*fA, rgH=rgSeasonH*fH;
 
   /* pitcheo del equipo: carreras que permite por juego ×0.92 (escala del ERA), de la tabla de posiciones */
-  function raEq(id){ var t=x.stand&&x.stand[id]; if(!t||t.ra==null) return null; var g=(t.w||0)+(t.l||0); return g>=10?t.ra/g*0.92:null; }
+  function raEq(id){ var t=x.stand&&x.stand[id]; if(!t||t.ra==null) return null; var g=(t.w||0)+(t.l||0); if(x.prev) return conPrevia(g>0?t.ra/g:null,g,x.prev,id,'ra')*0.92; return g>=10?t.ra/g*0.92:null; }
   var r=ventaja({eraA:eA,eraH:eH,rgA:rgA,rgH:rgH,bpA:ba.era,bpH:bh.era,raA:raEq(idA),raH:raEq(idH),
                  kbbA:kbbUsado(sea),kbbH:kbbUsado(seh),k3A:x.k3a,k3H:x.k3h});
 
@@ -5178,6 +5197,9 @@ document.addEventListener('visibilitychange',function(){
 <script src="jugadores.js"></script>
 <script src="liga.js"></script>
 <script src="prediccion.js"></script>
+<script src="lector.js"></script>
+<script src="partido.js"></script>
+<script src="partidomlb.js"></script>
 <script src="mlbextra.js"></script>
 <script src="sello.js"></script>
  <script src="pinnacle.js"></script>

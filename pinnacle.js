@@ -255,7 +255,7 @@
             (ab?'<div class="rvLs" style="margin-top:8px">'+L('w','Juego de bullpen: el número de OVA depende de un abridor que casi no lanzará.')+'</div>':'')+
             '<div class="v4Ctx" style="border:0;padding-top:0"><div class="v4Et">Tu fórmula OVA (ventaja en carreras)</div><div data-v4-ova></div></div>';
           var cx='<div data-an-ctx>'+window.OVAAnalista.contexto(cx4)+'</div>'+bloq;
-          box.innerHTML=window.OVAVer4.armar({juego:{dep:'mlb',local:(d.h.team||{}).name,visita:(d.a.team||{}).name,ts:d.fecha&&d.fecha.getTime?d.fecha.getTime():0},conclusion:concl,mercado:mk1,modelo:md2,senales:'',contexto:cx}).replace(/^<div class="rv v4">|<\/div>$/g,'');
+          box.innerHTML=window.OVAVer4.armar({juego:{dep:'mlb',local:(d.h.team||{}).name,visita:(d.a.team||{}).name,ts:el._ts||(d.fecha&&d.fecha.getTime?d.fecha.getTime():0)},conclusion:concl,mercado:mk1,modelo:md2,senales:'',contexto:cx}).replace(/^<div class="rv v4">|<\/div>$/g,'');
           box.className='rvM rv v4'; v4=true;
         }
       }catch(e4){ if(window.console) console.error('veredicto 4 pasos',e4); }
@@ -270,6 +270,7 @@
         });
       });
       try{ if(typeof window.ovaHeroMlb==='function') window.ovaHeroMlb(el); }catch(e){}
+      if(window.OVAPartidoMlb) window.OVAPartidoMlb.tras(el,sig);   /* pantalla nueva del partido (partidomlb.js) */
     }catch(e){ if(window.console) console.error('ova veredicto',e); }
   }
 

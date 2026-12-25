@@ -45,7 +45,7 @@ Ninguno se sale de lo normal todavía. NBA y fútbol van por debajo, y el mercad
 
 - **Variables:** ERA del abridor (70% temporada, 30% últimas 5, jalado a su FIP y a la liga), K-BB% de la temporada (jalado a 12% con 60 innings), K-BB% de 3 años, carreras por juego (con ajuste de zurdos y derechos de ±10%), carreras que permite el equipo, localía y bullpen cansado.
 - **Fórmula:** ventaja en carreras = ERA × 0.20 + K-BB% × 10 + K-BB% de 3 años × 5 + ofensiva × 0.75 + pitcheo × 0.80 + 0.55 de local. % = 50 + ventaja × 6, entre 22 y 78.
-- **Fuente:** API oficial de MLB. **Si falta** el ERA, las carreras o el bullpen, no calcula y lo dice; sin K-BB% usa 12%.
+- **Fuente:** API oficial de MLB. **Si falta** el ERA de un abridor que aún no ha lanzado este año, usa el de la liga (desde el 24-dic-2026); si faltan las carreras o el bullpen, no calcula y lo dice; sin K-BB% usa 12%. **Arranque:** los números del equipo se mezclan con 20 juegos de la temporada pasada, jalada 35% a la liga (`previa`, `conPrevia`; `MEDICION-ARRANQUE-MLB-2026-12.md`).
 - **Medido:** 10,276 juegos (2022-2026, pesos reajustados): 56.9% contra 57.9% del mercado.
 - **Límite:** separa abridor y equipo, pero las carreras que permite el equipo incluyen las del propio abridor.
 
