@@ -173,45 +173,45 @@
    ]
   },
   "401909099": {
-   "t": 1798196358836,
+   "t": 1798232331769,
    "n1": 1798102382613,
    "j": {
-    "id": "PL",
-    "l": 5.5
+    "id": "GL",
+    "l": 103.5
    },
    "v": "pasa",
-   "c": "Embiid sigue fuera y Lakers ya ganó sin Doncic",
-   "m": "Las bajas en que se apoya OVA son de este juego. Lo que más pesa en contra es que LeBron apunta a volver con 76ers, pero no alcanza para tumbarla.",
+   "c": "Lakers sigue anotando sin Doncic y 76ers defiende mal",
+   "m": "Lakers ganó cuatro de los cinco juegos sin Doncic. Lo mejor en contra: falta quien más anota y LeBron apunta a volver con 76ers, pero no basta para tumbarla.",
    "d": [
     [
-     "Embiid",
-     "Fuera por el tobillo izquierdo; sería otro juego seguido sin él."
-    ],
-    [
      "Doncic",
-     "Descartado por un golpe en el muslo. Este mes Lakers ganó en Denver y a New Orleans sin él, con Reaves al frente."
+     "Fuera de verdad por un golpe en el muslo derecho del juego del 23. Es quien más puntos mete en Lakers."
     ],
     [
-     "LeBron",
-     "Aparece como probable por la espalda. Faltó el miércoles; todavía no está confirmado que juegue."
+     "Quién sí está en Lakers",
+     "Reaves juega y sube mucho sus puntos cuando falta Doncic. Grimes está disponible y se espera de titular."
     ],
     [
-     "Pívots de 76ers",
-     "Hukporti fuera y Bona probable con molestias atrás del muslo."
+     "Defensa de 76ers",
+     "En sus últimos diez juegos es de las peores de la liga. Embiid y Hukporti están fuera."
+    ],
+    [
+     "LeBron y Bona",
+     "Los dos salen como probables en 76ers; falta la confirmación final."
     ]
    ],
    "n": [
     {
+     "f": "NBA.com (Sixers)",
+     "u": "https://www.nba.com/sixers/news/sixers-at-lakers-christmas-game-preview-injury-report-and-how-to-watch-12-25-2026"
+    },
+    {
+     "f": "Yardbarker",
+     "u": "https://www.yardbarker.com/nba/articles/lebron_james_returns_to_la_as_76ers_face_lakers_without_luka_doncic_injury_report_x_factors_and_prediction/s1_16751_44759299"
+    },
+    {
      "f": "Heavy",
      "u": "https://heavy.com/sports/nba/los-angeles-lakers/injury-report-vs-76ers-december-25/"
-    },
-    {
-     "f": "Lakers Daily",
-     "u": "https://lakersdaily.com/lakers-get-encouraging-news-on-luka-despite-ruling-him-out-for-christmas-day/"
-    },
-    {
-     "f": "TalkBasket",
-     "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
     }
    ]
   },
@@ -302,5 +302,5 @@
    ]
   }
  },
- "hecho": 1798228805369
+ "hecho": 1798232331769
 }
