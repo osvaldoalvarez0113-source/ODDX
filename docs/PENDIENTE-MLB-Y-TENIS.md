@@ -36,6 +36,8 @@ Tiene: su fórmula, El análisis, memoria, forma, Observaciones, Veredicto en 4 
 - [ ] El peligro en su contexto (hits y bases contra carreras): medir como explicación, no para el %
 - [ ] Diseño Noche color dentro del partido, tarjeta con marcador nuevo
 - [ ] Comprobar con juegos de 2027: Jugadores y su cierre solo, el reloj en vivo y el cruce con Kalshi (`KXMLBGAME`)
+- [ ] Mezclar los números del equipo con 20 juegos de la temporada pasada (`MEDICION-ARRANQUE-MLB-2026-12.md`): propuesta, falta el sí de Osvaldo y medir las dos primeras semanas con abridores
+- [ ] La pantalla y la lectura se prueban con juegos de 2026, sin esperar a la temporada (pedido el 24-dic-2026)
 - [ ] Medir si el 35% del modelo en las líneas de MLB ayuda (en los otros casi siempre empeoró)
 - [ ] En vigilancia: favorito de 60%+ que pierde por 1 o 2 en vivo
 
