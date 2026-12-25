@@ -122,11 +122,11 @@
    }
   },
   "401873141": {
-   "t": 1798195212949,
+   "t": 1798220311780,
    "n1": 1798195212949,
    "l": [
     "Chicago llega mejor en la tabla y recupera una pieza grande: vuelve el ala cerrada Colston Loveland, que ya le hizo mucho daño a Green Bay en los playoffs pasados. Lo normal es que Caleb Williams lo busque temprano por el medio y ataque por fuera, porque a los Packers les faltan los esquineros Brandon Cisse y Kamal Hadden y atrás les queda poco repuesto.",
-    "Green Bay se juega la entrada a los playoffs y trae a su gente de ataque: Josh Jacobs y Christian Watson quedaron sin dudas en el reporte. También tiene por dónde entrar, porque Chicago sale sin Coby Bryant, Kyler Gordon, Elijah Hicks y Clark Phillips III en la defensa de pase. El novato Dillon Thieneman sigue en duda en el reporte por una conmoción, aunque otra nota dice que ya lo autorizaron a jugar.",
+    "Green Bay se juega la entrada a los playoffs y sale con su gente de ataque: Josh Jacobs y Christian Watson están activos. Tiene por dónde entrar, porque Chicago juega sin Coby Bryant, Kyler Gordon, Elijah Hicks y Clark Phillips III atrás. Pero la defensa de los Bears llega menos rota de lo que se temía: ya está confirmado que juegan los profundos Dillon Thieneman, que pasó el protocolo de conmoción, y Cam Lewis, aunque una nota dice que Lewis aguanta un tobillo torcido.",
     "Me imagino un juego parejo, con los dos moviendo la pelota por aire y Chicago un poco arriba por estar en casa. Los Bears pasaron de 20 puntos en sus cinco últimos juegos. Lo que no cuadra: Green Bay viene de dejar a su rival en 7 y tiene a Micah Parsons sin dudas. Si él aprieta a Williams toda la tarde, el ataque de Chicago se puede trabar."
    ],
    "f": {
@@ -156,15 +156,19 @@
       "pulgar"
      ],
      [
-      "Dillon Thieneman",
-      "en duda"
-     ],
-     [
       "Colston Loveland",
       "disponible"
      ],
      [
       "Jonah Jackson",
+      "disponible"
+     ],
+     [
+      "Dillon Thieneman",
+      "disponible"
+     ],
+     [
+      "Cam Lewis",
       "disponible"
      ]
     ],
@@ -182,10 +186,6 @@
       "pantorrilla"
      ],
      [
-      "Warren Brinson",
-      "en duda"
-     ],
-     [
       "Josh Jacobs",
       "disponible"
      ],
@@ -196,19 +196,23 @@
      [
       "Micah Parsons",
       "disponible"
+     ],
+     [
+      "Warren Brinson",
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Green Bay juega sin los esquineros Cisse y Hadden; Jacobs, Watson y Parsons salieron del reporte sin dudas.",
-     "f": "SI, Packers On SI",
-     "u": "https://www.si.com/nfl/packers/onsi/analyzing-final-packers-bears-injury-report-gamble-and-meaning-of-roster-moves"
+     "t": "Lista final: Thieneman, Loveland y Cam Lewis juegan con Chicago; Gordon, Phillips y Buddy Johnson no.",
+     "f": "Shaw Local",
+     "u": "https://www.shawlocal.com/bears/2026/12/25/chicago-bears-dillon-thieneman-colston-loveland-cam-lewis-all-active-against-packers-on-christmas/"
     },
     {
-     "t": "Loveland regresa con Chicago y Thieneman ya habría pasado el protocolo de conmoción.",
-     "f": "Yahoo Sports / ClutchPoints",
-     "u": "https://sports.yahoo.com/nfl/articles/bears-week-16-injury-report-082154474.html"
+     "t": "Green Bay sale sin los esquineros Cisse y Hadden; Jacobs y Watson están activos y Warren Brinson debuta en la temporada.",
+     "f": "Yahoo Sports / Packers Wire",
+     "u": "https://sports.yahoo.com/nfl/articles/packers-vs-bears-whos-whos-164554633.html"
     }
    ],
    "p": {
@@ -216,7 +220,7 @@
     "l": 20.5,
     "t": "Chicago recupera a Loveland y ataca a una defensa sin dos de sus esquineros, y viene pasando de esa cifra en sus últimos cinco juegos.",
     "p": 0.695,
-    "c": 74,
+    "c": 72,
     "n": "Bears más de 20.5 puntos"
    }
   },
@@ -1130,5 +1134,5 @@
    }
   }
  },
- "hecho": 1798216710744
+ "hecho": 1798220311780
 }
