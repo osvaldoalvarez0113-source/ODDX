@@ -1052,7 +1052,83 @@
     "c": 72,
     "n": "Thunder menos de 115.5 puntos"
    }
+  },
+  "401909101": {
+   "t": 1798206003535,
+   "n1": 1798206003535,
+   "l": [
+    "Denver llega con el ataque encendido: metió 126 y 132 puntos en sus dos últimos juegos, los dos en Los Ángeles, y Jamal Murray viene de anotar 39. Además estrena piezas: cambió a Aaron Gordon por Rui Hachimura, Kris Dunn y Derrick Jones Jr. Va a buscar que Jokic reparta desde el poste y que Murray castigue al que salga tarde.",
+    "Golden State depende de cómo amanezca el codo derecho de Stephen Curry. Volvió el miércoles, metió 32 con mala puntería y sigue en duda para hoy; sin él, el equipo tiene más derrotas que victorias. Draymond Green también regresó el miércoles y es probable que juegue. Siguen fuera Butler, Moody, Melton y Porzingis, así que la banca queda corta. Ojo: una previa de ayer daba a Curry y a Green por disponibles, pero el reporte posterior los volvió a poner en la lista.",
+    "Lo que no cuadra con ver a Denver tan claro: Golden State ya le ganó las dos veces esta temporada, y por paliza, y en su casa casi no pierde. Aun así, en esas dos derrotas Denver metió 114 y 117. Me imagino un juego de muchos puntos, parejo si Curry está bien, con Denver anotando pase lo que pase."
+   ],
+   "f": {
+    "l": [
+     [
+      "Stephen Curry",
+      "en duda, codo derecho"
+     ],
+     [
+      "Draymond Green",
+      "en duda, abdomen; es probable que juegue"
+     ],
+     [
+      "Jimmy Butler III",
+      "fuera, rodilla derecha"
+     ],
+     [
+      "Moses Moody",
+      "fuera, rodilla"
+     ],
+     [
+      "De'Anthony Melton",
+      "fuera, rodilla izquierda"
+     ],
+     [
+      "Kristaps Porzingis",
+      "fuera, lejos del equipo"
+     ]
+    ],
+    "v": [
+     [
+      "DeMar DeRozan",
+      "fuera, motivos personales"
+     ],
+     [
+      "Trevon Brazile",
+      "fuera, pulgar derecho"
+     ],
+     [
+      "Spencer Jones",
+      "fuera, pulgar"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Curry está en duda por el codo derecho y Draymond Green aparece como probable en el reporte del jueves.",
+     "f": "Yahoo Sports / Heavy",
+     "u": "https://sports.yahoo.com/nba/articles/golden-state-warriors-announce-injury-074459033.html"
+    },
+    {
+     "t": "Golden State ganó los dos cruces de esta temporada: 134-114 en Denver y 142-117 en casa.",
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401909101/nuggets-warriors"
+    },
+    {
+     "t": "Trevon Brazile no juega con Denver por un esguince en el pulgar derecho.",
+     "f": "Last Word On Basketball",
+     "u": "https://lastwordonsports.com/basketball/2026/12/24/warriors-nuggets-xmas/"
+    }
+   ],
+   "p": {
+    "id": "GV",
+    "l": 112.5,
+    "t": "Denver pasó de esa marca en los dos cruces de esta temporada, aun perdiendo por mucho, y llega con el ataque encendido ante una defensa con varias bajas.",
+    "p": 0.734,
+    "c": 73,
+    "n": "Nuggets más de 112.5 puntos"
+   }
   }
  },
- "hecho": 1798198778838
+ "hecho": 1798206003535
 }
