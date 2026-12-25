@@ -121,6 +121,188 @@
     "t": "Veo a Houston un poco mejor, pero sin dos guardias, con Carter enfrente y bajo la lluvia no me fío de su ataque para darlo por ganador."
    }
   },
+  "401873141": {
+   "t": 1798195212949,
+   "n1": 1798195212949,
+   "l": [
+    "Chicago llega mejor en la tabla y recupera una pieza grande: vuelve el ala cerrada Colston Loveland, que ya le hizo mucho daño a Green Bay en los playoffs pasados. Lo normal es que Caleb Williams lo busque temprano por el medio y ataque por fuera, porque a los Packers les faltan los esquineros Brandon Cisse y Kamal Hadden y atrás les queda poco repuesto.",
+    "Green Bay se juega la entrada a los playoffs y trae a su gente de ataque: Josh Jacobs y Christian Watson quedaron sin dudas en el reporte. También tiene por dónde entrar, porque Chicago sale sin Coby Bryant, Kyler Gordon, Elijah Hicks y Clark Phillips III en la defensa de pase. El novato Dillon Thieneman sigue en duda en el reporte por una conmoción, aunque otra nota dice que ya lo autorizaron a jugar.",
+    "Me imagino un juego parejo, con los dos moviendo la pelota por aire y Chicago un poco arriba por estar en casa. Los Bears pasaron de 20 puntos en sus cinco últimos juegos. Lo que no cuadra: Green Bay viene de dejar a su rival en 7 y tiene a Micah Parsons sin dudas. Si él aprieta a Williams toda la tarde, el ataque de Chicago se puede trabar."
+   ],
+   "f": {
+    "l": [
+     [
+      "Coby Bryant",
+      "rodilla"
+     ],
+     [
+      "Kyler Gordon",
+      "muslo"
+     ],
+     [
+      "Elijah Hicks",
+      "dedo del pie"
+     ],
+     [
+      "Clark Phillips III",
+      "rodilla"
+     ],
+     [
+      "Buddy Johnson",
+      "muslo"
+     ],
+     [
+      "Zavier Scott",
+      "pulgar"
+     ],
+     [
+      "Dillon Thieneman",
+      "en duda"
+     ],
+     [
+      "Colston Loveland",
+      "disponible"
+     ],
+     [
+      "Jonah Jackson",
+      "disponible"
+     ]
+    ],
+    "v": [
+     [
+      "Brandon Cisse",
+      "tobillo"
+     ],
+     [
+      "Kamal Hadden",
+      "muslo"
+     ],
+     [
+      "Collin Oliver",
+      "pantorrilla"
+     ],
+     [
+      "Warren Brinson",
+      "en duda"
+     ],
+     [
+      "Josh Jacobs",
+      "disponible"
+     ],
+     [
+      "Christian Watson",
+      "disponible"
+     ],
+     [
+      "Micah Parsons",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Green Bay juega sin los esquineros Cisse y Hadden; Jacobs, Watson y Parsons salieron del reporte sin dudas.",
+     "f": "SI, Packers On SI",
+     "u": "https://www.si.com/nfl/packers/onsi/analyzing-final-packers-bears-injury-report-gamble-and-meaning-of-roster-moves"
+    },
+    {
+     "t": "Loveland regresa con Chicago y Thieneman ya habría pasado el protocolo de conmoción.",
+     "f": "Yahoo Sports / ClutchPoints",
+     "u": "https://sports.yahoo.com/nfl/articles/bears-week-16-injury-report-082154474.html"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 20.5,
+    "t": "Chicago recupera a Loveland y ataca a una defensa sin dos de sus esquineros, y viene pasando de esa cifra en sus últimos cinco juegos.",
+    "p": 0.695,
+    "c": 74,
+    "n": "Bears más de 20.5 puntos"
+   }
+  },
+  "401873142": {
+   "t": 1798195212949,
+   "n1": 1798195212949,
+   "l": [
+    "Aquí se pelea el primer lugar de la Conferencia Americana. Buffalo trae el ataque más fuerte, con Josh Allen y James Cook, y va a querer correr por el centro: Denver no tiene a Alex Singleton, su líder en tacleadas, y tampoco a Jonathon Cooper para apretar por fuera. Jordan Turner sería quien tape el hueco de Singleton.",
+    "Pero Buffalo también llega remendado adelante. No juegan los líneas Zane Durant, Greg Gaines y Landon Jackson, y Greg Rousseau, su mejor cazador de mariscales, está en duda por la rodilla después de perderse dos juegos. Esa defensa permitió 28 y 37 puntos en los últimos dos. Bo Nix tiene con qué aprovecharlo, y en casa Denver no ha perdido. Su pero es que Mike McGlinchey, de la línea ofensiva, está en duda.",
+    "Me imagino un juego cerrado hasta el final, con puntos de los dos lados. Lo que no cuadra es que Denver gana mucho sin mover tanto la pelota: anota más de lo que valen sus yardas. Además un virus pasó por su vestidor esta semana; casi todos quedaron listos, pero Malcolm Roach sigue en duda. El riesgo es que Buffalo controle el reloj por tierra y le deje pocas posesiones a Nix."
+   ],
+   "f": {
+    "l": [
+     [
+      "Alex Singleton",
+      "tobillo"
+     ],
+     [
+      "Jonathon Cooper",
+      "tobillo"
+     ],
+     [
+      "Mike McGlinchey",
+      "en duda"
+     ],
+     [
+      "Malcolm Roach",
+      "en duda"
+     ],
+     [
+      "Nik Bonitto",
+      "disponible"
+     ],
+     [
+      "D.J. Jones",
+      "disponible"
+     ]
+    ],
+    "v": [
+     [
+      "Zane Durant",
+      "cuello"
+     ],
+     [
+      "Greg Gaines",
+      "tobillo"
+     ],
+     [
+      "Landon Jackson",
+      "conmoción"
+     ],
+     [
+      "Keleki Latu",
+      "pulgar"
+     ],
+     [
+      "Greg Rousseau",
+      "en duda"
+     ],
+     [
+      "T.J. Sanders",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Denver pierde a Singleton hasta los playoffs y a Cooper para este juego; el virus del vestidor deja a Roach en duda.",
+     "f": "SI, Broncos On SI",
+     "u": "https://www.si.com/nfl/broncos/onsi/broncos-bills-final-injury-report-illness-still-ripping-through-locker-room"
+    },
+    {
+     "t": "Buffalo esperará hasta cerca del inicio para decidir con Rousseau, que faltó a los últimos dos juegos.",
+     "f": "ClutchPoints",
+     "u": "https://clutchpoints.com/nfl/buffalo-bills/bills-week-16-injury-report-broncos-is-greg-rousseau-playing-christmas-day-showdown-no-1-seed-stake"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 17.5,
+    "t": "Buffalo llega sin tres líneas defensivos y con Rousseau en duda, justo cuando más puntos está permitiendo, y Denver juega en casa.",
+    "p": 0.77,
+    "c": 78,
+    "n": "Broncos más de 17.5 puntos"
+   }
+  },
   "401878731": {
    "t": 1798095844491,
    "n1": 1798095844491,
@@ -601,50 +783,112 @@
     "n": "Knicks menos de 110.5 puntos"
    }
   },
-  "401909099": {
-   "t": 1798102382574,
-   "n1": 1798102382574,
+  "401909098": {
+   "t": 1798195212949,
+   "n1": 1798195212949,
    "l": [
-    "Lakers quiere jugar con el balón en las manos de Doncic, pero ahí está el problema: salió golpeado en un muslo contra Denver y no volvió. Todavía no se sabe si juega en Navidad.",
-    "76ers llega mal, con más derrotas que victorias en estos días y sin Embiid, que no será revisado hasta después del juego. LeBron descansó por la espalda el miércoles y se espera que vuelva para su regreso a Los Ángeles, aunque no es seguro.",
-    "Con Doncic, Lakers tiene con qué mandar en su casa. Sin él, esto se empareja y Maxey puede llevarse el partido. Yo esperaría la lista de bajas antes de mirar nada."
+    "Boston llega con diez victorias seguidas y casi completo: solo falta Amari Williams, que es suplente. Los Celtics juegan despacio, cuidan bien su aro y buscan el triple, y Miami es de los que más triples permite. En casa solo han perdido dos veces.",
+    "Miami quiere lo contrario: correr. Es el equipo que juega más rápido de la liga y tiene a Giannis Antetokounmpo y Bam Adebayo para castigar por dentro. Andrew Wiggins estaba con molestias en la espalda y aparece disponible. El problema es que viene de una paliza en su casa contra Chicago y que su defensa deja muchos puntos.",
+    "La clave es quién pone el ritmo. En Boston me imagino un juego más lento de lo que le gusta a Miami, con los Celtics arriba al final. No espero paliza: varias victorias recientes de Boston fueron por muy poco, y su última salió por tres. El riesgo es que pierda balones, porque Miami los roba bien y ahí corre con Giannis."
+   ],
+   "f": {
+    "l": [
+     [
+      "Amari Williams",
+      "muelas del juicio"
+     ]
+    ],
+    "v": [
+     [
+      "Andrew Wiggins",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Boston solo tiene fuera a Amari Williams; Wiggins figura disponible con Miami.",
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
+    },
+    {
+     "t": "Boston suma diez triunfos seguidos y juega de los más lentos; Miami es el más rápido y viene de caer feo con Chicago.",
+     "f": "Covers",
+     "u": "https://covers.com/nba/heat-vs-celtics-prediction-picks-dec-25-2026"
+    }
+   ],
+   "p": {
+    "id": "L",
+    "l": null,
+    "t": "Boston está casi completo, en casa casi no pierde y defiende bastante mejor que Miami, que además permite muchos triples.",
+    "p": 0.67,
+    "c": 68,
+    "n": "Gana Celtics"
+   }
+  },
+  "401909099": {
+   "t": 1798195212949,
+   "n1": 1798195212949,
+   "l": [
+    "A los dos les falta su figura. Los Lakers no tienen a Luka Doncic, golpeado en el muslo derecho el miércoles contra Denver, y Philadelphia no tiene a Joel Embiid por el tobillo izquierdo. LeBron James, ahora con los 76ers, aparece como probable para enfrentar a su equipo anterior; descansó el miércoles por la espalda.",
+    "Los Lakers ya saben jugar sin Doncic: Austin Reaves toma la pelota y Quentin Grimes entraría de titular, y así ganaron hace poco en Denver. Philadelphia lo tiene más difícil para anotar. Tampoco está Ariel Hukporti, y Adem Bona, el que cubre a Embiid, trae molestias en el muslo aunque es probable que juegue. LeBron ordena el ataque, pero no sabemos cuántos minutos aguanta.",
+    "Me imagino un juego más lento y trabado de lo que sugieren los nombres, decidido por Reaves y por cómo esté LeBron. Lo que no cuadra para los 76ers es su ataque: en sus últimos cinco juegos no pasaron de 111 puntos y perdieron cuatro. El riesgo es que LeBron salga encendido y que la defensa de los Lakers, a la que Denver le metió 132, vuelva a dormirse."
    ],
    "f": {
     "l": [
      [
       "Luka Doncic",
-      "en duda"
+      "golpe en el muslo derecho"
+     ],
+     [
+      "Quentin Grimes",
+      "disponible"
+     ],
+     [
+      "Adou Thiero",
+      "disponible"
      ]
     ],
     "v": [
      [
       "Joel Embiid",
-      "tobillo"
+      "tobillo izquierdo"
+     ],
+     [
+      "Ariel Hukporti",
+      "tendón de Aquiles"
      ],
      [
       "LeBron James",
+      "en duda"
+     ],
+     [
+      "Adem Bona",
       "en duda"
      ]
     ]
    },
    "n": [
     {
-     "t": "Doncic salió del juego contra Denver con un golpe en el muslo y no regresó.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/luka-doncic-exits-lakers-game-063817772.html"
+     "t": "Doncic y Embiid están fuera; LeBron James y Adem Bona aparecen como probables.",
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
     },
     {
-     "t": "LeBron no jugó el miércoles por la espalda; FOX espera que esté listo para Navidad.",
-     "f": "FOX Sports",
-     "u": "https://www.foxsports.com/nba/lebron-james-player"
+     "t": "Sin Doncic, Reaves ha cargado el ataque y Grimes fue titular la última vez.",
+     "f": "Lakers Daily",
+     "u": "https://lakersdaily.com/lakers-get-encouraging-news-on-luka-despite-ruling-him-out-for-christmas-day/"
     }
    ],
    "p": {
-    "id": "PL",
-    "l": 3.5,
-    "t": "76ers va sin Embiid y Lakers juega en su casa; con margen aguanta mejor si Doncic no está entero."
+    "id": "UV",
+    "l": 114.5,
+    "t": "Sin Embiid y con LeBron tocado, a Philadelphia le cuesta anotar: no llegó a esa cifra en ninguno de sus últimos cinco juegos.",
+    "p": 0.64,
+    "c": 65,
+    "n": "76ers menos de 114.5 puntos"
    }
   }
  },
- "hecho": 1798170037787
+ "hecho": 1798195212949
 }
