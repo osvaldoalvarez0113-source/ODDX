@@ -931,18 +931,18 @@
    }
   },
   "401909099": {
-   "t": 1798195212949,
+   "t": 1798234758228,
    "n1": 1798195212949,
    "l": [
-    "A los dos les falta su figura. Los Lakers no tienen a Luka Doncic, golpeado en el muslo derecho el miércoles contra Denver, y Philadelphia no tiene a Joel Embiid por el tobillo izquierdo. LeBron James, ahora con los 76ers, aparece como probable para enfrentar a su equipo anterior; descansó el miércoles por la espalda.",
-    "Los Lakers ya saben jugar sin Doncic: Austin Reaves toma la pelota y Quentin Grimes entraría de titular, y así ganaron hace poco en Denver. Philadelphia lo tiene más difícil para anotar. Tampoco está Ariel Hukporti, y Adem Bona, el que cubre a Embiid, trae molestias en el muslo aunque es probable que juegue. LeBron ordena el ataque, pero no sabemos cuántos minutos aguanta.",
+    "A los dos les falta su figura. Los Lakers no tienen a Luka Doncic, golpeado en el muslo el miércoles contra Denver, y Philadelphia no tiene a Joel Embiid por el tobillo izquierdo. LeBron James, ahora con los 76ers, seguía como probable poco más de una hora antes del juego; descansó el miércoles por la espalda. Lo nuevo es que Adem Bona, el que cubre a Embiid, ya está disponible.",
+    "Los Lakers ya saben jugar sin Doncic: Austin Reaves toma la pelota y se espera a Quentin Grimes de titular. En Philadelphia se esperan Maxey, Edgecombe, Jaylen Brown, LeBron y Bona. Con Bona tienen quien cuide el aro, pero sigue fuera Ariel Hukporti y detrás de él queda poco hombre grande. No encontré que LeBron tenga un límite de minutos anunciado.",
     "Me imagino un juego más lento y trabado de lo que sugieren los nombres, decidido por Reaves y por cómo esté LeBron. Lo que no cuadra para los 76ers es su ataque: en sus últimos cinco juegos no pasaron de 111 puntos y perdieron cuatro. El riesgo es que LeBron salga encendido y que la defensa de los Lakers, a la que Denver le metió 132, vuelva a dormirse."
    ],
    "f": {
     "l": [
      [
       "Luka Doncic",
-      "golpe en el muslo derecho"
+      "golpe en el muslo"
      ],
      [
       "Quentin Grimes",
@@ -968,28 +968,33 @@
      ],
      [
       "Adem Bona",
-      "en duda"
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Doncic y Embiid están fuera; LeBron James y Adem Bona aparecen como probables.",
-     "f": "TalkBasket",
-     "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
+     "t": "Adem Bona pasó a disponible para el juego contra los Lakers.",
+     "f": "Yahoo Sports / HoopsHype",
+     "u": "https://sports.yahoo.com/nba/articles/adem-bona-upgraded-available-sixers-203752887.html"
     },
     {
-     "t": "Sin Doncic, Reaves ha cargado el ataque y Grimes fue titular la última vez.",
-     "f": "Lakers Daily",
-     "u": "https://lakersdaily.com/lakers-get-encouraging-news-on-luka-despite-ruling-him-out-for-christmas-day/"
+     "t": "LeBron James seguía como probable en el reporte de la tarde del viernes.",
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/los-angeles-lakers/lebron-james-lakers-76ers-status/"
+    },
+    {
+     "t": "Doncic, Embiid y Hukporti están fuera.",
+     "f": "NBA.com",
+     "u": "https://www.nba.com/sixers/news/sixers-at-lakers-christmas-game-preview-injury-report-and-how-to-watch-12-25-2026"
     }
    ],
    "p": {
     "id": "UV",
     "l": 114.5,
-    "t": "Sin Embiid y con LeBron tocado, a Philadelphia le cuesta anotar: no llegó a esa cifra en ninguno de sus últimos cinco juegos.",
-    "p": 0.64,
-    "c": 65,
+    "t": "Sin Embiid y con LeBron cuidándose la espalda, a Philadelphia le cuesta anotar: no llegó a esa cifra en ninguno de sus últimos cinco juegos.",
+    "p": 0.704,
+    "c": 69,
     "n": "76ers menos de 114.5 puntos"
    }
   },
@@ -1162,5 +1167,5 @@
    }
   }
  },
- "hecho": 1798231120399
+ "hecho": 1798234758228
 }
