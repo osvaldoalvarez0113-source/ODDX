@@ -33,7 +33,7 @@ temporadas y en las dos mitades.
 ## Qué cambia
 
 Totales y hándicap de NFL, Más/Menos de NHL y goles de fútbol (1.5, 2.5, 3.5 y Ambos anotan): solo el mercado. Siguen igual el hándicap de
-NHL, el **gane** de todos los deportes y MLB (sin medir así). En fútbol, si un partido no tiene precio, queda el Modelo OVA solo.
+NHL, el **gane** de todos los deportes y MLB (medido después: `MEDICION-LINEAS-MLB-2026-12.md`). En fútbol, si un partido no tiene precio, queda el Modelo OVA solo.
 
 ## Qué podría estar mal
 

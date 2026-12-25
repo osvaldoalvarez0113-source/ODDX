@@ -39,7 +39,7 @@ Tiene: su fórmula, El análisis, memoria, forma, Observaciones, Veredicto en 4 
 - [ ] Comprobar con juegos de 2027: Jugadores y su cierre solo, el reloj en vivo y el cruce con Kalshi (`KXMLBGAME`)
 - [x] Mezclar los números del equipo con 20 juegos de la temporada pasada (`previa`/`conPrevia` en `index.html`, 24-dic-2026, `MEDICION-ARRANQUE-MLB-2026-12.md`). No sabe de los cambios del invierno
 - [x] La pantalla y la lectura se prueban con juegos de 2026, sin esperar a la temporada (pedido el 24-dic-2026)
-- [ ] Medir si el 35% del modelo en las líneas de MLB ayuda (en los otros casi siempre empeoró)
+- [x] Medir si el modelo ayuda en las líneas de MLB: no (`MEDICION-LINEAS-MLB-2026-12.md`). El robot ya usaba solo el precio
 - [ ] En vigilancia: favorito de 60%+ que pierde por 1 o 2 en vivo
 
 ## Ya medido: no repetir sin datos nuevos
