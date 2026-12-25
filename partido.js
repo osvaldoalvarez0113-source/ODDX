@@ -545,13 +545,28 @@
   }
   /* escucharla: la voz del teléfono, sin internet ni costo */
   var VOZ = ['<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 010 6M18 6.5a8 8 0 010 11"/></svg>Escucharla', '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Parar'], HABLA = null;
-  function hablando(c) { return !!(HABLA && HABLA.k === c._id && root.speechSynthesis && root.speechSynthesis.speaking); }
+  function hablando(c) { return !!(HABLA && HABLA.k === c._id); }
   function hablar(btn, c, lt) {
-    var V = root.speechSynthesis; if (!V || (!lt && !(c._ag && c._ag.l))) return; var era = hablando(c); try { V.cancel(); } catch (e) { } HABLA = null; if (era) { btn.innerHTML = VOZ[0]; return; }
+    var V = root.speechSynthesis; if (!V || (!lt && !(c._ag && c._ag.l))) return; var era = !!(HABLA && HABLA.k === c._id); if (HABLA) root.clearTimeout(HABLA.t); HABLA = null; try { if (V.speaking || V.pending) V.cancel(); } catch (e) { } if (era) { try { if (root.navigator.audioSession) root.navigator.audioSession.type = 'auto'; } catch (e) { } btn.innerHTML = VOZ[0]; return; }
     var ag = c._ag, t = [lt ? lt.x.l.c + ' contra ' + lt.x.v.c + '. ' + lt.T.t : c.visita + ' en casa de ' + c.local + '.'].concat(ag && ag.l ? ag.l : lt.tx.map(function (z) { return z.p; }));
     if (lt && ag && ag.l) { var q = lt.tx.filter(function (z) { return z.t === 'Con qué me quedo'; })[0]; if (q) t.push(q.p); }
-    var u = t.map(function (x) { var s = new root.SpeechSynthesisUtterance(x.replace(/[«»]/g, '').replace(/(\d)-(\d)/g, '$1 a $2').replace(/¢/g, ' centavos')); s.lang = 'es-US'; return s; }), k = HABLA = { k: c._id, u: u };
-    u[u.length - 1].onend = function () { if (HABLA === k) { HABLA = null; if (root.document.contains(btn)) btn.innerHTML = VOZ[0]; } }; u.forEach(function (s) { V.speak(s); }); btn.innerHTML = VOZ[1];
+    decir(btn, c, V, t.map(function (x) { return x.replace(/[«»]/g, '').replace(/(\d)-(\d)/g, '$1 a $2').replace(/¢/g, ' centavos'); }));
+  }
+  /* Una frase detrás de otra, sin llenar la cola: en el iPhone, cancel() seguido de speak() puede tragarse lo que viene, y la cola se traba (24-dic-2026: a Osvaldo no se le oía).
+     audioSession «playback» = suena aunque el teléfono esté en silencio, como un video. Si en 3 segundos no arranca, prueba una vez más y si no, lo dice en el botón. */
+  function decir(btn, c, V, l) {
+    var k = HABLA = { k: c._id, u: [] }, S = root.navigator && root.navigator.audioSession, n = 0, voz = null, B = function () { return root.document.contains(btn) ? btn : c._body && c._body.querySelector('[data-lt-voz]'); }, pon = function (h) { var b = B(); if (b) b.innerHTML = h; };
+    try { voz = (V.getVoices() || []).filter(function (v) { return /^es([-_](US|MX|419))/i.test(v.lang); })[0] || (V.getVoices() || []).filter(function (v) { return /^es/i.test(v.lang); })[0] || null; } catch (e) { }
+    try { if (S) S.type = 'playback'; } catch (e) { }
+    var fin = function (h) { if (HABLA !== k) return; HABLA = null; root.clearTimeout(k.t); try { if (S) S.type = 'auto'; } catch (e) { } pon(h || VOZ[0]); };
+    var habla = function (otra) {
+      if (HABLA !== k) return; if (n >= l.length) { fin(); return; } var s = new root.SpeechSynthesisUtterance(l[n]), ya = false; k.u = [s]; s.lang = voz ? voz.lang : 'es-US'; if (voz) s.voice = voz;
+      s.onstart = function () { ya = true; k.oido = true; root.clearTimeout(k.t); }; s.onend = function () { if (k.u[0] !== s) return; if (!ya && !k.oido) return; n++; habla(); };
+      s.onerror = function (e) { if (HABLA === k && k.u[0] === s && !/interrupted|cancell?ed/.test((e && e.error) || '')) falla(otra); };
+      root.clearTimeout(k.t); k.t = root.setTimeout(function () { if (!ya && k.u[0] === s) falla(otra); }, 3000); try { V.resume(); V.speak(s); } catch (e) { falla(otra); }
+    };
+    var falla = function (otra) { if (HABLA !== k) return; if (!otra) { k.u = []; try { V.cancel(); } catch (e) { } root.setTimeout(function () { habla(true); }, 300); return; } try { V.cancel(); } catch (e) { } fin('No arrancó la voz. Toca otra vez'); };
+    pon(VOZ[1]); habla();
   }
   /* Números: el guion (reloj.js) y casa contra fuera */
   function guionLt(c, lt, i) {
