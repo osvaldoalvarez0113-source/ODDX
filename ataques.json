@@ -44,45 +44,45 @@
    ]
   },
   "401873141": {
-   "t": 1798196358836,
+   "t": 1798217953637,
    "n1": 1798196358836,
    "j": {
     "id": "PL",
-    "l": 1.5
+    "l": 3.5
    },
    "v": "pasa",
-   "c": "Bears recupera gente y Packers llega corto atrás",
-   "m": "La defensa de pases de Bears tiene varias bajas y ese es el mejor argumento en contra, pero Packers tiene el mismo problema y Bears recupera piezas.",
+   "c": "Lista oficial sin sorpresas: juega Caleb Williams",
+   "m": "Ya salieron los inactivos y no falta nadie nuevo que cambie el partido. Lo peor para Bears es que frena mal la carrera y habrá viento fuerte.",
    "d": [
     [
-     "Caleb Williams",
-     "No sale en el reporte de lesionados. Packers ganó el primer cruce del año, pero él no jugó ese día."
-    ],
-    [
-     "Zaga de Bears",
-     "Fuera Gordon, Bryant, Hicks y Phillips. Thieneman ya pasó el protocolo de conmoción y puede jugar."
-    ],
-    [
-     "Esquineros de Packers",
-     "Fuera Cisse y Hadden; le quedan tres disponibles."
+     "Inactivos de Bears",
+     "Fuera Gordon, Phillips, Buddy Johnson, Ahmed, Keenum y Van den Berg. Todos estaban ya en la lista de OVA."
     ],
     [
      "Regresos",
-     "Loveland vuelve con Bears. En Packers, Parsons y Jacobs salen sin restricción."
+     "Thieneman es titular y Loveland vuelve, aunque se espera que juegue con minutos medidos."
+    ],
+    [
+     "Packers",
+     "Fuera Cisse, Hadden y Oliver. Parsons y Jacobs no aparecen entre los inactivos."
+    ],
+    [
+     "Lo que va en contra",
+     "Viento con rachas fuertes que invita a correr, y Bears es de las peores defensas contra la carrera. Pero Packers corre poco y mal este año."
     ]
    ],
    "n": [
     {
      "f": "Sports Illustrated",
-     "u": "https://www.si.com/nfl/packers/onsi/analyzing-final-packers-bears-injury-report-gamble-and-meaning-of-roster-moves"
+     "u": "https://www.si.com/nfl/bears/onsi/chicago-bears-green-bay-packers-inactives-who-in-out-week-16"
     },
     {
-     "f": "Chicago Bears",
-     "u": "https://chicagobears.com/news/injury-update-colston-loveland-among-three-key-bears-players-expected-to-return-against-packers"
+     "f": "Chicago Sun-Times",
+     "u": "https://chicago.suntimes.com/bears/2026/12/25/bears-packers-inactives-secondary-looking-relatively-solid-for-christmas-day-game"
     },
     {
-     "f": "Fox 32 Chicago",
-     "u": "https://www.fox32chicago.com/sports/chicago-bears-dillon-thieneman-clears-concuccsion-protocol-packers-christmas-day-game"
+     "f": "Packernet",
+     "u": "https://www.packernet.com/blog/2026/12/25/packers-at-bears-christmas-day-run-ball-cage-caleb-steal-one-chicago/"
     }
    ]
   },
@@ -171,7 +171,50 @@
      "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
     }
    ]
+  },
+  "401909101": {
+   "t": 1798217953637,
+   "n1": 1798217953637,
+   "j": {
+    "id": "UV",
+    "l": 126.5
+   },
+   "v": "pasa",
+   "c": "Nuggets no llegó a 127 en ningún cruce con Warriors",
+   "m": "Hizo 114 y 117 en los dos cruces del año. En contra: viene de meter 132 y Warriors recibió 128 y 129 en dos de sus últimos cinco.",
+   "d": [
+    [
+     "Cruces del año",
+     "Warriors ganó los dos, 134-114 y 142-117. Nuggets se quedó lejos de 127 en ambos."
+    ],
+    [
+     "Draymond Green",
+     "Sale como probable. Si juega, ayuda a la defensa de Warriors; falta la confirmación final."
+    ],
+    [
+     "Stephen Curry",
+     "Está en duda por el codo derecho. Conviene mirarlo otra vez antes de empezar."
+    ],
+    [
+     "Nuggets",
+     "Jokic y Murray no salen en el reporte. DeRozan, Brazile y Spencer Jones están fuera, como decía OVA."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/golden-state-warriors/denver-nuggets-vs-golden-state-warriors-injury-report-december-25-2026"
+    },
+    {
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/denver-nuggets/denver-nuggets-injury-report-golden-state-warriors/"
+    },
+    {
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401909101/nuggets-warriors"
+    }
+   ]
   }
  },
- "hecho": 1798214728609
+ "hecho": 1798217953637
 }
