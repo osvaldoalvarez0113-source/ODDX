@@ -225,12 +225,12 @@
    }
   },
   "401873142": {
-   "t": 1798195212949,
+   "t": 1798231120399,
    "n1": 1798195212949,
    "l": [
-    "Aquí se pelea el primer lugar de la Conferencia Americana. Buffalo trae el ataque más fuerte, con Josh Allen y James Cook, y va a querer correr por el centro: Denver no tiene a Alex Singleton, su líder en tacleadas, y tampoco a Jonathon Cooper para apretar por fuera. Jordan Turner sería quien tape el hueco de Singleton.",
-    "Pero Buffalo también llega remendado adelante. No juegan los líneas Zane Durant, Greg Gaines y Landon Jackson, y Greg Rousseau, su mejor cazador de mariscales, está en duda por la rodilla después de perderse dos juegos. Esa defensa permitió 28 y 37 puntos en los últimos dos. Bo Nix tiene con qué aprovecharlo, y en casa Denver no ha perdido. Su pero es que Mike McGlinchey, de la línea ofensiva, está en duda.",
-    "Me imagino un juego cerrado hasta el final, con puntos de los dos lados. Lo que no cuadra es que Denver gana mucho sin mover tanto la pelota: anota más de lo que valen sus yardas. Además un virus pasó por su vestidor esta semana; casi todos quedaron listos, pero Malcolm Roach sigue en duda. El riesgo es que Buffalo controle el reloj por tierra y le deje pocas posesiones a Nix."
+    "Aquí se pelea el primer lugar de la Conferencia Americana. Buffalo trae el ataque más fuerte, con Josh Allen y James Cook, y va a querer correr por el centro: Denver no tiene a Alex Singleton, su líder en tacleadas, y tampoco a Jonathon Cooper para apretar por fuera. Lo bueno para Denver es que Malcolm Roach sí juega y ayuda a tapar por dentro.",
+    "La noticia de última hora es que Greg Rousseau, el mejor cazador de mariscales de Buffalo, vuelve después de perderse dos juegos por la rodilla, aunque entrenó limitado toda la semana. Le hacía falta: esa defensa permitió 28 y 37 puntos en los últimos dos, y siguen fuera los líneas Zane Durant, Greg Gaines y Landon Jackson. Denver también recibe ayuda, porque Mike McGlinchey juega y le cuida un costado a Bo Nix.",
+    "Me imagino un juego cerrado hasta el final. Las dudas de los dos lados se resolvieron para bien, así que ninguno sacó gran ventaja. Lo que no cuadra es que Denver gana mucho sin mover tanto la pelota: anota más de lo que valen sus yardas. El riesgo es que Buffalo controle el reloj por tierra, le deje pocas posesiones a Nix y se despegue."
    ],
    "f": {
     "l": [
@@ -243,12 +243,24 @@
       "tobillo"
      ],
      [
+      "Kage Casey",
+      "inactivo"
+     ],
+     [
+      "Dallen Bentley",
+      "inactivo"
+     ],
+     [
+      "Tyler Onyedim",
+      "inactivo"
+     ],
+     [
       "Mike McGlinchey",
-      "en duda"
+      "disponible"
      ],
      [
       "Malcolm Roach",
-      "en duda"
+      "disponible"
      ],
      [
       "Nik Bonitto",
@@ -277,8 +289,24 @@
       "pulgar"
      ],
      [
+      "Skyler Bell",
+      "inactivo"
+     ],
+     [
+      "Jude Bowry",
+      "inactivo"
+     ],
+     [
+      "Mike Danna",
+      "inactivo"
+     ],
+     [
+      "Jalon Kilgore",
+      "inactivo"
+     ],
+     [
       "Greg Rousseau",
-      "en duda"
+      "disponible"
      ],
      [
       "T.J. Sanders",
@@ -288,23 +316,23 @@
    },
    "n": [
     {
-     "t": "Denver pierde a Singleton hasta los playoffs y a Cooper para este juego; el virus del vestidor deja a Roach en duda.",
-     "f": "SI, Broncos On SI",
-     "u": "https://www.si.com/nfl/broncos/onsi/broncos-bills-final-injury-report-illness-still-ripping-through-locker-room"
+     "t": "Greg Rousseau está activo con Buffalo tras faltar a dos juegos por la rodilla; en Denver, McGlinchey y Roach también juegan.",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/greg-rousseau-is-active-for-the-bills-against-the-broncos"
     },
     {
-     "t": "Buffalo esperará hasta cerca del inicio para decidir con Rousseau, que faltó a los últimos dos juegos.",
-     "f": "ClutchPoints",
-     "u": "https://clutchpoints.com/nfl/buffalo-bills/bills-week-16-injury-report-broncos-is-greg-rousseau-playing-christmas-day-showdown-no-1-seed-stake"
+     "t": "Denver pierde a Singleton hasta los playoffs y a Cooper para este juego.",
+     "f": "SI, Broncos On SI",
+     "u": "https://www.si.com/nfl/broncos/onsi/broncos-bills-final-injury-report-illness-still-ripping-through-locker-room"
     }
    ],
    "p": {
-    "id": "GL",
-    "l": 17.5,
-    "t": "Buffalo llega sin tres líneas defensivos y con Rousseau en duda, justo cuando más puntos está permitiendo, y Denver juega en casa.",
-    "p": 0.77,
-    "c": 78,
-    "n": "Broncos más de 17.5 puntos"
+    "id": "PL",
+    "l": 6.5,
+    "t": "Denver juega en casa, recupera a McGlinchey y Roach, y la defensa de Buffalo viene permitiendo muchos puntos: lo veo cerrado.",
+    "p": 0.617,
+    "c": 62,
+    "n": "Broncos +6.5"
    }
   },
   "401873143": {
@@ -1134,5 +1162,5 @@
    }
   }
  },
- "hecho": 1798223939543
+ "hecho": 1798231120399
 }
