@@ -780,12 +780,12 @@
    ]
   },
   "401909097": {
-   "t": 1798170037787,
+   "t": 1798216710744,
    "n1": 1798170037787,
    "l": [
     "Se vuelven a ver los finalistas de junio, pero llegan muy distintos. San Antonio trae 26-6 y casi no pierde de visita (14-2). Nueva York va 15-15 y perdió los últimos tres; Josh Hart ya habló del bajón como algo más que crítico.",
-    "El lío de los Knicks está en la banca de guardias: McBride, Shamet y Clarkson siguen fuera en los reportes, y también Diawara. Todo le cae a Jalen Brunson, que se perdió el juego de Cleveland por la muñeca izquierda, se puso una inyección y volvió contra Utah con 29 puntos. Los Spurs tampoco están enteros: sin De'Aaron Fox ni Keldon Johnson, a Castle y Harper les toca llevar el balón, y su ataque ha salido más corto en varios de los últimos juegos.",
-    "Me lo imagino con Wembanyama cerrando el aro y Nueva York viviendo de Brunson y Towns. La defensa de San Antonio sigue firme: cuatro de sus últimos cinco rivales no pasaron de 103. Lo que no cuadra es que los Knicks sí han llegado a 113 o 114 en tres de sus últimos cinco, y en casa y en Navidad pueden calentarse de triple. Aun así, veo más fácil que se queden cortos que un juego de muchos puntos suyos."
+    "La novedad de hoy es que Jordan Clarkson vuelve con los Knicks: ya le dieron permiso después de perderse diez juegos seguidos por el pie. Es un respiro para la banca, aunque viene de un parón y no sé cuántos minutos aguante. Siguen fuera McBride, Shamet y Diawara, así que la carga todavía le cae a Jalen Brunson, que regresó de la muñeca izquierda contra Utah con 29 puntos. Los Spurs siguen sin De'Aaron Fox ni Keldon Johnson: a Castle y Harper les toca llevar el balón, y su ataque ha salido más corto en varios de los últimos juegos.",
+    "Me lo imagino con Wembanyama cerrando el aro y Nueva York viviendo de Brunson y Towns. La defensa de San Antonio sigue firme: cuatro de sus últimos cinco rivales no pasaron de 103. Lo que no cuadra es que los Knicks sí han llegado a 113 o 114 en tres de sus últimos cinco, y en casa y en Navidad pueden calentarse de triple. Y Clarkson es otro que puede anotar desde la banca. Aun así, veo más fácil que se queden cortos que un juego de muchos puntos suyos."
    ],
    "f": {
     "l": [
@@ -799,7 +799,7 @@
      ],
      [
       "Jordan Clarkson",
-      "fascitis plantar, pie derecho"
+      "disponible: vuelve tras diez juegos fuera por el pie derecho"
      ],
      [
       "Mohamed Diawara",
@@ -831,6 +831,11 @@
    },
    "n": [
     {
+     "t": "Clarkson recibió permiso para volver en Navidad ante los Spurs, tras diez juegos fuera por fascitis plantar.",
+     "f": "BasketNews",
+     "u": "https://basketnews.com/news-261891-knicks-receive-promising-injury-update-for-christmas-game-vs-spurs.html"
+    },
+    {
      "t": "Brunson volvió contra Utah tras faltar un juego por la muñeca, y se espera que sea titular ante los Spurs.",
      "f": "Sports Mole",
      "u": "https://www.sportsmole.co.uk/basketball/san-antonio-spurs/preview/san-antonio-spurs-vs-new-york-knicks-player-props-injury-report-and-prediction--nba_611733.html"
@@ -839,19 +844,14 @@
      "t": "Fox, Keldon Johnson y Quaintance siguen fuera con los Spurs para el juego de Navidad.",
      "f": "Heavy",
      "u": "https://heavy.com/sports/nba/san-antonio-spurs/injury-report-vs-knicks-december-25/"
-    },
-    {
-     "t": "El técnico Mike Brown reconoció que en los Knicks nadie está defendiendo bien y que sin Brunson al ataque le costó abrir la cancha.",
-     "f": "Daily News, en Yahoo",
-     "u": "https://sports.yahoo.com/nba/articles/catching-strays-mike-brown-knicks-213000253.html"
     }
    ],
    "p": {
     "id": "UL",
     "l": 110.5,
-    "t": "A los Knicks les faltan varios guardias, Brunson viene tocado de la muñeca y enfrente está una defensa que casi no deja anotar.",
-    "p": 0.72,
-    "c": 71,
+    "t": "Aunque vuelve Clarkson, a los Knicks les siguen faltando dos guardias y enfrente está una defensa que casi no deja anotar.",
+    "p": 0.734,
+    "c": 73,
     "n": "Knicks menos de 110.5 puntos"
    }
   },
@@ -1130,5 +1130,5 @@
    }
   }
  },
- "hecho": 1798206003535
+ "hecho": 1798216710744
 }
