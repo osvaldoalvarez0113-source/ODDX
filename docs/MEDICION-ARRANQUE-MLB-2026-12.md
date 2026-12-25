@@ -34,9 +34,25 @@ Contra lo actual: +31 aciertos de 544, z 3.8 (por temporada 0, +23, +8). En los 
 - Por tramo del equipo: hasta 30 juegos +5; de 30 a 60, −3; de 60 a 100, +21; después, +1.
 - El precio sigue mejor: 57.86%.
 
+## 4. Las primeras semanas con la fórmula completa (abridores incluidos, 2022 a 2026)
+
+1,756 juegos de los primeros 30 días, copiando los cálculos de la app (ERA y FIP jalados, K-BB% de este año y de 3 años).
+
+| Tramo | Juegos | Como hoy | Con 20 juegos de la pasada | |
+|---|---|---|---|---|
+| Días 1 a 14 | 912 | 52.3% | 55.0% | +25, z 5.0 |
+| Días 15 a 30 | 844 | 57.0% | 58.2% | +10, z 1.1 |
+| Los 30 días | 1,756 | 54.6% | 56.5% | +35, z 5.1 |
+
+El error baja en 5 de 5 temporadas en las dos primeras semanas (z 2.1, 2.2, 0.7, 3.1 y 3.2); los aciertos suben en 4 de 5 (en 2024, −3).
+
+**La app no daba número en 427 de esos 912 juegos** (en los cinco primeros días, en ninguno): pide el ERA de este año y el abridor todavía no ha lanzado. En «como hoy» esos juegos se cuentan con el ERA de la liga.
+
+El precio sigue por delante: 59.2% en las dos primeras semanas, contra 54.5% de la fórmula arreglada en los mismos 692 juegos.
+
 ## Lectura
 
-Ayuda mucho en las primeras dos semanas, cuando la app mira promedios de tres o cuatro juegos, y muy poco después. Falta medir la fórmula completa justo en esas dos semanas (hacen falta los abridores de esos días). **No está puesta en la app:** se propone mezclar la ofensiva y las carreras permitidas con 20 juegos de la temporada pasada, jalada 35% a la liga.
+Ayuda mucho en las primeras dos semanas, cuando la app mira promedios de tres o cuatro juegos, y muy poco después. **Pasa la medición, pendiente del sí de Osvaldo para subirla a la app:** se propone mezclar la ofensiva y las carreras permitidas con 20 juegos de la temporada pasada, jalada 35% a la liga.
 
 Límites: el peso 0.65 de la temporada pasada se fijó de antemano; el simulador no lleva el 30% de los últimos 14 días que sí usa la app; no sabe de cambios de jugadores en el invierno.
 
