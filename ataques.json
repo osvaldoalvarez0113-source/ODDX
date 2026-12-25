@@ -129,6 +129,49 @@
     }
    ]
   },
+  "401909098": {
+   "t": 1798225132010,
+   "n1": 1798225132010,
+   "j": {
+    "id": "GL",
+    "l": 109.5
+   },
+   "v": "pasa",
+   "c": "Boston llega completo y no hallé razón seria para tumbarla",
+   "m": "Tatum, Paul George y White salen como titulares probables. Lo único en contra es que Boston juega lento y pierde balones, y no alcanza para pararla.",
+   "d": [
+    [
+     "Quién juega en Boston",
+     "Solo falta Amari Williams, por las muelas del juicio. Tatum, Paul George y Derrick White aparecen en el quinteto probable."
+    ],
+    [
+     "Quién juega en Miami",
+     "Llega sin bajas. Wiggins, que tenía molestias en la espalda, quedó disponible."
+    ],
+    [
+     "Lo mejor en contra",
+     "Boston es de los equipos más lentos de la liga y ha perdido bastantes balones en su racha. Miami, en cambio, es el que más rápido juega."
+    ],
+    [
+     "Cómo llega Miami",
+     "Chicago le metió 143 puntos el 23 de diciembre. Es el primer cruce entre los dos esta temporada."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/boston-celtics-vs-miami-heat-132133253.html"
+    },
+    {
+     "f": "Covers",
+     "u": "https://www.covers.com/nba/heat-vs-celtics-prediction-picks-dec-25-2026"
+    },
+    {
+     "f": "Hot Hot Hoops",
+     "u": "https://hothothoops.com/2026/12/25/miami-heat-boston-celtics-christmas-day-preview-how-watch/"
+    }
+   ]
+  },
   "401909099": {
    "t": 1798196358836,
    "n1": 1798102382613,
@@ -216,5 +259,5 @@
    ]
   }
  },
- "hecho": 1798217953637
+ "hecho": 1798225132010
 }
