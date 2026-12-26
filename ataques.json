@@ -86,6 +86,104 @@
     }
    ]
   },
+  "401873145": {
+   "t": 1798282988288,
+   "n1": 1798282988288,
+   "j": {
+    "id": "UV",
+    "l": 35.5
+   },
+   "v": "pasa",
+   "c": "36 puntos son muchos, aun contra una defensa con bajas",
+   "m": "Burrow juega y a los Colts les faltan piezas atrás, pero llegar a 36 pide un juego casi perfecto. No encontré nada que la tumbe.",
+   "d": [
+    [
+     "Burrow",
+     "Practicó limitado por las costillas, pero no quedó en duda para el juego."
+    ],
+    [
+     "Chase Brown",
+     "En duda por el tobillo, aunque el jueves practicó completo."
+    ],
+    [
+     "Defensa de Colts",
+     "Sin Sauce Gardner, Grover Stewart, CJ Allen ni Walley."
+    ],
+    [
+     "Puntos recientes",
+     "Cincinnati no pasó de 30 en sus últimos cinco juegos."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Bengals",
+     "u": "https://www.bengals.com/news/week-16-2026-injury-report-colts-bengals"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nfl/articles/colts-vs-bengals-week-16-193352376.html"
+    },
+    {
+     "f": "Colts Wire",
+     "u": "https://sports.yahoo.com/nfl/articles/5-key-matchups-watch-colts-181052126.html"
+    }
+   ],
+   "r": {
+    "duda": "¿Puede Burrow hacer una fiesta contra una defensa de Colts tan golpeada?",
+    "pesa": "Cincinnati no pasó de 30 en ninguno de sus últimos cinco juegos, y Burrow viene cuidándose las costillas. Llegar a 36 pide mucho más que un buen día.",
+    "ojo": "A los Colts les faltan Gardner y Walley atrás, justo contra un ataque que vive del pase.",
+    "cambia": "Si cae otro defensivo importante de los Colts a última hora, yo esperaría."
+   }
+  },
+  "401878732": {
+   "t": 1798282988288,
+   "n1": 1798282988288,
+   "j": {
+    "id": "bt",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Los dos llegan con sus goleadores; no hallé cómo tumbarla",
+   "m": "Haaland está sano y Newcastle viene de meter cuatro en Brentford, aun sin Wissa. Las alineaciones todavía no salen.",
+   "d": [
+    [
+     "Haaland",
+     "Sin lesión ni duda; ha sido titular en todos los juegos de liga."
+    ],
+    [
+     "Newcastle sin Wissa",
+     "Suspendido, confirmado. Fernández-Pardo apunta a jugar arriba y viene marcando."
+    ],
+    [
+     "Defensa de Newcastle",
+     "Livramento fuera y Burn en duda por el tobillo."
+    ],
+    [
+     "Lo que frena",
+     "City no gana de visita en liga hace cuatro juegos y Haaland casi no le marca a Newcastle."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/man-city/injury-news/team-news/newcastle-vs-man-city-injury-suspension-list-predicted-xis_611737.html"
+    },
+    {
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/newcastle-vs-man-city-lineups-team-news-burn-kovacic-26-december.html"
+    },
+    {
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/soccer/newcastle-vs-man-city-predicted-lineups-premier-league-12-26-26"
+    }
+   ],
+   "r": {
+    "duda": "¿Puede Newcastle meter el suyo sin Wissa, y City el suyo en una cancha que le cuesta?",
+    "pesa": "Newcastle acaba de meter cuatro en Brentford y su defensa llega tocada, sin Livramento y con Burn en duda. Eso le abre la puerta a los dos.",
+    "ojo": "City crea bastante menos de visita, y Haaland lleva un solo gol en diez juegos contra Newcastle.",
+    "cambia": "Si Haaland o Fernández-Pardo no salen en la alineación, yo la pasaría."
+   }
+  },
   "401878733": {
    "t": 1798257565998,
    "n1": 1798257565998,
@@ -439,7 +537,162 @@
      "u": "https://athlonsports.com/nba/golden-state-warriors/denver-nuggets-vs-golden-state-warriors-injury-report-december-25-2026"
     }
    ]
+  },
+  "401910188": {
+   "t": 1798282988288,
+   "n1": 1798282988288,
+   "j": {
+    "id": "GV",
+    "l": 98.5
+   },
+   "v": "opinion",
+   "c": "Pierden a Coby White y ya se quedaron cortos dos veces con Atlanta",
+   "m": "White se lastimó en el último juego, así que la buena racha de puntos fue con él. Contra Atlanta esta temporada hicieron 81 y 97.",
+   "d": [
+    [
+     "Coby White",
+     "Fuera por la ingle; se lastimó el miércoles contra Orlando."
+    ],
+    [
+     "Otras bajas",
+     "Knueppel y Diabate fuera; Grayson Allen en duda por la rodilla."
+    ],
+    [
+     "Contra Atlanta",
+     "Perdieron 128-81 y 111-97 esta temporada: ninguna de las dos llegó a 99."
+    ],
+    [
+     "A favor",
+     "Pasaron de 98 en sus últimos cinco juegos, y Atlanta tiene seis bajas."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NBC Sports",
+     "u": "https://nbcsports.com/fantasy/basketball/player-news/2026-12-25/kon-kneuppel-hamstring-remains-out-vs-atlanta"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/hornets-vs-hawks-injury-report-223019224.html"
+    },
+    {
+     "f": "At The Hive",
+     "u": "https://atthehive.com/charlotte-hornets-vs-atlanta-hawks-game-30-preview-and-discussion/"
+    },
+    {
+     "f": "Hoops Nightly",
+     "u": "https://hoopsnightly.com/games/2026-12-26-cha-at-atl"
+    }
+   ],
+   "r": {
+    "duda": "¿De dónde salen los puntos de Charlotte sin White ni Knueppel, y con Allen en duda?",
+    "pesa": "Charlotte pasó de 98 en sus últimos cinco juegos y Atlanta también llega con muchas bajas. Pero White se lastimó en el último, así que esa racha no dice cómo anotan sin él.",
+    "ojo": "Es el equipo que menos anota de la liga, y Atlanta ya lo dejó en 81 y en 97 esta temporada.",
+    "cambia": "Si confirman que Grayson Allen juega, la vería con mejores ojos."
+   }
+  },
+  "401910189": {
+   "t": 1798282988288,
+   "n1": 1798282988288,
+   "j": {
+    "id": "PV",
+    "l": 3.5
+   },
+   "v": "pasa",
+   "c": "Indiana sale favorito y no hallé noticia mala que la tumbe",
+   "m": "Busqué por qué está barata y no apareció nada nuevo de peso. Haliburton falta, pero Indiana ganó por mucho en Phoenix sin él.",
+   "d": [
+    [
+     "Haliburton",
+     "Fuera por el muslo; se perdió los últimos cuatro juegos."
+    ],
+    [
+     "Peterson y Green",
+     "Los dos siguen fuera con Utah."
+    ],
+    [
+     "Markkanen y Nurkic",
+     "En duda. Markkanen metió 30 el miércoles en Nueva York."
+    ],
+    [
+     "Lo barato",
+     "No encontré una noticia que lo explique; Braden Smith aparece enfermo."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Utah Jazz",
+     "u": "https://www.nba.com/jazz/news/preview-utah-jazz-return-home-to-host-indiana-pacers"
+    },
+    {
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/indiana-pacers/tyrese-haliburton-injury-status-pacers-jazz-december-26-2026"
+    },
+    {
+     "f": "Predictem",
+     "u": "https://www.predictem.com/nba/pacers-at-jazz-nba-prediction-odds-pick-for-december-26/"
+    },
+    {
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401910189/pacers-jazz"
+    }
+   ],
+   "r": {
+    "duda": "¿Está barata porque hay una noticia mala de Indiana que no se ve?",
+    "pesa": "No encontré esa noticia. Indiana sale favorito en las casas, y sin Haliburton viene de ganar en Phoenix por casi treinta; Utah solo ganó tres veces en su cancha.",
+    "ojo": "Utah acaba de ganar en Nueva York con 30 de Markkanen, y a Indiana le falta su armador.",
+    "cambia": "Si Siakam o Zubac salen fuera a última hora, yo la pasaría."
+   }
+  },
+  "401910190": {
+   "t": 1798282988288,
+   "n1": 1798282988288,
+   "j": {
+    "id": "UV",
+    "l": 118.5
+   },
+   "v": "pasa",
+   "c": "Vuelve Zion, pero New Orleans lleva cinco juegos sin llegar a 115",
+   "m": "El regreso de Zion ayuda a su ataque y es lo único que me frena. Aun así, contra Brooklyn hicieron 111 y 116 esta temporada.",
+   "d": [
+    [
+     "Zion Williamson",
+     "Ya no sale en el reporte de lesiones: vuelve tras faltar un juego."
+    ],
+    [
+     "Mathurin y Matkovic",
+     "Los dos en duda; no juegan desde el 30 de noviembre."
+    ],
+    [
+     "Puntos recientes",
+     "Hicieron 113, 112, 96, 90 y 98 en los últimos cinco."
+    ],
+    [
+     "Contra Brooklyn",
+     "Hicieron 111 y 116 en los dos juegos de esta temporada."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/zion-williamson-back-two-more-030854073.html"
+    },
+    {
+     "f": "Athlon en Yahoo",
+     "u": "https://sports.yahoo.com/nba/articles/pelicans-vs-nets-injury-report-223048364.html"
+    },
+    {
+     "f": "Hoops Nightly",
+     "u": "https://hoopsnightly.com/games/2026-12-26-nop-at-bkn"
+    }
+   ],
+   "r": {
+    "duda": "¿Le alcanza a New Orleans con el regreso de Zion para despertar su ataque?",
+    "pesa": "No llegó a 115 en ninguno de sus últimos cinco juegos, y Zion solo faltó a uno de ellos. Con él tampoco venían anotando mucho.",
+    "ojo": "A Brooklyn ya le hicieron 116 este mes, así que el margen no es tan grande.",
+    "cambia": "Si Zion y Mathurin juegan los dos sin límite de minutos, yo esperaría."
+   }
   }
  },
- "hecho": 1798257565998
+ "hecho": 1798282988288
 }
