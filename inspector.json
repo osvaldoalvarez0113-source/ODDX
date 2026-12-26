@@ -1,0 +1,97 @@
+{
+ "v": 1,
+ "generado": "2026-12-26T07:28:35.147Z",
+ "abiertas": {},
+ "dichas": {},
+ "sello": {
+  "n": 293,
+  "h": "1d6be08f2dbfee3d"
+ },
+ "foto": {
+  "NHL: gana el local": 0.49757,
+  "NHL: Más de 6.5": 0.45965,
+  "NHL: local −1.5": 0.26681,
+  "NHL: goles que salen de un precio": 6.29696,
+  "NFL: gana el local": 0.58433,
+  "NFL: total": 45.708,
+  "NFL: cubre −3.5": 0.48471,
+  "NFL: viento de 15 mph": -3.59,
+  "NBA: gana el local": 0.68284,
+  "NBA: margen": 5.71953,
+  "NBA: total": 224.20496,
+  "NBA: cubre −4.5": 0.53917,
+  "Fútbol: pL": 0.48245,
+  "Fútbol: pD": 0.26312,
+  "Fútbol: pV": 0.25443,
+  "Fútbol: o15": 0.75842,
+  "Fútbol: o25": 0.50635,
+  "Fútbol: o35": 0.28587,
+  "Fútbol: btts": 0.53953,
+  "Fútbol: gol en el 1.er tiempo": 0.72221,
+  "MLB: gana el local": 0.6386,
+  "MLB: gana el local (al revés)": 0.5189,
+  "MLB: por 2 o más": 0.40364,
+  "MLB: Paso a paso, carreras del local": 4.83,
+  "Tenis: gana A en Dura": 0.69819,
+  "Tenis: gana A en Arcilla": 0.60244,
+  "Tenis: gana A en Hierba": 0.64747,
+  "Tenis: primer set": 0.6059,
+  "Tenis: games": 25.12398,
+  "Hoy: goles del local": 1.706,
+  "Hoy: goles de la visita": 1.126,
+  "Hoy: goles NHL del local": 3.50092,
+  "Hoy: jugadas que arma": 1,
+  "Hoy: ¿va una de 55.0% a 56¢?": 1,
+  "Hoy: ¿va una de 54.5% a 54¢?": 0,
+  "Hoy: ¿va una de 65.0% a 68¢?": 1,
+  "Hoy: ¿va una de 65.0% a 69¢?": 0,
+  "Hoy: ¿va una de 74.0% a 75¢?": 1,
+  "Hoy: ¿va una de 76.0% a 76¢?": 0,
+  "Lo más probable, NBA 1": 0.62,
+  "Lo más probable, NBA 2": 0.647,
+  "Lo más probable, NBA 3": 0.681,
+  "Lo más probable, NFL 1": 0.62,
+  "Lo más probable, NFL 2": 0.672,
+  "Lo más probable, NFL 3": 0.724,
+  "Lo más probable, NHL 1": 0.58,
+  "Lo más probable, NHL 2": 0.543,
+  "Lo más probable, NHL 3": 0.643
+ },
+ "cumple": [
+  {
+   "nom": "NBA",
+   "n": 223,
+   "dice": 0.6576591928251124,
+   "pasa": 0.6053811659192825,
+   "z": -1.68605228405423
+  },
+  {
+   "nom": "NHL",
+   "n": 242,
+   "dice": 0.5925702479338841,
+   "pasa": 0.6074380165289256,
+   "z": 0.47495495504017565
+  },
+  {
+   "nom": "NFL",
+   "n": 76,
+   "dice": 0.688736842105263,
+   "pasa": 0.6578947368421053,
+   "z": -0.5954494367439804
+  },
+  {
+   "nom": "Fútbol",
+   "n": 458,
+   "dice": 0.554847161572052,
+   "pasa": 0.5218340611353712,
+   "z": -1.4804512618792833
+  },
+  {
+   "nom": "Tenis",
+   "n": 150,
+   "dice": 0.65198,
+   "pasa": 0.64,
+   "z": -0.31576363996510526
+  }
+ ]
+}
