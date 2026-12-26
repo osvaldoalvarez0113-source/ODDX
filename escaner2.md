@@ -1,0 +1,6 @@
+Futbol: OddsPapi devolvio 96 partidos
+Futbol usable: 10 · descartados {"lejos":86,"empezado":0,"sinPin":0,"sinPrecio":0}
+Muestra nombres: Premier League: Aston Villa vs Leeds United 0.4498/0.2763/0.2739 | Premier League: Everton FC vs Sunderland AFC 0.5001/0.2806/0.2193 | Premier League: Fulham FC vs Brighton & Hove Albion 0.2127/0.2541/0.5333 | Premier League: Ipswich Town vs Brentford FC 0.2047/0.2274/0.5679 | Premier League: Tottenham Hotspur vs AFC Bournemouth 0.4257/0.2768/0.2975 | Premier League: Hull City vs Liverpool FC 0.1516/0.1905/0.6579 | Premier League: Newcastle United vs Manchester City 0.2722/0.2493/0.4786 | Premier League: Coventry City vs Chelsea FC 0.2001/0.2167/0.5833 | Premier League: Manchester United vs Nottingham Forest 0.4628/0.2578/0.2793 | Premier League: Crystal Palace vs Arsenal FC 0.1186/0.1867/0.6947
+Campos de un partido: fixtureId,participant1Id,participant2Id,sportId,tournamentId,seasonId,statusId,hasOdds,startTime,trueStartTime,trueEndTime,updatedAt,bookmakerOdds
+NBA: omitido en esta corrida
+Llamadas este mes (este escaner): 52 de 80
