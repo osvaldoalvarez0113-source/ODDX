@@ -185,52 +185,48 @@
    }
   },
   "401878733": {
-   "t": 1798257565998,
+   "t": 1798304470565,
    "n1": 1798257565998,
    "j": {
     "id": "V",
     "l": null
    },
    "v": "opinion",
-   "c": "Liverpool puede ir sin Van Dijk ni Araujo a una cancha invicta",
-   "m": "La baja de McBurnie es cierta, pero Liverpool también llega tocado atrás y no ganó en sus dos últimas salidas. Hull no pierde en casa y el empate tumba la jugada.",
+   "c": "Liverpool sale sin Van Dijk ni Araujo y Hull no pierde en casa",
+   "m": "La baja de McBurnie es cierta, pero Liverpool llega con la defensa remendada y sin Barcola ni Gakpo. Hull sigue invicto en su estadio, y el empate tumba la jugada.",
    "d": [
     [
      "McBurnie",
-     "Confirmado: lesión muscular, no juega este partido y vuelve ya en enero."
+     "Confirmado: fuera por el muslo y no será corto. Tampoco está Coyle, por un golpe en la cabeza."
     ],
     [
      "Defensa de Liverpool",
-     "Araujo está suspendido y Van Dijk es duda por la rodilla; una fuente lo pone de titular y otras dos no."
+     "Van Dijk no entra ni en la banca y Araujo está suspendido. Salen Gomez y Jacquet de centrales."
     ],
     [
      "Ataque de Liverpool",
-     "Isak no marca desde el 25 de noviembre y Ekitike sigue lesionado."
+     "Isak y Szoboszlai son titulares. Barcola y Gakpo no están y Wirtz empieza en la banca."
     ],
     [
-     "A favor de la jugada",
-     "Hull tiene más bajas: Iroegbunam, Morita y Targett no están, y Coyle y Giles apuntan a no llegar o son duda."
+     "Hull en casa",
+     "Sigue sin perder en su estadio en esta liga."
     ]
    ],
    "n": [
     {
-     "f": "ESPN",
-     "u": "https://www.espn.com/soccer/story/_/id/50871507/liverpool-vs-hull-city-team-news-injury-updates"
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/liverpool/news/no-barcola-wirtz-benched-hull-liverpool-team-news-confirmed_611842.html"
     },
     {
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/soccer/hull-vs-liverpool-predicted-lineups-premier-league-12-26-26"
-    },
-    {
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/hull-city-vs-liverpool-lineups-team-news-van-dijk-araujo-26-december.html"
+     "f": "bet365 News",
+     "u": "https://news.bet365.com/en-gb/article/hull-city-v-liverpool-confirmed-lineups-and-team-news/2026122615312654886"
     }
    ],
    "r": {
-    "duda": "El precio va con Liverpool, pero tu modelo le da más a Hull.",
-    "pesa": "Le creo al precio: Hull va sin McBurnie, su goleador, y casi sin laterales. Tu modelo no cuenta las bajas.",
-    "ojo": "Hull no ha perdido en su casa, y Liverpool no ganó en sus dos últimas salidas.",
-    "cambia": "Si Van Dijk no sale en la alineación, yo la pasaría."
+    "duda": "El precio va con Liverpool y el modelo le da más a Hull: ¿le alcanza a Liverpool con tantos ausentes?",
+    "pesa": "Hull pierde a McBurnie, su goleador, y Liverpool conserva a Isak y Szoboszlai de titulares. Eso ayuda, pero no resuelve la duda porque necesita ganar, no solo ser mejor.",
+    "ojo": "Hull no ha perdido en casa y Liverpool juega sin Van Dijk ni Araujo atrás; un empate basta para perder.",
+    "cambia": "Si Isak o Szoboszlai se caen a última hora en el calentamiento, yo la pasaría sin pensarlo."
    }
   },
   "401878734": {
@@ -899,48 +895,52 @@
    ]
   },
   "401910188": {
-   "t": 1798300903605,
+   "t": 1798304470565,
    "n1": 1798282988288,
    "j": {
-    "id": "GL",
-    "l": 102.5
+    "id": "GV",
+    "l": 96.5
    },
    "v": "pasa",
-   "c": "Hawks anota aun sin Johnson ni McCollum.",
-   "m": "Las bajas de los dos equipos son ciertas. Faltan dos anotadores de Hawks, pero con este mismo quinteto pasó de 102 en cuatro de cinco.",
+   "c": "Hornets anota bien aun con bajas, pero le falta Coby White",
+   "m": "Las bajas son ciertas y Grayson Allen está en duda. Aun así, Hornets hizo 107 o más en sus últimos cinco juegos, uno de ellos con tiempo extra.",
    "d": [
     [
-     "Bajas de Hawks",
-     "Confirmados fuera Johnson, McCollum, Wiggins, Gueye, Newell y Veesaar. No es novedad: el quinteto de los últimos cinco juegos ya era sin Johnson ni McCollum."
-    ],
-    [
      "Bajas de Hornets",
-     "Fuera Diabate, Knueppel y White. Grayson Allen está en duda por la rodilla."
+     "Fuera White, Diabate y Knueppel. Allen está en duda por la rodilla derecha."
     ],
     [
-     "Contra Charlotte este año",
-     "Atlanta hizo 128 y 111 en los dos juegos de esta temporada."
+     "Brandon Miller",
+     "No sale en la lista de lesionados y aparece entre los titulares probables."
     ],
     [
-     "Lo mejor en contra",
-     "Ante Orlando se quedó en 99, y Hornets defiende mejor de lo que dice su récord."
+     "Últimos juegos",
+     "Hizo 129, 107, 108, 121 y 109. En Orlando llegó a 129 aunque White salió lesionado muy temprano."
+    ],
+    [
+     "Contra Hawks",
+     "El 20 de noviembre perdió 111-97: ese día esta jugada salió por muy poco."
     ]
    ],
    "n": [
     {
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/atlanta-hawks/charlotte-hornets-vs-atlanta-hawks-injury-report-december-26-2026"
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401910188/hornets-hawks"
     },
     {
-     "f": "StatChasers",
-     "u": "https://statchasers.com/nba/atlanta-hawks-vs-charlotte-hornets/2026-12-26/"
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/charlotte-hornets/injury-report-vs-hawks-december-26/"
+    },
+    {
+     "f": "WBTV",
+     "u": "https://www.wbtv.com/2026/11/21/jalen-johnson-scores-26-points-with-four-steals-hawks-overcome-slow-start-beat-hornets-111-97/"
     }
    ],
    "r": {
-    "duda": "¿Le alcanzan los puntos a Atlanta sin Jalen Johnson ni CJ McCollum?",
-    "pesa": "El quinteto que queda ya lleva cinco juegos junto y pasó de 102 en cuatro. A Charlotte, además, le hizo 128 y 111 este año. Para mí resuelve la duda.",
-    "ojo": "Con tan poca gente, una mala noche de tiro pesa: contra Orlando se quedaron en 99.",
-    "cambia": "Si Alexander-Walker u Okongwu no salen a última hora, yo la pasaría."
+    "duda": "¿Puede Hornets llegar a 97 puntos sin Coby White y con Grayson Allen en duda?",
+    "pesa": "Hizo 107 o más en cinco juegos seguidos, y en Orlando llegó a 129 con White fuera casi todo el juego. Eso alcanza para dejarla pasar, no para darla por hecha.",
+    "ojo": "El 20 de noviembre Hawks lo dejó en 97 puntos, y ahora le faltan más manos para anotar.",
+    "cambia": "Si Brandon Miller no sale en el quinteto o Allen también queda fuera, yo esperaría."
    }
   },
   "401910189": {
@@ -1144,5 +1144,5 @@
    }
   }
  },
- "hecho": 1798300903605
+ "hecho": 1798304470565
 }
