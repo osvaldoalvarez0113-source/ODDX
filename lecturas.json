@@ -1192,18 +1192,18 @@
    }
   },
   "401892994": {
-   "t": 1798288819861,
+   "t": 1798324754574,
    "n1": 1798288819861,
    "l": [
-    "Clásico de Florida después del descanso navideño. Los Panthers anotan con facilidad: metieron tres o más en cada uno de sus últimos cinco juegos, y Matthew Tkachuk ya está de vuelta. Atrás es otra cosa, porque en cuatro de esos cinco recibieron cuatro o más.",
-    "Tampa llega frío al ataque: un solo gol en cada uno de sus dos últimos juegos. Yanni Gourde no está, pero Brandon Hagel podría volver hoy tras perderse 12 partidos. Al cierre de esta lectura no encontré que el equipo lo confirmara. Vasilevskiy ya regresó de su lesión y paró 31 tiros el martes, aunque ningún equipo ha anunciado portero.",
-    "Me lo imagino apretado y con ritmo. Tampa permite pocos tiros y, si juega Vasilevskiy, es lo que más puede frenar a Florida. Aun así, los locales llegan casi completos y con más gol."
+    "Clásico de Florida después del descanso navideño. Los Panthers anotan con facilidad: metieron tres o más en cada uno de sus últimos cinco juegos, y Matthew Tkachuk ya está de vuelta. Atrás es otra cosa, porque en cuatro de esos cinco recibieron cuatro o más. En la portería va Jacob Markstrom, ya confirmado, que ganó 11 de sus últimas 14 salidas.",
+    "Tampa llega frío al ataque: un solo gol en cada uno de sus dos últimos juegos. La buena noticia es Brandon Hagel, que según la prensa de Florida vuelve hoy tras cerca de un mes fuera; otra página todavía no lo refleja en sus líneas. Siguen sin Gourde, Holmberg, Lilleberg y Geekie. Se espera a Vasilevskiy en la portería, pero no vi confirmación del equipo.",
+    "Me lo imagino apretado y con ritmo. Tampa permite pocos tiros y Vasilevskiy es lo que más puede frenar a Florida. Hagel le da más filo a la visita, pero los locales llegan casi completos y con más gol."
    ],
    "f": {
     "l": [
      [
       "Jonah Gadjovich",
-      "lista de lesionados"
+      "parte alta del cuerpo"
      ]
     ],
     "v": [
@@ -1220,33 +1220,33 @@
       "hombro"
      ],
      [
-      "Brandon Hagel",
-      "en duda, parte baja del cuerpo"
+      "Pontus Holmberg",
+      "lesión sin detallar"
      ],
      [
-      "Pontus Holmberg",
-      "en duda, lista de lesionados"
+      "Brandon Hagel",
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Hagel podría volver hoy tras 12 partidos fuera; el equipo no lo había confirmado.",
-     "f": "The Florida Press",
-     "u": "https://www.thefloridapress.com/news/brandon-hagel-could-return-for-tampa-bay-lightning-saturday-against-panthers-aft"
+     "t": "Hagel vuelve hoy con Tampa; siguen fuera Gourde, Holmberg, Lilleberg y Geekie",
+     "f": "Florida Hockey Now",
+     "u": "https://floridahockeynow.com/tampa-lightning-at-florida-panthers-game-preview-dec-26-2026-sunrise-how-to-watch-stream-lines-goalies-betting-odds/"
     },
     {
-     "t": "Gourde sigue fuera y Gadjovich está en la lista de lesionados.",
-     "f": "ESPN",
-     "u": "https://www.espn.com/nhl/game/_/gameId/401892994/lightning-panthers"
+     "t": "Markstrom confirmado en la portería de Florida; Vasilevskiy, sin confirmar",
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies"
     }
    ],
    "p": {
     "id": "GL",
     "l": 2.5,
-    "t": "Florida ha metido tres o más en sus últimos cinco juegos y recuperó a Tkachuk.",
-    "p": 0.584,
-    "c": 62,
+    "t": "Florida ha metido tres o más en sus últimos cinco juegos y llega casi completo.",
+    "p": 0.607,
+    "c": 61,
     "n": "Panthers más de 2.5 goles"
    }
   },
@@ -2489,12 +2489,12 @@
    }
   },
   "401910190": {
-   "t": 1798285202226,
+   "t": 1798324754574,
    "n1": 1798285202226,
    "l": [
     "Brooklyn ha mejorado en diciembre: ganó 6 de sus últimos 10 y se apoya en Julius Randle, con el novato Mikel Brown Jr. sumando. Le ganó a New Orleans las dos veces que se vieron este año, la última en tiempo extra. Lo que no cuadra es su casa, donde solo ganó 4 de 15. Sigue sin Traore.",
-    "New Orleans lleva seis derrotas seguidas, pero hoy recupera a Zion Williamson: una fuente dice que ya salió del reporte de lesionados, aunque la página de ESPN que vi, más vieja, todavía lo ponía fuera. Sin él perdió los cuatro juegos que faltó, así que su ataque debe verse mejor. Con Mathurin y Matkovic las fuentes no coinciden: unas los dan fuera y otra en duda; los dos llevan casi un mes sin jugar.",
-    "Me lo imagino cerrado. Zion le devuelve puntos cerca del aro a New Orleans, pero su defensa sigue siendo de las que más reciben y eso le da aire a Brooklyn. No me fío de Brooklyn para ganar con comodidad en su casa, pero menos veo a New Orleans saliendo de una racha así con un triunfo holgado."
+    "New Orleans lleva seis derrotas seguidas, pero hoy llega mucho más completo. Zion Williamson ya no sale en el reporte de lesionados, y en la actualización de esta tarde también pasaron a disponibles Mathurin y Matkovic. Una página de anoche todavía los daba fuera, pero es más vieja. Los dos llevan casi un mes parados, así que no sé cuántos minutos les darán.",
+    "Me lo imagino cerrado. New Orleans recupera puntos y banca, aunque su defensa sigue siendo de las que más reciben y eso le da aire a Brooklyn. Con tantos regresos del otro lado y lo mal que le va a Brooklyn en su casa, ya no veo un favorito claro. No encontré las alineaciones confirmadas."
    ],
    "f": {
     "l": [
@@ -2510,24 +2510,24 @@
      ],
      [
       "Bennedict Mathurin",
-      "en duda"
+      "disponible"
      ],
      [
       "Karlo Matkovic",
-      "en duda"
+      "disponible"
      ]
     ]
    },
    "n": [
     {
+     "t": "Mathurin y Matkovic pasaron a disponibles; Traore sigue fuera",
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/236453-nba-injury-report-davis-markkanen-listed-saturday-december-26"
+    },
+    {
      "t": "Zion Williamson salió del reporte de lesionados el viernes",
      "f": "Hoops Nightly",
      "u": "https://hoopsnightly.com/injuries/4215-zion-williamson-cleared"
-    },
-    {
-     "t": "Traore no juega; Mathurin y Matkovic aparecen en duda",
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/brooklyn-nets/new-orleans-pelicans-vs-brooklyn-nets-injury-report-december-26-2026"
     },
     {
      "t": "Brooklyn ganó los dos juegos de este año entre ellos",
@@ -2536,12 +2536,9 @@
     }
    ],
    "p": {
-    "id": "PL",
-    "l": 4.5,
-    "t": "New Orleans lleva seis derrotas seguidas y gana poco fuera; aun con Zion de vuelta, cuesta verlo ganar con ventaja.",
-    "p": 0.709,
-    "c": 66,
-    "n": "Nets +4.5"
+    "id": "ninguna",
+    "l": null,
+    "t": "New Orleans recupera a tres jugadores y Brooklyn casi no gana en su casa; no me fío de ninguno."
    }
   },
   "401910191": {
@@ -2849,5 +2846,5 @@
    }
   }
  },
- "hecho": 1798321140634
+ "hecho": 1798324754574
 }
