@@ -392,45 +392,39 @@
    ]
   },
   "401892995": {
-   "t": 1798286912560,
+   "t": 1798326057576,
    "n1": 1798286912560,
    "j": {
     "id": "PV",
     "l": 1.5
    },
    "v": "pasa",
-   "c": "Islanders le ganó a Bruins hace cuatro días",
-   "m": "Los datos cuadran: Bruins llega mal y perdió 5-2 con este mismo rival. Lo que preocupa es que Sorokin quizá no juegue.",
+   "c": "Sorokin no juega, pero Bruins no viene para ganar por mucho",
+   "m": "Los datos cuadran: Bruins perdió sus últimos cuatro y cayó 5-2 con este rival el martes. Falta Sorokin, pero Varlamov viene de ganar dos seguidas.",
    "d": [
     [
      "Portero de Islanders",
-     "Sorokin estaba en duda el 22 de diciembre y no vi noticia nueva. Se espera a Varlamov, sin confirmar."
+     "Sorokin está fuera por un golpe muscular abajo; sale Varlamov, que paró 17 de 19 el martes."
     ],
     [
-     "Bajas de Bruins",
-     "Siguen fuera los dos Lindholm y Zadorov; Borgen está en duda."
+     "Portero de Bruins",
+     "Se espera a DiPietro, sin confirmar. Ha rendido mejor que Swayman, y es lo que más preocupa."
     ],
     [
-     "Bajas de Islanders",
-     "Horvat, Chaffee y Pulock no están disponibles."
+     "Bajas",
+     "A Islanders le faltan Horvat, Pulock y otros; a Bruins, los dos Lindholm y Zadorov."
     ]
    ],
    "n": [
     {
      "f": "NHL.com",
-     "u": "https://www.nhl.com/islanders/news/game-preview-islanders-vs-bruins-dec-22-2026"
+     "u": "https://www.nhl.com/islanders/news/game-preview-islanders-at-bruins-dec-26-2026"
     },
     {
-     "f": "Daily Faceoff",
-     "u": "https://www.dailyfaceoff.com/starting-goalies/2026-12-26"
+     "f": "Boston Hockey Now",
+     "u": "https://bostonhockeynow.com/2026-12-26-bruins-game-38-notes-lines-watch-islanders/"
     }
-   ],
-   "r": {
-    "duda": "¿Aguanta Islanders cerca en Boston si no tiene a Sorokin en la portería?",
-    "pesa": "Islanders le ganó 5-2 a Bruins el 22 de diciembre, con Varlamov de titular. No hace falta que repita: le basta con no perder por dos o más, y eso me alcanza.",
-    "ojo": "A Islanders le crean más peligro del que dicen los goles que recibe, y Sorokin es quien más tapaba eso.",
-    "cambia": "Si Varlamov tampoco puede jugar y sale un tercer portero, yo la pasaría."
-   }
+   ]
   },
   "401892996": {
    "t": 1798286912560,
@@ -474,139 +468,117 @@
    }
   },
   "401892997": {
-   "t": 1798286912560,
+   "t": 1798326057576,
    "n1": 1798286912560,
    "j": {
     "id": "L",
     "l": null
    },
    "v": "opinion",
-   "c": "La mala racha de Toronto fue en parte con otro portero",
-   "m": "Los récords son ciertos, pero hoy se espera a Stolarz y no a Bobrovsky, y Canadiens puede seguir sin Demidov.",
+   "c": "Canadiens sin Demidov ni Guhle, y Toronto con su mejor portero",
+   "m": "Los récords son ciertos, pero Canadiens ha perdido más de lo que ha ganado en casa, le faltan dos piezas y enfrente se espera a Stolarz, no a Bobrovsky.",
    "d": [
     [
+     "Bajas",
+     "Demidov y Guhle siguen fuera hoy; vuelve Texier."
+    ],
+    [
      "Portero de Toronto",
-     "Bobrovsky jugó los dos últimos juegos y lleva doce derrotas seguidas como titular. Hoy lo probable es Stolarz."
+     "Se espera a Stolarz, con 9 ganados y 7 perdidos. Bobrovsky lleva 12 derrotas seguidas y queda de suplente."
     ],
     [
-     "Demidov",
-     "Tiene un tobillo lastimado y no jugó en el último viaje. No vi confirmado que vuelva."
+     "En casa",
+     "Canadiens va 7-8 en su cancha, y el martes dejó ir dos ventajas en Columbus."
     ],
     [
-     "Portero de Canadiens",
-     "No está anunciado: puede ser Dobes o Fowler."
-    ],
-    [
-     "Entre ellos",
-     "Canadiens ganó los dos juegos de esta temporada, ambos en Toronto."
+     "A favor",
+     "Toronto está entre los peores de la liga y Canadiens suma puntos en seis seguidos."
     ]
    ],
    "n": [
     {
-     "f": "CBS Sports",
-     "u": "https://www.cbssports.com/nhl/news/maple-leafs-look-to-snap-six-game-skid-against-rival-canadiens/"
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/toronto-maple-leafs-montreal-canadiens-game-preview-december-26-2026"
     },
     {
-     "f": "Daily Faceoff",
-     "u": "https://www.dailyfaceoff.com/starting-goalies/2026-12-26"
+     "f": "The Leafs Nation",
+     "u": "https://theleafsnation.com/news/toronto-maple-leafs-lineup-news-anthony-stolarz-projected-start-montreal-canadiens-ben-danford-skates-extra"
+    },
+    {
+     "f": "Sportsnaut",
+     "u": "https://sportsnaut.com/nhl/montreal-canadiens/canadiens-leafs-preview"
     }
-   ],
-   "r": {
-    "duda": "¿Vale tanto la mala racha de Toronto si hoy cambia de portero?",
-    "pesa": "Canadiens ya le ganó dos veces a Toronto este año y sacó puntos en sus últimos seis juegos. Es el mejor de los dos, pero no por tanto como dice la racha.",
-    "ojo": "Los dos crean casi el mismo peligro, Canadiens pierde más de lo que gana en casa y Demidov está en duda.",
-    "cambia": "Si Demidov vuelve y Toronto repite con Bobrovsky, yo sí entraría."
-   }
+   ]
   },
   "401892999": {
-   "t": 1798297286829,
+   "t": 1798326057576,
    "n1": 1798297286829,
    "j": {
     "id": "ML",
     "l": 1.5
    },
    "v": "opinion",
-   "c": "En casa gana casi siempre, pero a menudo por un solo gol",
-   "m": "Los datos de OVA son ciertos y Carolina es mejor. Pero en casa solo ganó por 2 o más en 8 de 17 juegos, y esta jugada necesita esa ventaja.",
+   "c": "Penguins llega mejor que su récord y suele perder por poco",
+   "m": "Carolina es mejor y está completa, pero hay que ganar por dos. Penguins ganó 6 de sus últimos 10 y sus dos derrotas más recientes fueron por un gol.",
    "d": [
     [
-     "Margen en casa",
-     "De sus 13 triunfos en casa, 8 fueron por dos goles o más y 5 por uno solo."
+     "Momento de Penguins",
+     "Ganó tres de sus últimos cinco; las dos que perdió fueron 4-3 y 3-2."
     ],
     [
-     "Penguins fuera",
-     "Perdió 11 de 17 fuera: 6 por dos o más y 5 por un gol."
-    ],
-    [
-     "Quién juega",
-     "Carolina sale sin lesionados. En Pittsburgh, Malkin y Girard siguen en duda y hay varios más fuera."
+     "Margen de Carolina",
+     "De sus últimos cinco solo ganó dos por dos goles o más."
     ],
     [
      "Porteros",
-     "Ninguno confirmado en lo que leí. En Carolina podría tocarle a Kochetkov o a Bussi."
+     "Silovs sale por Penguins. En Carolina no está confirmado: Kochetkov o Bussi."
+    ],
+    [
+     "A favor",
+     "Malkin no viajó y Carolina no tiene lesionados."
     ]
    ],
    "n": [
     {
-     "f": "ESPN, resultados de Carolina",
-     "u": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/car/schedule?season=2027&seasontype=2"
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/hurricanes/news/preview-december-26-vs-pittsburgh"
     },
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nhl/articles/game-preview-pittsburgh-penguins-carolina-110000760.html"
-    },
-    {
-     "f": "Bleacher Nation",
-     "u": "https://www.bleachernation.com/picks/2026/12/26/hurricanes-vs-penguins-prediction-odds-picks-best-bets-saturday-december-26-2026/"
+     "f": "The Hockey News",
+     "u": "https://sports.yahoo.com/nhl/articles/lineup-notes-silovs-starts-malkin-184709550.html"
     }
-   ],
-   "r": {
-    "duda": "Que Carolina gane es lo normal; la pregunta es si le saca dos goles o más a Pittsburgh.",
-    "pesa": "Carolina casi no deja tirar y Pittsburgh llega con muchas bajas, así que una paliza es posible, pero eso apoya más el triunfo que el margen.",
-    "ojo": "En casa ganó por dos o más en 8 de 17 juegos; otros 5 los ganó por un solo gol.",
-    "cambia": "Si Malkin y Girard quedan fuera y sale Kochetkov en la portería, la vería con mejores ojos."
-   }
+   ]
   },
   "401893001": {
-   "t": 1798286912560,
+   "t": 1798326057576,
    "n1": 1798286912560,
    "j": {
     "id": "L",
     "l": null
    },
    "v": "pasa",
-   "c": "Wild es mejor y Jets llega sin Vilardi",
-   "m": "La tabla es cierta y Kaprizov ya volvió. La duda es la portería de Wild, que viene de recibir nueve goles.",
+   "c": "Récords ciertos y Wild sale con Wallstedt; no hallé cómo tumbarla",
+   "m": "Wild manda en su división y pone a Wallstedt, que lleva 20 ganados. Jets sale con Skinner, que recibe más goles.",
    "d": [
     [
-     "Quién juega",
-     "Kaprizov regresó el 19 de diciembre con dos goles; no vi noticia nueva de baja suya ni de Quinn Hughes."
+     "Porteros",
+     "La previa da a Wallstedt por Wild y a Skinner por Jets."
     ],
     [
-     "Portería de Wild",
-     "En el 9-3 contra Kings fallaron los dos: Wallstedt empezó y Gustavsson lo relevó. No hay titular confirmado."
+     "Entre ellos",
+     "Van uno y uno: Jets ganó 5-2 en octubre y Wild 3-1 el 12 de diciembre."
     ],
     [
-     "Bajas de Jets",
-     "Vilardi y el portero Daws pasaron a la lista de lesionados el 25 de diciembre."
+     "Sin confirmar",
+     "No encontré una lista de bajas de hoy en otra fuente."
     ]
    ],
    "n": [
     {
-     "f": "RotoWire",
-     "u": "https://www.rotowire.com/betting/nhl/game/wild-vs-jets-odds-2026-12-26-2998480"
-    },
-    {
-     "f": "FS Roundup",
-     "u": "https://www.fsroundup.com/nhl/game/jets-at-wild-2026-12-26"
+     "f": "The Hockey News",
+     "u": "https://thehockeynews.com/nhl/minnesota-wild/latest-news/12-26-26-wild-vs-jets-game-preview-line-combinations"
     }
-   ],
-   "r": {
-    "duda": "¿Fue el 9-3 contra Kings una mala noche o Wild tiene un problema en la portería?",
-    "pesa": "Wild permite pocos tiros y crea más que Jets, que además perdió a Vilardi. Ya le ganó 3-1 en Minnesota este mes, y eso pesa más que una sola noche mala.",
-    "ojo": "Los dos porteros de Wild salieron golpeados del último juego y no se sabe quién empieza.",
-    "cambia": "Si anuncian a Gustavsson en vez de Wallstedt, yo esperaría: sus números este año son bastante peores."
-   }
+   ]
   },
   "401893002": {
    "t": 1798293691447,
@@ -1002,41 +974,37 @@
    }
   },
   "401910192": {
-   "t": 1798315203817,
+   "t": 1798326057576,
    "n1": 1798286912560,
    "j": {
-    "id": "GV",
-    "l": 108.5
+    "id": "GL",
+    "l": 103.5
    },
    "v": "pasa",
-   "c": "Las bajas son ciertas y Chicago recibe mucho",
-   "m": "Detroit va sin Cunningham ni Duren, pero así ha pasado de 108 en tres de sus últimos cinco. Lo que más preocupa: se quedó en 102 en Atlanta y anotó poco tras el descanso.",
+   "c": "Bulls hizo 107 o más en sus últimos cinco y Detroit defiende peor",
+   "m": "Los datos cuadran. A Detroit le han hecho 109 o más en cada uno de sus últimos cinco, y sigue sin Cunningham ni Duren.",
    "d": [
     [
-     "Bajas de Detroit",
-     "Cunningham, Duren y Prince siguen fuera para este juego. Cunningham lleva unos quince partidos sin jugar, así que no es sorpresa nueva."
+     "Quién juega en Bulls",
+     "Caleb Wilson y Essengue salen como probables; Patrick Williams y Jalen Smith, fuera."
     ],
     [
-     "Bajas de Chicago",
-     "Patrick Williams y Jalen Smith no juegan. Caleb Wilson y Noa Essengue aparecen como probables; Wilson volvería tras más de un mes."
+     "Quién falta en Detroit",
+     "Cunningham, Duren y Prince siguen fuera."
     ],
     [
-     "Lo que va en contra",
-     "En Atlanta Detroit hizo 37 puntos en toda la segunda mitad, pero era su segundo juego en dos noches. Hoy llega descansado."
+     "Lo que preocupa",
+     "En toda la temporada Detroit sí ha defendido bien, y Wilson lleva más de un mes sin jugar."
     ]
    ],
    "n": [
     {
-     "f": "TalkBasket",
-     "u": "https://www.talkbasket.net/236453-nba-injury-report-davis-markkanen-listed-saturday-december-26"
-    },
-    {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/detroit-pistons/injury-report-vs-bulls-december-26/"
+     "f": "ClutchPoints",
+     "u": "https://clutchpoints.com/nba/chicago-bulls/are-caleb-wilson-patrick-williams-playing-tonight-bulls-pistons-injury-report"
     },
     {
      "f": "ESPN",
-     "u": "https://www.espn.com/nba/recap?gameId=401910172"
+     "u": "https://www.espn.com/nba/game?gameId=401910192"
     }
    ]
   },
@@ -1090,5 +1058,5 @@
    }
   }
  },
- "hecho": 1798318914460
+ "hecho": 1798326057576
 }
