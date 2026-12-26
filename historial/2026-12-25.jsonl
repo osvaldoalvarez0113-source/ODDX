@@ -41,3 +41,4 @@
 {"e":"resultado","a":"2026-12-26T00:51:09Z","tipo":"p","key":"nba/401909099","ts":"2026-12-25T22:00:00Z","t":"Lakers +5.5","lado":"PL","l":5.5,"res":0,"fin":"126–104","h":"4c638287c06b9182"}
 {"e":"resultado","a":"2026-12-26T00:51:09Z","tipo":"h","key":"nba/401909099","ts":"2026-12-25T22:00:00Z","t":"Gana 76ers","lado":"V","l":null,"res":1,"fin":"126–104","h":"f400dbde0972ed7c"}
 {"e":"resultado","a":"2026-12-26T00:51:09Z","tipo":"p","key":"nba/401909099","ts":"2026-12-25T22:00:00Z","t":"Lakers más de 103.5 puntos","lado":"GL","l":103.5,"res":1,"fin":"126–104","h":"c665b3dc37a7a638"}
+{"e":"cambia","a":"2026-12-26T00:58:19Z","tipo":"p","key":"nba/401909100","ts":"2026-12-26T01:00:00Z","dep":"nba","liga":"NBA","par":"Thunder – Timberwolves","t":"Thunder +11.5","lado":"PV","l":11.5,"p":0.735,"c":74,"kal":true,"dice":"si","ver":"e84df0a1d3","h":"53948139b45a71fa"}
