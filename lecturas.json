@@ -596,11 +596,11 @@
    }
   },
   "401878731": {
-   "t": 1798249235546,
+   "t": 1798295992570,
    "n1": 1798249235546,
    "l": [
-    "Los Spurs vienen de perder dos seguidos fuera, en Hull y en Liverpool, pero en casa son difíciles de lastimar: ahí les crean muy poco, y sus dos últimos en su estadio acabaron 1-1. Roberto De Zerbi no tiene a Tosin, Savio, Mudryk, Xavi Simons ni Odobert. Con Williams-Barnett hay contradicción: el técnico dijo el 22 que estaba disponible y una previa posterior lo pone fuera.",
-    "Bournemouth lleva cuatro sin ganar y solo metió dos goles en ese rato, aunque crea bastante más de lo que mete. No están Juanlu Sánchez ni Alex Toth, y Alex Scott es duda por un golpe en la cabeza. Fuera de casa se parte mucho y recibe más de dos por partido.",
+    "Ya salió la alineación. Los Spurs vienen de perder dos seguidos fuera, en Hull y en Liverpool, pero en casa les crean muy poco, y sus dos últimos ahí acabaron 1-1. Se aclaró la duda de Williams-Barnett: es titular, igual que Udogie. Juegan con Kudus, Maddison y Solanke arriba, y Tel y Robertson van a la banca. No están Tosin, Savio, Mudryk, Xavi Simons ni Odobert.",
+    "Bournemouth lleva cuatro sin ganar y solo metió dos goles en ese rato, aunque crea bastante más de lo que mete. Alex Scott, que era duda, sí arranca. El cambio está adelante: entran Kroupi y Rayan, y Evanilson y Adli esperan en la banca. No están Juanlu Sánchez ni Alex Toth. Fuera de casa se parte mucho y recibe más de dos por partido.",
     "Me imagino a los Spurs con la pelota y a Bournemouth presionando arriba para robar y correr. Los locales tienen por dónde hacer daño, pero tampoco andan finos, así que el empate es muy posible. Lo que no cuadra es la mala puntería de Bournemouth: con lo que genera, en cualquier momento se le abre el arco, y ese es el riesgo. Aun así, ganar ahí le pide defender mucho mejor de lo que viene haciendo fuera."
    ],
    "f": {
@@ -627,7 +627,7 @@
      ],
      [
       "Luca Williams-Barnett",
-      "en duda"
+      "disponible"
      ]
     ],
     "v": [
@@ -641,28 +641,28 @@
      ],
      [
       "Alex Scott",
-      "en duda"
+      "disponible"
      ]
     ]
    },
    "n": [
     {
+     "t": "Alineaciones confirmadas: Udogie y Williams-Barnett vuelven con los Spurs; en Bournemouth juega Scott, y Kroupi y Rayan entran por Evanilson y Adli.",
+     "f": "Dave Sport",
+     "u": "https://dave.sport/news/tottenham-vs-bournemouth-confirmed-line-ups/"
+    },
+    {
      "t": "De Zerbi dijo que Tosin estará fuera al menos diez días y que Savio y Mudryk todavía no vuelven.",
      "f": "Sports Mole",
      "u": "https://sportsmole.co.uk/football/spurs/injury-news/news/de-zerbi-reveals-spurs-fitness-boost-in-four-man-injury-update_611652.html"
-    },
-    {
-     "t": "Bournemouth viaja sin Juanlu Sánchez ni Alex Toth, y Alex Scott es duda.",
-     "f": "Squawka",
-     "u": "https://www.squawka.com/us/news/premier-league/match-preview-tottenham-vs-bournemouth-26-12-26-premier-league/"
     }
    ],
    "p": {
     "id": "LX",
     "l": null,
-    "t": "A los Spurs les crean muy poco en casa y Bournemouth lleva cuatro sin ganar y se abre demasiado fuera.",
-    "p": 0.693,
-    "c": 71,
+    "t": "A los Spurs les crean muy poco en casa y recuperan a Udogie y a Williams-Barnett; Bournemouth lleva cuatro sin ganar y se abre demasiado fuera.",
+    "p": 0.697,
+    "c": 72,
     "n": "Spurs o empate"
    }
   },
@@ -835,11 +835,11 @@
    }
   },
   "401878734": {
-   "t": 1798249235546,
+   "t": 1798295992570,
    "n1": 1798249235546,
    "l": [
-    "Fulham lleva ocho de liga sin ganar y viene de perder feo en Leeds. Encima le faltan dos titulares por sanción, Antonee Robinson y Shea Charles, y siguen lesionados Sessegnon, Oscar Bobb y Joshua King. La buena es que su técnico, Álvaro Arbeloa, recupera a Hugo Larsson y a Emile Smith Rowe. En casa crea más de lo que enseña el marcador, pero perdona.",
-    "Brighton llega mejor: ganó los dos últimos, el último por goleada a Ipswich. No tiene a Lewis Dunk, a Mitoma ni a Tzimas, según dijo su técnico, Fabian Hürzeler. Una fuente pone en duda a Struijk, aunque fue titular en el último partido. El detalle es que fuera pierde el gol: se quedó en cero en la mitad de sus salidas y sus dos últimas acabaron sin goles.",
+    "Ya salió la alineación. Fulham lleva ocho de liga sin ganar y viene de perder feo en Leeds. Sin Antonee Robinson ni Shea Charles, sancionados, entran Kenny Tete y Timothy Castagne por las bandas. Hugo Larsson y Emile Smith Rowe ya están de vuelta, pero los dos empiezan en la banca. Arriba va Rodrigo Muniz. En casa crea más de lo que enseña el marcador, pero perdona.",
+    "Brighton llega mejor: ganó los dos últimos, el último por goleada a Ipswich. Pascal Struijk, que era duda, sí es titular, y Mats Wieffer está en la banca. Siguen fuera Lewis Dunk y Mitoma. Minteh, Rutter y Ayari esperan su turno, y el delantero es Kostoulas. El detalle es que fuera pierde el gol: se quedó en cero en la mitad de sus salidas.",
     "Me imagino a Brighton con la pelota, cargando por el lado donde falta Robinson, y a Fulham buscando pegar rápido. Lo que no cuadra es la defensa de Brighton: recibe muy poco para lo que le crean, así que Fulham puede tener las suyas. Por eso no doy por hecho que gane Brighton, pero sí me cuesta ver ganar a Fulham. El riesgo es que por fin le entren las que viene fallando."
    ],
    "f": {
@@ -904,32 +904,32 @@
      ],
      [
       "Mats Wieffer",
-      "en duda"
+      "disponible"
      ],
      [
       "Pascal Struijk",
-      "en duda"
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Fulham pierde por sanción a Antonee Robinson y a Shea Charles; Larsson y Smith Rowe ya pueden volver.",
-     "f": "RotoWire",
-     "u": "https://www.rotowire.com/betting/soccer/game/fulham-vs-brighton-hove-albion-odds-2026-12-26-2645359"
+     "t": "Alineaciones confirmadas: Castagne cubre el hueco de Robinson y Tete entra de titular en Fulham.",
+     "f": "bet365 News",
+     "u": "https://news.bet365.com/en-gb/article/fulham-v-brighton-confirmed-lineups-and-team-news/2026122613202582833"
     },
     {
-     "t": "Brighton no tendrá a Ferguson, Mitoma ni Dunk, y Wieffer es duda.",
-     "f": "Squawka",
-     "u": "https://www.squawka.com/us/news/premier-league/match-preview-fulham-vs-brighton-26-12-26-premier-league/"
+     "t": "Struijk es titular con Brighton; Larsson y Smith Rowe van a la banca de Fulham.",
+     "f": "WhoScored",
+     "u": "https://www.whoscored.com/news/fOAKmzvVoUulVaKNy8D4CA/show/cng112-20261226-fulham-vs-brighton-confirmed-lineup-1798293513"
     }
    ],
    "p": {
     "id": "XV",
     "l": null,
     "t": "Fulham casi no gana en su casa, lleva ocho sin ganar y pierde a Robinson y a Charles; el empate también me sirve porque Brighton afloja fuera.",
-    "p": 0.769,
-    "c": 79,
+    "p": 0.801,
+    "c": 80,
     "n": "Brighton o empate"
    }
   },
@@ -1022,12 +1022,12 @@
    }
   },
   "401879196": {
-   "t": 1798249235546,
+   "t": 1798295992570,
    "n1": 1798249235546,
    "l": [
-    "Ipswich está en plena sacudida: echó a Gary O'Neil el 20 de diciembre, después de la goleada en Brighton, y Sone Aluko dirige por primera vez como interino. Perdió los últimos cuatro y en ellos metió un solo gol. No están Palacios ni Furlong, y Leif Davis es duda porque salió enfermo del último partido. Lukic y Philogene podrían volver.",
-    "Brentford también viene de un golpe, un 1-4 en casa contra Newcastle, donde expulsaron a su portero Kelleher. Lo más probable es que ataje Hákon Valdimarsson, que no ha sido titular en esta liga. Tampoco están Collins, Henry, Hickey, Schuster ni Callum Wilson, así que la defensa llega corta. A cambio vuelve Igor Thiago, que ya cumplió su sanción.",
-    "Me imagino a Ipswich saliendo con ganas por el cambio de técnico y a Brentford esperando para correr y buscar a Thiago. Ipswich deja demasiadas ocasiones y eso no se arregla en unos días. Lo que no cuadra es que Brentford empata mucho fuera y le crean más de lo que recibe, justo cuando cambia de portero. Ese es el riesgo, junto con el empujón que a veces da un técnico nuevo."
+    "Ya salió la alineación. Ipswich está en plena sacudida: echó a Gary O'Neil el 20 de diciembre y Sone Aluko dirige por primera vez como interino. Perdió los últimos cuatro y en ellos metió un solo gol. No están Palacios ni Furlong, pero Leif Davis, que era duda por enfermedad, sí juega, y Lukic y Fatawu vuelven al once. Julio Enciso va a la banca.",
+    "Brentford viene de un 1-4 en casa contra Newcastle, donde expulsaron a su portero Kelleher. La sorpresa es que ataja Balcombe y no Valdimarsson, al que yo esperaba. Atrás faltan Collins, Henry, Hickey y Schuster, y Lewis-Potter aparece en la línea de defensa. A cambio vuelve Igor Thiago como titular.",
+    "Me imagino a Ipswich saliendo con ganas por el cambio de técnico y a Brentford esperando para correr y buscar a Thiago. Ipswich deja demasiadas ocasiones y eso no se arregla en unos días. Lo que no cuadra es que Brentford empata mucho fuera y le crean más de lo que recibe, justo con portero suplente y la defensa remendada. Ese es el riesgo, junto con el empujón que a veces da un técnico nuevo."
    ],
    "f": {
     "l": [
@@ -1041,15 +1041,11 @@
      ],
      [
       "Leif Davis",
-      "en duda"
+      "disponible"
      ],
      [
       "Sasa Lukic",
-      "en duda"
-     ],
-     [
-      "Jaden Philogene",
-      "en duda"
+      "disponible"
      ]
     ],
     "v": [
@@ -1085,37 +1081,32 @@
    },
    "n": [
     {
+     "t": "Alineaciones confirmadas: Balcombe ataja con Brentford e Igor Thiago es titular; en Ipswich vuelven Lukic y Fatawu y Enciso va a la banca.",
+     "f": "bet365 News",
+     "u": "https://news.bet365.com/en-gb/article/ipswich-v-brentford-confirmed-lineups-and-team-news/2026122613311791003"
+    },
+    {
      "t": "Ipswich despidió a Gary O'Neil el 20 de diciembre y Sone Aluko dirige como interino.",
      "f": "The False 9",
      "u": "https://thefalse9.com/2026/12/ipswich-town-vs-brentford-lineups-team-news-aluko-kelleher-26-december.html"
-    },
-    {
-     "t": "Kelleher está sancionado; Brentford escoge entre Valdimarsson y Balcombe para la portería.",
-     "f": "Brentford FC",
-     "u": "https://www.brentfordfc.com/en/news/match-previews-ipswich-town-v-brentford-premier-league-26-12-2026"
-    },
-    {
-     "t": "Igor Thiago vuelve con Brentford después de cumplir su sanción.",
-     "f": "SoccerNews",
-     "u": "https://www.soccernews.com/prediction-ipswich-town-vs-brentford/410540/"
     }
    ],
    "p": {
     "id": "V",
     "l": null,
     "t": "Ipswich perdió cuatro seguidos, estrena técnico interino y regala muchas ocasiones, justo cuando Brentford recupera a Igor Thiago.",
-    "p": 0.573,
-    "c": 59,
+    "p": 0.567,
+    "c": 57,
     "n": "Gana Brentford"
    }
   },
   "401879197": {
-   "t": 1798249235546,
+   "t": 1798295992570,
    "n1": 1798249235546,
    "l": [
-    "Everton lleva seis de liga sin ganar, pero en casa es otro equipo: ahí mete casi todos sus goles. Lo que lo complica es el medio campo: James Garner está sancionado, Christian Norgaard tiene lesionado el tendón de Aquiles y Hayden Hackney es duda por un golpe. Va a querer la pelota y apretar arriba, aunque sin esos hombres le puede costar mover el juego.",
-    "Sunderland llega peor de gente. Su técnico, Régis Le Bris, ya dijo que no cuenta con Brian Brobbey ni con Granit Xhaka, y Talbi tampoco está. Las fuentes no se ponen de acuerdo con Isidor, Rigg y Le Fée: una los da por fuera y otra, más reciente, los deja en duda. Fuera de casa solo ganó uno de ocho y le crean muchas ocasiones.",
-    "Me imagino a Sunderland metido atrás, buscando una contra o una pelota parada, y a Everton empujando sin mucha claridad. Lo que no cuadra es confiar del todo en Everton: empata mucho en su estadio y viene sin ganar. Por eso me convence más que Sunderland no gane que pedirle el triunfo a Everton. El riesgo es que Sunderland ya sacó una victoria así en Newcastle hace poco."
+    "Ya salió la alineación. Everton lleva seis de liga sin ganar, aunque en casa mete casi todos sus goles. James Garner está sancionado y Christian Norgaard lesionado, pero Hayden Hackney, que era duda, sí arranca en el medio junto a Harrison Armstrong. Arriba va Thierno Barry, con Grealish, Dewsbury-Hall y Dibling detrás.",
+    "Sunderland sale con tres centrales y muy corto de ataque. No están Brobbey, Xhaka ni Talbi, y tampoco aparecen Chris Rigg, Enzo Le Fée ni Omar Alderete en la lista del partido. Wilson Isidor llegó, pero va a la banca, así que adelante empiezan Nilson Angulo y Tymur Tutierov.",
+    "Me imagino a Sunderland metido atrás, buscando una contra o una pelota parada, y a Everton empujando sin mucha claridad. Eso me suena a partido de pocos goles. Lo que no cuadra es que a Sunderland le crean mucho fuera de casa: si Everton marca temprano, el juego se puede abrir, y ese es el riesgo."
    ],
    "f": {
     "l": [
@@ -1129,7 +1120,7 @@
      ],
      [
       "Hayden Hackney",
-      "en duda"
+      "disponible"
      ]
     ],
     "v": [
@@ -1154,46 +1145,46 @@
       "rodilla"
      ],
      [
-      "Wilson Isidor",
-      "en duda"
-     ],
-     [
       "Chris Rigg",
-      "en duda"
+      "fuera de la lista"
      ],
      [
       "Enzo Le Fée",
-      "en duda"
+      "fuera de la lista"
      ],
      [
       "Omar Alderete",
-      "en duda"
+      "fuera de la lista"
+     ],
+     [
+      "Wilson Isidor",
+      "disponible"
      ],
      [
       "Daniel Ballard",
-      "en duda"
+      "disponible"
      ]
     ]
    },
    "n": [
     {
+     "t": "Alineaciones confirmadas: Hackney es titular con Everton, e Isidor y Ballard van a la banca de Sunderland.",
+     "f": "WhoScored",
+     "u": "https://www.whoscored.com/news/PFeIS7is_EKZdLnc9u1Gvg/show/everton-vs-sunderland-confirmed-lineups"
+    },
+    {
      "t": "Régis Le Bris no cuenta con Brian Brobbey ni con Granit Xhaka para este partido.",
      "f": "The False 9",
      "u": "https://thefalse9.com/2026/12/everton-vs-sunderland-lineups-team-news-garner-xhaka-26-december.html"
-    },
-    {
-     "t": "Everton juega sin James Garner, sancionado, y sin Christian Norgaard, lesionado.",
-     "f": "Squawka",
-     "u": "https://www.squawka.com/en/news/previews/everton-vs-sunderland-predictions-betting-tips-26-12-26/"
     }
    ],
    "p": {
-    "id": "LX",
+    "id": "u35",
     "l": null,
-    "t": "Sunderland casi no gana fuera y llega sin Brobbey, Xhaka ni Talbi, y así no hay que pedirle el triunfo a un Everton que empata mucho en casa.",
-    "p": 0.775,
-    "c": 79,
-    "n": "Everton o empate"
+    "t": "Sunderland sale con tres centrales y sin sus delanteros de siempre, y a Everton le cuesta crear: no lo veo como partido de muchos goles.",
+    "p": 0.753,
+    "c": 76,
+    "n": "Menos de 3.5"
    }
   },
   "401892994": {
@@ -2411,5 +2402,5 @@
    }
   }
  },
- "hecho": 1798292447661
+ "hecho": 1798295992570
 }
