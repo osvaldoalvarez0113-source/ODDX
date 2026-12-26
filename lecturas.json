@@ -2421,22 +2421,22 @@
    }
   },
   "401910189": {
-   "t": 1798285202226,
+   "t": 1798321140634,
    "n1": 1798285202226,
    "l": [
-    "Utah vuelve a casa después de ganar en Nueva York, con 30 puntos de Markkanen y 17 asistencias de Keyonte George. El problema es que Markkanen está en duda por un golpe en la pantorrilla, y Nurkic también por el pie. Ya están fuera Josh Green y Darryn Peterson. Y su casa no le ha servido de mucho: ahí solo ha ganado 3 de 15.",
-    "Indiana sigue sin Haliburton, pero ha jugado casi toda la temporada así y ya sabe vivir sin él. Va a buscar a Siakam y a Zubac cerca del aro, con Nembhard repartiendo. Viene de aplastar a Phoenix fuera de casa. También cuida mucho mejor el balón que Utah, que lo pierde seguido, y eso le regala puntos fáciles.",
-    "Me imagino a Indiana llevando el juego, y a Utah pegado mientras George y Bailey metan. Lo que me frena es Markkanen: si juega como en Nueva York, esto se empareja. Aun así, Indiana defiende mejor y Utah recibe demasiados puntos."
+    "Utah vuelve a casa después de ganar en Nueva York, con 30 puntos de Markkanen y 17 asistencias de Keyonte George. La buena noticia es que Markkanen ya está disponible: el golpe en la pantorrilla no lo deja fuera. El que no juega es Nurkic, por el pie, y se espera que Jaxson Hayes salga de centro. Siguen fuera Josh Green y Darryn Peterson. Y su casa no le ha servido de mucho: ahí solo ha ganado 3 de 15.",
+    "Indiana sigue sin Haliburton, pero ha jugado casi toda la temporada así y ya sabe vivir sin él. Va a buscar a Siakam y a Zubac cerca del aro, y sin Nurkic ahí hay menos cuerpo para pararlos. Viene de aplastar a Phoenix fuera de casa. También cuida mejor el balón que Utah.",
+    "Con Markkanen adentro lo veo más parejo que antes: Utah tiene con qué contestar. Lo que no se arregla con él es la defensa, que recibe demasiados puntos. Por eso confío más en que Indiana anote bien que en decir quién gana."
    ],
    "f": {
     "l": [
      [
       "Lauri Markkanen",
-      "en duda"
+      "disponible"
      ],
      [
       "Jusuf Nurkic",
-      "en duda"
+      "pie"
      ],
      [
       "Josh Green",
@@ -2464,28 +2464,28 @@
    },
    "n": [
     {
-     "t": "Markkanen (pantorrilla) y Nurkic (pie) están en duda; Green y Peterson no juegan",
-     "f": "NBA.com / Jazz",
-     "u": "https://www.nba.com/jazz/news/preview-utah-jazz-return-home-to-host-indiana-pacers"
+     "t": "Markkanen pasó de estar en duda a disponible para este partido",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-26/lauri-markkanen-calf-upgraded-to-available"
+    },
+    {
+     "t": "Nurkic no juega por el pie; se espera a Jaxson Hayes de titular",
+     "f": "RotoWire",
+     "u": "https://www.rotowire.com/basketball/headlines/jusuf-nurkic-injury-out-saturday-545605"
     },
     {
      "t": "Haliburton solo ha jugado 8 de los 30 partidos de Indiana",
      "f": "NBA.com / Jazz",
      "u": "https://www.nba.com/jazz/news/preview-utah-jazz-return-home-to-host-indiana-pacers"
-    },
-    {
-     "t": "Markkanen metió 30 en el triunfo de Utah en Nueva York",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/lauri-markkanen-jusuf-nurki-questionable-014809835.html"
     }
    ],
    "p": {
-    "id": "V",
-    "l": null,
-    "t": "Indiana defiende mejor y cuida más el balón, y Utah casi no gana en casa y tiene a Markkanen en duda.",
-    "p": 0.581,
-    "c": 58,
-    "n": "Gana Pacers"
+    "id": "GV",
+    "l": 111.5,
+    "t": "Utah recibe muchos puntos y le falta Nurkic adentro, así que Indiana puede anotar bien aunque Markkanen empareje el juego.",
+    "p": 0.704,
+    "c": 70,
+    "n": "Pacers más de 111.5 puntos"
    }
   },
   "401910190": {
@@ -2849,5 +2849,5 @@
    }
   }
  },
- "hecho": 1798317555616
+ "hecho": 1798321140634
 }
