@@ -95,3 +95,5 @@ Auditorías, mediciones y rondas de diseño de OVA, por tema.
 - [MEDICION-ARRANQUE-MLB-2026-12.md](MEDICION-ARRANQUE-MLB-2026-12.md): **MLB, el arranque de temporada**: el favorito del precio cumple desde el día 1; mezclar los números del equipo con la temporada pasada ayuda en las primeras dos semanas (+31 de 544, solo equipo) y poco después (+24 de 10,276). Propuesta, sin aplicar.
 - `MEDICION-INVIERNO-MLB-2026-12.md`: MLB, cambios del invierno (quién batea hoy contra quién bateó el año pasado). PASA en los días 1 a 14 (55.6% a 57.3%, 2,169 juegos, 10 de 12 temporadas). En la app desde el 25-dic-2026 (`invierno.js`).
 - [MEDICION-FALLADAS-2026-12.md](MEDICION-FALLADAS-2026-12.md): las 38 ★ falladas de 106: nada en común que pase; en vigilancia, las de «tiene que ganar» (23 de 42, esperaba 27).
+
+- `VOZ-LECTURAS-2026-12.md`: por qué «Escucharla» toca un mp3 grabado por un robot y no la voz del iPhone.

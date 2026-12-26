@@ -1,0 +1,44 @@
+name: Voz de las lecturas
+# Graba en mp3 lo que escribio el agente 1 para «Escucharla» (suena con el iPhone en silencio). Lo dispara la liga cuando hay lecturas nuevas (scripts/voz_toca.js).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/voz.py", ".github/workflows/voz.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: voz
+  cancel-in-progress: false
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: La voz (se guarda para no bajarla cada vez)
+        id: modelo
+        uses: actions/cache@v4
+        with:
+          path: /tmp/modelo
+          key: piper-es-mx-claude-high-1
+      - name: Bajar la voz
+        if: steps.modelo.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/modelo && curl -fsSL -m 300 --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-es_MX-claude-high.tar.bz2 | tar xj -C /tmp/modelo --strip-components=1
+      - name: Instalar
+        run: |
+          pip install -q piper-tts==1.9.2
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Grabar
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/lecturas/lecturas.json?v=$(date +%s)" -o /tmp/lecturas.json
+          mkdir -p /tmp/voz && (git fetch -q --depth 1 origin voz && git archive FETCH_HEAD | tar x -C /tmp/voz || echo "todavia no hay rama")
+          python3 scripts/voz.py /tmp/lecturas.json /tmp/voz /tmp/modelo/es_MX-claude-high.onnx | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Guardar (un solo commit, para que el repo no engorde)
+        run: |
+          cd /tmp/voz && git init -q -b voz && git config user.name "voz-ova" && git config user.email "voz-ova@users.noreply.github.com"
+          git add -A && git commit -q -m "voz $(date -u +%FT%TZ)" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" voz

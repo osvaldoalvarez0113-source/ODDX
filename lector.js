@@ -384,8 +384,11 @@
   /* el archivo del peligro: el robot lo pone al día varias veces al día. Si lleva más de 8 días parado no se usa: diría la temporada a medias */
   var PEL = null;
   function peligro() { if (!root.fetch) return Promise.resolve(null); if (!PEL || Date.now() - PEL.t > 18e5) { PEL = { t: Date.now(), p: pide('https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/peligro/xg.json?v=' + Math.floor(Date.now() / 18e5)) }; PEL.p.then(function (j) { if (!j) PEL = null; }); } return PEL.p.then(function (j) { return j && j.p && Date.now() - j.hecho < 8 * DIA ? j.p : null; }); }
+  /* la grabación de esa lectura (rama voz, scripts/voz.py). No se espera: se le pone a la lectura cuando llega. Solo si es la de ESTE texto (misma t) */
+  var GRB = null, RVOZ = 'https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/voz/';
+  function grabada(id, z) { if (!GRB || Date.now() - GRB.t > 6e5) { GRB = { t: Date.now(), p: pide(RVOZ + 'voz.json?v=' + Math.floor(Date.now() / 6e5)) }; } GRB.p.then(function (j) { var g = j && j.partidos && j.partidos[String(id)]; z.mp3 = g && g.t === z.t ? RVOZ + id + '-' + z.t + '.mp3' : null; }); }
   var LEC = null;
-  function agente(id) { if (!root.fetch) return Promise.resolve(null); if (!LEC || Date.now() - LEC.t > 6e5) { LEC = { t: Date.now(), p: pide('https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/lecturas/lecturas.json?v=' + Math.floor(Date.now() / 6e5)) }; } return LEC.p.then(function (j) { var z = j && j.partidos && j.partidos[String(id)]; return z && z.t && Date.now() - z.t < 3 * DIA ? z : null; }); }
+  function agente(id) { if (!root.fetch) return Promise.resolve(null); if (!LEC || Date.now() - LEC.t > 6e5) { LEC = { t: Date.now(), p: pide('https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/lecturas/lecturas.json?v=' + Math.floor(Date.now() / 6e5)) }; } return LEC.p.then(function (j) { var z = j && j.partidos && j.partidos[String(id)]; if (!z || !z.t || Date.now() - z.t >= 3 * DIA) return null; grabada(id, z); return z; }); }
 
   /* ---------- Cuándo pasan los agentes (24-dic-2026): Osvaldo abrió un juego de dos días después y no sabía por qué no salían los filtros. Mismas horas que las dos tareas y misma lista que scripts/agente.js (hay prueba) ---------- */
   var AGLIGA = ['uefa.champions', 'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1', 'uefa.europa', 'mex.1', 'eng.fa', 'esp.copa_del_rey'], AGH = [4, 21], AGM = 37, AGV = 14 * 36e5, TZ = 'America/Chicago';

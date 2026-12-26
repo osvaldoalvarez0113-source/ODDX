@@ -117,6 +117,16 @@ jobs:
             [ -n "$WF" ] || continue
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/$WF/dispatches" -f ref=main && echo "Disparado $WF"
           done
+      - name: Disparar la voz de las lecturas
+        # voz.yml graba en mp3 lo que escribio el agente. Solo si hay algo sin grabar.
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(node scripts/voz_toca.js)" = "si" ]; then
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/voz.yml/dispatches" -f ref=main && echo "Disparada la voz"
+          fi
       - name: Disparar la grabadora de precios en vivo (futbol)
         # vivo.yml graba Kalshi y DraftKings cada minuto mientras hay partido. Aqui solo se mira si hace falta y si ya hay una corriendo.
         if: always()
