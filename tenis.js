@@ -23,6 +23,7 @@
   async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
 
   let R = null;              // ratings-tenis.json
+  let KAL_T = 0;             // a qué hora leyó el robot esos precios
   let KAL = [];              // precios de Kalshi (rama kalshi, robot scripts/kalshi.js)
   const KURL = 'https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/kalshi/kalshi-tenis.json';
   const apellido = s => { const p = T.normNombre(s).split(' '); return p[p.length - 1] || ''; };
@@ -242,7 +243,7 @@
   function pintarCuerpo(bd, m, tab) {
     const an = analisis(m);
     /* pantalla nueva del partido (partidotenis.js); con «Pantalla del partido: la de antes» sigue la de abajo */
-    try { if (window.OVAPartidoTenis && window.OVAPartidoTenis.montar(bd, m, an, { cansado, marcador: marcadorTxt, ronda: rondaTxt, paso: htmlPaso, mercados: htmlMercados, veredicto: htmlVeredicto, kpi: kpiOculto })) { enlazarSup(bd, m, 'ver'); return; } } catch (e) { if (window.console) console.error('partidotenis.js', e); }
+    try { if (window.OVAPartidoTenis && window.OVAPartidoTenis.montar(bd, m, an, { cansado, marcador: marcadorTxt, ronda: rondaTxt, paso: htmlPaso, mercados: htmlMercados, veredicto: htmlVeredicto, kpi: kpiOculto, kalT: KAL_T })) { enlazarSup(bd, m, 'ver'); return; } } catch (e) { if (window.console) console.error('partidotenis.js', e); }
     bd.onclick = null; bd.removeAttribute('data-pv-fav');
     const tabs = [['ver', 'Veredicto'], ['paso', 'Paso a paso'], ['mer', 'Sets y games'], ['jug', 'Jugadores']];
     bd.innerHTML = `<div class="tabs">${tabs.map(([k, n]) => `<button class="tb${k === tab ? ' on' : ''}" data-t="${k}">${n}</button>`).join('')}</div><div class="pane on"></div>${kpiOculto(an)}`;
@@ -516,7 +517,7 @@
   async function iniciar() {
     try {
       setEstado('Cargando ratings y partidos…');
-      const [r, p] = await Promise.all([getJSON('ratings-tenis.json?t=' + Math.floor(Date.now() / 600000)).catch(e => { DIAG.errores.push('ratings: ' + e.message); return null; }), cargarPartidos(), getJSON(KURL + '?t=' + Math.floor(Date.now() / 600000)).then(j => { KAL = (j && j.juegos) || []; }).catch(() => { KAL = []; })]);
+      const [r, p] = await Promise.all([getJSON('ratings-tenis.json?t=' + Math.floor(Date.now() / 600000)).catch(e => { DIAG.errores.push('ratings: ' + e.message); return null; }), cargarPartidos(), getJSON(KURL + '?t=' + Math.floor(Date.now() / 600000)).then(j => { KAL = (j && j.juegos) || []; KAL_T = Date.parse(j && j.generado) || 0; }).catch(() => { KAL = []; })]);
       R = r; PART = p;
       if (!R) setEstado('⚠ No cargaron los ratings: se usa solo el ranking. Toca 🔍 Diagnóstico.', 'warn');
       pintarTodo(); registrar(PART);

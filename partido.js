@@ -115,6 +115,7 @@
     '.pvW .pvEt{display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:500}' +
     '.pvW .pvEt small{letter-spacing:0;text-transform:none;font-size:12px;color:var(--mut2)}' +
     '.pvW .pvNota[data-lt-turno]{font-size:13.5px;color:var(--mut);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}' +
+    '.pvW .pvHr{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:11.5px;color:var(--mut2);margin:0 2px 6px;line-height:1.4}.pvW .pvHr[hidden]{display:none}.pvW .pvHr.vieja{justify-content:space-between;color:#E9B44C}.pvW .pvHr button{flex:0 0 auto;min-height:32px;padding:0 12px;border-radius:9px;border:1px solid #E9B44C!important;background:transparent!important;color:#E9B44C!important;font:inherit;font-weight:500}' +
     '.pvW .pvNota{font-size:12px;color:var(--mut2);line-height:1.5;margin:8px 0 0}' +
     /* la jugada */
     '.pvJug{display:flex;align-items:center;gap:16px}' +
@@ -320,7 +321,20 @@
   /* ---------- DECIDIR ---------- */
   function decidirBase(c) {
     /* lo que se pinta al momento (sin esperar la jugada): el favorito y las opiniones */
-    return '<div class="pvW" data-pv-dec><div data-pv-jug>' + jugadaEsperando(c) + '</div><div data-pv-op>' + opiniones(c, null) + '</div><div data-pv-resto></div></div>';
+    return '<div class="pvW" data-pv-dec><div class="pvHr" data-pv-hora hidden></div><div data-pv-jug>' + jugadaEsperando(c) + '</div><div data-pv-op>' + opiniones(c, null) + '</div><div data-pv-resto></div></div>';
+  }
+  /* ---------- LA HORA DE LA ÚLTIMA LECTURA (25-dic-2026, pedida por Osvaldo) ----------
+     A qué hora contestaron ESPN y Kalshi por última vez (pane._pvOk), no la hora en que se pintó. Con más de 5 minutos lo dice en ámbar y deja leer otra vez */
+  var VIEJA = 3e5;
+  function reloj12(t) { var d = new Date(t), h = d.getHours(); return (h % 12 || 12) + ':' + ('0' + d.getMinutes()).slice(-2) + (h < 12 ? ' a.m.' : ' p.m.'); }
+  /* tope = desde cuándo es vieja (tenis: 1 hora, su precio lo lee un robot aparte); que = cómo empieza */
+  function horaTxt(ok, ya, tope, que) {
+    if (!ok) return null; var m = Math.floor((ya - ok) / 6e4); if (ya - ok < (tope || VIEJA)) return { t: (que || 'Leído') + ' a las ' + reloj12(ok), v: false };
+    return { t: 'Lectura vieja: ' + reloj12(ok) + ', hace ' + (m < 60 ? m + ' min' : m < 120 ? '1 hora' : Math.floor(m / 60) + ' horas') + '. El precio pudo cambiar.', v: true };
+  }
+  function pintarHora(pane, c) {
+    var e = pane.querySelector('[data-pv-hora]'); if (!e) return; var x = c.fin || c.ts && c.ts < Date.now() - 3e5 ? null : horaTxt(pane._pvOk, Date.now()), k = x ? x.t : ''; if (e._k === k) return; e._k = k;
+    e.hidden = !x; e.classList.toggle('vieja', !!(x && x.v)); e.innerHTML = x ? '<span>' + esc(x.t) + '</span>' + (x.v ? '<button type="button" data-pv-otra>Leer otra vez</button>' : '') : '';
   }
   function jugadaEsperando(c) {
     if (!c.u) return '<div class="pvCarg">Sin datos de este partido.</div>';
@@ -473,7 +487,7 @@
     if ((x.dep === 'fut' && !x.slug) || !(c.ts > 0)) { pintarDecidir(pane, c, null); pane._pvListo = true; return; }
     L.datos(x).then(function (d) {
       if (!root.document.contains(pane)) return;
-      pintarDecidir(pane, c, d == null ? 'nada' : d);
+      if (d) pane._pvOk = Date.now(); pintarDecidir(pane, c, d == null ? 'nada' : d); pintarHora(pane, c);
       pintarJugadas(pane.parentNode, c, d);
       var X = root.OVALector; c._id = (c.p && c.p.id) || (d && d.g && d.g.id) || ''; if (X && c._id) { var otra = function () { if (!root.document.contains(pane)) return; pintarDecidir(pane, c, pane._pvRaw); pintarJugadas(pane.parentNode, c, pane._pvD); };
         var XE = c.empate ? X : root.OVALectorUS; if (XE) XE.extra(c).then(function (e) { if (e) { c._ex = e; otra(); } }); if (XE && XE.peligro) XE.peligro(c.dep).then(function (p) { if (p) { c._pel = p; otra(); } }); X.agente(c._id).then(function (a) { if (a) { c._ag = a; otra(); } }); X.ataque(c._id).then(function (a) { if (a) { c._aq = a; otra(); } }); if (X.vivos) X.vivos().then(function (s) { if (s) { c._av = 1; if (X_turno(c)) otra(); } }); }
@@ -499,8 +513,8 @@
     pane._pvT = ya; pane._pvOc = true;
     var fin = function () { pane._pvOc = false; };
     Promise.all([L.datos(x), X && c._id ? X.agente(c._id) : null, X && c._id ? X.ataque(c._id) : null]).then(function (r) {
-      fin(); if (!D.contains(pane)) return; var d = r[0], v = pane._pvRaw, ag = (r[1] && r[1].t) !== (c._ag && c._ag.t) && r[1], aq = (r[2] && r[2].t) !== (c._aq && c._aq.t) && r[2], z = sirve(v, d), s, jgDe = function () { var l = c._body && c._body._lt; return l && l.jg && l.jg.j || null; }, vv = jgDe();
-      pane._pvCo = z === 'corta' ? (pane._pvCo || 0) + 1 : 0; s = z === 'si' || pane._pvCo >= 3 && Object.keys(clases(d)).length > 0;   /* tres lecturas seguidas sin esa clase: ya no la venden */
+      fin(); if (!D.contains(pane)) return; var d = r[0], v = pane._pvRaw, ag = (r[1] && r[1].t) !== (c._ag && c._ag.t) && r[1], aq = (r[2] && r[2].t) !== (c._aq && c._aq.t) && r[2], z = sirve(v, d), s = z === 'igual' || z === 'si', jgDe = function () { var l = c._body && c._body._lt; return l && l.jg && l.jg.j || null; }, vv = jgDe();
+      if (s) { pane._pvOk = Date.now(); } pane._pvCo = z === 'corta' ? (pane._pvCo || 0) + 1 : 0; s = z === 'si' || pane._pvCo >= 3 && Object.keys(clases(d)).length > 0; if (s) pane._pvOk = Date.now(); pintarHora(pane, c);   /* tres lecturas seguidas sin esa clase: ya no la venden */
       if (ag) c._ag = ag; if (aq) c._aq = aq; if (!s && !ag && !aq) return;
       if (!s) d = v; pintarDecidir(pane, c, d); var nj = jgDe();
       if (s && v && v.js && vv && nj && !misma(vv, nj)) {   /* cambió la jugada con la pantalla abierta: lo dice, y «✓ Guardado» era de la otra */
@@ -857,7 +871,7 @@
         [].forEach.call(bx.querySelectorAll('[data-pv-caja]'), function (x) { x.setAttribute('aria-expanded', String(x === t && !ab)); });
         [].forEach.call(bx.querySelectorAll('[data-pv-mas]'), function (x) { x.hidden = ab || x.getAttribute('data-pv-mas') !== kc; }); return; }
       if (t.hasAttribute('data-pv-ir')) { var k = t.getAttribute('data-pv-ir'); if (k === 'evv') { var eb = tabs.querySelector('.evTabBtn'); if (eb) eb.click(); } else mostrar(k); return; }
-      if (t.hasAttribute('data-pv-otra')) { pintarDecidir(pDec, c, null); pDec.querySelector('[data-pv-jug]').innerHTML = jugadaEsperando(c); cargarDecidir(pDec, c); return; }
+      if (t.hasAttribute('data-pv-otra')) { pintarDecidir(pDec, c, null); pDec.querySelector('[data-pv-jug]').innerHTML = jugadaEsperando(c); pDec._pvT = Date.now(); cargarDecidir(pDec, c); return; }
       if (t.hasAttribute('data-pv-guardar')) { guardar(t, pDec._pvD, c); return; }
       var w = t.closest('[data-pv-jgs]'); if (w) { w.setAttribute('data-f', t.getAttribute('data-f')); filtrar(w); if (t.getAttribute('data-f') === 'jug') mostrar('jug'); }
     });
@@ -865,7 +879,7 @@
     pintarJugadas(pJgs, c, null);
     cargarDecidir(pDec, c);
     /* se pone al día solo mientras esté abierto y a la vista (también al volver a la app); si el juego se cierra o se repinta, este reloj se apaga */
-    pDec._pvT = Date.now(); var alVer = function () { if (!D.contains(pDec)) { clearInterval(rjD); D.removeEventListener('visibilitychange', alVer); return; } if (!D.hidden && tabs.offsetParent) alDia(pDec, c); }, rjD = setInterval(alVer, 2e4); D.addEventListener('visibilitychange', alVer);
+    pDec._pvT = Date.now(); var alVer = function () { if (!D.contains(pDec)) { clearInterval(rjD); D.removeEventListener('visibilitychange', alVer); return; } if (!D.hidden && tabs.offsetParent) { alDia(pDec, c); pintarHora(pDec, c); } }, rjD = setInterval(alVer, 2e4); D.addEventListener('visibilitychange', alVer);
     /* las barras pueden mejorar cuando llegan los tiros a puerta */
     if (!c.barras) { var reb = setInterval(function () { if (!D.contains(pDec)) { clearInterval(reb); return; } if (pDec._pvListo) { clearInterval(reb); if (!(pDec._pvD && pDec._pvD.i)) return; var bb = pNum.querySelector('[data-pv-barras]'); if (bb) bb.innerHTML = barras(c, pDec._pvD); } }, 1500); }
     /* 8) Noche color: Jugadas, Números y Equipos ordenados para leer el partido (lectura.js) */
@@ -983,7 +997,7 @@
     return it;
   }
 
-  var API = { sirve: sirve, estilo: estilo, aro: aro, cabecera: cabecera, ultimos5: ultimos5, icono: icono, activo: activo, montar: montar, montarNBA: montarNBA, montarUS: montarUS, barrasUS: barrasUS, montarGen: montarGen, calificarUS: calificarUS, sec: sec, esc: esc, item: item, calificar: calificar, seCalifica: seCalifica, americana: americana, marcadores: marcadores, temporada: temporada, conf: conf, GRUPO: GRUPO, KEY: KEY };
+  var API = { sirve: sirve, horaTxt: horaTxt, estilo: estilo, aro: aro, cabecera: cabecera, ultimos5: ultimos5, icono: icono, activo: activo, montar: montar, montarNBA: montarNBA, montarUS: montarUS, barrasUS: barrasUS, montarGen: montarGen, calificarUS: calificarUS, sec: sec, esc: esc, item: item, calificar: calificar, seCalifica: seCalifica, americana: americana, marcadores: marcadores, temporada: temporada, conf: conf, GRUPO: GRUPO, KEY: KEY };
   root.OVAPartido = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   /* NBA: se engancha al final de pintarCuerpo (nba.html) */

@@ -84,7 +84,8 @@
   var EST = { si: ['si', 'OVA escoge una'], casi: ['es', 'Espera el precio'], caro: ['no', 'OVA no escoge ninguna'], par: ['no', 'OVA no escoge ninguna'], sin: ['no', 'Sin precio todavía'] };
 
   function decidirHtml(m, an, H, P) {
-    var L = lectura(m, an, H), d = decide(an), z = L.z, e = EST[d.est], p = an.pFav, ya = m.estado === 'in' || (m.estado === 'pre' && m.ts < Date.now() - 6e5), h = '<div class="pvW" data-pv-dec>';
+    var L = lectura(m, an, H), d = decide(an), z = L.z, e = EST[d.est], p = an.pFav, ya = m.estado === 'in' || (m.estado === 'pre' && m.ts < Date.now() - 6e5), h = '<div class="pvW" data-pv-dec>', hr = an.k && !ya && m.estado === 'pre' && P.horaTxt ? P.horaTxt(H.kalT, Date.now(), 36e5, 'Precio leído') : null;
+    if (hr) h += '<div class="pvHr' + (hr.v ? ' vieja' : '') + '"><span>' + esc(hr.t) + '</span></div>';   /* el precio lo lee el robot de Kalshi: aquí no hay «Leer otra vez» */
     if (m.estado === 'post') { var g = m.a.gano ? m.a : m.b.gano ? m.b : null, bien = g && g.id === an.fav.id, raro = /WALKOVER|RETIRED|CANCEL/i.test(m.nombreEst);
       h += '<section class="pvSec"><p class="ltE"><i></i>Partido terminado</p><p class="ltL">' + (g ? 'Ganó ' + esc(apel(g)) + (raro ? /WALKOVER/i.test(m.nombreEst) ? ' sin jugar.' : ' por retiro.' : ', ' + esc(H.marcador(m)) + '.') : 'Sin resultado.') + '</p>' + (g && !raro ? '<div class="ltR ltFn">' + (bien ? IC.ok : IC.no) + '<div>' + (bien ? 'Ganó quien tenía más %' : 'Falló: el % iba con ' + esc(z.nF)) + ' (' + pc(p) + '%).<small>Lo que se guardó antes del partido está en Mis picks</small></div></div>' : '') + '</section>';
     } else {
