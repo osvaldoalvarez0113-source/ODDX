@@ -1043,7 +1043,7 @@
     return it;
   }
 
-  var API = { conclusion: conclusion, tituloAg: tituloAg, historiaAg: historiaAg, sirve: sirve, horaTxt: horaTxt, estilo: estilo, aro: aro, cabecera: cabecera, ultimos5: ultimos5, icono: icono, activo: activo, montar: montar, montarNBA: montarNBA, montarUS: montarUS, barrasUS: barrasUS, montarGen: montarGen, calificarUS: calificarUS, sec: sec, esc: esc, item: item, calificar: calificar, seCalifica: seCalifica, americana: americana, marcadores: marcadores, temporada: temporada, conf: conf, GRUPO: GRUPO, KEY: KEY };
+  var API = { conclusion: conclusion, tituloAg: tituloAg, historiaAg: historiaAg, agentesHtml: agentesHtml, revisoHtml: revisoHtml, sirve: sirve, horaTxt: horaTxt, estilo: estilo, aro: aro, cabecera: cabecera, ultimos5: ultimos5, icono: icono, activo: activo, montar: montar, montarNBA: montarNBA, montarUS: montarUS, barrasUS: barrasUS, montarGen: montarGen, calificarUS: calificarUS, sec: sec, esc: esc, item: item, calificar: calificar, seCalifica: seCalifica, americana: americana, marcadores: marcadores, temporada: temporada, conf: conf, GRUPO: GRUPO, KEY: KEY };
   root.OVAPartido = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   /* NBA: se engancha al final de pintarCuerpo (nba.html) */
