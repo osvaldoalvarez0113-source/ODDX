@@ -523,6 +523,78 @@
     "n": "Colts +14.5"
    }
   },
+  "401873147": {
+   "t": 1798285202226,
+   "n1": 1798285202226,
+   "l": [
+    "Minnesota gana con la defensa: permite pocas yardas y pocos puntos, y con un triunfo se mete a los playoffs. Su ataque es más corto. Kirk Cousins viene siendo el titular desde media temporada, pero ha perdido el balón seguido, y Washington vive de eso: cuida el suyo y se lo quita al rival. Además Minnesota ya no aprieta igual al quarterback, porque Van Ginkel no vuelve este año y Van Noy tampoco juega hoy.",
+    "Washington llega casi obligado a ganar. Jayden Daniels entrenó completo toda la semana, y lo más peligroso que tiene es escaparse corriendo cuando se le cae la jugada. Eso sí, Minnesota casi no ha regalado yardas de esa forma. Le faltan Burks en el ataque, y Quan Martin y Omenihu en una defensa que ya permitía bastante. Luvu está en duda.",
+    "Me imagino a los Vikings mandando sin despegarse mucho. Lo que no cuadra para una paliza es que su ataque anota poco y la defensa de Minnesota ha sufrido menos puntos de los que valían las yardas que dio. Los veo ganando, pero con Washington cerca si Cousins vuelve a regalar balones."
+   ],
+   "f": {
+    "l": [
+     [
+      "Kyle Van Noy",
+      "muslo"
+     ],
+     [
+      "Josh Oliver",
+      "bíceps"
+     ],
+     [
+      "Andrew Van Ginkel",
+      "hombro, fuera toda la temporada"
+     ],
+     [
+      "James Pierre",
+      "en duda"
+     ]
+    ],
+    "v": [
+     [
+      "Treylon Burks",
+      "cuádriceps"
+     ],
+     [
+      "Quan Martin",
+      "ingle"
+     ],
+     [
+      "Charles Omenihu",
+      "pantorrilla"
+     ],
+     [
+      "Frankie Luvu",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Van Noy y Oliver no juegan; Pierre está en duda y Daniels entrenó completo",
+     "f": "Vikings.com",
+     "u": "https://www.vikings.com/news/injury-report-commanders-week-16-2026-nfl-season"
+    },
+    {
+     "t": "Minnesota entra a los playoffs si gana",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nfl/article/nfl-saturday-week-16-preview-vikings-can-clinch-playoff-berth-vs-desperate-commanders-031540178.html"
+    },
+    {
+     "t": "Cousins suma nueve pérdidas de balón en seis juegos con Minnesota",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nfl/article/nfl-saturday-week-16-preview-vikings-can-clinch-playoff-berth-vs-desperate-commanders-031540178.html"
+    }
+   ],
+   "p": {
+    "id": "PV",
+    "l": 13.5,
+    "t": "Minnesota anota poco, Cousins regala balones y le faltan dos de los que presionan, así que cuesta verlo ganar por paliza.",
+    "p": 0.71,
+    "c": 68,
+    "n": "Commanders +13.5"
+   }
+  },
   "401878731": {
    "t": 1798249235546,
    "n1": 1798249235546,
@@ -862,18 +934,22 @@
    }
   },
   "401878737": {
-   "t": 1798238355293,
+   "t": 1798285202226,
    "n1": 1798238355293,
    "l": [
-    "Aston Villa viene de ganarle 2-0 a Chelsea el lunes y no pierde en la liga hace 12 partidos, pero su casa ha sido otra historia: de 8 juegos ahí ganó 2 y empató 4. Va a querer la pelota y atacar por fuera, solo que le falta medio campo: João Gomes está suspendido y Onana y Goretzka siguen lesionados. Atrás tampoco está Lindelöf; su técnico, Emery, dijo que tiene las mismas bajas del lunes.",
-    "Leeds es de los que cuidan bien su arco, y sus rivales le meten menos de lo que valen las ocasiones que le crean. Su problema es viajar: fuera mete muy poco y se quedó en cero en la mitad de esos juegos. Además llega sin Ampadu, que le ordena el medio, sin Aaronson, y con Stach y Gudmundsson muy en duda. Con Okafor las fuentes no coinciden: una lo da fuera, otra en duda y otra dice que ya entrena con el grupo.",
-    "Me lo imagino parejo y trabado, con Leeds esperando atrás y buscando a Calvert-Lewin. Lo que no cuadra es la racha de Villa: gana mucho fuera y se atora en casa, así que el empate está muy vivo. Lo que más me cuesta ver es a Leeds llevándose el partido con tantas piezas del medio en el aire."
+    "Aston Villa viene de ganarle 2-0 a Chelsea el lunes y no pierde en la liga hace 12 partidos, pero su casa ha sido otra historia: de 8 juegos ahí ganó 2 y empató 4. Ya salió la alineación: João Gomes está suspendido y entra Barkley en el medio, con Kamara y McGinn. Atrás juega Mings y Pau Torres se queda en la banca. Adelante van Buendía, Manzambi y Jackson.",
+    "Leeds es de los que cuidan bien su arco, y sus rivales le meten menos de lo que valen las ocasiones que le crean. Su problema es viajar: fuera mete muy poco y se quedó en cero en la mitad de esos juegos. Llega sin Ampadu, su capitán, que está suspendido; lo cubre Gruev. Tampoco está Gudmundsson y entra Bard. Okafor sí volvió, pero empieza en la banca, así que arriba el peso es de Calvert-Lewin y Wilson.",
+    "Me lo imagino parejo y trabado, con Leeds esperando atrás y buscando a Calvert-Lewin. Lo que no cuadra es la racha de Villa: gana mucho fuera y se atora en casa, así que el empate está muy vivo. Lo que más me cuesta ver es a Leeds llevándose el partido sin su capitán y con lo poco que mete de visita."
    ],
    "f": {
     "l": [
      [
       "João Gomes",
       "suspendido"
+     ],
+     [
+      "Alysson",
+      "fuera de la lista"
      ],
      [
       "Victor Lindelöf",
@@ -894,6 +970,18 @@
       "suspendido"
      ],
      [
+      "Gabriel Gudmundsson",
+      "aductor"
+     ],
+     [
+      "Anton Stach",
+      "fuera de la lista"
+     ],
+     [
+      "Noah Okafor",
+      "disponible"
+     ],
+     [
       "Brenden Aaronson",
       "lesión de tobillo o pie"
      ],
@@ -902,40 +990,33 @@
       "lesión de rodilla"
      ],
      [
-      "Anton Stach",
-      "en duda"
-     ],
-     [
-      "Gabriel Gudmundsson",
-      "en duda"
-     ],
-     [
-      "Noah Okafor",
-      "en duda"
-     ],
-     [
       "Bahoya",
-      "en duda"
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Emery dijo que Villa tiene las mismas bajas del lunes y que Lindelöf quizá vuelva después de este partido.",
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/aston-villa-vs-leeds-united-lineups-team-news-gomes-ampadu-26-december.html"
+     "t": "Villa hace tres cambios: entran Mings, Barkley y Buendía, y Pau Torres va a la banca",
+     "f": "Dave",
+     "u": "https://dave.sport/news/aston-villa-vs-leeds-confirmed-line-ups/"
     },
     {
-     "t": "Leeds pierde a Ampadu por suspensión y a Aaronson y Joseph por lesión; Stach, Okafor, Bahoya y Gudmundsson están en duda.",
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/aston-villa/injury-news/team-news/aston-villa-vs-leeds-injury-suspension-list-predicted-xis_611734.html"
+     "t": "En Leeds, Gruev y Bard cubren a Ampadu y Gudmundsson",
+     "f": "Fantasy Football Scout",
+     "u": "https://www.fantasyfootballscout.co.uk/2026/12/26/aston-villa-v-leeds-team-news-no-alysson-or-gudmundsson"
+    },
+    {
+     "t": "Okafor vuelve de su lesión en la ingle, pero empieza en la banca",
+     "f": "Dave",
+     "u": "https://dave.sport/news/aston-villa-vs-leeds-confirmed-line-ups/"
     }
    ],
    "p": {
     "id": "LX",
     "l": null,
-    "t": "Leeds casi no mete fuera, llega con el medio campo roto y Villa no pierde en la liga hace 12 partidos; el empate también sirve.",
-    "p": 0.712,
+    "t": "Leeds mete muy poco de visita, no tiene a Ampadu y Villa lleva 12 partidos de liga sin perder.",
+    "p": 0.723,
     "c": 73,
     "n": "Aston Villa o empate"
    }
@@ -1628,7 +1709,131 @@
     "c": 73,
     "n": "Hornets +12.5"
    }
+  },
+  "401910189": {
+   "t": 1798285202226,
+   "n1": 1798285202226,
+   "l": [
+    "Utah vuelve a casa después de ganar en Nueva York, con 30 puntos de Markkanen y 17 asistencias de Keyonte George. El problema es que Markkanen está en duda por un golpe en la pantorrilla, y Nurkic también por el pie. Ya están fuera Josh Green y Darryn Peterson. Y su casa no le ha servido de mucho: ahí solo ha ganado 3 de 15.",
+    "Indiana sigue sin Haliburton, pero ha jugado casi toda la temporada así y ya sabe vivir sin él. Va a buscar a Siakam y a Zubac cerca del aro, con Nembhard repartiendo. Viene de aplastar a Phoenix fuera de casa. También cuida mucho mejor el balón que Utah, que lo pierde seguido, y eso le regala puntos fáciles.",
+    "Me imagino a Indiana llevando el juego, y a Utah pegado mientras George y Bailey metan. Lo que me frena es Markkanen: si juega como en Nueva York, esto se empareja. Aun así, Indiana defiende mejor y Utah recibe demasiados puntos."
+   ],
+   "f": {
+    "l": [
+     [
+      "Lauri Markkanen",
+      "en duda"
+     ],
+     [
+      "Jusuf Nurkic",
+      "en duda"
+     ],
+     [
+      "Josh Green",
+      "tobillo"
+     ],
+     [
+      "Darryn Peterson",
+      "aductor"
+     ]
+    ],
+    "v": [
+     [
+      "Tyrese Haliburton",
+      "muslo"
+     ],
+     [
+      "Ben Sheppard",
+      "menisco"
+     ],
+     [
+      "Quenton Jackson",
+      "fractura en el pie"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Markkanen (pantorrilla) y Nurkic (pie) están en duda; Green y Peterson no juegan",
+     "f": "NBA.com / Jazz",
+     "u": "https://www.nba.com/jazz/news/preview-utah-jazz-return-home-to-host-indiana-pacers"
+    },
+    {
+     "t": "Haliburton solo ha jugado 8 de los 30 partidos de Indiana",
+     "f": "NBA.com / Jazz",
+     "u": "https://www.nba.com/jazz/news/preview-utah-jazz-return-home-to-host-indiana-pacers"
+    },
+    {
+     "t": "Markkanen metió 30 en el triunfo de Utah en Nueva York",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/lauri-markkanen-jusuf-nurki-questionable-014809835.html"
+    }
+   ],
+   "p": {
+    "id": "V",
+    "l": null,
+    "t": "Indiana defiende mejor y cuida más el balón, y Utah casi no gana en casa y tiene a Markkanen en duda.",
+    "p": 0.581,
+    "c": 58,
+    "n": "Gana Pacers"
+   }
+  },
+  "401910190": {
+   "t": 1798285202226,
+   "n1": 1798285202226,
+   "l": [
+    "Brooklyn ha mejorado en diciembre: ganó 6 de sus últimos 10 y se apoya en Julius Randle, con el novato Mikel Brown Jr. sumando. Le ganó a New Orleans las dos veces que se vieron este año, la última en tiempo extra. Lo que no cuadra es su casa, donde solo ganó 4 de 15. Sigue sin Traore.",
+    "New Orleans lleva seis derrotas seguidas, pero hoy recupera a Zion Williamson: una fuente dice que ya salió del reporte de lesionados, aunque la página de ESPN que vi, más vieja, todavía lo ponía fuera. Sin él perdió los cuatro juegos que faltó, así que su ataque debe verse mejor. Con Mathurin y Matkovic las fuentes no coinciden: unas los dan fuera y otra en duda; los dos llevan casi un mes sin jugar.",
+    "Me lo imagino cerrado. Zion le devuelve puntos cerca del aro a New Orleans, pero su defensa sigue siendo de las que más reciben y eso le da aire a Brooklyn. No me fío de Brooklyn para ganar con comodidad en su casa, pero menos veo a New Orleans saliendo de una racha así con un triunfo holgado."
+   ],
+   "f": {
+    "l": [
+     [
+      "Nolan Traore",
+      "muslo"
+     ]
+    ],
+    "v": [
+     [
+      "Zion Williamson",
+      "disponible"
+     ],
+     [
+      "Bennedict Mathurin",
+      "en duda"
+     ],
+     [
+      "Karlo Matkovic",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Zion Williamson salió del reporte de lesionados el viernes",
+     "f": "Hoops Nightly",
+     "u": "https://hoopsnightly.com/injuries/4215-zion-williamson-cleared"
+    },
+    {
+     "t": "Traore no juega; Mathurin y Matkovic aparecen en duda",
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/brooklyn-nets/new-orleans-pelicans-vs-brooklyn-nets-injury-report-december-26-2026"
+    },
+    {
+     "t": "Brooklyn ganó los dos juegos de este año entre ellos",
+     "f": "ByteWire",
+     "u": "https://bytewire.news/orleans-pelicans-seek-end-six-game-skid-against-brooklyn-nets/"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 4.5,
+    "t": "New Orleans lleva seis derrotas seguidas y gana poco fuera; aun con Zion de vuelta, cuesta verlo ganar con ventaja.",
+    "p": 0.709,
+    "c": 66,
+    "n": "Nets +4.5"
+   }
   }
  },
- "hecho": 1798281645679
+ "hecho": 1798285202226
 }
