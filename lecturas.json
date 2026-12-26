@@ -1459,6 +1459,237 @@
     "n": "Maple Leafs menos de 3.5 goles"
    }
   },
+  "401892998": {
+   "t": 1798299633390,
+   "n1": 1798299633390,
+   "l": [
+    "Washington llega descansado y apretando atrás: en sus últimos diez juegos ha recibido muy poco. Cuando mete tres o más casi siempre gana, así que va a buscar pegar temprano. El que falta es Chychrun, un defensa que también ayuda al ataque.",
+    "Columbus trae cuatro victorias seguidas, todas por un solo gol y todas recibiendo tres o más. Gana, pero concede mucho. Además Fantilli, de sus mejores goleadores, está en duda por enfermedad, y Voronkov se lastimó antes de la pausa.",
+    "Me lo imagino con Washington llegando más y Columbus colgándose del juego como lo ha hecho toda la racha. Sobre Voronkov las fuentes no dicen lo mismo: una lo tiene día a día y otra ve muy difícil que juegue. Los porteros no estaban anunciados."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jakob Chychrun",
+      "fuera, parte de arriba del cuerpo"
+     ],
+     [
+      "Boone Jenner",
+      "fuera, dedo"
+     ]
+    ],
+    "v": [
+     [
+      "Adam Fantilli",
+      "en duda, enfermedad"
+     ],
+     [
+      "Dmitri Voronkov",
+      "en duda, difícil que juegue"
+     ],
+     [
+      "Mathieu Olivier",
+      "fuera, parte de arriba del cuerpo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "El reporte del 25 de diciembre da fuera a Chychrun, Jenner y Olivier, y día a día a Fantilli y Voronkov.",
+     "f": "AP / FOX Sports",
+     "u": "https://www.foxsports.com/articles/nhl/blue-jackets-bring-4game-win-streak-into-matchup-against-the-capitals"
+    },
+    {
+     "t": "El técnico de Columbus no espera algo largo con Voronkov, pero la nota ve muy difícil que juegue hoy.",
+     "f": "The Hockey News / Yahoo",
+     "u": "https://sports.yahoo.com/nhl/articles/blue-jackets-coaching-staff-hoping-182713229.html"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 2.5,
+    "t": "Columbus recibió tres o más en cada uno de sus últimos cinco juegos, hasta cuando ganó, y Washington sabe anotar.",
+    "p": 0.708,
+    "c": 72,
+    "n": "Capitals más de 2.5 goles"
+   }
+  },
+  "401892999": {
+   "t": 1798299633390,
+   "n1": 1798299633390,
+   "l": [
+    "Carolina llega con cinco días de descanso y dos derrotas en sus últimos tres juegos, la última 4 a 1 en Las Vegas. Aun así es de lo mejor de la liga: en casa casi no pierde, tira mucho y deja tirar muy poco. Va a querer tener el disco toda la noche en la zona de Pittsburgh.",
+    "A los Penguins les falta media ofensiva: Rakell, Chinakhov y Lizotte siguen fuera y Malkin está en duda por un golpe arriba. Atrás también faltan varios defensas, y por eso recogieron a Nick Blankenburg, que anotó en su estreno.",
+    "Me lo imagino con Carolina mandando y Pittsburgh viviendo de pocas llegadas. Lo que no cuadra: los Hurricanes reciben menos goles de los que valían los tiros que les hacen, así que su defensa es buena, pero no tanto como parece. Los porteros no estaban confirmados."
+   ],
+   "f": {
+    "l": [],
+    "v": [
+     [
+      "Evgeni Malkin",
+      "en duda, parte de arriba del cuerpo"
+     ],
+     [
+      "Rickard Rakell",
+      "fuera, parte de arriba del cuerpo"
+     ],
+     [
+      "Egor Chinakhov",
+      "fuera, parte de abajo del cuerpo"
+     ],
+     [
+      "Blake Lizotte",
+      "fuera, parte de abajo del cuerpo"
+     ],
+     [
+      "Samuel Girard",
+      "fuera, parte de abajo del cuerpo"
+     ],
+     [
+      "Owen Pickering",
+      "fuera, hombro"
+     ],
+     [
+      "Trevor van Riemsdyk",
+      "fuera, parte de arriba del cuerpo"
+     ],
+     [
+      "Ryan Graves",
+      "fuera, rodilla"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Rakell, Chinakhov y Lizotte apuntan a volver el 29 de diciembre, no hoy; Malkin sigue día a día.",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-pittsburgh-penguins-at-carolina-hurricanes-with-line-combinations-12-26-2026/"
+    },
+    {
+     "t": "Pittsburgh tomó al defensa Nick Blankenburg, que venía de Toronto, y anotó en su primer juego, el 22 de diciembre.",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-pittsburgh-penguins-at-carolina-hurricanes-with-line-combinations-12-26-2026/"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 3.5,
+    "t": "A Pittsburgh le faltan varios delanteros y Carolina es de los que menos tiros permite; meterle cuatro en su casa es mucho pedir.",
+    "p": 0.756,
+    "c": 76,
+    "n": "Penguins menos de 3.5 goles"
+   }
+  },
+  "401893000": {
+   "t": 1798299633390,
+   "n1": 1798299633390,
+   "l": [
+    "Detroit llega mejor de lo que dice su récord: ganó cuatro de sus últimos cinco. Todo el año ha creado más de lo que mete, y últimamente los goles por fin están cayendo.",
+    "Nashville tiene mejor marca, pero le crean bastante y ha recibido menos goles de los que tocaban. En casa no ha sido fuerte: trae tres derrotas seguidas ahí, contando las de tiempo extra y penales. Arriba tiene a Stamkos y a Marchessault, que viene encendido.",
+    "Me lo imagino parejo y decidido por poco, como el primer cruce del año, que Nashville ganó 3 a 2. Lo que lo complica para Detroit: no tiene al portero Montembeault y el defensa Chiarot está en duda. Ningún portero estaba confirmado."
+   ],
+   "f": {
+    "l": [],
+    "v": [
+     [
+      "Ben Chiarot",
+      "en duda, parte de arriba del cuerpo"
+     ],
+     [
+      "Sam Montembeault",
+      "fuera, parte de abajo del cuerpo"
+     ],
+     [
+      "Mason Appleton",
+      "fuera, lesión sin detallar"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Es el segundo cruce de la temporada; el primero lo ganó Nashville 3 a 2, y ahora trae tres derrotas seguidas en casa.",
+     "f": "AP / FOX Sports",
+     "u": "https://www.foxsports.com/articles/nhl/predators-play-the-red-wings-look-to-break-home-skid"
+    },
+    {
+     "t": "Detroit sacó puntos en seis de sus últimos siete juegos; Chiarot sigue día a día y Montembeault no está disponible.",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-detroit-red-wings-at-nashville-predators-with-line-combinations-12-26-2026/"
+    }
+   ],
+   "p": {
+    "id": "PV",
+    "l": 1.5,
+    "t": "Detroit viene jugando bien y Nashville batalla en casa; si los Predators ganan, lo más natural es que sea por poco.",
+    "p": 0.657,
+    "c": 67,
+    "n": "Red Wings +1.5"
+   }
+  },
+  "401893001": {
+   "t": 1798299633390,
+   "n1": 1798299633390,
+   "l": [
+    "Minnesota vuelve de la pausa con ganas de borrar el 3 a 9 contra Los Ángeles, con Gustavsson en la portería. Antes de eso venía bien, y ya tiene de vuelta a Kaprizov, su mejor anotador. En casa casi no pierde en tiempo normal.",
+    "Winnipeg le saca puntos a juegos apretados, pero le crean más de lo que recibe y le tiran bastante. Sin Vilardi pierde gol, y atrás faltan DeMelo y quizá Salomonsson. El portero Daws está fuera, así que lo lógico es ver a Skinner, aunque no estaba anunciado.",
+    "Me lo imagino con el Wild llegando más y los Jets aguantando para llevarlo cerrado. Van uno y uno este año: Winnipeg ganó 5 a 2 en octubre y Minnesota 3 a 1 hace dos semanas. Ojo con quién ataja por Minnesota: Wallstedt ha sido mucho más firme que Gustavsson."
+   ],
+   "f": {
+    "l": [
+     [
+      "Yakov Trenin",
+      "fuera, parte de abajo del cuerpo"
+     ]
+    ],
+    "v": [
+     [
+      "Gabriel Vilardi",
+      "fuera, en lista de lesionados"
+     ],
+     [
+      "Nico Daws",
+      "fuera, enfermedad"
+     ],
+     [
+      "Dylan DeMelo",
+      "fuera, parte de abajo del cuerpo"
+     ],
+     [
+      "Nick Bjugstad",
+      "fuera, pectoral"
+     ],
+     [
+      "Elias Salomonsson",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Kaprizov regresó el 19 de diciembre después de perderse tres juegos por una lesión de la parte de abajo.",
+     "f": "OG",
+     "u": "https://og.com/learn/jets-vs-wild-prediction-dec-26-2026"
+    },
+    {
+     "t": "La serie del año va uno y uno: 5 a 2 para los Jets en octubre y 3 a 1 para el Wild el 12 de diciembre.",
+     "f": "ESPN",
+     "u": "https://www.espn.com/nhl/game/_/gameId/401893001"
+    },
+    {
+     "t": "Gustavsson estaba en la portería en la derrota de nueve goles contra Los Ángeles.",
+     "f": "Winners and Whiners",
+     "u": "https://winnersandwhiners.com/free-picks/nhl/winnipeg-jets-vs-minnesota-wild-picks-prediction-odds-and-line-movement-for-saturday-december-26-2026"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 2.5,
+    "t": "El Wild metió tres en cada uno de sus últimos cinco juegos y Winnipeg permite muchas llegadas, con bajas en la defensa.",
+    "p": 0.718,
+    "c": 73,
+    "n": "Wild más de 2.5 goles"
+   }
+  },
   "401909097": {
    "t": 1798216710744,
    "n1": 1798170037787,
@@ -2402,5 +2633,5 @@
    }
   }
  },
- "hecho": 1798295992570
+ "hecho": 1798299633390
 }
