@@ -1,0 +1,8 @@
+REGLA (fijada antes de correr, 25-dic-2026)
+Pregunta: en las primeras semanas, ¿ajustar los números de la temporada pasada por los jugadores que están HOY sube los aciertos de la fórmula de MLB?
+Base = la fórmula de la app con 20 juegos de la temporada pasada (0.65). Cambio = a la previa de carreras se le suma (valor de los que batean hoy - valor de los que batearon el año pasado).
+Valor de cada bateador = wOBA de los 3 años anteriores (5/4/3), jalado a la liga con 1200 turnos pesados; sin historia = novato medio de temporadas ANTERIORES.
+H1 (principal): alineación titular del día. H1b: alineación del juego anterior (lo que se sabe por la mañana). H2: H1 + lanzadores que usa el equipo en los primeros 14 días (mira un poco al futuro: es el límite de arriba).
+Tramo principal: días 1 a 14. También 15 a 30.
+Pruebas: 2013-2019 y 2022-2026 (12 temporadas; fuera 2020 y 2021 por la temporada de 60 juegos).
+PASA si, con el peso escogido sin ver la temporada que se prueba: el error (log) baja en 8 de 12 temporadas o más, z >= 2, y los aciertos suben. Y en 2022-2026 no va al revés.
