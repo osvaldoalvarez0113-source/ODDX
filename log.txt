@@ -7,7 +7,7 @@ nfl epa: entra false · peso 0.71
 afuera: nfelo 16 juegos · ClubElo 50 partidos · Tennis Abstract 400/500 jugadores
 nba: mezcla {"mercado":0.182,"espn":0.122,"polymarket":0.152,"modelo-solo":0.123,"modelo":0.122,"ova":0.178,"modelo-viajes":0.122}
 nhl: mezcla {"mercado":0.253,"polymarket":0.269,"modelo":0.227,"ova":0.25}
-nfl: mezcla esperando (74 de 150 calificados)
+nfl: mezcla esperando (75 de 150 calificados)
 mlb: mezcla esperando (0 de 150 calificados)
 futbol: mezcla {"mercado":0.431,"polymarket":0.227,"modelo":0.138,"clubelo":0.204}
 tenis: mezcla {"modelo":0.343,"tennisabstract":0.657}
@@ -20,6 +20,5 @@ futbol: con modelo de afuera 6
 futbol: 10 partidos vistos · 7 guardados/refrescados antes de empezar · ESPN 0
 tenis: con modelo de afuera 0
 tenis: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
-récord: 2 juegos sellados con el titular de ese momento
 avisos: tema privado sí · pendientes 2 · problemas del vigilante 2 · detective 0 grupos
 calificados ahora: 1 · ascensos: 0 · total guardados: 1255
