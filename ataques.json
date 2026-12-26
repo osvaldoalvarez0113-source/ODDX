@@ -87,53 +87,47 @@
    ]
   },
   "401873145": {
-   "t": 1798282988288,
+   "t": 1798318914460,
    "n1": 1798282988288,
    "j": {
-    "id": "UV",
-    "l": 35.5
+    "id": "MV",
+    "l": 5.5
    },
-   "v": "pasa",
-   "c": "36 puntos son muchos, aun contra una defensa con bajas",
-   "m": "Burrow juega y a los Colts les faltan piezas atrás, pero llegar a 36 pide un juego casi perfecto. No encontré nada que la tumbe.",
+   "v": "opinion",
+   "c": "Sin Chase Brown y con Burrow tocado, ganar por 6 cuesta",
+   "m": "Los datos son ciertos, pero Brown quedó fuera, Burrow entrenó limitado por las costillas y a la defensa de Cincinnati le corren bien. Ganar sí; por 6 o más es otra cosa.",
    "d": [
     [
-     "Burrow",
-     "Practicó limitado por las costillas, pero no quedó en duda para el juego."
-    ],
-    [
      "Chase Brown",
-     "En duda por el tobillo, aunque el jueves practicó completo."
+     "Fuera por el tobillo, confirmado hoy antes del juego. Entra Samaje Perine."
     ],
     [
-     "Defensa de Colts",
-     "Sin Sauce Gardner, Grover Stewart, CJ Allen ni Walley."
+     "Joe Burrow",
+     "Juega, pero practicó limitado los tres días por las costillas."
     ],
     [
-     "Puntos recientes",
-     "Cincinnati no pasó de 30 en sus últimos cinco juegos."
+     "Defensa de Cincinnati",
+     "Permite muchas yardas por acarreo y los Colts viven de correr. Además le crean más puntos de los que le han metido."
+    ],
+    [
+     "A favor de la jugada",
+     "A los Colts les faltan Stewart, Allen, Gardner y Walley atrás; Chase y Higgins están sanos."
     ]
    ],
    "n": [
+    {
+     "f": "A to Z Sports",
+     "u": "https://atozsports.com/nfl/cincinnati-bengals-news/bengals-inactives-at-colts-nfl-week-16-chase-brown-inactive/"
+    },
     {
      "f": "Bengals",
      "u": "https://www.bengals.com/news/week-16-2026-injury-report-colts-bengals"
     },
     {
      "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nfl/articles/colts-vs-bengals-week-16-193352376.html"
-    },
-    {
-     "f": "Colts Wire",
-     "u": "https://sports.yahoo.com/nfl/articles/5-key-matchups-watch-colts-181052126.html"
+     "u": "https://sports.yahoo.com/nfl/live/bengals-colts-score-live-updates-highlights-stats-week-16-saturday-200648110.html"
     }
-   ],
-   "r": {
-    "duda": "¿Puede Burrow hacer una fiesta contra una defensa de Colts tan golpeada?",
-    "pesa": "Cincinnati no pasó de 30 en ninguno de sus últimos cinco juegos, y Burrow viene cuidándose las costillas. Llegar a 36 pide mucho más que un buen día.",
-    "ojo": "A los Colts les faltan Gardner y Walley atrás, justo contra un ataque que vive del pase.",
-    "cambia": "Si cae otro defensivo importante de los Colts a última hora, yo esperaría."
-   }
+   ]
   },
   "401878732": {
    "t": 1798311712763,
@@ -924,57 +918,39 @@
    }
   },
   "401910189": {
-   "t": 1798282988288,
+   "t": 1798318914460,
    "n1": 1798282988288,
    "j": {
     "id": "PV",
-    "l": 3.5
+    "l": 4.5
    },
    "v": "pasa",
-   "c": "Indiana sale favorito y no hallé noticia mala que la tumbe",
-   "m": "Busqué por qué está barata y no apareció nada nuevo de peso. Haliburton falta, pero Indiana ganó por mucho en Phoenix sin él.",
+   "c": "Peterson sigue fuera; Markkanen y Nurkic en duda",
+   "m": "Los datos cuadran y las bajas de Utah son de hoy. Lo único que la complica es que Markkanen juegue: viene de meter 30 en Nueva York.",
    "d": [
     [
-     "Haliburton",
-     "Fuera por el muslo; se perdió los últimos cuatro juegos."
+     "Bajas de Utah",
+     "Peterson y Green fuera. Markkanen (pantorrilla) y Nurkic (pie) en duda; no vi la alineación confirmada."
     ],
     [
-     "Peterson y Green",
-     "Los dos siguen fuera con Utah."
+     "Bajas de Indiana",
+     "Fuera Haliburton, Jackson y Sheppard. Siakam no sale con ningún problema."
     ],
     [
-     "Markkanen y Nurkic",
-     "En duda. Markkanen metió 30 el miércoles en Nueva York."
-    ],
-    [
-     "Lo barato",
-     "No encontré una noticia que lo explique; Braden Smith aparece enfermo."
+     "Forma sin Haliburton",
+     "Indiana ganó siete de sus últimos diez aun sin él."
     ]
    ],
    "n": [
     {
-     "f": "Utah Jazz",
-     "u": "https://www.nba.com/jazz/news/preview-utah-jazz-return-home-to-host-indiana-pacers"
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/utah-jazz/injury-report-vs-pacers-december-26/"
     },
     {
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/indiana-pacers/tyrese-haliburton-injury-status-pacers-jazz-december-26-2026"
-    },
-    {
-     "f": "Predictem",
-     "u": "https://www.predictem.com/nba/pacers-at-jazz-nba-prediction-odds-pick-for-december-26/"
-    },
-    {
-     "f": "ESPN",
-     "u": "https://www.espn.com/nba/game/_/gameId/401910189/pacers-jazz"
+     "f": "VAVEL",
+     "u": "https://www.vavel.com/en-us/nba/2026/12/26/1285170-pacers-vs-jazz-live-score-updates-stats-and-nba-play-by-play.html"
     }
-   ],
-   "r": {
-    "duda": "¿Está barata porque hay una noticia mala de Indiana que no se ve?",
-    "pesa": "No encontré esa noticia. Indiana sale favorito en las casas, y sin Haliburton viene de ganar en Phoenix por casi treinta; Utah solo ganó tres veces en su cancha.",
-    "ojo": "Utah acaba de ganar en Nueva York con 30 de Markkanen, y a Indiana le falta su armador.",
-    "cambia": "Si Siakam o Zubac salen fuera a última hora, yo la pasaría."
-   }
+   ]
   },
   "401910190": {
    "t": 1798282988288,
@@ -1114,5 +1090,5 @@
    }
   }
  },
- "hecho": 1798315203817
+ "hecho": 1798318914460
 }
