@@ -479,6 +479,37 @@
         var XE = c.empate ? X : root.OVALectorUS; if (XE) XE.extra(c).then(function (e) { if (e) { c._ex = e; otra(); } }); if (XE && XE.peligro) XE.peligro(c.dep).then(function (p) { if (p) { c._pel = p; otra(); } }); X.agente(c._id).then(function (a) { if (a) { c._ag = a; otra(); } }); X.ataque(c._id).then(function (a) { if (a) { c._aq = a; otra(); } }); if (X.vivos) X.vivos().then(function (s) { if (s) { c._av = 1; if (X_turno(c)) otra(); } }); }
     }, function () { if (root.document.contains(pane)) pintarDecidir(pane, c, 'error'); });
   }
+  /* ---------- EL PARTIDO SE PONE AL DÍA SOLO (25-dic-2026, Osvaldo: a 44 minutos del juego seguía diciendo «Espera» y «vuelve 1 hora antes») ----------
+     Con el juego abierto y a la vista, cada 2 minutos se vuelven a leer precio, bajas y aviso, con las mismas cuentas. Si nada cambió no se repinta;
+     si ESPN o Kalshi no contestan, se queda lo que había; si la jugada cambió, lo dice («Desde que lo miraste…»). No cambia ninguna regla ni ningún % */
+  var CADA = 12e4;
+  function huella(d) { return JSON.stringify([d.est, d.aviso, d.j ? [d.j.id, d.j.l] : null, d.js.map(function (j) { return [j.id, j.l, Math.round(j.p * 1000), Math.round(j.c), !!j.kal]; }), d.i && d.i.rz, d.i && !!d.i.once]); }
+  /* clases de mercado de Kalshi que trae la lectura: ganador, hándicap, puntos por equipo, total… */
+  function clases(x) { var o = {}; x.js.forEach(function (j) { if (j.kal) o[/^[MP][LV]$/.test(j.id) ? 'hand' : /^[GU][LV]$/.test(j.id) ? 'eq' : /^(M|N|[ou]\d+)$/.test(j.id) ? 'tot' : /^(L|V|E|LX|XV)$/.test(j.id) ? 'gan' : j.id.charAt(0)] = 1; }); return o; }
+  /* 'no' = no trae nada; 'corta' = a Kalshi le faltó contestar algo que antes sí estaba; 'igual'; 'si' = se cambia lo que se ve */
+  function sirve(v, d) {
+    if (!d || typeof d !== 'object' || d.sin || !d.js) return 'no'; if (!v || typeof v !== 'object' || v.sin || !v.js) return 'si';
+    if (huella(v) === huella(d)) return 'igual'; var b = clases(d); return Object.keys(clases(v)).some(function (k) { return !b[k]; }) ? 'corta' : 'si';
+  }
+  function alDia(pane, c) {
+    var L = root.OVALaJugada, X = root.OVALector, ya = Date.now(), D = root.document; if (c.fin || !(c.ts > 0) || !L || !L.datos || !pane._pvListo || pane._pvOc) return;
+    if (c.ts < ya - 3e5) { if (pane._pvRaw !== 'empezo') { pintarDecidir(pane, c, 'empezo'); pintarJugadas(pane.parentNode, c, null); } return; }
+    if (ya - (pane._pvT || 0) < CADA) return;
+    var x = c.x || { dep: c.dep || 'fut', slug: c.slug, id: c.p && c.p.id ? String(c.p.id) : '', local: c.local, visita: c.visita, ts: c.ts }; if (x.dep === 'fut' && !x.slug) return;
+    pane._pvT = ya; pane._pvOc = true;
+    var fin = function () { pane._pvOc = false; };
+    Promise.all([L.datos(x), X && c._id ? X.agente(c._id) : null, X && c._id ? X.ataque(c._id) : null]).then(function (r) {
+      fin(); if (!D.contains(pane)) return; var d = r[0], v = pane._pvRaw, ag = (r[1] && r[1].t) !== (c._ag && c._ag.t) && r[1], aq = (r[2] && r[2].t) !== (c._aq && c._aq.t) && r[2], z = sirve(v, d), s, jgDe = function () { var l = c._body && c._body._lt; return l && l.jg && l.jg.j || null; }, vv = jgDe();
+      pane._pvCo = z === 'corta' ? (pane._pvCo || 0) + 1 : 0; s = z === 'si' || pane._pvCo >= 3 && Object.keys(clases(d)).length > 0;   /* tres lecturas seguidas sin esa clase: ya no la venden */
+      if (ag) c._ag = ag; if (aq) c._aq = aq; if (!s && !ag && !aq) return;
+      if (!s) d = v; pintarDecidir(pane, c, d); var nj = jgDe();
+      if (s && v && v.js && vv && nj && !misma(vv, nj)) {   /* cambió la jugada con la pantalla abierta: lo dice, y «✓ Guardado» era de la otra */
+        c._mem = { t: ya, u: c._mem && c._mem.u || c.u.map(pc), o: c._mem ? c._mem.o : v.i && v.i.once ? 1 : 0, j: { id: vv.id, l: vv.l == null ? null : vv.l, n: String(vv.n).replace(/<[^>]*>/g, ''), p: pc(vv.p), c: Math.round(vv.c) } };
+        [].forEach.call(pane.querySelectorAll('.pvBtn[disabled]'), function (b) { b.disabled = false; }); pintarDecidir(pane, c, d);
+      }
+      pintarJugadas(pane.parentNode, c, d && d.js ? d : null);
+    }, fin);
+  }
 
   /* ---------- EL LECTOR (24-dic-2026): lector.js en fútbol, lectorus.js en NBA, NHL y NFL; antes del partido. Primero la lectura, después la jugada y cómo se pierde ---------- */
   function lecturaDe(c, d) {
@@ -833,6 +864,8 @@
     /* 7) la jugada (con precios) llega después */
     pintarJugadas(pJgs, c, null);
     cargarDecidir(pDec, c);
+    /* se pone al día solo mientras esté abierto y a la vista (también al volver a la app); si el juego se cierra o se repinta, este reloj se apaga */
+    pDec._pvT = Date.now(); var alVer = function () { if (!D.contains(pDec)) { clearInterval(rjD); D.removeEventListener('visibilitychange', alVer); return; } if (!D.hidden && tabs.offsetParent) alDia(pDec, c); }, rjD = setInterval(alVer, 2e4); D.addEventListener('visibilitychange', alVer);
     /* las barras pueden mejorar cuando llegan los tiros a puerta */
     if (!c.barras) { var reb = setInterval(function () { if (!D.contains(pDec)) { clearInterval(reb); return; } if (pDec._pvListo) { clearInterval(reb); if (!(pDec._pvD && pDec._pvD.i)) return; var bb = pNum.querySelector('[data-pv-barras]'); if (bb) bb.innerHTML = barras(c, pDec._pvD); } }, 1500); }
     /* 8) Noche color: Jugadas, Números y Equipos ordenados para leer el partido (lectura.js) */
@@ -950,7 +983,7 @@
     return it;
   }
 
-  var API = { estilo: estilo, aro: aro, cabecera: cabecera, ultimos5: ultimos5, icono: icono, activo: activo, montar: montar, montarNBA: montarNBA, montarUS: montarUS, barrasUS: barrasUS, montarGen: montarGen, calificarUS: calificarUS, sec: sec, esc: esc, item: item, calificar: calificar, seCalifica: seCalifica, americana: americana, marcadores: marcadores, temporada: temporada, conf: conf, GRUPO: GRUPO, KEY: KEY };
+  var API = { sirve: sirve, estilo: estilo, aro: aro, cabecera: cabecera, ultimos5: ultimos5, icono: icono, activo: activo, montar: montar, montarNBA: montarNBA, montarUS: montarUS, barrasUS: barrasUS, montarGen: montarGen, calificarUS: calificarUS, sec: sec, esc: esc, item: item, calificar: calificar, seCalifica: seCalifica, americana: americana, marcadores: marcadores, temporada: temporada, conf: conf, GRUPO: GRUPO, KEY: KEY };
   root.OVAPartido = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   /* NBA: se engancha al final de pintarCuerpo (nba.html) */
