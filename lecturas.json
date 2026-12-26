@@ -550,64 +550,104 @@
    ]
   },
   "401878733": {
-   "t": 1798095844491,
-   "n1": 1798095844491,
+   "t": 1798256343476,
+   "n1": 1798256343476,
    "l": [
-    "Cuidado con este. Liverpool es más, pero va a un campo donde todavía no ha ganado ningún visitante: Hull suma tres victorias y cinco empates en su casa.",
-    "Y Liverpool puede llegar con la defensa remendada. Araujo está suspendido, Van Dijk es duda seria por la rodilla y Gravenberch sigue sin poder ponerse las botas sin dolor. A Hull también le duele lo suyo: sin McBurnie pierde a su goleador.",
-    "Lo veo trabajado. Liverpool lo puede ganar, pero si a la hora siguen empatados, la presión se le cae encima. El empate aquí es más real de lo que parece."
+    "Liverpool va a querer la pelota y atacar por las bandas, que es justo donde Hull llega más corto. Su técnico, Sergej Jakirovic, casi no tiene laterales: Targett está lesionado, Coyle quedó fuera por un golpe en la cabeza y Giles es duda. Puede acabar usando centrales o un extremo en ese puesto.",
+    "Lo que lo complica es que Hull no ha perdido en su casa y ahí sí crea ocasiones. No tendrá a McBurnie, su goleador, y eso pesa. Pero Liverpool también llega remendado atrás: Araujo está suspendido y Van Dijk es duda por la rodilla. Aquí las fuentes no coinciden: Sports Illustrated lo pone de titular, y el club contó que todavía no entrenaba con el grupo.",
+    "Me lo imagino con Liverpool mandando y Hull esperando para salir rápido. Liverpool crea más de lo que mete, y a Hull le crean bastante más de lo que le meten, así que el visitante debería tener las suyas. Aun así, con esa defensa a medias, veo a Hull haciendo daño al menos una vez y el partido apretado hasta el final."
    ],
    "f": {
     "l": [
      [
-      "McBurnie",
-      "fuera hasta el año que viene"
+      "Oli McBurnie",
+      "lesión muscular en el muslo"
      ],
      [
-      "Targett",
-      "fuera hasta el año que viene"
+      "Lewie Coyle",
+      "golpe en la cabeza, protocolo de conmoción"
      ],
      [
-      "Stroud",
-      "fuera hasta el año que viene"
+      "Matt Targett",
+      "tobillo"
      ],
      [
-      "Morita",
-      "fuera hasta el año que viene"
+      "Elliott Stroud",
+      "pantorrilla"
+     ],
+     [
+      "Eliot Matazo",
+      "rodilla"
+     ],
+     [
+      "Hidemasa Morita",
+      "lesión muscular"
+     ],
+     [
+      "Tim Iroegbunam",
+      "lesión muscular"
+     ],
+     [
+      "Ryan Giles",
+      "en duda, pantorrilla"
      ]
     ],
     "v": [
      [
-      "Araujo",
+      "Ronald Araujo",
       "suspendido"
      ],
      [
-      "Gravenberch",
-      "molestias en el talón"
+      "Conor Bradley",
+      "rodilla"
      ],
      [
-      "Van Dijk",
-      "en duda"
+      "Hugo Ekitike",
+      "tendón de Aquiles"
+     ],
+     [
+      "Wataru Endo",
+      "pantorrilla"
+     ],
+     [
+      "Virgil van Dijk",
+      "en duda, rodilla"
+     ],
+     [
+      "Ryan Gravenberch",
+      "en duda, talón; su técnico no cree que llegue"
+     ],
+     [
+      "Giovanni Leoni",
+      "en duda, vuelve de una lesión larga"
      ]
     ]
    },
    "n": [
     {
-     "t": "Van Dijk es duda seria: no entrenó con el grupo esta semana por la rodilla.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/soccer/articles/andoni-iraola-admits-virgil-van-164700115.html"
+     "t": "A McBurnie le faltan al menos tres semanas y Coyle no juega por conmoción, según el técnico de Hull.",
+     "f": "Liverpool FC",
+     "u": "https://www.liverpoolfc.com/news/hull-city-v-liverpool-team-news-boxing-day"
     },
     {
-     "t": "Hull podría tener siete bajas.",
-     "f": "Hull Live",
-     "u": "https://uk.sports.yahoo.com/news/hull-city-could-without-seven-080000860.html"
+     "t": "Van Dijk se perdió los últimos cuatro partidos; Sports Illustrated espera que vuelva de titular.",
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/soccer/hull-vs-liverpool-predicted-lineups-premier-league-12-26-26"
     },
     {
-     "t": "Araujo no juega por suspensión y Hull tiene a varios fuera hasta el año que viene, entre ellos McBurnie.",
-     "f": "Dave",
-     "u": "https://dave.sport/news/hull-vs-liverpool-injury-news/"
+     "t": "Sports Mole mantiene en duda a Van Dijk, Gravenberch y Leoni, y en Hull a Giles.",
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/hull-city/injury-news/team-news/hull-vs-liverpool-injury-suspension-lists-predicted-xis_611774.html"
     }
-   ]
+   ],
+   "p": {
+    "id": "Lg1",
+    "l": null,
+    "t": "Hull crea bien en su casa y Liverpool llega sin Araujo y con Van Dijk en duda, así que lo veo metiendo uno aunque falte McBurnie.",
+    "p": 0.655,
+    "c": 66,
+    "n": "Hull mete gol"
+   }
   },
   "401878734": {
    "t": 1798249235546,
@@ -1322,5 +1362,5 @@
    }
   }
  },
- "hecho": 1798252741413
+ "hecho": 1798256343476
 }
