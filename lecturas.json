@@ -2266,22 +2266,26 @@
    }
   },
   "401910187": {
-   "t": 1798281645679,
+   "t": 1798306726877,
    "n1": 1798281645679,
    "l": [
-    "Portland llega con mejor equipo y juega bien fuera de casa, aunque perdió los dos últimos. Ja Morant está disponible, con máscara. No están Lillard ni Shaedon Sharpe, así que el peso del ataque se reparte entre menos.",
-    "En Washington todo gira alrededor de Anthony Davis, en duda por la espalda. No jugó el último, y en el anterior dominó el tablero en la victoria sobre Toronto. También está en duda Kyshawn George por la ingle, y hay tres más fuera. Si faltan los dos, le va a costar mucho armar puntos.",
-    "Me imagino a Portland mandando con su defensa. Si Davis juega, el partido se aprieta, pero más por lo que tapa y rebotea que por volverlo una fiesta de puntos. Hay que mirar el reporte antes de empezar, porque cambia mucho."
+    "Portland llega con mejor equipo y juega bien fuera de casa, aunque perdió los dos últimos. Ja Morant está disponible, con máscara, y se espera que sea titular. No están Lillard ni Shaedon Sharpe, así que el peso del ataque se reparte entre menos.",
+    "Lo que cambió: Washington ya descartó a Anthony Davis por la espalda y a Kyshawn George por la ingle. Además metió a Deandre Ayton en duda por enfermedad, y hay tres más fuera. Pierde a su mejor hombre bajo el tablero y, si Ayton tampoco sale, se queda muy corto de gente grande. Le va a costar armar puntos.",
+    "Me imagino a Portland mandando con su defensa y a Washington tirando de los jóvenes. Lo que lo complica: sin Davis, Washington también defiende peor, y un partido suelto le daría puntos fáciles. Las alineaciones titulares todavía no estaban confirmadas cuando escribí esto."
    ],
    "f": {
     "l": [
      [
       "Anthony Davis",
-      "en duda, espalda"
+      "fuera, espalda"
      ],
      [
       "Kyshawn George",
-      "en duda, ingle derecha"
+      "fuera, ingle derecha"
+     ],
+     [
+      "Deandre Ayton",
+      "en duda, enfermedad"
      ],
      [
       "Tristan Vukcevic",
@@ -2321,23 +2325,23 @@
    },
    "n": [
     {
-     "t": "El reporte oficial pone en duda a Davis y a George, y da disponible a Ja Morant.",
-     "f": "NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_09_15PM.pdf"
+     "t": "Washington descartó a Davis y a George, y puso en duda a Ayton por enfermedad.",
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/washington-wizards/anthony-davis-injury-update-blazers/"
     },
     {
-     "t": "Davis se perdió la derrota con Cleveland; un día antes había hecho 15 puntos y 16 rebotes contra Toronto.",
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/washington-wizards/anthony-davis-injury-status-wizards-trail-blazers-december-26-2026"
+     "t": "Ja Morant vuelve con máscara y se espera que sea titular; Lillard sigue fuera.",
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/portland-trail-blazers/injury-report-vs-wizards-december-26/"
     }
    ],
    "p": {
     "id": "UL",
-    "l": 115.5,
-    "t": "Washington anota poco, enfrenta a una defensa decente y tiene en duda a Davis y a George; aun si juegan, llegar a tantos puntos sería salirse de lo suyo.",
+    "l": 113.5,
+    "t": "Washington ya anota poco y ahora juega sin Davis ni George, contra una defensa decente; llegar a tantos puntos sería salirse de lo suyo.",
     "p": 0.72,
     "c": 72,
-    "n": "Wizards menos de 115.5 puntos"
+    "n": "Wizards menos de 113.5 puntos"
    }
   },
   "401910188": {
@@ -2849,5 +2853,5 @@
    }
   }
  },
- "hecho": 1798303504071
+ "hecho": 1798306726877
 }
