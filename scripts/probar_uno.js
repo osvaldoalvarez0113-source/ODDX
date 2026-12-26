@@ -6,7 +6,7 @@ const fs = require('fs'), f0 = global.fetch; global.fetch = (u, o) => /^valores-
 const C = require('../calculadora.js'), T = require('../tiempo.js'), U = require('../uno.js'), R = require('../relojus.js');
 const LIGA = 'https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/liga/liga.json', p0 = x => Math.round(100 * x) + '%';
 (async () => {
-  const t = Date.now(), x = await C.mejorDeTodas(24), a = Date.now(); console.log('HOY: ' + x.juegos + ' juegos, ' + x.con + ' con cuota, ' + (x.r ? x.r.todas.length : 0) + ' se sostienen, en ' + ((a - t) / 1000).toFixed(1) + ' s');
+  const t = Date.now(), x = await C.mejorDeTodas(24), a = Date.now(); console.log('HOY: ' + x.juegos + ' juegos, ' + x.con + ' con cuota, ' + (x.r ? x.r.todas.length : 0) + ' se sostienen, a ' + Object.keys(x.corta || {}).length + ' les faltó algo de Kalshi, en ' + ((a - t) / 1000).toFixed(1) + ' s');
   /* la lista de Hoy (19-dic-2026): G y V de cada juego con cuota */
   const jg = Object.values(x.jg || {}); console.log('LISTA DE HOY: ' + jg.length + ' juegos con G' + ', ' + jg.filter(z => z.val).length + ' con V');
   jg.slice(0, 12).forEach(z => console.log('  ' + z.g.dep + ' · ' + (z.g.dep === 'fut' ? z.g.h.c + ' – ' + z.g.a.c : z.g.a.c + ' – ' + z.g.h.c) + ' · G ' + (z.gan ? z.gan.n.replace(/<[^>]+>/g, '') + ' ' + Math.round(100 * z.gan.p) + '%' : '—') + (z.val ? ' · V ' + z.val.n.replace(/<[^>]+>/g, '') + ' ' + Math.round(100 * z.val.p) + '% a ' + Math.round(z.val.c) + '¢ (' + z.val.v + ')' : '')));
