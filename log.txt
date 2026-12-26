@@ -1,0 +1,16 @@
+nfl: 48 eventos · 17 juegos con precio · ejemplo nfl-cin-ind-2026-12-27 Bengals 79% / Colts 22%
+  slugs: nfl-cin-ind-2026-12-27 nfl-was-min-2026-12-27 nfl-cle-bal-2026-12-27 nfl-ne-nyj-2026-12-27 nfl-ari-no-2026-12-27 nfl-lac-mia-2026-12-27 nfl-tb-atl-2026-12-27 nfl-car-pit-2026-12-27 nfl-ten-lv-2026-12-27 nfl-sf-kc-2026-12-27 nfl-jax-dal-2026-12-28 nfl-nyg-det-2026-12-29 nfl-bal-cin-2027-01-01 nfl-was-jax-2027-01-03 nfl-kc-lac-2027-01-03 nfl-la-tb-2027-01-03 nfl-den-ne-2027-01-03
+  diag nfl-kc-sea-2026-10-25: sin respuesta
+nba: 64 eventos · 64 juegos con precio · ejemplo nba-por-was-2026-12-26 Trail Blazers 68% / Wizards 33%
+  slugs: nba-por-was-2026-12-26 nba-cha-atl-2026-12-26 nba-ind-uta-2026-12-26 nba-nop-bkn-2026-12-26 nba-tor-orl-2026-12-26 nba-det-chi-2026-12-26 nba-phx-dal-2026-12-26 nba-mem-lac-2026-12-26 nba-okc-hou-2026-12-27 nba-was-cle-2026-12-27 nba-cha-mia-2026-12-27 nba-bkn-nyk-2026-12-27 nba-mil-orl-2026-12-27 nba-uta-sac-2026-12-27 nba-por-det-2026-12-27 nba-atl-sas-2026-12-27 nba-ind-den-2026-12-27 nba-min-gsw-2026-12-27 nba-phi-lac-2026-12-27 nba-mem-lal-2026-12-27 nba-nop-tor-2026-12-28 nba-cle-bos-2026-12-28 nba-gsw-phx-2026-12-28 nba-min-den-2026-12-28 nba-chi-atl-2026-12-29 nba-orl-cha-2026-12-29 nba-lac-ind-2026-12-29 nba-mia-dal-2026-12-29 nba-sas-mem-2026-12-29 nba-mil-okc-2026-12-29 nba-bkn-por-2026-12-29 nba-phi-sac-2026-12-29 nba-hou-lal-2026-12-29 nba-nop-det-2026-12-30 nba-was-tor-2026-12-30 nba-bos-chi-2026-12-30 nba-phi-phx-2026-12-30 nba-nyk-uta-2026-12-30 nba-hou-gsw-2026-12-30 nba-sas-cha-2026-12-31 nba-mil-atl-2026-12-31 nba-lac-cle-2026-12-31 nba-orl-ind-2026-12-31 nba-den-min-2026-12-31 nba-bkn-sac-2026-12-31 nba-lal-nop-2026-12-31 nba-mia-okc-2026-12-31 nba-nyk-phx-2026-12-31 nba-sas-was-2027-01-01 nba-orl-det-2027-01-01 nba-lac-tor-2027-01-01 nba-phi-mil-2027-01-01 nba-dal-hou-2027-01-01 nba-bos-uta-2027-01-01 nba-cle-cha-2027-01-02 nba-nyk-den-2027-01-02 nba-min-ind-2027-01-02 nba-mia-nop-2027-01-02 nba-dal-atl-2027-01-02 nba-lal-chi-2027-01-02 nba-uta-okc-2027-01-02 nba-bkn-gsw-2027-01-02 nba-sac-phx-2027-01-02 nba-bos-por-2027-01-02
+nhl: 11 eventos · 11 juegos con precio · ejemplo nhl-tb-fla-2026-12-26 Tampa Bay Lightning 48% / Florida Panthers 53%
+  slugs: nhl-tb-fla-2026-12-26 nhl-wpg-min-2026-12-26 nhl-det-nsh-2026-12-26 nhl-tor-mon-2026-12-26 nhl-pit-car-2026-12-26 nhl-nj-buf-2026-12-26 nhl-nyi-bos-2026-12-26 nhl-cbj-wsh-2026-12-26 nhl-las-sj-2026-12-26 nhl-utah-lak-2026-12-26 nhl-van-cal-2026-12-26
+mlb: 0 eventos · 0 juegos con precio
+  slugs: 
+epl: 84 mercados · 28 partidos con 1X2 · ejemplo Aston Villa FC 45% / empate 28% / Leeds United FC 28%
+lal: 12 mercados · 4 partidos con 1X2 · ejemplo Rayo Vallecano de Madrid 20% / empate 24% / Club Atlético de Madrid 56%
+bun: 0 mercados · 0 partidos con 1X2
+  sea: la etiqueta 101962 sí trae partidos
+sea: 18 mercados · 6 partidos con 1X2 · ejemplo Cagliari Calcio 35% / empate 33% / Genoa CFC 33%
+fl1: 15 mercados · 5 partidos con 1X2 · ejemplo Stade Brestois 29 37% / empate 26% / Olympique de Marseille 37%
+ucl: 0 mercados · 0 partidos con 1X2
