@@ -1251,12 +1251,12 @@
    }
   },
   "401892995": {
-   "t": 1798292447661,
+   "t": 1798328380088,
    "n1": 1798292447661,
    "l": [
-    "Boston llega mal: cuatro derrotas seguidas, y en ellas metió dos, uno, dos y tres goles. Le faltan Elias Lindholm en el centro y Hampus Lindholm y Zadorov atrás, así que le cuesta sacar el disco limpio. Esperan recuperar a Will Borgen, pero no está confirmado.",
-    "Los Islanders vienen de tres victorias seguidas y son buenos fuera de casa. El problema es la portería: Sorokin está en duda por una molestia en la parte baja del cuerpo y ya se perdió el martes. Si no puede, se espera a Varlamov, que ha estado más flojo. También les faltan Horvat, Palmieri y Duclair adelante.",
-    "Ojo con algo que no cuadra: a los Islanders les meten menos de lo que valen los tiros que permiten, y sin Sorokin eso puede cambiar. Por Boston, un medio espera a DiPietro y otro pone primero a Swayman; ninguno está confirmado. Me lo imagino cerrado, con Boston empujando en casa pero sin una noche de muchos goles."
+    "Boston llega mal: cuatro derrotas seguidas, y en ellas metió dos, uno, dos y tres goles. Le faltan Elias Lindholm en el centro y Hampus Lindholm y Zadorov atrás, así que le cuesta sacar el disco limpio. Will Borgen sigue sin confirmarse.",
+    "Los Islanders vienen de tres victorias seguidas y son buenos fuera de casa. La portería sigue siendo la duda: Sorokin está día a día por la parte baja del cuerpo. Una previa de hoy pone primero a Varlamov, que ha estado más flojo, y otra página todavía da a Sorokin como el más probable. Adelante faltan Horvat, Palmieri y Duclair, y la alineación de esta tarde deja a Engvall sentado y sube al defensa DeAngelo a la cuarta línea.",
+    "A los Islanders les meten menos de lo que valen los tiros que permiten, y sin Sorokin eso puede cambiar. Por Boston tampoco hay portero confirmado entre Swayman y DiPietro. Me lo imagino cerrado, con Boston empujando en casa pero sin una noche de muchos goles."
    ],
    "f": {
     "l": [
@@ -1315,7 +1315,12 @@
      "u": "https://bostonhockeynow.com/2026-12-26-bruins-game-38-notes-lines-watch-islanders/"
     },
     {
-     "t": "Otra previa pone primero a Swayman por Boston, sin nombrar titular.",
+     "t": "Engvall queda fuera por decisión del técnico y DeAngelo, que es defensa, entra en la cuarta línea de los Islanders.",
+     "f": "ByteWire News",
+     "u": "https://bytewire.news/islanders-bruins-projected-lineups/"
+    },
+    {
+     "t": "La previa pone a Varlamov en la portería de los Islanders y a Sorokin día a día, sin nombrar titulares.",
      "f": "Inside The Rink",
      "u": "https://insidetherink.com/nhl-game-preview-new-york-islanders-at-boston-bruins-with-line-combinations-12-26-2026/"
     }
@@ -1324,18 +1329,18 @@
     "id": "UL",
     "l": 4.5,
     "t": "Boston no ha pasado de tres goles en sus últimas cuatro derrotas y sigue sin Elias Lindholm en el centro.",
-    "p": 0.75,
-    "c": 77,
+    "p": 0.741,
+    "c": 75,
     "n": "Bruins menos de 4.5 goles"
    }
   },
   "401892996": {
-   "t": 1798292447661,
+   "t": 1798328380088,
    "n1": 1798292447661,
    "l": [
     "Buffalo lleva cinco victorias seguidas, pero cuatro fueron por un solo gol. Está ganando los finales apretados, y eso no dura siempre. Además llega golpeado: sin Zucker adelante y sin Samuelsson atrás.",
-    "La duda grande es la portería. Luukkonen se lastimó el domingo y no jugó el martes. El técnico Lindy Ruff dijo que podía perderse solo ese juego, pero las previas más nuevas esperan a Colten Ellis, y un medio pone a Luukkonen fuera. Ellis respondió bien el martes en Pittsburgh.",
-    "New Jersey es de los que más tiran y más generan, y permite poco. Se espera a Hellebuyck en su portería, sin confirmar. Le faltan Pesce y Kovacevic en la defensa. Me imagino a los Devils con más disco y más tiros, y a Buffalo aguantando y buscando el contragolpe. En sus tres derrotas recientes New Jersey se quedó en dos goles, así que la puntería es lo que lo puede complicar."
+    "En la portería ya hay dos previas que esperan a Colten Ellis, sin confirmar. Luukkonen, lastimado el domingo, sale como fuera en una y día a día en la otra. Ellis ganó el martes en Pittsburgh.",
+    "New Jersey es de los que más tiran y más generan, y permite poco. Se espera a Hellebuyck, también sin confirmar. Le faltan Pesce y Kovacevic en la defensa. Con Cody Glass no cuadran las fuentes: el reporte de bajas lo da por fuera y una previa lo pone en la cuarta línea. Me imagino a los Devils con más disco y más tiros, y a Buffalo buscando el contragolpe. En sus tres derrotas recientes New Jersey se quedó en dos goles, así que la puntería es lo que lo puede complicar."
    ],
    "f": {
     "l": [
@@ -1372,43 +1377,47 @@
      [
       "Johnathan Kovacevic",
       "tobillo"
+     ],
+     [
+      "Cody Glass",
+      "en duda, las fuentes no coinciden"
      ]
     ]
    },
    "n": [
     {
-     "t": "Ruff dijo el 22 de diciembre que Luukkonen y Kulich podían perderse solo el juego de Pittsburgh.",
-     "f": "Yardbarker",
-     "u": "https://www.yardbarker.com/nhl/articles/luukkonen_injury_update_sabres_goalie_day_to_day_as_injuries_mount/s1_17352_44750388"
-    },
-    {
-     "t": "La previa de New Jersey espera a Hellebuyck contra Ellis y da por fuera a Luukkonen y Kulich.",
+     "t": "Ningún equipo ha nombrado portero; se espera a Hellebuyck contra Ellis, y Glass aparece en la cuarta línea.",
      "f": "New Jersey Hockey Now",
      "u": "https://newjerseyhockeynow.com/devils-game-39-projected-lines-how-to-watch-vs-sabres/"
+    },
+    {
+     "t": "Otra previa también pone a Ellis en la portería de Buffalo y deja a Luukkonen día a día.",
+     "f": "The Hockey News (Yahoo)",
+     "u": "https://sports.yahoo.com/nhl/articles/buffalo-sabres-vs-jersey-devils-190049212.html"
     }
    ],
    "p": {
     "id": "GV",
     "l": 2.5,
-    "t": "New Jersey genera mucho y Buffalo está sin Samuelsson atrás y con su portero Luukkonen en duda.",
-    "p": 0.69,
+    "t": "New Jersey genera mucho y Buffalo está sin Samuelsson atrás y seguramente sin su portero Luukkonen.",
+    "p": 0.703,
     "c": 69,
     "n": "Devils más de 2.5 goles"
    }
   },
   "401892997": {
-   "t": 1798292447661,
+   "t": 1798328380088,
    "n1": 1798292447661,
    "l": [
-    "Toronto está en su peor momento: cinco derrotas seguidas, y en cuatro de ellas metió dos goles o menos. Se espera que Stolarz vuelva a la portería, porque Bobrovsky lleva una racha larguísima de derrotas. Chris Tanev podría regresar a la defensa, según una nota de ayer, pero otra de hoy lo sigue dando por fuera.",
-    "Montreal está mejor, aunque en casa no ha sido fuerte: siete ganados y ocho perdidos. Demidov, uno de sus hombres con más talento, sigue en duda por el tobillo, y Guhle todavía no aparece listo. En la portería un medio espera a Fowler y otro pone primero a Dobes; no hay confirmación.",
-    "Es un clásico y viene tras cuatro días de descanso, así que Toronto debería salir con otra energía. Pero la energía no arregla sola la puntería: le faltan Domi y Wood, y Nylander fue sentado en el tercer periodo de un juego de esta semana. Ojo, sus tiros valían algo más de lo que ha metido, así que puede mejorar un poco. Me imagino a Montreal un paso adelante y a Toronto peleando sin meter muchos."
+    "Toronto está en su peor momento: cinco derrotas seguidas, y en cuatro de ellas metió dos goles o menos. Lo nuevo es que se arma mejor atrás: Stolarz apunta a la portería y se espera que Chris Tanev vuelva a la defensa, aunque un medio lo dejaba para decidir a última hora. El novato Danford se queda sentado.",
+    "Montreal está mejor, aunque en casa no ha sido fuerte: siete ganados y ocho perdidos. Demidov, uno de sus hombres con más talento, sigue entre los lesionados, igual que Guhle. En la portería la alineación más reciente pone a Dobes, cuando otra previa esperaba a Fowler; no hay confirmación del club.",
+    "Es un clásico y viene tras cuatro días de descanso, así que Toronto debería salir con otra energía. Pero la energía no arregla sola la puntería, y le faltan Domi y Wood. Ojo, sus tiros valían algo más de lo que ha metido, así que puede mejorar un poco. Con Tanev de vuelta y Demidov fuera, me lo imagino más parejo y más cerrado, con Montreal apenas un paso adelante."
    ],
    "f": {
     "l": [
      [
       "Ivan Demidov",
-      "en duda, tobillo"
+      "tobillo"
      ],
      [
       "Kaiden Guhle",
@@ -1418,7 +1427,7 @@
     "v": [
      [
       "Chris Tanev",
-      "en duda, parte baja del cuerpo"
+      "en duda, se espera que vuelva hoy"
      ],
      [
       "Max Domi",
@@ -1444,22 +1453,27 @@
    },
    "n": [
     {
-     "t": "Stolarz apunta a volver a la portería de Toronto y Tanev podría regresar tras doce juegos fuera.",
-     "f": "theScore 1260",
-     "u": "https://www.thescore1260.com/2026/12/25/slumping-maple-leafs-hope-sight-of-rival-canadiens-ignites-their-season/"
+     "t": "Se espera que Tanev regrese de la lista de lesionados y que Stolarz sea el portero de Toronto.",
+     "f": "News Minimalist, citando a Sportsnet",
+     "u": "https://www.newsminimalist.com/articles/maple-leafs-tanev-returns-from-injury-stolarz-starts-against-canadiens-da5ff303"
     },
     {
-     "t": "La previa de hoy espera a Fowler por Montreal, mantiene fuera a Tanev y cuenta que Nylander no jugó un tercer periodo esta semana.",
-     "f": "Last Word on Sports",
-     "u": "https://lastwordonsports.com/hockey/2026/12/26/nhl-predictions-leafs-habs/"
+     "t": "La alineación prevista de Montreal pone a Dobes de titular y a Demidov y Guhle entre los lesionados.",
+     "f": "Habs Eyes on the Prize",
+     "u": "https://www.habseyesontheprize.com/canadiens-maple-leafs-2026-12-26-game-thread-lines-and-how-to-watch-tv-listings-online-stream/"
+    },
+    {
+     "t": "Tanev no juega desde el 27 de noviembre y su regreso se decidía a última hora.",
+     "f": "The Leafs Nation",
+     "u": "https://theleafsnation.com/news/toronto-maple-leafs-lineup-news-anthony-stolarz-projected-start-montreal-canadiens-ben-danford-skates-extra"
     }
    ],
    "p": {
     "id": "UV",
     "l": 3.5,
     "t": "Toronto no ha pasado de tres goles en sus cinco derrotas seguidas y sigue sin Domi ni Wood adelante.",
-    "p": 0.693,
-    "c": 69,
+    "p": 0.649,
+    "c": 66,
     "n": "Maple Leafs menos de 3.5 goles"
    }
   },
@@ -1519,19 +1533,19 @@
    }
   },
   "401892999": {
-   "t": 1798299633390,
+   "t": 1798328380088,
    "n1": 1798299633390,
    "l": [
-    "Carolina llega con cinco días de descanso y dos derrotas en sus últimos tres juegos, la última 4 a 1 en Las Vegas. Aun así es de lo mejor de la liga: en casa casi no pierde, tira mucho y deja tirar muy poco. Va a querer tener el disco toda la noche en la zona de Pittsburgh.",
-    "A los Penguins les falta media ofensiva: Rakell, Chinakhov y Lizotte siguen fuera y Malkin está en duda por un golpe arriba. Atrás también faltan varios defensas, y por eso recogieron a Nick Blankenburg, que anotó en su estreno.",
-    "Me lo imagino con Carolina mandando y Pittsburgh viviendo de pocas llegadas. Lo que no cuadra: los Hurricanes reciben menos goles de los que valían los tiros que les hacen, así que su defensa es buena, pero no tanto como parece. Los porteros no estaban confirmados."
+    "Carolina llega con cinco días de descanso y dos derrotas en sus últimos tres juegos, la última 4 a 1 en Las Vegas. Aun así es de lo mejor de la liga: en casa casi no pierde, tira mucho y deja tirar muy poco. No reporta lesionados y se espera a Kochetkov en la portería, sin confirmar.",
+    "Lo nuevo es malo para Pittsburgh: Malkin ya quedó fuera, ni siquiera viajó. Se suma a Rakell, Chinakhov y Lizotte, así que falta media ofensiva, y atrás también hay varias bajas. En la portería va Arturs Silovs, que descansó el martes.",
+    "Me lo imagino con Carolina mandando y Pittsburgh viviendo de pocas llegadas. Lo que no cuadra: los Hurricanes reciben menos goles de los que valían los tiros que les hacen, así que su defensa es buena, pero no tanto como parece. Si Silovs tiene una gran noche, se puede apretar."
    ],
    "f": {
     "l": [],
     "v": [
      [
       "Evgeni Malkin",
-      "en duda, parte de arriba del cuerpo"
+      "fuera, no viajó con el equipo"
      ],
      [
       "Rickard Rakell",
@@ -1565,23 +1579,23 @@
    },
    "n": [
     {
-     "t": "Rakell, Chinakhov y Lizotte apuntan a volver el 29 de diciembre, no hoy; Malkin sigue día a día.",
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-pittsburgh-penguins-at-carolina-hurricanes-with-line-combinations-12-26-2026/"
+     "t": "Silovs será el portero de Pittsburgh y Malkin se pierde su tercer juego seguido porque no viajó.",
+     "f": "The Hockey News (Yahoo)",
+     "u": "https://sports.yahoo.com/nhl/articles/lineup-notes-silovs-starts-malkin-184709550.html"
     },
     {
-     "t": "Pittsburgh tomó al defensa Nick Blankenburg, que venía de Toronto, y anotó en su primer juego, el 22 de diciembre.",
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-pittsburgh-penguins-at-carolina-hurricanes-with-line-combinations-12-26-2026/"
+     "t": "La alineación prevista de Carolina pone a Kochetkov en la portería y no trae lesionados.",
+     "f": "Raw Chili",
+     "u": "https://www.rawchili.com/5183558/"
     }
    ],
    "p": {
-    "id": "UV",
-    "l": 3.5,
-    "t": "A Pittsburgh le faltan varios delanteros y Carolina es de los que menos tiros permite; meterle cuatro en su casa es mucho pedir.",
-    "p": 0.756,
-    "c": 76,
-    "n": "Penguins menos de 3.5 goles"
+    "id": "L",
+    "l": null,
+    "t": "Carolina llega completa, casi no pierde en casa y a Pittsburgh se le cayó también Malkin.",
+    "p": 0.757,
+    "c": 78,
+    "n": "Gana Hurricanes"
    }
   },
   "401893000": {
@@ -2846,5 +2860,5 @@
    }
   }
  },
- "hecho": 1798324754574
+ "hecho": 1798328380088
 }
