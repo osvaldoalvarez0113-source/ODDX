@@ -428,41 +428,49 @@
    }
   },
   "401878731": {
-   "t": 1798095844491,
-   "n1": 1798095844491,
+   "t": 1798249235546,
+   "n1": 1798249235546,
    "l": [
-    "Dos equipos en su peor momento. Tottenham no gana en diciembre y Bournemouth se cayó después de una racha muy buena, así que ninguno llega para fiarse.",
-    "A Tottenham le falta mucha gente de ataque: Simons, Odobert, Mudryk y Sávio. A favor tiene que juega en casa, que Williams-Barnett vuelve descansado y que a Bournemouth fuera le meten más de dos por partido.",
-    "Le doy un poquito más a Tottenham por eso último, pero no me jugaría que gane. Este es de los que se miran."
+    "Los Spurs vienen de perder dos seguidos fuera, en Hull y en Liverpool, pero en casa son difíciles de lastimar: ahí les crean muy poco, y sus dos últimos en su estadio acabaron 1-1. Roberto De Zerbi no tiene a Tosin, Savio, Mudryk, Xavi Simons ni Odobert. Con Williams-Barnett hay contradicción: el técnico dijo el 22 que estaba disponible y una previa posterior lo pone fuera.",
+    "Bournemouth lleva cuatro sin ganar y solo metió dos goles en ese rato, aunque crea bastante más de lo que mete. No están Juanlu Sánchez ni Alex Toth, y Alex Scott es duda por un golpe en la cabeza. Fuera de casa se parte mucho y recibe más de dos por partido.",
+    "Me imagino a los Spurs con la pelota y a Bournemouth presionando arriba para robar y correr. Los locales tienen por dónde hacer daño, pero tampoco andan finos, así que el empate es muy posible. Lo que no cuadra es la mala puntería de Bournemouth: con lo que genera, en cualquier momento se le abre el arco, y ese es el riesgo. Aun así, ganar ahí le pide defender mucho mejor de lo que viene haciendo fuera."
    ],
    "f": {
     "l": [
      [
-      "Simons",
-      "lesión larga"
+      "Tosin Adarabioyo",
+      "pantorrilla"
      ],
      [
-      "Odobert",
-      "lesión larga"
+      "Savio",
+      "muslo"
      ],
      [
-      "Mudryk",
-      "lesión"
+      "Mykhaylo Mudryk",
+      "tobillo"
      ],
      [
-      "Sávio",
-      "lesión"
+      "Xavi Simons",
+      "rodilla"
      ],
      [
-      "Tosin",
-      "lesión"
+      "Wilson Odobert",
+      "rodilla"
      ],
      [
-      "Williams-Barnett",
-      "disponible"
+      "Luca Williams-Barnett",
+      "en duda"
      ]
     ],
     "v": [
+     [
+      "Juanlu Sánchez",
+      "tobillo"
+     ],
+     [
+      "Alex Toth",
+      "muslo"
+     ],
      [
       "Alex Scott",
       "en duda"
@@ -471,16 +479,24 @@
    },
    "n": [
     {
-     "t": "Tottenham no cuenta con Odobert, Simons, Mudryk ni Sávio; Tosin tampoco está.",
-     "f": "Spurs Web",
-     "u": "https://www.spurs-web.com/spurs-news/how-to-watch-tottenham-vs-bournemouth-on-boxing-day-kick-off-time-tv-channel-team-news-predictions/"
+     "t": "De Zerbi dijo que Tosin estará fuera al menos diez días y que Savio y Mudryk todavía no vuelven.",
+     "f": "Sports Mole",
+     "u": "https://sportsmole.co.uk/football/spurs/injury-news/news/de-zerbi-reveals-spurs-fitness-boost-in-four-man-injury-update_611652.html"
     },
     {
-     "t": "Williams-Barnett, que descansó en Liverpool por cansancio, sí estará.",
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/spurs/injury-news/news/de-zerbi-reveals-spurs-fitness-boost-in-four-man-injury-update_611652.html"
+     "t": "Bournemouth viaja sin Juanlu Sánchez ni Alex Toth, y Alex Scott es duda.",
+     "f": "Squawka",
+     "u": "https://www.squawka.com/us/news/premier-league/match-preview-tottenham-vs-bournemouth-26-12-26-premier-league/"
     }
-   ]
+   ],
+   "p": {
+    "id": "LX",
+    "l": null,
+    "t": "A los Spurs les crean muy poco en casa y Bournemouth lleva cuatro sin ganar y se abre demasiado fuera.",
+    "p": 0.693,
+    "c": 71,
+    "n": "Spurs o empate"
+   }
   },
   "401878732": {
    "t": 1798095844491,
@@ -594,68 +610,103 @@
    ]
   },
   "401878734": {
-   "t": 1798095844491,
-   "n1": 1798095844491,
+   "t": 1798249235546,
+   "n1": 1798249235546,
    "l": [
-    "Brighton es mucho más equipo, pero fuera de su casa se le apaga el ataque: lleva tres viajes de liga sin meter. Eso es lo único que le da aire a Fulham.",
-    "Porque Fulham llega roto. Robinson y Charles suspendidos, y Sessegnon, Bobb y King lesionados. Son cinco que normalmente contarían, y viene de ocho partidos sin ganar.",
-    "Lo veo de Brighton o empate. Que Fulham gane pide que casi todo le salga bien."
+    "Fulham lleva ocho de liga sin ganar y viene de perder feo en Leeds. Encima le faltan dos titulares por sanción, Antonee Robinson y Shea Charles, y siguen lesionados Sessegnon, Oscar Bobb y Joshua King. La buena es que su técnico, Álvaro Arbeloa, recupera a Hugo Larsson y a Emile Smith Rowe. En casa crea más de lo que enseña el marcador, pero perdona.",
+    "Brighton llega mejor: ganó los dos últimos, el último por goleada a Ipswich. No tiene a Lewis Dunk, a Mitoma ni a Tzimas, según dijo su técnico, Fabian Hürzeler. Una fuente pone en duda a Struijk, aunque fue titular en el último partido. El detalle es que fuera pierde el gol: se quedó en cero en la mitad de sus salidas y sus dos últimas acabaron sin goles.",
+    "Me imagino a Brighton con la pelota, cargando por el lado donde falta Robinson, y a Fulham buscando pegar rápido. Lo que no cuadra es la defensa de Brighton: recibe muy poco para lo que le crean, así que Fulham puede tener las suyas. Por eso no doy por hecho que gane Brighton, pero sí me cuesta ver ganar a Fulham. El riesgo es que por fin le entren las que viene fallando."
    ],
    "f": {
     "l": [
      [
-      "Robinson",
-      "suspendido"
+      "Antonee Robinson",
+      "sancionado"
      ],
      [
       "Shea Charles",
-      "suspendido"
+      "sancionado"
      ],
      [
-      "Sessegnon",
-      "lesión"
+      "Ryan Sessegnon",
+      "lesionado"
      ],
      [
-      "Bobb",
-      "lesión"
+      "Oscar Bobb",
+      "lesionado"
      ],
      [
-      "Josh King",
-      "lesión"
+      "Joshua King",
+      "lesionado"
      ],
      [
-      "Smith Rowe",
-      "en duda"
+      "Benjamin Lecomte",
+      "lesionado"
+     ],
+     [
+      "Hugo Larsson",
+      "disponible"
+     ],
+     [
+      "Emile Smith Rowe",
+      "disponible"
      ]
     ],
     "v": [
      [
-      "Dunk",
+      "Lewis Dunk",
+      "cadera"
+     ],
+     [
+      "Kaoru Mitoma",
+      "muslo"
+     ],
+     [
+      "Stefanos Tzimas",
+      "rodilla, le falta ritmo"
+     ],
+     [
+      "Evan Ferguson",
+      "lesionado"
+     ],
+     [
+      "Malick Yalcouye",
+      "lesionado"
+     ],
+     [
+      "Zadok Yohanna",
+      "lesionado"
+     ],
+     [
+      "Mats Wieffer",
       "en duda"
      ],
      [
-      "Mitoma",
+      "Pascal Struijk",
       "en duda"
      ]
     ]
    },
    "n": [
     {
-     "t": "Fulham sigue sin Sessegnon, Bobb y King por lesión.",
+     "t": "Fulham pierde por sanción a Antonee Robinson y a Shea Charles; Larsson y Smith Rowe ya pueden volver.",
+     "f": "RotoWire",
+     "u": "https://www.rotowire.com/betting/soccer/game/fulham-vs-brighton-hove-albion-odds-2026-12-26-2645359"
+    },
+    {
+     "t": "Brighton no tendrá a Ferguson, Mitoma ni Dunk, y Wieffer es duda.",
      "f": "Squawka",
-     "u": "https://www.squawka.com/ca/news/premier-league/match-preview-fulham-vs-brighton-26-12-26-premier-league/"
-    },
-    {
-     "t": "Brighton no ha metido gol en sus últimas tres visitas de liga.",
-     "f": "Flashscore",
-     "u": "https://www.flashscore.ca/game/soccer/brighton-2XrRecc3/fulham-69ZiU2Om/"
-    },
-    {
-     "t": "Dunk y Mitoma son duda en Brighton.",
-     "f": "WhoScored",
-     "u": "https://www.whoscored.com/matches/1983736/preview/england-premier-league-2026-2027-fulham-brighton"
+     "u": "https://www.squawka.com/us/news/premier-league/match-preview-fulham-vs-brighton-26-12-26-premier-league/"
     }
-   ]
+   ],
+   "p": {
+    "id": "XV",
+    "l": null,
+    "t": "Fulham casi no gana en su casa, lleva ocho sin ganar y pierde a Robinson y a Charles; el empate también me sirve porque Brighton afloja fuera.",
+    "p": 0.769,
+    "c": 79,
+    "n": "Brighton o empate"
+   }
   },
   "401878737": {
    "t": 1798238355293,
@@ -737,119 +788,179 @@
    }
   },
   "401879196": {
-   "t": 1798095844491,
-   "n1": 1798095844491,
+   "t": 1798249235546,
+   "n1": 1798249235546,
    "l": [
-    "Aquí lo más importante no está en los números: Ipswich se quedó sin técnico después del 4-0 en Brighton. Un equipo así puede salir con rabia o terminar de caerse, y eso no hay cómo medirlo.",
-    "Brentford es mejor, pero viaja con su portero suplente porque Kelleher está suspendido, y fuera empata demasiado. A Ipswich le meten en todos los partidos, así que ocasiones va a tener.",
-    "Me gusta Brentford, sin volverme loco. Si Ipswich aguanta los primeros 30 minutos, la gente se mete y el partido cambia."
+    "Ipswich está en plena sacudida: echó a Gary O'Neil el 20 de diciembre, después de la goleada en Brighton, y Sone Aluko dirige por primera vez como interino. Perdió los últimos cuatro y en ellos metió un solo gol. No están Palacios ni Furlong, y Leif Davis es duda porque salió enfermo del último partido. Lukic y Philogene podrían volver.",
+    "Brentford también viene de un golpe, un 1-4 en casa contra Newcastle, donde expulsaron a su portero Kelleher. Lo más probable es que ataje Hákon Valdimarsson, que no ha sido titular en esta liga. Tampoco están Collins, Henry, Hickey, Schuster ni Callum Wilson, así que la defensa llega corta. A cambio vuelve Igor Thiago, que ya cumplió su sanción.",
+    "Me imagino a Ipswich saliendo con ganas por el cambio de técnico y a Brentford esperando para correr y buscar a Thiago. Ipswich deja demasiadas ocasiones y eso no se arregla en unos días. Lo que no cuadra es que Brentford empata mucho fuera y le crean más de lo que recibe, justo cuando cambia de portero. Ese es el riesgo, junto con el empujón que a veces da un técnico nuevo."
    ],
    "f": {
     "l": [
      [
-      "Palacios",
-      "lesión"
+      "Exequiel Palacios",
+      "muslo"
      ],
      [
-      "Furlong",
-      "lesión"
+      "Darnell Furlong",
+      "rodilla"
      ],
      [
       "Leif Davis",
       "en duda"
+     ],
+     [
+      "Sasa Lukic",
+      "en duda"
+     ],
+     [
+      "Jaden Philogene",
+      "en duda"
      ]
     ],
     "v": [
      [
-      "Kelleher",
-      "suspendido"
+      "Caoimhin Kelleher",
+      "sancionado"
      ],
      [
-      "Schuster",
-      "lesión"
+      "Nathan Collins",
+      "rodilla"
      ],
      [
-      "Collins",
-      "lesión"
+      "Jannik Schuster",
+      "tobillo"
      ],
      [
-      "Hickey",
-      "lesión"
+      "Aaron Hickey",
+      "muslo"
      ],
      [
-      "Henry",
-      "lesión"
+      "Rico Henry",
+      "cadera y muslo"
      ],
      [
-      "Wilson",
-      "lesión"
+      "Callum Wilson",
+      "muslo"
+     ],
+     [
+      "Igor Thiago",
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Ipswich y Gary O'Neil se separaron después del 4-0 en Brighton.",
-     "f": "OG",
-     "u": "https://og.com/learn/ipswich-vs-brentford-prediction"
+     "t": "Ipswich despidió a Gary O'Neil el 20 de diciembre y Sone Aluko dirige como interino.",
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/ipswich-town-vs-brentford-lineups-team-news-aluko-kelleher-26-december.html"
     },
     {
-     "t": "Valdimarsson sería el portero de Brentford por la suspensión de Kelleher.",
+     "t": "Kelleher está sancionado; Brentford escoge entre Valdimarsson y Balcombe para la portería.",
      "f": "Brentford FC",
-     "u": "https://www.brentfordfc.com/en/news/first-team-ipswich-town-v-brentford-team-news-caoimhin-kelleher-hakon-valdimarsson"
+     "u": "https://www.brentfordfc.com/en/news/match-previews-ipswich-town-v-brentford-premier-league-26-12-2026"
+    },
+    {
+     "t": "Igor Thiago vuelve con Brentford después de cumplir su sanción.",
+     "f": "SoccerNews",
+     "u": "https://www.soccernews.com/prediction-ipswich-town-vs-brentford/410540/"
     }
-   ]
+   ],
+   "p": {
+    "id": "V",
+    "l": null,
+    "t": "Ipswich perdió cuatro seguidos, estrena técnico interino y regala muchas ocasiones, justo cuando Brentford recupera a Igor Thiago.",
+    "p": 0.573,
+    "c": 59,
+    "n": "Gana Brentford"
+   }
   },
   "401879197": {
-   "t": 1798095844491,
-   "n1": 1798095844491,
+   "t": 1798249235546,
+   "n1": 1798249235546,
    "l": [
-    "Everton no gana desde hace seis partidos, pero en su casa se ha defendido y solo ha perdido una vez. Sunderland viaja mal y encima llega con media enfermería: su técnico no sabe si recupera a Isidor y a Le Fée, y Brobbey volvió a caer.",
-    "El problema de Everton es que pierde a Garner, el que le ordena el medio, y sin él cuesta más llegar arriba. Así que no lo veo como paseo.",
-    "Me imagino a Everton con la pelota y Sunderland aguantando con lo que tiene. Un gol lo puede decidir."
+    "Everton lleva seis de liga sin ganar, pero en casa es otro equipo: ahí mete casi todos sus goles. Lo que lo complica es el medio campo: James Garner está sancionado, Christian Norgaard tiene lesionado el tendón de Aquiles y Hayden Hackney es duda por un golpe. Va a querer la pelota y apretar arriba, aunque sin esos hombres le puede costar mover el juego.",
+    "Sunderland llega peor de gente. Su técnico, Régis Le Bris, ya dijo que no cuenta con Brian Brobbey ni con Granit Xhaka, y Talbi tampoco está. Las fuentes no se ponen de acuerdo con Isidor, Rigg y Le Fée: una los da por fuera y otra, más reciente, los deja en duda. Fuera de casa solo ganó uno de ocho y le crean muchas ocasiones.",
+    "Me imagino a Sunderland metido atrás, buscando una contra o una pelota parada, y a Everton empujando sin mucha claridad. Lo que no cuadra es confiar del todo en Everton: empata mucho en su estadio y viene sin ganar. Por eso me convence más que Sunderland no gane que pedirle el triunfo a Everton. El riesgo es que Sunderland ya sacó una victoria así en Newcastle hace poco."
    ],
    "f": {
     "l": [
      [
-      "Garner",
-      "suspendido"
+      "James Garner",
+      "sancionado"
      ],
      [
-      "Nørgaard",
-      "lesión larga"
+      "Christian Norgaard",
+      "tendón de Aquiles"
+     ],
+     [
+      "Hayden Hackney",
+      "en duda"
      ]
     ],
     "v": [
      [
-      "Brobbey",
-      "lesión"
+      "Brian Brobbey",
+      "lesionado"
      ],
      [
-      "Isidor",
+      "Granit Xhaka",
+      "pantorrilla"
+     ],
+     [
+      "Chemsdine Talbi",
+      "muslo"
+     ],
+     [
+      "Alan Browne",
+      "tobillo"
+     ],
+     [
+      "Romaine Mundle",
+      "rodilla"
+     ],
+     [
+      "Wilson Isidor",
       "en duda"
      ],
      [
-      "Le Fée",
+      "Chris Rigg",
+      "en duda"
+     ],
+     [
+      "Enzo Le Fée",
+      "en duda"
+     ],
+     [
+      "Omar Alderete",
+      "en duda"
+     ],
+     [
+      "Daniel Ballard",
       "en duda"
      ]
     ]
    },
    "n": [
     {
-     "t": "Sunderland podría tener hasta 10 jugadores fuera.",
-     "f": "Brit Brief",
-     "u": "https://britbrief.co.uk/sports/football/everton-vs-sunderland-12-players-could-miss-boxing-day-clash.html"
+     "t": "Régis Le Bris no cuenta con Brian Brobbey ni con Granit Xhaka para este partido.",
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/everton-vs-sunderland-lineups-team-news-garner-xhaka-26-december.html"
     },
     {
-     "t": "Brobbey, delantero de Sunderland, recayó de una lesión en el muslo.",
-     "f": "Brit Brief",
-     "u": "https://britbrief.co.uk/sports/football/sunderland-injury-blow-brobbey-out-several-doubts-for-everton.html"
-    },
-    {
-     "t": "Everton solo ha perdido un partido de liga en su estadio.",
-     "f": "Flashscore",
-     "u": "https://www.flashscoreusa.com/game/soccer/everton-KluSTr9s/sunderland-WSzc94ws/"
+     "t": "Everton juega sin James Garner, sancionado, y sin Christian Norgaard, lesionado.",
+     "f": "Squawka",
+     "u": "https://www.squawka.com/en/news/previews/everton-vs-sunderland-predictions-betting-tips-26-12-26/"
     }
-   ]
+   ],
+   "p": {
+    "id": "LX",
+    "l": null,
+    "t": "Sunderland casi no gana fuera y llega sin Brobbey, Xhaka ni Talbi, y así no hay que pedirle el triunfo a un Everton que empata mucho en casa.",
+    "p": 0.775,
+    "c": 79,
+    "n": "Everton o empate"
+   }
   },
   "401909097": {
    "t": 1798216710744,
@@ -1207,5 +1318,5 @@
    }
   }
  },
- "hecho": 1798245560569
+ "hecho": 1798249235546
 }
