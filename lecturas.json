@@ -427,6 +427,102 @@
     "n": "Gana Seahawks"
    }
   },
+  "401873145": {
+   "t": 1798281645679,
+   "n1": 1798281645679,
+   "l": [
+    "Cincinnati llega metido en la pelea por los playoffs y no puede regalar este juego. Joe Burrow tiene las costillas adoloridas y practicó limitado, pero salió del reporte sin ninguna etiqueta y va a jugar. La duda es Chase Brown, por el tobillo, aunque su técnico es optimista. Lo normal es que busquen ventaja temprano con el pase.",
+    "Indianapolis ya no juega por mucho y sigue con Anthony Richardson, que la semana pasada en Tennessee volvió a fallar pases. Le faltan Alec Pierce para el pase largo, y Grover Stewart y Sauce Gardner atrás. A su favor, el coordinador defensivo, Lou Anarumo, viene de dirigir la defensa de Cincinnati y conoce bien a Burrow.",
+    "Me imagino que gana Cincinnati, pero no lo veo tan fácil. Su defensa concede bastantes yardas y ya se comió 45 puntos hace poco, y los Colts, con todo y su récord, han perdido varios juegos por poco. Lo que puede romperlo es otra tarde de balones perdidos de Indianapolis."
+   ],
+   "f": {
+    "l": [
+     [
+      "Justin Walley",
+      "fuera, conmoción"
+     ],
+     [
+      "Alec Pierce",
+      "fuera, lista de lesionados"
+     ],
+     [
+      "Grover Stewart",
+      "fuera, lista de lesionados"
+     ],
+     [
+      "CJ Allen",
+      "fuera, lista de lesionados"
+     ],
+     [
+      "Sauce Gardner",
+      "fuera, cuello"
+     ],
+     [
+      "Akeem Davis-Gaither",
+      "en duda, rodilla; otra fuente ya lo da fuera"
+     ]
+    ],
+    "v": [
+     [
+      "Joe Burrow",
+      "disponible, costillas"
+     ],
+     [
+      "Boye Mafe",
+      "disponible, talón"
+     ],
+     [
+      "Chase Brown",
+      "en duda, tobillo; su técnico es optimista"
+     ],
+     [
+      "Colbie Young",
+      "en duda, costillas"
+     ],
+     [
+      "Oren Burks",
+      "en duda, ingle; otra fuente lo da en la lista de lesionados"
+     ],
+     [
+      "Cedric Johnson",
+      "fuera, hombro"
+     ],
+     [
+      "Swayze Bozeman",
+      "fuera, cuello"
+     ],
+     [
+      "Kyle Dugger",
+      "fuera, tobillo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Joe Burrow juega sin etiqueta en el reporte y Chase Brown queda en duda.",
+     "f": "Field Level Media",
+     "u": "https://fieldlevelmedia.com/news/bengals-qb-joe-burrow-good-to-go-rb-chase-brown-questionable-vs-colts/"
+    },
+    {
+     "t": "Boye Mafe, líder de capturas de la liga, va a jugar pese al talón.",
+     "f": "A to Z Sports",
+     "u": "https://atozsports.com/nfl/cincinnati-bengals-news/bengals-thursday-injury-report-at-colts-nfl-week-16-joe-burrow-boye-mafe-chase-brown/"
+    },
+    {
+     "t": "Richardson volvió a batallar con la puntería en la derrota 20-14 en Tennessee.",
+     "f": "AP / Fox Sports",
+     "u": "https://www.foxsports.com/articles/nfl/bengals-see-week-16-matchup-against-colts-as-the-start-of-their-playoff-drive"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 14.5,
+    "t": "Cincinnati es mejor, pero su defensa concede mucho y los Colts suelen perder por poco; una paliza es mucho pedir.",
+    "p": 0.695,
+    "c": 65,
+    "n": "Colts +14.5"
+   }
+  },
   "401878731": {
    "t": 1798249235546,
    "n1": 1798249235546,
@@ -499,55 +595,72 @@
    }
   },
   "401878732": {
-   "t": 1798095844491,
-   "n1": 1798095844491,
+   "t": 1798281645679,
+   "n1": 1798281645679,
    "l": [
-    "City llega casi completo y con Haaland, que ha metido casi la mitad de los goles del equipo. Newcastle llega con la defensa remendada: sin Livramento, y con Burn, Dedić y Botman en duda. Mal día para eso.",
-    "Pero Newcastle en su casa mete y se crece, aunque le falte Wissa por suspensión. No es un equipo que se encierre, y eso le deja espacio a City para correr.",
-    "Por eso me gustan más los goles que el ganador. Si uno de los dos pega temprano, el otro no se va a quedar atrás."
+    "El City va a querer la pelota y buscar a Haaland, que marca casi cada vez que juega. Maresca dijo que tiene que darle descanso en estas fechas, pero no dijo cuándo; las previas lo esperan de titular. Kovacic es la única baja clara.",
+    "Newcastle viene fuerte: ganó cuatro de sus últimos cinco de liga, el último 4-1 en Brentford. Lo raro es que en su casa ha sacado pocos puntos. Le falta Wissa por sanción y Livramento por lesión, y Dan Burn se prueba a última hora por el tobillo. Con Botman las fuentes no dicen lo mismo: una lo da listo y otra habla de una molestia en la espalda.",
+    "Lo que no cuadra es ver al City como favorito claro: no pierde en liga hace seis partidos, pero lleva cuatro salidas sin ganar y fuera de casa crea bastante menos. Me imagino un partido abierto, con gol de los dos y sin dueño claro."
    ],
    "f": {
     "l": [
      [
-      "Wissa",
-      "suspendido"
+      "Yoane Wissa",
+      "fuera, sancionado"
      ],
      [
-      "Livramento",
-      "lesión"
+      "Tino Livramento",
+      "fuera, muslo"
      ],
      [
-      "Burn",
-      "en duda"
+      "Ewen Jaouen",
+      "fuera, lesión"
      ],
      [
-      "Dedić",
-      "en duda"
+      "Dan Burn",
+      "en duda, tobillo"
      ],
      [
-      "Botman",
-      "en duda"
+      "Amar Dedic",
+      "en duda, muslo"
+     ],
+     [
+      "Sven Botman",
+      "en duda; una fuente ya lo da listo"
      ]
     ],
     "v": [
      [
-      "Kovačić",
-      "en duda"
+      "Mateo Kovacic",
+      "fuera, vuelve hasta el año nuevo"
      ]
     ]
    },
    "n": [
     {
-     "t": "City solo tiene en duda a Kovačić.",
-     "f": "AOL",
-     "u": "https://www.aol.co.uk/articles/man-city-xi-vs-newcastle-142239000.html"
+     "t": "Maresca confirmó que Kovacic se pierde los partidos de estas fiestas.",
+     "f": "Manchester City",
+     "u": "https://www.mancity.com/news/mens/newcastle-united-v-manchester-city-enzo-maresca-injury-update-and-team-news-63933620"
     },
     {
-     "t": "Newcastle no tiene a Livramento ni a Wissa; Burn, Dedić y Botman son duda.",
-     "f": "Squawka",
-     "u": "https://www.squawka.com/ca/news/premier-league/match-preview-newcastle-vs-manchester-city-26-12-26-premier-league/"
+     "t": "Maresca quiere darle descanso a Haaland, pero no dijo en qué partido.",
+     "f": "Manchester City",
+     "u": "https://www.mancity.com/news/mens/newcastle-v-man-city-enzo-maresca-on-erling-haaland-and-elliot-anderson-63933622"
+    },
+    {
+     "t": "El City lleva cuatro salidas de liga sin ganar, pero ha marcado en sus últimos 35 partidos de liga contra Newcastle.",
+     "f": "Opta Analyst",
+     "u": "https://theanalyst.com/articles/newcastle-vs-man-city-prediction-premier-league-preview-12-2026"
     }
-   ]
+   ],
+   "p": {
+    "id": "bt",
+    "l": null,
+    "t": "El City casi siempre le marca a Newcastle, y Newcastle llega con gol frente a un City que fuera de casa no está cerrando los partidos.",
+    "p": 0.641,
+    "c": 65,
+    "n": "Ambos anotan"
+   }
   },
   "401878733": {
    "t": 1798256343476,
@@ -1360,7 +1473,162 @@
     "c": 74,
     "n": "Nuggets más de 112.5 puntos"
    }
+  },
+  "401910187": {
+   "t": 1798281645679,
+   "n1": 1798281645679,
+   "l": [
+    "Portland llega con mejor equipo y juega bien fuera de casa, aunque perdió los dos últimos. Ja Morant está disponible, con máscara. No están Lillard ni Shaedon Sharpe, así que el peso del ataque se reparte entre menos.",
+    "En Washington todo gira alrededor de Anthony Davis, en duda por la espalda. No jugó el último, y en el anterior dominó el tablero en la victoria sobre Toronto. También está en duda Kyshawn George por la ingle, y hay tres más fuera. Si faltan los dos, le va a costar mucho armar puntos.",
+    "Me imagino a Portland mandando con su defensa. Si Davis juega, el partido se aprieta, pero más por lo que tapa y rebotea que por volverlo una fiesta de puntos. Hay que mirar el reporte antes de empezar, porque cambia mucho."
+   ],
+   "f": {
+    "l": [
+     [
+      "Anthony Davis",
+      "en duda, espalda"
+     ],
+     [
+      "Kyshawn George",
+      "en duda, ingle derecha"
+     ],
+     [
+      "Tristan Vukcevic",
+      "fuera, cadera izquierda"
+     ],
+     [
+      "Justin Champagnie",
+      "fuera, pie derecho"
+     ],
+     [
+      "Jamir Watkins",
+      "fuera, rodilla izquierda"
+     ]
+    ],
+    "v": [
+     [
+      "Ja Morant",
+      "disponible, con máscara"
+     ],
+     [
+      "Damian Lillard",
+      "fuera, pantorrilla derecha"
+     ],
+     [
+      "Shaedon Sharpe",
+      "fuera, rodilla derecha"
+     ],
+     [
+      "Vit Krejci",
+      "fuera, tobillo izquierdo"
+     ],
+     [
+      "Chris Youngblood",
+      "fuera, con su equipo de la G League"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "El reporte oficial pone en duda a Davis y a George, y da disponible a Ja Morant.",
+     "f": "NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_09_15PM.pdf"
+    },
+    {
+     "t": "Davis se perdió la derrota con Cleveland; un día antes había hecho 15 puntos y 16 rebotes contra Toronto.",
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/washington-wizards/anthony-davis-injury-status-wizards-trail-blazers-december-26-2026"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 115.5,
+    "t": "Washington anota poco, enfrenta a una defensa decente y tiene en duda a Davis y a George; aun si juegan, llegar a tantos puntos sería salirse de lo suyo.",
+    "p": 0.72,
+    "c": 72,
+    "n": "Wizards menos de 115.5 puntos"
+   }
+  },
+  "401910188": {
+   "t": 1798281645679,
+   "n1": 1798281645679,
+   "l": [
+    "Atlanta quiere mandar en su casa, pero juega sin Jalen Johnson ni CJ McCollum, y tampoco está Aaron Wiggins. La carga cae en Nickeil Alexander-Walker, que ha subido mucho sus puntos sin Johnson. En los cinco juegos sin Johnson ganaron tres y perdieron dos: compiten, pero no arrollan.",
+    "Charlotte llega mejor de lo que dice su récord: ganó cuatro de los últimos cinco y defiende bien. El problema es que también viene corto, sin Kon Knueppel, Coby White ni Moussa Diabate, y con Grayson Allen en duda. Fuera de casa le ha ido mal. Va a depender de Brandon Miller y Naz Reid, y puede hacer daño en los rebotes.",
+    "Atlanta ya le ganó las dos veces esta temporada y la veo un poco arriba por jugar en casa. Pero con tantas bajas de los dos lados me imagino un juego trabado, de pocos puntos y decidido tarde."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jalen Johnson",
+      "fuera, tobillo izquierdo"
+     ],
+     [
+      "CJ McCollum",
+      "fuera, pantorrilla izquierda"
+     ],
+     [
+      "Aaron Wiggins",
+      "fuera, tendón de Aquiles izquierdo"
+     ],
+     [
+      "Mouhamed Gueye",
+      "fuera, pie izquierdo"
+     ],
+     [
+      "Asa Newell",
+      "fuera, dedo del pie izquierdo"
+     ],
+     [
+      "Henri Veesaar",
+      "fuera, rodilla derecha"
+     ]
+    ],
+    "v": [
+     [
+      "Kon Knueppel",
+      "fuera, muslo izquierdo"
+     ],
+     [
+      "Coby White",
+      "fuera, ingle izquierda"
+     ],
+     [
+      "Moussa Diabate",
+      "fuera, síntomas de conmoción"
+     ],
+     [
+      "Grayson Allen",
+      "en duda, rodilla derecha"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "El reporte oficial deja fuera a Johnson y McCollum en Atlanta, y a Knueppel, White y Diabate en Charlotte.",
+     "f": "NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_09_15PM.pdf"
+    },
+    {
+     "t": "Atlanta va 3-2 en los cinco juegos que se ha perdido Jalen Johnson.",
+     "f": "At The Hive",
+     "u": "https://atthehive.com/charlotte-hornets-vs-atlanta-hawks-game-30-preview-and-discussion/"
+    },
+    {
+     "t": "Atlanta gana 2-0 la serie de esta temporada contra Charlotte.",
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/atlanta-hawks/charlotte-hornets-vs-atlanta-hawks-injury-report-december-26-2026"
+    }
+   ],
+   "p": {
+    "id": "PV",
+    "l": 12.5,
+    "t": "Sin Johnson ni McCollum a Atlanta le cuesta despegarse, y Charlotte llega en buena racha y defendiendo bien como para no dejarse arrollar.",
+    "p": 0.709,
+    "c": 73,
+    "n": "Hornets +12.5"
+   }
   }
  },
- "hecho": 1798256343476
+ "hecho": 1798281645679
 }
