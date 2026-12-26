@@ -1196,6 +1196,65 @@
     "n": "Everton o empate"
    }
   },
+  "401892994": {
+   "t": 1798288819861,
+   "n1": 1798288819861,
+   "l": [
+    "Clásico de Florida después del descanso navideño. Los Panthers anotan con facilidad: metieron tres o más en cada uno de sus últimos cinco juegos, y Matthew Tkachuk ya está de vuelta. Atrás es otra cosa, porque en cuatro de esos cinco recibieron cuatro o más.",
+    "Tampa llega frío al ataque: un solo gol en cada uno de sus dos últimos juegos. Yanni Gourde no está, pero Brandon Hagel podría volver hoy tras perderse 12 partidos. Al cierre de esta lectura no encontré que el equipo lo confirmara. Vasilevskiy ya regresó de su lesión y paró 31 tiros el martes, aunque ningún equipo ha anunciado portero.",
+    "Me lo imagino apretado y con ritmo. Tampa permite pocos tiros y, si juega Vasilevskiy, es lo que más puede frenar a Florida. Aun así, los locales llegan casi completos y con más gol."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jonah Gadjovich",
+      "lista de lesionados"
+     ]
+    ],
+    "v": [
+     [
+      "Yanni Gourde",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Emil Lilleberg",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Conor Geekie",
+      "hombro"
+     ],
+     [
+      "Brandon Hagel",
+      "en duda, parte baja del cuerpo"
+     ],
+     [
+      "Pontus Holmberg",
+      "en duda, lista de lesionados"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Hagel podría volver hoy tras 12 partidos fuera; el equipo no lo había confirmado.",
+     "f": "The Florida Press",
+     "u": "https://www.thefloridapress.com/news/brandon-hagel-could-return-for-tampa-bay-lightning-saturday-against-panthers-aft"
+    },
+    {
+     "t": "Gourde sigue fuera y Gadjovich está en la lista de lesionados.",
+     "f": "ESPN",
+     "u": "https://www.espn.com/nhl/game/_/gameId/401892994/lightning-panthers"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 2.5,
+    "t": "Florida ha metido tres o más en sus últimos cinco juegos y recuperó a Tkachuk.",
+    "p": 0.584,
+    "c": 62,
+    "n": "Panthers más de 2.5 goles"
+   }
+  },
   "401909097": {
    "t": 1798216710744,
    "n1": 1798170037787,
@@ -1833,7 +1892,232 @@
     "c": 66,
     "n": "Nets +4.5"
    }
+  },
+  "401910191": {
+   "t": 1798288819861,
+   "n1": 1798288819861,
+   "l": [
+    "Este es un partido de equipos parchados. Orlando sigue sin Paolo Banchero ni Franz Wagner, sus dos anotadores grandes, y tampoco tiene a Bitadze, Isaac, Penda ni Nelson. Toronto viene igual de golpeado: sin Kawhi Leonard ni Scottie Barnes, y con Poeltl en duda.",
+    "Lo que no cuadra es Orlando en su casa: tiene récord ganador en total, pero ahí ha perdido casi siempre. Por eso no me fío de que gane fácil. Toronto tampoco da confianza: viene de recibir 141 en Memphis y le cuesta meter triples.",
+    "Me lo imagino trabado, con Bane y Suggs cargando a Orlando y con Toronto buscando los puntos a pura entrada de Barrett y Quickley. Veo más claro que a Toronto le cueste anotar que quién se lo lleva."
+   ],
+   "f": {
+    "l": [
+     [
+      "Paolo Banchero",
+      "tobillo"
+     ],
+     [
+      "Franz Wagner",
+      "tobillo"
+     ],
+     [
+      "Goga Bitadze",
+      "pectoral/hombro"
+     ],
+     [
+      "Jonathan Isaac",
+      "rodilla"
+     ],
+     [
+      "Noah Penda",
+      "muslo"
+     ],
+     [
+      "Izaiyah Nelson",
+      "tobillo"
+     ],
+     [
+      "Jase Richardson",
+      "en duda, conmoción"
+     ]
+    ],
+    "v": [
+     [
+      "Kawhi Leonard",
+      "rodilla"
+     ],
+     [
+      "Scottie Barnes",
+      "rodilla"
+     ],
+     [
+      "Trayce Jackson-Davis",
+      "tobillo"
+     ],
+     [
+      "Jakob Poeltl",
+      "en duda, oblicuo"
+     ],
+     [
+      "Jamison Battle",
+      "en duda, tobillo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Banchero y Wagner siguen fuera en Orlando; Leonard y Barnes, en Toronto.",
+     "f": "iHeart",
+     "u": "https://969thegame.iheart.com/content/2026-12-26-raptors-vs-magic-injury-report-dec-26/"
+    },
+    {
+     "t": "Poeltl y Battle aparecen en duda, no descartados.",
+     "f": "Pick Dawgz",
+     "u": "https://pickdawgz.com/nba-picks/raptors-vs-magic-prediction-12-26-2026-nba-picks-today/"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 113.5,
+    "t": "Toronto juega sin Leonard ni Barnes y enfrente tiene una defensa que suele permitir poco.",
+    "p": 0.734,
+    "c": 77,
+    "n": "Raptors menos de 113.5 puntos"
+   }
+  },
+  "401910192": {
+   "t": 1798288819861,
+   "n1": 1798288819861,
+   "l": [
+    "Detroit llega sin Cade Cunningham ni Jalen Duren, el que arma el juego y el que manda en la pintura. ESPN todavía ponía a Duren en duda, pero el reporte más nuevo ya lo descarta. Aun así, los Pistons defienden bien y fuera de casa tienen buen récord.",
+    "Chicago viene de meterle 143 a Miami y va a querer correr. Su problema es atrás: recibe mucho, y sin Jalen Smith le falta tamaño. Caleb Wilson está en duda, pero lleva unos 20 juegos sin jugar, así que si vuelve no esperaría mucho de él. Patrick Williams y Essengue también están en duda.",
+    "Me lo imagino parejo hasta el final. Detroit tiene mejor equipo en los números de la temporada, pero buena parte de eso se hizo con Cunningham. Sin él, ganar cómodo en Chicago se ve difícil."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jalen Smith",
+      "pantorrilla"
+     ],
+     [
+      "Caleb Wilson",
+      "en duda, mano"
+     ],
+     [
+      "Noa Essengue",
+      "en duda, cadera"
+     ],
+     [
+      "Patrick Williams",
+      "en duda, muslo"
+     ]
+    ],
+    "v": [
+     [
+      "Cade Cunningham",
+      "rodilla"
+     ],
+     [
+      "Jalen Duren",
+      "muslo"
+     ],
+     [
+      "Taurean Prince",
+      "rodilla"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Cunningham y Duren siguen fuera para la visita a Chicago.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/detroit-pistons-deliver-disappointing-christmas-003834124.html"
+    },
+    {
+     "t": "Caleb Wilson está en duda; no ha jugado en los últimos 20 partidos de Chicago.",
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/chicago-bulls/detroit-pistons-vs-chicago-bulls-injury-report-december-26-2026"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 7.5,
+    "t": "Sin Cunningham ni Duren, a Detroit le cuesta despegarse de un Chicago que está anotando bien en casa.",
+    "p": 0.623,
+    "c": 64,
+    "n": "Bulls +7.5"
+   }
+  },
+  "401910193": {
+   "t": 1798288819861,
+   "n1": 1798288819861,
+   "l": [
+    "Dallas llega encendido: tres victorias seguidas, y en la última Cooper Flagg hizo 39 puntos y 15 asistencias contra Sacramento. Todo pasa por él, porque siguen fuera Kyrie Irving, P.J. Washington y Lively. La buena noticia es que Naji Marshall pasó de estar fuera a estar en duda.",
+    "Phoenix había ganado cinco seguidos hasta que Indiana lo dejó en 82 puntos. Booker jugó poco esa noche, así que llega más fresco. Le faltan Dillon Brooks, que es quien normalmente se pegaría a Flagg, y Mark Williams abajo. Gillespie está en duda.",
+    "Me imagino a Dallas atacando el aro una y otra vez, porque ahí es donde Phoenix está más corto. Lo que lo complica es el cansancio: Flagg viene jugando muchísimos minutos y, si Marshall no puede, hay poca ayuda en las alas. Los tres días de descanso alivian eso."
+   ],
+   "f": {
+    "l": [
+     [
+      "Kyrie Irving",
+      "rodilla"
+     ],
+     [
+      "P.J. Washington",
+      "dedo"
+     ],
+     [
+      "Dereck Lively II",
+      "pie"
+     ],
+     [
+      "Jett Howard",
+      "rodilla"
+     ],
+     [
+      "Naji Marshall",
+      "en duda, hombro"
+     ],
+     [
+      "Tarik Biberovic",
+      "en duda, talón"
+     ],
+     [
+      "Tobi Lawal",
+      "en duda, tobillo"
+     ]
+    ],
+    "v": [
+     [
+      "Dillon Brooks",
+      "rodilla"
+     ],
+     [
+      "Mark Williams",
+      "hombro"
+     ],
+     [
+      "Koa Peat",
+      "tobillo"
+     ],
+     [
+      "Collin Gillespie",
+      "en duda, tobillo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Naji Marshall pasó de fuera a en duda por el hombro derecho.",
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/dallas-mavericks/naji-marshall-injury-status-mavericks-suns-december-26-2026"
+    },
+    {
+     "t": "Brooks sigue fuera por la rodilla y Gillespie no juega desde el 14 de diciembre.",
+     "f": "Predictem",
+     "u": "https://www.predictem.com/nba/suns-at-mavericks-nba-preview-and-odds-for-saturday-night/"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 106.5,
+    "t": "Dallas ha pasado esa marca en sus últimos cinco juegos y Phoenix no tiene a Brooks ni a Williams para frenarlo.",
+    "p": 0.704,
+    "c": 71,
+    "n": "Mavericks más de 106.5 puntos"
+   }
   }
  },
- "hecho": 1798285202226
+ "hecho": 1798288819861
 }
