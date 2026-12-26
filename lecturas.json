@@ -1242,18 +1242,18 @@
    }
   },
   "401909101": {
-   "t": 1798206003535,
+   "t": 1798252741413,
    "n1": 1798206003535,
    "l": [
-    "Denver llega con el ataque encendido: metió 126 y 132 puntos en sus dos últimos juegos, los dos en Los Ángeles, y Jamal Murray viene de anotar 39. Además estrena piezas: cambió a Aaron Gordon por Rui Hachimura, Kris Dunn y Derrick Jones Jr. Va a buscar que Jokic reparta desde el poste y que Murray castigue al que salga tarde.",
-    "Golden State depende de cómo amanezca el codo derecho de Stephen Curry. Volvió el miércoles, metió 32 con mala puntería y sigue en duda para hoy; sin él, el equipo tiene más derrotas que victorias. Draymond Green también regresó el miércoles y es probable que juegue. Siguen fuera Butler, Moody, Melton y Porzingis, así que la banca queda corta. Ojo: una previa de ayer daba a Curry y a Green por disponibles, pero el reporte posterior los volvió a poner en la lista.",
-    "Lo que no cuadra con ver a Denver tan claro: Golden State ya le ganó las dos veces esta temporada, y por paliza, y en su casa casi no pierde. Aun así, en esas dos derrotas Denver metió 114 y 117. Me imagino un juego de muchos puntos, parejo si Curry está bien, con Denver anotando pase lo que pase."
+    "Denver llega con el ataque encendido: metió 126 y 132 puntos en sus dos últimos juegos, los dos en Los Ángeles, y Jamal Murray viene de anotar 39. Pero pierde una pieza a última hora: Rui Hachimura, uno de los que llegaron en el cambio por Aaron Gordon, quedó fuera hoy por enfermedad. Tampoco están DeRozan, Brazile ni Spencer Jones, así que Jokic y Murray van a cargar todavía más.",
+    "La buena noticia para Golden State es Stephen Curry: Rotowire ya lo da disponible y su técnico, Steve Kerr, dijo que espera que juegue, aunque otro reporte de esta noche avisaba que primero iba a probar el codo en el calentamiento. Draymond Green aparecía como probable y no encontré la confirmación final. Siguen fuera Butler, Moody, Melton y Porzingis, y la banca queda corta.",
+    "Con Curry en la cancha, lo que no cuadra es ver a Denver tan claro: Golden State ya le ganó las dos veces esta temporada, por paliza, y en su casa casi no pierde. Aun así, en esas dos derrotas Denver metió 114 y 117. Me imagino un juego parejo y de muchos puntos, con Denver anotando aunque no gane."
    ],
    "f": {
     "l": [
      [
       "Stephen Curry",
-      "en duda, codo derecho"
+      "disponible, codo derecho"
      ],
      [
       "Draymond Green",
@@ -1278,6 +1278,10 @@
     ],
     "v": [
      [
+      "Rui Hachimura",
+      "fuera, enfermedad"
+     ],
+     [
       "DeMar DeRozan",
       "fuera, motivos personales"
      ],
@@ -1293,30 +1297,30 @@
    },
    "n": [
     {
-     "t": "Curry está en duda por el codo derecho y Draymond Green aparece como probable en el reporte del jueves.",
-     "f": "Yahoo Sports / Heavy",
-     "u": "https://sports.yahoo.com/nba/articles/golden-state-warriors-announce-injury-074459033.html"
+     "t": "Stephen Curry está disponible para el juego de hoy pese a la molestia en el codo.",
+     "f": "Rotowire",
+     "u": "https://www.rotowire.com/basketball/headlines/stephen-curry-news-available-to-play-friday-545531"
+    },
+    {
+     "t": "Denver sumó hoy a Rui Hachimura a sus bajas, por enfermedad.",
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/golden-state-warriors/denver-nuggets-vs-golden-state-warriors-injury-report-december-25-2026"
     },
     {
      "t": "Golden State ganó los dos cruces de esta temporada: 134-114 en Denver y 142-117 en casa.",
      "f": "ESPN",
      "u": "https://www.espn.com/nba/game/_/gameId/401909101/nuggets-warriors"
-    },
-    {
-     "t": "Trevon Brazile no juega con Denver por un esguince en el pulgar derecho.",
-     "f": "Last Word On Basketball",
-     "u": "https://lastwordonsports.com/basketball/2026/12/24/warriors-nuggets-xmas/"
     }
    ],
    "p": {
     "id": "GV",
     "l": 112.5,
-    "t": "Denver pasó de esa marca en los dos cruces de esta temporada, aun perdiendo por mucho, y llega con el ataque encendido ante una defensa con varias bajas.",
-    "p": 0.734,
-    "c": 73,
+    "t": "Denver pasó de esa marca en los dos cruces de esta temporada, aun perdiendo por mucho, y con Jokic y Murray sanos el ataque se sostiene aunque falte Hachimura.",
+    "p": 0.749,
+    "c": 74,
     "n": "Nuggets más de 112.5 puntos"
    }
   }
  },
- "hecho": 1798249235546
+ "hecho": 1798252741413
 }
