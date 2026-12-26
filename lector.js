@@ -373,7 +373,7 @@
     else if (ladoJ(p.id) === ls) x = { k: 'si', q: 'Va por el mismo lado', t: p.t };
     else x = { k: 'no', q: 'Prefiere otra', t: p.t, otra: { id: p.id, l: p.l } };
     if (!a2) y = { k: 'nada', q: 'Todavía no la ha mirado', t: '' };
-    else if (ladoJ(a2.j.id) !== ls) y = { k: 'nada', q: 'Miró otra jugada', t: 'OVA cambió de jugada después. La vuelve a mirar en su próxima vuelta.' };
+    else if (ladoJ(a2.j.id) !== ls) y = { k: 'nada', q: 'Miró otra jugada', t: a2.m, v: a2.v, otra: { id: a2.j.id, l: a2.j.l }, d: a2.d || [], n: a2.n || [] };   /* OVA cambió después: se enseña lo que dijo de la otra, pero no cuenta ni a favor ni en contra */
     else y = { k: a2.v === 'pasa' ? 'si' : 'no', para: a2.v === 'dato', q: a2.v === 'pasa' ? 'No pudo tumbarla' : a2.v === 'dato' ? 'La para' : 'No le gusta', t: a2.m, d: a2.d || [], n: a2.n || [] };
     r = y.para ? 'es' : x.k === 'no' || y.k === 'no' ? 'div' : x.k === 'nada' || y.k === 'nada' ? 'falta' : d.est === 'casi' ? 'casi' : 'si';
     c = y.k === 'no' ? a2.c : x.k === 'no' ? 'El agente 1 ' + (p.id === 'ninguna' ? 'no entra con ninguna.' : 'prefiere otra.') : y.k === 'nada' ? 'Falta el agente que la ataca.' : x.k === 'nada' ? 'Falta el agente que propone.' : a2.c;
@@ -394,21 +394,23 @@
   function agente(id) { if (!root.fetch) return Promise.resolve(null); if (!LEC || Date.now() - LEC.t > 6e5) { LEC = { t: Date.now(), p: pide('https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/lecturas/lecturas.json?v=' + Math.floor(Date.now() / 6e5)) }; } return LEC.p.then(function (j) { var z = j && j.partidos && j.partidos[String(id)]; if (!z || !z.t || Date.now() - z.t >= 3 * DIA) return null; grabada(id, z); return z; }); }
 
   /* ---------- Cuándo pasan los agentes (24-dic-2026): Osvaldo abrió un juego de dos días después y no sabía por qué no salían los filtros. Mismas horas que las dos tareas y misma lista que scripts/agente.js (hay prueba) ---------- */
-  var AGLIGA = ['uefa.champions', 'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1', 'uefa.europa', 'mex.1', 'eng.fa', 'esp.copa_del_rey'], AGH = [4, 21], AGM = 37, AGV = 14 * 36e5, TZ = 'America/Chicago';
+  var AGLIGA = ['uefa.champions', 'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1', 'uefa.europa', 'mex.1', 'eng.fa', 'esp.copa_del_rey'], AGH = [4, 21], AGM = 37, AGM2 = 57, AGV = 14 * 36e5, TZ = 'America/Chicago';
   function agMira(dep, slug) { return dep === 'fut' ? AGLIGA.indexOf(slug) >= 0 : /^(nba|nhl|nfl|mlb)$/.test(dep || ''); }
   function enHou(t, o) { o.timeZone = TZ; return new Date(t).toLocaleString('es-US', o); }
   function horaHou(t) { var p = new Date(t).toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }).split(/\s/); return p[0] + (/^a/i.test(p[1]) ? ' a.m.' : ' p.m.'); }
   /* la próxima vuelta del agente 1 que alcanza a este juego, o 0 si ya no le da tiempo */
-  function vuelta(ts, ahora) { var t = Math.max(ahora, ts - AGV), x = new Date(t); x.setUTCMinutes(AGM, 0, 0); x = +x; if (x < t) x += 36e5; for (var i = 0; i < 24; i++, x += 36e5) { var h = +new Date(x).toLocaleString('en-US', { timeZone: TZ, hour: 'numeric', hourCycle: 'h23' }); if (h >= AGH[0] && h <= AGH[1]) return x < ts - 6e5 ? x : 0; } return 0; }
+  function vuelta(ts, ahora, min) { var t = Math.max(ahora, ts - AGV), x = new Date(t); x.setUTCMinutes(min || AGM, 0, 0); x = +x; if (x < t) x += 36e5; for (var i = 0; i < 24; i++, x += 36e5) { var h = +new Date(x).toLocaleString('en-US', { timeZone: TZ, hour: 'numeric', hourCycle: 'h23' }); if (h >= AGH[0] && h <= AGH[1]) return x < ts - 6e5 ? x : 0; } return 0; }
   function turno(ts, dep, slug, ahora) {
     ahora = ahora || Date.now(); if (!(ts > ahora) || !agMira(dep, slug)) return ''; var v = vuelta(ts, ahora); if (!v) return '';
     if (ts - ahora <= AGV) return 'Los agentes todavía no la han mirado. Pasan otra vez a las ' + horaHou(v);
     var d = function (t) { return Date.parse(new Date(t).toLocaleDateString('en-CA', { timeZone: TZ }) + 'T12:00:00Z'); }, n = Math.round((d(v) - d(ahora)) / 864e5), s = enHou(v, { weekday: 'long' });
     return 'Los agentes la miran ' + (n === 0 ? 'hoy' : n === 1 ? 'mañana ' + s : 'el ' + s) + ' desde las ' + horaHou(v);
   }
+  /* OVA cambió de jugada después de que pasara el agente 2 (minuto 57 de cada hora): ¿le da tiempo de mirar la nueva? Tarda unos minutos en leer y no mira nada que empiece en menos de 10, por eso se le quitan 5 más */
+  function turno2(ts, dep, slug, ahora) { ahora = ahora || Date.now(); if (!(ts > ahora) || !agMira(dep, slug)) return ''; var v = vuelta(ts - 3e5, ahora, AGM2); return v ? 'La de ahora la mira a las ' + horaHou(v) + '.' : 'Ya no le da tiempo de mirar la de ahora antes del juego.'; }
   /* ¿se leyeron los dos archivos y los agentes siguen trabajando? Si no hay internet o están apagados no se promete nada */
   function vivos() { return Promise.all([agente('0'), ataque('0')]).then(function () { return Promise.all([LEC && LEC.p, ATQ && ATQ.p]); }).then(function (a) { return !!(a[0] && a[1]) && Date.now() - Math.max(a[0].hecho || 0, a[1].hecho || 0) < 2 * DIA; }); }
 
-  var API = { delPeligro: delPeligro, peligro: peligro, peligroDe: peligroDe, turno: turno, vivos: vivos, AGLIGA: AGLIGA, filtros: filtros, ladoJ: ladoJ, ataque: ataque, historiaAg: historiaAg, conAgente: conAgente, masSale: masSale, abre: abre, pero: pero, memoria: memoria, cambios: cambios, repaso: repaso, equipo: equipo, resumen: resumen, suspendidos: suspendidos, hechos: hechos, dicho: dicho, titular: titular, jugada: jugada, pasoEn: pasoEn, paraJugada: paraJugada, guion: guion, enEscena: enEscena, juntas: juntas, texto: texto, preguntas: preguntas, leer: leer, lista: lista, extra: extra, agente: agente, apellido: apellido, esc: esc, mas1: mas1, y2: y2, TOPE: TOPE };
+  var API = { delPeligro: delPeligro, peligro: peligro, peligroDe: peligroDe, turno: turno, turno2: turno2, vivos: vivos, AGLIGA: AGLIGA, filtros: filtros, ladoJ: ladoJ, ataque: ataque, historiaAg: historiaAg, conAgente: conAgente, masSale: masSale, abre: abre, pero: pero, memoria: memoria, cambios: cambios, repaso: repaso, equipo: equipo, resumen: resumen, suspendidos: suspendidos, hechos: hechos, dicho: dicho, titular: titular, jugada: jugada, pasoEn: pasoEn, paraJugada: paraJugada, guion: guion, enEscena: enEscena, juntas: juntas, texto: texto, preguntas: preguntas, leer: leer, lista: lista, extra: extra, agente: agente, apellido: apellido, esc: esc, mas1: mas1, y2: y2, TOPE: TOPE };
   root.OVALector = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
