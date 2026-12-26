@@ -136,53 +136,43 @@
    }
   },
   "401878732": {
-   "t": 1798282988288,
+   "t": 1798311712763,
    "n1": 1798282988288,
    "j": {
-    "id": "bt",
+    "id": "o25",
     "l": null
    },
-   "v": "pasa",
-   "c": "Los dos llegan con sus goleadores; no hallé cómo tumbarla",
-   "m": "Haaland está sano y Newcastle viene de meter cuatro en Brentford, aun sin Wissa. Las alineaciones todavía no salen.",
+   "v": "opinion",
+   "c": "Newcastle casi no recibe goles y City deja a Foden y Cherki en la banca",
+   "m": "Newcastle solo recibió 3 goles en sus últimos 6 de liga. City crea menos fuera de casa y guarda a dos de sus creativos. A favor de los goles: Haaland sí es titular.",
    "d": [
     [
-     "Haaland",
-     "Sin lesión ni duda; ha sido titular en todos los juegos de liga."
+     "Alineaciones",
+     "Ya salieron. Haaland, Doku y Semenyo empiezan con City; Foden y Cherki van a la banca."
     ],
     [
-     "Newcastle sin Wissa",
-     "Suspendido, confirmado. Fernández-Pardo apunta a jugar arriba y viene marcando."
+     "Bajas",
+     "Wissa no está, por suspensión, como decía OVA. Livramento y Kovacic tampoco aparecen en las listas."
     ],
     [
      "Defensa de Newcastle",
-     "Livramento fuera y Burn en duda por el tobillo."
+     "Solo 3 goles recibidos en sus últimos 6 de liga. Burn, que era duda por el tobillo, es titular."
     ],
     [
-     "Lo que frena",
-     "City no gana de visita en liga hace cuatro juegos y Haaland casi no le marca a Newcastle."
+     "City de visita",
+     "No gana en sus últimos 4 fuera de casa, contando todas las copas, y allí crea menos que en su estadio."
     ]
    ],
    "n": [
     {
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/man-city/injury-news/team-news/newcastle-vs-man-city-injury-suspension-list-predicted-xis_611737.html"
+     "f": "WhoScored",
+     "u": "https://www.whoscored.com/news/tfJcieTfPEaSCBzW_HhJKA/show/newcastle-vs-manchester-city-confirmed-lineups"
     },
     {
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/newcastle-vs-man-city-lineups-team-news-burn-kovacic-26-december.html"
-    },
-    {
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/soccer/newcastle-vs-man-city-predicted-lineups-premier-league-12-26-26"
+     "f": "101 Great Goals",
+     "u": "https://www.101greatgoals.com/football/premier-league/newcastle-vs-man-city-live-team-news-line-ups-where-to-watch-tv-channel-online-stream/"
     }
-   ],
-   "r": {
-    "duda": "¿Puede Newcastle meter el suyo sin Wissa, y City el suyo en una cancha que le cuesta?",
-    "pesa": "Newcastle acaba de meter cuatro en Brentford y su defensa llega tocada, sin Livramento y con Burn en duda. Eso le abre la puerta a los dos.",
-    "ojo": "City crea bastante menos de visita, y Haaland lleva un solo gol en diez juegos contra Newcastle.",
-    "cambia": "Si Haaland o Fernández-Pardo no salen en la alineación, yo la pasaría."
-   }
+   ]
   },
   "401878733": {
    "t": 1798304470565,
@@ -1134,5 +1124,5 @@
    }
   }
  },
- "hecho": 1798308148454
+ "hecho": 1798311712763
 }
