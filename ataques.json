@@ -86,6 +86,88 @@
     }
    ]
   },
+  "401879196": {
+   "t": 1798250423520,
+   "n1": 1798250423520,
+   "j": {
+    "id": "V",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Ipswich llega sin técnico fijo y sin ganar en diez",
+   "m": "Los datos de OVA son ciertos. Las bajas atrás de Brentford y el técnico interino preocupan, pero no alcanzan para tumbarla.",
+   "d": [
+    [
+     "Ipswich",
+     "Echó a Gary O'Neil el 20 de diciembre; dirige Sone Aluko por primera vez. Perdió cuatro seguidos de liga."
+    ],
+    [
+     "Portero de Brentford",
+     "Kelleher está suspendido y se espera a Valdimarsson, que recibió tres goles ante Newcastle."
+    ],
+    [
+     "Defensa de Brentford",
+     "También faltan Collins, Henry, Hickey y Schuster."
+    ],
+    [
+     "Brentford fuera",
+     "Perdió uno de siete, con triunfos en Manchester United y Fulham; el riesgo es el empate."
+    ]
+   ],
+   "n": [
+    {
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/ipswich-town-vs-brentford-lineups-team-news-aluko-kelleher-26-december.html"
+    },
+    {
+     "f": "The Hard Tackle",
+     "u": "https://thehardtackle.com/round-up/2026/12/26/ipswich-town-vs-brentford-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+    }
+   ]
+  },
+  "401879197": {
+   "t": 1798250423520,
+   "n1": 1798250423520,
+   "j": {
+    "id": "h05",
+    "l": null
+   },
+   "v": "opinion",
+   "c": "Sunderland va sin Brobbey ni Xhaka y es el que menos mete",
+   "m": "A Sunderland le faltan su delantero y su capitán, y lleva 14 goles, la cifra más baja de la liga. Everton pierde a Garner y Hackney está en duda.",
+   "d": [
+    [
+     "Bajas de Sunderland",
+     "Brobbey y Xhaka están fuera; Le Fée y Rigg, fuera o en duda según la fuente. Isidor ya entrena y podría ir a la banca."
+    ],
+    [
+     "Bajas de Everton",
+     "Garner está suspendido y Hackney salió al descanso en Forest con un golpe."
+    ],
+    [
+     "Lo que apoya la jugada",
+     "Everton metió y recibió en sus últimos cuatro, y Sunderland ya perdía por dos al descanso ante Palace."
+    ],
+    [
+     "Lo que no encontré",
+     "Ninguna fuente dio cuántos goles hacen o reciben en el primer tiempo."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Goal vía Yahoo",
+     "u": "https://ca.sports.yahoo.com/news/double-injury-blow-sunderland-granit-072657200.html"
+    },
+    {
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/everton-vs-sunderland-lineups-team-news-garner-xhaka-26-december.html"
+    },
+    {
+     "f": "ToffeeWeb",
+     "u": "https://toffeeweb.com/season/26-27/news/everton-vs-sunderland-match-preview-and-team-news"
+    }
+   ]
+  },
   "401909097": {
    "t": 1798214728609,
    "n1": 1798171188103,
@@ -259,48 +341,48 @@
    ]
   },
   "401909101": {
-   "t": 1798217953637,
+   "t": 1798250423520,
    "n1": 1798217953637,
    "j": {
-    "id": "UV",
-    "l": 126.5
+    "id": "UL",
+    "l": 123.5
    },
-   "v": "pasa",
-   "c": "Nuggets no llegó a 127 en ningún cruce con Warriors",
-   "m": "Hizo 114 y 117 en los dos cruces del año. En contra: viene de meter 132 y Warriors recibió 128 y 129 en dos de sus últimos cinco.",
+   "v": "opinion",
+   "c": "Warriors le metió 134 y 142 a Denver este año",
+   "m": "Los dos cruces del año pasaron de sobra la línea, y su entrenador espera que Curry juegue. Draymond Green aparece como probable.",
    "d": [
     [
      "Cruces del año",
-     "Warriors ganó los dos, 134-114 y 142-117. Nuggets se quedó lejos de 127 en ambos."
+     "Warriors ganó 134-114 en octubre y 142-117 en diciembre."
     ],
     [
-     "Draymond Green",
-     "Sale como probable. Si juega, ayuda a la defensa de Warriors; falta la confirmación final."
+     "Curry",
+     "Dudoso por el codo derecho; Kerr espera que juegue, pero falta la prueba del calentamiento."
     ],
     [
-     "Stephen Curry",
-     "Está en duda por el codo derecho. Conviene mirarlo otra vez antes de empezar."
+     "Green",
+     "El reporte lo pone como probable; un medio lo da fuera. Sin confirmar."
     ],
     [
-     "Nuggets",
-     "Jokic y Murray no salen en el reporte. DeRozan, Brazile y Spencer Jones están fuera, como decía OVA."
+     "Lo que apoya la jugada",
+     "Siguen fuera Butler, Moody, Melton y Porzingis, y Warriors hizo 109 en su último partido."
     ]
    ],
    "n": [
     {
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/golden-state-warriors/denver-nuggets-vs-golden-state-warriors-injury-report-december-25-2026"
-    },
-    {
      "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/denver-nuggets/denver-nuggets-injury-report-golden-state-warriors/"
+     "u": "https://heavy.com/sports/nba/golden-state-warriors/warriors-stephen-curry-injury-update-nuggets-christmas"
     },
     {
-     "f": "ESPN",
-     "u": "https://www.espn.com/nba/game/_/gameId/401909101/nuggets-warriors"
+     "f": "Roundtable",
+     "u": "https://roundtable.io/sports/nba/warriors/news/warriors-vs-nuggets-injury-report-steph-currys-status-revealed"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/golden-state-warriors-announce-injury-074459033.html"
     }
    ]
   }
  },
- "hecho": 1798243158919
+ "hecho": 1798250423520
 }
