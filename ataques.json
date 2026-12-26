@@ -495,6 +495,55 @@
     "cambia": "Si Demidov vuelve y Toronto repite con Bobrovsky, yo sí entraría."
    }
   },
+  "401892999": {
+   "t": 1798297286829,
+   "n1": 1798297286829,
+   "j": {
+    "id": "ML",
+    "l": 1.5
+   },
+   "v": "opinion",
+   "c": "En casa gana casi siempre, pero a menudo por un solo gol",
+   "m": "Los datos de OVA son ciertos y Carolina es mejor. Pero en casa solo ganó por 2 o más en 8 de 17 juegos, y esta jugada necesita esa ventaja.",
+   "d": [
+    [
+     "Margen en casa",
+     "De sus 13 triunfos en casa, 8 fueron por dos goles o más y 5 por uno solo."
+    ],
+    [
+     "Penguins fuera",
+     "Perdió 11 de 17 fuera: 6 por dos o más y 5 por un gol."
+    ],
+    [
+     "Quién juega",
+     "Carolina sale sin lesionados. En Pittsburgh, Malkin y Girard siguen en duda y hay varios más fuera."
+    ],
+    [
+     "Porteros",
+     "Ninguno confirmado en lo que leí. En Carolina podría tocarle a Kochetkov o a Bussi."
+    ]
+   ],
+   "n": [
+    {
+     "f": "ESPN, resultados de Carolina",
+     "u": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/car/schedule?season=2027&seasontype=2"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nhl/articles/game-preview-pittsburgh-penguins-carolina-110000760.html"
+    },
+    {
+     "f": "Bleacher Nation",
+     "u": "https://www.bleachernation.com/picks/2026/12/26/hurricanes-vs-penguins-prediction-odds-picks-best-bets-saturday-december-26-2026/"
+    }
+   ],
+   "r": {
+    "duda": "Que Carolina gane es lo normal; la pregunta es si le saca dos goles o más a Pittsburgh.",
+    "pesa": "Carolina casi no deja tirar y Pittsburgh llega con muchas bajas, así que una paliza es posible, pero eso apoya más el triunfo que el margen.",
+    "ojo": "En casa ganó por dos o más en 8 de 17 juegos; otros 5 los ganó por un solo gol.",
+    "cambia": "Si Malkin y Girard quedan fuera y sale Kochetkov en la portería, la vería con mejores ojos."
+   }
+  },
   "401893001": {
    "t": 1798286912560,
    "n1": 1798286912560,
@@ -997,5 +1046,5 @@
    }
   }
  },
- "hecho": 1798293691447
+ "hecho": 1798297286829
 }
