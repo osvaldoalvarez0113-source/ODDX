@@ -75,27 +75,29 @@ async function calificar(R, ahora) {
 }
 async function correr(ahora) {
   const R = leer(), x = await C.mejorDeTodas(VENTANA / 36e5), nuevos = {}; let puso = 0, quito = 0;
+  /* 25-dic-2026: si a Kalshi le faltó contestar algo de ese juego, lo guardado hace menos de 2 horas no se cambia ni se borra */
+  const quieto = (k, v) => !!(v && x.corta && x.corta[k] && ahora - v.visto < 72e5);
   const [A1, A2] = await Promise.all([leeA('lecturas.json'), leeA('ataques.json')]);
   ((x.r && x.r.todas) || []).forEach(z => { const f = fila(z.g, z.j, z.once, ahora); if (!f) return; nuevos[f.key] = f; const i = idE(f.key), fi = LX.filtros({ j: z.j, est: 'si' }, A1[i], A2[i]); if (fi) { f.fi = fi.r; f.a1 = fi.a1.k; f.a2 = fi.a2.k; } });
-  Object.keys(x.ve || {}).forEach(k => { const v = R.picks[k]; if (v && v.ts > ahora && !nuevos[k]) { delete R.picks[k]; quito++; } });   /* ya no se sostiene */
-  Object.values(nuevos).forEach(f => { const v = R.picks[f.key]; if (!v || v.ts > ahora) { R.picks[f.key] = f; puso++; } });
+  Object.keys(x.ve || {}).forEach(k => { const v = R.picks[k]; if (v && v.ts > ahora && !nuevos[k] && !quieto(k, v)) { delete R.picks[k]; quito++; } });   /* ya no se sostiene */
+  Object.values(nuevos).forEach(f => { const v = R.picks[f.key]; if (!v || v.ts > ahora && !quieto(f.key, v)) { R.picks[f.key] = f; puso++; } });
   /* la hembra: la misma vuelta de antes de empezar; si ya no es hembra (subió de precio o pasó de 50%), se quita */
   const hn = {}; (x.hems || []).forEach(z => { const f = fila(z.g, z.j, null, ahora); if (f) { f.dice = 'hem'; hn[f.key] = f; } });
-  Object.keys(R.hem).forEach(k => { const v = R.hem[k]; if (v.ts > ahora && x.ve && x.ve[k] && !hn[k]) delete R.hem[k]; });
+  Object.keys(R.hem).forEach(k => { const v = R.hem[k]; if (v.ts > ahora && x.ve && x.ve[k] && !hn[k] && !quieto(k, v)) delete R.hem[k]; });
   Object.values(hn).forEach(f => { const v = R.hem[f.key]; if (!v || v.ts > ahora) R.hem[f.key] = f; });
   /* la equilibrada: igual que la hembra */
   const en = {}; (x.eqs || []).forEach(z => { const f = fila(z.g, z.j, z.once, ahora); if (f) en[f.key] = f; });
-  Object.keys(R.eq).forEach(k => { const v = R.eq[k]; if (v.ts > ahora && x.ve && x.ve[k] && !en[k]) delete R.eq[k]; });
+  Object.keys(R.eq).forEach(k => { const v = R.eq[k]; if (v.ts > ahora && x.ve && x.ve[k] && !en[k] && !quieto(k, v)) delete R.eq[k]; });
   Object.values(en).forEach(f => { const v = R.eq[f.key]; if (!v || v.ts > ahora) R.eq[f.key] = f; });
   /* la que más sale (fútbol, cuando OVA no escoge ninguna): igual, aparte, y tampoco cuenta en «todo» */
   const mn = {}; (x.mas || []).forEach(z => { const f = fila(z.g, z.j, null, ahora); if (f) { f.dice = 'mas'; mn[f.key] = f; } });
-  Object.keys(R.mas).forEach(k => { const v = R.mas[k]; if (v.ts > ahora && x.ve && x.ve[k] && !mn[k]) delete R.mas[k]; });
+  Object.keys(R.mas).forEach(k => { const v = R.mas[k]; if (v.ts > ahora && x.ve && x.ve[k] && !mn[k] && !quieto(k, v)) delete R.mas[k]; });
   Object.values(mn).forEach(f => { const v = R.mas[f.key]; if (!v || v.ts > ahora) R.mas[f.key] = f; });
   /* el pick propio del agente 1, con el % y el precio de cuando lo escogió; escoja o no OVA ese juego */
   Object.values(x.jg || {}).forEach(({ g }) => { const p = (A1[idE(g.key)] || {}).p, v = R.ag[g.key]; if (v && v.ts <= ahora) return; delete R.ag[g.key]; if (!p || p.id === 'ninguna' || !p.p) return; const f = fila(g, { id: p.id, l: p.l, n: p.n || p.id, p: p.p, c: p.c, kal: true }, null, ahora); if (f) { f.dice = 'ag'; R.ag[g.key] = f; } });
   const cal = await calificar(R, ahora), res = resumen(R, ahora);
   fs.writeFileSync(REG, JSON.stringify(R)); fs.writeFileSync(path.join(DIR, 'uno.json'), JSON.stringify(res));
-  console.log('OVA Uno récord: miré ' + x.juegos + ' juegos que empiezan en 6 horas · guardé ' + puso + ' · quité ' + quito + ' · califiqué ' + cal + ' · total ' + res.todo.si + ' de ' + res.todo.n + ' (esperaba ' + res.todo.esp + ') · abiertos ' + res.abiertos + ' · equilibrada ' + res.equi.si + ' de ' + res.equi.n + ', abiertas ' + res.equi.abiertos + ' · la que más sale ' + res.mas.si + ' de ' + res.mas.n + ', abiertas ' + res.mas.abiertos + ' · tres de acuerdo ' + res.fil.si.si + ' de ' + res.fil.si.n + ', dividido ' + res.fil.div.si + ' de ' + res.fil.div.n + ', la paran ' + res.fil.es.si + ' de ' + res.fil.es.n + ' · agente ' + res.agente.si + ' de ' + res.agente.n + ', abiertas ' + res.agente.abiertos);
+  console.log('OVA Uno récord: miré ' + x.juegos + ' juegos que empiezan en 6 horas (a ' + Object.keys(x.corta || {}).length + ' les faltó algo de Kalshi) · guardé ' + puso + ' · quité ' + quito + ' · califiqué ' + cal + ' · total ' + res.todo.si + ' de ' + res.todo.n + ' (esperaba ' + res.todo.esp + ') · abiertos ' + res.abiertos + ' · equilibrada ' + res.equi.si + ' de ' + res.equi.n + ', abiertas ' + res.equi.abiertos + ' · la que más sale ' + res.mas.si + ' de ' + res.mas.n + ', abiertas ' + res.mas.abiertos + ' · tres de acuerdo ' + res.fil.si.si + ' de ' + res.fil.si.n + ', dividido ' + res.fil.div.si + ' de ' + res.fil.div.n + ', la paran ' + res.fil.es.si + ' de ' + res.fil.es.n + ' · agente ' + res.agente.si + ' de ' + res.agente.n + ', abiertas ' + res.agente.abiertos);
   try { const h = await HF.vuelta(DIR, { p: nuevos, h: hn }, x.ve, calificar, Date.now()); console.log('Historial fijo: ' + h.nuevas + ' líneas nuevas · ' + h.resultados + ' resultados · motor ' + h.ver); }
   catch (e) { console.log('::warning::Historial fijo: falló ' + e.message); }
 }

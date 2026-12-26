@@ -333,7 +333,7 @@
     return { t: 'Lectura vieja: ' + reloj12(ok) + ', hace ' + (m < 60 ? m + ' min' : m < 120 ? '1 hora' : Math.floor(m / 60) + ' horas') + '. El precio pudo cambiar.', v: true };
   }
   function pintarHora(pane, c) {
-    var e = pane.querySelector('[data-pv-hora]'); if (!e) return; var x = c.fin || c.ts && c.ts < Date.now() - 3e5 ? null : horaTxt(pane._pvOk, Date.now()), k = x ? x.t : ''; if (e._k === k) return; e._k = k;
+    var e = pane.querySelector('[data-pv-hora]'); if (!e) return; var x = c.fin || c.ts && c.ts < Date.now() - 3e5 ? null : horaTxt(pane._pvOk, Date.now()), k; if (x && !x.v && pane._pvRaw && pane._pvRaw.corta) x = { t: x.t.replace(/\.$/, '') + '. Faltan precios de Kalshi, los pido otra vez.', v: true }; k = x ? x.t : ''; if (e._k === k) return; e._k = k;
     e.hidden = !x; e.classList.toggle('vieja', !!(x && x.v)); e.innerHTML = x ? '<span>' + esc(x.t) + '</span>' + (x.v ? '<button type="button" data-pv-otra>Leer otra vez</button>' : '') : '';
   }
   function jugadaEsperando(c) {
@@ -496,27 +496,27 @@
   /* ---------- EL PARTIDO SE PONE AL DÍA SOLO (25-dic-2026, Osvaldo: a 44 minutos del juego seguía diciendo «Espera» y «vuelve 1 hora antes») ----------
      Con el juego abierto y a la vista, cada 2 minutos se vuelven a leer precio, bajas y aviso, con las mismas cuentas. Si nada cambió no se repinta;
      si ESPN o Kalshi no contestan, se queda lo que había; si la jugada cambió, lo dice («Desde que lo miraste…»). No cambia ninguna regla ni ningún % */
-  var CADA = 12e4;
-  function huella(d) { return JSON.stringify([d.est, d.aviso, d.j ? [d.j.id, d.j.l] : null, d.js.map(function (j) { return [j.id, j.l, Math.round(j.p * 1000), Math.round(j.c), !!j.kal]; }), d.i && d.i.rz, d.i && !!d.i.once]); }
+  var CADA = 12e4, PRONTO = 15e3;   /* PRONTO: a Kalshi le faltó contestar algo, se vuelve a pedir enseguida (4 veces; después, cada 2 minutos) */
+  function huella(d) { return JSON.stringify([!!d.corta, d.est, d.aviso, d.j ? [d.j.id, d.j.l] : null, d.js.map(function (j) { return [j.id, j.l, Math.round(j.p * 1000), Math.round(j.c), !!j.kal]; }), d.i && d.i.rz, d.i && !!d.i.once]); }
   /* clases de mercado de Kalshi que trae la lectura: ganador, hándicap, puntos por equipo, total… */
   function clases(x) { var o = {}; x.js.forEach(function (j) { if (j.kal) o[/^[MP][LV]$/.test(j.id) ? 'hand' : /^[GU][LV]$/.test(j.id) ? 'eq' : /^(M|N|[ou]\d+)$/.test(j.id) ? 'tot' : /^(L|V|E|LX|XV)$/.test(j.id) ? 'gan' : j.id.charAt(0)] = 1; }); return o; }
-  /* 'no' = no trae nada; 'corta' = a Kalshi le faltó contestar algo que antes sí estaba; 'igual'; 'si' = se cambia lo que se ve */
+  /* 'no' = no trae nada; 'corta' = a Kalshi le faltó contestar (d.corta, calculadora.js) y no trae nada mejor que lo que se ve; 'igual'; 'si' = se cambia lo que se ve */
   function sirve(v, d) {
     if (!d || typeof d !== 'object' || d.sin || !d.js) return 'no'; if (!v || typeof v !== 'object' || v.sin || !v.js) return 'si';
-    if (huella(v) === huella(d)) return 'igual'; var b = clases(d); return Object.keys(clases(v)).some(function (k) { return !b[k]; }) ? 'corta' : 'si';
+    var b = clases(d); if (d.corta && (!v.corta || Object.keys(clases(v)).some(function (k) { return !b[k]; }))) return 'corta'; return huella(v) === huella(d) ? d.corta ? 'corta' : 'igual' : 'si';
   }
   function alDia(pane, c) {
     var L = root.OVALaJugada, X = root.OVALector, ya = Date.now(), D = root.document; if (c.fin || !(c.ts > 0) || !L || !L.datos || !pane._pvListo || pane._pvOc) return;
     if (c.ts < ya - 3e5) { if (pane._pvRaw !== 'empezo') { pintarDecidir(pane, c, 'empezo'); pintarJugadas(pane.parentNode, c, null); } return; }
-    if (ya - (pane._pvT || 0) < CADA) return;
+    var cr = pane._pvRaw && pane._pvRaw.corta; if (!cr) pane._pvPr = 0; if (ya - (pane._pvT || 0) < (cr && (pane._pvPr || 0) < 4 ? PRONTO : CADA)) return; if (cr) pane._pvPr = (pane._pvPr || 0) + 1;
     var x = c.x || { dep: c.dep || 'fut', slug: c.slug, id: c.p && c.p.id ? String(c.p.id) : '', local: c.local, visita: c.visita, ts: c.ts }; if (x.dep === 'fut' && !x.slug) return;
     pane._pvT = ya; pane._pvOc = true;
     var fin = function () { pane._pvOc = false; };
     Promise.all([L.datos(x), X && c._id ? X.agente(c._id) : null, X && c._id ? X.ataque(c._id) : null]).then(function (r) {
       fin(); if (!D.contains(pane)) return; var d = r[0], v = pane._pvRaw, ag = (r[1] && r[1].t) !== (c._ag && c._ag.t) && r[1], aq = (r[2] && r[2].t) !== (c._aq && c._aq.t) && r[2], z = sirve(v, d), s = z === 'igual' || z === 'si', jgDe = function () { var l = c._body && c._body._lt; return l && l.jg && l.jg.j || null; }, vv = jgDe();
-      if (s) { pane._pvOk = Date.now(); } pane._pvCo = z === 'corta' ? (pane._pvCo || 0) + 1 : 0; s = z === 'si' || pane._pvCo >= 3 && Object.keys(clases(d)).length > 0; if (s) pane._pvOk = Date.now(); pintarHora(pane, c);   /* tres lecturas seguidas sin esa clase: ya no la venden */
-      if (ag) c._ag = ag; if (aq) c._aq = aq; if (!s && !ag && !aq) return;
-      if (!s) d = v; pintarDecidir(pane, c, d); var nj = jgDe();
+      if (s) pane._pvOk = Date.now(); s = z === 'si';
+      pintarHora(pane, c); if (ag) c._ag = ag; if (aq) c._aq = aq; if (!s && !ag && !aq) return;
+      if (!s) d = v; pintarDecidir(pane, c, d); var nj = jgDe(); pintarHora(pane, c);
       if (s && v && v.js && vv && nj && !misma(vv, nj)) {   /* cambió la jugada con la pantalla abierta: lo dice, y «✓ Guardado» era de la otra */
         c._mem = { t: ya, u: c._mem && c._mem.u || c.u.map(pc), o: c._mem ? c._mem.o : v.i && v.i.once ? 1 : 0, j: { id: vv.id, l: vv.l == null ? null : vv.l, n: String(vv.n).replace(/<[^>]*>/g, ''), p: pc(vv.p), c: Math.round(vv.c) } };
         [].forEach.call(pane.querySelectorAll('.pvBtn[disabled]'), function (b) { b.disabled = false; }); pintarDecidir(pane, c, d);
@@ -533,7 +533,7 @@
   }
   var ESTL = { si: ['si', 'OVA escoge una'], es: ['es', 'Espera'], casi: ['es', 'Espera el precio'], no: ['no', 'OVA no escoge ninguna'] };   /* verde va, ámbar espera, gris no la escoge (Osvaldo, 24-dic-2026: los tres ámbar confundían) */
   function lecturaHtml(c, d, lt) {
-    var e = ESTL[d ? d.est : ''] || ['no', 'Sin precio todavía'], m = ''; if (lt.fi && d.est === 'si' && (lt.fi.r === 'es' || lt.fi.r === 'div')) e = lt.fi.r === 'es' ? ['es', 'Espera: un agente la para'] : ['es', 'Dividido'];   /* el pick se queda, pero deja de salir en verde */
+    var e = d && d.corta && d.est === 'no' ? ['es', 'Faltan precios de Kalshi'] : ESTL[d ? d.est : ''] || ['no', 'Sin precio todavía'], m = ''; if (lt.fi && d.est === 'si' && (lt.fi.r === 'es' || lt.fi.r === 'div')) e = lt.fi.r === 'es' ? ['es', 'Espera: un agente la para'] : ['es', 'Dividido'];   /* el pick se queda, pero deja de salir en verde */
     if (c.f && c.mod) { var a = pc(c.f[c.fi]), b = pc(c.mod[c.fi]), mismo = (c.mod[0] >= c.mod[2]) === (c.fi === 0);
       m = !mismo ? 'Tu modelo ve distinto: le da más al otro.' : Math.abs(a - b) <= 4 ? 'Tu modelo ve casi lo mismo que el precio: ' + b + '% y ' + a + '%.' : 'Tu modelo le da ' + b + '% y el precio ' + a + '%.'; }
     var PX = c.empate ? root.OVALector : root.OVALectorUS, pl = lt.pel != null ? lt.pel : PX && PX.delPeligro ? PX.delPeligro(lt.x, lt.hs, lt.T) : ''; if (pl) m = /casi lo mismo/.test(m) || !m ? pl : m + ' ' + pl;   /* si el modelo y el precio dicen lo mismo, esa línea la ocupa el peligro */
@@ -543,13 +543,13 @@
   }
   /* la jugada, dicha como se compra en Kalshi. Si OVA no la escoge, lo dice y dice por qué */
   function jugadaLt(c, d, lt) {
-    var g = lt.jg; if (!g) return '<p class="ltS">Ahora mismo no hay ninguna que salga 55% o más por 75¢ o menos en Kalshi.</p>';
+    var g = lt.jg; if (!g) return d.corta ? '<p class="ltS">Kalshi no contestó todo. Todavía no se puede decir si hay jugada: lo estoy pidiendo otra vez.</p>' : '<p class="ltS">Ahora mismo no hay ninguna que salga 55% o más por 75¢ o menos en Kalshi.</p>';
     var j = g.j, C = root.OVACalculadora, k = j.kal && C && C.enKalshi && d.g ? C.enKalshi(d.g, j) : null, q = claro(j, c), full = d.js.filter(function (x) { return misma(x, j); })[0] || j, no = '';
     if (!g.ova) { var z = d.d ? (d.d.otras || []).filter(function (x) { return misma(x, j); })[0] : null, f = z && z.f ? z.f.length : 0, en = z && z.k ? z.k.length : 0;
       no = !z ? '' : j.c - 100 * j.p > 3.05 ? 'cuesta más de lo que vale' : f < 2 ? c.leer ? 'su regla pide 2 razones en cómo vienen jugando los equipos y ' + (f ? 'solo hay ' + f : 'no hay ninguna') : 'pide 2 razones a favor y ' + (f ? 'solo encontró ' + f : 'no encontró ninguna') : en >= f ? 'tiene tantas razones en contra como a favor' : 'no pasa su regla'; }
     return '<div class="pvJug">' + aro(j.p, d.est === 'si' && !(lt.fi && /^(es|div)$/.test(lt.fi.r)) ? 'si' : '') + '<div class="t"><div class="k">' + (g.ova ? '★ LA JUGADA DE OVA' : 'LA QUE MÁS SALE') + '</div><div class="ltJ">' + (k ? '<span class="ltK">' + k.s + '</span> a «' + esc(k.m) + '»' : q.t) + '</div>' +
       '<div class="s">' + (k ? 'En Kalshi cuesta ' : 'En la casa cuesta ') + Math.round(j.c) + '¢: ' + gana10(j) + '</div></div></div>' +
-      '<div class="ltP"><p><b>Se pierde si</b> ' + full.pierde + ': ' + (100 - pc(j.p)) + ' de cada 100.</p>' + (no ? '<p class="m">OVA no la escoge porque ' + no + '.</p>' : '') + '</div>' + (d.aviso ? '<div class="pvAviso">' + esc(d.aviso) + '</div>' : '');
+      '<div class="ltP"><p><b>Se pierde si</b> ' + full.pierde + ': ' + (100 - pc(j.p)) + ' de cada 100.</p>' + (no && d.corta ? '<p class="m">Faltan precios de Kalshi: puede haber otra mejor.</p>' : no ? '<p class="m">OVA no la escoge porque ' + no + '.</p>' : '') + '</div>' + (d.aviso ? '<div class="pvAviso">' + esc(d.aviso) + '</div>' : '');
   }
   var IC = { ok: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3DD68C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.6L16 9.6"/></svg>',
     no: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF8A7F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.4M12 16.3v.1"/></svg>' };
