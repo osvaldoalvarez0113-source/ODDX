@@ -1255,6 +1255,219 @@
     "n": "Panthers más de 2.5 goles"
    }
   },
+  "401892995": {
+   "t": 1798292447661,
+   "n1": 1798292447661,
+   "l": [
+    "Boston llega mal: cuatro derrotas seguidas, y en ellas metió dos, uno, dos y tres goles. Le faltan Elias Lindholm en el centro y Hampus Lindholm y Zadorov atrás, así que le cuesta sacar el disco limpio. Esperan recuperar a Will Borgen, pero no está confirmado.",
+    "Los Islanders vienen de tres victorias seguidas y son buenos fuera de casa. El problema es la portería: Sorokin está en duda por una molestia en la parte baja del cuerpo y ya se perdió el martes. Si no puede, se espera a Varlamov, que ha estado más flojo. También les faltan Horvat, Palmieri y Duclair adelante.",
+    "Ojo con algo que no cuadra: a los Islanders les meten menos de lo que valen los tiros que permiten, y sin Sorokin eso puede cambiar. Por Boston, un medio espera a DiPietro y otro pone primero a Swayman; ninguno está confirmado. Me lo imagino cerrado, con Boston empujando en casa pero sin una noche de muchos goles."
+   ],
+   "f": {
+    "l": [
+     [
+      "Elias Lindholm",
+      "muñeca"
+     ],
+     [
+      "Hampus Lindholm",
+      "parte alta del cuerpo"
+     ],
+     [
+      "Nikita Zadorov",
+      "antebrazo"
+     ],
+     [
+      "Will Borgen",
+      "en duda"
+     ]
+    ],
+    "v": [
+     [
+      "Ilya Sorokin",
+      "en duda, parte baja del cuerpo"
+     ],
+     [
+      "Bo Horvat",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Kyle Palmieri",
+      "rodilla"
+     ],
+     [
+      "Anthony Duclair",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Ryan Pulock",
+      "parte alta del cuerpo"
+     ],
+     [
+      "Alexander Romanov",
+      "rodilla"
+     ],
+     [
+      "Mitchell Chaffee",
+      "parte baja del cuerpo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Se espera un duelo de DiPietro contra Varlamov en las porterías, sin confirmar; Sorokin sigue día a día.",
+     "f": "Boston Hockey Now",
+     "u": "https://bostonhockeynow.com/2026-12-26-bruins-game-38-notes-lines-watch-islanders/"
+    },
+    {
+     "t": "Otra previa pone primero a Swayman por Boston, sin nombrar titular.",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-new-york-islanders-at-boston-bruins-with-line-combinations-12-26-2026/"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 4.5,
+    "t": "Boston no ha pasado de tres goles en sus últimas cuatro derrotas y sigue sin Elias Lindholm en el centro.",
+    "p": 0.75,
+    "c": 77,
+    "n": "Bruins menos de 4.5 goles"
+   }
+  },
+  "401892996": {
+   "t": 1798292447661,
+   "n1": 1798292447661,
+   "l": [
+    "Buffalo lleva cinco victorias seguidas, pero cuatro fueron por un solo gol. Está ganando los finales apretados, y eso no dura siempre. Además llega golpeado: sin Zucker adelante y sin Samuelsson atrás.",
+    "La duda grande es la portería. Luukkonen se lastimó el domingo y no jugó el martes. El técnico Lindy Ruff dijo que podía perderse solo ese juego, pero las previas más nuevas esperan a Colten Ellis, y un medio pone a Luukkonen fuera. Ellis respondió bien el martes en Pittsburgh.",
+    "New Jersey es de los que más tiran y más generan, y permite poco. Se espera a Hellebuyck en su portería, sin confirmar. Le faltan Pesce y Kovacevic en la defensa. Me imagino a los Devils con más disco y más tiros, y a Buffalo aguantando y buscando el contragolpe. En sus tres derrotas recientes New Jersey se quedó en dos goles, así que la puntería es lo que lo puede complicar."
+   ],
+   "f": {
+    "l": [
+     [
+      "Ukko-Pekka Luukkonen",
+      "en duda, parte baja del cuerpo"
+     ],
+     [
+      "Jiri Kulich",
+      "en duda, parte baja del cuerpo"
+     ],
+     [
+      "Jason Zucker",
+      "parte alta del cuerpo"
+     ],
+     [
+      "Mattias Samuelsson",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Noah Ostlund",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Matt Grzelcyk",
+      "parte baja del cuerpo"
+     ]
+    ],
+    "v": [
+     [
+      "Brett Pesce",
+      "cuello"
+     ],
+     [
+      "Johnathan Kovacevic",
+      "tobillo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Ruff dijo el 22 de diciembre que Luukkonen y Kulich podían perderse solo el juego de Pittsburgh.",
+     "f": "Yardbarker",
+     "u": "https://www.yardbarker.com/nhl/articles/luukkonen_injury_update_sabres_goalie_day_to_day_as_injuries_mount/s1_17352_44750388"
+    },
+    {
+     "t": "La previa de New Jersey espera a Hellebuyck contra Ellis y da por fuera a Luukkonen y Kulich.",
+     "f": "New Jersey Hockey Now",
+     "u": "https://newjerseyhockeynow.com/devils-game-39-projected-lines-how-to-watch-vs-sabres/"
+    }
+   ],
+   "p": {
+    "id": "GV",
+    "l": 2.5,
+    "t": "New Jersey genera mucho y Buffalo está sin Samuelsson atrás y con su portero Luukkonen en duda.",
+    "p": 0.69,
+    "c": 69,
+    "n": "Devils más de 2.5 goles"
+   }
+  },
+  "401892997": {
+   "t": 1798292447661,
+   "n1": 1798292447661,
+   "l": [
+    "Toronto está en su peor momento: cinco derrotas seguidas, y en cuatro de ellas metió dos goles o menos. Se espera que Stolarz vuelva a la portería, porque Bobrovsky lleva una racha larguísima de derrotas. Chris Tanev podría regresar a la defensa, según una nota de ayer, pero otra de hoy lo sigue dando por fuera.",
+    "Montreal está mejor, aunque en casa no ha sido fuerte: siete ganados y ocho perdidos. Demidov, uno de sus hombres con más talento, sigue en duda por el tobillo, y Guhle todavía no aparece listo. En la portería un medio espera a Fowler y otro pone primero a Dobes; no hay confirmación.",
+    "Es un clásico y viene tras cuatro días de descanso, así que Toronto debería salir con otra energía. Pero la energía no arregla sola la puntería: le faltan Domi y Wood, y Nylander fue sentado en el tercer periodo de un juego de esta semana. Ojo, sus tiros valían algo más de lo que ha metido, así que puede mejorar un poco. Me imagino a Montreal un paso adelante y a Toronto peleando sin meter muchos."
+   ],
+   "f": {
+    "l": [
+     [
+      "Ivan Demidov",
+      "en duda, tobillo"
+     ],
+     [
+      "Kaiden Guhle",
+      "parte alta del cuerpo"
+     ]
+    ],
+    "v": [
+     [
+      "Chris Tanev",
+      "en duda, parte baja del cuerpo"
+     ],
+     [
+      "Max Domi",
+      "espalda"
+     ],
+     [
+      "Miles Wood",
+      "lesión sin detallar"
+     ],
+     [
+      "Elvis Merzlikins",
+      "hombro"
+     ],
+     [
+      "Marshall Rifai",
+      "parte baja del cuerpo"
+     ],
+     [
+      "William Villeneuve",
+      "rodilla"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Stolarz apunta a volver a la portería de Toronto y Tanev podría regresar tras doce juegos fuera.",
+     "f": "theScore 1260",
+     "u": "https://www.thescore1260.com/2026/12/25/slumping-maple-leafs-hope-sight-of-rival-canadiens-ignites-their-season/"
+    },
+    {
+     "t": "La previa de hoy espera a Fowler por Montreal, mantiene fuera a Tanev y cuenta que Nylander no jugó un tercer periodo esta semana.",
+     "f": "Last Word on Sports",
+     "u": "https://lastwordonsports.com/hockey/2026/12/26/nhl-predictions-leafs-habs/"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 3.5,
+    "t": "Toronto no ha pasado de tres goles en sus cinco derrotas seguidas y sigue sin Domi ni Wood adelante.",
+    "p": 0.693,
+    "c": 69,
+    "n": "Maple Leafs menos de 3.5 goles"
+   }
+  },
   "401909097": {
    "t": 1798216710744,
    "n1": 1798170037787,
@@ -2117,7 +2330,86 @@
     "c": 71,
     "n": "Mavericks más de 106.5 puntos"
    }
+  },
+  "401910194": {
+   "t": 1798292447661,
+   "n1": 1798292447661,
+   "l": [
+    "Memphis viaja muy bien este año: 12 ganados y 3 perdidos fuera de casa. Viene de dos victorias claras, después de dos tropiezos. Va a querer defender fuerte y mandar abajo con Zach Edey, que ha sido titular en los últimos cinco juegos junto a Coward, Wells, Spencer y Murray.",
+    "Los Clippers ganaron el último y cortaron una mala racha de cuatro derrotas, dos de ellas por más de veinte puntos. Siguen sin Garland ni Beal, así que les falta quien organice y quien meta puntos cuando la jugada se atora. Una fuente también tiene fuera a Keaton Wagler por la ingle, pero otras dos no lo mencionan, así que eso queda en duda.",
+    "A Memphis también le falta gente, sobre todo Ty Jerome y GG Jackson, y eso le quita puntos desde la banca. Aun así me imagino un partido parejo un rato y a Memphis despegándose con su defensa. Los dos llegan con tres días de descanso, así que el cansancio no debería ser excusa."
+   ],
+   "f": {
+    "l": [
+     [
+      "Darius Garland",
+      "tobillo"
+     ],
+     [
+      "Bradley Beal",
+      "rodilla"
+     ],
+     [
+      "Isaiah Jackson",
+      "enfermedad"
+     ],
+     [
+      "Jordan Miller",
+      "hombro"
+     ],
+     [
+      "Keaton Wagler",
+      "en duda, ingle"
+     ]
+    ],
+    "v": [
+     [
+      "Ty Jerome",
+      "muslo"
+     ],
+     [
+      "GG Jackson",
+      "pie"
+     ],
+     [
+      "Quinten Post",
+      "tobillo"
+     ],
+     [
+      "Karim Lopez",
+      "muslo"
+     ],
+     [
+      "Richie Saunders",
+      "rodilla"
+     ],
+     [
+      "Lawson Lovering",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "El reporte de hoy deja fuera a Garland, Beal, Isaiah Jackson y Jordan Miller.",
+     "f": "iHeart Sports",
+     "u": "https://sportssd.iheart.com/content/2026-12-26-grizzlies-vs-clippers-injury-report-dec-26/"
+    },
+    {
+     "t": "Memphis ha repetido los mismos cinco titulares en sus últimos cinco juegos.",
+     "f": "StatChasers",
+     "u": "https://statchasers.com/nba/la-clippers-vs-memphis-grizzlies/2026-12-26/"
+    }
+   ],
+   "p": {
+    "id": "V",
+    "l": null,
+    "t": "Memphis gana casi siempre fuera y los Clippers no tienen a Garland ni a Beal para armar el ataque.",
+    "p": 0.744,
+    "c": 77,
+    "n": "Gana Grizzlies"
+   }
   }
  },
- "hecho": 1798288819861
+ "hecho": 1798292447661
 }
