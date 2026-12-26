@@ -365,57 +365,47 @@
    }
   },
   "401892994": {
-   "t": 1798300903605,
+   "t": 1798308148454,
    "n1": 1798300903605,
    "j": {
-    "id": "GL",
-    "l": 2.5
+    "id": "M",
+    "l": 5.5
    },
    "v": "pasa",
-   "c": "Florida llega con todos sus goleadores.",
-   "m": "Panthers hizo tres o más en siete de sus últimos diez. En contra: Tampa permite pocos tiros y en noviembre lo dejó en un solo gol.",
+   "c": "No la pude tumbar: Tampa recupera gente de ataque",
+   "m": "Los goles por juego de los dos en la temporada apoyan la jugada, y Kucherov ya volvió. El mayor riesgo es Vasilevskiy, que suele frenar a Florida.",
    "d": [
     [
-     "Quién juega en Florida",
-     "La alineación proyectada trae a Barkov, Reinhart y los dos Tkachuk. Es proyección, no está confirmada."
-    ],
-    [
-     "Goles recientes",
-     "Tres o más en siete de diez; en los otros tres se quedó en dos."
+     "Quién juega",
+     "Kucherov ya regresó y Hagel apunta a volver hoy, aunque la liga solo lo da como posible. Las bajas de Tampa que vio OVA siguen iguales."
     ],
     [
      "Porteros",
-     "Se espera a Vasilevskiy contra Markstrom, los dos sin confirmar. Vasilevskiy paró 31 tiros en su último juego."
+     "Se esperan Markstrom y Vasilevskiy, los dos todavía sin confirmar."
     ],
     [
-     "El juego de noviembre",
-     "Tampa ganó 2-1 en esta misma pista y Florida apenas tiró 17 veces a puerta."
+     "En contra",
+     "El 28 de noviembre Tampa ganó 2-1 en esta misma pista, y Vasilevskiy viene parando muy bien contra Florida desde hace dos temporadas."
+    ],
+    [
+     "A favor",
+     "Florida anota unos cuatro goles por juego en casa y Tampa sufre cuando juega con uno menos."
     ]
    ],
    "n": [
     {
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/panthers/news/preview-panthers-return-from-break-with-rivalry-game-vs-lightning"
+    },
+    {
      "f": "Florida Hockey Now",
-     "u": "https://floridahockeynow.com/florida-panthers-lines/"
-    },
-    {
-     "f": "Covers",
-     "u": "https://www.covers.com/sport/hockey/nhl/matchup/382877"
-    },
-    {
-     "f": "OG",
-     "u": "https://og.com/learn/lightning-vs-panthers-prediction-december-26-2026"
+     "u": "https://floridahockeynow.com/tampa-lightning-at-florida-panthers-game-preview-dec-26-2026-sunrise-how-to-watch-stream-lines-goalies-betting-odds/"
     },
     {
      "f": "Daily Faceoff",
      "u": "https://www.dailyfaceoff.com/starting-goalies/2026-12-26"
     }
-   ],
-   "r": {
-    "duda": "¿Le hace Florida tres goles a un Tampa que deja tirar poco?",
-    "pesa": "El ataque se proyecta completo, con Barkov, Reinhart y los Tkachuk, y llegó a tres en cada uno de sus últimos cinco juegos. Eso la sostiene, pero con poco margen.",
-    "ojo": "En noviembre, en esta misma pista, Tampa lo dejó en un gol y 17 tiros a puerta con Vasilevskiy.",
-    "cambia": "Si Barkov, Reinhart o Matthew Tkachuk no sale a calentar, yo la pasaría."
-   }
+   ]
   },
   "401892995": {
    "t": 1798286912560,
@@ -1144,5 +1134,5 @@
    }
   }
  },
- "hecho": 1798304470565
+ "hecho": 1798308148454
 }
