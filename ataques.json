@@ -126,45 +126,45 @@
    ]
   },
   "401879197": {
-   "t": 1798250423520,
+   "t": 1798253987781,
    "n1": 1798250423520,
    "j": {
-    "id": "h05",
+    "id": "Vg1",
     "l": null
    },
    "v": "opinion",
-   "c": "Sunderland va sin Brobbey ni Xhaka y es el que menos mete",
-   "m": "A Sunderland le faltan su delantero y su capitán, y lleva 14 goles, la cifra más baja de la liga. Everton pierde a Garner y Hackney está en duda.",
+   "c": "Sunderland llega sin Brobbey, Xhaka ni Talbi, y con Isidor en duda",
+   "m": "Sunderland lleva solo 14 goles en la liga y puede salir con Tutierov de delantero. Everton ha perdido una sola vez en casa.",
    "d": [
     [
-     "Bajas de Sunderland",
-     "Brobbey y Xhaka están fuera; Le Fée y Rigg, fuera o en duda según la fuente. Isidor ya entrena y podría ir a la banca."
+     "Delantero",
+     "Brobbey está fuera por lesión. Isidor volvió a entrenar, pero las fuentes no coinciden en si llega."
     ],
     [
-     "Bajas de Everton",
-     "Garner está suspendido y Hackney salió al descanso en Forest con un golpe."
+     "Quién crea el juego",
+     "Xhaka y Talbi están fuera, y Le Fée y Rigg son duda."
     ],
     [
-     "Lo que apoya la jugada",
-     "Everton metió y recibió en sus últimos cuatro, y Sunderland ya perdía por dos al descanso ante Palace."
+     "Everton",
+     "Garner está suspendido y Hackney es duda, pero la defensa titular se espera casi completa."
     ],
     [
-     "Lo que no encontré",
-     "Ninguna fuente dio cuántos goles hacen o reciben en el primer tiempo."
+     "A favor de la jugada",
+     "Sunderland ganó 3-1 en su última visita a Everton, en mayo, y Everton lleva seis sin ganar."
     ]
    ],
    "n": [
-    {
-     "f": "Goal vía Yahoo",
-     "u": "https://ca.sports.yahoo.com/news/double-injury-blow-sunderland-granit-072657200.html"
-    },
     {
      "f": "The False 9",
      "u": "https://thefalse9.com/2026/12/everton-vs-sunderland-lineups-team-news-garner-xhaka-26-december.html"
     },
     {
-     "f": "ToffeeWeb",
-     "u": "https://toffeeweb.com/season/26-27/news/everton-vs-sunderland-match-preview-and-team-news"
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/soccer/articles/sunderland-predicted-starting-xi-everton-162509282.html"
+    },
+    {
+     "f": "The Hard Tackle",
+     "u": "https://thehardtackle.com/round-up/2026/12/25/everton-vs-sunderland-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
     }
    ]
   },
@@ -341,48 +341,48 @@
    ]
   },
   "401909101": {
-   "t": 1798250423520,
+   "t": 1798253987781,
    "n1": 1798217953637,
    "j": {
     "id": "UL",
     "l": 123.5
    },
    "v": "opinion",
-   "c": "Warriors le metió 134 y 142 a Denver este año",
-   "m": "Los dos cruces del año pasaron de sobra la línea, y su entrenador espera que Curry juegue. Draymond Green aparece como probable.",
+   "c": "Curry ya está disponible y Warriors pasó la línea dos veces ante Denver",
+   "m": "Las bajas que usa OVA son ciertas, pero Curry salió de la duda a última hora. En los dos cruces de esta temporada Warriors hizo 134 y 142 puntos.",
    "d": [
     [
-     "Cruces del año",
-     "Warriors ganó 134-114 en octubre y 142-117 en diciembre."
-    ],
-    [
      "Curry",
-     "Dudoso por el codo derecho; Kerr espera que juegue, pero falta la prueba del calentamiento."
+     "El reporte de la noche lo da disponible pese al codo derecho, y no se habla de límite de minutos."
     ],
     [
-     "Green",
-     "El reporte lo pone como probable; un medio lo da fuera. Sin confirmar."
+     "Draymond Green",
+     "Lo dan por recuperado y se espera que sea titular."
     ],
     [
-     "Lo que apoya la jugada",
-     "Siguen fuera Butler, Moody, Melton y Porzingis, y Warriors hizo 109 en su último partido."
+     "Cruces del año",
+     "Warriors ganó 134-114 en Denver y 142-117 en casa, las dos veces por encima de la línea."
+    ],
+    [
+     "A favor de la jugada",
+     "Faltan Butler, Porzingis, Moody y Melton, y Warriors perdió 5 de sus últimos 6."
     ]
    ],
    "n": [
     {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/golden-state-warriors/warriors-stephen-curry-injury-update-nuggets-christmas"
-    },
-    {
-     "f": "Roundtable",
-     "u": "https://roundtable.io/sports/nba/warriors/news/warriors-vs-nuggets-injury-report-steph-currys-status-revealed"
+     "f": "NBC Sports",
+     "u": "https://nbcsports.com/fantasy/basketball/player-news/2026-12-25/stephen-curry-elbow-available-friday-vs-denver"
     },
     {
      "f": "Yahoo Sports",
      "u": "https://sports.yahoo.com/nba/articles/golden-state-warriors-announce-injury-074459033.html"
+    },
+    {
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/golden-state-warriors/denver-nuggets-vs-golden-state-warriors-injury-report-december-25-2026"
     }
    ]
   }
  },
- "hecho": 1798250423520
+ "hecho": 1798253987781
 }
