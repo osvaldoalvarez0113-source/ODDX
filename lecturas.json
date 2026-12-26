@@ -428,12 +428,12 @@
    }
   },
   "401873145": {
-   "t": 1798281645679,
+   "t": 1798317555616,
    "n1": 1798281645679,
    "l": [
-    "Cincinnati llega metido en la pelea por los playoffs y no puede regalar este juego. Joe Burrow tiene las costillas adoloridas y practicó limitado, pero salió del reporte sin ninguna etiqueta y va a jugar. La duda es Chase Brown, por el tobillo, aunque su técnico es optimista. Lo normal es que busquen ventaja temprano con el pase.",
-    "Indianapolis ya no juega por mucho y sigue con Anthony Richardson, que la semana pasada en Tennessee volvió a fallar pases. Le faltan Alec Pierce para el pase largo, y Grover Stewart y Sauce Gardner atrás. A su favor, el coordinador defensivo, Lou Anarumo, viene de dirigir la defensa de Cincinnati y conoce bien a Burrow.",
-    "Me imagino que gana Cincinnati, pero no lo veo tan fácil. Su defensa concede bastantes yardas y ya se comió 45 puntos hace poco, y los Colts, con todo y su récord, han perdido varios juegos por poco. Lo que puede romperlo es otra tarde de balones perdidos de Indianapolis."
+    "Cincinnati llega metido en la pelea por los playoffs y no puede regalar este juego. Joe Burrow juega, con las costillas adoloridas. Lo que cambió es que Chase Brown no juega: el tobillo no le dio, y la carrera se la reparten Samaje Perine y Tahj Brooks. Tampoco está Colbie Young. Todo eso le carga más el juego al brazo de Burrow.",
+    "Indianapolis ya no juega por mucho y sigue apoyado en Jonathan Taylor y en las piernas de Anthony Richardson, que la semana pasada en Tennessee volvió a fallar pases. Le faltan Alec Pierce para el pase largo, Grover Stewart en la línea, y atrás Sauce Gardner y Justin Walley, justo contra un equipo que va a lanzar mucho. Recupera a Akeem Davis-Gaither, que puede ser titular en el centro de la defensa.",
+    "Me sigo imaginando que gana Cincinnati, pero sin Brown le cuesta más controlar el reloj y alejarse. Su defensa concede bastantes yardas y los Colts han perdido varios juegos por poco. Lo que puede romperlo es otra tarde de balones perdidos de Indianapolis, o que Burrow castigue a una secundaria tan golpeada."
    ],
    "f": {
     "l": [
@@ -459,29 +459,25 @@
      ],
      [
       "Akeem Davis-Gaither",
-      "en duda, rodilla; otra fuente ya lo da fuera"
+      "disponible, rodilla"
      ]
     ],
     "v": [
+     [
+      "Chase Brown",
+      "fuera, tobillo"
+     ],
+     [
+      "Colbie Young",
+      "fuera, costillas"
+     ],
      [
       "Joe Burrow",
       "disponible, costillas"
      ],
      [
-      "Boye Mafe",
-      "disponible, talón"
-     ],
-     [
-      "Chase Brown",
-      "en duda, tobillo; su técnico es optimista"
-     ],
-     [
-      "Colbie Young",
-      "en duda, costillas"
-     ],
-     [
       "Oren Burks",
-      "en duda, ingle; otra fuente lo da en la lista de lesionados"
+      "disponible, ingle"
      ],
      [
       "Cedric Johnson",
@@ -499,28 +495,28 @@
    },
    "n": [
     {
-     "t": "Joe Burrow juega sin etiqueta en el reporte y Chase Brown queda en duda.",
-     "f": "Field Level Media",
-     "u": "https://fieldlevelmedia.com/news/bengals-qb-joe-burrow-good-to-go-rb-chase-brown-questionable-vs-colts/"
+     "t": "Chase Brown y Colbie Young quedaron inactivos; Perine y Brooks se reparten la carrera.",
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nfl/is-chase-brown-playing-week-16-bengals-inactives-colts"
     },
     {
-     "t": "Boye Mafe, líder de capturas de la liga, va a jugar pese al talón.",
-     "f": "A to Z Sports",
-     "u": "https://atozsports.com/nfl/cincinnati-bengals-news/bengals-thursday-injury-report-at-colts-nfl-week-16-joe-burrow-boye-mafe-chase-brown/"
+     "t": "Los Colts activaron a Akeem Davis-Gaither y mandaron a CJ Allen a la lista de lesionados.",
+     "f": "Yahoo Sports / Colts Wire",
+     "u": "https://sports.yahoo.com/nfl/articles/colts-activate-linebacker-injured-bengals-005525213.html"
     },
     {
-     "t": "Richardson volvió a batallar con la puntería en la derrota 20-14 en Tennessee.",
-     "f": "AP / Fox Sports",
-     "u": "https://www.foxsports.com/articles/nfl/bengals-see-week-16-matchup-against-colts-as-the-start-of-their-playoff-drive"
+     "t": "Sauce Gardner se pierde lo que queda de temporada por el cuello, según reportes.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nfl/articles/report-sauce-gardner-season-neck-220543183.html"
     }
    ],
    "p": {
     "id": "PL",
-    "l": 14.5,
-    "t": "Cincinnati es mejor, pero su defensa concede mucho y los Colts suelen perder por poco; una paliza es mucho pedir.",
-    "p": 0.695,
-    "c": 65,
-    "n": "Colts +14.5"
+    "l": 16.5,
+    "t": "Cincinnati es mejor, pero sin Chase Brown y con una defensa que concede mucho, una paliza es mucho pedir.",
+    "p": 0.724,
+    "c": 69,
+    "n": "Colts +16.5"
    }
   },
   "401873147": {
@@ -2853,5 +2849,5 @@
    }
   }
  },
- "hecho": 1798313953109
+ "hecho": 1798317555616
 }
