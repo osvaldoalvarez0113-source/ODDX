@@ -258,6 +258,7 @@
     '@keyframes pvSube{from{transform:scaleY(0)}}@media (prefers-reduced-motion:reduce){.pvU5 .bs>i,.pvBs i u{animation:none}}';
   /* el lector (lector.js): fino, sin cajas de más */
   CSS += '.ltE{display:flex;align-items:center;gap:9px;font-size:15px;margin:0 0 9px;color:var(--mut)}.ltE i{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}.ltE.si{color:#3DD68C}.ltE.es{color:#FFB224}.ltE.no{color:var(--mut)}' +
+    '.rzP{padding:14px 0;border-top:1px solid var(--line2)}.rzP:first-child{border-top:0;padding-top:0}.rzP h4{margin:0 0 5px;font-size:13px;font-weight:500;color:var(--mut)}.rzP p{margin:0;font-size:16.5px;line-height:1.5;color:var(--txt);text-wrap:pretty}.rzM{margin-top:16px}' +
     '.ltV1{font-size:29px;line-height:1.15;font-weight:300;margin:0 0 4px;color:var(--txt)}.ltV2{font-size:16.5px;line-height:1.4;margin:0;color:var(--txt)}.ltV2 b{color:#F0CE6B;font-weight:500}.ltV3{font-size:15px;line-height:1.45;margin:10px 0 0;color:#D9CFB8;text-wrap:pretty}.ltL{font-size:20px;line-height:1.34;margin:0;color:var(--txt);text-wrap:pretty}.ltS{font-size:14.5px;line-height:1.45;color:var(--mut);margin:9px 0 0}.ltS b{color:var(--txt);font-weight:500}.ltJ{font-size:20.5px;line-height:1.24;font-weight:500;margin:4px 0 2px;color:var(--txt);text-wrap:balance}.ltJ .ltK{color:#F0CE6B}' +
     '.ltP{border-top:1px solid var(--line2);margin-top:14px;padding-top:11px;font-size:14.5px;line-height:1.45}.ltP p{margin:0}.ltP p+p{margin-top:5px}.ltP b{color:#FF8A7F;font-weight:500}.ltP .m,.ltT .m,.ltU .m{color:var(--mut)}' +
     '.ltR{display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 10px;font-size:15px;line-height:1.42}.ltR small{display:block;font-size:13px;color:var(--mut);margin-top:1px}.ltR+.ltR{border-top:1px solid var(--line2);margin-top:12px;padding-top:12px}' +
@@ -456,6 +457,15 @@
       (d.j ? '<small>De cada 10 así, acierta cerca de ' + Math.round(10 * j.p) + '.</small>' : '') + '</div>' +
       (ok ? '<button type="button" class="pvBtn' + (d.j ? '' : ' pvBtS') + '" data-pv-guardar="' + esc(j.id) + '" data-pv-l="' + esc(lin(j)) + '">' + (d.j ? 'Guardar pick' : 'Guardar igual') + '</button>' : '<small style="max-width:120px">Esta no se califica sola: anótala tú</small>') + '</div>';
   }
+  /* EL RAZONAMIENTO (26-dic-2026, pedido por Osvaldo con muestra: «que piense, no que cuente razones»): lo escribe el agente 2 (ataques.json → r = {duda, pesa, ojo, cambia}).
+     Solo si es de la jugada que se ve; sin él queda la pantalla de antes. «cambia» va arriba, pegado al veredicto. No toca la jugada, la regla ni ningún % */
+  function razonDe(c, d, lt) { var a = c._aq, r = a && a.r; return r && d && lt.jg && lt.jg.ova && lt.fi && a.j.id === lt.jg.j.id && ['duda', 'pesa', 'ojo', 'cambia'].every(function (k) { return typeof r[k] === 'string' && r[k]; }) ? r : null; }
+  var AV_HORA = /^(Falta la alineación|Todavía puede salir una baja)/;
+  function cuandoRz(c, d) { var m = AV_HORA.exec(d.aviso || ''); if (!m) return ''; var h = reloj12(c.ts - 36e5), a = /^1:/.test(h) ? 'la ' : 'las '; return (m[1].charAt(0) === 'F' ? 'La alineación sale cerca de ' : 'Vuelve a mirar cerca de ') + a + h.replace(/\.$/, '') + '.'; }
+  function razonHtml(c, d, lt, r) {
+    var F = function (k, t) { return '<div class="rzP"><h4>' + k + '</h4><p>' + esc(t) + '</p></div>'; }, vieja = d.i && d.i.once && c._aq.t < c.ts - 48e5;
+    return '<section class="pvSec">' + F('La duda', r.duda) + F('Lo que más pesa', r.pesa) + F('Por qué no me confío', r.ojo) + '<p class="pvNota">Es la opinión del agente 2, ' + hace(c._aq.t) + (vieja ? ', antes de la alineación' : '') + '. No cambia el %.</p></section>';
+  }
   function pintarDecidir(pane, c, d) {
     var dec = pane.querySelector('[data-pv-dec]'); if (!dec) return;
     var dd = d && typeof d === 'object' && !d.sin ? d : null;
@@ -463,10 +473,11 @@
     if (lt) {
       if (dd && c._ex && !c._memv) { c._memv = 1; try { c._mem = root.OVALector.memoria(c, lt); } catch (e) { } }
       var tod = dec.querySelector('[data-lt-todo]'), lg = dec.querySelector('.ovaLiga'), rs = dec.querySelector('[data-pv-resto]'), abt = [].map.call(dec.querySelectorAll('[data-pv-caja][aria-expanded="true"]'), function (x) { return x.getAttribute('data-pv-caja'); })[0], gu = dec.querySelector('.pvBtn[disabled]');
-      var fi = dd && lt.jg && lt.jg.ova && root.OVALector.filtros ? root.OVALector.filtros(dd, c._ag, c._aq) : null; lt.fi = fi;
+      var fi = dd && lt.jg && lt.jg.ova && root.OVALector.filtros ? root.OVALector.filtros(dd, c._ag, c._aq) : null; lt.fi = fi; var rz = lt.rz = razonDe(c, dd, lt), fiH = fi ? filtrosHtml(c, dd, lt, fi, !!(dec.querySelector('[data-lt-fi]') || {}).open) : '';
       dec.querySelector('[data-pv-jug]').innerHTML = lecturaHtml(c, dd, lt);
-      dec.querySelector('[data-pv-op]').innerHTML = dd ? '<section class="pvSec">' + jugadaLt(c, dd, lt) + '</section>' + (fi ? filtrosHtml(c, dd, lt, fi, !!(dec.querySelector('[data-lt-fi]') || {}).open) : razonesLt(lt, c._av && lt.jg && lt.jg.ova && X_turno(c))) + tresHtml(c, dd) : '<section class="pvSec">' + jugadaHtml(c, d) + '</section>';
-      lt._g = dd && dd.g || null; rs.innerHTML = completaLt(c, lt, !!(tod && tod.open), !!(dec.querySelector('[data-lt-prop]') || {}).open) + '<div data-pv-liga></div>' + (dd ? barraHtml(c, dd, lt.jg) : '');
+      dec.querySelector('[data-pv-op]').innerHTML = dd ? '<section class="pvSec">' + jugadaLt(c, rz && AV_HORA.test(dd.aviso || '') ? Object.assign({}, dd, { aviso: '' }) : dd, lt) + '</section>' + (rz ? razonHtml(c, dd, lt, rz) : (fi ? fiH : razonesLt(lt, c._av && lt.jg && lt.jg.ova && X_turno(c))) + tresHtml(c, dd)) : '<section class="pvSec">' + jugadaHtml(c, d) + '</section>';
+      lt._g = dd && dd.g || null; var todo = completaLt(c, lt, !!(tod && tod.open), !!(dec.querySelector('[data-lt-prop]') || {}).open), LG = '<div data-pv-liga></div>';
+      rs.innerHTML = (rz ? todo.replace(/<\/details>$/, function () { return '<div class="rzM">' + fiH + tresHtml(c, dd) + LG + '</div></details>'; }) : todo + LG) + (dd ? barraHtml(c, dd, lt.jg) : '');
       if (lg) rs.querySelector('[data-pv-liga]').appendChild(lg); if (abt) { var bx = dec.querySelector('[data-pv-caja="' + abt + '"]'), ms = dec.querySelector('[data-pv-mas="' + abt + '"]'); if (bx && ms) { bx.setAttribute('aria-expanded', 'true'); ms.hidden = false; } }
       if (gu) { var bg = dec.querySelector('.pvBtn[data-pv-guardar="' + gu.getAttribute('data-pv-guardar') + '"]'); if (bg) { bg.disabled = true; bg.textContent = '✓ Guardado'; } }
       pane._pvD = dd; pane._pvListo = true; return;
@@ -542,6 +553,7 @@
     /* LA CONCLUSIÓN PRIMERO (26-dic-2026, pedida por Osvaldo: «tantas cosas que dicen»): qué hacer, con qué se compra y hasta cuánto; después el porqué */
     var cn = d ? conclusion(c, d, lt) : null; lt._cn = cn; if (cn) { if (/casi lo mismo/.test(m)) m = '';
       var Fv = lt.x && lt.x[lt.T.fav], Ot = lt.x && lt.x[lt.T.fav === 'l' ? 'v' : 'l']; if (Fv && Ot && c.f && c.mod && cn.p !== lt.T.t) m = m.replace(/^Tu modelo le da (\d+)% y el precio (\d+)%\./, 'Que gane ' + Fv.c + ': tu modelo $1%, el precio $2%.').replace(/^Tu modelo ve distinto: le da más al otro\./, 'Para ganar, tu modelo le da más a ' + Ot.c + '.');   /* la jugada no es de quién gana: que quede claro de qué habla */
+      if (lt.rz) { var hz = cuandoRz(c, d); return '<p class="ltV1">' + cn.v + '</p><p class="ltV2">' + cn.j.replace(/, si se confirma lo que falta\.$/, '.') + '</p><p class="ltV3">' + esc(lt.rz.cambia + (hz ? ' ' + hz : '')) + '</p>' + (cb ? '<p class="ltCb">' + esc(cb) + '</p>' : ''); }
       return '<p class="ltE ' + e[0] + '"><i></i>' + lt.T.nivel + '. ' + e[1] + '</p><p class="ltV1">' + cn.v + '</p>' + (cn.j ? '<p class="ltV2">' + cn.j + '</p>' : '') + (cn.p ? '<p class="ltV3">' + esc(cn.p) + '</p>' : '') + (emp || m ? '<p class="ltS">' + esc(emp + m) + '</p>' : '') + (cb ? '<p class="ltCb">' + esc(cb) + '</p>' : ''); }
     return '<p class="ltE ' + e[0] + '"><i></i>' + lt.T.nivel + '. ' + e[1] + '</p><p class="ltL">' + esc(lt.T.t) + '</p>' + (emp || m ? '<p class="ltS">' + esc(emp + m) + '</p>' : '') + (cb ? '<p class="ltCb">' + esc(cb) + '</p>' : '');
   }

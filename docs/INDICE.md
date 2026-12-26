@@ -97,3 +97,4 @@ Auditorías, mediciones y rondas de diseño de OVA, por tema.
 - [MEDICION-FALLADAS-2026-12.md](MEDICION-FALLADAS-2026-12.md): las 38 ★ falladas de 106: nada en común que pase; en vigilancia, las de «tiene que ganar» (23 de 42, esperaba 27).
 
 - `VOZ-LECTURAS-2026-12.md`: por qué «Escucharla» toca un mp3 grabado por un robot y no la voz del iPhone.
+- El razonamiento de Decidir (26-dic-2026: la duda, lo que más pesa, por qué no me confío y qué me haría cambiar) lo escribe el agente 2: `AGENTE-ATACA.md`, campo `r`.
