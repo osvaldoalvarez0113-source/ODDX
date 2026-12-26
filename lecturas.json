@@ -667,11 +667,11 @@
    }
   },
   "401878732": {
-   "t": 1798281645679,
+   "t": 1798313953109,
    "n1": 1798281645679,
    "l": [
-    "El City va a querer la pelota y buscar a Haaland, que marca casi cada vez que juega. Maresca dijo que tiene que darle descanso en estas fechas, pero no dijo cuándo; las previas lo esperan de titular. Kovacic es la única baja clara.",
-    "Newcastle viene fuerte: ganó cuatro de sus últimos cinco de liga, el último 4-1 en Brentford. Lo raro es que en su casa ha sacado pocos puntos. Le falta Wissa por sanción y Livramento por lesión, y Dan Burn se prueba a última hora por el tobillo. Con Botman las fuentes no dicen lo mismo: una lo da listo y otra habla de una molestia en la espalda.",
+    "Ya salieron las alineaciones y Haaland es titular: no le tocó descanso. El City va a querer la pelota, con Semenyo y Doku por fuera, y deja en la banca a Cherki y Foden. Kovacic sigue siendo la baja clara.",
+    "Newcastle viene fuerte: ganó cuatro de sus últimos cinco de liga, el último 4-1 en Brentford. Lo raro es que en su casa ha sacado pocos puntos. Dan Burn se recuperó del tobillo y juega; Botman y Dedic quedan en la banca. Sin Wissa, sancionado, arriba arranca Fernández-Pardo, y Miley aparece en la defensa, donde falta Livramento.",
     "Lo que no cuadra es ver al City como favorito claro: no pierde en liga hace seis partidos, pero lleva cuatro salidas sin ganar y fuera de casa crea bastante menos. Me imagino un partido abierto, con gol de los dos y sin dueño claro."
    ],
    "f": {
@@ -682,7 +682,7 @@
      ],
      [
       "Tino Livramento",
-      "fuera, muslo"
+      "fuera, lesión"
      ],
      [
       "Ewen Jaouen",
@@ -690,15 +690,15 @@
      ],
      [
       "Dan Burn",
-      "en duda, tobillo"
+      "disponible, es titular"
      ],
      [
       "Amar Dedic",
-      "en duda, muslo"
+      "disponible, en la banca"
      ],
      [
       "Sven Botman",
-      "en duda; una fuente ya lo da listo"
+      "disponible, en la banca"
      ]
     ],
     "v": [
@@ -710,14 +710,14 @@
    },
    "n": [
     {
-     "t": "Maresca confirmó que Kovacic se pierde los partidos de estas fiestas.",
-     "f": "Manchester City",
-     "u": "https://www.mancity.com/news/mens/newcastle-united-v-manchester-city-enzo-maresca-injury-update-and-team-news-63933620"
+     "t": "Haaland y Dan Burn son titulares; Botman, Cherki y Foden empiezan en la banca.",
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/newcastle-vs-man-city-confirmed-lineups-26-december.html"
     },
     {
-     "t": "Maresca quiere darle descanso a Haaland, pero no dijo en qué partido.",
-     "f": "Manchester City",
-     "u": "https://www.mancity.com/news/mens/newcastle-v-man-city-enzo-maresca-on-erling-haaland-and-elliot-anderson-63933622"
+     "t": "Wissa se pierde el partido por acumular amarillas y Livramento por lesión.",
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/soccer/newcastle-vs-manchester-city-lineups-confirmed-team-news"
     },
     {
      "t": "El City lleva cuatro salidas de liga sin ganar, pero ha marcado en sus últimos 35 partidos de liga contra Newcastle.",
@@ -728,8 +728,8 @@
    "p": {
     "id": "bt",
     "l": null,
-    "t": "El City casi siempre le marca a Newcastle, y Newcastle llega con gol frente a un City que fuera de casa no está cerrando los partidos.",
-    "p": 0.641,
+    "t": "Con Haaland de titular el City casi siempre le marca a Newcastle, y Newcastle llega con gol frente a un City que fuera de casa no está cerrando los partidos.",
+    "p": 0.607,
     "c": 65,
     "n": "Ambos anotan"
    }
@@ -2345,12 +2345,12 @@
    }
   },
   "401910188": {
-   "t": 1798281645679,
+   "t": 1798313953109,
    "n1": 1798281645679,
    "l": [
     "Atlanta quiere mandar en su casa, pero juega sin Jalen Johnson ni CJ McCollum, y tampoco está Aaron Wiggins. La carga cae en Nickeil Alexander-Walker, que ha subido mucho sus puntos sin Johnson. En los cinco juegos sin Johnson ganaron tres y perdieron dos: compiten, pero no arrollan.",
-    "Charlotte llega mejor de lo que dice su récord: ganó cuatro de los últimos cinco y defiende bien. El problema es que también viene corto, sin Kon Knueppel, Coby White ni Moussa Diabate, y con Grayson Allen en duda. Fuera de casa le ha ido mal. Va a depender de Brandon Miller y Naz Reid, y puede hacer daño en los rebotes.",
-    "Atlanta ya le ganó las dos veces esta temporada y la veo un poco arriba por jugar en casa. Pero con tantas bajas de los dos lados me imagino un juego trabado, de pocos puntos y decidido tarde."
+    "Charlotte ganó cuatro de los últimos cinco y defiende bien, pero a última hora perdió también a Grayson Allen, por la rodilla derecha. Ya no tenía a Kon Knueppel, Coby White ni Moussa Diabate, así que le faltan varios de los que meten puntos. Fuera de casa le ha ido mal. Va a depender de Brandon Miller y Naz Reid.",
+    "Atlanta ya le ganó las dos veces esta temporada y la veo un poco arriba por jugar en casa. Con tantas bajas de los dos lados, y ahora sin Allen, me imagino un juego trabado, con Charlotte batallando para anotar."
    ],
    "f": {
     "l": [
@@ -2394,11 +2394,16 @@
      ],
      [
       "Grayson Allen",
-      "en duda, rodilla derecha"
+      "fuera, rodilla derecha"
      ]
     ]
    },
    "n": [
+    {
+     "t": "Grayson Allen pasó de duda a baja para este juego, por la rodilla derecha.",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-26/grayson-allen-knee-downgraded-to-out-vs-hawks"
+    },
     {
      "t": "El reporte oficial deja fuera a Johnson y McCollum en Atlanta, y a Knueppel, White y Diabate en Charlotte.",
      "f": "NBA",
@@ -2408,20 +2413,15 @@
      "t": "Atlanta va 3-2 en los cinco juegos que se ha perdido Jalen Johnson.",
      "f": "At The Hive",
      "u": "https://atthehive.com/charlotte-hornets-vs-atlanta-hawks-game-30-preview-and-discussion/"
-    },
-    {
-     "t": "Atlanta gana 2-0 la serie de esta temporada contra Charlotte.",
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/atlanta-hawks/charlotte-hornets-vs-atlanta-hawks-injury-report-december-26-2026"
     }
    ],
    "p": {
-    "id": "PV",
-    "l": 12.5,
-    "t": "Sin Johnson ni McCollum a Atlanta le cuesta despegarse, y Charlotte llega en buena racha y defendiendo bien como para no dejarse arrollar.",
-    "p": 0.709,
-    "c": 73,
-    "n": "Hornets +12.5"
+    "id": "UV",
+    "l": 110.5,
+    "t": "Charlotte ya anotaba poco y ahora juega sin Allen, Knueppel ni White, así que le veo difícil una tarde de muchos puntos.",
+    "p": 0.749,
+    "c": 75,
+    "n": "Hornets menos de 110.5 puntos"
    }
   },
   "401910189": {
@@ -2853,5 +2853,5 @@
    }
   }
  },
- "hecho": 1798306726877
+ "hecho": 1798313953109
 }
