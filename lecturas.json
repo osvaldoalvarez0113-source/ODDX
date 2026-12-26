@@ -735,12 +735,12 @@
    }
   },
   "401878733": {
-   "t": 1798256343476,
+   "t": 1798303504071,
    "n1": 1798256343476,
    "l": [
-    "Liverpool va a querer la pelota y atacar por las bandas, que es justo donde Hull llega más corto. Su técnico, Sergej Jakirovic, casi no tiene laterales: Targett está lesionado, Coyle quedó fuera por un golpe en la cabeza y Giles es duda. Puede acabar usando centrales o un extremo en ese puesto.",
-    "Lo que lo complica es que Hull no ha perdido en su casa y ahí sí crea ocasiones. No tendrá a McBurnie, su goleador, y eso pesa. Pero Liverpool también llega remendado atrás: Araujo está suspendido y Van Dijk es duda por la rodilla. Aquí las fuentes no coinciden: Sports Illustrated lo pone de titular, y el club contó que todavía no entrenaba con el grupo.",
-    "Me lo imagino con Liverpool mandando y Hull esperando para salir rápido. Liverpool crea más de lo que mete, y a Hull le crean bastante más de lo que le meten, así que el visitante debería tener las suyas. Aun así, con esa defensa a medias, veo a Hull haciendo daño al menos una vez y el partido apretado hasta el final."
+    "Ya salió la alineación de Liverpool y trae sorpresas. Van Dijk no está ni en la banca, tampoco Gravenberch, y se cayeron de la lista Barcola y Gakpo. Atrás salen Gómez, Jacquet y Kerkez, con Muñoz y Frimpong también de titulares; Wirtz espera en la banca e Isak es el hombre de área.",
+    "Hull tampoco llega entero: no tiene a McBurnie, su goleador, y anda corto de laterales por las bajas de Targett y Coyle. No pude confirmar su once oficial. A su favor, no ha perdido en su casa y ahí sí crea ocasiones, y ahora enfrente tiene una defensa sin Van Dijk ni Araujo.",
+    "Me imagino a Liverpool con la pelota y a Hull esperando para salir rápido. A Hull le crean bastante más de lo que le meten, así que Liverpool debería tener las suyas, pero con menos gente de ataque que de costumbre. Veo a Hull haciendo daño al menos una vez y un partido apretado."
    ],
    "f": {
     "l": [
@@ -779,6 +779,22 @@
     ],
     "v": [
      [
+      "Virgil van Dijk",
+      "fuera de la convocatoria; venía con la rodilla lastimada"
+     ],
+     [
+      "Ryan Gravenberch",
+      "fuera de la convocatoria; venía con el talón lastimado"
+     ],
+     [
+      "Bradley Barcola",
+      "fuera de la convocatoria"
+     ],
+     [
+      "Cody Gakpo",
+      "fuera de la convocatoria"
+     ],
+     [
       "Ronald Araujo",
       "suspendido"
      ],
@@ -795,42 +811,34 @@
       "pantorrilla"
      ],
      [
-      "Virgil van Dijk",
-      "en duda, rodilla"
-     ],
-     [
-      "Ryan Gravenberch",
-      "en duda, talón; su técnico no cree que llegue"
-     ],
-     [
       "Giovanni Leoni",
-      "en duda, vuelve de una lesión larga"
+      "disponible, en la banca"
      ]
     ]
    },
    "n": [
     {
+     "t": "Liverpool confirmó su once: Isak y Szoboszlai de titulares, Wirtz en la banca; Barcola y Gakpo no están en la lista.",
+     "f": "Liverpool FC",
+     "u": "https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-hull-city"
+    },
+    {
+     "t": "Araujo cumple un partido de suspensión y Leoni vuelve a la banca tras una lesión larga.",
+     "f": "Liverpool FC",
+     "u": "https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-hull-city"
+    },
+    {
      "t": "A McBurnie le faltan al menos tres semanas y Coyle no juega por conmoción, según el técnico de Hull.",
      "f": "Liverpool FC",
      "u": "https://www.liverpoolfc.com/news/hull-city-v-liverpool-team-news-boxing-day"
-    },
-    {
-     "t": "Van Dijk se perdió los últimos cuatro partidos; Sports Illustrated espera que vuelva de titular.",
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/soccer/hull-vs-liverpool-predicted-lineups-premier-league-12-26-26"
-    },
-    {
-     "t": "Sports Mole mantiene en duda a Van Dijk, Gravenberch y Leoni, y en Hull a Giles.",
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/hull-city/injury-news/team-news/hull-vs-liverpool-injury-suspension-lists-predicted-xis_611774.html"
     }
    ],
    "p": {
     "id": "Lg1",
     "l": null,
-    "t": "Hull crea bien en su casa y Liverpool llega sin Araujo y con Van Dijk en duda, así que lo veo metiendo uno aunque falte McBurnie.",
-    "p": 0.655,
-    "c": 66,
+    "t": "Hull crea bien en su casa y Liverpool sale sin Van Dijk ni Araujo, así que lo veo metiendo uno aunque falte McBurnie.",
+    "p": 0.674,
+    "c": 68,
     "n": "Hull mete gol"
    }
   },
@@ -1688,6 +1696,214 @@
     "p": 0.718,
     "c": 73,
     "n": "Wild más de 2.5 goles"
+   }
+  },
+  "401893002": {
+   "t": 1798303504071,
+   "n1": 1798303504071,
+   "l": [
+    "Calgary llega con cinco derrotas seguidas, pero le toca el rival con peor récord posible para levantarse. Lo suyo es tirar bastante más que Vancouver y crear más de lo que mete: sus tiros valían más goles de los que tiene. Enfrente están los Canucks, a los que les anotan más de cuatro por juego.",
+    "Vancouver viene remendado. Elias Pettersson, el centro, está fuera, y tampoco están DeBrusk, Buium ni Chytil. Del portero Demko se esperaba que pudiera volver por estas fechas, pero sigue en la lista de lesionados y no encontré que haya regresado. Merilainen tapó los últimos tres juegos. Eso sí, antes de la pausa le ganaron 5-1 a Utah, así que no llegan muertos.",
+    "Lo que no cuadra es confiar mucho en Calgary: también recibe muchos goles, y el portero de hoy no está anunciado en ninguno de los dos lados. Me lo imagino abierto y con errores, con los Flames llegando más. Les veo goles antes que un triunfo tranquilo."
+   ],
+   "f": {
+    "l": [
+     [
+      "Zayne Parekh",
+      "en duda, parte alta del cuerpo"
+     ],
+     [
+      "Brennan Othmann",
+      "parte alta del cuerpo"
+     ],
+     [
+      "Kevin Bahl",
+      "tendón de Aquiles, fuera toda la temporada"
+     ]
+    ],
+    "v": [
+     [
+      "Elias Pettersson",
+      "parte alta del cuerpo"
+     ],
+     [
+      "Jake DeBrusk",
+      "parte alta del cuerpo"
+     ],
+     [
+      "Zeev Buium",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Filip Chytil",
+      "parte alta del cuerpo"
+     ],
+     [
+      "Thatcher Demko",
+      "cadera"
+     ],
+     [
+      "Guillaume Brisebois",
+      "lesión sin detallar"
+     ],
+     [
+      "Mackenzie MacEachern",
+      "lesión sin detallar"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Parekh aparece en duda para hoy; no jugó el martes en Dallas.",
+     "f": "Ship It Nation",
+     "u": "https://shipitnation.com/nhl-line-combos/calgary-flames/"
+    },
+    {
+     "t": "Bahl se operará del tendón de Aquiles y no vuelve esta temporada.",
+     "f": "ESPN",
+     "u": "https://www.espn.com/nhl/injuries"
+    },
+    {
+     "t": "Merilainen fue el portero titular de Vancouver en los últimos tres juegos; Demko sigue en la lista de lesionados.",
+     "f": "Covers",
+     "u": "https://www.covers.com/sport/hockey/nhl/matchup/382885"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 2.5,
+    "t": "Calgary crea más de lo que mete y enfrente tiene a un equipo que recibe más de cuatro por juego y sigue sin Demko.",
+    "p": 0.712,
+    "c": 72,
+    "n": "Flames más de 2.5 goles"
+   }
+  },
+  "401893003": {
+   "t": 1798303504071,
+   "n1": 1798303504071,
+   "l": [
+    "Los Kings vienen de meterle nueve a Minnesota, con tres goles y dos pases de Kempe, y con Panarin y Laferriere también encendidos. Pero un juego así engaña: en su casa han perdido más de lo que ganan, y antes de ese juego llevaban un rato sin regularidad.",
+    "Su problema está en la portería. Kuemper sigue en la lista de lesionados, así que quedan Forsberg y el joven Carter George, y ninguna fuente dice quién sale. Fiala es duda por un asunto personal. Utah tampoco anunció portero: a Vejmelka lo sacaron temprano en la derrota 5-1 en Vancouver y entró Cossa.",
+    "Utah es más ordenado: permite pocos tiros y crea un poco más de lo que mete, con Cooley como su goleador. No cuadra que con tan pocos tiros en contra reciba tanto, y eso habla de sus porteros. Me imagino a Utah llevando el ritmo y a los Kings contestando con su primera línea. Los Kings ya le ganaron 4-1 esta temporada, así que no lo veo fácil para nadie."
+   ],
+   "f": {
+    "l": [
+     [
+      "Kevin Fiala",
+      "en duda, asunto personal"
+     ],
+     [
+      "Darcy Kuemper",
+      "lesión sin detallar"
+     ]
+    ],
+    "v": [
+     [
+      "Michael Carcone",
+      "parte alta del cuerpo"
+     ],
+     [
+      "Maveric Lamoureux",
+      "hombro"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Kempe hizo tres goles y dos pases en el 9-3 sobre Minnesota.",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-utah-mammoth-at-los-angeles-kings-with-line-combinations-12-26-2026/"
+    },
+    {
+     "t": "Los Kings ganaron 4-1 el otro juego entre ellos esta temporada; Fiala está en duda por un asunto personal.",
+     "f": "AP en Yahoo Sports",
+     "u": "https://sports.yahoo.com/nhl/articles/kings-host-mammoth-kempes-hat-091059134.html"
+    },
+    {
+     "t": "Kuemper entró a la lista de lesionados el 18 de diciembre. ESPN no detalla la lesión; Inside The Rink dice que es de la parte baja del cuerpo.",
+     "f": "ESPN",
+     "u": "https://www.espn.com/nhl/injuries"
+    }
+   ],
+   "p": {
+    "id": "GV",
+    "l": 2.5,
+    "t": "Utah crea lo suficiente para tres y los Kings siguen sin Kuemper en la portería.",
+    "p": 0.644,
+    "c": 64,
+    "n": "Mammoth más de 2.5 goles"
+   }
+  },
+  "401893004": {
+   "t": 1798303504071,
+   "n1": 1798303504071,
+   "l": [
+    "San José está en su mejor momento: cinco triunfos seguidos, y ya le ganó a Vegas las dos veces que se vieron esta temporada, la última en penales el 16 de diciembre. Todo pasa por Celebrini. Vegas, en cambio, perdió cuatro de sus últimos cinco, casi todos por un gol.",
+    "Aun así, los números de fondo favorecen a Vegas: tira más, permite menos y no depende de la suerte. San José recibe muchos tiros y es de los peores de la liga cuando juega con uno menos, justo contra uno de los mejores ataques con uno más. Con Eichel y Marner, cada castigo le puede costar caro.",
+    "En las bajas, San José no tiene a su portero Askarov, así que se espera a Nedeljkovic, y Stenberg y Misa son duda. Chernyshov podría volver, pero no lo pude confirmar. Por Vegas se espera a Adin Hill, sin anuncio oficial, y Andersson y Olofsson están en duda. Me imagino a Vegas empujando y anotando, y a San José vivo hasta el final. Por eso confío más en los goles de Vegas que en que gane."
+   ],
+   "f": {
+    "l": [
+     [
+      "Yaroslav Askarov",
+      "mano"
+     ],
+     [
+      "Quentin Musty",
+      "parte alta del cuerpo"
+     ],
+     [
+      "Igor Chernyshov",
+      "en duda, parte alta del cuerpo; sin confirmar que vuelva"
+     ],
+     [
+      "Ivar Stenberg",
+      "en duda, parte baja del cuerpo"
+     ],
+     [
+      "Michael Misa",
+      "en duda"
+     ]
+    ],
+    "v": [
+     [
+      "Brett Howden",
+      "brazo"
+     ],
+     [
+      "Rasmus Andersson",
+      "en duda"
+     ],
+     [
+      "Victor Olofsson",
+      "en duda, lesión sin detallar"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "San José ganó los dos juegos contra Vegas esta temporada, 4-1 y 4-3 en penales.",
+     "f": "Squawka",
+     "u": "https://www.squawka.com/ca/news/nhl/sharks-vs-golden-knights-prediction-team-news-26-december/"
+    },
+    {
+     "t": "Se espera a Nedeljkovic contra Hill en las porterías, pero ninguno está confirmado.",
+     "f": "Squawka",
+     "u": "https://www.squawka.com/ca/news/nhl/sharks-vs-golden-knights-prediction-team-news-26-december/"
+    },
+    {
+     "t": "El 23 de diciembre se dijo que a Stenberg no le falta mucho para volver.",
+     "f": "ESPN",
+     "u": "https://www.espn.com/nhl/injuries"
+    }
+   ],
+   "p": {
+    "id": "GV",
+    "l": 2.5,
+    "t": "Vegas ataca muy bien con uno más y San José defiende muy mal con uno menos, además de no tener a Askarov.",
+    "p": 0.703,
+    "c": 71,
+    "n": "Golden Knights más de 2.5 goles"
    }
   },
   "401909097": {
@@ -2633,5 +2849,5 @@
    }
   }
  },
- "hecho": 1798299633390
+ "hecho": 1798303504071
 }
