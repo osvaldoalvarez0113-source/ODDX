@@ -605,20 +605,20 @@
     if (ag && (ag.l || []).length) h = '<div class="ltT ltAg">' + P(ag.l) + '<p class="m">La escribió el agente ' + hace(ag.t) + (lt.x.once ? ', antes de la alineación' : '') + '.</p></div>' + pickAg(c, lt) + nt + '<details class="ltQ ltN2"' + (prop ? ' open' : '') + ' data-lt-prop><summary>Cómo lo lee OVA con sus números</summary>' + ova + '</details>';
     else h = ova + nt;
     var q = lt.pq.map(function (z) { return '<details class="ltQ"><summary>' + esc(z.q) + '</summary><p>' + esc(z.r) + '</p></details>'; }).join(''), voz = !!(root.speechSynthesis && root.SpeechSynthesisUtterance);
-    return '<details class="pvSec ltC"' + (abierta ? ' open' : '') + ' data-lt-todo><summary><span>Leer el partido completo</span></summary>' + (voz ? '<button type="button" class="ltV" data-lt-voz>' + VOZ[hablando(c) ? 1 : 0] + '</button>' : '') + h + (q ? '<div class="ltT"><h4>Pregúntale al partido</h4>' + q + '</div>' : '') + '<p class="pvNota">Esto explica el partido. El % sale del precio y no cambia con lo que dice aquí.</p></details>';
+    return '<details class="pvSec ltC"' + (abierta ? ' open' : '') + ' data-lt-todo><summary><span>Leer el partido completo</span></summary>' + (voz ? '<button type="button" class="ltV" data-lt-voz>' + VOZ[hablando(c) ? 1 : 0] + '</button><p class="pvNota" data-lt-vozn' + (hablando(c) ? '>' + VOZN : ' hidden>') + '</p>' : '') + h + (q ? '<div class="ltT"><h4>Pregúntale al partido</h4>' + q + '</div>' : '') + '<p class="pvNota">Esto explica el partido. El % sale del precio y no cambia con lo que dice aquí.</p></details>';
   }
   /* NBA, NHL y NFL cuando no hay juegos suficientes para el lector (principio de temporada): solo lo que escribió el agente */
   function agenteUS(c, abierta) {
     var a = c._ag, X = root.OVALector; if (!a || c.empate || c.fin || !(a.l || []).length) return ''; var F = a.f || {}, voz = !!(root.speechSynthesis && root.SpeechSynthesisUtterance);
     var li = function (n, l) { return l && l.length ? '<p class="n"><b>' + esc(n) + ':</b> ' + l.filter(function (p) { return !/^disponible/i.test(p[1]); }).map(function (p) { return esc(p[0]) + ' (' + esc(p[1]) + ')'; }).join(', ') + '</p>' : ''; }, fal = li(c.visita, F.v) + li(c.local, F.l);
-    return '<details class="pvSec ltC"' + (abierta ? ' open' : '') + ' data-lt-todo><summary><span>Leer el partido completo</span></summary>' + (voz ? '<button type="button" class="ltV" data-lt-voz>' + VOZ[hablando(c) ? 1 : 0] + '</button>' : '') + '<div class="ltT ltAg">' + a.l.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '<p class="m">La escribió el agente ' + hace(a.t) + '.</p></div>' +
+    return '<details class="pvSec ltC"' + (abierta ? ' open' : '') + ' data-lt-todo><summary><span>Leer el partido completo</span></summary>' + (voz ? '<button type="button" class="ltV" data-lt-voz>' + VOZ[hablando(c) ? 1 : 0] + '</button><p class="pvNota" data-lt-vozn' + (hablando(c) ? '>' + VOZN : ' hidden>') + '</p>' : '') + '<div class="ltT ltAg">' + a.l.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '<p class="m">La escribió el agente ' + hace(a.t) + '.</p></div>' +
       (fal ? '<div class="ltT"><h4>Quién falta</h4>' + fal + '</div>' : '') + ((a.n || []).length ? '<div class="ltT"><h4>Lo que dicen las noticias</h4>' + a.n.map(function (n) { return '<p class="n">' + esc(n.t) + (/^https:\/\//.test(n.u || '') ? ' <a href="' + esc(n.u) + '" target="_blank" rel="noopener">' + esc(n.f || 'Ver') + '</a>' : '') + '</p>'; }).join('') + '</div>' : '') + '<p class="pvNota">Esto explica el partido. El % sale del precio y no cambia con lo que dice aquí.</p></details>';
   }
   /* escucharla: la voz del teléfono, sin internet ni costo */
   var VOZ = ['<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 010 6M18 6.5a8 8 0 010 11"/></svg>Escucharla', '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Parar'], HABLA = null;
   function hablando(c) { return !!(HABLA && HABLA.k === c._id); }
   function hablar(btn, c, lt) {
-    var V = root.speechSynthesis; if (!V || (!lt && !(c._ag && c._ag.l))) return; var era = !!(HABLA && HABLA.k === c._id); if (HABLA) root.clearTimeout(HABLA.t); HABLA = null; try { if (V.speaking || V.pending) V.cancel(); } catch (e) { } if (era) { try { if (root.navigator.audioSession) root.navigator.audioSession.type = 'auto'; } catch (e) { } btn.innerHTML = VOZ[0]; return; }
+    var V = root.speechSynthesis; if (!V || (!lt && !(c._ag && c._ag.l))) return; var era = !!(HABLA && HABLA.k === c._id); if (HABLA) root.clearTimeout(HABLA.t); HABLA = null; try { if (V.speaking || V.pending) V.cancel(); } catch (e) { } if (era) { try { if (root.navigator.audioSession) root.navigator.audioSession.type = 'auto'; } catch (e) { } btn.innerHTML = VOZ[0]; var q0 = btn.nextElementSibling; if (q0 && q0.hasAttribute('data-lt-vozn')) q0.hidden = true; return; }
     var cz = lt && lt._cn, fz = cz ? 'Conclusión: ' + cz.v + '. ' + (cz.j || '').replace(/<[^>]*>/g, '').replace(/¢/g, ' centavos') : '';   /* la voz termina con lo mismo que dice arriba */
     var ag = c._ag, t = [lt ? lt.x.l.c + ' contra ' + lt.x.v.c + '. ' + lt.T.t : c.visita + ' en casa de ' + c.local + '.'].concat(ag && ag.l ? ag.l : lt.tx.filter(function (z) { return !fz || z.t !== 'Con qué me quedo'; }).map(function (z) { return z.p; }));
     if (fz) t.push(fz); else if (lt && ag && ag.l) { var q = lt.tx.filter(function (z) { return z.t === 'Con qué me quedo'; })[0]; if (q) t.push(q.p); }
@@ -626,13 +626,23 @@
   }
   /* Una frase detrás de otra, sin llenar la cola: en el iPhone, cancel() seguido de speak() puede tragarse lo que viene, y la cola se traba (24-dic-2026: a Osvaldo no se le oía).
      audioSession «playback» = suena aunque el teléfono esté en silencio, como un video. Si en 3 segundos no arranca, prueba una vez más y si no, lo dice en el botón. */
+  /* El iPhone pone la voz en el canal que apaga el modo silencio. Con audioSession solo no bastó (25-dic-2026: Osvaldo seguía sin oírla): hay que tocar también un sonido vacío, nuevo cada vez y dentro del toque. */
+  function abreSonido() {
+    try {
+      var N = 2000, b = 'RIFF', u = function (x, n) { var o = ''; while (n--) { o += String.fromCharCode(x & 255); x >>= 8; } return o; };
+      b += u(36 + N, 4) + 'WAVEfmt ' + u(16, 4) + u(1, 2) + u(1, 2) + u(8000, 4) + u(8000, 4) + u(1, 2) + u(8, 2) + 'data' + u(N, 4) + new Array(N + 1).join(String.fromCharCode(128));
+      var a = new root.Audio('data:audio/wav;base64,' + root.btoa(b)), p = a.play(); if (p && p.catch) p.catch(function () { }); return a;
+    } catch (e) { return null; }
+  }
+  var VOZN = '¿No la oyes? Súbele al volumen mientras habla y mira si el sonido se va a un Bluetooth.', VOZX = 'Tu iPhone no la dejó sonar. Cierra OVA del todo, ábrela y toca otra vez.';
   function decir(btn, c, V, l) {
-    var k = HABLA = { k: c._id, u: [] }, S = root.navigator && root.navigator.audioSession, n = 0, voz = null, B = function () { return root.document.contains(btn) ? btn : c._body && c._body.querySelector('[data-lt-voz]'); }, pon = function (h) { var b = B(); if (b) b.innerHTML = h; };
+    var k = HABLA = { k: c._id, u: [] }, S = root.navigator && root.navigator.audioSession, n = 0, voz = null, B = function () { return root.document.contains(btn) ? btn : c._body && c._body.querySelector('[data-lt-voz]'); }, pon = function (h) { var b = B(), q = b && b.nextElementSibling; if (!b) return; b.innerHTML = h; if (q && q.hasAttribute('data-lt-vozn')) { q.textContent = h === VOZ[1] ? VOZN : h === VOZ[0] ? '' : VOZX; q.hidden = h === VOZ[0]; } };
     try { voz = (V.getVoices() || []).filter(function (v) { return /^es([-_](US|MX|419))/i.test(v.lang); })[0] || (V.getVoices() || []).filter(function (v) { return /^es/i.test(v.lang); })[0] || null; } catch (e) { }
-    try { if (S) S.type = 'playback'; } catch (e) { }
+    try { var buena = (V.getVoices() || []).filter(function (v) { return /^es/i.test(v.lang) && /paulina|m[oó]nica/i.test(v.name); })[0]; if (buena) voz = buena; } catch (e) { }
+    try { if (S) S.type = 'playback'; } catch (e) { } k.a = abreSonido();
     var fin = function (h) { if (HABLA !== k) return; HABLA = null; root.clearTimeout(k.t); try { if (S) S.type = 'auto'; } catch (e) { } pon(h || VOZ[0]); };
     var habla = function (otra) {
-      if (HABLA !== k) return; if (n >= l.length) { fin(); return; } var s = new root.SpeechSynthesisUtterance(l[n]), ya = false; k.u = [s]; s.lang = voz ? voz.lang : 'es-US'; if (voz) s.voice = voz;
+      if (HABLA !== k) return; if (n >= l.length) { fin(); return; } var s = new root.SpeechSynthesisUtterance(l[n]), ya = false; k.u = [s]; if (otra) voz = null; s.lang = voz ? voz.lang : 'es-US'; if (voz) s.voice = voz;
       s.onstart = function () { ya = true; k.oido = true; root.clearTimeout(k.t); }; s.onend = function () { if (k.u[0] !== s) return; if (!ya && !k.oido) return; n++; habla(); };
       s.onerror = function (e) { if (HABLA === k && k.u[0] === s && !/interrupted|cancell?ed/.test((e && e.error) || '')) falla(otra); };
       root.clearTimeout(k.t); k.t = root.setTimeout(function () { if (!ya && k.u[0] === s) falla(otra); }, 3000); try { V.resume(); V.speak(s); } catch (e) { falla(otra); }

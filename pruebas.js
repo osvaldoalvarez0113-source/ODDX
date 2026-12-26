@@ -1572,7 +1572,8 @@ sec('Auditoría 3: pestaña Salud, cancha de cada deporte, íconos y repartició
 sec('La voz de la lectura (partido.js)');
 { const t=rd('partido.js'), h=t.slice(t.indexOf('function hablar('),t.indexOf('/* Números: el guion (reloj.js)'));
  ok('voz: no calla antes de hablar si no hay nada sonando, va frase por frase y suena con el teléfono en silencio',/if \(V\.speaking \|\| V\.pending\) V\.cancel\(\)/.test(h)&&/S\.type = 'playback'/.test(h)&&!/forEach\(function \(s\) \{ V\.speak/.test(h));
- ok('voz: si no arranca prueba otra vez y si no, lo dice',/falla\(otra\); \}, 3000\)/.test(h)&&/No arrancó la voz/.test(h)); }
+ ok('voz: si no arranca prueba otra vez y si no, lo dice',/falla\(otra\); \}, 3000\)/.test(h)&&/No arrancó la voz/.test(h));
+ ok('voz: abre el sonido del iPhone con un audio vacío nuevo en cada toque, y el segundo intento va sin escoger voz',/k\.a = abreSonido\(\)/.test(h)&&/new root\.Audio\(/.test(h)&&/if \(otra\) voz = null/.test(h)&&(t.match(/data-lt-vozn' \+/g)||[]).length===2); }
 sec('Bajas de hoy (bajas.js): reemplaza al Escáner en fútbol, NBA, NHL y NFL');
 { const B=require(path.join(__dirname,'bajas.js')), t=Date.parse('2026-12-24T23:00Z'), les={bajas:[{eq:'A',n:'Chico Uno',v:'2026-12-24T10:00Z'},{eq:'A',n:'Viejo Dos',v:'2026-12-20T10:00Z'}],equipos:{A:{id:'1',l:[{n:'Chico Uno',p:'G',s:'Out',d:'Ankle · Sprain',f:'2026-12-24T09:00Z'},{n:'Viejo Dos',p:'F',s:'Out',d:'Knee',f:'2026-12-20T09:00Z'},{n:'Estrella Tres',p:'F',s:'Day-To-Day',d:'Knee - MCL · Surgery',f:'2026-12-24T09:00Z'},{n:'Largo',p:'F',s:'Injured Reserve',d:'Knee',f:'2026-10-01T09:00Z'},{n:'Banca',p:'F',s:'Out',c:"Coach's decision",f:'2026-12-24T09:00Z'}]}}}, val={eq:{'1':[['9','Estrella Tres',18,34],['8','Viejo Dos',40,12]]}};
  const e=B.deEquipo('nba',les,val,'1',t), r=B.resumen('nba',[{a:e,b:null}]);
