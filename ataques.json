@@ -368,6 +368,59 @@
     "cambia": "Si Grealish o Barry se caen a última hora, yo la pasaría."
    }
   },
+  "401892994": {
+   "t": 1798300903605,
+   "n1": 1798300903605,
+   "j": {
+    "id": "GL",
+    "l": 2.5
+   },
+   "v": "pasa",
+   "c": "Florida llega con todos sus goleadores.",
+   "m": "Panthers hizo tres o más en siete de sus últimos diez. En contra: Tampa permite pocos tiros y en noviembre lo dejó en un solo gol.",
+   "d": [
+    [
+     "Quién juega en Florida",
+     "La alineación proyectada trae a Barkov, Reinhart y los dos Tkachuk. Es proyección, no está confirmada."
+    ],
+    [
+     "Goles recientes",
+     "Tres o más en siete de diez; en los otros tres se quedó en dos."
+    ],
+    [
+     "Porteros",
+     "Se espera a Vasilevskiy contra Markstrom, los dos sin confirmar. Vasilevskiy paró 31 tiros en su último juego."
+    ],
+    [
+     "El juego de noviembre",
+     "Tampa ganó 2-1 en esta misma pista y Florida apenas tiró 17 veces a puerta."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Florida Hockey Now",
+     "u": "https://floridahockeynow.com/florida-panthers-lines/"
+    },
+    {
+     "f": "Covers",
+     "u": "https://www.covers.com/sport/hockey/nhl/matchup/382877"
+    },
+    {
+     "f": "OG",
+     "u": "https://og.com/learn/lightning-vs-panthers-prediction-december-26-2026"
+    },
+    {
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies/2026-12-26"
+    }
+   ],
+   "r": {
+    "duda": "¿Le hace Florida tres goles a un Tampa que deja tirar poco?",
+    "pesa": "El ataque se proyecta completo, con Barkov, Reinhart y los Tkachuk, y llegó a tres en cada uno de sus últimos cinco juegos. Eso la sostiene, pero con poco margen.",
+    "ojo": "En noviembre, en esta misma pista, Tampa lo dejó en un gol y 17 tiros a puerta con Vasilevskiy.",
+    "cambia": "Si Barkov, Reinhart o Matthew Tkachuk no sale a calentar, yo la pasaría."
+   }
+  },
   "401892995": {
    "t": 1798286912560,
    "n1": 1798286912560,
@@ -846,56 +899,48 @@
    ]
   },
   "401910188": {
-   "t": 1798282988288,
+   "t": 1798300903605,
    "n1": 1798282988288,
    "j": {
-    "id": "GV",
-    "l": 98.5
+    "id": "GL",
+    "l": 102.5
    },
-   "v": "opinion",
-   "c": "Pierden a Coby White y ya se quedaron cortos dos veces con Atlanta",
-   "m": "White se lastimó en el último juego, así que la buena racha de puntos fue con él. Contra Atlanta esta temporada hicieron 81 y 97.",
+   "v": "pasa",
+   "c": "Hawks anota aun sin Johnson ni McCollum.",
+   "m": "Las bajas de los dos equipos son ciertas. Faltan dos anotadores de Hawks, pero con este mismo quinteto pasó de 102 en cuatro de cinco.",
    "d": [
     [
-     "Coby White",
-     "Fuera por la ingle; se lastimó el miércoles contra Orlando."
+     "Bajas de Hawks",
+     "Confirmados fuera Johnson, McCollum, Wiggins, Gueye, Newell y Veesaar. No es novedad: el quinteto de los últimos cinco juegos ya era sin Johnson ni McCollum."
     ],
     [
-     "Otras bajas",
-     "Knueppel y Diabate fuera; Grayson Allen en duda por la rodilla."
+     "Bajas de Hornets",
+     "Fuera Diabate, Knueppel y White. Grayson Allen está en duda por la rodilla."
     ],
     [
-     "Contra Atlanta",
-     "Perdieron 128-81 y 111-97 esta temporada: ninguna de las dos llegó a 99."
+     "Contra Charlotte este año",
+     "Atlanta hizo 128 y 111 en los dos juegos de esta temporada."
     ],
     [
-     "A favor",
-     "Pasaron de 98 en sus últimos cinco juegos, y Atlanta tiene seis bajas."
+     "Lo mejor en contra",
+     "Ante Orlando se quedó en 99, y Hornets defiende mejor de lo que dice su récord."
     ]
    ],
    "n": [
     {
-     "f": "NBC Sports",
-     "u": "https://nbcsports.com/fantasy/basketball/player-news/2026-12-25/kon-kneuppel-hamstring-remains-out-vs-atlanta"
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/atlanta-hawks/charlotte-hornets-vs-atlanta-hawks-injury-report-december-26-2026"
     },
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/hornets-vs-hawks-injury-report-223019224.html"
-    },
-    {
-     "f": "At The Hive",
-     "u": "https://atthehive.com/charlotte-hornets-vs-atlanta-hawks-game-30-preview-and-discussion/"
-    },
-    {
-     "f": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/games/2026-12-26-cha-at-atl"
+     "f": "StatChasers",
+     "u": "https://statchasers.com/nba/atlanta-hawks-vs-charlotte-hornets/2026-12-26/"
     }
    ],
    "r": {
-    "duda": "¿De dónde salen los puntos de Charlotte sin White ni Knueppel, y con Allen en duda?",
-    "pesa": "Charlotte pasó de 98 en sus últimos cinco juegos y Atlanta también llega con muchas bajas. Pero White se lastimó en el último, así que esa racha no dice cómo anotan sin él.",
-    "ojo": "Es el equipo que menos anota de la liga, y Atlanta ya lo dejó en 81 y en 97 esta temporada.",
-    "cambia": "Si confirman que Grayson Allen juega, la vería con mejores ojos."
+    "duda": "¿Le alcanzan los puntos a Atlanta sin Jalen Johnson ni CJ McCollum?",
+    "pesa": "El quinteto que queda ya lleva cinco juegos junto y pasó de 102 en cuatro. A Charlotte, además, le hizo 128 y 111 este año. Para mí resuelve la duda.",
+    "ojo": "Con tan poca gente, una mala noche de tiro pesa: contra Orlando se quedaron en 99.",
+    "cambia": "Si Alexander-Walker u Okongwu no salen a última hora, yo la pasaría."
    }
   },
   "401910189": {
@@ -1001,31 +1046,31 @@
    }
   },
   "401910192": {
-   "t": 1798286912560,
+   "t": 1798300903605,
    "n1": 1798286912560,
    "j": {
-    "id": "GV",
-    "l": 108.5
+    "id": "GL",
+    "l": 103.5
    },
    "v": "pasa",
-   "c": "Chicago recibe muchos puntos, aun sin Cade en Detroit",
-   "m": "Las bajas de Detroit son ciertas, pero casi todo el año jugó sin Duren y Chicago es de los que más puntos permite.",
+   "c": "Detroit sin Cunningham y defendiendo peor.",
+   "m": "Bulls pasó de 103 en sus últimos cinco juegos y Detroit viene recibiendo mucho. En contra: tres de Chicago están en duda y Detroit defiende bien en el año.",
    "d": [
     [
-     "Bajas de Detroit",
-     "Cunningham, Duren y Prince están descartados para hoy."
+     "Bajas de Pistons",
+     "Cunningham y Prince fuera por la rodilla. Duren aparece fuera en tres fuentes y en duda en ESPN."
     ],
     [
-     "No es algo nuevo",
-     "Cunningham se perdió la mitad de los juegos y Duren casi todos, así que el promedio ya los cuenta en parte."
+     "Bajas de Bulls",
+     "Jalen Smith fuera. Caleb Wilson, Patrick Williams y Essengue están en duda, no descartados."
     ],
     [
-     "Últimos cinco",
-     "Detroit pasó de 108 en tres; en los otros dos hizo 102 y 108."
+     "Puntos de Chicago",
+     "En los últimos cinco hizo 131, 111, 107, 122 y 143."
     ],
     [
-     "Chicago",
-     "Wilson, Williams y Essengue están en duda; Jalen Smith no juega."
+     "Lo mejor en contra",
+     "En la temporada Detroit está entre las diez mejores defensas, y Chicago hizo 93 en uno de los cruces de la temporada pasada."
     ]
    ],
    "n": [
@@ -1034,17 +1079,70 @@
      "u": "https://athlonsports.com/nba/chicago-bulls/detroit-pistons-vs-chicago-bulls-injury-report-december-26-2026"
     },
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/detroit-pistons-deliver-disappointing-christmas-003834124.html"
+     "f": "Squawka",
+     "u": "https://www.squawka.com/ca/news/nba/pistons-vs-bulls-prediction-team-news/"
+    },
+    {
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/preview/_/gameId/401910192"
     }
    ],
    "r": {
-    "duda": "¿Quién hace los puntos de Detroit si no están Cunningham ni Duren?",
-    "pesa": "Chicago permite cerca de 119 puntos por juego, y Detroit hizo 127 en Oklahoma City y 115 en Boston esta misma semana. Con esa defensa enfrente, me alcanza.",
-    "ojo": "Sin Cunningham el margen es corto: Detroit se quedó en 102 en Atlanta y en 108 contra Phoenix.",
-    "cambia": "Si Duncan Robinson o Isaiah Joe se cae de la alineación, yo la pasaría."
+    "duda": "¿Puede Chicago con una defensa que en el año ha sido de las buenas?",
+    "pesa": "Esa defensa ya no se ve igual: Detroit recibió 118 o más en tres de sus últimos cinco, y Chicago no bajó de 107 en los suyos. Me inclina a dejarla pasar.",
+    "ojo": "Los 143 de Chicago en Miami inflan la racha, y Caleb Wilson, de sus mejores anotadores, sigue en duda.",
+    "cambia": "Si Duren juega y Caleb Wilson no, yo esperaría."
+   }
+  },
+  "401910194": {
+   "t": 1798300903605,
+   "n1": 1798300903605,
+   "j": {
+    "id": "MV",
+    "l": 2.5
+   },
+   "v": "pasa",
+   "c": "Clippers sin Garland; Memphis fuerte fuera.",
+   "m": "Los récords y casi todas las bajas cuadran. A Memphis le falta Jerome, su mejor anotador, pero ganó dos seguidos y Clippers perdió 15 de 17.",
+   "d": [
+    [
+     "Garland",
+     "Dos fuentes lo dan fuera por el tobillo izquierdo; otra todavía lo tiene día a día. Es el mejor anotador de Clippers."
+    ],
+    [
+     "Bajas de Memphis",
+     "Fuera Jerome, GG Jackson, Post, López y Saunders. Lovering está en duda."
+    ],
+    [
+     "El cruce de este año",
+     "Memphis ganó 115-97 el 25 de noviembre."
+    ],
+    [
+     "Lo mejor en contra",
+     "Clippers viene de ganarle a Golden State, y a Memphis le faltan varios de la rotación."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/los-angeles-clippers/darius-garland-injury-status-clippers-grizzlies-december-26-2026"
+    },
+    {
+     "f": "Pick Dawgz",
+     "u": "https://pickdawgz.com/nba-picks/grizzlies-vs-clippers-prediction-12-26-2026-nba-picks-today/"
+    },
+    {
+     "f": "Hoops Nightly",
+     "u": "https://hoopsnightly.com/games/2026-12-26-mem-at-lac"
+    }
+   ],
+   "r": {
+    "duda": "El modelo confía menos en Memphis que el precio: ¿pesa tanto que falte Ty Jerome?",
+    "pesa": "Clippers también pierde a su mejor anotador, Garland, y Memphis lleva 12-3 fuera de casa. Eso empareja las bajas y deja arriba al equipo que ha sido mejor todo el año.",
+    "ojo": "A Memphis le faltan al menos cinco jugadores, y Clippers viene de ganarle a Golden State en casa.",
+    "cambia": "Si Garland termina jugando, yo esperaría."
    }
   }
  },
- "hecho": 1798297286829
+ "hecho": 1798300903605
 }
