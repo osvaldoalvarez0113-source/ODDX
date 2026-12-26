@@ -323,6 +323,174 @@
     "cambia": "Si Isidor tampoco sale con Sunderland, yo la pasaría."
    }
   },
+  "401892995": {
+   "t": 1798286912560,
+   "n1": 1798286912560,
+   "j": {
+    "id": "PV",
+    "l": 1.5
+   },
+   "v": "pasa",
+   "c": "Islanders le ganó a Bruins hace cuatro días",
+   "m": "Los datos cuadran: Bruins llega mal y perdió 5-2 con este mismo rival. Lo que preocupa es que Sorokin quizá no juegue.",
+   "d": [
+    [
+     "Portero de Islanders",
+     "Sorokin estaba en duda el 22 de diciembre y no vi noticia nueva. Se espera a Varlamov, sin confirmar."
+    ],
+    [
+     "Bajas de Bruins",
+     "Siguen fuera los dos Lindholm y Zadorov; Borgen está en duda."
+    ],
+    [
+     "Bajas de Islanders",
+     "Horvat, Chaffee y Pulock no están disponibles."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/islanders/news/game-preview-islanders-vs-bruins-dec-22-2026"
+    },
+    {
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies/2026-12-26"
+    }
+   ],
+   "r": {
+    "duda": "¿Aguanta Islanders cerca en Boston si no tiene a Sorokin en la portería?",
+    "pesa": "Islanders le ganó 5-2 a Bruins el 22 de diciembre, con Varlamov de titular. No hace falta que repita: le basta con no perder por dos o más, y eso me alcanza.",
+    "ojo": "A Islanders le crean más peligro del que dicen los goles que recibe, y Sorokin es quien más tapaba eso.",
+    "cambia": "Si Varlamov tampoco puede jugar y sale un tercer portero, yo la pasaría."
+   }
+  },
+  "401892996": {
+   "t": 1798286912560,
+   "n1": 1798286912560,
+   "j": {
+    "id": "PL",
+    "l": 1.5
+   },
+   "v": "pasa",
+   "c": "Sabres viene ganando y Devils juega partidos cerrados",
+   "m": "La racha de Sabres es cierta y Devils perdió sus dos últimos por un gol. El peligro es Hellebuyck contra un portero suplente.",
+   "d": [
+    [
+     "Porteros",
+     "Se espera a Hellebuyck por Devils y a Ellis por Sabres. Ninguno está confirmado."
+    ],
+    [
+     "Racha de Sabres",
+     "Lleva seis victorias seguidas, cuatro de ellas en tiempo extra."
+    ],
+    [
+     "Bajas de Sabres",
+     "Zucker y Samuelsson no están; Luukkonen y Kulich podrían volver hoy."
+    ]
+   ],
+   "n": [
+    {
+     "f": "New Jersey Hockey Now",
+     "u": "https://newjerseyhockeynow.com/devils-game-39-projected-lines-how-to-watch-vs-sabres/"
+    },
+    {
+     "f": "Sabre Noise",
+     "u": "https://sabrenoise.com/buffalo-sabres-playoff-chances-rising-fast-at-nhl-s-christmas-break-01mahqqg2t6g"
+    }
+   ],
+   "r": {
+    "duda": "¿Puede Sabres mantenerlo cerca si Devils es mejor equipo y trae mejor portero?",
+    "pesa": "Sabres ganó seis seguidos y cuatro se fueron a tiempo extra, o sea que sabe vivir en juegos apretados. Aquí puede hasta perder por un gol, y por eso la dejo pasar.",
+    "ojo": "Devils crea bastante más peligro que Sabres, y a Ellis le han hecho muchos goles este año.",
+    "cambia": "Si Kulich y Luukkonen siguen fuera y además se cae Tage Thompson, yo la pasaría."
+   }
+  },
+  "401892997": {
+   "t": 1798286912560,
+   "n1": 1798286912560,
+   "j": {
+    "id": "L",
+    "l": null
+   },
+   "v": "opinion",
+   "c": "La mala racha de Toronto fue en parte con otro portero",
+   "m": "Los récords son ciertos, pero hoy se espera a Stolarz y no a Bobrovsky, y Canadiens puede seguir sin Demidov.",
+   "d": [
+    [
+     "Portero de Toronto",
+     "Bobrovsky jugó los dos últimos juegos y lleva doce derrotas seguidas como titular. Hoy lo probable es Stolarz."
+    ],
+    [
+     "Demidov",
+     "Tiene un tobillo lastimado y no jugó en el último viaje. No vi confirmado que vuelva."
+    ],
+    [
+     "Portero de Canadiens",
+     "No está anunciado: puede ser Dobes o Fowler."
+    ],
+    [
+     "Entre ellos",
+     "Canadiens ganó los dos juegos de esta temporada, ambos en Toronto."
+    ]
+   ],
+   "n": [
+    {
+     "f": "CBS Sports",
+     "u": "https://www.cbssports.com/nhl/news/maple-leafs-look-to-snap-six-game-skid-against-rival-canadiens/"
+    },
+    {
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies/2026-12-26"
+    }
+   ],
+   "r": {
+    "duda": "¿Vale tanto la mala racha de Toronto si hoy cambia de portero?",
+    "pesa": "Canadiens ya le ganó dos veces a Toronto este año y sacó puntos en sus últimos seis juegos. Es el mejor de los dos, pero no por tanto como dice la racha.",
+    "ojo": "Los dos crean casi el mismo peligro, Canadiens pierde más de lo que gana en casa y Demidov está en duda.",
+    "cambia": "Si Demidov vuelve y Toronto repite con Bobrovsky, yo sí entraría."
+   }
+  },
+  "401893001": {
+   "t": 1798286912560,
+   "n1": 1798286912560,
+   "j": {
+    "id": "L",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Wild es mejor y Jets llega sin Vilardi",
+   "m": "La tabla es cierta y Kaprizov ya volvió. La duda es la portería de Wild, que viene de recibir nueve goles.",
+   "d": [
+    [
+     "Quién juega",
+     "Kaprizov regresó el 19 de diciembre con dos goles; no vi noticia nueva de baja suya ni de Quinn Hughes."
+    ],
+    [
+     "Portería de Wild",
+     "En el 9-3 contra Kings fallaron los dos: Wallstedt empezó y Gustavsson lo relevó. No hay titular confirmado."
+    ],
+    [
+     "Bajas de Jets",
+     "Vilardi y el portero Daws pasaron a la lista de lesionados el 25 de diciembre."
+    ]
+   ],
+   "n": [
+    {
+     "f": "RotoWire",
+     "u": "https://www.rotowire.com/betting/nhl/game/wild-vs-jets-odds-2026-12-26-2998480"
+    },
+    {
+     "f": "FS Roundup",
+     "u": "https://www.fsroundup.com/nhl/game/jets-at-wild-2026-12-26"
+    }
+   ],
+   "r": {
+    "duda": "¿Fue el 9-3 contra Kings una mala noche o Wild tiene un problema en la portería?",
+    "pesa": "Wild permite pocos tiros y crea más que Jets, que además perdió a Vilardi. Ya le ganó 3-1 en Minnesota este mes, y eso pesa más que una sola noche mala.",
+    "ojo": "Los dos porteros de Wild salieron golpeados del último juego y no se sabe quién empieza.",
+    "cambia": "Si anuncian a Gustavsson en vez de Wallstedt, yo esperaría: sus números este año son bastante peores."
+   }
+  },
   "401909097": {
    "t": 1798214728609,
    "n1": 1798171188103,
@@ -692,7 +860,52 @@
     "ojo": "A Brooklyn ya le hicieron 116 este mes, así que el margen no es tan grande.",
     "cambia": "Si Zion y Mathurin juegan los dos sin límite de minutos, yo esperaría."
    }
+  },
+  "401910192": {
+   "t": 1798286912560,
+   "n1": 1798286912560,
+   "j": {
+    "id": "GV",
+    "l": 108.5
+   },
+   "v": "pasa",
+   "c": "Chicago recibe muchos puntos, aun sin Cade en Detroit",
+   "m": "Las bajas de Detroit son ciertas, pero casi todo el año jugó sin Duren y Chicago es de los que más puntos permite.",
+   "d": [
+    [
+     "Bajas de Detroit",
+     "Cunningham, Duren y Prince están descartados para hoy."
+    ],
+    [
+     "No es algo nuevo",
+     "Cunningham se perdió la mitad de los juegos y Duren casi todos, así que el promedio ya los cuenta en parte."
+    ],
+    [
+     "Últimos cinco",
+     "Detroit pasó de 108 en tres; en los otros dos hizo 102 y 108."
+    ],
+    [
+     "Chicago",
+     "Wilson, Williams y Essengue están en duda; Jalen Smith no juega."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/chicago-bulls/detroit-pistons-vs-chicago-bulls-injury-report-december-26-2026"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/detroit-pistons-deliver-disappointing-christmas-003834124.html"
+    }
+   ],
+   "r": {
+    "duda": "¿Quién hace los puntos de Detroit si no están Cunningham ni Duren?",
+    "pesa": "Chicago permite cerca de 119 puntos por juego, y Detroit hizo 127 en Oklahoma City y 115 en Boston esta misma semana. Con esa defensa enfrente, me alcanza.",
+    "ojo": "Sin Cunningham el margen es corto: Detroit se quedó en 102 en Atlanta y en 108 contra Phoenix.",
+    "cambia": "Si Duncan Robinson o Isaiah Joe se cae de la alineación, yo la pasaría."
+   }
   }
  },
- "hecho": 1798282988288
+ "hecho": 1798286912560
 }
