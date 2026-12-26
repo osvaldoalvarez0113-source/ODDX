@@ -1026,53 +1026,43 @@
    }
   },
   "401910192": {
-   "t": 1798300903605,
+   "t": 1798315203817,
    "n1": 1798286912560,
    "j": {
-    "id": "GL",
-    "l": 103.5
+    "id": "GV",
+    "l": 108.5
    },
    "v": "pasa",
-   "c": "Detroit sin Cunningham y defendiendo peor.",
-   "m": "Bulls pasó de 103 en sus últimos cinco juegos y Detroit viene recibiendo mucho. En contra: tres de Chicago están en duda y Detroit defiende bien en el año.",
+   "c": "Las bajas son ciertas y Chicago recibe mucho",
+   "m": "Detroit va sin Cunningham ni Duren, pero así ha pasado de 108 en tres de sus últimos cinco. Lo que más preocupa: se quedó en 102 en Atlanta y anotó poco tras el descanso.",
    "d": [
     [
-     "Bajas de Pistons",
-     "Cunningham y Prince fuera por la rodilla. Duren aparece fuera en tres fuentes y en duda en ESPN."
+     "Bajas de Detroit",
+     "Cunningham, Duren y Prince siguen fuera para este juego. Cunningham lleva unos quince partidos sin jugar, así que no es sorpresa nueva."
     ],
     [
-     "Bajas de Bulls",
-     "Jalen Smith fuera. Caleb Wilson, Patrick Williams y Essengue están en duda, no descartados."
+     "Bajas de Chicago",
+     "Patrick Williams y Jalen Smith no juegan. Caleb Wilson y Noa Essengue aparecen como probables; Wilson volvería tras más de un mes."
     ],
     [
-     "Puntos de Chicago",
-     "En los últimos cinco hizo 131, 111, 107, 122 y 143."
-    ],
-    [
-     "Lo mejor en contra",
-     "En la temporada Detroit está entre las diez mejores defensas, y Chicago hizo 93 en uno de los cruces de la temporada pasada."
+     "Lo que va en contra",
+     "En Atlanta Detroit hizo 37 puntos en toda la segunda mitad, pero era su segundo juego en dos noches. Hoy llega descansado."
     ]
    ],
    "n": [
     {
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/chicago-bulls/detroit-pistons-vs-chicago-bulls-injury-report-december-26-2026"
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/236453-nba-injury-report-davis-markkanen-listed-saturday-december-26"
     },
     {
-     "f": "Squawka",
-     "u": "https://www.squawka.com/ca/news/nba/pistons-vs-bulls-prediction-team-news/"
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/detroit-pistons/injury-report-vs-bulls-december-26/"
     },
     {
      "f": "ESPN",
-     "u": "https://www.espn.com/nba/preview/_/gameId/401910192"
+     "u": "https://www.espn.com/nba/recap?gameId=401910172"
     }
-   ],
-   "r": {
-    "duda": "¿Puede Chicago con una defensa que en el año ha sido de las buenas?",
-    "pesa": "Esa defensa ya no se ve igual: Detroit recibió 118 o más en tres de sus últimos cinco, y Chicago no bajó de 107 en los suyos. Me inclina a dejarla pasar.",
-    "ojo": "Los 143 de Chicago en Miami inflan la racha, y Caleb Wilson, de sus mejores anotadores, sigue en duda.",
-    "cambia": "Si Duren juega y Caleb Wilson no, yo esperaría."
-   }
+   ]
   },
   "401910194": {
    "t": 1798300903605,
@@ -1124,5 +1114,5 @@
    }
   }
  },
- "hecho": 1798311712763
+ "hecho": 1798315203817
 }
