@@ -1,4 +1,4 @@
 /* generado por scripts/sello.js: no editar a mano */
 (function(r){r.OVA_SELLO=
-{"nhl":{"f":"2026-12-26","h":"650eda9cd4"},"nfl":{"f":"2026-12-26","h":"9f9069281b"},"tenis":{"f":"2026-12-26","h":"a78cc096d5"},"mlb":{"f":"2026-12-26","h":"b7410d0554"},"nba":{"f":"2026-12-26","h":"a0286f30a7"},"futbol":{"f":"2026-12-26","h":"091aaa50b3"}}
+{"nhl":{"f":"2026-12-26","h":"63388b46b2"},"nfl":{"f":"2026-12-26","h":"f515335035"},"tenis":{"f":"2026-12-26","h":"bd6b43118e"},"mlb":{"f":"2026-12-26","h":"5f9b113d18"},"nba":{"f":"2026-12-26","h":"236a13a480"},"futbol":{"f":"2026-12-26","h":"505f2f5be5"}}
 ;})(typeof window!=='undefined'?window:globalThis);
