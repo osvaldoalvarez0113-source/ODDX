@@ -3462,14 +3462,16 @@ function fila(g,year){
       kbb3(pa.id,+year),kbb3(pih.id,+year),previa(+year)])
     .then(function(r){
       var mA=r[11], mH=r[12];
-      return Promise.all([splitEquipo(a.team.id,mH,year), splitEquipo(h.team.id,mA,year)])
+      /* 25-dic-2026: en las dos primeras semanas, quién batea hoy contra quién bateó el año pasado (invierno.js). Después, o si no carga, null */
+      var inv=window.OVAInvierno&&r[22]?window.OVAInvierno.para({pk:g.gamePk,idA:a.team.id,idH:h.team.id,year:+year,stand:r[15],ini:ymd(new Date(fecha.getTime()-6*86400000)),fin:ymd(new Date(fecha.getTime()-86400000)),j:j,API:API,boxscore:boxscore}):Promise.resolve(null);
+      return Promise.all([splitEquipo(a.team.id,mH,year), splitEquipo(h.team.id,mA,year), inv])
         .then(function(sp){
           el._d={a:a,h:h,pa:pa,ph:pih,l5a:r[0],l5h:r[1],sea:r[2],seh:r[3],oa:r[4],oh:r[5],ba:r[6],bh:r[7],
                  cl:r[10], venue:(v.name||(pkinfo?pkinfo[0]:'')), venueId:v.id,
                  techo:techo, cerrado:cerrado,
                  manoA:mA, manoH:mH, splitA:sp[0], splitH:sp[1],
                  qa:r[13], qh:r[14],
-                 stand:r[15], hia:r[16], hih:r[17], o14a:r[18], o14h:r[19], k3a:r[20], k3h:r[21], prev:r[22],
+                 stand:r[15], hia:r[16], hih:r[17], o14a:r[18], o14h:r[19], k3a:r[20], k3h:r[21], prev:r[22], inv:sp[2],
                  gamePk:g.gamePk, fecha:fecha, year:year};
           pintar(el);
           return el._d;
@@ -3559,7 +3561,9 @@ function detalle(x){
 
   /* pitcheo del equipo: carreras que permite por juego ×0.92 (escala del ERA), de la tabla de posiciones */
   function raEq(id){ var t=x.stand&&x.stand[id]; if(!t||t.ra==null) return null; var g=(t.w||0)+(t.l||0); if(x.prev) return conPrevia(g>0?t.ra/g:null,g,x.prev,id,'ra')*0.92; return g>=10?t.ra/g*0.92:null; }
-  var r=ventaja({eraA:eA,eraH:eH,rgA:rgA,rgH:rgH,bpA:ba.era,bpH:bh.era,raA:raEq(idA),raH:raEq(idH),
+  /* quién batea hoy: solo para el % de ganar (el Más/Menos sigue con rgA y rgH: ahí no está medido) */
+  var ivA=0, ivH=0; if(x.inv&&x.prev&&window.OVAInvierno){ ivA=window.OVAInvierno.enRg(x.inv.a.v,oa.g,PREVIA_N)*fA; ivH=window.OVAInvierno.enRg(x.inv.h.v,oh.g,PREVIA_N)*fH; }
+  var r=ventaja({eraA:eA,eraH:eH,rgA:rgA+ivA,rgH:rgH+ivH,bpA:ba.era,bpH:bh.era,raA:raEq(idA),raH:raEq(idH),
                  kbbA:kbbUsado(sea),kbbH:kbbUsado(seh),k3A:x.k3a,k3H:x.k3h});
 
   function penal(q){
@@ -3854,6 +3858,7 @@ function detalle(x){
   '<tr><td>Carreras por juego ('+dias14(x)+')</td><td class="n">'+num(x.o14a&&x.o14a.rg)+'</td><td class="n">'+num(x.o14h&&x.o14h.rg)+'</td></tr>'+
   '<tr><td>OPS vs mano rival</td><td class="n">'+num(x.splitA,3)+'</td><td class="n">'+num(x.splitH,3)+'</td></tr>'+
   '<tr class="usa"><td>Carreras por juego usadas</td><td class="n">'+num(rgA)+'</td><td class="n">'+num(rgH)+'</td></tr>'+
+  (x.inv?'<tr><td>Quién batea '+(x.inv.a.de==='hoy'&&x.inv.h.de==='hoy'?'hoy':'(último juego)')+', contra el año pasado</td><td class="n">'+(ivA>=0?'+':'')+num(ivA)+'</td><td class="n">'+(ivH>=0?'+':'')+num(ivH)+'</td></tr>':'')+
   '<tr><td>ERA bullpen'+((ba.aprox||bh.aprox)?' *':'')+'</td><td class="n">'+num(ba.era)+'</td><td class="n">'+num(bh.era)+'</td></tr>'+
   '<tr><td>ERA bullpen últimos 4 días</td><td class="n">'+num(x.qa&&x.qa.era4)+'</td><td class="n">'+num(x.qh&&x.qh.era4)+'</td></tr>'+
   '<tr><td>Carreras que permite su staff</td><td class="n">'+num(permA,2)+'</td><td class="n">'+num(permH,2)+'</td></tr>'+
@@ -5204,6 +5209,7 @@ document.addEventListener('visibilitychange',function(){
 <script src="marcador.js"></script>
 <script src="partidomlb.js"></script>
 <script src="mlbextra.js"></script>
+<script src="invierno.js"></script>
 <script src="sello.js"></script>
  <script src="pinnacle.js"></script>
 <!-- railway.js apagado (26-nov-2026): era el servidor de Betbot y enseñaba en el Veredicto otros números que los que se guardan. El archivo se queda en el repo. -->

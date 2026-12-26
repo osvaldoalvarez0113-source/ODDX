@@ -2,7 +2,11 @@
 
 La app mezcla los números del equipo con 20 juegos de la temporada pasada, pero no sabía quién se fue y quién llegó. Osvaldo dijo que sí a medirlo.
 
-**PASA en los días 1 a 14. Todavía NO está en la app: falta su sí.**
+**PASA en los días 1 a 14 y está en la app desde el 25-dic-2026, con el sí de Osvaldo** (`invierno.js` + `invierno-mlb.json`).
+
+En la app: peso 1.5; se apaga cuando los equipos llevan 11.7 juegos de promedio (cubre exactamente los mismos 2,169 juegos de la prueba: +37). Usa la alineación del día y, si no ha salido, la del último juego. Solo mueve el % de ganar de «Tu modelo»: el Más/Menos no se tocó porque ahí no está medido. Comprobado: en los 362 equipos-juego de 2026 la app da el mismo ajuste que la medición (diferencia máxima 0.002 carreras), y con un juego real del 2-abr-2026 abierto en la app (TOR en CWS: 45.1% a 46.0%). En agosto, sin el archivo o con el de otro año, todo queda igual.
+
+**Cada invierno hay que rehacer el archivo** con `genera.py` (vale para un solo año).
 
 ## Regla (escrita antes de correr: `scripts/medicion/invierno_mlb/REGLA.txt`)
 
