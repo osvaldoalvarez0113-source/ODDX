@@ -336,11 +336,11 @@
    }
   },
   "401873143": {
-   "t": 1798198778838,
+   "t": 1798245560569,
    "n1": 1798198778838,
    "l": [
-    "Seattle llega con tres victorias seguidas y con Sam Darnold jugando limpio, sin intercepciones en esa racha. En casa va a querer lo de siempre: que su defensa, de las que menos yardas permiten, le ponga el juego cómodo. Le falta su corredor Zach Charbonnet, así que la carga le toca sobre todo a Emanuel Wilson. También le faltan dos esquineros, Josh Jobe y Julian Neal, y por ahí le pueden hacer daño.",
-    "El problema de los Rams es con quién aprovecharlo: no están Puka Nacua ni Davante Adams, sus dos receptores grandes. Matthew Stafford sí está listo del codo. Lo lógico es que se apoyen en Blake Corum, que viene de correr muchísimo contra Dallas. Atrás no está Omar Speights, y Myles Garrett sale en duda por la rodilla, aunque se espera que juegue.",
+    "Seattle llega con tres victorias seguidas y con Sam Darnold jugando limpio, sin intercepciones en esa racha. En casa va a querer lo de siempre: que su defensa, de las que menos yardas permiten, le ponga el juego cómodo. No está su corredor Zach Charbonnet, y la sorpresa es que subieron a Joe Mixon, que apunta a titular sin haber jugado un partido en casi dos años. También le faltan dos esquineros, Josh Jobe y Julian Neal, y por ahí le pueden hacer daño.",
+    "El problema de los Rams es con quién aprovecharlo: no están Puka Nacua ni Davante Adams, sus dos receptores grandes. Matthew Stafford sí está listo del codo. Lo lógico es que se apoyen en Blake Corum, que viene de correr muchísimo contra Dallas. Atrás no está Omar Speights, pero Myles Garrett ya está confirmado como activo, aunque practicó poco esta semana por la rodilla.",
     "Lo que no cuadra es que los Rams mueven más el balón que Seattle y han anotado menos de lo que valían sus yardas; no es un equipo caído. Me lo imagino apretado, con los Rams corriendo para acortar el juego y Seattle sacándolo al final por defensa y por casa. Si Garrett está entero y le llega a Darnold, se puede voltear."
    ],
    "f": {
@@ -359,7 +359,19 @@
      ],
      [
       "Irvin Charles",
-      "en duda, costillas"
+      "costillas"
+     ],
+     [
+      "Bobby Hart",
+      "inactivo"
+     ],
+     [
+      "Chase Lundt",
+      "inactivo"
+     ],
+     [
+      "Deven Eastern",
+      "inactivo"
      ]
     ],
     "v": [
@@ -368,42 +380,50 @@
       "muslo"
      ],
      [
-      "Omar Speights",
-      "rodilla"
-     ],
-     [
       "Puka Nacua",
       "rodilla, en la lista de lesionados"
      ],
      [
+      "Omar Speights",
+      "rodilla"
+     ],
+     [
+      "Larrell Murchison",
+      "inactivo"
+     ],
+     [
+      "Desjuan Johnson",
+      "inactivo"
+     ],
+     [
       "Myles Garrett",
-      "en duda, rodilla; se espera que juegue"
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Seattle descartó a Charbonnet y a Jobe; Emanuel Wilson apunta a ser el corredor principal.",
+     "t": "Garrett está activo; en Seattle, Joe Mixon sube de la escuadra de práctica y apunta a titular.",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/myles-garrett-is-active-for-rams-seahawks-on-christmas"
+    },
+    {
+     "t": "Speights, Murchison y Desjuan Johnson, entre los inactivos de los Rams.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nfl/articles/rams-inactives-vs-seahawks-000822339.html"
+    },
+    {
+     "t": "Seattle descartó a Charbonnet y a Jobe desde antes del partido.",
      "f": "Seahawks.com",
      "u": "https://www.seahawks.com/news/zach-charbonnet-josh-jobe-ruled-out-for-seahawks-week-16-game-vs-rams"
-    },
-    {
-     "t": "Los Rams van sin Adams ni Speights; Garrett quedó en duda y Stafford no tiene restricción.",
-     "f": "TheRams.com",
-     "u": "https://www.therams.com/news/rams-injury-report-week-16-2026-at-seahawks-davante-adams-ruled-out-and-omar-speights-ruled-out-josh-wallace-no-game-status-designation"
-    },
-    {
-     "t": "Se espera que Garrett juegue pese a la rodilla.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nfl/articles/rams-crucial-defender-back-first-225755385.html"
     }
    ],
    "p": {
     "id": "L",
     "l": null,
-    "t": "La defensa de Seattle, en su casa, contra unos Rams sin sus dos mejores receptores es la ventaja más clara del partido.",
-    "p": 0.643,
-    "c": 65,
+    "t": "La defensa de Seattle, en su casa, contra unos Rams sin sus dos mejores receptores sigue siendo la ventaja más clara del partido.",
+    "p": 0.644,
+    "c": 66,
     "n": "Gana Seahawks"
    }
   },
@@ -1019,18 +1039,22 @@
    }
   },
   "401909100": {
-   "t": 1798198778838,
+   "t": 1798245560569,
    "n1": 1798198778838,
    "l": [
-    "Los dos llegan remendados. Oklahoma City sigue sin Chet Holmgren, Jalen Williams, Cason Wallace ni Ajay Mitchell, así que casi todo pasa por Shai Gilgeous-Alexander, con Jared McCain de segundo anotador. Últimamente le ha funcionado juntar a dos grandes, Isaiah Hartenstein y Aday Mara, y Mara viene de su mejor noche anotando en Nueva Orleans.",
-    "Minnesota no tiene a Anthony Edwards, pero lleva casi toda la temporada así y ha ganado bastante más de lo que ha perdido. LaMelo Ball es el que prende el ataque, y Rudy Gobert viene de un partidazo en Milwaukee. Lo que no cuadra es la casa: perdió sus tres últimos ahí y en todos le metieron muchos puntos. Jonathan Kuminga y Donte DiVincenzo están en duda; con DiVincenzo las fuentes no coinciden, porque una lo da fuera.",
-    "Me imagino a Minnesota cerrándole la pintura a Shai con Gobert y Jaden McDaniels y obligando a los demás a meterlas de fuera. Ya le ganó en noviembre en Oklahoma City, con McDaniels encendido. El aviso es Alex Caruso: unos lo dan disponible y otros fuera, y si juega, el Thunder defiende mejor y esto se aprieta."
+    "Los dos llegan remendados. Oklahoma City sigue sin Chet Holmgren, Jalen Williams, Cason Wallace ni Ajay Mitchell, así que casi todo pasa por Shai Gilgeous-Alexander, con Jared McCain de segundo anotador. La buena noticia para ellos es que Alex Caruso ya salió limpio del tobillo. Últimamente les ha funcionado juntar a dos grandes, Isaiah Hartenstein y Aday Mara, y Mara viene de su mejor noche anotando en Nueva Orleans.",
+    "Minnesota no tiene a Anthony Edwards, pero lleva casi toda la temporada así y ha ganado bastante más de lo que ha perdido. Lo nuevo es que Jonathan Kuminga quedó fuera por el pie. Donte DiVincenzo sigue en duda, aunque lo esperan de titular. LaMelo Ball es el que prende el ataque, y Rudy Gobert viene de un partidazo en Milwaukee. Lo que no cuadra es la casa: perdió sus tres últimos ahí y en todos le metieron muchos puntos.",
+    "Me imagino a Minnesota cerrándole la pintura a Shai con Gobert y Jaden McDaniels y obligando a los demás a meterlas de fuera. Ya le ganó en noviembre en Oklahoma City. Con Caruso el Thunder defiende mejor y sin Kuminga Minnesota tiene menos banca, así que lo veo más apretado y más trabado que antes."
    ],
    "f": {
     "l": [
      [
       "Anthony Edwards",
       "rodilla"
+     ],
+     [
+      "Jonathan Kuminga",
+      "pie"
      ],
      [
       "Terrence Shannon Jr.",
@@ -1046,11 +1070,7 @@
      ],
      [
       "Donte DiVincenzo",
-      "en duda, tendón de Aquiles"
-     ],
-     [
-      "Jonathan Kuminga",
-      "en duda, pie"
+      "en duda, tendón de Aquiles; se espera que juegue"
      ]
     ],
     "v": [
@@ -1080,33 +1100,33 @@
      ],
      [
       "Alex Caruso",
-      "en duda, tobillo; las fuentes no coinciden"
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Edwards y Holmgren siguen fuera; DiVincenzo y Kuminga salen en duda.",
-     "f": "TalkBasket",
-     "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
+     "t": "Kuminga estaba en duda y quedó descartado la tarde del partido.",
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/minnesota-timberwolves/jonathan-kuminga-injury-status-timberwolves-thunder-december-25-2026"
     },
     {
-     "t": "Minnesota ganó en Oklahoma City en noviembre, en el único cruce de esta temporada.",
-     "f": "HoopsNightly",
-     "u": "https://hoopsnightly.com/games/2026-12-25-okc-at-min"
+     "t": "DiVincenzo sigue en duda, pero lo proyectan de titular.",
+     "f": "Last Word On Sports",
+     "u": "https://lastwordonsports.com/basketball/2026/12/25/timberwolves-injury-rep/"
     },
     {
-     "t": "Mara hizo su mejor marca de puntos en Nueva Orleans; Minnesota perdió sus tres últimos en casa.",
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/basketball/okc-thunder/preview/oklahoma-city-thunder-vs-minnesota-timberwolves-player-props-injury-report-and-prediction--nba_611739.html"
+     "t": "Caruso ya está recuperado del tobillo; el Thunder tiene seis bajas.",
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/oklahoma-city-thunder/injury-report-vs-timberwolves-december-25/"
     }
    ],
    "p": {
     "id": "UV",
     "l": 115.5,
     "t": "Con tantos anotadores fuera y Gobert cuidando el aro, al Thunder le cuesta llegar a un marcador alto.",
-    "p": 0.72,
-    "c": 72,
+    "p": 0.704,
+    "c": 70,
     "n": "Thunder menos de 115.5 puntos"
    }
   },
@@ -1187,5 +1207,5 @@
    }
   }
  },
- "hecho": 1798238355293
+ "hecho": 1798245560569
 }
