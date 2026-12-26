@@ -86,6 +86,49 @@
     }
    ]
   },
+  "401878733": {
+   "t": 1798257565998,
+   "n1": 1798257565998,
+   "j": {
+    "id": "V",
+    "l": null
+   },
+   "v": "opinion",
+   "c": "Liverpool puede ir sin Van Dijk ni Araujo a una cancha invicta",
+   "m": "La baja de McBurnie es cierta, pero Liverpool también llega tocado atrás y no ganó en sus dos últimas salidas. Hull no pierde en casa y el empate tumba la jugada.",
+   "d": [
+    [
+     "McBurnie",
+     "Confirmado: lesión muscular, no juega este partido y vuelve ya en enero."
+    ],
+    [
+     "Defensa de Liverpool",
+     "Araujo está suspendido y Van Dijk es duda por la rodilla; una fuente lo pone de titular y otras dos no."
+    ],
+    [
+     "Ataque de Liverpool",
+     "Isak no marca desde el 25 de noviembre y Ekitike sigue lesionado."
+    ],
+    [
+     "A favor de la jugada",
+     "Hull tiene más bajas: Iroegbunam, Morita y Targett no están, y Coyle y Giles apuntan a no llegar o son duda."
+    ]
+   ],
+   "n": [
+    {
+     "f": "ESPN",
+     "u": "https://www.espn.com/soccer/story/_/id/50871507/liverpool-vs-hull-city-team-news-injury-updates"
+    },
+    {
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/soccer/hull-vs-liverpool-predicted-lineups-premier-league-12-26-26"
+    },
+    {
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/hull-city-vs-liverpool-lineups-team-news-van-dijk-araujo-26-december.html"
+    }
+   ]
+  },
   "401879196": {
    "t": 1798250423520,
    "n1": 1798250423520,
@@ -126,45 +169,41 @@
    ]
   },
   "401879197": {
-   "t": 1798253987781,
+   "t": 1798257565998,
    "n1": 1798250423520,
    "j": {
-    "id": "Vg1",
+    "id": "h05",
     "l": null
    },
    "v": "opinion",
-   "c": "Sunderland llega sin Brobbey, Xhaka ni Talbi, y con Isidor en duda",
-   "m": "Sunderland lleva solo 14 goles en la liga y puede salir con Tutierov de delantero. Everton ha perdido una sola vez en casa.",
+   "c": "Sunderland llega sin Brobbey ni Xhaka, y Everton sin Garner",
+   "m": "Faltan piezas que arman y rematan en los dos equipos. Con un solo delantero claro por lado, el primer tiempo puede salir trabado y sin gol.",
    "d": [
     [
-     "Delantero",
-     "Brobbey está fuera por lesión. Isidor volvió a entrenar, pero las fuentes no coinciden en si llega."
+     "Ataque de Sunderland",
+     "Brobbey está fuera por el muslo e Isidor es duda; se espera a Tutierov solo arriba."
     ],
     [
-     "Quién crea el juego",
-     "Xhaka y Talbi están fuera, y Le Fée y Rigg son duda."
-    ],
-    [
-     "Everton",
-     "Garner está suspendido y Hackney es duda, pero la defensa titular se espera casi completa."
+     "Medio campo",
+     "Xhaka no está por lesión y Le Fee es duda por la rodilla. En Everton, Garner cumple suspensión."
     ],
     [
      "A favor de la jugada",
-     "Sunderland ganó 3-1 en su última visita a Everton, en mayo, y Everton lleva seis sin ganar."
+     "Sunderland empató 2–2 con Crystal Palace en su último juego y ya perdía por dos al descanso."
+    ],
+    [
+     "Sin confirmar",
+     "No encontré cuántos goles de estos equipos caen antes del descanso; las alineaciones todavía no son oficiales."
     ]
    ],
    "n": [
     {
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/everton/injury-news/team-news/everton-vs-sunderland-injury-suspension-list-predicted-xis_611719.html"
+    },
+    {
      "f": "The False 9",
      "u": "https://thefalse9.com/2026/12/everton-vs-sunderland-lineups-team-news-garner-xhaka-26-december.html"
-    },
-    {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/soccer/articles/sunderland-predicted-starting-xi-everton-162509282.html"
-    },
-    {
-     "f": "The Hard Tackle",
-     "u": "https://thehardtackle.com/round-up/2026/12/25/everton-vs-sunderland-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
     }
    ]
   },
@@ -384,5 +423,5 @@
    ]
   }
  },
- "hecho": 1798253987781
+ "hecho": 1798257565998
 }
