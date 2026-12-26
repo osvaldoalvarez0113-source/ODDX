@@ -258,7 +258,7 @@
     '@keyframes pvSube{from{transform:scaleY(0)}}@media (prefers-reduced-motion:reduce){.pvU5 .bs>i,.pvBs i u{animation:none}}';
   /* el lector (lector.js): fino, sin cajas de más */
   CSS += '.ltE{display:flex;align-items:center;gap:9px;font-size:15px;margin:0 0 9px;color:var(--mut)}.ltE i{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}.ltE.si{color:#3DD68C}.ltE.es{color:#FFB224}.ltE.no{color:var(--mut)}' +
-    '.ltL{font-size:20px;line-height:1.34;margin:0;color:var(--txt);text-wrap:pretty}.ltS{font-size:14.5px;line-height:1.45;color:var(--mut);margin:9px 0 0}.ltS b{color:var(--txt);font-weight:500}.ltJ{font-size:20.5px;line-height:1.24;font-weight:500;margin:4px 0 2px;color:var(--txt);text-wrap:balance}.ltJ .ltK{color:#F0CE6B}' +
+    '.ltV1{font-size:29px;line-height:1.15;font-weight:300;margin:0 0 4px;color:var(--txt)}.ltV2{font-size:16.5px;line-height:1.4;margin:0;color:var(--txt)}.ltV2 b{color:#F0CE6B;font-weight:500}.ltV3{font-size:15px;line-height:1.45;margin:10px 0 0;color:#D9CFB8;text-wrap:pretty}.ltL{font-size:20px;line-height:1.34;margin:0;color:var(--txt);text-wrap:pretty}.ltS{font-size:14.5px;line-height:1.45;color:var(--mut);margin:9px 0 0}.ltS b{color:var(--txt);font-weight:500}.ltJ{font-size:20.5px;line-height:1.24;font-weight:500;margin:4px 0 2px;color:var(--txt);text-wrap:balance}.ltJ .ltK{color:#F0CE6B}' +
     '.ltP{border-top:1px solid var(--line2);margin-top:14px;padding-top:11px;font-size:14.5px;line-height:1.45}.ltP p{margin:0}.ltP p+p{margin-top:5px}.ltP b{color:#FF8A7F;font-weight:500}.ltP .m,.ltT .m,.ltU .m{color:var(--mut)}' +
     '.ltR{display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 10px;font-size:15px;line-height:1.42}.ltR small{display:block;font-size:13px;color:var(--mut);margin-top:1px}.ltR+.ltR{border-top:1px solid var(--line2);margin-top:12px;padding-top:12px}' +
     '.ltC>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:28px;font-size:15.5px;color:#F0CE6B}.ltC>summary::-webkit-details-marker{display:none}.ltC>summary::after{content:"▾";transition:transform .2s}.ltC[open]>summary::after{transform:rotate(180deg)}' +
@@ -539,7 +539,26 @@
     var PX = c.empate ? root.OVALector : root.OVALectorUS, pl = lt.pel != null ? lt.pel : PX && PX.delPeligro ? PX.delPeligro(lt.x, lt.hs, lt.T) : ''; if (pl) m = /casi lo mismo/.test(m) || !m ? pl : m + ' ' + pl;   /* si el modelo y el precio dicen lo mismo, esa línea la ocupa el peligro */
     var emp = lt.T.pf < 0.5 && lt.T.con && lt.T.con.a === 'x' ? 'Ojo con el empate si te gusta ' + lt.x[lt.T.fav].c + '. ' : '';
     var cb = root.OVALector.cambios(c, lt, c._mem);
+    /* LA CONCLUSIÓN PRIMERO (26-dic-2026, pedida por Osvaldo: «tantas cosas que dicen»): qué hacer, con qué se compra y hasta cuánto; después el porqué */
+    var cn = d ? conclusion(c, d, lt) : null; lt._cn = cn; if (cn) { if (/casi lo mismo/.test(m)) m = '';
+      var Fv = lt.x && lt.x[lt.T.fav], Ot = lt.x && lt.x[lt.T.fav === 'l' ? 'v' : 'l']; if (Fv && Ot && c.f && c.mod && cn.p !== lt.T.t) m = m.replace(/^Tu modelo le da (\d+)% y el precio (\d+)%\./, 'Que gane ' + Fv.c + ': tu modelo $1%, el precio $2%.').replace(/^Tu modelo ve distinto: le da más al otro\./, 'Para ganar, tu modelo le da más a ' + Ot.c + '.');   /* la jugada no es de quién gana: que quede claro de qué habla */
+      return '<p class="ltE ' + e[0] + '"><i></i>' + lt.T.nivel + '. ' + e[1] + '</p><p class="ltV1">' + cn.v + '</p>' + (cn.j ? '<p class="ltV2">' + cn.j + '</p>' : '') + (cn.p ? '<p class="ltV3">' + esc(cn.p) + '</p>' : '') + (emp || m ? '<p class="ltS">' + esc(emp + m) + '</p>' : '') + (cb ? '<p class="ltCb">' + esc(cb) + '</p>' : ''); }
     return '<p class="ltE ' + e[0] + '"><i></i>' + lt.T.nivel + '. ' + e[1] + '</p><p class="ltL">' + esc(lt.T.t) + '</p>' + (emp || m ? '<p class="ltS">' + esc(emp + m) + '</p>' : '') + (cb ? '<p class="ltCb">' + esc(cb) + '</p>' : '');
+  }
+  /* el porqué tiene que hablar de ESA jugada: el titular del partido habla del favorito, así que solo sirve si la jugada va con él. Si no, con los 3 filtros la razón de la jugada
+     (la tarjeta «A favor» no sale) y sin ellos nada, porque la tarjeta «A favor» ya la dice */
+  function porque(lt) {
+    var g = lt.jg, X = root.OVALector; if (!g) return lt.T.t; var s = X && X.ladoJ ? X.ladoJ(g.j.id) : ''; if (s && s === String(lt.T.fav || '').toUpperCase()) return lt.T.t; return lt.fi && lt.pj && lt.pj.fa[0] || '';
+  }
+  function conclusion(c, d, lt) { var o = queHacer(c, d, lt); o.p = porque(lt); return o; }
+  function queHacer(c, d, lt) {
+    var g = lt.jg, C = root.OVACalculadora, f = lt.fi && lt.fi.r; if (d.corta && d.est === 'no') return { v: 'Todavía no se sabe', j: '' }; if (!g) return { v: 'Pásalo', j: 'Aquí no hay ninguna jugada que valga la pena.' };
+    var j = g.j, k = j.kal && C && C.enKalshi && d.g ? C.enKalshi(d.g, j) : null, n = k ? '<b>' + k.s + ' a «' + esc(k.m) + '»</b>' : '<b>' + claro(j, c).t + '</b>', t = Math.min(75, Math.floor(100 * j.p + 3.05));
+    if (!g.ova) return { v: 'Pásalo', j: 'Si la juegas igual: ' + n + ', hasta ' + t + '¢.' };
+    if (d.est === 'casi') return { v: 'Espera el precio', j: n + ', cuando baje a ' + t + '¢.' };
+    if (f === 'es' || d.est === 'es') return { v: 'Espera', j: n + ', hasta ' + t + '¢, si se confirma lo que falta.' };
+    if (f === 'div') return { v: 'Piénsala', j: n + ', hasta ' + t + '¢. Un agente no está de acuerdo.' };
+    return { v: 'Juégala', j: n + ', hasta ' + t + '¢.' };
   }
   /* la jugada, dicha como se compra en Kalshi. Si OVA no la escoge, lo dice y dice por qué */
   function jugadaLt(c, d, lt) {
@@ -549,7 +568,7 @@
       no = !z ? '' : j.c - 100 * j.p > 3.05 ? 'cuesta más de lo que vale' : f < 2 ? c.leer ? 'su regla pide 2 razones en cómo vienen jugando los equipos y ' + (f ? 'solo hay ' + f : 'no hay ninguna') : 'pide 2 razones a favor y ' + (f ? 'solo encontró ' + f : 'no encontró ninguna') : en >= f ? 'tiene tantas razones en contra como a favor' : 'no pasa su regla'; }
     return '<div class="pvJug">' + aro(j.p, d.est === 'si' && !(lt.fi && /^(es|div)$/.test(lt.fi.r)) ? 'si' : '') + '<div class="t"><div class="k">' + (g.ova ? '★ LA JUGADA DE OVA' : 'LA QUE MÁS SALE') + '</div><div class="ltJ">' + (k ? '<span class="ltK">' + k.s + '</span> a «' + esc(k.m) + '»' : q.t) + '</div>' +
       '<div class="s">' + (k ? 'En Kalshi cuesta ' : 'En la casa cuesta ') + Math.round(j.c) + '¢: ' + gana10(j) + '</div></div></div>' +
-      '<div class="ltP"><p><b>Se pierde si</b> ' + full.pierde + ': ' + (100 - pc(j.p)) + ' de cada 100.</p>' + (no && d.corta ? '<p class="m">Faltan precios de Kalshi: puede haber otra mejor.</p>' : no ? '<p class="m">OVA no la escoge porque ' + no + '.</p>' : '') + '</div>' + (d.aviso ? '<div class="pvAviso">' + esc(d.aviso) + '</div>' : '');
+      '<div class="ltP"><p><b>Se pierde si</b> ' + full.pierde + ': ' + (100 - pc(j.p)) + ' de cada 100.</p>' + (no && d.corta ? '<p class="m">Faltan precios de Kalshi: puede haber otra mejor.</p>' : no ? '<p class="m">OVA no la escoge porque ' + no + (j.kal && Math.round(j.c) > pc(j.p) && !/más de lo que vale/.test(no) ? ', y cuesta ' + (Math.round(j.c) - pc(j.p)) + '¢ más que su %' : '') + '.</p>' : '') + '</div>' + (d.aviso ? '<div class="pvAviso">' + esc(d.aviso) + '</div>' : '');
   }
   var IC = { ok: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3DD68C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.6L16 9.6"/></svg>',
     no: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF8A7F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.4M12 16.3v.1"/></svg>' };
@@ -579,7 +598,9 @@
   /* la lectura completa: si el agente la escribió, primero la suya; la que arma OVA con sus números va siempre */
   function completaLt(c, lt, abierta, prop) {
     var ag = c._ag, P = function (l) { return l.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''); }, h = '', nt = '';
-    var ova = lt.tx.map(function (z) { return '<div class="ltT"><h4>' + esc(z.t) + '</h4><p>' + esc(z.p) + '</p></div>'; }).join('');
+    /* lo que ya se dijo arriba (la conclusión y las dos razones) no se repite aquí */
+    var ya = lt.pj ? [lt.pj.fa[0], lt.pj.co[0]].filter(Boolean) : [], sinRep = function (z) { var t = z.p; ya.forEach(function (y) { t = t.split(y).join(' ').split(y.replace(/\.$/, '')).join(' '); }); t = t.replace(/^[\s.,]+/, '').replace(/\s+/g, ' ').trim(); if (t === z.p) return z; t = t.replace(/^(Además,|Y) /, ''); return { t: z.t, p: t ? t.charAt(0).toUpperCase() + t.slice(1) : '' }; };
+    var ova = lt.tx.filter(function (z) { return z.t !== 'Con qué me quedo'; }).map(sinRep).filter(function (z) { return z.p; }).map(function (z) { return '<div class="ltT"><h4>' + esc(z.t) + '</h4><p>' + esc(z.p) + '</p></div>'; }).join('');
     if (ag && (ag.n || []).length) nt = '<div class="ltT"><h4>Lo que dicen las noticias</h4>' + (ag.l ? '' : '<p>' + esc(ag.x || '') + '</p>') + ag.n.map(function (n) { return '<p class="n">' + esc(n.t) + (/^https:\/\//.test(n.u || '') ? ' <a href="' + esc(n.u) + '" target="_blank" rel="noopener">' + esc(n.f || 'Ver') + '</a>' : '') + '</p>'; }).join('') + '</div>';
     if (ag && (ag.l || []).length) h = '<div class="ltT ltAg">' + P(ag.l) + '<p class="m">La escribió el agente ' + hace(ag.t) + (lt.x.once ? ', antes de la alineación' : '') + '.</p></div>' + pickAg(c, lt) + nt + '<details class="ltQ ltN2"' + (prop ? ' open' : '') + ' data-lt-prop><summary>Cómo lo lee OVA con sus números</summary>' + ova + '</details>';
     else h = ova + nt;
@@ -598,8 +619,9 @@
   function hablando(c) { return !!(HABLA && HABLA.k === c._id); }
   function hablar(btn, c, lt) {
     var V = root.speechSynthesis; if (!V || (!lt && !(c._ag && c._ag.l))) return; var era = !!(HABLA && HABLA.k === c._id); if (HABLA) root.clearTimeout(HABLA.t); HABLA = null; try { if (V.speaking || V.pending) V.cancel(); } catch (e) { } if (era) { try { if (root.navigator.audioSession) root.navigator.audioSession.type = 'auto'; } catch (e) { } btn.innerHTML = VOZ[0]; return; }
-    var ag = c._ag, t = [lt ? lt.x.l.c + ' contra ' + lt.x.v.c + '. ' + lt.T.t : c.visita + ' en casa de ' + c.local + '.'].concat(ag && ag.l ? ag.l : lt.tx.map(function (z) { return z.p; }));
-    if (lt && ag && ag.l) { var q = lt.tx.filter(function (z) { return z.t === 'Con qué me quedo'; })[0]; if (q) t.push(q.p); }
+    var cz = lt && lt._cn, fz = cz ? 'Conclusión: ' + cz.v + '. ' + (cz.j || '').replace(/<[^>]*>/g, '').replace(/¢/g, ' centavos') : '';   /* la voz termina con lo mismo que dice arriba */
+    var ag = c._ag, t = [lt ? lt.x.l.c + ' contra ' + lt.x.v.c + '. ' + lt.T.t : c.visita + ' en casa de ' + c.local + '.'].concat(ag && ag.l ? ag.l : lt.tx.filter(function (z) { return !fz || z.t !== 'Con qué me quedo'; }).map(function (z) { return z.p; }));
+    if (fz) t.push(fz); else if (lt && ag && ag.l) { var q = lt.tx.filter(function (z) { return z.t === 'Con qué me quedo'; })[0]; if (q) t.push(q.p); }
     decir(btn, c, V, t.map(function (x) { return x.replace(/[«»]/g, '').replace(/(\d)-(\d)/g, '$1 a $2').replace(/¢/g, ' centavos'); }));
   }
   /* Una frase detrás de otra, sin llenar la cola: en el iPhone, cancel() seguido de speak() puede tragarse lo que viene, y la cola se traba (24-dic-2026: a Osvaldo no se le oía).
@@ -997,7 +1019,7 @@
     return it;
   }
 
-  var API = { sirve: sirve, horaTxt: horaTxt, estilo: estilo, aro: aro, cabecera: cabecera, ultimos5: ultimos5, icono: icono, activo: activo, montar: montar, montarNBA: montarNBA, montarUS: montarUS, barrasUS: barrasUS, montarGen: montarGen, calificarUS: calificarUS, sec: sec, esc: esc, item: item, calificar: calificar, seCalifica: seCalifica, americana: americana, marcadores: marcadores, temporada: temporada, conf: conf, GRUPO: GRUPO, KEY: KEY };
+  var API = { conclusion: conclusion, sirve: sirve, horaTxt: horaTxt, estilo: estilo, aro: aro, cabecera: cabecera, ultimos5: ultimos5, icono: icono, activo: activo, montar: montar, montarNBA: montarNBA, montarUS: montarUS, barrasUS: barrasUS, montarGen: montarGen, calificarUS: calificarUS, sec: sec, esc: esc, item: item, calificar: calificar, seCalifica: seCalifica, americana: americana, marcadores: marcadores, temporada: temporada, conf: conf, GRUPO: GRUPO, KEY: KEY };
   root.OVAPartido = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   /* NBA: se engancha al final de pintarCuerpo (nba.html) */
