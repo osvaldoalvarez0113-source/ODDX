@@ -233,94 +233,139 @@
     "cambia": "Si Van Dijk no sale en la alineación, yo la pasaría."
    }
   },
+  "401878734": {
+   "t": 1798293691447,
+   "n1": 1798293691447,
+   "j": {
+    "id": "V",
+    "l": null
+   },
+   "v": "opinion",
+   "c": "Brighton nunca ganó en liga Premier en la cancha de Fulham",
+   "m": "Los datos de OVA son ciertos, pero a Brighton le cuesta meter fuera y este rival se le atraviesa. El empate también la tumba.",
+   "d": [
+    [
+     "Historial",
+     "Brighton ganó solo uno de 12 partidos de Premier contra Fulham y ninguno en esa cancha."
+    ],
+    [
+     "Brighton fuera",
+     "Se quedó sin meter en cuatro de ocho de liga, y le crean más de lo que le meten."
+    ],
+    [
+     "Bajas de Fulham",
+     "Robinson y Charles están suspendidos, y Sessegnon lesionado. Eso ayuda a la jugada."
+    ],
+    [
+     "Alineaciones",
+     "Brighton sale con los que se esperaban, sin Dunk ni Mitoma. Fulham va con Muniz e Iwobi arriba."
+    ]
+   ],
+   "n": [
+    {
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/fulham-vs-brighton-lineups-team-news-robinson-charles-26-december.html"
+    },
+    {
+     "f": "101 Great Goals",
+     "u": "https://www.101greatgoals.com/football/premier-league/fulham-vs-brighton-live-team-news-line-ups-where-to-watch-tv-channel-online-stream/"
+    }
+   ],
+   "r": {
+    "duda": "El modelo confía en Brighton menos que el precio. ¿Está cobrando de más por ir 3.º?",
+    "pesa": "Fulham lleva ocho de liga sin ganar y le faltan Robinson y Charles, suspendidos. Eso explica el favorito, pero no quita el riesgo del empate.",
+    "ojo": "Brighton se queda sin meter en la mitad de sus salidas y ahí nunca ganó en Premier.",
+    "cambia": "Si Muniz se cae a última hora con Fulham, la vería mejor."
+   }
+  },
   "401879196": {
-   "t": 1798250423520,
+   "t": 1798293691447,
    "n1": 1798250423520,
    "j": {
     "id": "V",
     "l": null
    },
    "v": "pasa",
-   "c": "Ipswich llega sin técnico fijo y sin ganar en diez",
-   "m": "Los datos de OVA son ciertos. Las bajas atrás de Brentford y el técnico interino preocupan, pero no alcanzan para tumbarla.",
+   "c": "Brentford sale con su ataque, pero con Balcombe en el arco",
+   "m": "Ya salieron las alineaciones. El portero es Balcombe y no Valdimarsson, pero arriba Brentford va con Thiago, Ouattara y Damsgaard.",
    "d": [
     [
-     "Ipswich",
-     "Echó a Gary O'Neil el 20 de diciembre; dirige Sone Aluko por primera vez. Perdió cuatro seguidos de liga."
-    ],
-    [
      "Portero de Brentford",
-     "Kelleher está suspendido y se espera a Valdimarsson, que recibió tres goles ante Newcastle."
+     "Kelleher cumple suspensión y sale Balcombe; Valdimarsson, que era el esperado, va a la banca."
     ],
     [
-     "Defensa de Brentford",
-     "También faltan Collins, Henry, Hickey y Schuster."
+     "Ataque de Brentford",
+     "Thiago, Ouattara, Anthony y Damsgaard son titulares."
     ],
     [
-     "Brentford fuera",
-     "Perdió uno de siete, con triunfos en Manchester United y Fulham; el riesgo es el empate."
+     "Ipswich",
+     "Dirige Sone Aluko, interino tras la salida de Gary O'Neil. Arriba salen Flemming, Clarke y Fatawu."
+    ],
+    [
+     "Lo que preocupa",
+     "Brentford viene de perder 4–1 en su casa con Newcastle."
     ]
    ],
    "n": [
     {
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/ipswich-town-vs-brentford-lineups-team-news-aluko-kelleher-26-december.html"
+     "f": "101 Great Goals",
+     "u": "https://www.101greatgoals.com/football/premier-league/ipswich-vs-brentford-live-team-news-line-ups-where-to-watch-tv-channel-online-stream/"
     },
     {
-     "f": "The Hard Tackle",
-     "u": "https://thehardtackle.com/round-up/2026/12/26/ipswich-town-vs-brentford-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/ipswich-town-vs-brentford-lineups-team-news-aluko-kelleher-26-december.html"
     }
    ],
    "r": {
-    "duda": "¿Aguanta Brentford fuera sin su portero y con la defensa remendada?",
-    "pesa": "Creo que sí: Ipswich perdió los últimos cuatro, casi no mete y estrena técnico interino.",
-    "ojo": "Brentford empata mucho fuera, y con empate se pierde la jugada.",
-    "cambia": "Si a Brentford le falta otro titular atrás, yo la pasaría."
+    "duda": "El modelo ve a Brentford mejor que el precio, pero no cuenta las bajas. ¿Pesan tanto?",
+    "pesa": "Las bajas están atrás; el ataque sale con Thiago, Ouattara y Damsgaard, contra un Ipswich que perdió cuatro seguidos y recibe muchos goles.",
+    "ojo": "Estrena portero, Balcombe, con la defensa remendada, y fuera empata mucho.",
+    "cambia": "Si Thiago se cae a última hora, yo la pasaría."
    }
   },
   "401879197": {
-   "t": 1798257565998,
+   "t": 1798293691447,
    "n1": 1798250423520,
    "j": {
     "id": "h05",
     "l": null
    },
    "v": "opinion",
-   "c": "Sunderland llega sin Brobbey ni Xhaka, y Everton sin Garner",
-   "m": "Faltan piezas que arman y rematan en los dos equipos. Con un solo delantero claro por lado, el primer tiempo puede salir trabado y sin gol.",
+   "c": "Isidor va a la banca y Sunderland sale con cinco defensas",
+   "m": "Ya salieron las alineaciones: Sunderland va con un solo delantero y mucha gente atrás. El primer tiempo puede salir cerrado.",
    "d": [
     [
-     "Ataque de Sunderland",
-     "Brobbey está fuera por el muslo e Isidor es duda; se espera a Tutierov solo arriba."
+     "Alineación de Sunderland",
+     "Tuterov va solo arriba; Isidor empieza en la banca. Brobbey y Xhaka no están en la lista."
     ],
     [
-     "Medio campo",
-     "Xhaka no está por lesión y Le Fee es duda por la rodilla. En Everton, Garner cumple suspensión."
+     "Defensas",
+     "Salen Hume, Mukiele, Danso, O'Nien y Reinildo, los cinco de corte defensivo."
     ],
     [
-     "A favor de la jugada",
-     "Sunderland empató 2–2 con Crystal Palace en su último juego y ya perdía por dos al descanso."
+     "Alineación de Everton",
+     "Barry arriba, con Grealish, Dibling y Dewsbury-Hall. Garner no está, por suspensión."
     ],
     [
      "Sin confirmar",
-     "No encontré cuántos goles de estos equipos caen antes del descanso; las alineaciones todavía no son oficiales."
+     "La alineación la vi en un solo sitio de prensa, no en la página de los equipos."
     ]
    ],
    "n": [
     {
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/everton/injury-news/team-news/everton-vs-sunderland-injury-suspension-list-predicted-xis_611719.html"
+     "f": "101 Great Goals",
+     "u": "https://www.101greatgoals.com/football/premier-league/everton-vs-sunderland-live-team-news-line-ups-where-to-watch-tv-channel-online-stream/"
     },
     {
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/everton-vs-sunderland-lineups-team-news-garner-xhaka-26-december.html"
+     "f": "FotMob",
+     "u": "https://www.fotmob.com/matches/sunderland-vs-everton/2fgq72"
     }
    ],
    "r": {
-    "duda": "A los dos les faltan piezas arriba. ¿Da para un gol antes del descanso?",
-    "pesa": "Everton mete más en su casa y Sunderland recibe muchos goles fuera. Eso la sostiene, pero por poco.",
-    "ojo": "Sunderland va sin Brobbey ni Xhaka y Everton sin Garner: puede salir trabado.",
-    "cambia": "Si Isidor tampoco sale con Sunderland, yo la pasaría."
+    "duda": "Sunderland sale con muchos defensas. ¿Cae un gol antes del descanso?",
+    "pesa": "Everton mete más en su casa, sale con Grealish y Barry, y Sunderland recibe muchos goles fuera. Ayuda, pero casi todo depende de Everton.",
+    "ojo": "Sunderland deja a Isidor en la banca y no tiene a Brobbey ni a Xhaka: ataca con poco.",
+    "cambia": "Si Grealish o Barry se caen a última hora, yo la pasaría."
    }
   },
   "401892995": {
@@ -489,6 +534,51 @@
     "pesa": "Wild permite pocos tiros y crea más que Jets, que además perdió a Vilardi. Ya le ganó 3-1 en Minnesota este mes, y eso pesa más que una sola noche mala.",
     "ojo": "Los dos porteros de Wild salieron golpeados del último juego y no se sabe quién empieza.",
     "cambia": "Si anuncian a Gustavsson en vez de Wallstedt, yo esperaría: sus números este año son bastante peores."
+   }
+  },
+  "401893002": {
+   "t": 1798293691447,
+   "n1": 1798293691447,
+   "j": {
+    "id": "L",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Flames viene mal, pero Canucks llega sin Pettersson ni Demko",
+   "m": "Los récords y las bajas son ciertos. La mala racha de Flames preocupa, pero Canucks llega con más bajas y no encontré con qué tumbarla.",
+   "d": [
+    [
+     "Bajas de Canucks",
+     "Pettersson, el centro, está en duda día a día por un golpe en la cabeza. Demko, DeBrusk, Buium y Chytil siguen fuera."
+    ],
+    [
+     "Bajas de Flames",
+     "Bahl no vuelve esta temporada; Parekh y Othmann también aparecen fuera."
+    ],
+    [
+     "En contra",
+     "Canucks le ganó 4–1 en octubre, y Flames perdió sus últimos cinco."
+    ],
+    [
+     "Sin confirmar",
+     "Todavía no anuncian los porteros titulares de ninguno de los dos."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Fox Sports",
+     "u": "https://www.foxsports.com/articles/nhl/flames-bring-losing-streak-into-home-matchup-against-the-canucks"
+    },
+    {
+     "f": "Covers",
+     "u": "https://www.covers.com/sport/hockey/nhl/matchup/382885"
+    }
+   ],
+   "r": {
+    "duda": "Flames perdió cinco seguidos. ¿Se le puede creer como favorito?",
+    "pesa": "Crea más ocasiones de las que mete y enfrenta a un equipo que perdió 29 y llega sin Demko en el arco. Alcanza, pero sin sobrar.",
+    "ojo": "Flames recibe muchos goles, no tiene a Bahl atrás y Canucks ya le ganó 4–1 en octubre.",
+    "cambia": "Si Pettersson vuelve hoy con Canucks, yo esperaría."
    }
   },
   "401909097": {
@@ -907,5 +997,5 @@
    }
   }
  },
- "hecho": 1798286912560
+ "hecho": 1798293691447
 }
