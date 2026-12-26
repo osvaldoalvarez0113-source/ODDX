@@ -127,7 +127,13 @@
      "f": "The False 9",
      "u": "https://thefalse9.com/2026/12/hull-city-vs-liverpool-lineups-team-news-van-dijk-araujo-26-december.html"
     }
-   ]
+   ],
+   "r": {
+    "duda": "El precio va con Liverpool, pero tu modelo le da más a Hull.",
+    "pesa": "Le creo al precio: Hull va sin McBurnie, su goleador, y casi sin laterales. Tu modelo no cuenta las bajas.",
+    "ojo": "Hull no ha perdido en su casa, y Liverpool no ganó en sus dos últimas salidas.",
+    "cambia": "Si Van Dijk no sale en la alineación, yo la pasaría."
+   }
   },
   "401879196": {
    "t": 1798250423520,
@@ -166,7 +172,13 @@
      "f": "The Hard Tackle",
      "u": "https://thehardtackle.com/round-up/2026/12/26/ipswich-town-vs-brentford-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
     }
-   ]
+   ],
+   "r": {
+    "duda": "¿Aguanta Brentford fuera sin su portero y con la defensa remendada?",
+    "pesa": "Creo que sí: Ipswich perdió los últimos cuatro, casi no mete y estrena técnico interino.",
+    "ojo": "Brentford empata mucho fuera, y con empate se pierde la jugada.",
+    "cambia": "Si a Brentford le falta otro titular atrás, yo la pasaría."
+   }
   },
   "401879197": {
    "t": 1798257565998,
@@ -205,7 +217,13 @@
      "f": "The False 9",
      "u": "https://thefalse9.com/2026/12/everton-vs-sunderland-lineups-team-news-garner-xhaka-26-december.html"
     }
-   ]
+   ],
+   "r": {
+    "duda": "A los dos les faltan piezas arriba. ¿Da para un gol antes del descanso?",
+    "pesa": "Everton mete más en su casa y Sunderland recibe muchos goles fuera. Eso la sostiene, pero por poco.",
+    "ojo": "Sunderland va sin Brobbey ni Xhaka y Everton sin Garner: puede salir trabado.",
+    "cambia": "Si Isidor tampoco sale con Sunderland, yo la pasaría."
+   }
   },
   "401909097": {
    "t": 1798214728609,
