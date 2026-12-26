@@ -258,7 +258,7 @@
     '@keyframes pvSube{from{transform:scaleY(0)}}@media (prefers-reduced-motion:reduce){.pvU5 .bs>i,.pvBs i u{animation:none}}';
   /* el lector (lector.js): fino, sin cajas de más */
   CSS += '.ltE{display:flex;align-items:center;gap:9px;font-size:15px;margin:0 0 9px;color:var(--mut)}.ltE i{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}.ltE.si{color:#3DD68C}.ltE.es{color:#FFB224}.ltE.no{color:var(--mut)}' +
-    '.rzP{padding:14px 0;border-top:1px solid var(--line2)}.rzP:first-child{border-top:0;padding-top:0}.rzP h4{margin:0 0 5px;font-size:13px;font-weight:500;color:var(--mut)}.rzP p{margin:0;font-size:16.5px;line-height:1.5;color:var(--txt);text-wrap:pretty}.rzM{margin-top:16px}' +
+    '.agT{margin:0 0 4px!important;font-size:19px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}.agH{margin:12px 0 0;padding-top:14px;border-top:1px solid var(--line2);font-size:15.5px;line-height:1.45;color:var(--txt)}.rzM{margin-top:16px}' +
     '.ltV1{font-size:29px;line-height:1.15;font-weight:300;margin:0 0 4px;color:var(--txt)}.ltV2{font-size:16.5px;line-height:1.4;margin:0;color:var(--txt)}.ltV2 b{color:#F0CE6B;font-weight:500}.ltV3{font-size:15px;line-height:1.45;margin:10px 0 0;color:#D9CFB8;text-wrap:pretty}.ltL{font-size:20px;line-height:1.34;margin:0;color:var(--txt);text-wrap:pretty}.ltS{font-size:14.5px;line-height:1.45;color:var(--mut);margin:9px 0 0}.ltS b{color:var(--txt);font-weight:500}.ltJ{font-size:20.5px;line-height:1.24;font-weight:500;margin:4px 0 2px;color:var(--txt);text-wrap:balance}.ltJ .ltK{color:#F0CE6B}' +
     '.ltP{border-top:1px solid var(--line2);margin-top:14px;padding-top:11px;font-size:14.5px;line-height:1.45}.ltP p{margin:0}.ltP p+p{margin-top:5px}.ltP b{color:#FF8A7F;font-weight:500}.ltP .m,.ltT .m,.ltU .m{color:var(--mut)}' +
     '.ltR{display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 10px;font-size:15px;line-height:1.42}.ltR small{display:block;font-size:13px;color:var(--mut);margin-top:1px}.ltR+.ltR{border-top:1px solid var(--line2);margin-top:12px;padding-top:12px}' +
@@ -457,15 +457,6 @@
       (d.j ? '<small>De cada 10 así, acierta cerca de ' + Math.round(10 * j.p) + '.</small>' : '') + '</div>' +
       (ok ? '<button type="button" class="pvBtn' + (d.j ? '' : ' pvBtS') + '" data-pv-guardar="' + esc(j.id) + '" data-pv-l="' + esc(lin(j)) + '">' + (d.j ? 'Guardar pick' : 'Guardar igual') + '</button>' : '<small style="max-width:120px">Esta no se califica sola: anótala tú</small>') + '</div>';
   }
-  /* EL RAZONAMIENTO (26-dic-2026, pedido por Osvaldo con muestra: «que piense, no que cuente razones»): lo escribe el agente 2 (ataques.json → r = {duda, pesa, ojo, cambia}).
-     Solo si es de la jugada que se ve; sin él queda la pantalla de antes. «cambia» va arriba, pegado al veredicto. No toca la jugada, la regla ni ningún % */
-  function razonDe(c, d, lt) { var a = c._aq, r = a && a.r; return r && d && lt.jg && lt.jg.ova && lt.fi && a.j.id === lt.jg.j.id && ['duda', 'pesa', 'ojo', 'cambia'].every(function (k) { return typeof r[k] === 'string' && r[k]; }) ? r : null; }
-  var AV_HORA = /^(Falta la alineación|Todavía puede salir una baja)/;
-  function cuandoRz(c, d) { var m = AV_HORA.exec(d.aviso || ''); if (!m) return ''; var h = reloj12(c.ts - 36e5), a = /^1:/.test(h) ? 'la ' : 'las '; return (m[1].charAt(0) === 'F' ? 'La alineación sale cerca de ' : 'Vuelve a mirar cerca de ') + a + h.replace(/\.$/, '') + '.'; }
-  function razonHtml(c, d, lt, r) {
-    var F = function (k, t) { return '<div class="rzP"><h4>' + k + '</h4><p>' + esc(t) + '</p></div>'; }, vieja = d.i && d.i.once && c._aq.t < c.ts - 48e5;
-    return '<section class="pvSec">' + F('La duda', r.duda) + F('Lo que más pesa', r.pesa) + F('Por qué no me confío', r.ojo) + '<p class="pvNota">Es la opinión del agente 2, ' + hace(c._aq.t) + (vieja ? ', antes de la alineación' : '') + '. No cambia el %.</p></section>';
-  }
   function pintarDecidir(pane, c, d) {
     var dec = pane.querySelector('[data-pv-dec]'); if (!dec) return;
     var dd = d && typeof d === 'object' && !d.sin ? d : null;
@@ -473,11 +464,11 @@
     if (lt) {
       if (dd && c._ex && !c._memv) { c._memv = 1; try { c._mem = root.OVALector.memoria(c, lt); } catch (e) { } }
       var tod = dec.querySelector('[data-lt-todo]'), lg = dec.querySelector('.ovaLiga'), rs = dec.querySelector('[data-pv-resto]'), abt = [].map.call(dec.querySelectorAll('[data-pv-caja][aria-expanded="true"]'), function (x) { return x.getAttribute('data-pv-caja'); })[0], gu = dec.querySelector('.pvBtn[disabled]');
-      var fi = dd && lt.jg && lt.jg.ova && root.OVALector.filtros ? root.OVALector.filtros(dd, c._ag, c._aq) : null; lt.fi = fi; var rz = lt.rz = razonDe(c, dd, lt), fiH = fi ? filtrosHtml(c, dd, lt, fi, !!(dec.querySelector('[data-lt-fi]') || {}).open) : '';
+      var fi = dd && lt.jg && lt.jg.ova && root.OVALector.filtros ? root.OVALector.filtros(dd, c._ag, c._aq) : null; lt.fi = fi;
       dec.querySelector('[data-pv-jug]').innerHTML = lecturaHtml(c, dd, lt);
-      dec.querySelector('[data-pv-op]').innerHTML = dd ? '<section class="pvSec">' + jugadaLt(c, rz && AV_HORA.test(dd.aviso || '') ? Object.assign({}, dd, { aviso: '' }) : dd, lt) + '</section>' + (rz ? razonHtml(c, dd, lt, rz) : (fi ? fiH : razonesLt(lt, c._av && lt.jg && lt.jg.ova && X_turno(c))) + tresHtml(c, dd)) : '<section class="pvSec">' + jugadaHtml(c, d) + '</section>';
+      dec.querySelector('[data-pv-op]').innerHTML = dd ? '<section class="pvSec">' + jugadaLt(c, dd, lt) + '</section>' + (fi ? agentesHtml(c, dd, lt, fi) : razonesLt(lt, c._av && lt.jg && lt.jg.ova && X_turno(c)) + tresHtml(c, dd)) : '<section class="pvSec">' + jugadaHtml(c, d) + '</section>';
       lt._g = dd && dd.g || null; var todo = completaLt(c, lt, !!(tod && tod.open), !!(dec.querySelector('[data-lt-prop]') || {}).open), LG = '<div data-pv-liga></div>';
-      rs.innerHTML = (rz ? todo.replace(/<\/details>$/, function () { return '<div class="rzM">' + fiH + tresHtml(c, dd) + LG + '</div></details>'; }) : todo + LG) + (dd ? barraHtml(c, dd, lt.jg) : '');
+      rs.innerHTML = (fi ? todo.replace(/<\/details>$/, function () { return revisoHtml(fi) + '<div class="rzM">' + tresHtml(c, dd) + LG + '</div></details>'; }) : todo + LG) + (dd ? barraHtml(c, dd, lt.jg) : '');
       if (lg) rs.querySelector('[data-pv-liga]').appendChild(lg); if (abt) { var bx = dec.querySelector('[data-pv-caja="' + abt + '"]'), ms = dec.querySelector('[data-pv-mas="' + abt + '"]'); if (bx && ms) { bx.setAttribute('aria-expanded', 'true'); ms.hidden = false; } }
       if (gu) { var bg = dec.querySelector('.pvBtn[data-pv-guardar="' + gu.getAttribute('data-pv-guardar') + '"]'); if (bg) { bg.disabled = true; bg.textContent = '✓ Guardado'; } }
       pane._pvD = dd; pane._pvListo = true; return;
@@ -501,7 +492,7 @@
       if (d) pane._pvOk = Date.now(); pintarDecidir(pane, c, d == null ? 'nada' : d); pintarHora(pane, c);
       pintarJugadas(pane.parentNode, c, d);
       var X = root.OVALector; c._id = (c.p && c.p.id) || (d && d.g && d.g.id) || ''; if (X && c._id) { var otra = function () { if (!root.document.contains(pane)) return; pintarDecidir(pane, c, pane._pvRaw); pintarJugadas(pane.parentNode, c, pane._pvD); };
-        var XE = c.empate ? X : root.OVALectorUS; if (XE) XE.extra(c).then(function (e) { if (e) { c._ex = e; otra(); } }); if (XE && XE.peligro) XE.peligro(c.dep).then(function (p) { if (p) { c._pel = p; otra(); } }); X.agente(c._id).then(function (a) { if (a) { c._ag = a; otra(); } }); X.ataque(c._id).then(function (a) { if (a) { c._aq = a; otra(); } }); if (X.vivos) X.vivos().then(function (s) { if (s) { c._av = 1; if (X_turno(c)) otra(); } }); }
+        var XE = c.empate ? X : root.OVALectorUS; if (XE) XE.extra(c).then(function (e) { if (e) { c._ex = e; otra(); } }); if (XE && XE.peligro) XE.peligro(c.dep).then(function (p) { if (p) { c._pel = p; otra(); } }); X.agente(c._id).then(function (a) { if (a) { c._ag = a; otra(); } }); X.ataque(c._id).then(function (a) { if (a) { c._aq = a; otra(); } }); if (X.historiaAg) X.historiaAg().then(function (h) { if (h) { c._fil = h; otra(); } }); if (X.vivos) X.vivos().then(function (s) { if (s) { c._av = 1; if (X_turno(c)) otra(); } }); }
     }, function () { if (root.document.contains(pane)) pintarDecidir(pane, c, 'error'); });
   }
   /* ---------- EL PARTIDO SE PONE AL DÍA SOLO (25-dic-2026, Osvaldo: a 44 minutos del juego seguía diciendo «Espera» y «vuelve 1 hora antes») ----------
@@ -553,7 +544,7 @@
     /* LA CONCLUSIÓN PRIMERO (26-dic-2026, pedida por Osvaldo: «tantas cosas que dicen»): qué hacer, con qué se compra y hasta cuánto; después el porqué */
     var cn = d ? conclusion(c, d, lt) : null; lt._cn = cn; if (cn) { if (/casi lo mismo/.test(m)) m = '';
       var Fv = lt.x && lt.x[lt.T.fav], Ot = lt.x && lt.x[lt.T.fav === 'l' ? 'v' : 'l']; if (Fv && Ot && c.f && c.mod && cn.p !== lt.T.t) m = m.replace(/^Tu modelo le da (\d+)% y el precio (\d+)%\./, 'Que gane ' + Fv.c + ': tu modelo $1%, el precio $2%.').replace(/^Tu modelo ve distinto: le da más al otro\./, 'Para ganar, tu modelo le da más a ' + Ot.c + '.');   /* la jugada no es de quién gana: que quede claro de qué habla */
-      if (lt.rz) { var hz = cuandoRz(c, d); return '<p class="ltV1">' + cn.v + '</p><p class="ltV2">' + cn.j.replace(/, si se confirma lo que falta\.$/, '.') + '</p><p class="ltV3">' + esc(lt.rz.cambia + (hz ? ' ' + hz : '')) + '</p>' + (cb ? '<p class="ltCb">' + esc(cb) + '</p>' : ''); }
+      if (lt.fi) return '<p class="ltV1">' + cn.v + '</p><p class="ltV2">' + cn.j + '</p>' + (cb ? '<p class="ltCb">' + esc(cb) + '</p>' : '');
       return '<p class="ltE ' + e[0] + '"><i></i>' + lt.T.nivel + '. ' + e[1] + '</p><p class="ltV1">' + cn.v + '</p>' + (cn.j ? '<p class="ltV2">' + cn.j + '</p>' : '') + (cn.p ? '<p class="ltV3">' + esc(cn.p) + '</p>' : '') + (emp || m ? '<p class="ltS">' + esc(emp + m) + '</p>' : '') + (cb ? '<p class="ltCb">' + esc(cb) + '</p>' : ''); }
     return '<p class="ltE ' + e[0] + '"><i></i>' + lt.T.nivel + '. ' + e[1] + '</p><p class="ltL">' + esc(lt.T.t) + '</p>' + (emp || m ? '<p class="ltS">' + esc(emp + m) + '</p>' : '') + (cb ? '<p class="ltCb">' + esc(cb) + '</p>' : '');
   }
@@ -569,7 +560,7 @@
     if (!g.ova) return { v: 'Pásalo', j: 'Si la juegas igual: ' + n + ', hasta ' + t + '¢.' };
     if (d.est === 'casi') return { v: 'Espera el precio', j: n + ', cuando baje a ' + t + '¢.' };
     if (f === 'es' || d.est === 'es') return { v: 'Espera', j: n + ', hasta ' + t + '¢, si se confirma lo que falta.' };
-    if (f === 'div') return { v: 'Piénsala', j: n + ', hasta ' + t + '¢. Un agente no está de acuerdo.' };
+    if (f === 'div') return { v: 'Piénsala', j: n + ', hasta ' + t + '¢. ' + ((lt.fi.a1 || {}).k === 'no' && (lt.fi.a2 || {}).k === 'no' ? 'Los dos agentes están en contra.' : 'Un agente está en contra.') };
     return { v: 'Juégala', j: n + ', hasta ' + t + '¢.' };
   }
   /* la jugada, dicha como se compra en Kalshi. Si OVA no la escoge, lo dice y dice por qué */
@@ -584,20 +575,26 @@
   }
   var IC = { ok: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3DD68C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.6L16 9.6"/></svg>',
     no: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF8A7F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.4M12 16.3v.1"/></svg>' };
-  /* los 3 filtros (lector.js → filtros): cerrado, el resultado, una razón y los tres circulitos (OVA, agente 1, agente 2); al tocarlo, qué dijo cada uno. Va en el sitio de «A favor / En contra» */
-  var FILT = { si: ['#3DD68C', 'Los tres de acuerdo'], casi: ['#FFB224', 'De acuerdo, falta el precio'], div: ['#FFB224', 'Dividido'], es: ['#FFB224', 'Espera'], falta: ['var(--mut)', 'Falta una opinión'] };
-  function filtrosHtml(c, d, lt, f, abierta) {
-    var col = { si: '#3DD68C', es: '#FFB224', no: '#FF8A7F', nada: '#6B6250' }, pt = { si: '<path d="M8 12.4l2.7 2.6L16 9.6"/>', es: '<path d="M12 7.5V12l3 2"/>', no: '<path d="M9 9l6 6M15 9l-6 6"/>', nada: '<path d="M9 12h6"/>' }, NQ = { si: 'de acuerdo', es: 'espera', no: 'en contra', nada: 'sin opinión' };
-    var sv = function (k, t, q) { return '<svg width="' + t + '" height="' + t + '" viewBox="0 0 24 24" fill="none" stroke="' + col[k] + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ' + (q ? 'role="img" aria-label="' + q + ': ' + NQ[k] + '"' : 'aria-hidden="true"') + '><circle cx="12" cy="12" r="9"/>' + pt[k] + '</svg>'; };
-    var fila = function (k, quien, q, t, pie) { return '<div class="ltR">' + sv(k, 24) + '<div><span class="fiQ">' + quien + '</span> · ' + q + (t ? '<small class="fiT">' + esc(t) + '</small>' : '') + (pie ? '<small>' + pie + '</small>' : '') + '</div></div>'; };
-    var C = root.OVACalculadora, ot = f.a1.otra && C && C.enKalshi && d.g ? C.enKalshi(d.g, { id: f.a1.otra.id, l: f.a1.otra.l, kal: true }) : null, j = lt.jg.j, R = FILT[f.r];
+  /* LOS AGENTES AL FRENTE (26-dic-2026, pedido por Osvaldo con video y muestra: las tarjetas de «la duda» no le decidían nada). Qué dijo cada uno, abierto, y cómo le ha ido a OVA cuando pasa esto (uno.json → fil), para no creerles de más */
+  /* antes: los 3 filtros (lector.js → filtros): cerrado, el resultado, una razón y los tres circulitos (OVA, agente 1, agente 2); al tocarlo, qué dijo cada uno. Va en el sitio de «A favor / En contra» */
+  function tituloAg(f) {
+    var a = f.a1.k, b = f.a2.k, V = '#3DD68C', R = '#FF8A7F', A = '#FFB224';
+    return f.a2.para ? [R, 'El agente 2 la para'] : a === 'no' && b === 'no' ? [R, 'Los agentes dicen no'] : a === 'si' && b === 'si' ? [V, 'Los agentes dicen sí'] : a === 'nada' || b === 'nada' ? (a === 'no' || b === 'no' ? [A, 'Un agente dice no'] : [A, 'Un agente dice sí']) : [A, 'Los agentes no se ponen de acuerdo'];
+  }
+  function historiaAg(f, H) {
+    var h = H && (f.r === 'casi' ? H.si : H[f.r]); if (!h || !h.n) return '';
+    return (f.r === 'div' ? 'Con algún agente en contra' : f.r === 'es' ? 'Cuando el agente 2 la para' : 'Con los dos agentes de acuerdo') + ', OVA ha ganado ' + h.si + ' de ' + h.n + '.' + (h.n < 30 ? ' Son pocas todavía.' : '');
+  }
+  function agentesHtml(c, d, lt, f) {
+    var col = { si: '#3DD68C', no: '#FF8A7F', nada: '#6B6250' }, pt = { si: '<path d="M8 12.4l2.7 2.6L16 9.6"/>', no: '<path d="M9 9l6 6M15 9l-6 6"/>', nada: '<path d="M9 12h6"/>' }, NQ = { si: 'de acuerdo', no: 'en contra', nada: 'sin opinión' };
+    var C = root.OVACalculadora, ot = f.a1.otra && C && C.enKalshi && d.g ? C.enKalshi(d.g, { id: f.a1.otra.id, l: f.a1.otra.l, kal: true }) : null, T = tituloAg(f), hi = historiaAg(f, c._fil);
+    var fila = function (x, quien, q, t) { return '<div class="ltR"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="' + col[x.k] + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="' + NQ[x.k] + '"><circle cx="12" cy="12" r="9"/>' + pt[x.k] + '</svg><div><span class="fiQ">' + quien + '</span> · ' + q + (x.t ? '<small class="fiT">' + esc(x.t) + '</small>' : '') + (x.k !== 'nada' && t ? '<small>' + mas1(hace(t)) + (d.i && d.i.once && t < c.ts - 48e5 ? ', antes de la alineación' : '') + '</small>' : '') + '</div></div>'; };
+    return '<section class="pvSec" data-lt-fi><h3 class="agT" style="color:' + T[0] + '">' + T[1] + '</h3>' + fila(f.a1, 'Agente 1, propone', f.a1.q + (ot ? ': ' + ot.s + ' a «' + esc(ot.m) + '»' : ''), f.t1) + fila(f.a2, 'Agente 2, la ataca', f.a2.q, f.t2) + (hi ? '<p class="agH">' + hi + '</p>' : '') + '<p class="pvNota">Es su opinión. No cambia la jugada ni el %.</p></section>';
+  }
+  /* lo que comprobó el agente 2, al final de «Leer el partido completo» */
+  function revisoHtml(f) {
     var links = (f.a2.n || []).filter(function (n) { return /^https:\/\//.test(n.u || ''); }).map(function (n) { return '<a href="' + esc(n.u) + '" target="_blank" rel="noopener">' + esc(n.f || 'Ver') + '</a>'; }).join(' · ');
-    return '<details class="pvSec ltC fi"' + (abierta ? ' open' : '') + ' data-lt-fi><summary><span class="fiR" style="color:' + R[0] + '">' + R[1] + '<small>' + esc(f.c || '') + '</small></span><span class="fi3">' + sv(f.ova, 22, 'OVA') + sv(f.a1.k, 22, 'Agente 1') + sv(f.a2.k, 22, 'Agente 2') + '</span></summary><div class="fiD">' +
-      fila(f.ova, 'OVA', f.ova === 'es' ? 'Le gusta, espera el precio' : 'La escoge', 'Sale ' + pc(j.p) + '% y cuesta ' + Math.round(j.c) + '¢.') +
-      fila(f.a1.k, 'Agente 1, propone', f.a1.q + (ot ? ': ' + ot.s + ' a «' + esc(ot.m) + '»' : ''), f.a1.t, f.a1.k !== 'nada' && f.t1 ? mas1(hace(f.t1)) : '') +
-      fila(f.a2.k, 'Agente 2, la ataca', f.a2.q, f.a2.t, f.a2.k !== 'nada' && f.t2 ? mas1(hace(f.t2)) : '') +
-      ((f.a2.d || []).length ? '<div class="ltT"><h4>Qué revisó el agente 2</h4>' + f.a2.d.map(function (x) { return '<p class="n"><b>' + esc(x[0]) + '.</b> ' + esc(x[1]) + '</p>'; }).join('') + (links ? '<p class="m">' + links + '</p>' : '') + '</div>' : '') +
-      '<p class="pvNota">Los agentes son Claude y opinan: no cambian la jugada ni el %. De acuerdo no es seguro: falla ' + (100 - pc(j.p)) + ' de cada 100.</p></div></details>';
+    return (f.a2.d || []).length ? '<div class="ltT"><h4>Qué revisó el agente 2</h4>' + f.a2.d.map(function (x) { return '<p class="n"><b>' + esc(x[0]) + '.</b> ' + esc(x[1]) + '</p>'; }).join('') + (links ? '<p class="m">' + links + '</p>' : '') + '</div>' : '';
   }
   /* mientras los agentes no la han mirado, cuándo pasan (lector.js → turno) */
   function X_turno(c) { var X = root.OVALector, x = c.x || {}; return X && X.turno && !c.fin ? X.turno(c.ts, x.dep || c.dep || 'fut', x.slug || c.slug) : ''; }
@@ -1046,7 +1043,7 @@
     return it;
   }
 
-  var API = { conclusion: conclusion, sirve: sirve, horaTxt: horaTxt, estilo: estilo, aro: aro, cabecera: cabecera, ultimos5: ultimos5, icono: icono, activo: activo, montar: montar, montarNBA: montarNBA, montarUS: montarUS, barrasUS: barrasUS, montarGen: montarGen, calificarUS: calificarUS, sec: sec, esc: esc, item: item, calificar: calificar, seCalifica: seCalifica, americana: americana, marcadores: marcadores, temporada: temporada, conf: conf, GRUPO: GRUPO, KEY: KEY };
+  var API = { conclusion: conclusion, tituloAg: tituloAg, historiaAg: historiaAg, sirve: sirve, horaTxt: horaTxt, estilo: estilo, aro: aro, cabecera: cabecera, ultimos5: ultimos5, icono: icono, activo: activo, montar: montar, montarNBA: montarNBA, montarUS: montarUS, barrasUS: barrasUS, montarGen: montarGen, calificarUS: calificarUS, sec: sec, esc: esc, item: item, calificar: calificar, seCalifica: seCalifica, americana: americana, marcadores: marcadores, temporada: temporada, conf: conf, GRUPO: GRUPO, KEY: KEY };
   root.OVAPartido = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   /* NBA: se engancha al final de pintarCuerpo (nba.html) */
