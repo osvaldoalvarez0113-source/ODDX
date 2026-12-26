@@ -2,6 +2,12 @@
  "_": "Lo que quedó «en vigilancia» en docs/ y cuándo toca volver a medirlo. Lo lee scripts/inspector.js y avisa una vez. desde = fecha; duelos = [deporte, competidor, cuántos]; vivo = partidos de fútbol grabados en la rama vivo. Quita la línea cuando se mida.",
  "lista": [
   {
+   "id": "tiene-que-ganar",
+   "desde": "2027-01-24T14:00:00Z",
+   "que": "medir si las estrellas en que el equipo tiene que ganar (gana, o gana por más de N) fallan más que las demás, con unas 100 nuevas desde el 26-dic-2026",
+   "doc": "MEDICION-FALLADAS-2026-12.md"
+  },
+  {
    "id": "invierno-mlb-2028",
    "desde": "2027-12-15T14:00:00Z",
    "que": "rehacer invierno-mlb.json para 2028 con genera.py: el de ahora solo vale para la temporada 2027",
