@@ -258,6 +258,49 @@
     "cambia": "Si Muniz se cae a última hora con Fulham, la vería mejor."
    }
   },
+  "401878736": {
+   "t": 1798333242921,
+   "n1": 1798333242921,
+   "j": {
+    "id": "V",
+    "l": null
+   },
+   "v": "opinion",
+   "c": "Chelsea gana poco fuera y llega con la defensa rota",
+   "m": "Los datos de OVA son ciertos, pero Chelsea solo ganó 2 de 7 fuera y le faltan Colwill, James y Hato atrás. Coventry ganó 4 de sus 8 en casa.",
+   "d": [
+    [
+     "Datos de OVA",
+     "Los goles y las 3 derrotas de Coventry en sus últimos 5 cuadran con otra fuente. Una de ellas fue un 0-6 en casa con Villa."
+    ],
+    [
+     "Chelsea fuera",
+     "De visita lleva 2 ganados, 1 empate y 4 perdidos, y recibió 14 goles en 7 partidos."
+    ],
+    [
+     "Bajas de Chelsea",
+     "Colwill está suspendido; James, Hato y Emegha siguen fuera. A favor: Palmer está listo y João Pedro puede volver de titular."
+    ],
+    [
+     "Bajas de Coventry",
+     "Faltan Awoniyi y Eccles, y Wright no está listo. Rudoni es duda: una fuente lo da por titular y otra no."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/soccer/coventry-vs-chelsea-predicted-lineups-premier-league-12-27-26"
+    },
+    {
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/coventry-city-vs-chelsea-lineups-team-news-colwill-rudoni-27-december.html"
+    },
+    {
+     "f": "Squawka",
+     "u": "https://www.squawka.com/us/news/premier-league/match-preview-coventry-city-vs-chelsea-27-12-26-premier-league/"
+    }
+   ]
+  },
   "401879196": {
    "t": 1798293691447,
    "n1": 1798250423520,
@@ -1058,5 +1101,5 @@
    }
   }
  },
- "hecho": 1798326057576
+ "hecho": 1798333242921
 }
