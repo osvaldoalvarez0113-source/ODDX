@@ -560,7 +560,7 @@
     if (!g.ova) return { v: 'Pásalo', j: 'Si la juegas igual: ' + n + ', hasta ' + t + '¢.' };
     if (d.est === 'casi') return { v: 'Espera el precio', j: n + ', cuando baje a ' + t + '¢.' };
     if (f === 'es' || d.est === 'es') return { v: 'Espera', j: n + ', hasta ' + t + '¢, si se confirma lo que falta.' };
-    if (f === 'div') return { v: 'Piénsala', j: n + ', hasta ' + t + '¢. ' + ((lt.fi.a1 || {}).k === 'no' && (lt.fi.a2 || {}).k === 'no' ? 'Los dos agentes están en contra.' : 'Un agente está en contra.') };
+    if (f === 'div') return { v: 'Piénsala', j: n + ', hasta ' + t + '¢. ' + (soloOtra(lt.fi) ? ((lt.fi.a2 || {}).k === 'no' ? 'El agente 2 está en contra.' : 'El agente 1 prefiere otra, pero no va en contra de esta.') : (lt.fi.a1 || {}).k === 'no' && (lt.fi.a2 || {}).k === 'no' ? 'Los dos agentes están en contra.' : 'Un agente está en contra.') };
     return { v: 'Juégala', j: n + ', hasta ' + t + '¢.' };
   }
   /* la jugada, dicha como se compra en Kalshi. Si OVA no la escoge, lo dice y dice por qué */
@@ -577,20 +577,23 @@
     no: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF8A7F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.4M12 16.3v.1"/></svg>' };
   /* LOS AGENTES AL FRENTE (26-dic-2026, pedido por Osvaldo con video y muestra: las tarjetas de «la duda» no le decidían nada). Qué dijo cada uno, abierto, y cómo le ha ido a OVA cuando pasa esto (uno.json → fil), para no creerles de más */
   /* antes: los 3 filtros (lector.js → filtros): cerrado, el resultado, una razón y los tres circulitos (OVA, agente 1, agente 2); al tocarlo, qué dijo cada uno. Va en el sitio de «A favor / En contra» */
+  /* el agente 1 escogió otra jugada que no va en contra de la de OVA (lector.js → choca): no es un «no» */
+  function soloOtra(f) { return !!(f && f.a1 && f.a1.k === 'no' && f.a1.otra && f.a1.choca === false); }
   function tituloAg(f) {
     var a = f.a1.k, b = f.a2.k, V = '#3DD68C', R = '#FF8A7F', A = '#FFB224';
+    if (!f.a2.para && soloOtra(f)) return b === 'no' ? [R, 'El agente 2 dice no'] : [A, 'El agente 1 prefiere otra'];
     return f.a2.para ? [R, 'El agente 2 la para'] : a === 'no' && b === 'no' ? [R, 'Los agentes dicen no'] : a === 'si' && b === 'si' ? [V, 'Los agentes dicen sí'] : a === 'nada' || b === 'nada' ? (a === 'no' || b === 'no' ? [A, 'Un agente dice no'] : [A, 'Un agente dice sí']) : [A, 'Los agentes no se ponen de acuerdo'];
   }
   function historiaAg(f, H) {
     var h = H && (f.r === 'casi' ? H.si : H[f.r]); if (!h || !h.n) return '';
-    return (f.r === 'div' ? 'Con algún agente en contra' : f.r === 'es' ? 'Cuando el agente 2 la para' : 'Con los dos agentes de acuerdo') + ', OVA ha ganado ' + h.si + ' de ' + h.n + '.' + (h.n < 30 ? ' Son pocas todavía.' : '');
+    return (f.r === 'div' ? (soloOtra(f) && f.a2.k !== 'no' ? 'Cuando algún agente no va con la misma' : 'Con algún agente en contra') : f.r === 'es' ? 'Cuando el agente 2 la para' : 'Con los dos agentes de acuerdo') + ', OVA ha ganado ' + h.si + ' de ' + h.n + '.' + (h.n < 30 ? ' Son pocas todavía.' : '');
   }
   function agentesHtml(c, d, lt, f) {
     var col = { si: '#3DD68C', no: '#FF8A7F', nada: '#6B6250' }, pt = { si: '<path d="M8 12.4l2.7 2.6L16 9.6"/>', no: '<path d="M9 9l6 6M15 9l-6 6"/>', nada: '<path d="M9 12h6"/>' }, NQ = { si: 'de acuerdo', no: 'en contra', nada: 'sin opinión' };
     var C = root.OVACalculadora, ot = f.a1.otra && C && C.enKalshi && d.g ? C.enKalshi(d.g, { id: f.a1.otra.id, l: f.a1.otra.l, kal: true }) : null, T = tituloAg(f), hi = historiaAg(f, c._fil), o2 = f.a2.otra, k2 = o2 && C && C.enKalshi && d.g ? C.enKalshi(d.g, { id: o2.id, l: o2.l, kal: true }) : null, X = root.OVALector, x2 = c.x || {},
       t2 = o2 ? 'OVA cambió de jugada después. ' + (X && X.turno2 && !c.fin ? X.turno2(c.ts, x2.dep || c.dep || 'fut', x2.slug || c.slug) : '') : '',
       q2 = o2 ? 'Miró otra' + (k2 ? ': ' + k2.s + ' a «' + esc(k2.m) + '»' : ' jugada') + (f.a2.v === 'pasa' ? ', y no pudo tumbarla' : f.a2.v === 'dato' ? ', y la paró' : ', y no le gustó') : f.a2.q;
-    var fila = function (x, quien, q, t) { return '<div class="ltR"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="' + col[x.k] + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="' + NQ[x.k] + '"><circle cx="12" cy="12" r="9"/>' + pt[x.k] + '</svg><div><span class="fiQ">' + quien + '</span> · ' + q + (x.t ? '<small class="fiT">' + esc(x.t) + '</small>' : '') + ((x.k !== 'nada' || x.otra) && t ? '<small>' + mas1(hace(t)) + (d.i && d.i.once && t < c.ts - 48e5 ? ', antes de la alineación' : '') + '</small>' : '') + (x.otra && x.k === 'nada' ? '<small>' + esc(t2) + '</small>' : '') + '</div></div>'; };
+    var fila = function (x, quien, q, t) { var so = x === f.a1 && soloOtra(f); return '<div class="ltR"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="' + (so ? '#FFB224' : col[x.k]) + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="' + (so ? 'prefiere otra' : NQ[x.k]) + '"><circle cx="12" cy="12" r="9"/>' + pt[so ? 'nada' : x.k] + '</svg><div><span class="fiQ">' + quien + '</span> · ' + q + (x.t ? '<small class="fiT">' + esc(x.t) + '</small>' : '') + ((x.k !== 'nada' || x.otra) && t ? '<small>' + mas1(hace(t)) + (d.i && d.i.once && t < c.ts - 48e5 ? ', antes de la alineación' : '') + '</small>' : '') + (x.otra && x.k === 'nada' ? '<small>' + esc(t2) + '</small>' : '') + '</div></div>'; };
     return '<section class="pvSec" data-lt-fi><h3 class="agT" style="color:' + T[0] + '">' + T[1] + '</h3>' + fila(f.a1, 'Agente 1, propone', f.a1.q + (ot ? ': ' + ot.s + ' a «' + esc(ot.m) + '»' : ''), f.t1) + fila(f.a2, 'Agente 2, la ataca', q2, f.t2) + (hi ? '<p class="agH">' + hi + '</p>' : '') + '<p class="pvNota">Es su opinión. No cambia la jugada ni el %.</p></section>';
   }
   /* lo que comprobó el agente 2, al final de «Leer el partido completo» */

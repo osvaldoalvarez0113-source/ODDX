@@ -362,16 +362,23 @@
     id = String(id || ''); var m = /^([GU])([LV])$/.exec(id); if (m) return (m[1] === 'G' ? '+' : '-') + m[2]; m = /^([LV])g[12]$/.exec(id); if (m) return '+' + m[1];
     return /^(L|LX|Ldnb|ML|PL)$/.test(id) ? 'L' : /^(V|XV|Vdnb|MV|PV)$/.test(id) ? 'V' : id === 'E' ? 'E' : /^(M|o\d+|bt)$/.test(id) ? '+' : /^(N|u\d+|nbt)$/.test(id) ? '-' : /^h\d+$/.test(id) ? '+h' : '';
   }
+  /* ¿la jugada del agente 1 va EN CONTRA de la de OVA? (27-dic-2026) «El United no gana» no choca con «Forest mete gol»: solo prefiere otra. Chocan los dos lados
+     contrarios, el empate contra que alguien gane, y muchos goles contra pocos (de todo el partido o del mismo equipo) */
+  function choca(a, b) {
+    var x = ladoJ(a), y = ladoJ(b), g = function (s) { return s === 'L' || s === 'V'; }, e = function (s, id) { return s === 'E' && !/^(LX|XV)$/.test(id); };
+    if (!x || !y || x === y) return false; if (g(x) && g(y)) return true; if (e(x, b) && g(y) || e(y, a) && g(x)) return true;
+    if (!/^[+-]/.test(x) || !/^[+-]/.test(y) || x[0] === y[0]) return false; var p = x.slice(1).replace('h', ''), q = y.slice(1).replace('h', ''); return !p || !q || p === q;
+  }
   function mismaJ(a, b) { return a.id === b.id && (a.l == null ? null : +a.l) === (b.l == null ? null : +b.l); }
   /* d = datosJugada (hace falta la que escogió OVA), a1 = lecturas.json → partidos[id], a2 = ataques.json → partidos[id]. Con ninguno de los dos no hay filtros (null)
-     → {r: 'si' | 'casi' | 'div' | 'es' | 'falta', c: la razón corta, a1: {k, q, t}, a2: {k, q, t, d, n, para}, ova: 'si' | 'es'} ; k = 'si' | 'no' | 'nada'; para = un dato falso o sin confirmar */
+     → {r: 'si' | 'casi' | 'div' | 'es' | 'falta', c: la razón corta, a1: {k, q, t}, a2: {k, q, t, d, n, para}, ova: 'si' | 'es'} ; k = 'si' | 'no' | 'nada'; a1.choca = false si solo prefiere otra jugada, sin ir en contra (sigue siendo 'no' para el récord); para = un dato falso o sin confirmar */
   function filtros(d, a1, a2) {
     var j = d && d.j, p = a1 && a1.p, x = null, y = null, r, c; if (!j || !p && !a2) return null; var ls = ladoJ(j.id);
     if (!p) x = { k: 'nada', q: 'Todavía no la ha visto', t: '' };
     else if (p.id === 'ninguna') x = { k: 'no', q: 'No entra con ninguna', t: p.t };
     else if (mismaJ(p, j)) x = { k: 'si', q: 'Entra con la misma', t: p.t };
     else if (ladoJ(p.id) === ls) x = { k: 'si', q: 'Va por el mismo lado', t: p.t };
-    else x = { k: 'no', q: 'Prefiere otra', t: p.t, otra: { id: p.id, l: p.l } };
+    else x = { k: 'no', q: 'Prefiere otra', t: p.t, otra: { id: p.id, l: p.l }, choca: choca(p.id, j.id) };
     if (!a2) y = { k: 'nada', q: 'Todavía no la ha mirado', t: '' };
     else if (ladoJ(a2.j.id) !== ls) y = { k: 'nada', q: 'Miró otra jugada', t: a2.m, v: a2.v, otra: { id: a2.j.id, l: a2.j.l }, d: a2.d || [], n: a2.n || [] };   /* OVA cambió después: se enseña lo que dijo de la otra, pero no cuenta ni a favor ni en contra */
     else y = { k: a2.v === 'pasa' ? 'si' : 'no', para: a2.v === 'dato', q: a2.v === 'pasa' ? 'No pudo tumbarla' : a2.v === 'dato' ? 'La para' : 'No le gusta', t: a2.m, d: a2.d || [], n: a2.n || [] };
@@ -407,10 +414,10 @@
     return 'Los agentes la miran ' + (n === 0 ? 'hoy' : n === 1 ? 'mañana ' + s : 'el ' + s) + ' desde las ' + horaHou(v);
   }
   /* OVA cambió de jugada después de que pasara el agente 2 (minuto 57 de cada hora): ¿le da tiempo de mirar la nueva? Tarda unos minutos en leer y no mira nada que empiece en menos de 10, por eso se le quitan 5 más */
-  function turno2(ts, dep, slug, ahora) { ahora = ahora || Date.now(); if (!(ts > ahora) || !agMira(dep, slug)) return ''; var v = vuelta(ts - 3e5, ahora, AGM2); return v ? 'La de ahora la mira a las ' + horaHou(v) + '.' : 'Ya no le da tiempo de mirar la de ahora antes del juego.'; }
+  function turno2(ts, dep, slug, ahora) { ahora = ahora || Date.now(); if (!(ts > ahora) || !agMira(dep, slug)) return ''; var v = vuelta(ts - 3e5, ahora, AGM2); return v ? 'La de ahora la mira a las ' + horaHou(v) : 'Ya no le da tiempo de mirar la de ahora antes del juego.'; }
   /* ¿se leyeron los dos archivos y los agentes siguen trabajando? Si no hay internet o están apagados no se promete nada */
   function vivos() { return Promise.all([agente('0'), ataque('0')]).then(function () { return Promise.all([LEC && LEC.p, ATQ && ATQ.p]); }).then(function (a) { return !!(a[0] && a[1]) && Date.now() - Math.max(a[0].hecho || 0, a[1].hecho || 0) < 2 * DIA; }); }
 
-  var API = { delPeligro: delPeligro, peligro: peligro, peligroDe: peligroDe, turno: turno, turno2: turno2, vivos: vivos, AGLIGA: AGLIGA, filtros: filtros, ladoJ: ladoJ, ataque: ataque, historiaAg: historiaAg, conAgente: conAgente, masSale: masSale, abre: abre, pero: pero, memoria: memoria, cambios: cambios, repaso: repaso, equipo: equipo, resumen: resumen, suspendidos: suspendidos, hechos: hechos, dicho: dicho, titular: titular, jugada: jugada, pasoEn: pasoEn, paraJugada: paraJugada, guion: guion, enEscena: enEscena, juntas: juntas, texto: texto, preguntas: preguntas, leer: leer, lista: lista, extra: extra, agente: agente, apellido: apellido, esc: esc, mas1: mas1, y2: y2, TOPE: TOPE };
+  var API = { delPeligro: delPeligro, peligro: peligro, peligroDe: peligroDe, turno: turno, turno2: turno2, vivos: vivos, AGLIGA: AGLIGA, filtros: filtros, choca: choca, ladoJ: ladoJ, ataque: ataque, historiaAg: historiaAg, conAgente: conAgente, masSale: masSale, abre: abre, pero: pero, memoria: memoria, cambios: cambios, repaso: repaso, equipo: equipo, resumen: resumen, suspendidos: suspendidos, hechos: hechos, dicho: dicho, titular: titular, jugada: jugada, pasoEn: pasoEn, paraJugada: paraJugada, guion: guion, enEscena: enEscena, juntas: juntas, texto: texto, preguntas: preguntas, leer: leer, lista: lista, extra: extra, agente: agente, apellido: apellido, esc: esc, mas1: mas1, y2: y2, TOPE: TOPE };
   root.OVALector = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
