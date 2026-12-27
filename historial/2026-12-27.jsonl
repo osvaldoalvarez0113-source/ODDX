@@ -42,3 +42,4 @@
 {"e":"resultado","a":"2026-12-27T16:21:22Z","tipo":"p","key":"fut/eng.1/401878736","ts":"2026-12-27T14:00:00Z","t":"Gana Chelsea","lado":"V","l":null,"res":1,"fin":"1–3","h":"bab2a88a6a747723"}
 {"e":"cambia","a":"2026-12-27T16:30:31Z","tipo":"p","key":"nba/401910195","ts":"2026-12-27T20:30:00Z","dep":"nba","liga":"NBA","par":"Thunder – Rockets","t":"Thunder más de 93.5 puntos","lado":"GV","l":93.5,"p":0.732,"c":75,"kal":true,"dice":"es","ver":"b2a209ef01","h":"7ee9999beb721fa4"}
 {"e":"retira","a":"2026-12-27T16:30:31Z","tipo":"h","key":"nfl/401873151","ts":"2026-12-27T18:00:00Z","t":"Gana Patriots","lado":"V","l":null,"por":"no","ver":"b2a209ef01","h":"6998584c0c7fd89a"}
+{"e":"cambia","a":"2026-12-27T16:51:57Z","tipo":"p","key":"nba/401910195","ts":"2026-12-27T20:30:00Z","dep":"nba","liga":"NBA","par":"Thunder – Rockets","t":"Rockets gana por más de 9.5","lado":"ML","l":9.5,"p":0.713,"c":73,"kal":true,"dice":"es","ver":"b2a209ef01","h":"1b6771e1b125ee53"}
