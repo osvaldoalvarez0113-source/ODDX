@@ -2882,12 +2882,12 @@
    }
   },
   "401893005": {
-   "t": 1798382354508,
+   "t": 1798400350596,
    "n1": 1798382354508,
    "l": [
     "Los Flyers llegan mejor: ganaron cuatro de sus últimos cinco y permiten menos tiros que Chicago. Lo normal es que intenten jugar en la zona de los Blackhawks y cargar de trabajo a su portero. Michkov apunta a volver, aunque siguen sin Tippett.",
     "Chicago sigue sin Bedard y sin Byram, y ha perdido cuatro de sus últimos cinco. Lo que complica el cuento es Patrick Kane: se espera que regrese hoy, y practicó en la segunda línea y en la jugada de poder. Ayuda, pero viene de perderse 11 juegos.",
-    "Los porteros no están confirmados. En Filadelfia se proyecta a Woll y en Chicago las fuentes no coinciden: una pone primero a Knight, que viene de una enfermedad, y otra a Commesso. Me imagino a los Flyers con más disco y a Chicago batallando para hacer muchos goles."
+    "En la portería ya hay más claridad, aunque ninguno es oficial: se espera a Woll con Filadelfia y a Knight con Chicago, que vuelve de una enfermedad. Una fuente había puesto antes a Commesso. Me imagino a los Flyers con más disco y a Chicago batallando para hacer muchos goles."
    ],
    "f": {
     "l": [
@@ -2905,7 +2905,7 @@
      ],
      [
       "Spencer Knight",
-      "en duda: viene de una enfermedad"
+      "en duda: viene de una enfermedad, se espera que empiece"
      ]
     ],
     "v": [
@@ -2934,9 +2934,9 @@
      "u": "https://www.nhl.com/news/philadelphia-flyers-chicago-blackhawks-game-preview-december-27-2026"
     },
     {
-     "t": "Las fuentes no coinciden en el portero de Chicago: esta pone primero a Commesso y NHL.com a Knight.",
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-philadelphia-flyers-at-chicago-blackhawks-with-line-combinations-12-27-2026/"
+     "t": "Se espera que empiecen Knight con Chicago y Woll con Filadelfia, sin confirmación oficial.",
+     "f": "Chicago Hockey Now",
+     "u": "https://chicagohockeynow.com/chicago-blackhawks-philadelphia-flyers-return-from-break-preview-lineups-watch/"
     }
    ],
    "p": {
@@ -2944,7 +2944,7 @@
     "l": 3.5,
     "t": "Chicago anota poco, sigue sin Bedard y enfrenta a un equipo que permite menos tiros que ellos.",
     "p": 0.706,
-    "c": 69,
+    "c": 68,
     "n": "Blackhawks menos de 3.5 goles"
    }
   },
@@ -3961,10 +3961,10 @@
    }
   },
   "401910195": {
-   "t": 1798375193734,
+   "t": 1798400350596,
    "n1": 1798375193734,
    "l": [
-    "Oklahoma City prácticamente entrega el equipo titular: Shai Gilgeous-Alexander se queda fuera por el tobillo y con él otros ocho, entre ellos Holmgren, Hartenstein y Jalen Williams. Saldrían los jóvenes, con Topic, Stirtz, McCain y Aday Mara, junto a Kenrich Williams.",
+    "Oklahoma City prácticamente entrega el equipo titular: Shai Gilgeous-Alexander se queda fuera por el tobillo y con él otros ocho, entre ellos Holmgren, Hartenstein y Jalen Williams. La alineación todavía no es oficial, pero saldrían los jóvenes, con Topic, Stirtz, McCain y Aday Mara, junto a Kenrich Williams.",
     "Houston llega descansado, con cuatro días sin jugar, casi completo y muy fuerte en su casa. Jabari Smith Jr. apunta a jugar. Con Sengun adentro y Durant afuera, ese grupo de Thunder no tiene con quién pararlos, y sobre todo no tiene quién fabrique canastas cuando se atore.",
     "Me imagino un juego que Houston rompe temprano. Lo que lo complica es justo eso: con mucha ventaja, los titulares se sientan y el final queda para las bancas, donde el margen puede moverse para cualquier lado. Por eso me fío más de que a Thunder le cueste anotar que de una paliza de cierto tamaño."
    ],
@@ -4016,9 +4016,9 @@
    },
    "n": [
     {
-     "t": "Shai Gilgeous-Alexander no juega por un esguince de tobillo, y Thunder pierde a nueve en total",
-     "f": "The Oklahoman",
-     "u": "https://sports.yahoo.com/nba/articles/shai-gilgeous-alexander-injury-okc-233323042.html"
+     "t": "Thunder tiene a nueve fuera, entre ellos Gilgeous-Alexander, Caruso y Hartenstein; Jabari Smith Jr. es probable con Houston",
+     "f": "ClutchPoints",
+     "u": "https://clutchpoints.com/nba/oklahoma-city-thunder/thunder-news-shai-gilgeous-alexander-alex-caruso-isaiah-hartenstein-out-vs-rockets"
     },
     {
      "t": "Jabari Smith Jr. es probable, y Houston saldría con VanVleet, Thompson, Durant y Sengun",
@@ -4030,8 +4030,8 @@
     "id": "UV",
     "l": 107.5,
     "t": "Sin Shai y otros ocho, a Thunder le falta quién fabrique puntos, y enfrente hay una buena defensa descansada.",
-    "p": 0.704,
-    "c": 71,
+    "p": 0.725,
+    "c": 74,
     "n": "Thunder menos de 107.5 puntos"
    }
   },
@@ -4758,5 +4758,5 @@
    }
   }
  },
- "hecho": 1798396727689
+ "hecho": 1798400350596
 }
