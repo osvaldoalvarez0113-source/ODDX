@@ -388,84 +388,80 @@
    }
   },
   "401878735": {
-   "t": 1798369249656,
+   "t": 1798376497171,
    "n1": 1798369249656,
    "j": {
-    "id": "h05",
+    "id": "Vg2",
     "l": null
    },
-   "v": "pasa",
-   "c": "Faltan Saka, Sarr y quizás Mateta, pero los dos reciben goles",
-   "m": "Hay bajas de ataque en los dos lados, y es lo mejor en contra. No alcanza: Arsenal lleva ocho partidos sin dejar el arco en cero y a Palace le marcan siempre.",
+   "v": "opinion",
+   "c": "Arsenal mete poco fuera de casa y no tiene a Saka",
+   "m": "La jugada pide 2 goles de Arsenal, que de visita lleva 9 en 8 partidos. Los datos de OVA hablan de los goles de los dos equipos juntos, no de los de Arsenal.",
    "d": [
     [
-     "Arsenal",
-     "Fuera Saka; el resto del ataque está disponible"
+     "Ataque de Arsenal",
+     "Saka sigue fuera. Dos medios esperan a Havertz de delantero, con Madueke, Ødegaard y Tzolis."
     ],
     [
-     "Palace",
-     "Fuera Sarr; Mateta fuera según dos fuentes y en duda según otra"
+     "Arsenal fuera",
+     "Metió 9 goles en 8 salidas, contra 19 en 8 partidos en casa."
     ],
     [
-     "Defensas",
-     "Arsenal recibió gol en sus últimos ocho partidos, contando todas las copas"
+     "Lo que va a favor",
+     "A Palace le meten más de 2 por partido en su casa, y Arsenal viene de meterle 3 a Manchester United."
     ],
     [
      "Sin comprobar",
-     "No encontré datos de goles en el primer tiempo ni alineación oficial"
+     "Todavía no hay alineación oficial."
     ]
    ],
    "n": [
     {
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/crystal-palace-vs-arsenal-injury-suspension-list-predicted-xis_611817.html"
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/crystal-palace-vs-arsenal-lineups-team-news-mateta-chilwell-27-december.html"
     },
     {
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/soccer/crystal-palace-vs-arsenal-predicted-lineups-premier-league-12-27-26"
-    },
-    {
-     "f": "Squawka",
-     "u": "https://www.squawka.com/us/news/premier-league/match-preview-crystal-palace-vs-arsenal-27-12-26-premier-league/"
+     "f": "The Hard Tackle",
+     "u": "https://thehardtackle.com/round-up/2026/12/27/crystal-palace-vs-arsenal-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
     }
    ]
   },
   "401878736": {
-   "t": 1798333242921,
+   "t": 1798376497171,
    "n1": 1798333242921,
    "j": {
     "id": "V",
     "l": null
    },
    "v": "opinion",
-   "c": "Chelsea gana poco fuera y llega con la defensa rota",
-   "m": "Los datos de OVA son ciertos, pero Chelsea solo ganó 2 de 7 fuera y le faltan Colwill, James y Hato atrás. Coventry ganó 4 de sus 8 en casa.",
+   "c": "Chelsea gana poco fuera y sale con la defensa remendada",
+   "m": "Ya hay alineaciones. Chelsea sale con todo arriba, pero sin Colwill, James ni Hato atrás, y solo ganó 2 de 7 de visita. Coventry ganó 4 de 8 en su casa.",
    "d": [
     [
-     "Datos de OVA",
-     "Los goles y las 3 derrotas de Coventry en sus últimos 5 cuadran con otra fuente. Una de ellas fue un 0-6 en casa con Villa."
+     "Alineación de Chelsea",
+     "Salen Palmer, Rogers, Neto y João Pedro. Atrás van Gusto, Acheampong, Lacroix y Chavarría."
+    ],
+    [
+     "Alineación de Coventry",
+     "Rudoni y Thomas-Asante empiezan en el banco; no están Awoniyi, Wright ni Eccles. Eso favorece a Chelsea."
     ],
     [
      "Chelsea fuera",
-     "De visita lleva 2 ganados, 1 empate y 4 perdidos, y recibió 14 goles en 7 partidos."
+     "De visita recibe 2 goles por partido, y así cuesta cerrar una victoria."
     ],
     [
-     "Bajas de Chelsea",
-     "Colwill está suspendido; James, Hato y Emegha siguen fuera. A favor: Palmer está listo y João Pedro puede volver de titular."
-    ],
-    [
-     "Bajas de Coventry",
-     "Faltan Awoniyi y Eccles, y Wright no está listo. Rudoni es duda: una fuente lo da por titular y otra no."
+     "Sin comprobar",
+     "Las alineaciones las vi en un solo medio, no en la página de los clubes."
     ]
    ],
    "n": [
     {
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/soccer/coventry-vs-chelsea-predicted-lineups-premier-league-12-27-26"
+     "f": "Dave",
+     "u": "https://dave.sport/news/coventry-vs-chelsea-confirmed-line-ups/"
     },
     {
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/coventry-city-vs-chelsea-lineups-team-news-colwill-rudoni-27-december.html"
+     "f": "World Soccer Talk",
+     "u": "https://worldsoccertalk.com/news/coventry-city-vs-chelsea-lineups-for-the-2026-27-premier-league-match/"
     },
     {
      "f": "Squawka",
@@ -913,6 +909,45 @@
     {
      "f": "ESPN",
      "u": "https://www.espn.com/nhl/preview/_/gameId/401893005"
+    }
+   ]
+  },
+  "401893006": {
+   "t": 1798376497171,
+   "n1": 1798376497171,
+   "j": {
+    "id": "V",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "El descanso y la racha de Oilers son ciertos; falta el portero",
+   "m": "Columbus jugó y perdió ayer en Washington; Edmonton no juega desde el 21. En contra: Edmonton mete más de lo que crea y Columbus venía de 4 victorias.",
+   "d": [
+    [
+     "Descanso",
+     "Comprobado: Columbus perdió 6-4 ayer fuera, y Edmonton llega con casi una semana libre."
+    ],
+    [
+     "Porteros",
+     "Se espera a Levi por Edmonton y a Talbot por Columbus. Ninguno está confirmado."
+    ],
+    [
+     "Quién juega",
+     "McDavid y Draisaitl no salen en la lista de lesionados. En Edmonton falta Hyman."
+    ],
+    [
+     "Columbus",
+     "Voronkov está fuera, y Fantilli también salía fuera, con posible regreso hoy. Dos medios dan fuera a Olivier."
+    ]
+   ],
+   "n": [
+    {
+     "f": "ESPN",
+     "u": "https://www.espn.co.uk/nhl/game/_/gameId/401893006/oilers-blue-jackets"
+    },
+    {
+     "f": "Puckcast",
+     "u": "https://puckcast.ai/matchup/2026020613"
     }
    ]
   },
@@ -1412,6 +1447,49 @@
     }
    ]
   },
+  "401910197": {
+   "t": 1798376497171,
+   "n1": 1798376497171,
+   "j": {
+    "id": "GV",
+    "l": 97.5
+   },
+   "v": "pasa",
+   "c": "Faltan varios en Hornets, pero ayer sin ellos hizo 111",
+   "m": "Lo mejor en contra: es el equipo que menos anota, jugó ayer y tiene bajas. No alcanza: pasó de 105 en sus últimos 5 y Miami recibe muchos puntos.",
+   "d": [
+    [
+     "Bajas de Hornets",
+     "Un reporte de hoy da fuera a White, Diabate, Knueppel y Allen; otro deja a Allen en duda."
+    ],
+    [
+     "Ayer",
+     "Le ganó 111-107 a Atlanta sin White, Allen ni Diabate. Naz Reid metió 31."
+    ],
+    [
+     "Miami",
+     "No tiene lesionados y es de los equipos que más puntos recibe."
+    ],
+    [
+     "Cansancio",
+     "Hornets juega dos días seguidos y los dos fuera de casa; es el riesgo que queda."
+    ]
+   ],
+   "n": [
+    {
+     "f": "iHeart",
+     "u": "https://1230thegambler.iheart.com/content/2026-12-27-hornets-vs-heat-injury-report-dec-27/"
+    },
+    {
+     "f": "Predictem",
+     "u": "https://www.predictem.com/nba/hornets-at-heat-nba-prediction-pick-for-december-27/"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/3-things-charlottes-111-107-234622247.html"
+    }
+   ]
+  },
   "401910199": {
    "t": 1798372867598,
    "n1": 1798372867598,
@@ -1481,7 +1559,46 @@
      "u": "https://hoopsnightly.com/games/2026-12-26-ind-at-uta"
     }
    ]
+  },
+  "401910201": {
+   "t": 1798376497171,
+   "n1": 1798376497171,
+   "j": {
+    "id": "GL",
+    "l": 103.5
+   },
+   "v": "pasa",
+   "c": "Falta Cunningham, pero Detroit hizo 115 ayer",
+   "m": "Lo mejor en contra: sin Cunningham, a ritmo lento y ante una buena defensa. No alcanza: Detroit pasó de 103 en 4 de sus últimos 5 y Portland también jugó ayer.",
+   "d": [
+    [
+     "Bajas de Detroit",
+     "Cunningham y Prince están fuera. Duren y Collins salen en duda en un medio; ESPN daba fuera a Duren."
+    ],
+    [
+     "Puntos de Detroit",
+     "En sus últimos 5 hizo 118, 115, 127, 102 y 115."
+    ],
+    [
+     "Portland",
+     "Tiene una de las mejores defensas de la liga, pero ayer Washington le metió 123."
+    ],
+    [
+     "Sin comprobar",
+     "No encontré cuántos puntos hace Detroit en los partidos sin Cunningham."
+    ]
+   ],
+   "n": [
+    {
+     "f": "StatChasers",
+     "u": "https://statchasers.com/nba/detroit-pistons-vs-portland-trail-blazers/2026-12-27/"
+    },
+    {
+     "f": "ESPN",
+     "u": "https://www.espn.co.uk/nba/game/_/gameId/401910201/trail-blazers-pistons"
+    }
+   ]
   }
  },
- "hecho": 1798372867598
+ "hecho": 1798376497171
 }
