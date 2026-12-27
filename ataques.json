@@ -1530,37 +1530,45 @@
    ]
   },
   "401910195": {
-   "t": 1798372867598,
+   "t": 1798401560805,
    "n1": 1798372867598,
    "j": {
-    "id": "ML",
-    "l": 9.5
+    "id": "GV",
+    "l": 93.5
    },
-   "v": "pasa",
-   "c": "Confirmado: Thunder viene sin Shai y sin ocho más",
-   "m": "Las nueve bajas de Thunder son para este juego y Rockets llega descansado y casi completo. El riesgo es que afloje al final si va muy arriba.",
+   "v": "opinion",
+   "c": "Los puntos de Thunder los hacían los que hoy faltan",
+   "m": "El promedio y la racha de Thunder salen de juegos con Shai Gilgeous-Alexander. Hoy faltan él y ocho más, y quedan nueve jugadores contra unos Rockets casi completos.",
    "d": [
     [
      "Bajas de Thunder",
-     "La prensa de Thunder confirma nueve ausentes hoy, con Shai, Holmgren y Hartenstein. Mitchell no vuelve esta temporada."
+     "Varias fuentes de hoy repiten las nueve bajas para este juego, con Shai, Caruso y Hartenstein incluidos."
+    ],
+    [
+     "Quién anota",
+     "Jared McCain queda como la opción principal. Shai solo había faltado a un juego este año, así que casi no hay muestra de este equipo sin él."
     ],
     [
      "Rockets",
-     "Dos fuentes lo dan sano y descansado. No nombran a Jabari Smith Jr., así que lo suyo queda sin confirmar."
+     "Jabari Smith Jr. sale como probable. Sengun y VanVleet no están en el reporte de lesionados."
     ],
     [
-     "Lo que puede fallar",
-     "Thunder ganó en Navidad, pero con 38 puntos de Shai, que hoy no juega."
+     "A favor",
+     "En el juego anterior en Houston, Thunder pasó de esa línea por poco: hizo 98."
     ]
    ],
    "n": [
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/shai-gilgeous-alexander-8-other-002220730.html"
+     "f": "ClutchPoints",
+     "u": "https://clutchpoints.com/nba/oklahoma-city-thunder/thunder-news-shai-gilgeous-alexander-alex-caruso-isaiah-hartenstein-out-vs-rockets"
     },
     {
-     "f": "ByteWire",
-     "u": "https://bytewire.news/shai-gilgeous-alexander-ankle-sprain-rockets-host-depleted-thunder/"
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/236580-nba-injury-report-wembanyama-sga-listed-on-sunday-december-27"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/thunder-rule-shai-gilgeous-alexander-180950429.html"
     }
    ]
   },
@@ -1947,5 +1955,5 @@
    ]
   }
  },
- "hecho": 1798397980385
+ "hecho": 1798401560805
 }
