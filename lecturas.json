@@ -1191,6 +1191,90 @@
     "n": "49ers menos de 28.5 puntos"
    }
   },
+  "401873154": {
+   "t": 1798375193734,
+   "n1": 1798375193734,
+   "l": [
+    "Jacksonville recupera a Trevor Lawrence: pasó el protocolo de conmoción y va de titular, después de que Quinn Ewers sacara el 16-10 contra Houston. Le toca una defensa de Dallas que casi no frena a nadie, sobre todo por tierra, así que lo lógico es que corran mucho y le quiten la presión a Lawrence en su regreso.",
+    "Dallas llega eliminado, pero sigue anotando: su ataque es de los mejores de la liga con CeeDee Lamb. Lo malo es que pierde a Jake Ferguson, y a Camden Brown tampoco lo tiene. La duda grande del otro lado es Travis Hunter, tocado del pulgar: si no juega o juega poco, Lamb respira.",
+    "Me lo imagino con puntos de los dos lados y Jacksonville un paso adelante, porque es el único de los dos que también defiende y además quita más balones. Lo que no cuadra del todo: los Jaguars vienen anotando más de lo que valían sus yardas, así que no los veo paseándose."
+   ],
+   "f": {
+    "l": [
+     [
+      "Camden Brown",
+      "fuera: clavícula"
+     ],
+     [
+      "Jake Ferguson",
+      "fuera: lista de lesionados"
+     ],
+     [
+      "DaRon Bland",
+      "fuera: lista de lesionados"
+     ],
+     [
+      "T.J. Bass",
+      "fuera: lista de lesionados"
+     ],
+     [
+      "Tyler Goodson",
+      "en duda: rodilla"
+     ],
+     [
+      "Otito Ogbonnia",
+      "en duda: tobillo"
+     ]
+    ],
+    "v": [
+     [
+      "Trevor Lawrence",
+      "disponible: pasó el protocolo de conmoción"
+     ],
+     [
+      "LeQuint Allen Jr.",
+      "fuera: hombro"
+     ],
+     [
+      "Zach Durfee",
+      "fuera: oblicuo"
+     ],
+     [
+      "Travis Hunter",
+      "en duda: pulgar"
+     ],
+     [
+      "Daniel Faalele",
+      "en duda: tobillo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Trevor Lawrence salió del protocolo de conmoción y será titular en Dallas",
+     "f": "NFL.com",
+     "u": "https://nfl.com/news/jaguars-qb-trevor-lawrence-clears-concussion-protocol-will-start-vs-cowboys"
+    },
+    {
+     "t": "Travis Hunter está en duda por el pulgar y lo llevan día a día",
+     "f": "NBC Sports",
+     "u": "https://nbcsports.com/fantasy/football/player-news/2026-12-25/travis-hunter-thumb-questionable-for-week-16"
+    },
+    {
+     "t": "Dallas descartó a Camden Brown; Goodson y Ogbonnia quedan en duda",
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/nfl/cowboys/onsi/dallas-cowboys-final-injury-report-rules-out-fan-favorite-wr-nfl-week-16-jaguars"
+    }
+   ],
+   "p": {
+    "id": "V",
+    "l": null,
+    "t": "Vuelve Lawrence contra una de las peores defensas de la liga, y Jacksonville es el único de los dos que sí defiende.",
+    "p": 0.617,
+    "c": 63,
+    "n": "Gana Jaguars"
+   }
+  },
   "401878731": {
    "t": 1798295992570,
    "n1": 1798249235546,
@@ -1535,6 +1619,94 @@
     "p": 0.801,
     "c": 80,
     "n": "Brighton o empate"
+   }
+  },
+  "401878735": {
+   "t": 1798375193734,
+   "n1": 1798375193734,
+   "l": [
+    "Arsenal llega de líder y va a querer la pelota desde el principio, pero fuera de casa le cuesta más: sus últimas visitas a Brentford y Tottenham acabaron 1-1. Sigue sin Bukayo Saka, y Arteta puede mover piezas por lo apretado del calendario.",
+    "Palace está en la parte de abajo de la tabla, pero viene de una racha sin perder, con empate 2-2 en Sunderland. El problema es quién mete los goles hoy: Mateta y Sarr están fuera y Strand Larsen llega en duda. Además viene acertando demasiado para lo poco que tira, y eso no dura siempre.",
+    "Lo que no cuadra es la defensa de Arsenal: los números de la temporada son muy buenos, pero lleva ocho partidos seguidos recibiendo gol. Con Palace dejando tantas ocasiones en su casa, me lo imagino abierto, con Arsenal mandando y algún susto. La alineación todavía no sale y las previstas no coinciden entre sí."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jean-Philippe Mateta",
+      "fuera: lesión muscular en la pierna"
+     ],
+     [
+      "Ismaila Sarr",
+      "fuera: ingle"
+     ],
+     [
+      "Quinten Timber",
+      "fuera: tobillo"
+     ],
+     [
+      "Honest Ahanor",
+      "fuera: lesión muscular"
+     ],
+     [
+      "Chadi Riad",
+      "fuera: rodilla"
+     ],
+     [
+      "Cheick Doucoure",
+      "fuera"
+     ],
+     [
+      "Ben Chilwell",
+      "en duda: pantorrilla, las fuentes no coinciden"
+     ],
+     [
+      "Jorgen Strand Larsen",
+      "en duda: tobillo"
+     ],
+     [
+      "Tyrick Mitchell",
+      "en duda: rodilla"
+     ],
+     [
+      "Walter Benitez",
+      "en duda: músculo"
+     ],
+     [
+      "Jaydee Canvot",
+      "en duda: enfermo"
+     ]
+    ],
+    "v": [
+     [
+      "Bukayo Saka",
+      "fuera: muslo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Arsenal no deja su portería en cero desde hace ocho partidos; Mateta y Sarr son baja en Palace",
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/crystal-palace-vs-arsenal-injury-suspension-list-predicted-xis_611817.html"
+    },
+    {
+     "t": "Saka se acerca a entrenar con el grupo, pero Arsenal no lo va a apurar",
+     "f": "The Football Faithful",
+     "u": "https://thefootballfaithful.com/crystal-palace-vs-arsenal-match-preview/"
+    },
+    {
+     "t": "Gyokeres podría volver a empezar en la banca, con Havertz de delantero",
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/soccer/crystal-palace-vs-arsenal-predicted-lineups-premier-league-12-27-26"
+    }
+   ],
+   "p": {
+    "id": "o25",
+    "l": null,
+    "t": "Palace regala muchas ocasiones en su casa y Arsenal lleva ocho partidos seguidos recibiendo gol.",
+    "p": 0.594,
+    "c": 61,
+    "n": "Más de 2.5"
    }
   },
   "401878736": {
@@ -3640,7 +3812,145 @@
     "c": 79,
     "n": "Gana Grizzlies"
    }
+  },
+  "401910195": {
+   "t": 1798375193734,
+   "n1": 1798375193734,
+   "l": [
+    "Oklahoma City prácticamente entrega el equipo titular: Shai Gilgeous-Alexander se queda fuera por el tobillo y con él otros ocho, entre ellos Holmgren, Hartenstein y Jalen Williams. Saldrían los jóvenes, con Topic, Stirtz, McCain y Aday Mara, junto a Kenrich Williams.",
+    "Houston llega descansado, con cuatro días sin jugar, casi completo y muy fuerte en su casa. Jabari Smith Jr. apunta a jugar. Con Sengun adentro y Durant afuera, ese grupo de Thunder no tiene con quién pararlos, y sobre todo no tiene quién fabrique canastas cuando se atore.",
+    "Me imagino un juego que Houston rompe temprano. Lo que lo complica es justo eso: con mucha ventaja, los titulares se sientan y el final queda para las bancas, donde el margen puede moverse para cualquier lado. Por eso me fío más de que a Thunder le cueste anotar que de una paliza de cierto tamaño."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jabari Smith Jr.",
+      "en duda: tobillo, aunque es probable que juegue"
+     ]
+    ],
+    "v": [
+     [
+      "Shai Gilgeous-Alexander",
+      "fuera: tobillo"
+     ],
+     [
+      "Alex Caruso",
+      "fuera: tobillo"
+     ],
+     [
+      "Isaiah Hartenstein",
+      "fuera: espalda"
+     ],
+     [
+      "Chet Holmgren",
+      "fuera: rodilla"
+     ],
+     [
+      "Ajay Mitchell",
+      "fuera: rodilla"
+     ],
+     [
+      "Thomas Sorber",
+      "fuera: rodilla"
+     ],
+     [
+      "Cason Wallace",
+      "fuera: hombro"
+     ],
+     [
+      "Jalen Williams",
+      "fuera: tobillo"
+     ],
+     [
+      "Jaylin Williams",
+      "fuera: enfermo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Shai Gilgeous-Alexander no juega por un esguince de tobillo, y Thunder pierde a nueve en total",
+     "f": "The Oklahoman",
+     "u": "https://sports.yahoo.com/nba/articles/shai-gilgeous-alexander-injury-okc-233323042.html"
+    },
+    {
+     "t": "Jabari Smith Jr. es probable, y Houston saldría con VanVleet, Thompson, Durant y Sengun",
+     "f": "Thunder Wire",
+     "u": "https://sports.yahoo.com/nba/articles/watch-thunder-vs-rockets-today-120241922.html"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 107.5,
+    "t": "Sin Shai y otros ocho, a Thunder le falta quién fabrique puntos, y enfrente hay una buena defensa descansada.",
+    "p": 0.704,
+    "c": 71,
+    "n": "Thunder menos de 107.5 puntos"
+   }
+  },
+  "401910196": {
+   "t": 1798375193734,
+   "n1": 1798375193734,
+   "l": [
+    "Cleveland llega con cuatro días de descanso y en su mejor momento: ganó cuatro de los últimos cinco. Con Mitchell y Harden va a atacar a una defensa de Washington que sufre, y hace unos días ya le ganó 125-112 en esta misma cancha.",
+    "Washington jugó ayer y le ganó a Portland 123-113 sin Anthony Davis ni Kyshawn George. Los dos siguen en duda, y aquí las fuentes no coinciden: una los da fuera y otras los dejan para última hora. Sin Davis pierde tamaño contra Mobley y Allen; con Trae Young y Dybantsa todavía tiene quién anote.",
+    "Me lo imagino parejo un rato y Cleveland despegándose cuando pesen las piernas. Lo que no cuadra es que Cleveland tampoco defiende bien y en casa ha sido irregular, así que lo veo ganando con cierta calma, pero no aplastando. Si Davis y George juegan, se aprieta."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jaylon Tyson",
+      "fuera: tobillo"
+     ],
+     [
+      "Nae'Qwan Tomlin",
+      "fuera: espalda"
+     ]
+    ],
+    "v": [
+     [
+      "Anthony Davis",
+      "en duda: espalda"
+     ],
+     [
+      "Kyshawn George",
+      "en duda: ingle"
+     ],
+     [
+      "Tristan Vukcevic",
+      "fuera: cadera"
+     ],
+     [
+      "Justin Champagnie",
+      "fuera: pie"
+     ],
+     [
+      "Jamir Watkins",
+      "fuera: rodilla"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Davis y George no jugaron ayer en el triunfo sobre Portland y siguen en duda; Washington juega dos días seguidos",
+     "f": "Predictem",
+     "u": "https://www.predictem.com/nba/wizards-at-cavaliers-nba-prediction-odds-pick-dec-27/"
+    },
+    {
+     "t": "Otra lista ya da fuera a Davis y a George, así que falta el reporte final",
+     "f": "iHeart / NewsBreak",
+     "u": "https://www.newsbreak.com/iheartsports-399562707/5092907206437-wizards-vs-cavaliers-injury-report-dec-27"
+    }
+   ],
+   "p": {
+    "id": "ML",
+    "l": 4.5,
+    "t": "Cleveland viene descansado y en racha contra un equipo que jugó ayer y tiene en duda a Davis y a George.",
+    "p": 0.709,
+    "c": 73,
+    "n": "Cavaliers gana por más de 4.5"
+   }
   }
  },
- "hecho": 1798371588801
+ "hecho": 1798375193734
 }
