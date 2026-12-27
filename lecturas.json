@@ -1882,12 +1882,12 @@
    }
   },
   "401879195": {
-   "t": 1798342725454,
+   "t": 1798386005733,
    "n1": 1798342725454,
    "l": [
-    "El United llega último de la tabla y con el agua al cuello: Pochettino perdió cinco de sus primeros seis partidos de liga y viene de caer 3-2 con Arsenal. En casa sí ataca y sale a proponer, pero atrás se le abre todo: le meten más de dos por partido en Old Trafford. Y la defensa llega remendada, sin Yoro y con De Ligt y Lisandro Martínez en duda.",
-    "Forest viene más tranquilo: no ha perdido en sus últimos cinco y le acaba de ganar 2-1 a Everton. Glasner juega con tres centrales y dos carrileros, espera y sale con Gibbs-White, Ndoye y Delap. Murillo faltó al último por sanción y ya puede jugar. Lo que no cuadra es que fuera de casa casi no gana: lo suyo ahí es empatar.",
-    "Me lo imagino con el United empujando, con la vuelta posible de Cunha arriba, y dejando espacios atrás. Mbeumo salió tocado del tobillo contra Arsenal y las fuentes no se ponen de acuerdo en si será titular. Veo goles de los dos lados y un partido que al United le cuesta cerrar."
+    "El United llega último de la tabla y con el agua al cuello: Pochettino perdió cinco de sus primeros seis partidos de liga y viene de caer 3-2 con Arsenal. En casa sí ataca y sale a proponer, pero atrás se le abre todo: le meten más de dos por partido en Old Trafford. Ya salió la alineación y la defensa va remendada: no están De Ligt, Lisandro Martínez ni Yoro, así que los centrales son Maguire y Shaw, con Mazraoui y Dorgu por fuera.",
+    "Forest viene más tranquilo: no ha perdido en sus últimos cinco y le acaba de ganar 2-1 a Everton. Glasner sale con tres centrales, con Murillo de vuelta, y arriba Gibbs-White, Ndoye y Delap. Lo que no cuadra es que fuera de casa casi no gana: lo suyo ahí es empatar.",
+    "Cunha, que se esperaba de vuelta, ni siquiera entró en la lista. Mbeumo sí juega y Rashford va de delantero centro. Me imagino al United empujando con Bruno Fernandes, pero con menos gol del que esperaba, y dejando espacios que Forest puede aprovechar a la contra."
    ],
    "f": {
     "l": [
@@ -1909,15 +1909,19 @@
      ],
      [
       "Lisandro Martínez",
-      "en duda, golpe"
+      "lesionado"
      ],
      [
       "Matthijs de Ligt",
-      "en duda, golpe"
+      "lesionado"
+     ],
+     [
+      "Matheus Cunha",
+      "fuera de la lista"
      ],
      [
       "Bryan Mbeumo",
-      "en duda, tobillo"
+      "disponible"
      ]
     ],
     "v": [
@@ -1930,12 +1934,12 @@
       "muslo"
      ],
      [
-      "James McAtee",
-      "en duda, muslo"
+      "Nicolas Dominguez",
+      "fuera de la lista"
      ],
      [
-      "Nicolas Dominguez",
-      "en duda, muslo"
+      "James McAtee",
+      "disponible"
      ],
      [
       "Murillo",
@@ -1945,26 +1949,26 @@
    },
    "n": [
     {
-     "t": "El United es último y Pochettino perdió cinco de sus seis partidos de liga; siguen fuera Ugarte, Sesko, Baleba y Yoro.",
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/man-utd/injury-news/team-news/man-united-vs-nottingham-forest-injury-suspension-list-predicted-xis_611818.html"
+     "t": "Alineación del United: Lammens; Mazraoui, Maguire, Shaw, Dorgu; Tielemans, Mainoo; Mount, Fernandes, Mbeumo; Rashford.",
+     "f": "WhoScored",
+     "u": "https://www.whoscored.com/news/1OlQRmx_xkO6jKaLgyWkVw/show/manchester-united-vs-nottingham-forest-confirmed-lineups"
     },
     {
-     "t": "Murillo ya cumplió su sanción y vuelve a estar disponible para Forest.",
-     "f": "Khel Now",
-     "u": "https://khelnow.com/football/manchester-united-vs-nottingham-forest-preview-premier-league-202612"
+     "t": "Cunha no está en la lista del United, y De Ligt, Yoro y Lisandro Martínez siguen lesionados.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/soccer/articles/confirmed-man-united-xi-vs-151300094.html"
     },
     {
-     "t": "Cunha podría volver como delantero centro del United, con Rashford por la izquierda.",
-     "f": "Sports Illustrated",
-     "u": "https://si.com/soccer/man-utd-vs-nottingham-forest-predicted-lineups-premier-league-12-27-26"
+     "t": "Forest sale con tres centrales: Murillo, Jair Cunha y Diomande; Delap es el delantero.",
+     "f": "WhoScored",
+     "u": "https://www.whoscored.com/news/1OlQRmx_xkO6jKaLgyWkVw/show/manchester-united-vs-nottingham-forest-confirmed-lineups"
     }
    ],
    "p": {
     "id": "XV",
     "l": null,
-    "t": "El United pierde casi siempre con Pochettino y tiene la defensa remendada, y Forest lleva cinco sin perder y fuera saca muchos empates.",
-    "p": 0.539,
+    "t": "El United pierde casi siempre con Pochettino, sale sin Cunha y con la defensa remendada, y Forest lleva cinco sin perder y fuera saca muchos empates.",
+    "p": 0.52,
     "c": 54,
     "n": "Nottm Forest o empate"
    }
@@ -4389,7 +4393,222 @@
     "c": 64,
     "n": "Spurs menos de 117.5 puntos"
    }
+  },
+  "401910203": {
+   "t": 1798386005733,
+   "n1": 1798386005733,
+   "l": [
+    "Denver viene en buena racha: tres ganados seguidos, el último en la cancha de Golden State en Navidad, con triple-doble de Jokic y 27 puntos de Murray. Va a querer lo de siempre: que todo pase por Jokic y que Murray remate. Le faltan piezas alrededor, porque DeRozan no está por motivos personales, Brazile y Spencer Jones tienen el pulgar lastimado y Hachimura está enfermo y es poco probable que juegue.",
+    "Indiana sigue sin Haliburton, pero no viene muerta: ha ganado la mayoría de sus juegos de diciembre y anoche se llevó el de Utah 118-114, con Siakam repartiendo mucho y Zubac fuerte en los rebotes. El problema es el cansancio: juega en noches seguidas, con viaje y en la altura de Denver, y esta temporada casi siempre pierde el segundo de esos juegos.",
+    "Me imagino un juego parejo un buen rato y a Denver despegándose al final, cuando a los Pacers les pesen las piernas. Lo que no cuadra es que Denver en casa ha perdido más de lo que ha ganado y llega con la banca corta, así que no contaría con una paliza."
+   ],
+   "f": {
+    "l": [
+     [
+      "Rui Hachimura",
+      "en duda, enfermo"
+     ],
+     [
+      "DeMar DeRozan",
+      "motivos personales"
+     ],
+     [
+      "Trevon Brazile",
+      "pulgar"
+     ],
+     [
+      "Spencer Jones",
+      "pulgar"
+     ]
+    ],
+    "v": [
+     [
+      "Tyrese Haliburton",
+      "muslo"
+     ],
+     [
+      "Quenton Jackson",
+      "pie"
+     ],
+     [
+      "Ben Sheppard",
+      "rodilla"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Indiana ganó anoche en Utah y lleva 2 ganados y 5 perdidos en el segundo juego de noches seguidas.",
+     "f": "NBA.com",
+     "u": "https://www.nba.com/pacers/news/preview-pacers-nuggets-261227"
+    },
+    {
+     "t": "Hachimura está enfermo y es poco probable que juegue; DeRozan no está por motivos personales.",
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/denver-nuggets/injury-report-vs-pacers-december-27/"
+    },
+    {
+     "t": "Denver ya le ganó a Indiana 114-102 el 7 de noviembre en Ciudad de México.",
+     "f": "NBA.com",
+     "u": "https://www.nba.com/pacers/news/preview-pacers-nuggets-261227"
+    }
+   ],
+   "p": {
+    "id": "L",
+    "l": null,
+    "t": "Denver llega descansado, en racha y con Jokic y Murray, contra unos Pacers que jugaron anoche en Utah y suelen caer en el segundo juego seguido.",
+    "p": 0.771,
+    "c": 79,
+    "n": "Gana Nuggets"
+   }
+  },
+  "401910204": {
+   "t": 1798386005733,
+   "n1": 1798386005733,
+   "l": [
+    "La noticia es Curry: se perdió dos partidos por el codo derecho, pero lo pusieron como probable y él dice que va a jugar con la molestia. Con él, Golden State va a mover la pelota y a tirar de tres todo lo que pueda. Lo necesita, porque ha perdido seis de sus últimos siete y siguen fuera Butler, Moody, Melton y Porzingis. Lo bueno es que en casa es otro equipo y casi siempre gana.",
+    "Minnesota tiene mejor récord y una de las defensas más duras, pero llega muy golpeada. No está Edwards, y tampoco DiVincenzo ni Jaylen Clark, que son de los que mejor podían perseguir a Curry. Kuminga, que volvería a la cancha de su antiguo equipo, está en duda. Le toca a LaMelo Ball cargar con el ataque. Ojo: sin Edwards han ganado más de lo que han perdido, y fuera de casa les va muy bien.",
+    "Me imagino un juego cerrado que se decide al final. Lo que no cuadra es la defensa de Minnesota: en toda la temporada recibe poco, pero en cuatro de sus últimos cinco le metieron 114 o más. Con Curry en la cancha, veo a los Warriors anotando bien aunque no me fío de quién gana. Si a última hora Curry no juega, esto cambia."
+   ],
+   "f": {
+    "l": [
+     [
+      "Stephen Curry",
+      "en duda, codo (probable)"
+     ],
+     [
+      "Jimmy Butler III",
+      "rodilla"
+     ],
+     [
+      "Moses Moody",
+      "rodilla"
+     ],
+     [
+      "De'Anthony Melton",
+      "rodilla"
+     ],
+     [
+      "Kristaps Porzingis",
+      "fuera del equipo, esperando cambio"
+     ]
+    ],
+    "v": [
+     [
+      "Anthony Edwards",
+      "rodilla"
+     ],
+     [
+      "Donte DiVincenzo",
+      "tendón de Aquiles"
+     ],
+     [
+      "Jaylen Clark",
+      "muslo"
+     ],
+     [
+      "Bones Hyland",
+      "tobillo"
+     ],
+     [
+      "Joan Beringer",
+      "rodilla"
+     ],
+     [
+      "Terrence Shannon Jr.",
+      "muñeca"
+     ],
+     [
+      "Jonathan Kuminga",
+      "en duda, pie"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Curry está probable con el codo derecho lastimado y dice que va a jugar así.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/golden-state-warriors-release-injury-075947504.html"
+    },
+    {
+     "t": "Kuminga está en duda; no jugó en la derrota de Navidad contra Oklahoma City.",
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/minnesota-timberwolves/dec-kuminga-announcement-before-warriors-game"
+    },
+    {
+     "t": "Minnesota no tiene a Edwards, DiVincenzo ni Clark; en octubre los Warriors le ganaron 119-114 con 44 de Curry.",
+     "f": "Squawka",
+     "u": "https://www.squawka.com/ca/news/nba/timberwolves-vs-warriors-prediction-team-news/"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 106.5,
+    "t": "Curry apunta a volver, los Warriors están en casa y a Minnesota le faltan sus mejores defensores de afuera justo cuando le vienen metiendo muchos puntos.",
+    "p": 0.74,
+    "c": 75,
+    "n": "Warriors más de 106.5 puntos"
+   }
+  },
+  "401910205": {
+   "t": 1798386005733,
+   "n1": 1798386005733,
+   "l": [
+    "Philadelphia llega descansada y con confianza, después de pasarle por encima a los Lakers en Navidad 126-104. Lo más probable es que Embiid no juegue por el tobillo, así que la pelota va a ser de Maxey y LeBron, corriendo y atacando el aro.",
+    "Los Clippers la están pasando muy mal: están casi al fondo del Oeste, anoche perdieron por 22 contra Memphis y hoy vuelven a jugar sin descanso. Siguen fuera Beal y Jordan Miller. Garland, que anoche no jugó por el tobillo, no está confirmado, e Isaiah Jackson, que estaba enfermo, tampoco. Sin Garland, el novato Keaton Wagler tendría que llevar el ataque.",
+    "Me imagino a los 76ers tomando ventaja temprano y a los Clippers sin piernas ni puntos para alcanzarlos. Lo que no cuadra es que Philadelphia es muy irregular: antes de los Lakers perdió feo con Houston y también en Charlotte. Además, los Clippers le ganaron a Golden State hace unos días. El riesgo es una noche floja tirando de tres, que no es su fuerte."
+   ],
+   "f": {
+    "l": [
+     [
+      "Darius Garland",
+      "en duda, tobillo"
+     ],
+     [
+      "Isaiah Jackson",
+      "en duda, enfermo"
+     ],
+     [
+      "Bradley Beal",
+      "rodilla"
+     ],
+     [
+      "Jordan Miller",
+      "hombro"
+     ]
+    ],
+    "v": [
+     [
+      "Joel Embiid",
+      "en duda, tobillo (poco probable)"
+     ],
+     [
+      "Ariel Hukporti",
+      "tendón de Aquiles"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Embiid es poco probable por el tobillo izquierdo; otra página ya lo da como fuera.",
+     "f": "Roundtable",
+     "u": "https://roundtable.io/sports/nba/76ers/game-day/76ers-vs-clippers-injury-report-joel-embiids-status-revealed"
+    },
+    {
+     "t": "Garland no jugó contra Memphis por el tobillo y no está confirmado; Beal y Jordan Miller siguen fuera.",
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/basketball/philadelphia-76ers/preview/philadelphia-76ers-vs-los-angeles-clippers-player-props-injury-report-and-prediction--nba_611891.html"
+    }
+   ],
+   "p": {
+    "id": "V",
+    "l": null,
+    "t": "Los 76ers son mucho mejor equipo y llegan descansados, y los Clippers jugaron anoche, perdieron feo y tienen a Garland sin confirmar.",
+    "p": 0.766,
+    "c": 78,
+    "n": "Gana 76ers"
+   }
   }
  },
- "hecho": 1798382354508
+ "hecho": 1798386005733
 }
