@@ -112,3 +112,6 @@
 {"e":"resultado","a":"2026-12-27T02:51:16Z","tipo":"h","key":"nhl/401892996","ts":"2026-12-27T00:00:00Z","t":"Gana Sabres","lado":"L","l":null,"res":1,"fin":"1–5","h":"f85dd3de6a932701"}
 {"e":"cambia","a":"2026-12-27T03:21:07Z","tipo":"p","key":"nba/401910194","ts":"2026-12-27T03:30:00Z","dep":"nba","liga":"NBA","par":"Grizzlies – Clippers","t":"Grizzlies gana por más de 3.5","lado":"MV","l":3.5,"p":0.709,"c":71,"kal":true,"dice":"si","ver":"eb160a8937","h":"20a8367fdd5b5f9f"}
 {"e":"resultado","a":"2026-12-27T03:21:07Z","tipo":"p","key":"nhl/401892997","ts":"2026-12-27T00:00:00Z","t":"Gana Canadiens","lado":"L","l":null,"res":1,"fin":"2–3","h":"85cc27ff96d54cac"}
+{"e":"resultado","a":"2026-12-27T03:51:10Z","tipo":"p","key":"nba/401910192","ts":"2026-12-27T01:00:00Z","t":"Pistons más de 108.5 puntos","lado":"GV","l":108.5,"res":1,"fin":"115–106","h":"e5a49ab803634de0"}
+{"e":"resultado","a":"2026-12-27T03:51:10Z","tipo":"p","key":"nba/401910192","ts":"2026-12-27T01:00:00Z","t":"Bulls más de 103.5 puntos","lado":"GL","l":103.5,"res":1,"fin":"115–106","h":"82a76d65e79344c5"}
+{"e":"resultado","a":"2026-12-27T03:51:10Z","tipo":"h","key":"nba/401910193","ts":"2026-12-27T01:00:00Z","t":"Gana Suns","lado":"V","l":null,"res":0,"fin":"109–117","h":"f25136d0fcc293f2"}
