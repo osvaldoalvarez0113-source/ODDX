@@ -103,3 +103,4 @@
 {"e":"resultado","a":"2026-12-27T01:51:34Z","tipo":"h","key":"nba/401910190","ts":"2026-12-26T23:00:00Z","t":"Gana Pelicans","lado":"V","l":null,"res":0,"fin":"110–113","h":"c5a265e1644a8266"}
 {"e":"resultado","a":"2026-12-27T01:51:34Z","tipo":"p","key":"nba/401910190","ts":"2026-12-26T23:00:00Z","t":"Nets menos de 118.5 puntos","lado":"UL","l":118.5,"res":1,"fin":"110–113","h":"fa47fbcbc36f44a7"}
 {"e":"resultado","a":"2026-12-27T01:51:34Z","tipo":"h","key":"nhl/401892994","ts":"2026-12-26T23:00:00Z","t":"Gana Panthers","lado":"L","l":null,"res":1,"fin":"1–4","h":"5fca7a5e67720cab"}
+{"e":"cambia","a":"2026-12-27T02:19:56Z","tipo":"p","key":"nba/401910194","ts":"2026-12-27T03:30:00Z","dep":"nba","liga":"NBA","par":"Grizzlies – Clippers","t":"Grizzlies gana por más de 2.5","lado":"MV","l":2.5,"p":0.709,"c":73,"kal":true,"dice":"si","ver":"eb160a8937","h":"3812c608673c5e95"}
