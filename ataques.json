@@ -388,31 +388,27 @@
    }
   },
   "401878735": {
-   "t": 1798376497171,
+   "t": 1798380053359,
    "n1": 1798369249656,
    "j": {
-    "id": "Vg2",
+    "id": "o25",
     "l": null
    },
    "v": "opinion",
-   "c": "Arsenal mete poco fuera de casa y no tiene a Saka",
-   "m": "La jugada pide 2 goles de Arsenal, que de visita lleva 9 en 8 partidos. Los datos de OVA hablan de los goles de los dos equipos juntos, no de los de Arsenal.",
+   "c": "Faltan goleadores: Palace sin Mateta ni Sarr, Arsenal sin Saka",
+   "m": "La racha de goles es cierta, pero hoy faltan atacantes en los dos lados y Arsenal anota poco fuera de casa.",
    "d": [
     [
-     "Ataque de Arsenal",
-     "Saka sigue fuera. Dos medios esperan a Havertz de delantero, con Madueke, Ødegaard y Tzolis."
+     "Palace",
+     "Mateta tiene una lesión de semanas y Sarr no está disponible. Strand Larsen, que podría ser su relevo, es duda."
     ],
     [
-     "Arsenal fuera",
-     "Metió 9 goles en 8 salidas, contra 19 en 8 partidos en casa."
+     "Arsenal",
+     "Saka sigue fuera; su técnico no quiere apurarlo. De visita llevan 9 goles en 8 partidos."
     ],
     [
-     "Lo que va a favor",
-     "A Palace le meten más de 2 por partido en su casa, y Arsenal viene de meterle 3 a Manchester United."
-    ],
-    [
-     "Sin comprobar",
-     "Todavía no hay alineación oficial."
+     "A favor de la jugada",
+     "Arsenal lleva semanas sin dejar su arco en cero y Palace también tiene bajas atrás."
     ]
    ],
    "n": [
@@ -421,8 +417,8 @@
      "u": "https://thefalse9.com/2026/12/crystal-palace-vs-arsenal-lineups-team-news-mateta-chilwell-27-december.html"
     },
     {
-     "f": "The Hard Tackle",
-     "u": "https://thehardtackle.com/round-up/2026/12/27/crystal-palace-vs-arsenal-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+     "f": "Football Faithful",
+     "u": "https://thefootballfaithful.com/crystal-palace-vs-arsenal-match-preview/"
     }
    ]
   },
@@ -951,6 +947,45 @@
     }
    ]
   },
+  "401893009": {
+   "t": 1798380053359,
+   "n1": 1798380053359,
+   "j": {
+    "id": "L",
+    "l": null
+   },
+   "v": "opinion",
+   "c": "El portero suplente de Boston viene mejor que Swayman",
+   "m": "La baja de Swayman es cierta, pero no ayuda tanto: DiPietro tiene mejores números. Y por Devils se espera a Allen, no a Hellebuyck.",
+   "d": [
+    [
+     "Portero de Boston",
+     "Se espera a DiPietro, que recibe 2.34 goles por juego contra 3.26 de Swayman. Ayer le ganó 5-2 a Islanders."
+    ],
+    [
+     "Portero de Devils",
+     "Hellebuyck jugó ayer. Se espera a Allen, que recibe 3.24 por juego. Ninguno de los dos está confirmado."
+    ],
+    [
+     "Momento",
+     "Devils lleva tres derrotas seguidas; Boston cortó ayer su mala racha."
+    ],
+    [
+     "A favor de la jugada",
+     "Devils ganó los dos juegos entre ellos, uno 5-2 con estos mismos porteros."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NJ Hockey Now",
+     "u": "https://newjerseyhockeynow.com/devils-game-40-projected-lines-how-to-watch-vs-bruins/"
+    },
+    {
+     "f": "Boston Hockey Now",
+     "u": "https://bostonhockeynow.com/2026-12-27-bruins-game-39-notes-lines-watch-devils/"
+    }
+   ]
+  },
   "401909097": {
    "t": 1798214728609,
    "n1": 1798171188103,
@@ -1448,45 +1483,37 @@
    ]
   },
   "401910197": {
-   "t": 1798376497171,
+   "t": 1798380053359,
    "n1": 1798376497171,
    "j": {
-    "id": "GV",
-    "l": 97.5
+    "id": "GL",
+    "l": 108.5
    },
    "v": "pasa",
-   "c": "Faltan varios en Hornets, pero ayer sin ellos hizo 111",
-   "m": "Lo mejor en contra: es el equipo que menos anota, jugó ayer y tiene bajas. No alcanza: pasó de 105 en sus últimos 5 y Miami recibe muchos puntos.",
+   "c": "Miami está completo y descansado; Charlotte llega cansado y con bajas",
+   "m": "Lo mejor en contra es que Charlotte viene defendiendo bien. No alcanza: Miami anota mucho y le hizo 110 en octubre, aun perdiendo.",
    "d": [
     [
-     "Bajas de Hornets",
-     "Un reporte de hoy da fuera a White, Diabate, Knueppel y Allen; otro deja a Allen en duda."
-    ],
-    [
-     "Ayer",
-     "Le ganó 111-107 a Atlanta sin White, Allen ni Diabate. Naz Reid metió 31."
-    ],
-    [
      "Miami",
-     "No tiene lesionados y es de los equipos que más puntos recibe."
+     "No tiene lesionados en el reporte de hoy."
     ],
     [
-     "Cansancio",
-     "Hornets juega dos días seguidos y los dos fuera de casa; es el riesgo que queda."
+     "Charlotte",
+     "Knueppel está fuera. White, Allen y Diabate salen fuera en una fuente y en duda en otra."
+    ],
+    [
+     "En contra",
+     "Charlotte ha recibido unos 105 puntos por partido en sus últimos 10."
     ]
    ],
    "n": [
     {
+     "f": "ESPN",
+     "u": "https://africa.espn.com/nba/preview/_/gameId/401910197"
+    },
+    {
      "f": "iHeart",
      "u": "https://1230thegambler.iheart.com/content/2026-12-27-hornets-vs-heat-injury-report-dec-27/"
-    },
-    {
-     "f": "Predictem",
-     "u": "https://www.predictem.com/nba/hornets-at-heat-nba-prediction-pick-for-december-27/"
-    },
-    {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/3-things-charlottes-111-107-234622247.html"
     }
    ]
   },
@@ -1561,36 +1588,36 @@
    ]
   },
   "401910201": {
-   "t": 1798376497171,
+   "t": 1798380053359,
    "n1": 1798376497171,
    "j": {
-    "id": "GL",
-    "l": 103.5
+    "id": "GV",
+    "l": 100.5
    },
-   "v": "pasa",
-   "c": "Falta Cunningham, pero Detroit hizo 115 ayer",
-   "m": "Lo mejor en contra: sin Cunningham, a ritmo lento y ante una buena defensa. No alcanza: Detroit pasó de 103 en 4 de sus últimos 5 y Portland también jugó ayer.",
+   "v": "opinion",
+   "c": "El ataque de Portland viene flojo y visita a una buena defensa",
+   "m": "Portland jugó ayer, sigue sin tres jugadores y en sus últimos 10 anota menos de lo normal. Detroit juega lento y defiende bien.",
    "d": [
     [
-     "Bajas de Detroit",
-     "Cunningham y Prince están fuera. Duren y Collins salen en duda en un medio; ESPN daba fuera a Duren."
+     "Bajas de Portland",
+     "Lillard, Sharpe y Krejci siguen fuera."
     ],
     [
-     "Puntos de Detroit",
-     "En sus últimos 5 hizo 118, 115, 127, 102 y 115."
+     "Sus últimos partidos",
+     "Hizo 95 en Brooklyn, y los 104 de Boston y los 119 de Charlotte fueron con tiempo extra."
     ],
     [
-     "Portland",
-     "Tiene una de las mejores defensas de la liga, pero ayer Washington le metió 123."
+     "Detroit",
+     "Está entre los que menos puntos reciben y entre los de ritmo más lento."
     ],
     [
-     "Sin comprobar",
-     "No encontré cuántos puntos hace Detroit en los partidos sin Cunningham."
+     "A favor de la jugada",
+     "Ayer Portland hizo 113, Detroit también jugó ayer y le cuesta cerrar el rebote."
     ]
    ],
    "n": [
     {
-     "f": "StatChasers",
+     "f": "Statchasers",
      "u": "https://statchasers.com/nba/detroit-pistons-vs-portland-trail-blazers/2026-12-27/"
     },
     {
@@ -1598,7 +1625,42 @@
      "u": "https://www.espn.co.uk/nba/game/_/gameId/401910201/trail-blazers-pistons"
     }
    ]
+  },
+  "401910202": {
+   "t": 1798380053359,
+   "n1": 1798380053359,
+   "j": {
+    "id": "PL",
+    "l": 1.5
+   },
+   "v": "dato",
+   "c": "Wembanyama está en duda seria por el tobillo y puede no jugar",
+   "m": "OVA se apoya en el récord de Spurs, casi todo hecho con Wembanyama. El equipo lo puso como dudoso, y Fox y Keldon Johnson tampoco están.",
+   "d": [
+    [
+     "Wembanyama",
+     "Se torció el tobillo izquierdo el 25 en Nueva York. No está descartado: hay que confirmarlo antes del juego."
+    ],
+    [
+     "Más bajas de Spurs",
+     "Fox y Keldon Johnson están fuera, los dos por lesión muscular."
+    ],
+    [
+     "A favor de la jugada",
+     "Spurs ganó 2 de 3 sin él. A Hawks le faltan Jalen Johnson y McCollum, y jugó ayer."
+    ]
+   ],
+   "n": [
+    {
+     "f": "GMA News",
+     "u": "https://gmanetwork.com/news/sports/basketball/1013819/nba-spurs-victor-wembanyama-doubtful-for-sunday-vs-hawks/story"
+    },
+    {
+     "f": "WHTC",
+     "u": "https://whtc.com/2026/12/27/spurs-hawks-battle-may-happen-without-victor-wembanyama/"
+    }
+   ]
   }
  },
- "hecho": 1798376497171
+ "hecho": 1798380053359
 }
