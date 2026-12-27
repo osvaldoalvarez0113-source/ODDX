@@ -932,6 +932,90 @@
     "n": "Brighton o empate"
    }
   },
+  "401878736": {
+   "t": 1798335569752,
+   "n1": 1798335569752,
+   "l": [
+    "Chelsea debe tener más la pelota y buscar a Palmer, Rogers y João Pedro, contra un Coventry al que le meten más de dos por partido. El equipo de Lampard perdió 6-0 en casa con Aston Villa y luego empató 1-1 en Bournemouth. En su cancha es de todo o nada: ahí hace casi todos sus goles, pero la mitad de las veces se queda sin meter.",
+    "Lo que complica a Chelsea es su defensa. Colwill está suspendido y siguen fuera Reece James y Hato, así que Xabi Alonso arma otra línea de atrás. Y ya venía sufriendo fuera de casa: recibe dos por partido, y le crean lo suficiente para que no sea mala suerte. Además mete más de lo que crea y viene de perder 2-0 con Villa, así que tampoco lo veo paseándose.",
+    "Me lo imagino abierto, con Chelsea mejor arriba y Coventry haciéndole daño cuando corre. Coventry tampoco llega completo adelante: Wright y Awoniyi apuntan a no estar, y Rudoni es duda por el hombro. Si Chelsea pega primero, Coventry tiene que salir y quedan espacios en los dos lados."
+   ],
+   "f": {
+    "l": [
+     [
+      "Haji Wright",
+      "en duda: ritmo de juego; unos lo dan fuera"
+     ],
+     [
+      "Taiwo Awoniyi",
+      "en duda: tobillo; unos lo dan fuera"
+     ],
+     [
+      "Josh Eccles",
+      "en duda: tobillo; unos lo dan fuera"
+     ],
+     [
+      "Luke Woolfenden",
+      "rodilla"
+     ],
+     [
+      "Jack Rudoni",
+      "en duda: hombro"
+     ]
+    ],
+    "v": [
+     [
+      "Levi Colwill",
+      "suspendido por quinta amarilla"
+     ],
+     [
+      "Reece James",
+      "rodilla"
+     ],
+     [
+      "Jorrel Hato",
+      "espalda"
+     ],
+     [
+      "Emmanuel Emegha",
+      "lesión muscular en la pierna"
+     ],
+     [
+      "Aaron Anselmino",
+      "muslo"
+     ],
+     [
+      "Jamie Gittens",
+      "en duda: tobillo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Colwill vio su quinta amarilla contra Aston Villa y se pierde este partido; James y Hato tampoco llegan.",
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/chelsea/injury-news/injuries-and-suspensions/james-chances-colwill-latest-chelsea-injury-suspension-list-vs-coventry_611785.html"
+    },
+    {
+     "t": "Lampard dijo que a Rudoni lo están vigilando y que ha evitado el contacto en los entrenamientos.",
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/coventry-city-vs-chelsea-lineups-team-news-colwill-rudoni-27-december.html"
+    },
+    {
+     "t": "Wright, Awoniyi y Eccles salen como dudas aquí, aunque otros medios ya los dan fuera.",
+     "f": "Last Word on Sports",
+     "u": "https://lastwordonsports.com/football/2026/12/26/chelsea-vs-coventry-pldec/"
+    }
+   ],
+   "p": {
+    "id": "o25",
+    "l": null,
+    "t": "A los dos les meten alrededor de dos por partido en esta situación, y Chelsea llega con la defensa remendada sin Colwill, James ni Hato.",
+    "p": 0.598,
+    "c": 61,
+    "n": "Más de 2.5"
+   }
+  },
   "401878737": {
    "t": 1798285202226,
    "n1": 1798238355293,
@@ -2856,5 +2940,5 @@
    }
   }
  },
- "hecho": 1798331976159
+ "hecho": 1798335569752
 }
