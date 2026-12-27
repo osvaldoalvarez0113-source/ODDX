@@ -1627,12 +1627,12 @@
    }
   },
   "401878735": {
-   "t": 1798375193734,
+   "t": 1798396727689,
    "n1": 1798375193734,
    "l": [
-    "Arsenal llega de líder y va a querer la pelota desde el principio, pero fuera de casa le cuesta más: sus últimas visitas a Brentford y Tottenham acabaron 1-1. Sigue sin Bukayo Saka, y Arteta puede mover piezas por lo apretado del calendario.",
-    "Palace está en la parte de abajo de la tabla, pero viene de una racha sin perder, con empate 2-2 en Sunderland. El problema es quién mete los goles hoy: Mateta y Sarr están fuera y Strand Larsen llega en duda. Además viene acertando demasiado para lo poco que tira, y eso no dura siempre.",
-    "Lo que no cuadra es la defensa de Arsenal: los números de la temporada son muy buenos, pero lleva ocho partidos seguidos recibiendo gol. Con Palace dejando tantas ocasiones en su casa, me lo imagino abierto, con Arsenal mandando y algún susto. La alineación todavía no sale y las previstas no coinciden entre sí."
+    "Ya salieron las alineaciones. Arsenal, el líder, cambia cuatro: Saliba vuelve con Gabriel atrás, Calafiori y Merino entran, y Max Dowman empieza por la derecha, su primera vez de titular en esta liga. Guimarães, Konsa y Madueke esperan en la banca, y Saka sigue fuera.",
+    "Palace es último y sale sin sus goleadores: Mateta se lastimó en Sunderland y Sarr tampoco está. Arriba va Nketiah, que salió de Arsenal, con Strand Larsen en la banca. Trae buena racha sin perder, pero ha metido mucho para lo poco que tira, y eso no dura siempre.",
+    "Lo que no cuadra es la defensa de Arsenal: en la temporada le llegan poco, pero lleva ocho partidos seguidos recibiendo gol, y fuera de casa mete mucho menos. Me lo imagino con Arsenal mandando y Palace buscando el contragolpe. Con Gyökeres, Eze y Madueke para entrar, Arsenal tiene con qué resolverlo tarde; el peligro es otro empate como los de Brentford y Tottenham."
    ],
    "f": {
     "l": [
@@ -1662,56 +1662,60 @@
      ],
      [
       "Ben Chilwell",
-      "en duda: pantorrilla, las fuentes no coinciden"
+      "fuera: no está entre los convocados"
      ],
      [
       "Jorgen Strand Larsen",
-      "en duda: tobillo"
+      "disponible"
      ],
      [
       "Tyrick Mitchell",
-      "en duda: rodilla"
+      "disponible"
      ],
      [
       "Walter Benitez",
-      "en duda: músculo"
+      "disponible"
      ],
      [
       "Jaydee Canvot",
-      "en duda: enfermo"
+      "disponible"
      ]
     ],
     "v": [
      [
       "Bukayo Saka",
       "fuera: muslo"
+     ],
+     [
+      "Myles Lewis-Skelly",
+      "fuera: golpe"
      ]
     ]
    },
    "n": [
     {
-     "t": "Arsenal no deja su portería en cero desde hace ocho partidos; Mateta y Sarr son baja en Palace",
+     "t": "Palace confirma su once: Nketiah entra por Mateta, lesionado, y Strand Larsen va a la banca",
+     "f": "Crystal Palace",
+     "u": "https://www.cpfc.co.uk/news/first-team/team-news-your-palace-xi-to-face-arsenal-december-2026/"
+    },
+    {
+     "t": "Arteta cambia cuatro: vuelve Saliba y Dowman es titular; Saka y Lewis-Skelly no están",
+     "f": "Football Talk",
+     "u": "https://football-talk.co.uk/241384/teams-crystal-palace-vs-arsenal-confirmed-line-ups-as-arteta-makes-4-changes"
+    },
+    {
+     "t": "Arsenal no deja su portería en cero desde hace ocho partidos",
      "f": "Sports Mole",
      "u": "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/crystal-palace-vs-arsenal-injury-suspension-list-predicted-xis_611817.html"
-    },
-    {
-     "t": "Saka se acerca a entrenar con el grupo, pero Arsenal no lo va a apurar",
-     "f": "The Football Faithful",
-     "u": "https://thefootballfaithful.com/crystal-palace-vs-arsenal-match-preview/"
-    },
-    {
-     "t": "Gyokeres podría volver a empezar en la banca, con Havertz de delantero",
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/soccer/crystal-palace-vs-arsenal-predicted-lineups-premier-league-12-27-26"
     }
    ],
    "p": {
-    "id": "o25",
+    "id": "V",
     "l": null,
-    "t": "Palace regala muchas ocasiones en su casa y Arsenal lleva ocho partidos seguidos recibiendo gol.",
-    "p": 0.594,
-    "c": 61,
-    "n": "Más de 2.5"
+    "t": "Palace sale confirmado sin Mateta ni Sarr, y Arsenal recupera a Saliba con Gabriel atrás y tiene a Gyökeres y Eze en la banca.",
+    "p": 0.666,
+    "c": 70,
+    "n": "Gana Arsenal"
    }
   },
   "401878736": {
@@ -4754,5 +4758,5 @@
    }
   }
  },
- "hecho": 1798393168246
+ "hecho": 1798396727689
 }
