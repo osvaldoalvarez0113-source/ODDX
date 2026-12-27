@@ -466,41 +466,41 @@
    ]
   },
   "401879195": {
-   "t": 1798369249656,
+   "t": 1798383635303,
    "n1": 1798340367878,
    "j": {
-    "id": "h05",
+    "id": "Vg1",
     "l": null
    },
    "v": "pasa",
-   "c": "Faltan Sesko y Wood, pero las dos defensas llegan flojas",
-   "m": "Se confirman las bajas de ataque, y Mbeumo sigue en duda. Pero al United también le faltan defensas y le han marcado en sus últimos cinco partidos.",
+   "c": "Al United le faltan tres centrales y Forest llega bien",
+   "m": "Lo mejor en contra es que Forest no tiene a Wood y mete poco. No alcanza: la defensa del United llega muy remendada.",
    "d": [
     [
-     "Ataque",
-     "Fuera Sesko y Wood; Mbeumo en duda por el tobillo"
-    ],
-    [
      "Defensa del United",
-     "Fuera Yoro; De Ligt y Lisandro Martínez en duda"
+     "Su técnico dijo que Lisandro Martínez y De Ligt no llegan; Yoro también está fuera."
     ],
     [
-     "Murillo",
-     "Las fuentes no coinciden: una lo da suspendido y otra lo pone de titular"
+     "Ataque de Forest",
+     "Wood sigue lesionado. McAtee y Domínguez ya entrenan y pueden ir convocados."
     ],
     [
-     "Sin comprobar",
-     "No encontré datos de goles en el primer tiempo ni alineación oficial"
+     "Cómo llega Forest",
+     "Lleva cinco partidos de liga sin perder; el último, 2-1 al Everton."
+    ],
+    [
+     "Alineaciones",
+     "Al revisar todavía no habían salido las oficiales."
     ]
    ],
    "n": [
     {
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/man-utd/injury-news/team-news/man-united-vs-nottingham-forest-injury-suspension-list-predicted-xis_611818.html"
+     "f": "Last Word on Sports",
+     "u": "https://lastwordonsports.com/football/2026/12/27/manchester-united-vs-nottingham-forest-confirmed-lineups/"
     },
     {
-     "f": "Squawka",
-     "u": "https://www.squawka.com/us/news/premier-league/match-preview-manchester-united-vs-nottingham-forest-27-12-26-premier-league/"
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/man-utd/injury-news/team-news/man-united-vs-nottingham-forest-injury-suspension-list-predicted-xis_611818.html"
     }
    ]
   },
@@ -947,6 +947,49 @@
     }
    ]
   },
+  "401893007": {
+   "t": 1798383635303,
+   "n1": 1798383635303,
+   "j": {
+    "id": "L",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Blues llega en racha y Rangers sigue sin Shesterkin",
+   "m": "En contra: Rangers le ganó 3-1 en noviembre y a Blues le crean bastante. No alcanza para tumbarla, porque Blues llega casi completo.",
+   "d": [
+    [
+     "Portero de Rangers",
+     "Shesterkin está fuera por lesión; se espera a Garand, sin confirmar."
+    ],
+    [
+     "Portero de Blues",
+     "Se espera a Hofer, el titular de casi todo el año, pero no está confirmado."
+    ],
+    [
+     "Racha",
+     "Blues ganó sus cuatro últimos, todos fuera de casa."
+    ],
+    [
+     "Entre ellos",
+     "Rangers ganó 3-1 el 3 de noviembre y se llevó los tres últimos cruces."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/new-york-rangers-st-louis-blues-game-preview-december-27-2026"
+    },
+    {
+     "f": "Blues",
+     "u": "https://www.nhl.com/blues/news/preview-blues-vs-rangers"
+    },
+    {
+     "f": "Squawka",
+     "u": "https://www.squawka.com/ca/news/nhl/rangers-vs-blues-prediction-team-news/"
+    }
+   ]
+  },
   "401893009": {
    "t": 1798380053359,
    "n1": 1798380053359,
@@ -983,6 +1026,45 @@
     {
      "f": "Boston Hockey Now",
      "u": "https://bostonhockeynow.com/2026-12-27-bruins-game-39-notes-lines-watch-devils/"
+    }
+   ]
+  },
+  "401893011": {
+   "t": 1798383635303,
+   "n1": 1798383635303,
+   "j": {
+    "id": "PL",
+    "l": 1.5
+   },
+   "v": "opinion",
+   "c": "MacKinnon ya volvió: las derrotas de Colorado fueron sin él",
+   "m": "La mala racha en que se apoya OVA fue con MacKinnon lesionado. Volvió el 20 de diciembre con dos goles, y a Anaheim le falta Terry.",
+   "d": [
+    [
+     "MacKinnon",
+     "Faltó 16 juegos, regresó el día 20 y hoy sale en la primera línea."
+    ],
+    [
+     "Portero de Colorado",
+     "Es cierto que falta Blackwood. Iría Wedgewood o Nabokov, sin confirmar."
+    ],
+    [
+     "Anaheim",
+     "Troy Terry sigue fuera por lesión."
+    ],
+    [
+     "Entre ellos",
+     "Colorado ganó 4-0 en noviembre, con Wedgewood en la portería."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Last Word on Sports",
+     "u": "https://lastwordonsports.com/hockey/2026/12/27/nhl-predictions-col-ana-sun/"
+    },
+    {
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-colorado-avalanche-at-anaheim-ducks-with-line-combinations-12-27-2026/"
     }
    ]
   },
@@ -1483,37 +1565,41 @@
    ]
   },
   "401910197": {
-   "t": 1798380053359,
+   "t": 1798383635303,
    "n1": 1798376497171,
    "j": {
-    "id": "GL",
-    "l": 108.5
+    "id": "GV",
+    "l": 97.5
    },
    "v": "pasa",
-   "c": "Miami está completo y descansado; Charlotte llega cansado y con bajas",
-   "m": "Lo mejor en contra es que Charlotte viene defendiendo bien. No alcanza: Miami anota mucho y le hizo 110 en octubre, aun perdiendo.",
+   "c": "Con esas mismas bajas Charlotte hizo 111 anoche",
+   "m": "En contra: jugó ayer, tiene cuatro bajas y es el equipo más lento de la liga. Pero ya anotó 111 en Atlanta sin ellos y Miami juega muy rápido.",
    "d": [
     [
-     "Miami",
-     "No tiene lesionados en el reporte de hoy."
-    ],
-    [
-     "Charlotte",
+     "Bajas",
      "Knueppel está fuera. White, Allen y Diabate salen fuera en una fuente y en duda en otra."
     ],
     [
-     "En contra",
-     "Charlotte ha recibido unos 105 puntos por partido en sus últimos 10."
+     "Cansancio",
+     "Ganó 111-107 en Atlanta el sábado y hoy juega otra vez fuera."
+    ],
+    [
+     "Ritmo",
+     "Charlotte es el más lento de la liga y Miami el más rápido."
+    ],
+    [
+     "Brandon Miller",
+     "No sale en la lista de lesionados; le hizo 34 a Miami en octubre."
     ]
    ],
    "n": [
     {
-     "f": "ESPN",
-     "u": "https://africa.espn.com/nba/preview/_/gameId/401910197"
-    },
-    {
      "f": "iHeart",
      "u": "https://1230thegambler.iheart.com/content/2026-12-27-hornets-vs-heat-injury-report-dec-27/"
+    },
+    {
+     "f": "Predictem",
+     "u": "https://predictem.com/nba/hornets-at-heat-nba-prediction-pick-for-december-27"
     }
    ]
   },
@@ -1660,7 +1746,46 @@
      "u": "https://whtc.com/2026/12/27/spurs-hawks-battle-may-happen-without-victor-wembanyama/"
     }
    ]
+  },
+  "401910203": {
+   "t": 1798383635303,
+   "n1": 1798383635303,
+   "j": {
+    "id": "ML",
+    "l": 2.5
+   },
+   "v": "pasa",
+   "c": "Haliburton no juega, Indiana jugó anoche y Jokic sí está",
+   "m": "En contra: Denver perdió sus dos últimos en casa y le faltan suplentes. Pero los datos de OVA son ciertos y Jokic y Murray salen como titulares.",
+   "d": [
+    [
+     "Indiana",
+     "Fuera Haliburton, Sheppard y Quenton Jackson. Ayer ganó 118-114 en Utah."
+    ],
+    [
+     "Denver",
+     "Jokic y Murray se esperan de titulares. DeRozan no está y Hachimura es duda por enfermedad."
+    ],
+    [
+     "En casa",
+     "Denver perdió ahí con Atlanta y Lakers, pero después ganó tres seguidos fuera."
+    ],
+    [
+     "Entre ellos",
+     "Denver ganó 114-102 en noviembre."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Pacers",
+     "u": "https://www.nba.com/pacers/news/preview-pacers-nuggets-261227"
+    },
+    {
+     "f": "Hoops Nightly",
+     "u": "https://hoopsnightly.com/games/2026-12-27-ind-at-den"
+    }
+   ]
   }
  },
- "hecho": 1798380053359
+ "hecho": 1798383635303
 }
