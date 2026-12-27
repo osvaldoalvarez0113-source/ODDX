@@ -940,41 +940,37 @@
    ]
   },
   "401893006": {
-   "t": 1798376497171,
+   "t": 1798408897040,
    "n1": 1798376497171,
    "j": {
     "id": "V",
     "l": null
    },
    "v": "pasa",
-   "c": "El descanso y la racha de Oilers son ciertos; falta el portero",
-   "m": "Columbus jugó y perdió ayer en Washington; Edmonton no juega desde el 21. En contra: Edmonton mete más de lo que crea y Columbus venía de 4 victorias.",
+   "c": "Oilers con McDavid y Draisaitl; Columbus sin Fantilli",
+   "m": "Portero confirmado y las figuras de Oilers en la alineación prevista. En contra: mete más de lo que crea y vuelve de una semana parado.",
    "d": [
     [
-     "Descanso",
-     "Comprobado: Columbus perdió 6-4 ayer fuera, y Edmonton llega con casi una semana libre."
-    ],
-    [
      "Porteros",
-     "Se espera a Levi por Edmonton y a Talbot por Columbus. Ninguno está confirmado."
+     "Levi empieza por Oilers y Talbot por Columbus, que anoche usó a Greaves."
     ],
     [
-     "Quién juega",
-     "McDavid y Draisaitl no salen en la lista de lesionados. En Edmonton falta Hyman."
+     "Oilers",
+     "McDavid, Draisaitl y Bouchard están en la alineación prevista; Hyman sigue fuera."
     ],
     [
      "Columbus",
-     "Voronkov está fuera, y Fantilli también salía fuera, con posible regreso hoy. Dos medios dan fuera a Olivier."
+     "Fantilli y Voronkov no están previstos y Garland quedó en duda por un golpe en la pierna anoche."
     ]
    ],
    "n": [
     {
-     "f": "ESPN",
-     "u": "https://www.espn.co.uk/nhl/game/_/gameId/401893006/oilers-blue-jackets"
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/edmonton-oilers-columbus-blue-jackets-game-preview-december-27-2026"
     },
     {
-     "f": "Puckcast",
-     "u": "https://puckcast.ai/matchup/2026020613"
+     "f": "Oilers",
+     "u": "https://www.nhl.com/oilers/news/projected-lineup-oilers-at-blue-jackets"
     }
    ]
   },
@@ -1569,115 +1565,111 @@
    ]
   },
   "401910196": {
-   "t": 1798372867598,
+   "t": 1798408897040,
    "n1": 1798372867598,
    "j": {
     "id": "ML",
-    "l": 4.5
+    "l": 2.5
    },
-   "v": "pasa",
-   "c": "Wizards llega cansado y quizá sin Davis ni George",
-   "m": "Cavaliers tiene a Mitchell, Harden y Mobley, y ya le ganó por 13 a Wizards el 23. Lo que preocupa es su defensa, de las que más puntos permite.",
+   "v": "opinion",
+   "c": "Se espera que vuelva Anthony Davis con Wizards",
+   "m": "Davis faltó a los dos últimos, incluida la derrota por 13 ante Cavaliers. Hoy no sale en el parte y se le espera de titular: es un rival más fuerte que el del 23.",
    "d": [
     [
+     "Davis",
+     "Venía con molestias de espalda; hoy no está en el parte de bajas y se espera que empiece junto a Sarr."
+    ],
+    [
+     "Precio",
+     "Se movió en contra de Cavaliers; el regreso de Davis puede ser la causa, aunque no lo vi confirmado."
+    ],
+    [
      "Bajas de Wizards",
-     "El reporte de hoy da fuera a Davis y a George; otro de ayer los tenía en duda. Falta el aviso final."
+     "Es cierto que George está fuera; Riley sigue en duda."
     ],
     [
-     "Cavaliers",
-     "Solo faltan Tyson y Tomlin. Mitchell, Harden y Mobley no salen lesionados."
-    ],
-    [
-     "En contra",
-     "Cavaliers recibe casi 117 puntos por juego y en casa va apenas 9-8."
+     "A favor",
+     "Mitchell, Harden, Mobley y Allen no salen en el parte, y Cavaliers llega descansado."
     ]
    ],
    "n": [
     {
-     "f": "NewsBreak",
-     "u": "https://www.newsbreak.com/iheartsports-399562707/5092907206437-wizards-vs-cavaliers-injury-report-dec-27"
+     "f": "ClutchPoints en Yahoo",
+     "u": "https://sports.yahoo.com/nba/articles/wizards-vs-cavs-injury-report-195031280.html"
     },
     {
-     "f": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/games/2026-12-27-was-at-cle"
+     "f": "Parte oficial NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_15PM.pdf"
     }
    ]
   },
   "401910197": {
-   "t": 1798394402616,
+   "t": 1798408897040,
    "n1": 1798376497171,
    "j": {
-    "id": "GL",
-    "l": 106.5
+    "id": "ML",
+    "l": 6.5
    },
    "v": "pasa",
-   "c": "Miami llega completo y Charlotte jugó ayer con bajas",
-   "m": "Lo mejor en contra: Miami viene de hacer solo 85 en Boston y Charlotte suele frenar a sus rivales. Pero Miami pasó de 106 en los otros cuatro recientes.",
+   "c": "Hornets sin Reid, White ni Diabate, y Heat sin bajas",
+   "m": "Lo mejor en contra: Hornets ganó siete de sus últimos ocho y recupera a Grayson Allen. Pero pierde a Reid, que anoche hizo 31 puntos.",
    "d": [
     [
-     "Bajas de Miami",
-     "Dos fuentes de hoy no le ponen ningún lesionado. Giannis y Adebayo no salen en la lista."
+     "Bajas de Hornets",
+     "Reid, White, Diabate y Knueppel están fuera en el parte oficial de hoy."
     ],
     [
-     "Bajas de Charlotte",
-     "White y Knueppel están fuera. Diabate y Allen salen fuera en una fuente y sin confirmar en otra."
+     "Heat",
+     "No tiene a nadie en el parte: ni Giannis ni Adebayo aparecen."
     ],
     [
-     "El partido anterior",
-     "En octubre Miami perdió 115-110 en Charlotte, pero también pasó de 106."
-    ],
-    [
-     "Lo que preocupa",
-     "Adebayo viene tirando peor que al principio y Charlotte dejó a Atlanta en 107 ayer."
+     "En contra",
+     "Allen vuelve tras perderse el juego de anoche, y Hornets ya le ganó a Heat en octubre."
     ]
    ],
    "n": [
     {
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/charlotte-hornets-at-miami-heat-nba-prediction-picks-odds-dec27-2026"
+     "f": "Last Word on Sports",
+     "u": "https://lastwordonsports.com/basketball/2026/12/27/hornets-injury-report"
     },
     {
-     "f": "FOX Sports 940",
-     "u": "https://foxsports940.iheart.com/content/2026-12-27-hornets-vs-heat-injury-report-dec-27/"
-    },
-    {
-     "f": "ESPN",
-     "u": "https://www.espn.com/nba/game/_/gameId/401910197"
+     "f": "Parte oficial NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_15PM.pdf"
     }
    ]
   },
   "401910199": {
-   "t": 1798372867598,
+   "t": 1798408897040,
    "n1": 1798372867598,
    "j": {
     "id": "L",
     "l": null
    },
    "v": "pasa",
-   "c": "Magic sin sus dos estrellas, pero Bucks está peor",
-   "m": "Lo mejor en contra: Magic jugó anoche, es flojo en casa y no tiene a Banchero ni a Wagner. Pero anoche ganó sin ellos y Bucks lleva nueve derrotas seguidas.",
+   "c": "Vuelve Herro, pero a Bucks le faltan tres importantes",
+   "m": "Lo mejor en contra: Magic jugó anoche y se espera que Herro vuelva con Bucks. Aun así, Bucks sigue sin Turner, Kuzma ni Jaquez.",
    "d": [
     [
-     "Bajas de Magic",
-     "Siguen fuera Banchero y Wagner, sus dos mejores anotadores. Anoche le ganó a Toronto 94-84 sin ellos."
-    ],
-    [
      "Bajas de Bucks",
-     "Fuera Turner, Kuzma y Jaquez. Ware está en duda."
+     "El parte oficial de hoy deja fuera a Turner, Kuzma, Jaquez y Dieng."
     ],
     [
-     "Falta por saber",
-     "Tyler Herro se perdió los últimos cuatro por la espalda y puede decidirse a última hora. Si vuelve, ayuda a Bucks."
+     "Herro",
+     "Faltó cuatro juegos por la espalda; hoy no sale en el parte y se espera que juegue."
+    ],
+    [
+     "Magic",
+     "Siguen fuera Banchero y Wagner; Porter Jr. está en duda. Bane, Suggs, Black y Carter no salen en el parte."
     ]
    ],
    "n": [
     {
-     "f": "Fox Sports 1070",
-     "u": "https://foxsports1070.iheart.com/content/2026-12-27-bucks-vs-magic-injury-report-dec-27/"
+     "f": "Parte oficial NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_15PM.pdf"
     },
     {
-     "f": "The Big 1050",
-     "u": "https://www.thebig1050.com/2026/12/27/magic-hitting-softer-schedule-welcome-woeful-bucks/"
+     "f": "ClutchPoints en Yahoo",
+     "u": "https://sports.yahoo.com/nba/articles/bucks-vs-magic-injury-report-200629581.html"
     }
    ]
   },
@@ -1795,41 +1787,37 @@
    ]
   },
   "401910203": {
-   "t": 1798390887600,
+   "t": 1798408897040,
    "n1": 1798383635303,
    "j": {
-    "id": "UV",
-    "l": 117.5
+    "id": "ML",
+    "l": 4.5
    },
    "v": "pasa",
-   "c": "Indiana jugó anoche y sigue sin Haliburton",
-   "m": "Llega cansada, en el quinto partido de la gira, y ya se quedó en 102 contra Denver. En contra: anoche hizo 118 y hace una semana 132.",
+   "c": "Pacers sin Siakam, Haliburton ni Nesmith, y jugó anoche",
+   "m": "Las bajas son ciertas y Pacers juega en la altura un día después de otro partido. En contra: ganó cinco de sus últimos siete y Hachimura es dudoso en Denver.",
    "d": [
     [
-     "Quién falta",
-     "Haliburton, Quenton Jackson y Sheppard, fuera por Indiana."
+     "Bajas de Pacers",
+     "Siakam, Nesmith y Haliburton están fuera; McConnell y Furphy, en duda."
     ],
     [
-     "Cansancio",
-     "Ganó 118-114 en Utah anoche; ha ganado 2 de 7 cuando juega dos días seguidos."
+     "Haliburton",
+     "Lleva fuera casi todo el año, así que esa baja pesa menos que la de Siakam."
     ],
     [
-     "Ya se vieron",
-     "Denver ganó 114-102 en noviembre, en México."
-    ],
-    [
-     "Denver",
-     "Hachimura en duda; DeRozan y Brazile fuera."
+     "Nuggets",
+     "Jokic, Murray y Gordon no salen en el parte; DeRozan está fuera y Hachimura es dudoso."
     ]
    ],
    "n": [
     {
-     "f": "Pacers",
-     "u": "https://www.nba.com/pacers/news/preview-pacers-nuggets-261227"
+     "f": "SI",
+     "u": "https://www.si.com/nba/pacers/onsi/pacers-will-be-severely-undermanned-against-jokic-nuggets-01mawjvscvr6"
     },
     {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/denver-nuggets/injury-report-vs-pacers-december-27/"
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/236580-nba-injury-report-wembanyama-sga-listed-on-sunday-december-27"
     }
    ]
   },
@@ -1951,5 +1939,5 @@
    ]
   }
  },
- "hecho": 1798405233567
+ "hecho": 1798408897040
 }
