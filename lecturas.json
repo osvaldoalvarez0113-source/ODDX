@@ -1792,18 +1792,18 @@
    }
   },
   "401893002": {
-   "t": 1798303504071,
+   "t": 1798339202329,
    "n1": 1798303504071,
    "l": [
     "Calgary llega con cinco derrotas seguidas, pero le toca el rival con peor récord posible para levantarse. Lo suyo es tirar bastante más que Vancouver y crear más de lo que mete: sus tiros valían más goles de los que tiene. Enfrente están los Canucks, a los que les anotan más de cuatro por juego.",
-    "Vancouver viene remendado. Elias Pettersson, el centro, está fuera, y tampoco están DeBrusk, Buium ni Chytil. Del portero Demko se esperaba que pudiera volver por estas fechas, pero sigue en la lista de lesionados y no encontré que haya regresado. Merilainen tapó los últimos tres juegos. Eso sí, antes de la pausa le ganaron 5-1 a Utah, así que no llegan muertos.",
-    "Lo que no cuadra es confiar mucho en Calgary: también recibe muchos goles, y el portero de hoy no está anunciado en ninguno de los dos lados. Me lo imagino abierto y con errores, con los Flames llegando más. Les veo goles antes que un triunfo tranquilo."
+    "Vancouver viene remendado. Elias Pettersson, el centro, está fuera, y tampoco están DeBrusk, Buium ni Chytil. Demko sigue lesionado y se espera a Merilainen en la portería, aunque un sitio de porteros ponía a Lankinen desde ayer. Bains vuelve a la alineación en la cuarta línea. Eso sí, antes de la pausa le ganaron 5-1 a Utah, así que no llegan muertos.",
+    "Lo que no cuadra es confiar mucho en Calgary: también recibe muchos goles. El club puso a Dustin Wolf como portero en su alineación probable, mientras que ese mismo sitio tenía a Cooley, así que no lo doy por seguro. Parekh no aparece en las parejas de defensa. Me lo imagino abierto y con errores, con los Flames llegando más. Les veo goles antes que un triunfo tranquilo."
    ],
    "f": {
     "l": [
      [
       "Zayne Parekh",
-      "en duda, parte alta del cuerpo"
+      "parte alta del cuerpo"
      ],
      [
       "Brennan Othmann",
@@ -1847,47 +1847,51 @@
    },
    "n": [
     {
-     "t": "Parekh aparece en duda para hoy; no jugó el martes en Dallas.",
-     "f": "Ship It Nation",
-     "u": "https://shipitnation.com/nhl-line-combos/calgary-flames/"
+     "t": "El club lista a Dustin Wolf en la portería y no incluye a Parekh en sus parejas de defensa.",
+     "f": "NHL.com / Flames",
+     "u": "https://www.nhl.com/flames/news/projected-lineup-flames-vs-canucks-26-12-26"
+    },
+    {
+     "t": "Se espera a Merilainen de titular; Bains entra en lugar de Reinhardt.",
+     "f": "The Hockey News",
+     "u": "https://thehockeynews.com/nhl/vancouver-canucks/game-day/lineup-notes-bains-draws-in-merilainen-starts-as-canucks-face-the-flames"
     },
     {
      "t": "Bahl se operará del tendón de Aquiles y no vuelve esta temporada.",
      "f": "ESPN",
      "u": "https://www.espn.com/nhl/injuries"
-    },
-    {
-     "t": "Merilainen fue el portero titular de Vancouver en los últimos tres juegos; Demko sigue en la lista de lesionados.",
-     "f": "Covers",
-     "u": "https://www.covers.com/sport/hockey/nhl/matchup/382885"
     }
    ],
    "p": {
     "id": "GL",
     "l": 2.5,
     "t": "Calgary crea más de lo que mete y enfrente tiene a un equipo que recibe más de cuatro por juego y sigue sin Demko.",
-    "p": 0.712,
+    "p": 0.719,
     "c": 72,
     "n": "Flames más de 2.5 goles"
    }
   },
   "401893003": {
-   "t": 1798303504071,
+   "t": 1798339202329,
    "n1": 1798303504071,
    "l": [
-    "Los Kings vienen de meterle nueve a Minnesota, con tres goles y dos pases de Kempe, y con Panarin y Laferriere también encendidos. Pero un juego así engaña: en su casa han perdido más de lo que ganan, y antes de ese juego llevaban un rato sin regularidad.",
-    "Su problema está en la portería. Kuemper sigue en la lista de lesionados, así que quedan Forsberg y el joven Carter George, y ninguna fuente dice quién sale. Fiala es duda por un asunto personal. Utah tampoco anunció portero: a Vejmelka lo sacaron temprano en la derrota 5-1 en Vancouver y entró Cossa.",
-    "Utah es más ordenado: permite pocos tiros y crea un poco más de lo que mete, con Cooley como su goleador. No cuadra que con tan pocos tiros en contra reciba tanto, y eso habla de sus porteros. Me imagino a Utah llevando el ritmo y a los Kings contestando con su primera línea. Los Kings ya le ganaron 4-1 esta temporada, así que no lo veo fácil para nadie."
+    "Los Kings vienen de meterle nueve a Minnesota, con tres goles y dos pases de Kempe, y con Panarin y Laferriere también encendidos. Además vuelve Fiala, que faltó a ese juego por un asunto familiar; lo confirmó su técnico. Pero un juego así engaña: en su casa han perdido más de lo que ganan.",
+    "Su problema está en la portería. Kuemper sigue fuera y se espera a Forsberg, con el joven Carter George de suplente. Tampoco cuentan con Ceci en la defensa, por enfermedad. Por Utah se espera a Vejmelka, al que sacaron temprano en la derrota 5-1 en Vancouver, y Sergachev sí estaría, cosa que no pasó en el primer juego entre ellos. Ninguno de los dos porteros está confirmado.",
+    "Utah es más ordenado: permite pocos tiros y crea un poco más de lo que mete, con Cooley como su goleador. No cuadra que con tan pocos tiros en contra reciba tanto, y eso habla de sus porteros. Me imagino a Utah llevando el ritmo y a los Kings contestando con dos líneas peligrosas ahora que está Fiala. Los Kings ya le ganaron 4-1 esta temporada, así que no lo veo fácil para nadie."
    ],
    "f": {
     "l": [
      [
       "Kevin Fiala",
-      "en duda, asunto personal"
+      "disponible"
      ],
      [
       "Darcy Kuemper",
-      "lesión sin detallar"
+      "parte baja del cuerpo"
+     ],
+     [
+      "Cody Ceci",
+      "enfermedad"
      ]
     ],
     "v": [
@@ -1903,37 +1907,37 @@
    },
    "n": [
     {
-     "t": "Kempe hizo tres goles y dos pases en el 9-3 sobre Minnesota.",
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-utah-mammoth-at-los-angeles-kings-with-line-combinations-12-26-2026/"
+     "t": "El técnico Laviolette confirmó que Fiala juega; se espera a Forsberg en la portería y Ceci está enfermo.",
+     "f": "LA Kings Insider",
+     "u": "https://lakingsinsider.com/2026/12/26/12-26-preview-fiala-will-play-forsberg-expected-to-start-a-look-12-months-later-special-teamns-surging-odd-game-day/"
     },
     {
-     "t": "Los Kings ganaron 4-1 el otro juego entre ellos esta temporada; Fiala está en duda por un asunto personal.",
+     "t": "Utah podría repetir la alineación que perdió 5-1 en Vancouver.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/utah-mammoth-los-angeles-kings-game-preview-december-26-2026"
+    },
+    {
+     "t": "Los Kings ganaron 4-1 el otro juego entre ellos esta temporada.",
      "f": "AP en Yahoo Sports",
      "u": "https://sports.yahoo.com/nhl/articles/kings-host-mammoth-kempes-hat-091059134.html"
-    },
-    {
-     "t": "Kuemper entró a la lista de lesionados el 18 de diciembre. ESPN no detalla la lesión; Inside The Rink dice que es de la parte baja del cuerpo.",
-     "f": "ESPN",
-     "u": "https://www.espn.com/nhl/injuries"
     }
    ],
    "p": {
     "id": "GV",
     "l": 2.5,
-    "t": "Utah crea lo suficiente para tres y los Kings siguen sin Kuemper en la portería.",
-    "p": 0.644,
+    "t": "Utah crea lo suficiente para tres, y los Kings siguen sin Kuemper en la portería y ahora sin Ceci atrás.",
+    "p": 0.648,
     "c": 64,
     "n": "Mammoth más de 2.5 goles"
    }
   },
   "401893004": {
-   "t": 1798303504071,
+   "t": 1798339202329,
    "n1": 1798303504071,
    "l": [
-    "San José está en su mejor momento: cinco triunfos seguidos, y ya le ganó a Vegas las dos veces que se vieron esta temporada, la última en penales el 16 de diciembre. Todo pasa por Celebrini. Vegas, en cambio, perdió cuatro de sus últimos cinco, casi todos por un gol.",
+    "San José está en su mejor momento: cinco triunfos seguidos, y ya le ganó a Vegas las dos veces que se vieron esta temporada, la última en penales el 16 de diciembre. Todo pasa por Celebrini, que hoy recupera a Stenberg a su lado en la primera línea. Vegas, en cambio, perdió cuatro de sus últimos cinco, casi todos por un gol.",
     "Aun así, los números de fondo favorecen a Vegas: tira más, permite menos y no depende de la suerte. San José recibe muchos tiros y es de los peores de la liga cuando juega con uno menos, justo contra uno de los mejores ataques con uno más. Con Eichel y Marner, cada castigo le puede costar caro.",
-    "En las bajas, San José no tiene a su portero Askarov, así que se espera a Nedeljkovic, y Stenberg y Misa son duda. Chernyshov podría volver, pero no lo pude confirmar. Por Vegas se espera a Adin Hill, sin anuncio oficial, y Andersson y Olofsson están en duda. Me imagino a Vegas empujando y anotando, y a San José vivo hasta el final. Por eso confío más en los goles de Vegas que en que gane."
+    "En las bajas, San José no tiene a Askarov ni a Misa, y Chernyshov tampoco vuelve hoy. A Vegas le faltan Andersson, que ni patinó en la mañana, Olofsson y Howden. Se espera a Nedeljkovic contra Hill, sin confirmar. Me imagino a Vegas empujando, pero sin su defensa Andersson y con San José tan enrachado lo veo apretado hasta el final."
    ],
    "f": {
     "l": [
@@ -1942,61 +1946,61 @@
       "mano"
      ],
      [
-      "Quentin Musty",
+      "Michael Misa",
       "parte alta del cuerpo"
      ],
      [
       "Igor Chernyshov",
-      "en duda, parte alta del cuerpo; sin confirmar que vuelva"
+      "parte alta del cuerpo"
+     ],
+     [
+      "Quentin Musty",
+      "parte alta del cuerpo"
      ],
      [
       "Ivar Stenberg",
-      "en duda, parte baja del cuerpo"
-     ],
-     [
-      "Michael Misa",
-      "en duda"
+      "disponible"
      ]
     ],
     "v": [
      [
       "Brett Howden",
-      "brazo"
+      "parte alta del cuerpo"
      ],
      [
       "Rasmus Andersson",
-      "en duda"
+      "parte baja del cuerpo"
      ],
      [
       "Victor Olofsson",
-      "en duda, lesión sin detallar"
+      "lesión sin detallar"
      ]
     ]
    },
    "n": [
     {
+     "t": "Stenberg vuelve a la primera línea; Misa y Chernyshov no juegan.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/vegas-golden-knights-san-jose-sharks-game-preview-december-26-2026"
+    },
+    {
+     "t": "Andersson no patinó en la mañana y se pierde su segundo juego seguido.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/vegas-golden-knights-san-jose-sharks-game-preview-december-26-2026"
+    },
+    {
      "t": "San José ganó los dos juegos contra Vegas esta temporada, 4-1 y 4-3 en penales.",
      "f": "Squawka",
      "u": "https://www.squawka.com/ca/news/nhl/sharks-vs-golden-knights-prediction-team-news-26-december/"
-    },
-    {
-     "t": "Se espera a Nedeljkovic contra Hill en las porterías, pero ninguno está confirmado.",
-     "f": "Squawka",
-     "u": "https://www.squawka.com/ca/news/nhl/sharks-vs-golden-knights-prediction-team-news-26-december/"
-    },
-    {
-     "t": "El 23 de diciembre se dijo que a Stenberg no le falta mucho para volver.",
-     "f": "ESPN",
-     "u": "https://www.espn.com/nhl/injuries"
     }
    ],
    "p": {
-    "id": "GV",
-    "l": 2.5,
-    "t": "Vegas ataca muy bien con uno más y San José defiende muy mal con uno menos, además de no tener a Askarov.",
-    "p": 0.703,
-    "c": 71,
-    "n": "Golden Knights más de 2.5 goles"
+    "id": "PL",
+    "l": 1.5,
+    "t": "San José ya le ganó dos veces y viene en racha, y a Vegas, que casi siempre juega apretado, le falta Andersson atrás.",
+    "p": 0.616,
+    "c": 62,
+    "n": "Sharks +1.5"
    }
   },
   "401909097": {
@@ -2861,11 +2865,11 @@
    }
   },
   "401910194": {
-   "t": 1798292447661,
+   "t": 1798339202329,
    "n1": 1798292447661,
    "l": [
-    "Memphis viaja muy bien este año: 12 ganados y 3 perdidos fuera de casa. Viene de dos victorias claras, después de dos tropiezos. Va a querer defender fuerte y mandar abajo con Zach Edey, que ha sido titular en los últimos cinco juegos junto a Coward, Wells, Spencer y Murray.",
-    "Los Clippers ganaron el último y cortaron una mala racha de cuatro derrotas, dos de ellas por más de veinte puntos. Siguen sin Garland ni Beal, así que les falta quien organice y quien meta puntos cuando la jugada se atora. Una fuente también tiene fuera a Keaton Wagler por la ingle, pero otras dos no lo mencionan, así que eso queda en duda.",
+    "Memphis viaja muy bien este año: 12 ganados y 3 perdidos fuera de casa. Viene de dos victorias claras, después de dos tropiezos. Va a querer defender fuerte y mandar abajo con Zach Edey, que se espera de titular otra vez junto a Coward, Wells, Spencer y Murray. Boozer saldría de la banca.",
+    "Los Clippers ganaron el último y cortaron una mala racha de cuatro derrotas, dos de ellas por más de veinte puntos. Siguen sin Garland ni Beal, así que les falta quien organice y quien meta puntos cuando la jugada se atora. La novedad es Keaton Wagler: ya salió del reporte de lesionados y podría hasta ser titular, aunque en su último juego metió uno solo de diecisiete tiros.",
     "A Memphis también le falta gente, sobre todo Ty Jerome y GG Jackson, y eso le quita puntos desde la banca. Aun así me imagino un partido parejo un rato y a Memphis despegándose con su defensa. Los dos llegan con tres días de descanso, así que el cansancio no debería ser excusa."
    ],
    "f": {
@@ -2888,7 +2892,7 @@
      ],
      [
       "Keaton Wagler",
-      "en duda, ingle"
+      "disponible"
      ]
     ],
     "v": [
@@ -2920,25 +2924,30 @@
    },
    "n": [
     {
+     "t": "Wagler salió del reporte de lesionados y podría ser titular por la baja de Garland.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/clippers-vs-grizzlies-injury-report-204447327.html"
+    },
+    {
+     "t": "Wagler metió uno de diecisiete tiros en su último juego.",
+     "f": "Wire Report",
+     "u": "https://wire.report/article/grizzlies-at-clippers-boozers-lineup-status-waglers-shooting-2026-12-26"
+    },
+    {
      "t": "El reporte de hoy deja fuera a Garland, Beal, Isaiah Jackson y Jordan Miller.",
      "f": "iHeart Sports",
      "u": "https://sportssd.iheart.com/content/2026-12-26-grizzlies-vs-clippers-injury-report-dec-26/"
-    },
-    {
-     "t": "Memphis ha repetido los mismos cinco titulares en sus últimos cinco juegos.",
-     "f": "StatChasers",
-     "u": "https://statchasers.com/nba/la-clippers-vs-memphis-grizzlies/2026-12-26/"
     }
    ],
    "p": {
     "id": "V",
     "l": null,
-    "t": "Memphis gana casi siempre fuera y los Clippers no tienen a Garland ni a Beal para armar el ataque.",
-    "p": 0.744,
-    "c": 77,
+    "t": "Memphis gana casi siempre fuera, y aunque vuelve Wagler, los Clippers no tienen a Garland ni a Beal para armar el ataque.",
+    "p": 0.766,
+    "c": 79,
     "n": "Gana Grizzlies"
    }
   }
  },
- "hecho": 1798335569752
+ "hecho": 1798339202329
 }
