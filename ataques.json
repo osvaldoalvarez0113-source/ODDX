@@ -215,6 +215,49 @@
     }
    ]
   },
+  "401873153": {
+   "t": 1798372867598,
+   "n1": 1798372867598,
+   "j": {
+    "id": "PV",
+    "l": 3.5
+   },
+   "v": "pasa",
+   "c": "A 49ers le faltan cuatro titulares, pero no alcanza",
+   "m": "Lo mejor en contra: Mahomes sano en casa y 49ers sin Evans, Samuel, Lenoir ni Puni. Aun así, Chiefs tendría que ganar por 4 o más a un equipo de 13-1.",
+   "d": [
+    [
+     "Quién juega",
+     "Mahomes entrenó completo toda la semana. Purdy no sale en el reporte y McCaffrey no tiene restricción."
+    ],
+    [
+     "Bajas de 49ers",
+     "Fuera Evans, Samuel, Lenoir y Puni. Greenlaw está en duda."
+    ],
+    [
+     "Chiefs",
+     "Perdió sus dos últimos. Su centro Creed Humphrey está en duda por la rodilla."
+    ],
+    [
+     "En contra",
+     "Mahomes nunca ha perdido con 49ers como titular y Chiefs lleva 5-1 en casa."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Chiefs",
+     "u": "https://www.chiefs.com/news/week-16-injury-report-49ers-vs-chiefs-2026"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nfl/articles/chiefs-49ers-week-16-final-221500247.html"
+    },
+    {
+     "f": "TheSpread",
+     "u": "https://www.thespread.com/nfl-articles/49ers-vs-chiefs-odds-preview-december-27-2026/"
+    }
+   ]
+  },
   "401878732": {
    "t": 1798311712763,
    "n1": 1798282988288,
@@ -1298,7 +1341,147 @@
      "u": "https://www.espn.com/nba/game/_/gameId/401910194"
     }
    ]
+  },
+  "401910195": {
+   "t": 1798372867598,
+   "n1": 1798372867598,
+   "j": {
+    "id": "ML",
+    "l": 9.5
+   },
+   "v": "pasa",
+   "c": "Confirmado: Thunder viene sin Shai y sin ocho más",
+   "m": "Las nueve bajas de Thunder son para este juego y Rockets llega descansado y casi completo. El riesgo es que afloje al final si va muy arriba.",
+   "d": [
+    [
+     "Bajas de Thunder",
+     "La prensa de Thunder confirma nueve ausentes hoy, con Shai, Holmgren y Hartenstein. Mitchell no vuelve esta temporada."
+    ],
+    [
+     "Rockets",
+     "Dos fuentes lo dan sano y descansado. No nombran a Jabari Smith Jr., así que lo suyo queda sin confirmar."
+    ],
+    [
+     "Lo que puede fallar",
+     "Thunder ganó en Navidad, pero con 38 puntos de Shai, que hoy no juega."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/shai-gilgeous-alexander-8-other-002220730.html"
+    },
+    {
+     "f": "ByteWire",
+     "u": "https://bytewire.news/shai-gilgeous-alexander-ankle-sprain-rockets-host-depleted-thunder/"
+    }
+   ]
+  },
+  "401910196": {
+   "t": 1798372867598,
+   "n1": 1798372867598,
+   "j": {
+    "id": "ML",
+    "l": 4.5
+   },
+   "v": "pasa",
+   "c": "Wizards llega cansado y quizá sin Davis ni George",
+   "m": "Cavaliers tiene a Mitchell, Harden y Mobley, y ya le ganó por 13 a Wizards el 23. Lo que preocupa es su defensa, de las que más puntos permite.",
+   "d": [
+    [
+     "Bajas de Wizards",
+     "El reporte de hoy da fuera a Davis y a George; otro de ayer los tenía en duda. Falta el aviso final."
+    ],
+    [
+     "Cavaliers",
+     "Solo faltan Tyson y Tomlin. Mitchell, Harden y Mobley no salen lesionados."
+    ],
+    [
+     "En contra",
+     "Cavaliers recibe casi 117 puntos por juego y en casa va apenas 9-8."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NewsBreak",
+     "u": "https://www.newsbreak.com/iheartsports-399562707/5092907206437-wizards-vs-cavaliers-injury-report-dec-27"
+    },
+    {
+     "f": "Hoops Nightly",
+     "u": "https://hoopsnightly.com/games/2026-12-27-was-at-cle"
+    }
+   ]
+  },
+  "401910199": {
+   "t": 1798372867598,
+   "n1": 1798372867598,
+   "j": {
+    "id": "L",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Magic sin sus dos estrellas, pero Bucks está peor",
+   "m": "Lo mejor en contra: Magic jugó anoche, es flojo en casa y no tiene a Banchero ni a Wagner. Pero anoche ganó sin ellos y Bucks lleva nueve derrotas seguidas.",
+   "d": [
+    [
+     "Bajas de Magic",
+     "Siguen fuera Banchero y Wagner, sus dos mejores anotadores. Anoche le ganó a Toronto 94-84 sin ellos."
+    ],
+    [
+     "Bajas de Bucks",
+     "Fuera Turner, Kuzma y Jaquez. Ware está en duda."
+    ],
+    [
+     "Falta por saber",
+     "Tyler Herro se perdió los últimos cuatro por la espalda y puede decidirse a última hora. Si vuelve, ayuda a Bucks."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Fox Sports 1070",
+     "u": "https://foxsports1070.iheart.com/content/2026-12-27-bucks-vs-magic-injury-report-dec-27/"
+    },
+    {
+     "f": "The Big 1050",
+     "u": "https://www.thebig1050.com/2026/12/27/magic-hitting-softer-schedule-welcome-woeful-bucks/"
+    }
+   ]
+  },
+  "401910200": {
+   "t": 1798372867598,
+   "n1": 1798372867598,
+   "j": {
+    "id": "PL",
+    "l": 10.5
+   },
+   "v": "pasa",
+   "c": "Jazz jugó anoche, perdió y sigue sin Peterson",
+   "m": "Los datos de OVA son ciertos. El peligro es que Kings es muy flojo en casa y sigue sin Keegan Murray, pero Jazz tendría que ganar por 11 o más de visita.",
+   "d": [
+    [
+     "Cansancio",
+     "Jazz perdió anoche 114-118 con Indiana y Markkanen jugó 37 minutos. Kings no juega desde el 23."
+    ],
+    [
+     "Bajas de Jazz",
+     "Fuera Peterson y Josh Green. A Nurkic el reporte de hoy también lo da fuera."
+    ],
+    [
+     "En contra",
+     "Kings lleva 2-14 en casa y no tiene a Murray. Una fuente vieja tenía a Sabonis con molestias; la de hoy no lo nombra."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Fox Sports 1280",
+     "u": "https://foxsportsam1280.iheart.com/content/2026-12-27-jazz-vs-kings-injury-report-dec-27/"
+    },
+    {
+     "f": "Hoops Nightly",
+     "u": "https://hoopsnightly.com/games/2026-12-26-ind-at-uta"
+    }
+   ]
   }
  },
- "hecho": 1798369249656
+ "hecho": 1798372867598
 }
