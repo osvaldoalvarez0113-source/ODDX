@@ -115,3 +115,5 @@
 {"e":"resultado","a":"2026-12-27T03:51:10Z","tipo":"p","key":"nba/401910192","ts":"2026-12-27T01:00:00Z","t":"Pistons más de 108.5 puntos","lado":"GV","l":108.5,"res":1,"fin":"115–106","h":"e5a49ab803634de0"}
 {"e":"resultado","a":"2026-12-27T03:51:10Z","tipo":"p","key":"nba/401910192","ts":"2026-12-27T01:00:00Z","t":"Bulls más de 103.5 puntos","lado":"GL","l":103.5,"res":1,"fin":"115–106","h":"82a76d65e79344c5"}
 {"e":"resultado","a":"2026-12-27T03:51:10Z","tipo":"h","key":"nba/401910193","ts":"2026-12-27T01:00:00Z","t":"Gana Suns","lado":"V","l":null,"res":0,"fin":"109–117","h":"f25136d0fcc293f2"}
+{"e":"resultado","a":"2026-12-27T05:51:09Z","tipo":"p","key":"nhl/401893002","ts":"2026-12-27T03:00:00Z","t":"Gana Flames","lado":"L","l":null,"res":1,"fin":"1–2","h":"806437f9507c88f1"}
+{"e":"resultado","a":"2026-12-27T05:51:09Z","tipo":"h","key":"nhl/401893004","ts":"2026-12-27T03:00:00Z","t":"Gana Sharks","lado":"L","l":null,"res":1,"fin":"3–4","h":"02ab2505fd3f35b4"}
