@@ -1018,41 +1018,80 @@
    ]
   },
   "401893009": {
-   "t": 1798380053359,
+   "t": 1798412399066,
    "n1": 1798380053359,
    "j": {
     "id": "L",
     "l": null
    },
    "v": "opinion",
-   "c": "El portero suplente de Boston viene mejor que Swayman",
-   "m": "La baja de Swayman es cierta, pero no ayuda tanto: DiPietro tiene mejores números. Y por Devils se espera a Allen, no a Hellebuyck.",
+   "c": "La baja de Swayman no debilita a Bruins y Devils va con su suplente",
+   "m": "DiPietro lleva mejor año que Swayman, y por Devils se espera a Allen, con números flojos. La ventaja en portería es de Boston.",
    "d": [
     [
-     "Portero de Boston",
-     "Se espera a DiPietro, que recibe 2.34 goles por juego contra 3.26 de Swayman. Ayer le ganó 5-2 a Islanders."
+     "Porteros",
+     "Se espera a Allen contra DiPietro, sin anuncio oficial. Allen para 88 de cada 100 tiros y DiPietro 92; Swayman iba en 88."
     ],
     [
-     "Portero de Devils",
-     "Hellebuyck jugó ayer. Se espera a Allen, que recibe 3.24 por juego. Ninguno de los dos está confirmado."
+     "Cansancio",
+     "Los dos jugaron ayer: Devils perdió 5-1 en Buffalo, su tercera derrota seguida, y Bruins ganó 5-2."
     ],
     [
-     "Momento",
-     "Devils lleva tres derrotas seguidas; Boston cortó ayer su mala racha."
+     "A favor de Devils",
+     "Les ganó a los Bruins las dos veces este año, la última con Allen, y es muy fuerte en casa."
     ],
     [
-     "A favor de la jugada",
-     "Devils ganó los dos juegos entre ellos, uno 5-2 con estos mismos porteros."
+     "Quién juega",
+     "Jack Hughes y Hischier están en las líneas probables. A Boston le faltan tres defensas y Elias Lindholm."
     ]
    ],
    "n": [
     {
-     "f": "NJ Hockey Now",
-     "u": "https://newjerseyhockeynow.com/devils-game-40-projected-lines-how-to-watch-vs-bruins/"
+     "f": "NHL",
+     "u": "https://www.nhl.com/news/boston-bruins-new-jersey-devils-game-preview-december-27-2026"
     },
     {
-     "f": "Boston Hockey Now",
-     "u": "https://bostonhockeynow.com/2026-12-27-bruins-game-39-notes-lines-watch-devils/"
+     "f": "New Jersey Hockey Now",
+     "u": "https://newjerseyhockeynow.com/devils-game-40-projected-lines-how-to-watch-vs-bruins/"
+    }
+   ]
+  },
+  "401893010": {
+   "t": 1798412399066,
+   "n1": 1798412399066,
+   "j": {
+    "id": "V",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Ullmark ataja por Senators y Sorokin casi seguro no está",
+   "m": "Los datos se sostienen: Islanders perdió anoche en Boston y su técnico ve dudoso a Sorokin. Lo único en contra es que Senators lleva una semana sin jugar tras volver de Alemania.",
+   "d": [
+    [
+     "Porteros",
+     "La NHL da a Ullmark como titular. Por Islanders se espera a Varlamov; Sorokin tiene un tirón y no está descartado del todo."
+    ],
+    [
+     "Descanso",
+     "Islanders perdió 5-2 anoche en Boston. Senators no juega desde el 20 de diciembre, así que puede salir frío."
+    ],
+    [
+     "Quién juega",
+     "Stutzle y Sanderson están en las líneas probables. A Islanders le falta Horvat, y Schaefer sí juega."
+    ],
+    [
+     "Lo peor de Senators",
+     "Es el equipo que menos aprovecha cuando tiene un jugador más en el hielo."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NHL",
+     "u": "https://www.nhl.com/news/ottawa-senators-new-york-islanders-game-preview-december-27-2026"
+    },
+    {
+     "f": "The Hockey News",
+     "u": "https://sports.yahoo.com/nhl/articles/senators-return-action-against-islanders-173118259.html"
     }
    ]
   },
@@ -1744,45 +1783,41 @@
    ]
   },
   "401910202": {
-   "t": 1798397980385,
+   "t": 1798412399066,
    "n1": 1798380053359,
    "j": {
     "id": "PL",
     "l": 3.5
    },
    "v": "pasa",
-   "c": "Sin Wembanyama aguanta: a Hawks le faltan tres importantes",
-   "m": "La baja de Wembanyama es lo mejor en contra, pero OVA ya la cuenta. Hawks jugó y perdió anoche, y tendría que ganar fuera por 4 o más.",
+   "c": "Spurs muy tocado, pero a Hawks también le falta mucho",
+   "m": "Sin Wembanyama y con Castle en duda, Spurs pierde fuerza. Aun así Hawks viene sin Jalen Johnson ni McCollum, jugó anoche y tendría que ganar fuera por 4 o más.",
    "d": [
     [
      "Wembanyama",
-     "Confirmado: hoy no juega, por el tobillo izquierdo. OVA ya lo contaba. Kornet apunta a entrar por él."
+     "Una fuente lo da por descartado y otra solo como muy dudoso. Lo normal es que no juegue, y OVA ya lo cuenta."
+    ],
+    [
+     "Castle",
+     "Entró tarde en la lista por un golpe en el bíceps derecho y está en duda. Si no juega, a Spurs le faltarían Fox y él para llevar el balón."
     ],
     [
      "Bajas de Hawks",
-     "Jalen Johnson, McCollum y Wiggins salen fuera en casi todos los reportes."
+     "Siguen fuera Jalen Johnson y McCollum. Daniels, Alexander-Walker, Okongwu, Flemings y Dort salen como titulares probables."
     ],
     [
-     "Cansancio",
-     "Hawks perdió 111-107 con Charlotte ayer. Spurs no juega desde el 25."
-    ],
-    [
-     "Lo que preocupa",
-     "Fox y Keldon Johnson tampoco están. Okongwu hizo 29 puntos anoche y Daniels 22."
+     "El precio",
+     "Spurs bajó bastante desde que abrió. Ninguna nota lo explica; lo que cuadra son sus bajas."
     ]
    ],
    "n": [
     {
-     "f": "TSN",
-     "u": "https://www.tsn.ca/nba/article/wembanyama-to-sit-out-hawks-matchup-after-christmas-day-ankle-sprain-n1-50892707/"
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/nba/hawks/onsi/hawks-spurs-preview-injuries-score-prediction-odds-projected-starters-for-sunday-s-game-01maw2g601qj"
     },
     {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/san-antonio-spurs/injury-report-vs-hawks-december-27/"
-    },
-    {
-     "f": "Athlon",
-     "u": "https://athlonsports.com/nba/atlanta-hawks-at-san-antonio-spurs-nba-prediction-picks-odds-dec27-2026"
+     "f": "RotoWire",
+     "u": "https://www.rotowire.com/basketball/headlines/stephon-castle-injury-deemed-questionable-sunday-545756"
     }
    ]
   },
@@ -1939,5 +1974,5 @@
    ]
   }
  },
- "hecho": 1798408897040
+ "hecho": 1798412399066
 }
