@@ -579,11 +579,11 @@
    }
   },
   "401873146": {
-   "t": 1798368058063,
+   "t": 1798393168246,
    "n1": 1798368058063,
    "l": [
     "Atlanta estrena mariscal: Daniel Jones, que firmó el 1 de diciembre, entra por Andy Dalton aunque Dalton viene de lanzar tres anotaciones en el 22-21 a Washington. El equipo ya piensa en 2027 y quiere verlo. Le toca un estreno duro, porque tampoco están Bijan Robinson ni Drake London, los dos hombres que más peso le quitan a cualquier mariscal.",
-    "Tampa va a querer correr. En noviembre le ganó 16-0 a Atlanta con más de 300 yardas por tierra. Esta vez falta Bucky Irving, así que carga Sean Tucker, que viene de dos anotaciones. Lo que complica: Tampa también está eliminado, le metieron 32 y 32 en sus dos últimos juegos y sigue sin Antoine Winfield Jr. atrás.",
+    "Tampa va a querer correr. En noviembre le ganó 16-0 a Atlanta con más de 300 yardas por tierra. Esta vez falta Bucky Irving, así que carga Sean Tucker, que viene de dos anotaciones. Lo que complica: Tampa también está eliminado, le metieron 32 y 32 en sus dos últimos juegos y sigue sin Antoine Winfield Jr. atrás. Al menos Alex Anzalone sí juega, después de estar en duda por el tobillo.",
     "Lo que no cuadra es que los números de Atlanta dicen que debió anotar algo más de lo que anotó, pero casi todo eso fue con Robinson y London en la cancha. Me lo imagino cerrado y trabado, con Tampa mandando por tierra y Atlanta batallando para llegar lejos. El techo está cerrado, así que la lluvia no cuenta."
    ],
    "f": {
@@ -598,15 +598,19 @@
      ],
      [
       "Billy Bowman Jr.",
-      "muslo"
+      "lesionado"
+     ],
+     [
+      "C.J. Henderson",
+      "tobillo"
+     ],
+     [
+      "Austin Hooper",
+      "inactivo"
      ],
      [
       "Michael Penix Jr.",
       "hombro, lista de lesionados"
-     ],
-     [
-      "C.J. Henderson",
-      "en duda, tobillo"
      ]
     ],
     "v": [
@@ -619,32 +623,32 @@
       "tobillo"
      ],
      [
-      "Alex Anzalone",
-      "en duda, tobillo"
+      "Trevor Keegan",
+      "inactivo"
      ],
      [
-      "Justin Skule",
-      "en duda, pantorrilla"
+      "Alex Anzalone",
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Daniel Jones es el titular de Atlanta en lugar de Dalton; ya es el cuarto mariscal que abre este año.",
-     "f": "FOX Sports",
-     "u": "https://www.foxsports.com/articles/nfl/buccaneers-are-looking-to-complete-sweep-as-falcons-turn-to-qb-daniel-jones-with-an-eye-on-2027"
+     "t": "Anzalone juega; Irving y Winfield Jr. están inactivos con Tampa. En Atlanta faltan Robinson, London, Bowman y Henderson.",
+     "f": "Buccaneers.com",
+     "u": "https://www.buccaneers.com/news/bucs-falcons-inactives-alex-anzalone-overcomes-ankle-injury-again"
     },
     {
-     "t": "Robinson, London e Irving están descartados en el reporte final.",
-     "f": "NFL.com",
-     "u": "https://www.nfl.com/news/nfl-week-16-injury-report-2026-season"
+     "t": "Daniel Jones abre por primera vez este año con Atlanta.",
+     "f": "Falcons Wire / Yahoo",
+     "u": "https://sports.yahoo.com/nfl/articles/falcons-list-inactives-whos-whos-163029478.html"
     }
    ],
    "p": {
     "id": "UL",
     "l": 21.5,
     "t": "Atlanta estrena mariscal y juega sin su mejor corredor ni su mejor receptor, contra un equipo que ya lo dejó en cero este año.",
-    "p": 0.62,
+    "p": 0.615,
     "c": 64,
     "n": "Falcons menos de 21.5 puntos"
    }
@@ -717,12 +721,12 @@
    }
   },
   "401873148": {
-   "t": 1798368058063,
+   "t": 1798393168246,
    "n1": 1798368058063,
    "l": [
-    "Nueva Orleans sigue sin Tyler Shough, pero Spencer Rattler lo ha hecho bien: en sus tres juegos como titular el equipo metió 20, 35 y 32. Tiene a Chris Olave encendido, con más de cien yardas y anotación en los dos últimos, y enfrente está la defensa que más puntos recibe en la liga.",
+    "Nueva Orleans confirmó que sigue sin Tyler Shough, pero Spencer Rattler lo ha hecho bien: en sus tres juegos como titular el equipo metió 20, 35 y 32. Tiene a Chris Olave encendido, con más de cien yardas y anotación en los dos últimos, y enfrente está la defensa que más puntos recibe en la liga.",
     "Arizona cambia de mariscal: Kedon Slovis se lastimó el pecho y entra el novato Carson Beck, que apenas hará su segundo juego como titular y el primero desde mediados de noviembre. Le toca un estadio ruidoso y dos cazadores de mariscal muy activos, Carl Granderson y Chase Young. A su favor, vuelve Jeremiyah Love, aunque con las jugadas contadas, y Trey McBride siempre aparece.",
-    "Lo que no cuadra: por lo que le hacen, Arizona debió recibir bastante menos de lo que recibe, o sea que su defensa no es tan mala como dice el marcador. Y los Saints tampoco paran a nadie: recibieron 52 de Carolina. Por eso me gusta más el ataque de Nueva Orleans que una victoria amplia."
+    "Lo que no cuadra: por lo que le hacen, Arizona debió recibir bastante menos de lo que recibe, o sea que su defensa no es tan mala como dice el marcador. Y los Saints tampoco paran a nadie: recibieron 52 de Carolina, y hoy les faltan Nathan Shepherd y Anfernee Jennings al frente. Por eso me gusta más el ataque de Nueva Orleans que una victoria amplia."
    ],
    "f": {
     "l": [
@@ -735,8 +739,16 @@
       "rodilla"
      ],
      [
+      "Bryce Lance",
+      "inactivo"
+     ],
+     [
       "Anfernee Jennings",
       "muslo"
+     ],
+     [
+      "Nathan Shepherd",
+      "inactivo"
      ],
      [
       "Martin Emerson Jr.",
@@ -753,16 +765,8 @@
       "conmoción"
      ],
      [
-      "Andrew Wingard",
-      "en duda, codo"
-     ],
-     [
-      "Ke'Shawn Williams",
-      "en duda, rodilla"
-     ],
-     [
       "Wydett Williams Jr.",
-      "en duda, rodilla"
+      "rodilla"
      ],
      [
       "Jeremiyah Love",
@@ -772,22 +776,27 @@
    },
    "n": [
     {
+     "t": "Shough, Brown, Lance, Jennings, Richards y Shepherd están inactivos con Nueva Orleans.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nfl/articles/orleans-saints-inactives-qb-tyler-165630434.html"
+    },
+    {
+     "t": "Slovis, Aguilar, Sharar y Wydett Williams Jr. están inactivos con Arizona; Love no aparece en la lista.",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/football/player-news/2026-12-27/aguilar-headlines-cardinals-inactives-vs-saints"
+    },
+    {
      "t": "Rattler abre por Nueva Orleans y el novato Beck por Arizona, en su segundo juego como titular.",
      "f": "FOX Sports",
      "u": "https://www.foxsports.com/articles/nfl/saints-qb-rattler-looks-to-continue-his-recent-ascent-vs-the-cardinals-and-rookie-beck"
-    },
-    {
-     "t": "Slovis está descartado y Love regresa, pero el técnico avisó que le van a medir las jugadas.",
-     "f": "AZCardinals.com",
-     "u": "https://www.azcardinals.com/news/injury-report-week-16-vs-saints"
     }
    ],
    "p": {
     "id": "GL",
     "l": 20.5,
     "t": "Rattler y Olave llegan encendidos y enfrente está la defensa que más puntos recibe en la liga.",
-    "p": 0.704,
-    "c": 74,
+    "p": 0.718,
+    "c": 75,
     "n": "Saints más de 20.5 puntos"
    }
   },
@@ -879,12 +888,12 @@
    }
   },
   "401873150": {
-   "t": 1798368058063,
+   "t": 1798393168246,
    "n1": 1798368058063,
    "l": [
     "Dos equipos hundidos, pero no igual de hundidos. Desde que los Chargers echaron a Mike McDaniel y Shane Day canta las jugadas, el ataque despertó: 41 puntos en Las Vegas y 21 contra San Francisco, con Justin Herbert lanzando mejor. Además llegan con diez días de descanso.",
-    "Miami es el ataque que menos anota de la liga, lleva ocho derrotas seguidas y no ha ganado en su casa. Malik Willis volvió la semana pasada tras cinco juegos fuera y sumó poco por aire en el 28-7 de Green Bay, aunque con las piernas siempre puede inventar algo. Ollie Gordon II entrenó completo y se espera que juegue.",
-    "Lo que lo complica: los Chargers también reciben muchos puntos, entregan el balón casi dos veces por juego, no tienen a Tre' Harris y cruzan el país para jugar temprano. No confiaría en una paliza. Me imagino a Herbert moviendo el balón con cierta comodidad y a Miami colgado de lo que corra Willis."
+    "Miami es el ataque que menos anota de la liga, lleva ocho derrotas seguidas y no ha ganado en su casa. Malik Willis volvió la semana pasada tras cinco juegos fuera y sumó poco por aire en el 28-7 de Green Bay, aunque con las piernas siempre puede inventar algo. Ollie Gordon II está disponible, pero al frente falta Jonah Savaiinaea y atrás JuJu Brents.",
+    "Lo que lo complica: los Chargers también reciben muchos puntos, entregan el balón casi dos veces por juego, no tienen a Tre' Harris ni a Daiyan Henley y cruzan el país para jugar temprano. Herbert sí recupera a David Njoku y a Kimani Vidal, que estaban en duda. No confiaría en una paliza. Me imagino a Herbert moviendo el balón con cierta comodidad y a Miami colgado de lo que corra Willis."
    ],
    "f": {
     "l": [
@@ -902,11 +911,7 @@
      ],
      [
       "JuJu Brents",
-      "en duda, rodilla"
-     ],
-     [
-      "Trey Moore",
-      "en duda, tobillo"
+      "rodilla"
      ],
      [
       "Ollie Gordon II",
@@ -923,54 +928,58 @@
       "rodilla"
      ],
      [
+      "RJ Mickens",
+      "espinilla"
+     ],
+     [
       "Isaiah World",
       "rodilla"
      ],
      [
-      "Kimani Vidal",
-      "en duda, rodilla"
-     ],
-     [
       "David Njoku",
-      "en duda, pie"
+      "disponible"
      ],
      [
-      "RJ Mickens",
-      "en duda, espinilla"
+      "Kimani Vidal",
+      "disponible"
      ]
     ]
    },
    "n": [
     {
+     "t": "Njoku y Vidal juegan; Harris, Henley y Mickens quedaron inactivos. Por Miami no están Brents, Savaiinaea, Anderson ni Reagor.",
+     "f": "Chargers.com",
+     "u": "https://www.chargers.com/news/dolphins-week-16-inactives"
+    },
+    {
      "t": "Shane Day canta las jugadas de los Chargers desde que echaron a Mike McDaniel el 7 de diciembre.",
      "f": "TheSpread",
      "u": "https://www.thespread.com/nfl-articles/chargers-vs-dolphins-odds-preview-december-27-2026/"
-    },
-    {
-     "t": "Tre' Harris y Daiyan Henley no juegan; Njoku y Vidal están en duda.",
-     "f": "Chargers.com",
-     "u": "https://www.chargers.com/news/dolphins-injury-report-week-16-2026"
     }
    ],
    "p": {
     "id": "GV",
     "l": 17.5,
     "t": "El ataque de los Chargers mejoró desde el cambio de quien canta las jugadas, llega descansado y Miami recibe muchos puntos.",
-    "p": 0.73,
-    "c": 74,
+    "p": 0.735,
+    "c": 75,
     "n": "Chargers más de 17.5 puntos"
    }
   },
   "401873151": {
-   "t": 1798368058063,
+   "t": 1798393168246,
    "n1": 1798368058063,
    "l": [
-    "Nueva Inglaterra se juega el último boleto de playoffs, otra vez sin Drake Maye. Tommy DeVito lo ha cubierto bien, con tres triunfos en cuatro juegos, y viene de ganarle a Kansas City el lunes. Pero ahora llega tocado (la liga dice muñeca, la prensa de Boston dice pecho y otra nota habla de costillas). Él dice que está listo y se espera que abra.",
-    "El problema es quién lo acompaña: TreVeyon Henderson no juega, Rhamondre Stevenson está en duda, y a DeVito lo tumban mucho. Enfrente tiene a los Jets, que ganaron tres de los últimos cuatro, casi no dejan convertir terceras oportunidades y tienen al novato David Bailey entre los que más mariscales derriban. Ojo, que Bailey también está en duda por el muslo.",
-    "Los Jets ya están eliminados, pero Geno Smith cuida el balón y el equipo compite. En octubre ganó Nueva Inglaterra 26-19. Me imagino un juego apretado, de goles de campo, con los Patriots sufriendo para armar series largas."
+    "Nueva Inglaterra se juega el último boleto de playoffs, otra vez sin Drake Maye. Tommy DeVito lo ha cubierto bien, con tres triunfos en cuatro juegos, y viene de ganarle a Kansas City el lunes. Pero ahora llega tocado (la liga dice muñeca, la prensa de Boston dice pecho y otra nota habla de costillas). Ya es oficial: está activo y abre.",
+    "El problema es quién lo acompaña: TreVeyon Henderson no juega, Rhamondre Stevenson sí juega pero con la rodilla tocada, y a DeVito lo tumban mucho. Enfrente tiene a los Jets, que ganaron tres de los últimos cuatro, casi no dejan convertir terceras oportunidades y tienen al novato David Bailey entre los que más mariscales derriban. Bailey estaba en duda por el muslo y sí juega.",
+    "Los Jets ya están eliminados, pero Geno Smith cuida el balón y el equipo compite, aunque hoy le falta Dylan Parham en la línea y los Patriots sí tienen a Christian Gonzalez cubriendo. En octubre ganó Nueva Inglaterra 26-19. Me imagino un juego apretado, de goles de campo, con los Patriots sufriendo para armar series largas."
    ],
    "f": {
     "l": [
+     [
+      "Dylan Parham",
+      "rodilla"
+     ],
      [
       "Anez Cooper",
       "hombro"
@@ -980,16 +989,8 @@
       "rodilla"
      ],
      [
-      "Dylan Parham",
-      "en duda, rodilla"
-     ],
-     [
       "David Bailey",
-      "en duda, muslo"
-     ],
-     [
-      "Jeremy Ruckert",
-      "en duda, codo"
+      "disponible"
      ]
     ],
     "v": [
@@ -1006,24 +1007,28 @@
       "muñeca, lista de lesionados"
      ],
      [
+      "Karon Prunty",
+      "inactivo"
+     ],
+     [
       "Tommy DeVito",
-      "en duda, se espera que abra"
+      "disponible"
      ],
      [
       "Rhamondre Stevenson",
-      "en duda, rodilla"
+      "disponible"
      ],
      [
       "Christian Gonzalez",
-      "en duda, enfermedad"
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Henderson quedó descartado y Gonzalez entró en duda el sábado, los dos por enfermedad.",
-     "f": "Boston.com",
-     "u": "https://www.boston.com/sports/new-england-patriots/2026/12/26/patriots-jets-week-16-injury-report/"
+     "t": "DeVito, Stevenson y Gonzalez están activos; con los Jets juega Bailey y falta Parham.",
+     "f": "Patriots.com",
+     "u": "https://www.patriots.com/news/inactives-analysis-christian-gonzalez-rhamondre-stevenson-tommy-devito-active-for-patriots-vs-jets"
     },
     {
      "t": "DeVito va por su quinto juego seguido como titular contra unos Jets que casi no dejan convertir terceras oportunidades.",
@@ -1035,8 +1040,8 @@
     "id": "UV",
     "l": 24.5,
     "t": "Con DeVito tocado y el juego terrestre mermado, a los Patriots les va a costar anotar mucho contra unos Jets que vienen defendiendo bien.",
-    "p": 0.713,
-    "c": 74,
+    "p": 0.685,
+    "c": 72,
     "n": "Patriots menos de 24.5 puntos"
    }
   },
@@ -4749,5 +4754,5 @@
    }
   }
  },
- "hecho": 1798389577062
+ "hecho": 1798393168246
 }
