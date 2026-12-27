@@ -87,7 +87,7 @@
     return { t: t.join(' · '), s: g.length ? (dep === 'nba' ? 'Pesa: ' : dep === 'nhl' ? 'Portero fuera: ' : 'Mariscal fuera: ').replace('fuera', nu.some(function (x) { return x.v >= 0.75 && x.e === 'duda'; }) ? 'en la lista' : 'fuera') + cor(g) + (d.length ? '. En duda: ' + cor(d) : '') : d.length ? 'En duda: ' + cor(d) : nu.length ? (dep === 'nba' ? 'Ninguna es de los que más juegan' : dep === 'nhl' ? 'Ningún portero' : 'Ningún mariscal') : 'Toca para ver quién para hoy' };
   }
 
-  var API = { gente: gente, enOnce: enOnce, conOnce: conOnce, fijos: fijos, rolEn: rolEn, rolTxt: rolTxt, dice: dice, hueco: hueco, nivel: nivel, pon: function (R) { ROL = R; }, lesion: lesion, deEquipo: deEquipo, deAgente: deAgente, resumen: resumen };
+  var API = { limpia: limpia, gente: gente, enOnce: enOnce, conOnce: conOnce, fijos: fijos, rolEn: rolEn, rolTxt: rolTxt, dice: dice, hueco: hueco, nivel: nivel, pon: function (R) { ROL = R; }, lesion: lesion, deEquipo: deEquipo, deAgente: deAgente, resumen: resumen };
   root.OVABajas = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (!doc) return;
 

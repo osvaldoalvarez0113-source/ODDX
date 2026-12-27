@@ -8,7 +8,7 @@ No borra ni cambia nada: el pick se queda a la vista y la app dice si los tres e
 
 1. Clona `main` y trae la rama `lecturas` en otra carpeta. NUNCA cambies nada en `main`.
 2. `node scripts/agente.js ataca <carpeta>/ataques.json`. Si dice **NADA**, termina.
-3. Por cada jugada, trabaja como abogado del diablo:
+3. Por cada jugada, lee primero `numeros_de_la_jugada`, `datos` y `expediente` (ver «El expediente») y trabaja como abogado del diablo:
    - **Comprueba los datos** en que se apoya OVA (`por_que_la_escogio_OVA` y `bajas`) en otra fuente: el equipo, la liga o prensa conocida. Sobre todo quién juega. ¿La baja es de este juego o del anterior? ¿Falta alguien que OVA no vio?
    - **Busca la mejor razón para no entrar**, de las últimas 72 horas. Una a tres búsquedas por partido.
 4. Escribe `nuevas.json` = {"partidos": {"<id>": {j, v, c, m, d, n}}}:
@@ -20,6 +20,20 @@ No borra ni cambia nada: el pick se queda a la vista y la app dice si los tres e
    - `n`: enlaces {f: fuente, u: https}. Obligatorio si es «dato».
 5. `node scripts/agente.js guardaA <carpeta>/ataques.json nuevas.json`. Si rechaza algo, corrígelo.
 6. Commit «ataques: N jugadas» y `git push origin lecturas`. Si otro subió antes, `git pull --rebase origin lecturas` y otra vez.
+
+## El expediente (27-dic-2026)
+
+Osvaldo pidió pasarles todo lo que ayude a decidir mejor. Si una pieza no sale es que no hay dato: no la inventes.
+
+Ataca en este orden, que va de lo que más tumba a lo que menos:
+
+1. **¿Juegan los que tienen que jugar?** `confirma_si_juegan`, `porteros_de_hoy` y, en fútbol, `titulares_de_hoy` e `importantes_que_hoy_no_empiezan`. Mira los del equipo que tiene que cumplir la jugada: si le falta uno «clave» que OVA no contó, es la mejor razón que hay.
+2. **¿La baja en que se apoya OVA pesa?** `bajas_y_cuanto_pesan` dice si es clave o juega poco. Si OVA se apoya en la baja de uno que «solo jugó 3 de 31», el rival lleva meses sin él: esa razón no vale.
+3. **¿Se movió el precio?** Si `precio` dice 5 puntos o más, encuentra la noticia. Si va en contra de la jugada y no la encuentras, dilo en `d`.
+4. **¿Los números de la jugada van en contra?** Los ⚠️ de `numeros_de_la_jugada`. Medido: solos no cambian el acierto; nunca son «opinion» por sí mismos.
+5. `cansancio_y_calendario`: rotación solo si lo dijo el técnico o ya se ve en la alineación.
+
+`cara_a_cara`, `tabla` y `modelo_OVA_quien_gana` son contexto: el precio ya los trae. `tu_record` dice cómo te ha ido: si las que no te gustaron salen igual o más que las que dejaste pasar, te estás pasando de crítico y toca pedir razones más fuertes; si fallan las que pasas, mira qué no viste. Con «pocas» no cambies nada. No lo menciones en lo que escribes.
 
 ## Reglas
 

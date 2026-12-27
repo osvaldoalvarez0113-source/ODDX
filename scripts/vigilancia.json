@@ -14,6 +14,12 @@
    "doc": "MEDICION-INVIERNO-MLB-2026-12.md"
   },
   {
+   "id": "agentes-expediente",
+   "desde": "2027-01-27T14:00:00Z",
+   "que": "comparar el récord de los dos agentes antes y después del expediente (desde el 27-dic-2026 a las 12:37 p. m. de Houston)",
+   "doc": "LECTOR-2026-12.md"
+  },
+  {
    "id": "los-3-filtros",
    "desde": "2027-01-24T14:00:00Z",
    "que": "mirar el récord de los agentes (uno.json → fil y agente): si las que para el agente 2 fallan más que las de «tres de acuerdo». Con menos de 200 no se decide nada",
