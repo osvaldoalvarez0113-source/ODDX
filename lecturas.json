@@ -1710,26 +1710,26 @@
    }
   },
   "401878736": {
-   "t": 1798335569752,
+   "t": 1798378790647,
    "n1": 1798335569752,
    "l": [
-    "Chelsea debe tener más la pelota y buscar a Palmer, Rogers y João Pedro, contra un Coventry al que le meten más de dos por partido. El equipo de Lampard perdió 6-0 en casa con Aston Villa y luego empató 1-1 en Bournemouth. En su cancha es de todo o nada: ahí hace casi todos sus goles, pero la mitad de las veces se queda sin meter.",
-    "Lo que complica a Chelsea es su defensa. Colwill está suspendido y siguen fuera Reece James y Hato, así que Xabi Alonso arma otra línea de atrás. Y ya venía sufriendo fuera de casa: recibe dos por partido, y le crean lo suficiente para que no sea mala suerte. Además mete más de lo que crea y viene de perder 2-0 con Villa, así que tampoco lo veo paseándose.",
-    "Me lo imagino abierto, con Chelsea mejor arriba y Coventry haciéndole daño cuando corre. Coventry tampoco llega completo adelante: Wright y Awoniyi apuntan a no estar, y Rudoni es duda por el hombro. Si Chelsea pega primero, Coventry tiene que salir y quedan espacios en los dos lados."
+    "Ya están los onces. Chelsea sale con todo adelante: Palmer vuelve al equipo, Rogers y Neto por las bandas y João Pedro de nueve. Enfrente está un Coventry al que le meten más de dos por partido, que perdió 6-0 en casa con Aston Villa y luego empató 1-1 en Bournemouth.",
+    "Lo que complica a Chelsea es su defensa. Colwill está suspendido y Lacroix entra de central junto a Acheampong; Reece James y Hato tampoco están. Fuera de casa recibe dos por partido, y le crean lo suficiente para que no sea mala suerte. Además mete más de lo que crea, así que tampoco lo veo paseándose.",
+    "Coventry se arma con tres atrás y deja en la banca a Rudoni y Thomas-Asante; Wright y Awoniyi ni entraron en la lista. Arriba le toca a Cherif, con Sakamoto y Gboho cerca. En su cancha es de todo o nada: la mitad de las veces se queda sin meter. Me lo imagino abierto si Chelsea pega primero; el riesgo es que Coventry no aparezca y todo dependa de un solo lado."
    ],
    "f": {
     "l": [
      [
       "Haji Wright",
-      "en duda: ritmo de juego; unos lo dan fuera"
+      "fuera de la lista del partido"
      ],
      [
       "Taiwo Awoniyi",
-      "en duda: tobillo; unos lo dan fuera"
+      "fuera de la lista del partido"
      ],
      [
       "Josh Eccles",
-      "en duda: tobillo; unos lo dan fuera"
+      "fuera de la lista del partido"
      ],
      [
       "Luke Woolfenden",
@@ -1737,7 +1737,7 @@
      ],
      [
       "Jack Rudoni",
-      "en duda: hombro"
+      "disponible"
      ]
     ],
     "v": [
@@ -1763,33 +1763,33 @@
      ],
      [
       "Jamie Gittens",
-      "en duda: tobillo"
+      "disponible"
      ]
     ]
    },
    "n": [
     {
+     "t": "Palmer regresa al once en lugar de Estêvão, y João Pedro vuelve a ser el nueve titular después de dos meses.",
+     "f": "bet365 News",
+     "u": "https://news.bet365.com/en-gb/article/coventry-city-v-chelsea-confirmed-lineups-and-team-news/2026122712494744253"
+    },
+    {
+     "t": "Coventry sale con línea de tres y Cherif arriba; Rudoni y Thomas-Asante esperan en la banca.",
+     "f": "WhoScored",
+     "u": "https://www.whoscored.com/news/0BrrAt4S0UiUOL_v0SJ_9g/show/cng112-20261227-coventry-vs-chelsea-confirmed-lineup-1798376176"
+    },
+    {
      "t": "Colwill vio su quinta amarilla contra Aston Villa y se pierde este partido; James y Hato tampoco llegan.",
      "f": "Sports Mole",
      "u": "https://www.sportsmole.co.uk/football/chelsea/injury-news/injuries-and-suspensions/james-chances-colwill-latest-chelsea-injury-suspension-list-vs-coventry_611785.html"
-    },
-    {
-     "t": "Lampard dijo que a Rudoni lo están vigilando y que ha evitado el contacto en los entrenamientos.",
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/coventry-city-vs-chelsea-lineups-team-news-colwill-rudoni-27-december.html"
-    },
-    {
-     "t": "Wright, Awoniyi y Eccles salen como dudas aquí, aunque otros medios ya los dan fuera.",
-     "f": "Last Word on Sports",
-     "u": "https://lastwordonsports.com/football/2026/12/26/chelsea-vs-coventry-pldec/"
     }
    ],
    "p": {
     "id": "o25",
     "l": null,
-    "t": "A los dos les meten alrededor de dos por partido en esta situación, y Chelsea llega con la defensa remendada sin Colwill, James ni Hato.",
-    "p": 0.598,
-    "c": 61,
+    "t": "Chelsea sale con Palmer, Rogers y João Pedro contra una defensa que recibe más de dos por partido, y atrás llega remendado.",
+    "p": 0.577,
+    "c": 60,
     "n": "Más de 2.5"
    }
   },
@@ -3950,7 +3950,199 @@
     "c": 73,
     "n": "Cavaliers gana por más de 4.5"
    }
+  },
+  "401910197": {
+   "t": 1798378790647,
+   "n1": 1798378790647,
+   "l": [
+    "Miami va a querer correr, con Giannis y Adebayo atacando el aro, y Charlotte va a querer lo contrario: es de los equipos más lentos y vive de Brandon Miller, Naz Reid y el rebote de ataque. El Heat en su casa ha sido muy fuerte, y los Hornets fuera pierden bastante más de lo que ganan.",
+    "Lo raro es cómo llega cada uno. Miami viene de dos palizas: Boston le ganó por 46 en Navidad y Chicago le metió 143. Charlotte ha ganado cuatro de cinco, pero jugó anoche en Atlanta y le falta media rotación: Knueppel está fuera, y con Diabate, White y Allen las fuentes no coinciden, unas los dan fuera y otras en el día a día.",
+    "Me imagino a Miami respondiendo, con dos días de descanso y sin lesionados. A los Hornets se les puede acabar la gasolina en la segunda mitad. Eso sí, la defensa del Heat no da confianza para esperar una paliza: recibe casi lo mismo que anota."
+   ],
+   "f": {
+    "l": [],
+    "v": [
+     [
+      "Kon Knueppel",
+      "muslo"
+     ],
+     [
+      "Moussa Diabate",
+      "en duda: conmoción; una fuente lo da fuera"
+     ],
+     [
+      "Coby White",
+      "en duda: ingle; una fuente lo da fuera"
+     ],
+     [
+      "Grayson Allen",
+      "en duda: rodilla; una fuente lo da fuera"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Diabate, White, Allen y Knueppel aparecen como fuera en este reporte, y Miami sale sin lesionados.",
+     "f": "iHeart",
+     "u": "https://1230thegambler.iheart.com/content/2026-12-27-hornets-vs-heat-injury-report-dec-27/"
+    },
+    {
+     "t": "Otro medio deja a Diabate, White y Allen en el día a día, y avisa que Charlotte no había entregado su reporte oficial en la madrugada.",
+     "f": "Predictem",
+     "u": "https://predictem.com/nba/hornets-at-heat-nba-prediction-pick-for-december-27"
+    }
+   ],
+   "p": {
+    "id": "L",
+    "l": null,
+    "t": "Miami descansó, está completo y en casa casi no pierde; Charlotte jugó anoche y puede llegar sin cuatro de su rotación.",
+    "p": 0.766,
+    "c": 78,
+    "n": "Gana Heat"
+   }
+  },
+  "401910198": {
+   "t": 1798378790647,
+   "n1": 1798378790647,
+   "l": [
+    "Los Knicks necesitan ganar ya: llevan cuatro derrotas seguidas, la última por dos puntos con San Antonio en Navidad. Van a poner el juego en manos de Brunson, contra unos Nets que defienden mal y pierden muchos balones. Brooklyn responde con Randle y Trey Murphy, que anoche cargaron con el triunfo sobre Nueva Orleans.",
+    "Lo que no cuadra es ver a los Knicks como gran favorito cuando les está costando tanto anotar: en dos de sus últimas tres derrotas no pasaron de 100. McBride y Diawara están fuera, y Shamet, que es de sus mejores tiradores, es duda por la pantorrilla. A los Nets les pesa haber jugado anoche, aunque casi no viajan.",
+    "Me imagino un juego lento, de media cancha. Los Knicks tienen más equipo y más descanso, y ya le ganaron 103-90 a Brooklyn en noviembre, pero no los veo anotando a montones. Si los Nets aguantan cerca hasta el último cuarto, la presión es toda de los de casa."
+   ],
+   "f": {
+    "l": [
+     [
+      "Miles McBride",
+      "ingle"
+     ],
+     [
+      "Mohamed Diawara",
+      "pantorrilla"
+     ],
+     [
+      "Landry Shamet",
+      "en duda: pantorrilla"
+     ]
+    ],
+    "v": [
+     [
+      "Nolan Traore",
+      "muslo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Shamet está en duda por la pantorrilla derecha; McBride y Diawara no juegan.",
+     "f": "ClutchPoints / Yahoo",
+     "u": "https://sports.yahoo.com/nba/articles/knicks-landry-shamet-gets-injury-232305550.html"
+    },
+    {
+     "t": "Randle metió 33 y Murphy 27 anoche contra Nueva Orleans; el primer cruce con los Knicks este año terminó 103-90 para Nueva York.",
+     "f": "Predictem",
+     "u": "https://www.predictem.com/nba/nets-at-knicks-nba-prediction-odds-pick-for-dec-27/"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 115.5,
+    "t": "Los Knicks no llegaron a 115 en ninguno de sus últimos cinco, los dos juegan lento y puede faltarles Shamet, buen tirador.",
+    "p": 0.623,
+    "c": 62,
+    "n": "Knicks menos de 115.5 puntos"
+   }
+  },
+  "401910199": {
+   "t": 1798378790647,
+   "n1": 1798378790647,
+   "l": [
+    "Orlando va a ganar o perder con su defensa, porque arriba le faltan Banchero y Wagner, los dos por el tobillo. El ataque queda para Bane y Suggs, que viene subiendo en diciembre. Milwaukee tiene el peor récord que te puedas imaginar: solo cinco triunfos, uno fuera de casa, y pierde casi siempre recibiendo muchos puntos.",
+    "Lo que complica al Magic es que jugó anoche y que en su casa ha perdido más de lo que ha ganado. Los Bucks llegan con cuatro días de descanso, pero muy golpeados: Turner y Kuzma salen fuera, Ware es duda por el muslo, y con Jaquez y LeVert las fuentes no se ponen de acuerdo. Un medio también pone a Herro en duda por la espalda; el otro no lo menciona.",
+    "Me lo imagino feo y trabado, con Orlando un poco mejor porque defiende de verdad. En noviembre ya le ganó 107-99. No espero que se escape mucho, porque sin sus dos figuras también le cuesta anotar, pero a Milwaukee tampoco le veo de dónde sacar una noche grande."
+   ],
+   "f": {
+    "l": [
+     [
+      "Paolo Banchero",
+      "tobillo"
+     ],
+     [
+      "Franz Wagner",
+      "tobillo"
+     ],
+     [
+      "Goga Bitadze",
+      "fuera por la temporada"
+     ],
+     [
+      "Noah Penda",
+      "muslo"
+     ],
+     [
+      "Jonathan Isaac",
+      "rodilla"
+     ],
+     [
+      "Izaiyah Nelson",
+      "tobillo"
+     ],
+     [
+      "Jase Richardson",
+      "en duda: conmoción"
+     ],
+     [
+      "Kevin Porter Jr.",
+      "en duda: cadera"
+     ]
+    ],
+    "v": [
+     [
+      "Myles Turner",
+      "rodilla"
+     ],
+     [
+      "Kyle Kuzma",
+      "abdomen"
+     ],
+     [
+      "Jaime Jaquez Jr.",
+      "en duda: tobillo; una fuente lo da fuera"
+     ],
+     [
+      "Caris LeVert",
+      "en duda: rodilla"
+     ],
+     [
+      "Kel'el Ware",
+      "en duda: muslo"
+     ],
+     [
+      "Tyler Herro",
+      "en duda: espalda; solo lo dice una fuente"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Banchero y Wagner siguen fuera en Orlando; en Milwaukee no están Turner, Kuzma ni Jaquez, y LeVert y Ware son duda.",
+     "f": "iHeart",
+     "u": "https://foxsports1070.iheart.com/content/2026-12-27-bucks-vs-magic-injury-report-dec-27/"
+    },
+    {
+     "t": "Orlando ganó 107-99 el primer cruce, en noviembre; aquí Herro, LeVert y Jaquez se deciden antes del juego.",
+     "f": "Roundtable",
+     "u": "https://roundtable.io/sports/nba/magic/news/how-to-watch-magic-vs-bucks-injury-reports-and-more"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 113.5,
+    "t": "Milwaukee no pasó de 113 en sus últimos cinco, llega sin varios titulares y Orlando es de las mejores defensas.",
+    "p": 0.734,
+    "c": 74,
+    "n": "Bucks menos de 113.5 puntos"
+   }
   }
  },
- "hecho": 1798375193734
+ "hecho": 1798378790647
 }
