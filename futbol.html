@@ -3590,7 +3590,7 @@ document.getElementById('ligaSel').addEventListener('change', function(){
   try{
    document.querySelectorAll("#juegos .game").forEach(function(g){
     var idx=+g.getAttribute("data-idx"); var p=partidos[idx]; if(!p) return;
-    g.setAttribute("data-local", p.local); g.setAttribute("data-visita", p.visita); if(p.eid||p.id) g.setAttribute("data-eid", p.eid||p.id);
+    g.setAttribute("data-local", p.local); g.setAttribute("data-visita", p.visita); if(p.eid||p.id) g.setAttribute("data-eid", p.eid||p.id); if(p.ts) g.setAttribute("data-ts", p.ts);
    });
   }catch(e){}
  }

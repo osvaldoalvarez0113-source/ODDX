@@ -308,6 +308,8 @@
   function pide(u) { return root.fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () { return null; }); }
   function st(p, k) { var s = (p.stats || []).filter(function (z) { return z && z.name === k; })[0]; return s && +s.value || 0; }
   function genteDe(j, id) { var r = ((j && j.rosters) || []).filter(function (z) { return String((z.team || {}).id || '') === id; })[0]; return r ? (r.roster || []).map(function (p) { var a = p.athlete || {}; return { id: String(a.id || ''), n: a.shortName && /\s/.test(a.displayName || '') ? apellido(a.displayName) : a.displayName, tit: p.starter === true, po: /^G/.test((p.position || {}).abbreviation || ''), g: st(p, 'totalGoals'), a: st(p, 'goalAssists'), am: st(p, 'yellowCards') > 0, ro: st(p, 'redCards') > 0 }; }).filter(function (p) { return p.id && p.n; }) : []; }
+  /* los convocados de hoy con su nombre completo, para cruzarlos con las noticias (bajas.js → enOnce) */
+  function gentF(j, id) { return root.OVABajas && root.OVABajas.gente ? root.OVABajas.gente(j, id) : null; }
   function apellido(n) { if (String(n || '').length <= 14) return String(n || ''); var w = String(n || '').split(' '); return w.length < 2 ? String(n || '') : /^(de|da|di|van|von|el|al|le|la|dos|del|mac)$/i.test(w[w.length - 2]) ? w.slice(-2).join(' ') : w.length === 2 && /^(jr\.?|junior)$/i.test(w[1]) ? n : w[w.length - 1]; }
   function plantilla(j) { var o = {}; ((j && j.athletes) || []).forEach(function (a) { var m = {}; try { a.statistics.splits.categories.forEach(function (k) { k.stats.forEach(function (s) { m[s.name] = +s.value || 0; }); }); } catch (e) { } o[String(a.id)] = { n: apellido(a.displayName), am: m.yellowCards || 0, g: m.totalGoals || 0 }; }); return o; }
   function extra(c) {
@@ -324,7 +326,7 @@
           Object.keys(pl).forEach(function (q) { tot[q] = pl[q].am; gol[q] = pl[q].g; });
           var C = root.OVACalculadora, ok = gen.filter(function (g) { return g.filter(function (q) { return q.tit; }).length === 11; }); if (ok.length && ok[0] !== gen[0]) ok[0].ultimo = false;
           var fal = C && C.faltan ? C.faltan(ok, hoy[n]) || [] : [], tg = 0, tt = 0, nt = 0; js.forEach(function (j, q) { var s = C && C.tirosDe && C.tirosDe(j, i); if (s) { nt++; tt += s.sf; tg += ult[n][q].gf; } });
-          fal.forEach(function (f) { gen.forEach(function (g) { g.forEach(function (q) { if (q.id === f.id && q.po) f.po = true; }); }); }); return { ult: ult[n], sus: suspendidos(dl, tot, c.slug, lig.length).filter(function (s) { return !hoy[n] || !hoy[n].some(function (q) { return q.id === s.id; }); }), fal: fal.filter(function (f) { return f.q !== 'ultimo' || pl[f.id]; }), tiro: nt >= 4 ? { g: tg, t: tt } : null, gol: gol,
+          fal.forEach(function (f) { gen.forEach(function (g) { g.forEach(function (q) { if (q.id === f.id && q.po) f.po = true; }); }); }); return { hoy: hoy[n] ? gentF(r, i) : null, id: i, ult: ult[n], sus: suspendidos(dl, tot, c.slug, lig.length).filter(function (s) { return !hoy[n] || !hoy[n].some(function (q) { return q.id === s.id; }); }), fal: fal.filter(function (f) { return f.q !== 'ultimo' || pl[f.id]; }), tiro: nt >= 4 ? { g: tg, t: tt } : null, gol: gol,
             tops: Object.keys(pl).map(function (q) { return { id: q, n: pl[q].n, g: pl[q].g }; }).filter(function (q) { return q.g >= 3; }).sort(function (a, b) { return b.g - a.g; }).slice(0, 3) };
         });
       })).then(function (e) {

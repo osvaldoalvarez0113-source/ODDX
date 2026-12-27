@@ -53,17 +53,41 @@
   /* fútbol: f = lo que confirmó el agente, [[nombre, motivo]] */
   function deAgente(f, R) { return ordena((f || []).filter(function (p) { return !/^disponible/i.test(p[1]); }).map(function (p) { var d = /duda/i.test(p[1]), ro = rolEn(R, p[0]); return { n: p[0], r: ro, k: ro ? ro.k : null, m: String(p[1]).replace(/^(en duda|fuera)\s*[,:]\s*/i, '').replace(/^en duda$/i, ''), t: String(p[1]).replace(/^en duda,?\s*/i, ''), e: d ? 'duda' : 'fuera', nueva: false, v: 0 }; })); }
 
+  /* ---------- LA ALINEACIÓN OFICIAL MANDA (27-dic-2026) ----------
+     Mbeumo salía «en duda» con la alineación ya publicada: las noticias se leen horas antes. G = [{n: nombre, tit: titular}] de un equipo (los convocados); solo vale con 11 titulares.
+     enOnce → 'tit' | 'banca' | 'no' (ni convocado) | '' (no hay alineación o el nombre no es seguro) */
+  function gente(r, id) { var t = ((r && r.rosters) || []).filter(function (z) { return id ? String((z.team || {}).id || '') === String(id) : false; })[0]; return ((t && t.roster) || []).map(function (p) { var a = p.athlete || {}; return { n: a.displayName || a.fullName || '', tit: p.starter === true }; }).filter(function (p) { return p.n; }); }
+  function enOnce(G, n) {
+    if (!G || G.filter(function (p) { return p.tit; }).length !== 11 || !n) return ''; var q = limpia(n), w = q.split(/[\s-]+/), v = G.filter(function (p) { return limpia(p.n) === q; });
+    if (!v.length) v = G.filter(function (p) { var m = limpia(p.n).split(/[\s-]+/), s = function (a, b) { return a.every(function (x) { return b.indexOf(x) >= 0; }); }; return s(w, m) || s(m, w); });
+    return v.length > 1 ? '' : !v.length ? 'no' : v[0].tit ? 'tit' : 'banca';
+  }
+  /* los que siempre juegan (clave o importante) y hoy no empiezan, sin repetir los nombres que ya están en la lista */
+  function fijos(G, id, ya, R) {
+    var E = (R || ROL) && (R || ROL).eq && (R || ROL).eq[String(id)], pal = function (s) { return limpia(s).split(/[\s-]+/); }, o = []; if (!E) return o;
+    Object.keys(E.l).forEach(function (q) { var z = E.l[q], s, b = pal(z[0]); if (!(z[2] >= 2) || !(s = enOnce(G, z[0])) || s === 'tit') return;
+      if ((ya || []).some(function (n) { var a = pal(n); return a.every(function (w) { return b.indexOf(w) >= 0; }) || b.every(function (w) { return a.indexOf(w) >= 0; }); })) return; o.push({ n: z[0], s: s, r: { p: z[1], k: z[2], t: z[3] } }); });
+    return o;
+  }
+  /* el que empieza se quita; el que está en la banca o ni fue convocado se dice; y entran los que siempre juegan (clave o importante) y hoy no empiezan */
+  function conOnce(l, G, R, id) {
+    if (!G || G.filter(function (p) { return p.tit; }).length !== 11) return l; var o = [];
+    l.forEach(function (x) { var s = enOnce(G, x.n), y = {}, k; if (s === 'tit') return; for (k in x) y[k] = x[k]; if (s === 'banca') { y.e = 'banca'; if (x.e === 'duda') y.m = x.m ? 'estaba en duda: ' + x.m : 'estaba en duda'; } else if (s === 'no') y.e = 'fuera'; o.push(y); });
+    fijos(G, id, o.map(function (x) { return x.n; }), R).forEach(function (z) { o.push({ n: z.n, r: z.r, k: z.r.k, m: z.s === 'banca' ? '' : 'no está en la lista del partido', t: '', e: z.s === 'banca' ? 'banca' : 'fuera', nueva: false, v: 0 }); });
+    return ordena(o);
+  }
+
   /* juegos = [{a: {l}, b: {l}, por: cambio de portero}] → lo que dice la barra; '' = la barra no sale */
   function resumen(dep, js) {
     var nu = [], du = [], por = 0, con = 0, F = 0; js.forEach(function (j) { var hay = 0; if (j.por) por++; [j.a, j.b].forEach(function (e) { ((e && e.l) || []).forEach(function (x) { hay++; if (x.e === 'fuera') F++; if (x.nueva) nu.push(x); else if (x.e === 'duda' && x.v >= 0.75) du.push(x); }); }); if (hay) con++; });
-    if (dep === 'fut') return con ? { t: pl(F, 'baja confirmada', 'bajas confirmadas') + ' en ' + pl(con, 'partido', 'partidos'), s: 'Lo que confirmó el agente en las noticias' } : null;
+    if (dep === 'fut') return con ? { t: pl(F, 'baja confirmada', 'bajas confirmadas') + ' en ' + pl(con, 'partido', 'partidos'), s: js.length && js.every(function (j) { return j.on; }) ? 'Con la alineación oficial' : 'Las noticias que leyó el agente y la alineación, cuando sale' } : null;
     if (!nu.length && !du.length && !por) return null;
     var g = nu.filter(function (x) { return x.v >= 0.75; }).map(function (x) { return x.n; }), d = du.map(function (x) { return x.n; }), t = [], cor = function (l) { return l.length > 2 ? l.slice(0, 2).join(', ') + ' y ' + (l.length - 2) + ' más' : y2(l); };
     if (nu.length) t.push(pl(nu.length, 'baja nueva', 'bajas nuevas')); if (por) t.push(pl(por, 'cambio de portero', 'cambios de portero')); if (!t.length) t.push(dep === 'nhl' ? pl(du.length, 'portero en duda', 'porteros en duda') : dep === 'nfl' ? pl(du.length, 'mariscal en duda', 'mariscales en duda') : pl(du.length, 'jugador que pesa, en duda', 'jugadores que pesan, en duda'));
     return { t: t.join(' · '), s: g.length ? (dep === 'nba' ? 'Pesa: ' : dep === 'nhl' ? 'Portero fuera: ' : 'Mariscal fuera: ').replace('fuera', nu.some(function (x) { return x.v >= 0.75 && x.e === 'duda'; }) ? 'en la lista' : 'fuera') + cor(g) + (d.length ? '. En duda: ' + cor(d) : '') : d.length ? 'En duda: ' + cor(d) : nu.length ? (dep === 'nba' ? 'Ninguna es de los que más juegan' : dep === 'nhl' ? 'Ningún portero' : 'Ningún mariscal') : 'Toca para ver quién para hoy' };
   }
 
-  var API = { rolEn: rolEn, rolTxt: rolTxt, dice: dice, hueco: hueco, nivel: nivel, pon: function (R) { ROL = R; }, lesion: lesion, deEquipo: deEquipo, deAgente: deAgente, resumen: resumen };
+  var API = { gente: gente, enOnce: enOnce, conOnce: conOnce, fijos: fijos, rolEn: rolEn, rolTxt: rolTxt, dice: dice, hueco: hueco, nivel: nivel, pon: function (R) { ROL = R; }, lesion: lesion, deEquipo: deEquipo, deAgente: deAgente, resumen: resumen };
   root.OVABajas = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (!doc) return;
 
@@ -72,7 +96,7 @@
     '.bjS{display:none;position:fixed;inset:0;z-index:95;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg,#0A0908);color:var(--txt,#fff);padding:0 16px calc(60px + env(safe-area-inset-bottom,0px))}.bjS.on{display:block}' +
     '.bjH{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;margin:0 -16px 4px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;background:var(--bg,#0A0908);border-bottom:1px solid var(--line,#222)}.bjH h2{margin:0;flex:1;font-size:20px;font-weight:500}.bjX{padding:10px 16px;border-radius:99px;border:1px solid var(--line2,#2a2822);color:#F0CE6B;font-size:15px;cursor:pointer}' +
     '.bjN{font-size:14px;line-height:1.45;color:var(--mut,#aaa);margin:12px 2px}.bjG{background:var(--bg1,#12110E);border:1px solid var(--line2,#2a2822);border-radius:20px;padding:16px;margin:12px 0}.bjT{display:flex;justify-content:space-between;gap:12px;font-size:17px;font-weight:500;align-items:baseline}.bjT small{font-size:14px;font-weight:400;color:var(--mut,#aaa);white-space:nowrap}.bjE{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut,#aaa);margin:16px 0 2px}' +
-    '.bjR{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line,#222)}.bjE+.bjR{border-top:0}.bjR b{display:block;font-size:16px;font-weight:400;color:var(--txt,#fff)}.bjR.pz b{font-weight:500;color:#F0CE6B}.bjR span{display:block;font-size:14px;color:var(--mut,#aaa);margin-top:2px}.bjR i{font-style:normal;font-size:14px;text-align:right;color:#FF8A80}.bjR i.du{color:#FFB224}.bjR i u{display:block;text-decoration:none;font-size:12.5px;color:#7FB7FF;margin-top:2px}.bjP{color:var(--txt,#fff)!important;margin-top:3px!important}.bjP em{font-style:normal;font-size:12.5px;margin-left:8px;padding:1px 8px;border-radius:99px;border:1px solid var(--line2,#2a2822);color:var(--mut,#aaa)}.bjP em.n3{color:#F0CE6B;border-color:#F0CE6B}.bjP em.n2{color:#7FB7FF;border-color:#7FB7FF}.bjR i{max-width:132px}.bjR i .bjL{color:#8d8674;font-size:13px;line-height:1.3}.bjRo{display:block;font-size:13px;line-height:1.35;color:var(--mut,#aaa);margin:2px 0 1px}.bjRo.cl{color:#F0CE6B}.bjRo:empty{display:none}.bjM{font-size:14.5px;color:#F0CE6B;padding:12px 0 4px;cursor:pointer}.bjV{margin-top:12px;padding-top:12px;border-top:1px solid var(--line,#222);font-size:15px;color:#F0CE6B;cursor:pointer}';
+    '.bjR{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line,#222)}.bjE+.bjR{border-top:0}.bjR b{display:block;font-size:16px;font-weight:400;color:var(--txt,#fff)}.bjR.pz b{font-weight:500;color:#F0CE6B}.bjR span{display:block;font-size:14px;color:var(--mut,#aaa);margin-top:2px}.bjR i{font-style:normal;font-size:14px;text-align:right;color:#FF8A80}.bjR i.du{color:#FFB224}.bjR i u{display:block;text-decoration:none;font-size:12.5px;color:#7FB7FF;margin-top:2px}.bjO{color:#3DD68C!important;margin:6px 0 0!important}.bjP{color:var(--txt,#fff)!important;margin-top:3px!important}.bjP em{font-style:normal;font-size:12.5px;margin-left:8px;padding:1px 8px;border-radius:99px;border:1px solid var(--line2,#2a2822);color:var(--mut,#aaa)}.bjP em.n3{color:#F0CE6B;border-color:#F0CE6B}.bjP em.n2{color:#7FB7FF;border-color:#7FB7FF}.bjR i{max-width:132px}.bjR i .bjL{color:#8d8674;font-size:13px;line-height:1.3}.bjRo{display:block;font-size:13px;line-height:1.35;color:var(--mut,#aaa);margin:2px 0 1px}.bjRo.cl{color:#F0CE6B}.bjRo:empty{display:none}.bjM{font-size:14.5px;color:#F0CE6B;padding:12px 0 4px;cursor:pointer}.bjV{margin-top:12px;padding-top:12px;border-top:1px solid var(--line,#222);font-size:15px;color:#F0CE6B;cursor:pointer}';
   var APP, bar, hoja, cuerpo, D = {};
   function mk(t, c, x) { var e = doc.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function toca(e, f) { e.setAttribute('role', 'button'); e.tabIndex = 0; e.addEventListener('click', function (z) { z.stopPropagation(); f(); }); e.addEventListener('keydown', function (z) { if (z.key === 'Enter' || z.key === ' ') { z.preventDefault(); f(); } }); return e; }
@@ -83,26 +107,35 @@
   function leer() {
     var ahora = Date.now(); return tarjetas().map(function (g) {
       var no = [].map.call(g.querySelectorAll('.head .eq span:not(.tag):not(.esc)'), T).filter(Boolean), j = { g: g, na: no[0] || '', nb: no[1] || '', h: ((T(g.querySelector('.head')).match(/\d{1,2}:\d{2}\s?[ap]\.\s?m\./i)) || [''])[0] };
-      if (APP === 'fut') { var p = g.getAttribute('data-eid') || '', z = D.lec && D.lec.partidos && D.lec.partidos[p]; if (!z || !(ahora - z.t < 36 * H)) return null; j.a = { l: deAgente((z.f || {}).l, ROL) }; j.b = { l: deAgente((z.f || {}).v, ROL) }; }
+      if (APP === 'fut') { var p = g.getAttribute('data-eid') || '', z = D.lec && D.lec.partidos && D.lec.partidos[p]; if (!(z && ahora - z.t < 36 * H)) z = null; j.on = alineacion(p, +g.getAttribute('data-ts'), ahora); if (!z && !j.on) return null; var f = (z && z.f) || {}; j.a = { l: deAgente(f.l, ROL) }; j.b = { l: deAgente(f.v, ROL) }; if (j.on) { j.a.l = conOnce(j.a.l, j.on.g[0], ROL, j.on.i[0]); j.b.l = conOnce(j.b.l, j.on.g[1], ROL, j.on.i[1]); } }
       else { if (!D.les) return null; j.a = deEquipo(APP, D.les, D.val, g.getAttribute('data-a'), ahora, ROL); j.b = deEquipo(APP, D.les, D.val, g.getAttribute('data-h'), ahora, ROL); var id = g.getAttribute('data-id'), q = (D.les.juegan || []).filter(function (x) { return String(x.id) === id; })[0]; j.por = q && (q.cambios || []).length ? q : null; }
       return j;
     }).filter(function (j) { return j && ((j.a && j.a.l.length) || (j.b && j.b.l.length) || j.por); });
   }
+  /* la alineación de ESPN: se pide desde 80 minutos antes, cada 3 minutos hasta que sale; ya publicada no se pide más. Se corrige sola aunque la hoja esté abierta */
+  var ONC = {};
+  function alineacion(id, ts, ahora) {
+    var o = ONC[id] = ONC[id] || { t: 0 }; if (o.v) return o.v; if (!/^\d+$/.test(id) || !(ts > 0) || ahora < ts - 80 * 6e4 || ahora > ts + 5 * H || ahora - o.t < 18e4) return null; o.t = ahora;
+    pide('https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=' + id).then(function (r) {
+      var c = ((((r && r.header) || {}).competitions || [])[0] || {}).competitors || [], i = ['home', 'away'].map(function (h) { var z = c.filter(function (q) { return q.homeAway === h; })[0]; return z ? String(z.id || (z.team || {}).id || '') : ''; }), g = i.map(function (q) { return gente(r, q); });
+      if (!g.every(function (l) { return l.filter(function (p) { return p.tit; }).length === 11; })) return; o.v = { i: i, g: g }; pintaBarra(); if (hoja.classList.contains('on')) { var y = hoja.scrollTop; abrir(); hoja.scrollTop = y; } });
+    return null;
+  }
   function pintaBarra() { var r = resumen(APP, leer()); bar.classList.toggle('on', !!r); if (!r) return; bar._p.textContent = r.t; bar._p.appendChild(mk('span', '', r.s)); }
-  function filaDe(x) { var r = mk('div', 'bjR' + (x.k === 3 || x.k == null && x.v >= 0.75 ? ' pz' : '')), a = mk('div'), i = mk('i', x.e === 'duda' ? 'du' : '', x.e === 'fuera' ? 'Fuera' : x.dd ? 'Casi seguro fuera' : 'En duda'); a.appendChild(mk('b', '', x.n));
+  function filaDe(x) { var r = mk('div', 'bjR' + (x.k === 3 || x.k == null && x.v >= 0.75 ? ' pz' : '')), a = mk('div'), i = mk('i', x.e === 'fuera' ? '' : 'du', x.e === 'fuera' ? 'Fuera' : x.e === 'banca' ? 'En la banca' : x.dd ? 'Casi seguro fuera' : 'En duda'); a.appendChild(mk('b', '', x.n));
     if (x.r) { var o = mk('span', 'bjP', x.r.p ? x.r.p.charAt(0).toUpperCase() + x.r.p.slice(1) : ''); if (NIV[x.k] && !/^no ha jugado/.test(x.r.t)) o.appendChild(mk('em', 'n' + x.k, NIV[x.k])); a.appendChild(o); if (x.r.t) a.appendChild(mk('span', '', x.r.t.charAt(0).toUpperCase() + x.r.t.slice(1))); if (x.m) i.appendChild(mk('u', 'bjL', x.m)); }
     else if (x.t) a.appendChild(mk('span', '', x.t)); if (x.nueva) i.appendChild(mk('u', '', 'nueva')); r.appendChild(a); r.appendChild(i); return r; }
-  function equipo(c, nom, e) {
-    if (!e) return; c.appendChild(mk('div', 'bjE', nom)); if (!e.l.length) { c.appendChild(mk('p', 'bjN', APP === 'fut' ? 'El agente no encontró bajas.' : 'Nadie en la lista.')); return; }
+  function equipo(c, nom, e, on) {
+    if (!e) return; c.appendChild(mk('div', 'bjE', nom)); if (!e.l.length) { c.appendChild(mk('p', 'bjN', on ? 'Empiezan todos los importantes.' : APP === 'fut' ? 'El agente no encontró bajas.' : 'Nadie en la lista.')); return; }
     var N = 4; e.l.slice(0, N).forEach(function (x) { c.appendChild(filaDe(x)); }); var mas = e.l.slice(N);
     if (mas.length) { var b = toca(mk('div', 'bjM', 'Ver ' + mas.length + ' más ▾'), function () { mas.forEach(function (x) { c.insertBefore(filaDe(x), b); }); c.removeChild(b); }); c.appendChild(b); }
   }
   function abrir() {
     cuerpo.textContent = ''; var l = leer(), m = D.les && D.les.generado ? Math.max(0, Math.round((Date.now() - Date.parse(D.les.generado)) / 6e4)) : null;
-    cuerpo.appendChild(mk('p', 'bjN', APP === 'fut' ? 'Lo que confirmó el agente en las noticias. ' + (ROL ? 'En dorado, los que más pesan en su equipo por lo que han jugado en esta liga. ' : '') + 'Falta la alineación, que sale como 1 hora antes. Los partidos que no ha mirado no salen.' : (ROL ? 'En dorado, los que más pesan en su equipo por lo que han jugado este año.' : { nba: 'En dorado, los que más minutos juegan.', nhl: 'En dorado, los porteros. Ojo: puede ser el suplente.', nfl: 'En dorado, los mariscales. Ojo: puede ser el suplente.' }[APP]) + ' Lista de ESPN' + (m == null ? '' : ', de hace ' + (m < 90 ? m + ' min' : Math.round(m / 60) + ' h')) + '.'));
-    l.forEach(function (j) { var c = mk('div', 'bjG'), t = mk('div', 'bjT'); t.appendChild(mk('div', '', j.na + ' – ' + j.nb)); t.appendChild(mk('small', '', j.h)); c.appendChild(t);
+    cuerpo.appendChild(mk('p', 'bjN', APP === 'fut' ? 'Lo que confirmó el agente en las noticias. ' + (ROL ? 'En dorado, los que más pesan en su equipo por lo que han jugado en esta liga. ' : '') + 'La alineación sale como 1 hora antes: ahí la lista se corrige sola.' : (ROL ? 'En dorado, los que más pesan en su equipo por lo que han jugado este año.' : { nba: 'En dorado, los que más minutos juegan.', nhl: 'En dorado, los porteros. Ojo: puede ser el suplente.', nfl: 'En dorado, los mariscales. Ojo: puede ser el suplente.' }[APP]) + ' Lista de ESPN' + (m == null ? '' : ', de hace ' + (m < 90 ? m + ' min' : Math.round(m / 60) + ' h')) + '.'));
+    l.forEach(function (j) { var c = mk('div', 'bjG'), t = mk('div', 'bjT'); t.appendChild(mk('div', '', j.na + ' – ' + j.nb)); t.appendChild(mk('small', '', j.h)); c.appendChild(t); if (j.on) c.appendChild(mk('p', 'bjN bjO', '✓ Con la alineación oficial'));
       if (j.por) j.por.cambios.forEach(function (x) { c.appendChild(mk('p', 'bjN', 'Cambió el portero de ' + x.eq + ': ' + (x.antes ? 'era ' + x.antes + ' y ahora ' : 'ahora ') + x.ahora + '.')); });
-      equipo(c, j.na, j.a); equipo(c, j.nb, j.b); c.appendChild(toca(mk('div', 'bjV', 'Ver el partido ›'), function () { cerrar(); if (!j.g.classList.contains('open')) { var h = j.g.querySelector('.head'); if (h) h.click(); } j.g.scrollIntoView({ block: 'start' }); })); cuerpo.appendChild(c); });
+      equipo(c, j.na, j.a, j.on); equipo(c, j.nb, j.b, j.on); c.appendChild(toca(mk('div', 'bjV', 'Ver el partido ›'), function () { cerrar(); if (!j.g.classList.contains('open')) { var h = j.g.querySelector('.head'); if (h) h.click(); } j.g.scrollIntoView({ block: 'start' }); })); cuerpo.appendChild(c); });
     hoja.classList.add('on'); hoja.scrollTop = 0;
   }
   function cerrar() { hoja.classList.remove('on'); }
@@ -119,7 +152,7 @@
     hoja = mk('div', 'bjS'); hoja.setAttribute('role', 'dialog'); hoja.setAttribute('aria-label', 'Bajas de hoy'); var h = mk('div', 'bjH'); h.appendChild(mk('h2', '', 'Bajas')); h.appendChild(toca(mk('div', 'bjX', '✕ Cerrar'), cerrar)); hoja.appendChild(h); cuerpo = mk('div'); hoja.appendChild(cuerpo); doc.body.appendChild(hoja);
     /* al cambiar de día o de liga la lista se pinta otra vez: la barra habla de lo que se está viendo */
     var tm = 0; new root.MutationObserver(function () { root.clearTimeout(tm); tm = root.setTimeout(function () { try { pintaBarra(); } catch (e) { } }, 400); }).observe(li, { childList: true });
-    cargar(); root.setInterval(function () { if (!doc.hidden) cargar(); }, 6e5);
+    cargar(); root.setInterval(function () { if (!doc.hidden) cargar(); }, 6e5); if (APP === 'fut') root.setInterval(function () { if (!doc.hidden) pintaBarra(); }, 6e4);
   }
   function arrancar() { try { armar(); } catch (e) { if (root.console) root.console.error('bajas.js', e); } }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', arrancar); else arrancar();
