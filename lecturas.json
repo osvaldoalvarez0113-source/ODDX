@@ -520,12 +520,12 @@
    }
   },
   "401873147": {
-   "t": 1798285202226,
+   "t": 1798331976159,
    "n1": 1798285202226,
    "l": [
-    "Minnesota gana con la defensa: permite pocas yardas y pocos puntos, y con un triunfo se mete a los playoffs. Su ataque es más corto. Kirk Cousins viene siendo el titular desde media temporada, pero ha perdido el balón seguido, y Washington vive de eso: cuida el suyo y se lo quita al rival. Además Minnesota ya no aprieta igual al quarterback, porque Van Ginkel no vuelve este año y Van Noy tampoco juega hoy.",
-    "Washington llega casi obligado a ganar. Jayden Daniels entrenó completo toda la semana, y lo más peligroso que tiene es escaparse corriendo cuando se le cae la jugada. Eso sí, Minnesota casi no ha regalado yardas de esa forma. Le faltan Burks en el ataque, y Quan Martin y Omenihu en una defensa que ya permitía bastante. Luvu está en duda.",
-    "Me imagino a los Vikings mandando sin despegarse mucho. Lo que no cuadra para una paliza es que su ataque anota poco y la defensa de Minnesota ha sufrido menos puntos de los que valían las yardas que dio. Los veo ganando, pero con Washington cerca si Cousins vuelve a regalar balones."
+    "Minnesota gana con la defensa: permite pocas yardas y pocos puntos, y con un triunfo se mete a los playoffs. Su ataque es más corto. Kirk Cousins es el titular, pero ha perdido el balón seguido, y Washington vive de eso: cuida el suyo y se lo quita al rival. Atrás se confirmó que no juegan Van Noy ni James Pierre, así que hay menos presión y un esquinero menos.",
+    "Washington llega casi obligado a ganar. Jayden Daniels y Luvu no aparecen entre los inactivos, así que los dos están para jugar. Lo más peligroso de Daniels es escaparse corriendo cuando se le cae la jugada, aunque Minnesota casi no ha regalado yardas de esa forma. Le faltan Burks en el ataque, y Quan Martin y Omenihu en una defensa que ya permitía bastante.",
+    "Me imagino a los Vikings mandando sin despegarse mucho. Lo que no cuadra para una paliza es que su ataque anota poco y su defensa ha sufrido menos puntos de los que valían las yardas que dio. Los veo ganando, pero con Washington cerca si Cousins vuelve a regalar balones."
    ],
    "f": {
     "l": [
@@ -534,16 +534,16 @@
       "muslo"
      ],
      [
+      "James Pierre",
+      "fuera, inactivo hoy"
+     ],
+     [
       "Josh Oliver",
       "bíceps"
      ],
      [
       "Andrew Van Ginkel",
       "hombro, fuera toda la temporada"
-     ],
-     [
-      "James Pierre",
-      "en duda"
      ]
     ],
     "v": [
@@ -561,23 +561,18 @@
      ],
      [
       "Frankie Luvu",
-      "en duda"
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Van Noy y Oliver no juegan; Pierre está en duda y Daniels entrenó completo",
+     "t": "Pierre y Van Noy están inactivos por Minnesota; Burks, Quan Martin y Omenihu, por Washington. Cousins es el titular.",
      "f": "Vikings.com",
-     "u": "https://www.vikings.com/news/injury-report-commanders-week-16-2026-nfl-season"
+     "u": "https://www.vikings.com/news/inactives-commanders-week-16-2026"
     },
     {
      "t": "Minnesota entra a los playoffs si gana",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nfl/article/nfl-saturday-week-16-preview-vikings-can-clinch-playoff-berth-vs-desperate-commanders-031540178.html"
-    },
-    {
-     "t": "Cousins suma nueve pérdidas de balón en seis juegos con Minnesota",
      "f": "Yahoo Sports",
      "u": "https://sports.yahoo.com/nfl/article/nfl-saturday-week-16-preview-vikings-can-clinch-playoff-berth-vs-desperate-commanders-031540178.html"
     }
@@ -585,7 +580,7 @@
    "p": {
     "id": "PV",
     "l": 13.5,
-    "t": "Minnesota anota poco, Cousins regala balones y le faltan dos de los que presionan, así que cuesta verlo ganar por paliza.",
+    "t": "Minnesota anota poco, Cousins regala balones y atrás faltan Van Noy y Pierre, así que cuesta verlo ganar por paliza.",
     "p": 0.71,
     "c": 68,
     "n": "Commanders +13.5"
@@ -1478,32 +1473,36 @@
    }
   },
   "401892998": {
-   "t": 1798299633390,
+   "t": 1798331976159,
    "n1": 1798299633390,
    "l": [
-    "Washington llega descansado y apretando atrás: en sus últimos diez juegos ha recibido muy poco. Cuando mete tres o más casi siempre gana, así que va a buscar pegar temprano. El que falta es Chychrun, un defensa que también ayuda al ataque.",
-    "Columbus trae cuatro victorias seguidas, todas por un solo gol y todas recibiendo tres o más. Gana, pero concede mucho. Además Fantilli, de sus mejores goleadores, está en duda por enfermedad, y Voronkov se lastimó antes de la pausa.",
-    "Me lo imagino con Washington llegando más y Columbus colgándose del juego como lo ha hecho toda la racha. Sobre Voronkov las fuentes no dicen lo mismo: una lo tiene día a día y otra ve muy difícil que juegue. Los porteros no estaban anunciados."
+    "Washington llega descansado y apretando atrás: en sus últimos diez juegos ha recibido muy poco. Pero hoy tiene menos ataque: Jordan Kyrou no juega, y siguen fuera Jenner y Chychrun, un defensa que también ayuda arriba.",
+    "Columbus trae cuatro victorias seguidas, todas por un solo gol y todas recibiendo tres o más. Gana, pero concede mucho. Y se quedó corto de gol: la NHL pone fuera a Fantilli por enfermedad y a Voronkov por un golpe abajo. Un sitio de los Capitals todavía contaba a Voronkov, así que ahí no coinciden.",
+    "Me lo imagino con Washington llegando más y Columbus colgándose del juego como lo ha hecho toda la racha, pero con menos con qué pegar. En la portería se esperan Logan Thompson y Jet Greaves; ninguno estaba confirmado cuando lo revisé."
    ],
    "f": {
     "l": [
+     [
+      "Jordan Kyrou",
+      "fuera, parte de arriba del cuerpo"
+     ],
      [
       "Jakob Chychrun",
       "fuera, parte de arriba del cuerpo"
      ],
      [
       "Boone Jenner",
-      "fuera, dedo"
+      "fuera, parte de arriba del cuerpo"
      ]
     ],
     "v": [
      [
       "Adam Fantilli",
-      "en duda, enfermedad"
+      "fuera, enfermedad"
      ],
      [
       "Dmitri Voronkov",
-      "en duda, difícil que juegue"
+      "fuera, parte de abajo del cuerpo"
      ],
      [
       "Mathieu Olivier",
@@ -1513,23 +1512,23 @@
    },
    "n": [
     {
-     "t": "El reporte del 25 de diciembre da fuera a Chychrun, Jenner y Olivier, y día a día a Fantilli y Voronkov.",
-     "f": "AP / FOX Sports",
-     "u": "https://www.foxsports.com/articles/nhl/blue-jackets-bring-4game-win-streak-into-matchup-against-the-capitals"
+     "t": "La NHL pone fuera a Fantilli, Voronkov y Olivier, y espera a Thompson contra Greaves en la portería.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season"
     },
     {
-     "t": "El técnico de Columbus no espera algo largo con Voronkov, pero la nota ve muy difícil que juegue hoy.",
-     "f": "The Hockey News / Yahoo",
-     "u": "https://sports.yahoo.com/nhl/articles/blue-jackets-coaching-staff-hoping-182713229.html"
+     "t": "Kyrou no juega hoy y Chychrun está más cerca de volver, pero tampoco está.",
+     "f": "RMNB",
+     "u": "https://russianmachineneverbreaks.com/2026/12/26/capitals-morning-skate-jordan-kyrou-injury-jakob-chychrun-out-washington-road-success-home-blue-jackets/"
     }
    ],
    "p": {
-    "id": "GL",
-    "l": 2.5,
-    "t": "Columbus recibió tres o más en cada uno de sus últimos cinco juegos, hasta cuando ganó, y Washington sabe anotar.",
-    "p": 0.708,
-    "c": 72,
-    "n": "Capitals más de 2.5 goles"
+    "id": "UV",
+    "l": 3.5,
+    "t": "Columbus pierde a Fantilli y a Voronkov, y Washington viene permitiendo pocos tiros y pocos goles.",
+    "p": 0.693,
+    "c": 71,
+    "n": "Blue Jackets menos de 3.5 goles"
    }
   },
   "401892999": {
@@ -2639,12 +2638,12 @@
    }
   },
   "401910192": {
-   "t": 1798288819861,
+   "t": 1798331976159,
    "n1": 1798288819861,
    "l": [
-    "Detroit llega sin Cade Cunningham ni Jalen Duren, el que arma el juego y el que manda en la pintura. ESPN todavía ponía a Duren en duda, pero el reporte más nuevo ya lo descarta. Aun así, los Pistons defienden bien y fuera de casa tienen buen récord.",
-    "Chicago viene de meterle 143 a Miami y va a querer correr. Su problema es atrás: recibe mucho, y sin Jalen Smith le falta tamaño. Caleb Wilson está en duda, pero lleva unos 20 juegos sin jugar, así que si vuelve no esperaría mucho de él. Patrick Williams y Essengue también están en duda.",
-    "Me lo imagino parejo hasta el final. Detroit tiene mejor equipo en los números de la temporada, pero buena parte de eso se hizo con Cunningham. Sin él, ganar cómodo en Chicago se ve difícil."
+    "Detroit juega sin Cade Cunningham ni Jalen Duren, el que arma el juego y el que manda en la pintura. Tampoco está Prince. Aun así, los Pistons defienden bien y fuera de casa tienen buen récord.",
+    "Chicago viene de meterle 143 a Miami y va a querer correr. Caleb Wilson y Essengue ya quedaron disponibles; Wilson no juega desde hace unos 20 partidos, así que puede salir fuera de ritmo. No están Patrick Williams ni Jalen Smith, y ahí les falta tamaño. Atrás siguen recibiendo mucho.",
+    "Me lo imagino parejo hasta el final. Detroit tiene mejor equipo en los números de la temporada, pero buena parte de eso se hizo con Cunningham. Chicago recupera gente y Detroit no, así que no me fío de darle la victoria a los Pistons."
    ],
    "f": {
     "l": [
@@ -2653,16 +2652,16 @@
       "pantorrilla"
      ],
      [
+      "Patrick Williams",
+      "muslo"
+     ],
+     [
       "Caleb Wilson",
-      "en duda, mano"
+      "disponible"
      ],
      [
       "Noa Essengue",
-      "en duda, cadera"
-     ],
-     [
-      "Patrick Williams",
-      "en duda, muslo"
+      "disponible"
      ]
     ],
     "v": [
@@ -2682,32 +2681,29 @@
    },
    "n": [
     {
-     "t": "Cunningham y Duren siguen fuera para la visita a Chicago.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/detroit-pistons-deliver-disappointing-christmas-003834124.html"
-    },
-    {
-     "t": "Caleb Wilson está en duda; no ha jugado en los últimos 20 partidos de Chicago.",
+     "t": "Caleb Wilson y Essengue quedaron disponibles; Wilson no había jugado en los últimos 20 partidos de Chicago.",
      "f": "Athlon Sports",
      "u": "https://athlonsports.com/nba/chicago-bulls/detroit-pistons-vs-chicago-bulls-injury-report-december-26-2026"
+    },
+    {
+     "t": "El reporte de la liga da fuera a Cunningham, Duren y Prince, y a Patrick Williams y Jalen Smith por Chicago.",
+     "f": "NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_03_45PM.pdf"
     }
    ],
    "p": {
-    "id": "PL",
-    "l": 7.5,
-    "t": "Sin Cunningham ni Duren, a Detroit le cuesta despegarse de un Chicago que está anotando bien en casa.",
-    "p": 0.623,
-    "c": 64,
-    "n": "Bulls +7.5"
+    "id": "ninguna",
+    "l": null,
+    "t": "La única que hay es que gane Detroit, y sin Cunningham ni Duren, con Chicago recuperando a Wilson, no la veo clara."
    }
   },
   "401910193": {
-   "t": 1798288819861,
+   "t": 1798331976159,
    "n1": 1798288819861,
    "l": [
-    "Dallas llega encendido: tres victorias seguidas, y en la última Cooper Flagg hizo 39 puntos y 15 asistencias contra Sacramento. Todo pasa por él, porque siguen fuera Kyrie Irving, P.J. Washington y Lively. La buena noticia es que Naji Marshall pasó de estar fuera a estar en duda.",
-    "Phoenix había ganado cinco seguidos hasta que Indiana lo dejó en 82 puntos. Booker jugó poco esa noche, así que llega más fresco. Le faltan Dillon Brooks, que es quien normalmente se pegaría a Flagg, y Mark Williams abajo. Gillespie está en duda.",
-    "Me imagino a Dallas atacando el aro una y otra vez, porque ahí es donde Phoenix está más corto. Lo que lo complica es el cansancio: Flagg viene jugando muchísimos minutos y, si Marshall no puede, hay poca ayuda en las alas. Los tres días de descanso alivian eso."
+    "Dallas llega encendido: tres victorias seguidas, y en la última Cooper Flagg hizo 39 puntos y 15 asistencias contra Sacramento. Siguen fuera Kyrie Irving, P.J. Washington y Lively, pero Naji Marshall ya quedó disponible, y eso le quita carga a Flagg en las alas.",
+    "Phoenix había ganado cinco seguidos hasta que Indiana lo dejó en 82 puntos. Booker jugó poco esa noche, así que llega más fresco. Le faltan Dillon Brooks, que es quien normalmente se pegaría a Flagg, y Mark Williams abajo. Gillespie seguía en duda en el último reporte que pude leer.",
+    "Me imagino a Dallas atacando el aro una y otra vez, porque ahí es donde Phoenix está más corto. Lo que lo complica es que Flagg viene jugando muchísimos minutos y que Phoenix gana bastante fuera de casa. Con Marshall de vuelta y tres días de descanso, veo a Dallas un paso adelante, sin paliza."
    ],
    "f": {
     "l": [
@@ -2728,16 +2724,16 @@
       "rodilla"
      ],
      [
-      "Naji Marshall",
-      "en duda, hombro"
+      "Tobi Lawal",
+      "en duda, tobillo, difícil que juegue"
      ],
      [
       "Tarik Biberovic",
-      "en duda, talón"
+      "en duda, talón, probable que juegue"
      ],
      [
-      "Tobi Lawal",
-      "en duda, tobillo"
+      "Naji Marshall",
+      "disponible"
      ]
     ],
     "v": [
@@ -2761,23 +2757,23 @@
    },
    "n": [
     {
-     "t": "Naji Marshall pasó de fuera a en duda por el hombro derecho.",
+     "t": "Naji Marshall quedó disponible para hoy tras el golpe en el hombro derecho.",
      "f": "Athlon Sports",
      "u": "https://athlonsports.com/nba/dallas-mavericks/naji-marshall-injury-status-mavericks-suns-december-26-2026"
     },
     {
-     "t": "Brooks sigue fuera por la rodilla y Gillespie no juega desde el 14 de diciembre.",
-     "f": "Predictem",
-     "u": "https://www.predictem.com/nba/suns-at-mavericks-nba-preview-and-odds-for-saturday-night/"
+     "t": "Brooks, Mark Williams y Peat están fuera por Phoenix; Gillespie, en duda.",
+     "f": "NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_03_45PM.pdf"
     }
    ],
    "p": {
-    "id": "GL",
-    "l": 106.5,
-    "t": "Dallas ha pasado esa marca en sus últimos cinco juegos y Phoenix no tiene a Brooks ni a Williams para frenarlo.",
-    "p": 0.704,
-    "c": 71,
-    "n": "Mavericks más de 106.5 puntos"
+    "id": "L",
+    "l": null,
+    "t": "Dallas recupera a Marshall en casa y Phoenix no tiene a Brooks para Flagg ni a Mark Williams para cuidar el aro.",
+    "p": 0.57,
+    "c": 57,
+    "n": "Gana Mavericks"
    }
   },
   "401910194": {
@@ -2860,5 +2856,5 @@
    }
   }
  },
- "hecho": 1798328380088
+ "hecho": 1798331976159
 }
