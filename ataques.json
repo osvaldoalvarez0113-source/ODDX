@@ -129,6 +129,92 @@
     }
    ]
   },
+  "401873146": {
+   "t": 1798369249656,
+   "n1": 1798369249656,
+   "j": {
+    "id": "GV",
+    "l": 17.5
+   },
+   "v": "opinion",
+   "c": "Bucs sin Irving ni Wirfs; en el primer partido hizo solo 16",
+   "m": "Tampa pierde a su mejor corredor y a su mejor bloqueador, y Mayfield viene de un partido malo. Ya le ganó a Atlanta 16-0 corriendo mucho, sin llegar a 18.",
+   "d": [
+    [
+     "Bajas de Bucs",
+     "Irving fuera de este juego y Wirfs fuera por la temporada"
+    ],
+    [
+     "Quarterback",
+     "Juega Mayfield, sano; le interceptaron dos pases contra New Orleans"
+    ],
+    [
+     "Primer partido",
+     "16-0 para Tampa, en campo mojado; hoy es bajo techo"
+    ],
+    [
+     "A favor de la jugada",
+     "Hizo 20 o más en sus últimos cinco, y Tucker corrió bien el domingo"
+    ]
+   ],
+   "n": [
+    {
+     "f": "TheSpread",
+     "u": "https://www.thespread.com/nfl-articles/buccaneers-vs-falcons-odds-preview-december-27-2026/"
+    },
+    {
+     "f": "Winners and Whiners",
+     "u": "https://winnersandwhiners.com/free-picks/nfl/buccaneers-vs-falcons-picks-prediction-odds-and-line-movement-for-sunday-december-27-2026"
+    },
+    {
+     "f": "NFL.com",
+     "u": "https://www.nfl.com/news/nfl-week-16-injury-report-2026-season"
+    }
+   ]
+  },
+  "401873149": {
+   "t": 1798369249656,
+   "n1": 1798369249656,
+   "j": {
+    "id": "PV",
+    "l": 9.5
+   },
+   "v": "pasa",
+   "c": "Ravens sigue sin Lamar Jackson y juega partidos cerrados",
+   "m": "Arranca Brissett, que todavía no gana con Baltimore. Sus últimos cinco partidos se decidieron por tres puntos o menos, y Cleveland ya le ganó en octubre.",
+   "d": [
+    [
+     "Quarterbacks",
+     "Brissett por Ravens y Shedeur Sanders por Browns"
+    ],
+    [
+     "Bajas de Ravens",
+     "Fuera Mike Green, su líder en capturas; Hamilton y Humphrey en duda"
+    ],
+    [
+     "Primer partido",
+     "Browns ganó 13-10 en octubre"
+    ],
+    [
+     "Lo que preocupa",
+     "Sanders perdió tres balones el domingo pasado"
+    ]
+   ],
+   "n": [
+    {
+     "f": "ESPN",
+     "u": "https://www.espn.com/nfl/preview/_/gameId/401873149"
+    },
+    {
+     "f": "TheSpread",
+     "u": "https://www.thespread.com/nfl-articles/browns-vs-ravens-odds-preview-december-27-2026/"
+    },
+    {
+     "f": "Ebony Bird",
+     "u": "https://ebonybird.com/ravens-final-injury-report-mike-green-out-kyle-hamilton-questionable-and-more"
+    }
+   ]
+  },
   "401878732": {
    "t": 1798311712763,
    "n1": 1798282988288,
@@ -258,6 +344,49 @@
     "cambia": "Si Muniz se cae a última hora con Fulham, la vería mejor."
    }
   },
+  "401878735": {
+   "t": 1798369249656,
+   "n1": 1798369249656,
+   "j": {
+    "id": "h05",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Faltan Saka, Sarr y quizás Mateta, pero los dos reciben goles",
+   "m": "Hay bajas de ataque en los dos lados, y es lo mejor en contra. No alcanza: Arsenal lleva ocho partidos sin dejar el arco en cero y a Palace le marcan siempre.",
+   "d": [
+    [
+     "Arsenal",
+     "Fuera Saka; el resto del ataque está disponible"
+    ],
+    [
+     "Palace",
+     "Fuera Sarr; Mateta fuera según dos fuentes y en duda según otra"
+    ],
+    [
+     "Defensas",
+     "Arsenal recibió gol en sus últimos ocho partidos, contando todas las copas"
+    ],
+    [
+     "Sin comprobar",
+     "No encontré datos de goles en el primer tiempo ni alineación oficial"
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/crystal-palace-vs-arsenal-injury-suspension-list-predicted-xis_611817.html"
+    },
+    {
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/soccer/crystal-palace-vs-arsenal-predicted-lineups-premier-league-12-27-26"
+    },
+    {
+     "f": "Squawka",
+     "u": "https://www.squawka.com/us/news/premier-league/match-preview-crystal-palace-vs-arsenal-27-12-26-premier-league/"
+    }
+   ]
+  },
   "401878736": {
    "t": 1798333242921,
    "n1": 1798333242921,
@@ -302,31 +431,31 @@
    ]
   },
   "401879195": {
-   "t": 1798340367878,
+   "t": 1798369249656,
    "n1": 1798340367878,
    "j": {
-    "id": "bt",
+    "id": "h05",
     "l": null
    },
    "v": "pasa",
-   "c": "Faltan delanteros, pero también defensas del United",
-   "m": "Lo mejor en contra es que faltan Sesko y Wood, y Mbeumo está en duda. No alcanza: la defensa del United también está rota y los dos metieron dos goles en su último partido.",
+   "c": "Faltan Sesko y Wood, pero las dos defensas llegan flojas",
+   "m": "Se confirman las bajas de ataque, y Mbeumo sigue en duda. Pero al United también le faltan defensas y le han marcado en sus últimos cinco partidos.",
    "d": [
     [
-     "Ataque del United",
-     "Sesko está fuera y Mbeumo en duda por el tobillo. Cunha, Rashford y Bruno Fernandes salen en las alineaciones probables."
+     "Ataque",
+     "Fuera Sesko y Wood; Mbeumo en duda por el tobillo"
     ],
     [
      "Defensa del United",
-     "Yoro está fuera; Lisandro Martínez y De Ligt en duda."
+     "Fuera Yoro; De Ligt y Lisandro Martínez en duda"
     ],
     [
-     "Forest",
-     "Wood no juega y se espera a Delap arriba. Murillo faltó por suspensión y ya puede jugar, lo que mejora su defensa."
+     "Murillo",
+     "Las fuentes no coinciden: una lo da suspendido y otra lo pone de titular"
     ],
     [
-     "Último partido",
-     "United perdió 3-2 con Arsenal y Forest ganó 2-1 a Everton. La alineación oficial todavía no ha salido."
+     "Sin comprobar",
+     "No encontré datos de goles en el primer tiempo ni alineación oficial"
     ]
    ],
    "n": [
@@ -335,8 +464,8 @@
      "u": "https://www.sportsmole.co.uk/football/man-utd/injury-news/team-news/man-united-vs-nottingham-forest-injury-suspension-list-predicted-xis_611818.html"
     },
     {
-     "f": "Khel Now",
-     "u": "https://khelnow.com/football/manchester-united-vs-nottingham-forest-preview-premier-league-202612"
+     "f": "Squawka",
+     "u": "https://www.squawka.com/us/news/premier-league/match-preview-manchester-united-vs-nottingham-forest-27-12-26-premier-league/"
     }
    ]
   },
@@ -702,6 +831,45 @@
     {
      "f": "The Hockey News",
      "u": "https://sports.yahoo.com/nhl/articles/lineup-notes-bains-draws-meril-183922187.html"
+    }
+   ]
+  },
+  "401893005": {
+   "t": 1798369249656,
+   "n1": 1798369249656,
+   "j": {
+    "id": "V",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "A Chicago pueden volver Kane y Knight, pero sigue sin Bedard",
+   "m": "El posible regreso de Kane y del portero Knight es lo mejor en contra. No alcanza: siguen fuera Bedard y Byram, y Flyers espera de vuelta a Michkov.",
+   "d": [
+    [
+     "Porteros",
+     "Se espera a Woll por Flyers y a Knight por Chicago; ninguno confirmado"
+    ],
+    [
+     "Chicago",
+     "Fuera Bedard y Byram; NHL.com espera a Kane y ESPN lo da fuera"
+    ],
+    [
+     "Flyers",
+     "Fuera Tippett; Michkov volvería tras perderse el último"
+    ],
+    [
+     "Lo que preocupa",
+     "Flyers ha ganado solo 6 de 19 fuera de casa"
+    ]
+   ],
+   "n": [
+    {
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/philadelphia-flyers-chicago-blackhawks-game-preview-december-27-2026"
+    },
+    {
+     "f": "ESPN",
+     "u": "https://www.espn.com/nhl/preview/_/gameId/401893005"
     }
    ]
   },
@@ -1132,5 +1300,5 @@
    ]
   }
  },
- "hecho": 1798340367878
+ "hecho": 1798369249656
 }
