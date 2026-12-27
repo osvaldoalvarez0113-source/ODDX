@@ -901,31 +901,31 @@
    ]
   },
   "401893005": {
-   "t": 1798369249656,
+   "t": 1798397980385,
    "n1": 1798369249656,
    "j": {
     "id": "V",
     "l": null
    },
    "v": "pasa",
-   "c": "A Chicago pueden volver Kane y Knight, pero sigue sin Bedard",
-   "m": "El posible regreso de Kane y del portero Knight es lo mejor en contra. No alcanza: siguen fuera Bedard y Byram, y Flyers espera de vuelta a Michkov.",
+   "c": "Vuelven Kane y Knight con Chicago, pero no alcanza",
+   "m": "Kane y el portero Knight apuntan a volver, y eso ayuda a Chicago. Pero sigue sin Bedard ni Byram, y Flyers también espera recuperar a Michkov.",
    "d": [
     [
      "Porteros",
-     "Se espera a Woll por Flyers y a Knight por Chicago; ninguno confirmado"
+     "Se espera a Woll por Flyers y a Knight por Chicago, que viene de estar enfermo. Ninguno está confirmado."
     ],
     [
      "Chicago",
-     "Fuera Bedard y Byram; NHL.com espera a Kane y ESPN lo da fuera"
+     "Kane volvería tras perderse 11 juegos. Bedard y Byram siguen fuera."
     ],
     [
      "Flyers",
-     "Fuera Tippett; Michkov volvería tras perderse el último"
+     "Michkov y Drysdale salen en la alineación prevista. Falta Tippett."
     ],
     [
      "Lo que preocupa",
-     "Flyers ha ganado solo 6 de 19 fuera de casa"
+     "Flyers ha perdido más de lo que ha ganado fuera de casa."
     ]
    ],
    "n": [
@@ -934,8 +934,12 @@
      "u": "https://www.nhl.com/news/philadelphia-flyers-chicago-blackhawks-game-preview-december-27-2026"
     },
     {
-     "f": "ESPN",
-     "u": "https://www.espn.com/nhl/preview/_/gameId/401893005"
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies"
+    },
+    {
+     "f": "The Hockey News",
+     "u": "https://sports.yahoo.com/nhl/articles/blackhawks-vs-flyers-projected-lineup-130039217.html"
     }
    ]
   },
@@ -1744,37 +1748,45 @@
    ]
   },
   "401910202": {
-   "t": 1798380053359,
+   "t": 1798397980385,
    "n1": 1798380053359,
    "j": {
     "id": "PL",
-    "l": 1.5
+    "l": 3.5
    },
-   "v": "dato",
-   "c": "Wembanyama está en duda seria por el tobillo y puede no jugar",
-   "m": "OVA se apoya en el récord de Spurs, casi todo hecho con Wembanyama. El equipo lo puso como dudoso, y Fox y Keldon Johnson tampoco están.",
+   "v": "pasa",
+   "c": "Sin Wembanyama aguanta: a Hawks le faltan tres importantes",
+   "m": "La baja de Wembanyama es lo mejor en contra, pero OVA ya la cuenta. Hawks jugó y perdió anoche, y tendría que ganar fuera por 4 o más.",
    "d": [
     [
      "Wembanyama",
-     "Se torció el tobillo izquierdo el 25 en Nueva York. No está descartado: hay que confirmarlo antes del juego."
+     "Confirmado: hoy no juega, por el tobillo izquierdo. OVA ya lo contaba. Kornet apunta a entrar por él."
     ],
     [
-     "Más bajas de Spurs",
-     "Fox y Keldon Johnson están fuera, los dos por lesión muscular."
+     "Bajas de Hawks",
+     "Jalen Johnson, McCollum y Wiggins salen fuera en casi todos los reportes."
     ],
     [
-     "A favor de la jugada",
-     "Spurs ganó 2 de 3 sin él. A Hawks le faltan Jalen Johnson y McCollum, y jugó ayer."
+     "Cansancio",
+     "Hawks perdió 111-107 con Charlotte ayer. Spurs no juega desde el 25."
+    ],
+    [
+     "Lo que preocupa",
+     "Fox y Keldon Johnson tampoco están. Okongwu hizo 29 puntos anoche y Daniels 22."
     ]
    ],
    "n": [
     {
-     "f": "GMA News",
-     "u": "https://gmanetwork.com/news/sports/basketball/1013819/nba-spurs-victor-wembanyama-doubtful-for-sunday-vs-hawks/story"
+     "f": "TSN",
+     "u": "https://www.tsn.ca/nba/article/wembanyama-to-sit-out-hawks-matchup-after-christmas-day-ankle-sprain-n1-50892707/"
     },
     {
-     "f": "WHTC",
-     "u": "https://whtc.com/2026/12/27/spurs-hawks-battle-may-happen-without-victor-wembanyama/"
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/san-antonio-spurs/injury-report-vs-hawks-december-27/"
+    },
+    {
+     "f": "Athlon",
+     "u": "https://athlonsports.com/nba/atlanta-hawks-at-san-antonio-spurs-nba-prediction-picks-odds-dec27-2026"
     }
    ]
   },
@@ -1935,5 +1947,5 @@
    ]
   }
  },
- "hecho": 1798394402616
+ "hecho": 1798397980385
 }
