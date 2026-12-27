@@ -5,6 +5,7 @@
    A · CÓDIGO   1 pesos: el mismo peso escrito en varios sitios tiene que valer igual (tabla PESOS); pesos sueltos; constantes cambiadas que dejan copias viejas
                 2 cuentas: la misma jugada con el mismo precio tiene que dar el mismo % en cada pieza (cientos de precios inventados)
    B · DATOS    3 limpieza: nada guardado después de empezar, los % suman 100, el resultado cuadra, sin repetidos ni juegos colgados
+                3b ESPN: vuelve a leer los marcadores de los últimos 8 días y califica con una cuenta aparte (27-dic-2026)
                 4 pantallas: la jugada del récord contra la liga, mismo juego y misma hora
                 5 % : lo que dice contra lo que acierta, por deporte (avisa con 100+ juegos y z de 3 o más; se quita al bajar de 2)
                 6 historial fijo: la cadena cuadra y nadie rehízo lo de ayer; con 200 calificadas compara las retiradas con las que se quedaron
@@ -29,6 +30,7 @@ const PESOS = [
   ['ajuste de marcadores bajos del fútbol (ρ)', [['futbol.html', /DC_CFG = \{[^}]*?rho:-([\d.]+)/], ['reloj.js', /var RHO=-([\d.]+)/], ['partido.js', /var rho = -([\d.]+)/], ['scripts/jugadas.js', /rho == null \? -([\d.]+)/], ['calculadora.js', /i\+j===0\)p\*=1\+([\d.]+)\*l\*m/]]],
   ['ancho del hándicap de la NBA', [['calculadora.js', /const SDUS=\{nba:\[([\d.]+)/], ['pasoapaso.js', /var SD = \{ nba: \{ m: ([\d.]+)/], ['scripts/jugadas.js', /const ALT = \{ nba: \{[^}]*?sMm: ([\d.]+)/]]],
   ['ancho del hándicap de la NFL', [['calculadora.js', /const SDUS=\{nba:[^\]]*\],nfl:\[([\d.]+)/], ['pasoapaso.js', /var SD = \{ nba: \{[^}]*\}, nfl: \{ m: ([\d.]+)/], ['scripts/jugadas.js', /nfl: \{ tot: 6[^}]*?sMm: ([\d.]+)/]]],
+  ['cuánto pesa el precio del ganador en el centro del hándicap', [['calculadora.js', /const PESO_GANE=([\d.]+)/], ['pasoapaso.js', /var PESO_GANE = ([\d.]+)/], ['scripts/jugadas.js', /const PESO_GANE = ([\d.]+)/]]],
   ['ventaja de local de la NBA', [['nba.html', /const PDEF=\{[^}]*?H:([\d.]+)/], ['scripts/correr_deportes.js', /const CFG0 = \{[^}]*?H: ([\d.]+)/]]],
   ['aprendizaje por juego de la NBA', [['nba.html', /const PDEF=\{kM:([\d.]+)/], ['scripts/correr_deportes.js', /const CFG0 = \{ kM: ([\d.]+)/]]],
   ['MLB: puntos de % por carrera', [['index.html', /^var MULT=([\d.]+)/m], ['README.md', fila('MULT')]]],
@@ -153,6 +155,13 @@ function cuentas(leer) {
     [['Más de 1.5', d.o15, (i, j) => i + j > 1], ['Más de 2.5', d.o25, (i, j) => i + j > 2], ['Más de 3.5', d.o35, (i, j) => i + j > 3], ['Ambos anotan', d.btts, (i, j) => i && j], ['gana el local', d.pL, (i, j) => i > j]].forEach(([nm, p, f]) => {
       ve('Fútbol, ' + nm + ': «Lo más probable» contra Hoy', Math.abs(p - s(M, f)), x); ve('Fútbol, ' + nm + ': el marcador más probable contra Hoy', Math.abs(s(Q, f) - s(M, f)), x); });
   }));
+  /* NBA y NFL: el hándicap alterno en Hoy, Paso a paso y «Lo más probable», también cuando la línea y el precio del ganador no cuadran */
+  const PU = require('../pasoapaso.js');
+  [['nba', 6], ['nfl', 7]].forEach(([d, am2]) => [2.5, 5.5, 9.5].forEach(l => [.52, .62, .7, .8].forEach(pH => {
+    const q = l + am2, g = { dep: d, h: { c: 'L' }, a: { c: 'V' } }, z = C.candLineas(g, { h: am(pH), a: am(1 - pH), hl: -l, hh: -110, ha: -110 }, { mg: { L: { [q]: [30, 29] }, V: {} }, e: {} }).find(x => x.id === 'PV'), x = d.toUpperCase() + ', línea ' + l + ', gana ' + P1(pH);
+    const y = J.calcular(d, { local: 'L', visita: 'V', lineas: { spread: -l, spH: -110, spA: -110 } }, { ova: [pH, 1 - pH, 0], mercado: [pH, 1 - pH, 0] }, null, null).find(t => /alterna/.test(t.t)), w = PU.opcionesUS(d, 'L', 'V', pH, -l, null, null).find(t => /^V gana o pierde por menos/.test(t[0])); n++;
+    ve(d.toUpperCase() + ', hándicap alterno: Paso a paso contra «Lo más probable»', Math.abs(w[1] - y.p), x); if (z) ve(d.toUpperCase() + ', hándicap alterno: Hoy contra «Lo más probable»', Math.abs(z.p - y.p), x);
+  })));
   /* MLB: la curva de carreras de la app contra Paso a paso, y que cada dato empuje para su lado */
   const ix = leer('index.html'), B = mlb(ix), PS = require('../pasoapaso.js');
   [.42, .5, .58, .67].forEach(p => [7.5, 8, 8.5, 9.5].forEach(T => {
@@ -184,6 +193,47 @@ function limpieza(items, picks, hist, ahora) {
   picks.forEach(p => { if (p.visto > p.ts) pon('uno-tarde', 'jugadas del récord guardadas DESPUÉS de empezar el juego', p.key); if (p.res == null && ahora - p.ts > 4.5 * D) pon('uno-colgado', 'jugadas del récord sin calificar después de 4 días', p.key); });
   hist.forEach(o => { if (/^(sale|cambia|retira)$/.test(o.e) && Date.parse(o.a) > Date.parse(o.ts)) pon('hist-tarde', 'líneas del historial fijo anotadas DESPUÉS de empezar el juego', o.key); });
   return Object.entries(c).map(([k, v]) => ({ k: 'dato|' + k, t: 'Hay ' + v.ids.length + ' ' + v.t + ' (ej. ' + v.ids[0] + ').' }));
+}
+/* ---------- 3b) los resultados contra ESPN (27-dic-2026): se vuelve a leer el marcador y se califica con una cuenta aparte, no con la de la liga ni la de Hoy ---------- */
+const DIAS_ESPN = 8, RUTA_ESPN = { nba: 'basketball/nba', nhl: 'hockey/nhl', nfl: 'football/nfl', mlb: 'baseball/mlb' };
+const rutaDe = k => { const s = String(k).split('/'); return s[0] === 'fut' ? 'soccer/' + s[1] : RUTA_ESPN[s[0]]; }, diaEspn = ts => new Date(ts - 5 * 36e5).toISOString().slice(0, 10).replace(/-/g, '');
+function pedidosEspn(items, picks, ahora) {
+  const s = new Set(), va = ts => ahora - ts < DIAS_ESPN * 864e5 && ts < ahora;
+  items.forEach(i => { if (i.res != null && i.dep !== 'tenis' && i.ruta && va(i.ts)) s.add(i.ruta + '|' + diaEspn(i.ts)); });
+  picks.forEach(p => { const r = rutaDe(p.key); if (p.res != null && r && va(p.ts)) s.add(r + '|' + diaEspn(p.ts)); }); return [...s];
+}
+/* de la respuesta de ESPN: {id: {h, a (en fútbol a los 90 minutos), h1, a1 (1.er tiempo)}}; sin terminar o sin los 90 no entra */
+function leerEspn(j, ruta) {
+  const o = {}, fut = /^soccer/.test(ruta), N = x => { const v = parseFloat(x); return isFinite(v) ? v : null; };
+  ((j && j.events) || []).forEach(e => {
+    const c = (e.competitions || [])[0] || {}, s = ((e.status || {}).type) || {}, X = l => (c.competitors || []).find(z => z.homeAway === l) || {}, H = X('home'), A = X('away'); if (!s.completed || /POSTPONED|CANCEL|ABANDON|FORFEIT/.test(s.name || '')) return;
+    const p = z => (z.linescores || []).map(k => N(k.value)), lh = p(H), la = p(A), medio = lh.length >= 2 && la.length >= 2; let h = N(H.score), a = N(A.score);
+    if (fut && /AET|PEN/.test(s.name || '')) { if (!medio) return; h = lh[0] + lh[1]; a = la[0] + la[1]; }
+    if (h === null || a === null) return; o[e.id] = { h, a, h1: medio ? lh[0] : null, a1: medio ? la[0] : null };
+  });
+  return o;
+}
+function notaAparte(p, m) {
+  const h = m.h, a = m.a, l = p.l, d = h - a, sobre = (x, y) => x === y ? null : x > y ? 1 : 0, no = x => x === null ? null : 1 - x;
+  switch (p.lado) {
+    case 'L': return +(d > 0); case 'V': return +(d < 0); case 'E': return +(d === 0); case 'LE': return +(d >= 0); case 'VE': return +(d <= 0);
+    case 'M': return sobre(h + a, l); case 'N': return no(sobre(h + a, l)); case 'A': return +(h > 0 && a > 0); case 'NA': return +!(h > 0 && a > 0); case 'H': return m.h1 === null ? null : sobre(m.h1 + m.a1, l);
+    case 'ML': return sobre(d, l); case 'MV': return sobre(-d, l); case 'PL': return no(sobre(-d, l)); case 'PV': return no(sobre(d, l));
+    case 'GL': return sobre(h, l); case 'GV': return sobre(a, l); case 'UL': return no(sobre(h, l)); case 'UV': return no(sobre(a, l));
+  }
+  return null;
+}
+function contraEspn(items, picks, M) {
+  let n = 0; const mi = [], mp = [];
+  items.forEach(i => { const m = M[i.ext]; if (!m || !/^[LAD]$/.test(i.res || '') || i.dep === 'tenis') return; n++; const r = m.h > m.a ? 'L' : m.h < m.a ? 'A' : 'D'; if (r !== i.res) mi.push(i.visita + ' – ' + i.local + ': la liga dice ' + i.res + ' y ESPN ' + m.h + '–' + m.a); });
+  picks.forEach(p => { const m = M[String(p.key).split('/').pop()]; if (!m || (p.res !== 0 && p.res !== 1)) return; const r = notaAparte(p, m); if (r === null) return; n++; if (r !== p.res) mp.push('«' + p.t + '» (' + p.par + ')'); });
+  const o = []; if (mi.length) o.push({ k: 'espn-liga', t: mi.length + (mi.length === 1 ? ' juego de la liga no cuadra' : ' juegos de la liga no cuadran') + ' con ESPN (ej. ' + mi[0] + ').' });
+  if (mp.length) o.push({ k: 'espn-uno', t: mp.length + (mp.length === 1 ? ' jugada del récord está mal calificada' : ' jugadas del récord están mal calificadas') + ' según ESPN (ej. ' + mp[0] + ').' });
+  return { n, malas: o };
+}
+async function bajarEspn(l, pedir) {
+  const M = {}; let mal = 0, i = 0; const uno = async () => { while (i < l.length) { const [r, d] = l[i++].split('|'); let j = null; for (let k = 0; k < 2 && !j; k++) { try { j = await pedir('https://site.api.espn.com/apis/site/v2/sports/' + r + '/scoreboard?dates=' + d + '&limit=200'); } catch (e) { } } if (j && j.events) Object.assign(M, leerEspn(j, r)); else mal++; } };
+  await Promise.all([1, 2, 3, 4].map(uno)); return { M, pedidos: l.length, mal };
 }
 /* ---------- 4) el récord contra la liga: mismo juego, misma hora ---------- */
 function pantallas(items, picks) {
@@ -230,7 +280,7 @@ function informe(o) {
   const L = ['# Inspector de OVA', '', 'Revisado: ' + new Date(o.ahora).toLocaleString('es-US', { timeZone: 'America/Chicago' }) + ' (Houston). Solo mira; no cambia nada.', '', o.malas.length ? '## ⚠️ ' + o.malas.length + ' por revisar' : '## ✅ Todo cuadra', ''];
   o.malas.forEach(x => L.push('- ' + x.t)); if (o.nov.length) { L.push('', '## 📌 Para medir', ''); o.nov.forEach(x => L.push('- ' + x.t)); }
   if (o.cambios.length) { L.push('', '## 🔧 Cambió desde la última revisión', ''); o.cambios.forEach(x => L.push('- ' + x.t)); }
-  L.push('', '## Qué miró', '', '- ' + PESOS.length + ' pesos que se repiten en varios archivos', '- ' + o.cu.n + ' precios inventados en todas las piezas; la mayor diferencia fue de ' + (100 * o.cu.peor).toFixed(1) + ' puntos (tope 2.5)', '- ' + o.fotos + ' cuentas fijas de los seis modelos, comparadas con la última foto', '- ' + o.id.zonas + ' zonas de juego buscando dónde falla el %' + (o.id.cerca.length ? '; la que más se separa: ' + o.id.cerca[0].k + ' (dice ' + P1(o.id.cerca[0].dice) + ', pasa ' + P1(o.id.cerca[0].pasa) + ', z ' + o.id.cerca[0].z.toFixed(1) + (o.id.lista.some(x => x.k === 'idea|' + o.id.cerca[0].k) ? ')' : ': puede ser suerte)') : ''), '- ' + o.items + ' juegos de la liga y ' + o.picks + ' jugadas del récord', '- ' + o.pa.n + ' jugadas de Hoy contra la liga a la misma hora; la mayor diferencia fue de ' + (100 * o.pa.mx).toFixed(1) + ' puntos (tope 5)', '- Historial fijo: ' + o.hi.n + ' líneas · retiradas calificadas ' + o.hi.g.retirada.n + ' y las que se quedaron ' + o.hi.g.ultima.n + ' (hacen falta ' + MIN_HIST + ' de cada una)', '', '## ¿El % cumple?', '', '| Deporte | Juegos | Dice | Acierta | z |', '|---|---|---|---|---|');
+  L.push('', '## Qué miró', '', '- ' + PESOS.length + ' pesos que se repiten en varios archivos', '- ' + o.cu.n + ' precios inventados en todas las piezas; la mayor diferencia fue de ' + (100 * o.cu.peor).toFixed(1) + ' puntos (tope 2.5)', '- ' + o.fotos + ' cuentas fijas de los seis modelos, comparadas con la última foto', '- ' + o.id.zonas + ' zonas de juego buscando dónde falla el %' + (o.id.cerca.length ? '; la que más se separa: ' + o.id.cerca[0].k + ' (dice ' + P1(o.id.cerca[0].dice) + ', pasa ' + P1(o.id.cerca[0].pasa) + ', z ' + o.id.cerca[0].z.toFixed(1) + (o.id.lista.some(x => x.k === 'idea|' + o.id.cerca[0].k) ? ')' : ': puede ser suerte)') : ''), '- ' + o.items + ' juegos de la liga y ' + o.picks + ' jugadas del récord', '- ' + (!o.es ? 'Resultados contra ESPN: esta vez no se miraron' : o.es.n + ' resultados de los últimos ' + DIAS_ESPN + ' días calificados otra vez con ESPN' + (o.es.mal ? ' (' + o.es.mal + ' de ' + o.es.pedidos + ' días no contestaron)' : '')), '- ' + o.pa.n + ' jugadas de Hoy contra la liga a la misma hora; la mayor diferencia fue de ' + (100 * o.pa.mx).toFixed(1) + ' puntos (tope 5)', '- Historial fijo: ' + o.hi.n + ' líneas · retiradas calificadas ' + o.hi.g.retirada.n + ' y las que se quedaron ' + o.hi.g.ultima.n + ' (hacen falta ' + MIN_HIST + ' de cada una)', '', '## ¿El % cumple?', '', '| Deporte | Juegos | Dice | Acierta | z |', '|---|---|---|---|---|');
   o.cp.filas.forEach(f => L.push('| ' + [f.nom, f.n, P1(f.dice), P1(f.pasa), f.z.toFixed(1)].join(' | ') + ' |')); L.push('', 'z entre −2 y +2 es lo normal. Avisa con 100 juegos o más y z de 3.');
   return L.join('\n') + '\n';
 }
@@ -239,26 +289,35 @@ function mensaje(d, nov) {
   nov.forEach(x => L.push((x.k === 'foto' ? '🔧 ' : '📌 ') + x.t)); d.listas.slice(0, 3).forEach(x => L.push('✅ Arreglado: ' + x.t)); if (d.nuevas.length || nov.length) L.push('Pásaselo a Claude para que lo revise. No cambié nada.');
   return L.join('\n');
 }
-function correr(dirLiga, dirUno, previo, salida, ahora, dif, vivo) {
+function correr(dirLiga, dirUno, previo, salida, ahora, dif, vivo, espn) {
   const prev = previo && previo !== '-' && fs.existsSync(previo) ? JSON.parse(fs.readFileSync(previo, 'utf8')) : {}, antes = prev.abiertas || {};
   const items = lista(JSON.parse(fs.readFileSync(path.join(dirLiga, 'liga-registro.json'), 'utf8')).items), R = JSON.parse(fs.readFileSync(path.join(dirUno, 'uno-registro.json'), 'utf8')), picks = lista(R.picks).concat(lista(R.hem));
   const dh = path.join(dirUno, 'historial'), hist = fs.existsSync(dh) ? fs.readdirSync(dh).filter(f => /\.jsonl$/.test(f)).sort().flatMap(f => fs.readFileSync(path.join(dh, f), 'utf8').split('\n').filter(Boolean).map(x => { try { return JSON.parse(x); } catch (e) { return {}; } })) : [];
   const arch = ['', 'scripts/'].flatMap(d => fs.readdirSync(path.join(RAIZ, d)).filter(f => /\.(js|html)$/.test(f) && f !== 'pruebas.js').map(f => d + f));
   let cu; try { cu = cuentas(leerRepo); } catch (e) { cu = { n: 0, peor: NaN, malas: [{ k: 'cuenta-rota', t: 'No pude comparar las cuentas de las piezas (' + e.message + '): alguna cambió de forma y hay que actualizar el inspector.' }] }; }
+  const ag = lista(R.picks).concat(lista(R.hem), lista(R.eq), lista(R.mas), lista(R.ag)), es = espn ? Object.assign({ mal: espn.mal, pedidos: espn.pedidos }, contraEspn(items, ag, espn.M)) : null;
+  if (es) Object.keys(antes).forEach(k => { if (/^espn-/.test(k) && es.mal && !es.malas.some(x => x.k === k)) es.malas.push({ k, t: antes[k].t }); });   /* si ESPN no contestó todo, no se da por arreglado */
   const pa = pantallas(items, lista(R.picks)), cp = cumple(items, antes), hi = historial(dirUno, hist, prev.sello);
   const cv = copiasViejas(dif, arch, leerRepo); Object.keys(antes).forEach(k => { const m = k.match(/^copia\|(\w+)$/), x = m && antes[k].t.match(/cambió de (-?[\d.]+)/); if (m && x && !cv.some(c => c.k === k)) { const s = arch.filter(f => new RegExp('\\b' + m[1] + '\\s*[:=]\\s*' + x[1].replace(/\./g, '\\.') + '0*\\b(?!\\.)').test(leerRepo(f))); if (s.length) cv.push({ k, t: antes[k].t }); } });
   const LJ = (() => { try { return JSON.parse(fs.readFileSync(path.join(dirLiga, 'liga.json'), 'utf8')); } catch (e) { return {}; } })(), id = ideas(items, LJ.deportes, JSON.parse(leerRepo('scripts/vigilancia.json')).lista, ahora, +vivo || 0);
   let ft = null, fr = []; try { ft = foto(leerRepo); fr = compararFoto(ft, prev.foto); } catch (e) { cu.malas.push({ k: 'foto-rota', t: 'No pude sacar la foto de los cálculos (' + e.message + '): alguna pieza cambió de forma.' }); ft = prev.foto || null; }
-  const malas = [].concat(pesos(leerRepo), cv, cu.malas, limpieza(items, picks, hist, ahora), raros(items, lista(R.picks), ahora), pa.malas, cp.malas, hi.malas), d = comparar(malas, antes, ahora), dichas = prev.dichas || {}, todas = hi.nov.concat(id.lista), nov = todas.filter(x => !dichas[x.k]).concat(fr); nov.forEach(x => { if (x.k !== 'foto') dichas[x.k] = ahora; });
+  const malas = [].concat(pesos(leerRepo), cv, cu.malas, limpieza(items, picks, hist, ahora), raros(items, lista(R.picks), ahora), pa.malas, cp.malas, hi.malas, es ? es.malas : Object.keys(antes).filter(k => /^espn-/.test(k)).map(k => ({ k, t: antes[k].t }))), d = comparar(malas, antes, ahora), dichas = prev.dichas || {}, todas = hi.nov.concat(id.lista), nov = todas.filter(x => !dichas[x.k]).concat(fr); nov.forEach(x => { if (x.k !== 'foto') dichas[x.k] = ahora; });
   fs.mkdirSync(salida, { recursive: true });
   fs.writeFileSync(path.join(salida, 'inspector.json'), JSON.stringify({ v: 1, generado: new Date(ahora).toISOString(), abiertas: d.act, dichas, sello: hi.sello, foto: ft, cumple: cp.filas }, null, 1));
-  fs.writeFileSync(path.join(salida, 'INSPECTOR.md'), informe({ ahora, malas, nov: todas, cambios: fr, id, fotos: Object.keys(ft || {}).length, cu, items: items.length, picks: picks.length, pa, hi, cp }));
+  fs.writeFileSync(path.join(salida, 'INSPECTOR.md'), informe({ ahora, malas, nov: todas, cambios: fr, id, fotos: Object.keys(ft || {}).length, cu, items: items.length, picks: picks.length, pa, hi, cp, es }));
   const av = d.nuevas.length || nov.length || d.listas.length ? mensaje(d, nov) : ''; fs.writeFileSync(path.join(salida, 'aviso.txt'), av);
   console.log(malas.length ? malas.map(x => '⚠️ ' + x.t).join('\n') : '✅ Todo cuadra'); console.log(av ? 'aviso:\n' + av : 'sin novedades');
   return { malas, d, nov };
 }
 if (require.main === module) {
   const [, , l, u, p, s] = process.argv; if (!l || !u || !s) { console.log('Uso: node scripts/inspector.js <liga> <uno> <previo.json|-> <salida>'); process.exit(1); }
-  correr(l, u, p, s, Date.now(), process.env.DIF && fs.existsSync(process.env.DIF) ? fs.readFileSync(process.env.DIF, 'utf8') : '', process.env.VIVO);
+  (async () => {
+    const ahora = Date.now(); let espn = null;
+    try {
+      const it = lista(JSON.parse(fs.readFileSync(path.join(l, 'liga-registro.json'), 'utf8')).items), R = JSON.parse(fs.readFileSync(path.join(u, 'uno-registro.json'), 'utf8')), pk = ['picks', 'hem', 'eq', 'mas', 'ag'].flatMap(k => lista(R[k]));
+      espn = await bajarEspn(pedidosEspn(it, pk, ahora), async x => { const r = await fetch(x, { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(r.status); return r.json(); });
+    } catch (e) { console.log('ESPN: ' + e.message); }
+    correr(l, u, p, s, ahora, process.env.DIF && fs.existsSync(process.env.DIF) ? fs.readFileSync(process.env.DIF, 'utf8') : '', process.env.VIVO, espn);
+  })();
 }
-module.exports = { pesos, copiasViejas, cuentas, limpieza, pantallas, cumple, historial, comparar, mensaje, foto, compararFoto, raros, ideas, correr, leerRepo, PESOS };
+module.exports = { pesos, copiasViejas, cuentas, limpieza, pantallas, cumple, historial, pedidosEspn, leerEspn, notaAparte, contraEspn, bajarEspn, comparar, mensaje, foto, compararFoto, raros, ideas, correr, leerRepo, PESOS };

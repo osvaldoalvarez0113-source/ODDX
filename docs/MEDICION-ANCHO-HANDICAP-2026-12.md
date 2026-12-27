@@ -11,7 +11,7 @@ Se probaron todas las líneas de medio punto que la app consideraría (55-85%), 
 | NBA, 13.57 → 12.75 | 6,739 | 70.5% | 71.7% | 71.7% | −0.34 | −2.2 | 6 de 6 |
 | NFL, 13.5 → 11.75 | 1,833 | 70.6% | 73.7% | 73.3% | −2.22 | −3.0 | 6 de 7 |
 
-**Ahora:** 12.75 (NBA) y 11.75 (NFL) en `calculadora.js` (`SDUS`), `pasoapaso.js` (`SD`) y `scripts/jugadas.js` (`ALT.sMm`). El inspector los compara.
+**Ahora:** 12.75 (NBA) y 11.75 (NFL) en `calculadora.js` (`SDUS`), `pasoapaso.js` (`SD`) y `scripts/jugadas.js` (`ALT.sMm`). El inspector los compara. El centro cambió el 27-dic-2026: `MEDICION-CENTRO-HANDICAP-2026-12.md`.
 
 **Esto corrige el %, no sube los aciertos.** Con la regla completa y el mismo precio de Kalshi para los dos anchos, lo que escoge acierta casi igual:
 NBA 68.7% y 68.8% (4,228 jugadas); NFL 67.7% y 67.4% (896). Ojo con `lineas_us.js`: ahí el precio se inventa a partir del mismo %, y por eso

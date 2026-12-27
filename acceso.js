@@ -6,7 +6,7 @@
   var URL_ACCESO = 'https://ova-acceso.osvaldoalvarez0113.workers.dev';
   var GRACIA = 3 * 864e5;   // sin internet, deja entrar si se verificó en los últimos 3 días
   if (!ACTIVO) return;
-  if (/[?&]admin-acceso/.test(location.search) || /acceso-admin\.html$/.test(location.pathname)) return;
+  // Sin atajos por la dirección (27-dic-2026): cualquiera podía entrar sin código agregándole una palabra al enlace. acceso-admin.html no carga este archivo.
 
   var K = 'ova_acceso_v1', st = {};
   try { st = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) {}

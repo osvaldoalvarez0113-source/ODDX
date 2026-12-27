@@ -101,7 +101,7 @@ function golesDe(g,x){
  try{ if(q&&lin!=null){
   if(F&&q.d!=null&&q.mas!=null&&q.menos!=null){ const m=C.partido([us(q.h),us(q.d),us(q.a)],us(q.mas),us(q.menos),lin); if(m&&m.l>0&&m.m>0) hoy={t:r1(m.l+m.m),e:[r1(m.l),r1(m.m)]}; }
   else if(d==='nhl'&&q.mas!=null&&q.menos!=null){ const s=1/us(q.h)+1/us(q.a), po=1/us(q.mas)/(1/us(q.mas)+1/us(q.menos)), lm=C.lamUS(1/us(q.h)/s,lin,po); hoy={t:r1(lm[0]+lm[1]),e:[r1(lm[1]),r1(lm[0])]}; }
-  else if((d==='nba'||d==='nfl')&&q.hl!=null){ const mu=-q.hl; hoy={t:lin,e:[r1((lin-mu)/2),r1((lin+mu)/2)]}; }
+  else if((d==='nba'||d==='nfl')&&q.hl!=null){ const s=1/us(q.h)+1/us(q.a), mu=C.centroUS(d,q.hl,1/us(q.h)/s); hoy={t:lin,e:[r1((lin-mu)/2),r1((lin+mu)/2)]}; }
   else hoy={t:lin,e:null};
   hoy.l=lin;
  } }catch(e){ hoy=null; }

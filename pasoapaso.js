@@ -126,6 +126,9 @@
       ['Ambos anotan', r.btts], ['Ambos anotan: No', 1 - r.btts], [nL + ' anota', r.anL], [nV + ' anota', r.anV]);
     return o;
   }
+  /* el centro del margen: mitad la línea y mitad lo que dice el precio del ganador, igual que centroUS en calculadora.js (27-dic-2026) */
+  var PESO_GANE = 0.5;
+  function centro(s, sp, pL) { if (!(pL > 0.02 && pL < 0.98)) return -sp; var a = -4, b = 4; for (var i = 0; i < 50; i++) { var m = (a + b) / 2; if (phi(m) < pL) a = m; else b = m; } return (1 - PESO_GANE) * -sp + PESO_GANE * s * (a + b) / 2; }
   /* NBA / NFL: el margen ~ normal alrededor del hándicap. Con hándicap entero se cuenta el «push» (te devuelven) */
   function lineaPrincipal(dep, nL, nV, sp, tot) {
     if (sp == null) return '';
@@ -138,7 +141,7 @@
   function opcionesUS(dep, nL, nV, pL, sp, tot, r) {
     var o = [[nL + ' gana', pL], [nV + ' gana', 1 - pL]];
     if ((dep === 'nba' || dep === 'nfl') && sp != null) {
-      var s = SD[dep], mu = -sp, fav = sp <= 0 ? nL : nV, aL = Math.abs(sp), cov = function (k) { return 1 - phi((k - mu) / s.m); };
+      var s = SD[dep], mu = centro(s.m, sp, pL), fav = sp <= 0 ? nL : nV, aL = Math.abs(sp), cov = function (k) { return 1 - phi((k - mu) / s.m); };
       var amp = aL + (dep === 'nba' ? 6 : 7), pAmp = fav === nL ? 1 - cov(amp) : cov(-amp);
       o.push([(fav === nL ? nV : nL) + ' gana o pierde por menos de ' + amp, pAmp]);
       var amp2 = aL - (dep === 'nba' ? 6 : 7); if (amp2 >= 1.5) o.push([fav + ' gana por más de ' + amp2, fav === nL ? cov(amp2) : 1 - cov(-amp2)]);

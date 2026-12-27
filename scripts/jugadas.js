@@ -31,6 +31,9 @@ const UNIDAD = { futbol: 'goles', nhl: 'goles', nba: 'puntos', nfl: 'puntos', ml
    y pasoapaso.js (SD). Medido el 22-dic-2026 con todas las líneas que vende Kalshi (docs/MEDICION-ANCHO-HANDICAP-2026-12.md). */
 const ALT = { nba: { tot: 7, han: 6, sM: 12.5, sT: 18.5, sMm: 12.75 }, nfl: { tot: 6, han: 7, sM: 13.5, sT: 13.5, sMm: 11.75 } };
 
+/* cuánto pesa el precio del ganador en el centro del margen (el resto, la línea): igual en calculadora.js (centroUS) y pasoapaso.js. docs/MEDICION-CENTRO-HANDICAP-2026-12.md */
+const PESO_GANE = 0.5;
+
 const r3 = x => Math.round(x * 1000) / 1000;
 const ok = p => typeof p === 'number' && isFinite(p) && p > 0.003 && p < 0.997;
 function Phi(z) { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), q = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - q : q; }
@@ -150,7 +153,8 @@ function calcular(dep, p, ps, lm, fut, rho) {
       }
     }
     if (isFinite(ln.spread) && ln.spread !== 0) {
-      const l = ln.spread, sC = A.sMm || sM, pc = sinMargen(ln.spH, ln.spA), muM = ok(pc) ? -l + sC * probit(pc) : null;
+      const l = ln.spread, sC = A.sMm || sM, pc = sinMargen(ln.spH, ln.spA), pG = tM && tM[0] > 0.02 && tM[0] < 0.98 ? tM[0] : null,
+        muM = ok(pc) ? (pG !== null ? (1 - PESO_GANE) * -l + PESO_GANE * sC * probit(pG) : -l + sC * probit(pc)) : null;
       // el no favorito según la línea: si el local da puntos (l < 0) el no favorito es la visita
       const l2 = l < 0 ? l - A.han : l + A.han;     // la línea del local con 6-7 puntos más para el no favorito (−5.5 → −11.5: la visita +11.5)
       const m = muM !== null ? 1 - Phi((-l2 - muM) / sC) : null, o = lm && lm.cubre ? lm.cubre(l2) : null, pH = mezclaLinea(m, o, dep, 'han');
