@@ -4370,12 +4370,12 @@
    }
   },
   "401910201": {
-   "t": 1798382354508,
+   "t": 1798414712461,
    "n1": 1798382354508,
    "l": [
-    "Detroit juega sin Cade Cunningham, su mejor anotador y quien arma casi todo. Va a tener que ganarlo defendiendo, que es lo que mejor hace, y repartiendo el balón. Duren sigue en duda por el muslo y John Collins por el tobillo; de Collins una fuente dice que es duda y otra que no juega.",
-    "Portland tiene a Avdija y Morant, que no salen en la lista de lesionados, pero llega gastado: tres derrotas seguidas y el sexto juego de una gira larga. Los dos equipos jugaron ayer, así que el cansancio es de ambos, con el viaje en contra de Portland.",
-    "Hay algo que no cuadra con ver a Detroit muy superior: en su casa gana tanto como pierde, y Portland juega bien fuera. Me imagino un partido trabado, de defensa, con Detroit un poco arriba pero sin escaparse."
+    "Ya se aclararon las dudas de Detroit, y para mal: Duren (muslo) y John Collins (tobillo) no juegan. Collins se lastimó ayer apenas empezando el partido. Con Cade Cunningham también fuera, le toca a Paul Reed cubrir el centro y a Jenkins, Robinson y Joe poner los puntos. La baja nueva que pesa es la de Collins; sin Cunningham y sin Duren ya llevan tiempo jugando.",
+    "Portland tiene a Avdija, Morant y Clingan en el cinco que se espera; Morant viene de meter 35 anoche. Le falta Lillard, y Robert Williams descansa, así que atrás de Clingan queda poco hombre grande. Llega gastado: tres derrotas seguidas y una gira larga. Los dos jugaron ayer.",
+    "Detroit está en su casa, pero ahí gana tanto como pierde, y con tan poca gente alta Clingan puede hacerle daño en los rebotes. Me imagino un partido trabado, de defensa, que cualquiera de los dos puede ganar y sin una ventaja grande."
    ],
    "f": {
     "l": [
@@ -4384,22 +4384,30 @@
       "rodilla"
      ],
      [
+      "John Collins",
+      "tobillo"
+     ],
+     [
+      "Jalen Duren",
+      "muslo"
+     ],
+     [
       "Taurean Prince",
       "rodilla"
      ],
      [
-      "Jalen Duren",
-      "en duda: muslo"
-     ],
-     [
-      "John Collins",
-      "en duda: tobillo"
+      "Tolu Smith",
+      "rodilla"
      ]
     ],
     "v": [
      [
       "Damian Lillard",
       "pantorrilla"
+     ],
+     [
+      "Robert Williams III",
+      "descanso"
      ],
      [
       "Shaedon Sharpe",
@@ -4413,38 +4421,38 @@
    },
    "n": [
     {
-     "t": "Cunningham está fuera por la rodilla; Duren y Collins aparecen como duda.",
-     "f": "StatChasers",
-     "u": "https://statchasers.com/nba/detroit-pistons-vs-portland-trail-blazers/2026-12-27/"
+     "t": "Collins salió lesionado del tobillo en el juego de anoche; para hoy se espera a Paul Reed de centro.",
+     "f": "Detroit Bad Boys",
+     "u": "https://www.detroitbadboys.com/detroit-pistons-game-day/51831/pistons-vs-trail-blazers-preview-detroits-depth-will-be-tested-again"
     },
     {
-     "t": "Portland llega con tres derrotas seguidas; esta fuente da a Collins como baja.",
-     "f": "News USA Today",
-     "u": "https://news-usa.today/portland-trail-blazers-visit-detroit-pistons-snap-three-game-losing/"
+     "t": "Morant metió 35 y Clingan sumó 22 puntos y 14 rebotes en la derrota de ayer contra Washington.",
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/portland-trail-blazers-at-detroit-pistons-nba-prediction-picks-odds-dec27-2026"
     }
    ],
    "p": {
     "id": "PV",
-    "l": 9.5,
-    "t": "Sin Cunningham y con los dos cansados, a Detroit le cuesta sacar una ventaja grande.",
-    "p": 0.695,
-    "c": 70,
-    "n": "Trail Blazers +9.5"
+    "l": 8.5,
+    "t": "Detroit juega sin Cunningham, Collins ni Duren, y Portland tiene a Morant, Avdija y Clingan: es difícil que los Pistons se escapen.",
+    "p": 0.715,
+    "c": 72,
+    "n": "Trail Blazers +8.5"
    }
   },
   "401910202": {
-   "t": 1798382354508,
+   "t": 1798414712461,
    "n1": 1798382354508,
    "l": [
-    "La gran noticia es Wembanyama: está muy en duda por el tobillo izquierdo, que se torció en Navidad contra los Knicks. Si no juega, lo más probable es que entre Kornet de centro. Fox y Keldon Johnson tampoco están, así que a San Antonio le faltaría casi todo su ataque principal.",
-    "Atlanta no llega mejor: sin Jalen Johnson, McCollum ni Wiggins, y además jugó y perdió ayer. Los Spurs descansaron y están en su casa.",
-    "San Antonio ya venía ganando por defensa, con marcadores bajos en sus dos últimos juegos. Me imagino algo parecido: los Spurs apretando atrás, Atlanta con pocas manos para anotar y un juego lento. Si al final sale Wembanyama, San Antonio sube bastante; hay que mirar la lista antes de empezar."
+    "Ya es oficial: Wembanyama no juega. Se torció el tobillo izquierdo en Navidad contra los Knicks y el equipo prefirió cuidarlo. Kornet es el que más suena para entrar de centro. Tampoco están Fox ni Keldon Johnson, así que Castle, Vassell y Harper tienen que cargar con los puntos.",
+    "Atlanta no llega mejor: sin Jalen Johnson, McCollum ni Wiggins, y hoy también falta Kispert por un asunto personal. Además jugó y perdió ayer, con muy mala puntería de tres. Los Spurs descansaron y están en su casa.",
+    "Lo que no cuadra es que San Antonio pierde también a quien le cuida el aro, así que a Atlanta se le puede hacer más fácil entrar. Aun así, a los dos les falta quien anote. Me imagino un juego cerrado y de pocos puntos, con los Spurs un poco arriba por el descanso y la casa."
    ],
    "f": {
     "l": [
      [
       "Victor Wembanyama",
-      "en duda: tobillo izquierdo, poco probable"
+      "tobillo izquierdo"
      ],
      [
       "De'Aaron Fox",
@@ -4453,6 +4461,10 @@
      [
       "Keldon Johnson",
       "muslo derecho"
+     ],
+     [
+      "Jordan McLaughlin",
+      "enfermo"
      ],
      [
       "Jayden Quaintance",
@@ -4471,27 +4483,31 @@
      [
       "Aaron Wiggins",
       "tendón de Aquiles"
+     ],
+     [
+      "Corey Kispert",
+      "asunto personal"
      ]
     ]
    },
    "n": [
     {
-     "t": "Wembanyama está anotado como poco probable; Fox y Keldon Johnson, fuera.",
-     "f": "TalkBasket",
-     "u": "https://talkbasket.net/236580-nba-injury-report-wembanyama-sga-listed-on-sunday-december-27"
+     "t": "Los Spurs confirmaron hoy que Wembanyama no juega; Kornet es el candidato a entrar de titular.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/breaking-news/article/spurs-victor-wembanyama-ruled-out-vs-hawks-with-left-ankle-sprain-after-christmas-performance-181714616.html"
     },
     {
-     "t": "Atlanta juega en días seguidos y sin Jalen Johnson, McCollum ni Wiggins.",
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/san-antonio-spurs/injury-report-vs-hawks-december-27/"
+     "t": "Atlanta metió solo 10 de 37 triples en la derrota de ayer, sin Jalen Johnson, McCollum ni Wiggins.",
+     "f": "NBA.com",
+     "u": "https://www.nba.com/game/atl-vs-sas-0022600453"
     }
    ],
    "p": {
     "id": "UL",
     "l": 117.5,
-    "t": "Sin Fox ni Keldon Johnson y con Wembanyama muy en duda, a los Spurs les faltan puntos y ganan más por defensa.",
-    "p": 0.64,
-    "c": 64,
+    "t": "Wembanyama quedó fuera hoy y tampoco están Fox ni Keldon Johnson: a los Spurs les falta su mejor anotador y buena parte del ataque.",
+    "p": 0.714,
+    "c": 71,
     "n": "Spurs menos de 117.5 puntos"
    }
   },
@@ -4783,5 +4799,5 @@
    }
   }
  },
- "hecho": 1798411169624
+ "hecho": 1798414712461
 }
