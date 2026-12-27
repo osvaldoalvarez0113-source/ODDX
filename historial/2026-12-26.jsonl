@@ -104,3 +104,9 @@
 {"e":"resultado","a":"2026-12-27T01:51:34Z","tipo":"p","key":"nba/401910190","ts":"2026-12-26T23:00:00Z","t":"Nets menos de 118.5 puntos","lado":"UL","l":118.5,"res":1,"fin":"110–113","h":"fa47fbcbc36f44a7"}
 {"e":"resultado","a":"2026-12-27T01:51:34Z","tipo":"h","key":"nhl/401892994","ts":"2026-12-26T23:00:00Z","t":"Gana Panthers","lado":"L","l":null,"res":1,"fin":"1–4","h":"5fca7a5e67720cab"}
 {"e":"cambia","a":"2026-12-27T02:19:56Z","tipo":"p","key":"nba/401910194","ts":"2026-12-27T03:30:00Z","dep":"nba","liga":"NBA","par":"Grizzlies – Clippers","t":"Grizzlies gana por más de 2.5","lado":"MV","l":2.5,"p":0.709,"c":73,"kal":true,"dice":"si","ver":"eb160a8937","h":"3812c608673c5e95"}
+{"e":"cambia","a":"2026-12-27T02:51:16Z","tipo":"p","key":"nhl/401893002","ts":"2026-12-27T03:00:00Z","dep":"nhl","liga":"NHL","par":"Canucks – Flames","t":"Gana Flames","lado":"L","l":null,"p":0.616,"c":61,"kal":true,"dice":"si","ver":"eb160a8937","h":"641be1d90f79cd6e"}
+{"e":"resultado","a":"2026-12-27T02:51:16Z","tipo":"p","key":"nhl/401892995","ts":"2026-12-27T00:00:00Z","t":"Islanders +1.5","lado":"PV","l":1.5,"res":0,"fin":"2–5","h":"817beba4d39cf304"}
+{"e":"resultado","a":"2026-12-27T02:51:16Z","tipo":"p","key":"nhl/401892996","ts":"2026-12-27T00:00:00Z","t":"Sabres +1.5","lado":"PL","l":1.5,"res":1,"fin":"1–5","h":"2d60119d8225dbfb"}
+{"e":"resultado","a":"2026-12-27T02:51:16Z","tipo":"p","key":"nhl/401892999","ts":"2026-12-27T00:00:00Z","t":"Hurricanes gana por más de 1.5","lado":"ML","l":1.5,"res":1,"fin":"2–8","h":"3c6f4d4f1c004bd3"}
+{"e":"resultado","a":"2026-12-27T02:51:16Z","tipo":"p","key":"nhl/401893001","ts":"2026-12-27T00:00:00Z","t":"Gana Wild","lado":"L","l":null,"res":0,"fin":"3–2","h":"e9bc51920d33b29f"}
+{"e":"resultado","a":"2026-12-27T02:51:16Z","tipo":"h","key":"nhl/401892996","ts":"2026-12-27T00:00:00Z","t":"Gana Sabres","lado":"L","l":null,"res":1,"fin":"1–5","h":"f85dd3de6a932701"}
