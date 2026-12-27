@@ -415,41 +415,41 @@
    }
   },
   "401878735": {
-   "t": 1798390887600,
+   "t": 1798394402616,
    "n1": 1798369249656,
    "j": {
-    "id": "Vg2",
+    "id": "h05",
     "l": null
    },
-   "v": "opinion",
-   "c": "Arsenal va sin Saka y fuera de casa le cuesta meter dos",
-   "m": "Sus dos últimas salidas de liga acabaron 1-1, y los goles de su racha llegaron en casa. A favor: Palace recibe muchos goles en su campo.",
+   "v": "pasa",
+   "c": "Arsenal sale fuerte y Palace sigue recibiendo goles",
+   "m": "Lo mejor en contra: Arsenal mete poco fuera, vuelve Saliba atrás y Gyökeres y Eze empiezan en la banca. No alcanza para tumbarla.",
    "d": [
     [
-     "Baja clave",
-     "Saka está fuera; varias previas coinciden."
+     "Once de Arsenal",
+     "Confirmado: arriba Havertz, Dowman y Tzolis, con Ødegaard detrás. Saliba y Calafiori vuelven a la defensa."
     ],
     [
-     "Salidas recientes",
-     "1-1 con Brentford y 1-1 con Tottenham; los 4-1 y 3-2 fueron en casa."
+     "Once de Palace",
+     "Según NBC salen Nketiah, Pino y Osorio. Strand Larsen queda en la banca."
     ],
     [
-     "Palace",
-     "Mateta apunta a baja y Sarr está fuera: Arsenal puede ganar sin tener que buscar más goles."
+     "Defensa de Palace",
+     "NBC cuenta que le metieron dos o más goles en seis de los nueve partidos con Thomas Frank."
     ],
     [
-     "Sin confirmar",
-     "Todavía no salen las alineaciones."
+     "Lo que no pude ver",
+     "No encontré cuántos de sus partidos llegaron sin goles al descanso."
     ]
    ],
    "n": [
     {
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/soccer/crystal-palace-vs-arsenal-predicted-lineups-premier-league-12-27-26"
+     "f": "Just Arsenal",
+     "u": "https://www.justarsenal.com/confirmed-arsenal-team-v-crystal-palace-dowman-and-merino-start/428524"
     },
     {
-     "f": "Squawka",
-     "u": "https://www.squawka.com/us/news/premier-league/match-preview-crystal-palace-vs-arsenal-27-12-26-premier-league/"
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/soccer/live/crystal-palace-vs-arsenal-live-updates-score-goals-highlights-stats-2026-december-27"
     }
    ]
   },
@@ -1596,41 +1596,45 @@
    ]
   },
   "401910197": {
-   "t": 1798383635303,
+   "t": 1798394402616,
    "n1": 1798376497171,
    "j": {
-    "id": "GV",
-    "l": 97.5
+    "id": "GL",
+    "l": 106.5
    },
    "v": "pasa",
-   "c": "Con esas mismas bajas Charlotte hizo 111 anoche",
-   "m": "En contra: jugó ayer, tiene cuatro bajas y es el equipo más lento de la liga. Pero ya anotó 111 en Atlanta sin ellos y Miami juega muy rápido.",
+   "c": "Miami llega completo y Charlotte jugó ayer con bajas",
+   "m": "Lo mejor en contra: Miami viene de hacer solo 85 en Boston y Charlotte suele frenar a sus rivales. Pero Miami pasó de 106 en los otros cuatro recientes.",
    "d": [
     [
-     "Bajas",
-     "Knueppel está fuera. White, Allen y Diabate salen fuera en una fuente y en duda en otra."
+     "Bajas de Miami",
+     "Dos fuentes de hoy no le ponen ningún lesionado. Giannis y Adebayo no salen en la lista."
     ],
     [
-     "Cansancio",
-     "Ganó 111-107 en Atlanta el sábado y hoy juega otra vez fuera."
+     "Bajas de Charlotte",
+     "White y Knueppel están fuera. Diabate y Allen salen fuera en una fuente y sin confirmar en otra."
     ],
     [
-     "Ritmo",
-     "Charlotte es el más lento de la liga y Miami el más rápido."
+     "El partido anterior",
+     "En octubre Miami perdió 115-110 en Charlotte, pero también pasó de 106."
     ],
     [
-     "Brandon Miller",
-     "No sale en la lista de lesionados; le hizo 34 a Miami en octubre."
+     "Lo que preocupa",
+     "Adebayo viene tirando peor que al principio y Charlotte dejó a Atlanta en 107 ayer."
     ]
    ],
    "n": [
     {
-     "f": "iHeart",
-     "u": "https://1230thegambler.iheart.com/content/2026-12-27-hornets-vs-heat-injury-report-dec-27/"
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/charlotte-hornets-at-miami-heat-nba-prediction-picks-odds-dec27-2026"
     },
     {
-     "f": "Predictem",
-     "u": "https://predictem.com/nba/hornets-at-heat-nba-prediction-pick-for-december-27"
+     "f": "FOX Sports 940",
+     "u": "https://foxsports940.iheart.com/content/2026-12-27-hornets-vs-heat-injury-report-dec-27/"
+    },
+    {
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401910197"
     }
    ]
   },
@@ -1931,5 +1935,5 @@
    ]
   }
  },
- "hecho": 1798390887600
+ "hecho": 1798394402616
 }
