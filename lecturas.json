@@ -2868,6 +2868,73 @@
     "n": "Sharks +1.5"
    }
   },
+  "401893005": {
+   "t": 1798382354508,
+   "n1": 1798382354508,
+   "l": [
+    "Los Flyers llegan mejor: ganaron cuatro de sus últimos cinco y permiten menos tiros que Chicago. Lo normal es que intenten jugar en la zona de los Blackhawks y cargar de trabajo a su portero. Michkov apunta a volver, aunque siguen sin Tippett.",
+    "Chicago sigue sin Bedard y sin Byram, y ha perdido cuatro de sus últimos cinco. Lo que complica el cuento es Patrick Kane: se espera que regrese hoy, y practicó en la segunda línea y en la jugada de poder. Ayuda, pero viene de perderse 11 juegos.",
+    "Los porteros no están confirmados. En Filadelfia se proyecta a Woll y en Chicago las fuentes no coinciden: una pone primero a Knight, que viene de una enfermedad, y otra a Commesso. Me imagino a los Flyers con más disco y a Chicago batallando para hacer muchos goles."
+   ],
+   "f": {
+    "l": [
+     [
+      "Connor Bedard",
+      "hombro"
+     ],
+     [
+      "Bowen Byram",
+      "parte superior del cuerpo"
+     ],
+     [
+      "Patrick Kane",
+      "en duda: se espera que vuelva hoy"
+     ],
+     [
+      "Spencer Knight",
+      "en duda: viene de una enfermedad"
+     ]
+    ],
+    "v": [
+     [
+      "Owen Tippett",
+      "lesión, sin fecha segura"
+     ],
+     [
+      "Nikita Grebenkin",
+      "espalda"
+     ],
+     [
+      "Dan Vladar",
+      "en duda: ya practicó, no juega desde el 30 de noviembre"
+     ],
+     [
+      "Matvei Michkov",
+      "en duda: se espera que vuelva hoy"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Patrick Kane practicó el sábado y se espera que vuelva tras 11 juegos fuera.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/philadelphia-flyers-chicago-blackhawks-game-preview-december-27-2026"
+    },
+    {
+     "t": "Las fuentes no coinciden en el portero de Chicago: esta pone primero a Commesso y NHL.com a Knight.",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-philadelphia-flyers-at-chicago-blackhawks-with-line-combinations-12-27-2026/"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 3.5,
+    "t": "Chicago anota poco, sigue sin Bedard y enfrenta a un equipo que permite menos tiros que ellos.",
+    "p": 0.706,
+    "c": 69,
+    "n": "Blackhawks menos de 3.5 goles"
+   }
+  },
   "401909097": {
    "t": 1798216710744,
    "n1": 1798170037787,
@@ -4142,7 +4209,187 @@
     "c": 74,
     "n": "Bucks menos de 113.5 puntos"
    }
+  },
+  "401910200": {
+   "t": 1798382354508,
+   "n1": 1798382354508,
+   "l": [
+    "Son dos de los equipos que peor defienden, así que puede haber puntos. Utah anota más y Keyonte George es quien más lleva el ataque. Sacramento se apoya en el novato Darius Acuff Jr. y en Sabonis por dentro.",
+    "Lo que complica a Utah es el cansancio: jugó ayer y perdió por poco, mientras los Kings llevan días parados. Además le faltan Nurkic, Peterson y Green, y sin Nurkic Sabonis puede mandar en los rebotes. A los Kings les faltan Keegan Murray y Simmons.",
+    "Aun así, Sacramento solo ha ganado dos veces en su casa y casi siempre pierde por bastante. Me imagino un juego parejo, donde los Kings pueden competir por el descanso, pero me cuesta verlos despegarse."
+   ],
+   "f": {
+    "l": [
+     [
+      "Keegan Murray",
+      "tobillo"
+     ],
+     [
+      "Ben Simmons",
+      "Aquiles, fuera toda la temporada"
+     ],
+     [
+      "Leaky Black",
+      "tobillo"
+     ]
+    ],
+    "v": [
+     [
+      "Jusuf Nurkic",
+      "pie"
+     ],
+     [
+      "Darryn Peterson",
+      "ingle"
+     ],
+     [
+      "Josh Green",
+      "tobillo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Nurkic, Peterson y Green aparecen fuera con Utah; Murray, Black y Simmons con Sacramento.",
+     "f": "Fox Sports AM 1280",
+     "u": "https://foxsportsam1280.iheart.com/content/2026-12-27-jazz-vs-kings-injury-report-dec-27/"
+    }
+   ],
+   "p": {
+    "id": "PV",
+    "l": 5.5,
+    "t": "Los Kings casi no ganan ni en su casa, y para fallar tendrían que ganar con holgura.",
+    "p": 0.723,
+    "c": 68,
+    "n": "Jazz +5.5"
+   }
+  },
+  "401910201": {
+   "t": 1798382354508,
+   "n1": 1798382354508,
+   "l": [
+    "Detroit juega sin Cade Cunningham, su mejor anotador y quien arma casi todo. Va a tener que ganarlo defendiendo, que es lo que mejor hace, y repartiendo el balón. Duren sigue en duda por el muslo y John Collins por el tobillo; de Collins una fuente dice que es duda y otra que no juega.",
+    "Portland tiene a Avdija y Morant, que no salen en la lista de lesionados, pero llega gastado: tres derrotas seguidas y el sexto juego de una gira larga. Los dos equipos jugaron ayer, así que el cansancio es de ambos, con el viaje en contra de Portland.",
+    "Hay algo que no cuadra con ver a Detroit muy superior: en su casa gana tanto como pierde, y Portland juega bien fuera. Me imagino un partido trabado, de defensa, con Detroit un poco arriba pero sin escaparse."
+   ],
+   "f": {
+    "l": [
+     [
+      "Cade Cunningham",
+      "rodilla"
+     ],
+     [
+      "Taurean Prince",
+      "rodilla"
+     ],
+     [
+      "Jalen Duren",
+      "en duda: muslo"
+     ],
+     [
+      "John Collins",
+      "en duda: tobillo"
+     ]
+    ],
+    "v": [
+     [
+      "Damian Lillard",
+      "pantorrilla"
+     ],
+     [
+      "Shaedon Sharpe",
+      "rodilla"
+     ],
+     [
+      "Vit Krejci",
+      "tobillo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Cunningham está fuera por la rodilla; Duren y Collins aparecen como duda.",
+     "f": "StatChasers",
+     "u": "https://statchasers.com/nba/detroit-pistons-vs-portland-trail-blazers/2026-12-27/"
+    },
+    {
+     "t": "Portland llega con tres derrotas seguidas; esta fuente da a Collins como baja.",
+     "f": "News USA Today",
+     "u": "https://news-usa.today/portland-trail-blazers-visit-detroit-pistons-snap-three-game-losing/"
+    }
+   ],
+   "p": {
+    "id": "PV",
+    "l": 9.5,
+    "t": "Sin Cunningham y con los dos cansados, a Detroit le cuesta sacar una ventaja grande.",
+    "p": 0.695,
+    "c": 70,
+    "n": "Trail Blazers +9.5"
+   }
+  },
+  "401910202": {
+   "t": 1798382354508,
+   "n1": 1798382354508,
+   "l": [
+    "La gran noticia es Wembanyama: está muy en duda por el tobillo izquierdo, que se torció en Navidad contra los Knicks. Si no juega, lo más probable es que entre Kornet de centro. Fox y Keldon Johnson tampoco están, así que a San Antonio le faltaría casi todo su ataque principal.",
+    "Atlanta no llega mejor: sin Jalen Johnson, McCollum ni Wiggins, y además jugó y perdió ayer. Los Spurs descansaron y están en su casa.",
+    "San Antonio ya venía ganando por defensa, con marcadores bajos en sus dos últimos juegos. Me imagino algo parecido: los Spurs apretando atrás, Atlanta con pocas manos para anotar y un juego lento. Si al final sale Wembanyama, San Antonio sube bastante; hay que mirar la lista antes de empezar."
+   ],
+   "f": {
+    "l": [
+     [
+      "Victor Wembanyama",
+      "en duda: tobillo izquierdo, poco probable"
+     ],
+     [
+      "De'Aaron Fox",
+      "muslo derecho"
+     ],
+     [
+      "Keldon Johnson",
+      "muslo derecho"
+     ],
+     [
+      "Jayden Quaintance",
+      "rodilla"
+     ]
+    ],
+    "v": [
+     [
+      "Jalen Johnson",
+      "tobillo izquierdo"
+     ],
+     [
+      "CJ McCollum",
+      "pantorrilla izquierda"
+     ],
+     [
+      "Aaron Wiggins",
+      "tendón de Aquiles"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Wembanyama está anotado como poco probable; Fox y Keldon Johnson, fuera.",
+     "f": "TalkBasket",
+     "u": "https://talkbasket.net/236580-nba-injury-report-wembanyama-sga-listed-on-sunday-december-27"
+    },
+    {
+     "t": "Atlanta juega en días seguidos y sin Jalen Johnson, McCollum ni Wiggins.",
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/san-antonio-spurs/injury-report-vs-hawks-december-27/"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 117.5,
+    "t": "Sin Fox ni Keldon Johnson y con Wembanyama muy en duda, a los Spurs les faltan puntos y ganan más por defensa.",
+    "p": 0.64,
+    "c": 64,
+    "n": "Spurs menos de 117.5 puntos"
+   }
   }
  },
- "hecho": 1798378790647
+ "hecho": 1798382354508
 }
