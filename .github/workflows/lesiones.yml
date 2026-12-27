@@ -14,6 +14,7 @@ on:
     branches: [main]
     paths:
       - scripts/lesiones.js
+      - scripts/roles.js
       - .github/workflows/lesiones.yml
 
 permissions:
@@ -36,6 +37,11 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: node scripts/lesiones.js
+      - name: Que es y cuanto pesa cada uno (posicion, minutos, goles)
+        # roles-<dep>.json; reusa lo leido hace menos de 20 h. Si falla, los lesionados se guardan igual.
+        continue-on-error: true
+        timeout-minutes: 3
+        run: node scripts/roles.js
       - name: Guardar en la rama datos
         run: |
           ls salida/*.json >/dev/null 2>&1 || { echo "Nada que guardar"; exit 0; }

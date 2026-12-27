@@ -41,6 +41,7 @@ Tiene: su fórmula, El análisis, memoria, forma, Observaciones, Veredicto en 4 
 - [x] Cambios del invierno: quién batea hoy contra quién bateó el año pasado, días 1 a 14 (25-dic-2026, `invierno.js`, `MEDICION-INVIERNO-MLB-2026-12.md`). Verlo con juegos de 2027
 - [x] La pantalla y la lectura se prueban con juegos de 2026, sin esperar a la temporada (pedido el 24-dic-2026)
 - [x] Medir si el modelo ayuda en las líneas de MLB: no (`MEDICION-LINEAS-MLB-2026-12.md`). El robot ya usaba solo el precio
+- [ ] Posición y peso de cada baja (`scripts/roles.js`, 27-dic-2026): está en fútbol, NBA, NHL y NFL. En MLB falta (turnos al bate, abridor o relevista)
 - [ ] En vigilancia: favorito de 60%+ que pierde por 1 o 2 en vivo
 
 ## Ya medido: no repetir sin datos nuevos
