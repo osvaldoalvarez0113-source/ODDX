@@ -12,7 +12,7 @@ const RANGO = { mlb: [6, 14], nhl: [4.5, 8], nfl: [30, 62], nba: [190, 260] }, g
 /* jugadas nuevas: hándicap (precio de DraftKings) y, con un modelo hecho del precio, hándicap alterno y puntos de cada equipo */
 const poi = (l, k) => { let p = Math.exp(-l); for (let i = 1; i <= k; i++) p *= l / i; return p; }, cdfP = (l, k) => { let s = 0; for (let i = 0; i <= k; i++) s += poi(l, i); return s; };
 const Phi = z => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
-const SD = { nba: [12.75, 11.18], nfl: [11.75, 9.8] };
+const SD = { nba: [12.75, 11.18], nfl: [11.75, 9.1] };
 function lambdas(pH, E) { let a = 0.05, b = 0.95; for (let i = 0; i < 40; i++) { const r = (a + b) / 2, h = E * r, v = E - h; let w = 0, t = 0; for (let x = 0; x < 20; x++) for (let y = 0; y < 20; y++) { const q = poi(h, x) * poi(v, y); if (x > y) w += q; else if (x === y) t += q; } if (w + t / 2 < pH) a = r; else b = r; } const r = (a + b) / 2; return [E * r, E * (1 - r)]; }
 function extras(dep, g, pH, tot, js) {
   const o = [], fin = (n, a, p, y, k) => { if (p > 0.02 && p < 0.98 && y != null) o.push({ n, a, p, y, tipo: k }); }, M = g.hs - g.as;

@@ -19,7 +19,7 @@ parece que los aciertos bajan (NBA 70.2 → 68.8, NFL 67.7 → 64.7). Es el tope
 
 - La alterna de NBA +6 estaba en 12 (`MEDICION-ALTERNAS-2026-12.md`). Con 12.75 dice 68.1% y pasa 69.2%: no se distingue de 12 (z +1.0), y a cambio hay un solo número.
 - La alterna de NFL +7 usaba el ancho del modelo y no había pasado con el ancho de cada mitad. Con 11.75 mejora 6 de 7 temporadas (z −1.9): dice 72.4% y pasa 73.1%.
-- Los puntos por equipo no se tocaron. En NFL parece que también van cortos (9.8 contra ~9.25, mejor en 6 de 7): queda para medirlo aparte.
+- Los puntos por equipo no se tocaron ese día. El 27-dic-2026 se midieron aparte: NBA se queda y NFL pasa de 9.8 a 9.1 (`MEDICION-ANCHO-EQUIPO-2026-12.md`).
 
 ## Los otros dos arreglos del mismo día
 
