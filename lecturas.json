@@ -2939,6 +2939,73 @@
     "n": "Blackhawks menos de 3.5 goles"
    }
   },
+  "401893007": {
+   "t": 1798389577062,
+   "n1": 1798389577062,
+   "l": [
+    "Los Blues llegan bien: ganaron cuatro de los últimos cinco y en casa son un equipo serio. Buchnevich se llevó un golpe en la barbilla en la práctica del sábado, pero su técnico dijo que juega, así que el ataque sale casi completo.",
+    "Los Rangers vienen con la enfermería llena. No está Shesterkin, su portero titular, y tampoco Tolvanen, Bjorkstrand, Veleno ni Smits. En la alineación proyectada aparecen Garand y Korpisalo en la portería, pero no encontré confirmado cuál de los dos empieza; tampoco el de los Blues, donde salen Hofer y Binnington. Fuera de casa, Nueva York pierde más de lo que gana.",
+    "Lo que no cuadra del todo: a los Blues les tiran mucho y deberían recibir más goles de los que reciben, así que los Rangers van a tener sus ratos. Los dos descansaron cinco días y el arranque puede salir trabado. Aun así, me imagino a los Blues encontrando goles contra una portería sin su titular, en un juego más parejo de lo que dicen las rachas."
+   ],
+   "f": {
+    "l": [
+     [
+      "Dillon Dube",
+      "cuello"
+     ],
+     [
+      "Torey Krug",
+      "lista de lesionados"
+     ]
+    ],
+    "v": [
+     [
+      "Igor Shesterkin",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Eeli Tolvanen",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Oliver Bjorkstrand",
+      "parte alta del cuerpo"
+     ],
+     [
+      "Joe Veleno",
+      "parte baja del cuerpo; practicó el sábado pero no juega"
+     ],
+     [
+      "Alberts Smits",
+      "parte alta del cuerpo"
+     ],
+     [
+      "Aidan Thompson",
+      "lista de lesionados"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Shesterkin sigue fuera; Garand y Korpisalo son los porteros proyectados de los Rangers, sin titular confirmado.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/new-york-rangers-st-louis-blues-game-preview-december-27-2026"
+    },
+    {
+     "t": "Buchnevich juega con los Blues pese al golpe en la barbilla del sábado, según el técnico Jim Montgomery.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/new-york-rangers-st-louis-blues-game-preview-december-27-2026"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 2.5,
+    "t": "Los Blues juegan en casa, vienen anotando y enfrente no está Shesterkin, el portero titular de los Rangers.",
+    "p": 0.669,
+    "c": 66,
+    "n": "Blues más de 2.5 goles"
+   }
+  },
   "401909097": {
    "t": 1798216710744,
    "n1": 1798170037787,
@@ -4608,7 +4675,79 @@
     "c": 78,
     "n": "Gana 76ers"
    }
+  },
+  "401910206": {
+   "t": 1798389577062,
+   "n1": 1798389577062,
+   "l": [
+    "Todo gira alrededor de Doncic. Está muy en duda por un golpe en el muslo derecho y lo más probable es que no juegue. Ya faltó en Navidad, también con gripe, y los Lakers perdieron feo contra Philadelphia. Sin él, la pelota pasa por Reaves y Grimes, y ese día entre los dos la perdieron nueve veces. Vienen de sus primeras dos derrotas seguidas de la temporada.",
+    "Memphis llega con tres victorias seguidas y es de los que mejor defienden, además de ser muy bueno fuera de casa. Lo que lo complica son las piernas: jugó anoche contra los Clippers. Ayuda que esa la ganó cómoda y que ya volvió Cameron Boozer, que su técnico espera tener hoy, quizá con minutos medidos. Siguen fuera Jerome, Jackson y Lopez, y Post está en duda por el tobillo.",
+    "Ojo con un dato: en noviembre los Lakers ganaron en Memphis en un juego de pocos puntos, pero con una noche enorme de Doncic. Sin él me imagino un partido trabado, con los Lakers sufriendo para anotar y Memphis aguantando hasta donde le den las piernas. Si Doncic termina jugando, esta lectura cambia."
+   ],
+   "f": {
+    "l": [
+     [
+      "Luka Doncic",
+      "en duda (muy difícil que juegue), golpe en el muslo derecho"
+     ],
+     [
+      "Cameron Carr",
+      "en duda, golpe en la cadera derecha"
+     ]
+    ],
+    "v": [
+     [
+      "Ty Jerome",
+      "muslo (isquiotibial)"
+     ],
+     [
+      "GG Jackson",
+      "pie"
+     ],
+     [
+      "Karim Lopez",
+      "muslo (isquiotibial)"
+     ],
+     [
+      "Richie Saunders",
+      "fuera"
+     ],
+     [
+      "Quinten Post",
+      "en duda, tobillo"
+     ],
+     [
+      "Lawson Lovering",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Doncic sigue muy en duda por el golpe en el muslo derecho; también faltó en Navidad.",
+     "f": "ClutchPoints",
+     "u": "https://clutchpoints.com/nba/los-angeles-lakers/lakers-vs-grizzlies-injury-report-luka-doncic-playing-tonight"
+    },
+    {
+     "t": "Memphis ganó anoche a los Clippers y su técnico espera contar hoy con Cameron Boozer.",
+     "f": "The Ticket",
+     "u": "https://www.theticket.com/2026/12/27/amid-two-game-skid-lakers-eager-to-apply-brakes-vs-grizzlies/"
+    },
+    {
+     "t": "Quinten Post está en duda por el tobillo; Jerome, Jackson y Lopez no juegan.",
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/basketball/la-lakers/preview/memphis-grizzlies-vs-los-angeles-lakers-player-props-injury-report-and-prediction--nba_611895.html"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 114.5,
+    "t": "Lo más probable es que falte Doncic, el que más anota en los Lakers, y enfrente está una defensa de Memphis que deja pocos puntos.",
+    "p": 0.598,
+    "c": 61,
+    "n": "Lakers menos de 114.5 puntos"
+   }
   }
  },
- "hecho": 1798386005733
+ "hecho": 1798389577062
 }
