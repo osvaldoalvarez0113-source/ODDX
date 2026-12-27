@@ -301,6 +301,45 @@
     }
    ]
   },
+  "401879195": {
+   "t": 1798340367878,
+   "n1": 1798340367878,
+   "j": {
+    "id": "bt",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Faltan delanteros, pero también defensas del United",
+   "m": "Lo mejor en contra es que faltan Sesko y Wood, y Mbeumo está en duda. No alcanza: la defensa del United también está rota y los dos metieron dos goles en su último partido.",
+   "d": [
+    [
+     "Ataque del United",
+     "Sesko está fuera y Mbeumo en duda por el tobillo. Cunha, Rashford y Bruno Fernandes salen en las alineaciones probables."
+    ],
+    [
+     "Defensa del United",
+     "Yoro está fuera; Lisandro Martínez y De Ligt en duda."
+    ],
+    [
+     "Forest",
+     "Wood no juega y se espera a Delap arriba. Murillo faltó por suspensión y ya puede jugar, lo que mejora su defensa."
+    ],
+    [
+     "Último partido",
+     "United perdió 3-2 con Arsenal y Forest ganó 2-1 a Everton. La alineación oficial todavía no ha salido."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/man-utd/injury-news/team-news/man-united-vs-nottingham-forest-injury-suspension-list-predicted-xis_611818.html"
+    },
+    {
+     "f": "Khel Now",
+     "u": "https://khelnow.com/football/manchester-united-vs-nottingham-forest-preview-premier-league-202612"
+    }
+   ]
+  },
   "401879196": {
    "t": 1798293691447,
    "n1": 1798250423520,
@@ -1050,54 +1089,48 @@
    ]
   },
   "401910194": {
-   "t": 1798300903605,
+   "t": 1798340367878,
    "n1": 1798300903605,
    "j": {
     "id": "MV",
-    "l": 2.5
+    "l": 5.5
    },
    "v": "pasa",
-   "c": "Clippers sin Garland; Memphis fuerte fuera.",
-   "m": "Los récords y casi todas las bajas cuadran. A Memphis le falta Jerome, su mejor anotador, pero ganó dos seguidos y Clippers perdió 15 de 17.",
+   "c": "Las bajas son de hoy y Garland sigue fuera",
+   "m": "El reporte oficial de esta noche confirma las bajas de los dos. Lo único nuevo a favor de Clippers es que Keaton Wagler ya no sale como lesionado, y eso solo no la tumba.",
    "d": [
     [
-     "Garland",
-     "Dos fuentes lo dan fuera por el tobillo izquierdo; otra todavía lo tiene día a día. Es el mejor anotador de Clippers."
+     "Bajas de Clippers",
+     "Garland, Beal, Isaiah Jackson y Jordan Miller están fuera en el reporte de la liga de las 8 p. m. del Este."
     ],
     [
-     "Bajas de Memphis",
-     "Fuera Jerome, GG Jackson, Post, López y Saunders. Lovering está en duda."
+     "Bajas de Grizzlies",
+     "Jerome, GG Jackson, Post, Lopez y Saunders no juegan. Jerome falta desde el 5 de diciembre, así que el equipo ya viene jugando sin él. Lovering no sale en el reporte de la liga."
     ],
     [
-     "El cruce de este año",
-     "Memphis ganó 115-97 el 25 de noviembre."
+     "Lo que va en contra",
+     "Wagler puede volver, quizás de titular por Garland, y Clippers viene de ganarle a Golden State."
     ],
     [
-     "Lo mejor en contra",
-     "Clippers viene de ganarle a Golden State, y a Memphis le faltan varios de la rotación."
+     "Partido anterior",
+     "Ya jugaron el 25 de noviembre y Memphis ganó 115-97."
     ]
    ],
    "n": [
     {
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/los-angeles-clippers/darius-garland-injury-status-clippers-grizzlies-december-26-2026"
+     "f": "NBA, reporte de bajas",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_08_00PM.pdf"
     },
     {
-     "f": "Pick Dawgz",
-     "u": "https://pickdawgz.com/nba-picks/grizzlies-vs-clippers-prediction-12-26-2026-nba-picks-today/"
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/clippers-vs-grizzlies-injury-report-204447327.html"
     },
     {
-     "f": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/games/2026-12-26-mem-at-lac"
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401910194"
     }
-   ],
-   "r": {
-    "duda": "El modelo confía menos en Memphis que el precio: ¿pesa tanto que falte Ty Jerome?",
-    "pesa": "Clippers también pierde a su mejor anotador, Garland, y Memphis lleva 12-3 fuera de casa. Eso empareja las bajas y deja arriba al equipo que ha sido mejor todo el año.",
-    "ojo": "A Memphis le faltan al menos cinco jugadores, y Clippers viene de ganarle a Golden State en casa.",
-    "cambia": "Si Garland termina jugando, yo esperaría."
-   }
+   ]
   }
  },
- "hecho": 1798336780653
+ "hecho": 1798340367878
 }
