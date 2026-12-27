@@ -4054,12 +4054,12 @@
    }
   },
   "401910196": {
-   "t": 1798375193734,
+   "t": 1798411169624,
    "n1": 1798375193734,
    "l": [
-    "Cleveland llega con cuatro días de descanso y en su mejor momento: ganó cuatro de los últimos cinco. Con Mitchell y Harden va a atacar a una defensa de Washington que sufre, y hace unos días ya le ganó 125-112 en esta misma cancha.",
-    "Washington jugó ayer y le ganó a Portland 123-113 sin Anthony Davis ni Kyshawn George. Los dos siguen en duda, y aquí las fuentes no coinciden: una los da fuera y otras los dejan para última hora. Sin Davis pierde tamaño contra Mobley y Allen; con Trae Young y Dybantsa todavía tiene quién anote.",
-    "Me lo imagino parejo un rato y Cleveland despegándose cuando pesen las piernas. Lo que no cuadra es que Cleveland tampoco defiende bien y en casa ha sido irregular, así que lo veo ganando con cierta calma, pero no aplastando. Si Davis y George juegan, se aprieta."
+    "Cleveland llega con cuatro días de descanso y ganó cuatro de los últimos cinco. Con Mitchell y Harden va a atacar a una defensa de Washington que sufre, y ya le ganó los dos cruces de este año, el último 125-112 en Nochebuena.",
+    "Lo nuevo: Anthony Davis salió de la lista de lesionados y vuelve después de perderse dos juegos por la espalda. Eso le da a Washington tamaño contra Mobley y Allen. En cambio Kyshawn George, su otro gran anotador, quedó fuera por la ingle, y Will Riley es duda por migraña. Además jugaron anoche.",
+    "Me lo imagino más apretado que antes de saber lo de Davis. Cleveland tiene más piernas y más quién anote, pero tampoco defiende bien y en casa ha sido irregular. Lo veo ganando, sin contar con que se escape."
    ],
    "f": {
     "l": [
@@ -4075,11 +4075,15 @@
     "v": [
      [
       "Anthony Davis",
-      "en duda: espalda"
+      "disponible"
      ],
      [
       "Kyshawn George",
-      "en duda: ingle"
+      "fuera: ingle"
+     ],
+     [
+      "Will Riley",
+      "en duda: migraña"
      ],
      [
       "Tristan Vukcevic",
@@ -4097,92 +4101,91 @@
    },
    "n": [
     {
-     "t": "Davis y George no jugaron ayer en el triunfo sobre Portland y siguen en duda; Washington juega dos días seguidos",
-     "f": "Predictem",
-     "u": "https://www.predictem.com/nba/wizards-at-cavaliers-nba-prediction-odds-pick-dec-27/"
+     "t": "Davis ya no aparece entre los lesionados y vuelve tras perderse dos juegos por la espalda.",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-27/anthony-davis-back-off-injury-report-sunday"
     },
     {
-     "t": "Otra lista ya da fuera a Davis y a George, así que falta el reporte final",
-     "f": "iHeart / NewsBreak",
-     "u": "https://www.newsbreak.com/iheartsports-399562707/5092907206437-wizards-vs-cavaliers-injury-report-dec-27"
-    }
-   ],
-   "p": {
-    "id": "ML",
-    "l": 4.5,
-    "t": "Cleveland viene descansado y en racha contra un equipo que jugó ayer y tiene en duda a Davis y a George.",
-    "p": 0.709,
-    "c": 73,
-    "n": "Cavaliers gana por más de 4.5"
-   }
-  },
-  "401910197": {
-   "t": 1798378790647,
-   "n1": 1798378790647,
-   "l": [
-    "Miami va a querer correr, con Giannis y Adebayo atacando el aro, y Charlotte va a querer lo contrario: es de los equipos más lentos y vive de Brandon Miller, Naz Reid y el rebote de ataque. El Heat en su casa ha sido muy fuerte, y los Hornets fuera pierden bastante más de lo que ganan.",
-    "Lo raro es cómo llega cada uno. Miami viene de dos palizas: Boston le ganó por 46 en Navidad y Chicago le metió 143. Charlotte ha ganado cuatro de cinco, pero jugó anoche en Atlanta y le falta media rotación: Knueppel está fuera, y con Diabate, White y Allen las fuentes no coinciden, unas los dan fuera y otras en el día a día.",
-    "Me imagino a Miami respondiendo, con dos días de descanso y sin lesionados. A los Hornets se les puede acabar la gasolina en la segunda mitad. Eso sí, la defensa del Heat no da confianza para esperar una paliza: recibe casi lo mismo que anota."
-   ],
-   "f": {
-    "l": [],
-    "v": [
-     [
-      "Kon Knueppel",
-      "muslo"
-     ],
-     [
-      "Moussa Diabate",
-      "en duda: conmoción; una fuente lo da fuera"
-     ],
-     [
-      "Coby White",
-      "en duda: ingle; una fuente lo da fuera"
-     ],
-     [
-      "Grayson Allen",
-      "en duda: rodilla; una fuente lo da fuera"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Diabate, White, Allen y Knueppel aparecen como fuera en este reporte, y Miami sale sin lesionados.",
-     "f": "iHeart",
-     "u": "https://1230thegambler.iheart.com/content/2026-12-27-hornets-vs-heat-injury-report-dec-27/"
-    },
-    {
-     "t": "Otro medio deja a Diabate, White y Allen en el día a día, y avisa que Charlotte no había entregado su reporte oficial en la madrugada.",
-     "f": "Predictem",
-     "u": "https://predictem.com/nba/hornets-at-heat-nba-prediction-pick-for-december-27"
+     "t": "George queda fuera por la ingle y Will Riley es duda por migraña.",
+     "f": "Reporte oficial de la NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_15PM.pdf"
     }
    ],
    "p": {
     "id": "L",
     "l": null,
-    "t": "Miami descansó, está completo y en casa casi no pierde; Charlotte jugó anoche y puede llegar sin cuatro de su rotación.",
-    "p": 0.766,
+    "t": "Cleveland descansó cuatro días y Washington jugó anoche y no tiene a George; como Davis sí vuelve, me quedo con que gane, sin pedirle ventaja.",
+    "p": 0.767,
     "c": 78,
+    "n": "Gana Cavaliers"
+   }
+  },
+  "401910197": {
+   "t": 1798411169624,
+   "n1": 1798378790647,
+   "l": [
+    "Miami va a querer correr, con Giannis y Adebayo atacando el aro. Charlotte prefiere un juego lento, pero hoy le quitan media receta: Naz Reid, que es de sus mejores anotadores, no juega por la rodilla.",
+    "También quedaron fuera Diabate, Coby White y Knueppel, aunque este último casi no ha jugado este año. Sin Reid ni Diabate les falta gente grande justo contra Giannis y Adebayo. Grayson Allen no sale en el reporte de bajas, así que apunta a jugar, y mucho va a caer sobre Brandon Miller. Y vienen de jugar anoche en Atlanta.",
+    "Lo que no cuadra es Miami: viene de perder por 46 con Boston y de recibir 143 de Chicago. Aun así descansó dos días y en su casa casi no pierde. Me lo imagino ganando por dentro, con Charlotte quedándose sin piernas en la segunda mitad."
+   ],
+   "f": {
+    "l": [],
+    "v": [
+     [
+      "Naz Reid",
+      "fuera: rodilla"
+     ],
+     [
+      "Moussa Diabate",
+      "fuera: síntomas de conmoción"
+     ],
+     [
+      "Coby White",
+      "fuera: ingle"
+     ],
+     [
+      "Kon Knueppel",
+      "fuera: muslo"
+     ],
+     [
+      "Grayson Allen",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Reid, Diabate, White y Knueppel están fuera; Allen no aparece en la lista de Charlotte.",
+     "f": "Reporte oficial de la NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_15PM.pdf"
+    }
+   ],
+   "p": {
+    "id": "L",
+    "l": null,
+    "t": "Charlotte jugó anoche y no tiene a Reid ni a Diabate, sus hombres grandes, contra Giannis y Adebayo en una cancha donde Miami casi no pierde.",
+    "p": 0.772,
+    "c": 79,
     "n": "Gana Heat"
    }
   },
   "401910198": {
-   "t": 1798378790647,
+   "t": 1798411169624,
    "n1": 1798378790647,
    "l": [
-    "Los Knicks necesitan ganar ya: llevan cuatro derrotas seguidas, la última por dos puntos con San Antonio en Navidad. Van a poner el juego en manos de Brunson, contra unos Nets que defienden mal y pierden muchos balones. Brooklyn responde con Randle y Trey Murphy, que anoche cargaron con el triunfo sobre Nueva Orleans.",
-    "Lo que no cuadra es ver a los Knicks como gran favorito cuando les está costando tanto anotar: en dos de sus últimas tres derrotas no pasaron de 100. McBride y Diawara están fuera, y Shamet, que es de sus mejores tiradores, es duda por la pantorrilla. A los Nets les pesa haber jugado anoche, aunque casi no viajan.",
+    "Los Knicks necesitan ganar ya: llevan cuatro derrotas seguidas, la última por dos puntos con San Antonio en Navidad. Van a poner el juego en manos de Brunson, contra unos Nets que defienden mal. Brooklyn responde con Randle y Trey Murphy, que anoche cargaron con el triunfo sobre Nueva Orleans.",
+    "Lo que no cuadra es verlos como gran favorito cuando les cuesta tanto anotar: en dos de sus últimas tres derrotas no pasaron de 100. McBride y Diawara están fuera, y Shamet, buen tirador, seguía en duda por la pantorrilla en el reporte de esta tarde. A los Nets solo les falta Traore entre los de la rotación, pero jugaron anoche.",
     "Me imagino un juego lento, de media cancha. Los Knicks tienen más equipo y más descanso, y ya le ganaron 103-90 a Brooklyn en noviembre, pero no los veo anotando a montones. Si los Nets aguantan cerca hasta el último cuarto, la presión es toda de los de casa."
    ],
    "f": {
     "l": [
      [
       "Miles McBride",
-      "ingle"
+      "fuera: ingle"
      ],
      [
       "Mohamed Diawara",
-      "pantorrilla"
+      "fuera: pantorrilla"
      ],
      [
       "Landry Shamet",
@@ -4192,18 +4195,18 @@
     "v": [
      [
       "Nolan Traore",
-      "muslo"
+      "fuera: muslo"
      ]
     ]
    },
    "n": [
     {
-     "t": "Shamet está en duda por la pantorrilla derecha; McBride y Diawara no juegan.",
-     "f": "ClutchPoints / Yahoo",
-     "u": "https://sports.yahoo.com/nba/articles/knicks-landry-shamet-gets-injury-232305550.html"
+     "t": "McBride y Diawara están fuera, y Shamet sigue en duda por la pantorrilla derecha.",
+     "f": "Reporte oficial de la NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_15PM.pdf"
     },
     {
-     "t": "Randle metió 33 y Murphy 27 anoche contra Nueva Orleans; el primer cruce con los Knicks este año terminó 103-90 para Nueva York.",
+     "t": "Randle metió 33 y Murphy 27 anoche contra Nueva Orleans.",
      "f": "Predictem",
      "u": "https://www.predictem.com/nba/nets-at-knicks-nba-prediction-odds-pick-for-dec-27/"
     }
@@ -4211,29 +4214,29 @@
    "p": {
     "id": "UL",
     "l": 115.5,
-    "t": "Los Knicks no llegaron a 115 en ninguno de sus últimos cinco, los dos juegan lento y puede faltarles Shamet, buen tirador.",
-    "p": 0.623,
-    "c": 62,
+    "t": "Los dos juegan lento, a los Knicks les falta McBride y no llegaron a 115 en ninguno de sus últimos cinco; se quedaron en 103 en el primer cruce.",
+    "p": 0.646,
+    "c": 63,
     "n": "Knicks menos de 115.5 puntos"
    }
   },
   "401910199": {
-   "t": 1798378790647,
+   "t": 1798411169624,
    "n1": 1798378790647,
    "l": [
-    "Orlando va a ganar o perder con su defensa, porque arriba le faltan Banchero y Wagner, los dos por el tobillo. El ataque queda para Bane y Suggs, que viene subiendo en diciembre. Milwaukee tiene el peor récord que te puedas imaginar: solo cinco triunfos, uno fuera de casa, y pierde casi siempre recibiendo muchos puntos.",
-    "Lo que complica al Magic es que jugó anoche y que en su casa ha perdido más de lo que ha ganado. Los Bucks llegan con cuatro días de descanso, pero muy golpeados: Turner y Kuzma salen fuera, Ware es duda por el muslo, y con Jaquez y LeVert las fuentes no se ponen de acuerdo. Un medio también pone a Herro en duda por la espalda; el otro no lo menciona.",
-    "Me lo imagino feo y trabado, con Orlando un poco mejor porque defiende de verdad. En noviembre ya le ganó 107-99. No espero que se escape mucho, porque sin sus dos figuras también le cuesta anotar, pero a Milwaukee tampoco le veo de dónde sacar una noche grande."
+    "Orlando va a ganar o perder con su defensa, porque arriba le faltan Banchero y Wagner, los dos por el tobillo. El ataque queda para Bane y Suggs. Milwaukee tiene un récord malísimo: cinco triunfos, uno solo fuera de casa, y casi siempre recibiendo muchos puntos.",
+    "Lo nuevo es que los Bucks recuperan gente: Herro no sale en el reporte y se espera que juegue tras perderse cuatro por la espalda, y Ware y LeVert están disponibles. Eso les da más ataque del que traían. Siguen sin Turner, Kuzma ni Jaquez. En Orlando también queda fuera Jase Richardson, y Kevin Porter Jr. es duda por la cadera.",
+    "Me lo imagino trabado y más parejo que antes de esas noticias. Orlando jugó anoche y en su casa ha perdido más de lo que ha ganado, mientras Milwaukee descansó cuatro días. Aun así el Magic defiende de verdad y ya le ganó 107-99 en noviembre, así que lo veo un poco mejor, sin escaparse."
    ],
    "f": {
     "l": [
      [
       "Paolo Banchero",
-      "tobillo"
+      "fuera: tobillo"
      ],
      [
       "Franz Wagner",
-      "tobillo"
+      "fuera: tobillo"
      ],
      [
       "Goga Bitadze",
@@ -4241,19 +4244,19 @@
      ],
      [
       "Noah Penda",
-      "muslo"
+      "fuera: muslo"
      ],
      [
       "Jonathan Isaac",
-      "rodilla"
+      "fuera: rodilla"
      ],
      [
       "Izaiyah Nelson",
-      "tobillo"
+      "fuera: tobillo"
      ],
      [
       "Jase Richardson",
-      "en duda: conmoción"
+      "fuera: conmoción"
      ],
      [
       "Kevin Porter Jr.",
@@ -4263,49 +4266,53 @@
     "v": [
      [
       "Myles Turner",
-      "rodilla"
+      "fuera: rodilla"
      ],
      [
       "Kyle Kuzma",
-      "abdomen"
+      "fuera: abdomen"
      ],
      [
       "Jaime Jaquez Jr.",
-      "en duda: tobillo; una fuente lo da fuera"
+      "fuera: tobillo"
      ],
      [
-      "Caris LeVert",
-      "en duda: rodilla"
-     ],
-     [
-      "Kel'el Ware",
-      "en duda: muslo"
+      "Ousmane Dieng",
+      "fuera: dedo"
      ],
      [
       "Tyler Herro",
-      "en duda: espalda; solo lo dice una fuente"
+      "disponible"
+     ],
+     [
+      "Kel'el Ware",
+      "disponible"
+     ],
+     [
+      "Caris LeVert",
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Banchero y Wagner siguen fuera en Orlando; en Milwaukee no están Turner, Kuzma ni Jaquez, y LeVert y Ware son duda.",
-     "f": "iHeart",
-     "u": "https://foxsports1070.iheart.com/content/2026-12-27-bucks-vs-magic-injury-report-dec-27/"
+     "t": "Herro no está entre los lesionados y se espera que juegue, después de perderse cuatro partidos por la espalda.",
+     "f": "ClutchPoints / Yahoo",
+     "u": "https://sports.yahoo.com/nba/articles/bucks-vs-magic-injury-report-200629581.html"
     },
     {
-     "t": "Orlando ganó 107-99 el primer cruce, en noviembre; aquí Herro, LeVert y Jaquez se deciden antes del juego.",
-     "f": "Roundtable",
-     "u": "https://roundtable.io/sports/nba/magic/news/how-to-watch-magic-vs-bucks-injury-reports-and-more"
+     "t": "Ware y LeVert están disponibles; Jaquez, Kuzma, Turner y Dieng no juegan.",
+     "f": "Reporte oficial de la NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_15PM.pdf"
     }
    ],
    "p": {
-    "id": "UV",
-    "l": 113.5,
-    "t": "Milwaukee no pasó de 113 en sus últimos cinco, llega sin varios titulares y Orlando es de las mejores defensas.",
-    "p": 0.734,
-    "c": 74,
-    "n": "Bucks menos de 113.5 puntos"
+    "id": "PL",
+    "l": 1.5,
+    "t": "Milwaukee sigue sin Turner, Kuzma ni Jaquez y ha ganado un solo juego fuera; aunque vuelva Herro, le toca una defensa que sí aprieta.",
+    "p": 0.78,
+    "c": 77,
+    "n": "Magic +1.5"
    }
   },
   "401910200": {
@@ -4776,5 +4783,5 @@
    }
   }
  },
- "hecho": 1798407538586
+ "hecho": 1798411169624
 }
