@@ -204,45 +204,41 @@
    ]
   },
   "401873153": {
-   "t": 1798372867598,
+   "t": 1798405233567,
    "n1": 1798372867598,
    "j": {
     "id": "PV",
-    "l": 3.5
+    "l": 5.5
    },
    "v": "pasa",
-   "c": "A 49ers le faltan cuatro titulares, pero no alcanza",
-   "m": "Lo mejor en contra: Mahomes sano en casa y 49ers sin Evans, Samuel, Lenoir ni Puni. Aun así, Chiefs tendría que ganar por 4 o más a un equipo de 13-1.",
+   "c": "Mahomes juega y a 49ers le faltan Evans, Samuel y Lenoir",
+   "m": "Es lo mejor en contra, pero las bajas ya eran conocidas y Purdy, McCaffrey y Kittle no salen en la lista de inactivos. No alcanza para tumbarla.",
    "d": [
     [
-     "Quién juega",
-     "Mahomes entrenó completo toda la semana. Purdy no sale en el reporte y McCaffrey no tiene restricción."
+     "Bajas de 49ers",
+     "Confirmadas para hoy: Evans, Samuel, Lenoir, Puni y Kareem. Entran Hobbs y Pleasants, y Cooks está activo."
     ],
     [
-     "Bajas de 49ers",
-     "Fuera Evans, Samuel, Lenoir y Puni. Greenlaw está en duda."
+     "Los que mueven a 49ers",
+     "Purdy, McCaffrey y Kittle no están entre los inactivos. Warner y Greenlaw juegan."
     ],
     [
      "Chiefs",
-     "Perdió sus dos últimos. Su centro Creed Humphrey está en duda por la rodilla."
+     "Mahomes, Kelce, Walker y Karlaftis no están entre los inactivos. Butker, el pateador, sí; no encontré el motivo."
     ],
     [
-     "En contra",
-     "Mahomes nunca ha perdido con 49ers como titular y Chiefs lleva 5-1 en casa."
+     "Precio de Chiefs",
+     "Bajó mucho desde que abrió y no encontré una noticia que lo explique. Ese movimiento no va en contra de la jugada."
     ]
    ],
    "n": [
     {
      "f": "Chiefs",
-     "u": "https://www.chiefs.com/news/week-16-injury-report-49ers-vs-chiefs-2026"
+     "u": "https://www.chiefs.com/news/week-16-inactive-players-49ers-vs-chiefs"
     },
     {
      "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nfl/articles/chiefs-49ers-week-16-final-221500247.html"
-    },
-    {
-     "f": "TheSpread",
-     "u": "https://www.thespread.com/nfl-articles/49ers-vs-chiefs-odds-preview-december-27-2026/"
+     "u": "https://sports.yahoo.com/nfl/articles/49ers-inactives-niners-depth-tested-200621865.html"
     }
    ]
   },
@@ -983,45 +979,45 @@
    ]
   },
   "401893007": {
-   "t": 1798383635303,
+   "t": 1798405233567,
    "n1": 1798383635303,
    "j": {
     "id": "L",
     "l": null
    },
    "v": "pasa",
-   "c": "Blues llega en racha y Rangers sigue sin Shesterkin",
-   "m": "En contra: Rangers le ganó 3-1 en noviembre y a Blues le crean bastante. No alcanza para tumbarla, porque Blues llega casi completo.",
+   "c": "El portero de Rangers no está claro y Garand ya le ganó a Blues",
+   "m": "Unos esperan a Korpisalo y otros a Garand, que paró casi todo en el 3-1 de noviembre. No basta: Blues llega casi completo y con Hofer previsto.",
    "d": [
     [
      "Portero de Rangers",
-     "Shesterkin está fuera por lesión; se espera a Garand, sin confirmar."
+     "Sin confirmar en lo que leí. Se han turnado este mes: Korpisalo ganó el último juego y Garand ganó a Blues en noviembre."
     ],
     [
      "Portero de Blues",
-     "Se espera a Hofer, el titular de casi todo el año, pero no está confirmado."
+     "Se espera a Hofer, que le quitó el puesto a Binnington. Tampoco lo vi confirmado."
     ],
     [
-     "Racha",
-     "Blues ganó sus cuatro últimos, todos fuera de casa."
+     "Quién juega en Blues",
+     "Thomas y Snuggerud salen en la primera línea prevista. Buchnevich juega pese a un corte en la barbilla. Falta Dube."
     ],
     [
-     "Entre ellos",
-     "Rangers ganó 3-1 el 3 de noviembre y se llevó los tres últimos cruces."
+     "Rangers",
+     "Lafreniere y Fox están en la alineación prevista. Lafreniere suma puntos en siete juegos seguidos."
     ]
    ],
    "n": [
     {
-     "f": "NHL.com",
+     "f": "NHL",
      "u": "https://www.nhl.com/news/new-york-rangers-st-louis-blues-game-preview-december-27-2026"
     },
     {
-     "f": "Blues",
-     "u": "https://www.nhl.com/blues/news/preview-blues-vs-rangers"
+     "f": "Forever Blueshirts",
+     "u": "https://www.foreverblueshirts.com/new-york-rangers-news/preview-lines-notes-how-to-watch-first-game-after-holiday-break-vs-blues"
     },
     {
-     "f": "Squawka",
-     "u": "https://www.squawka.com/ca/news/nhl/rangers-vs-blues-prediction-team-news/"
+     "f": "The Spread",
+     "u": "https://www.thespread.com/nhl-articles/rangers-vs-blues-prediction-picks-12-27-2026/"
     }
    ]
   },
@@ -1955,5 +1951,5 @@
    ]
   }
  },
- "hecho": 1798401560805
+ "hecho": 1798405233567
 }
