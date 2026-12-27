@@ -130,88 +130,76 @@
    ]
   },
   "401873146": {
-   "t": 1798369249656,
+   "t": 1798390887600,
    "n1": 1798369249656,
    "j": {
     "id": "GV",
     "l": 17.5
    },
-   "v": "opinion",
-   "c": "Bucs sin Irving ni Wirfs; en el primer partido hizo solo 16",
-   "m": "Tampa pierde a su mejor corredor y a su mejor bloqueador, y Mayfield viene de un partido malo. Ya le ganó a Atlanta 16-0 corriendo mucho, sin llegar a 18.",
+   "v": "pasa",
+   "c": "Atlanta va sin dos defensas y Tampa conserva a sus receptores",
+   "m": "Tampa pierde a Irving, pero Tucker viene de una gran tarde. El 16-0 de octubre fue bajo mucha lluvia y hoy se juega bajo techo.",
    "d": [
     [
-     "Bajas de Bucs",
-     "Irving fuera de este juego y Wirfs fuera por la temporada"
+     "Inactivos de Tampa",
+     "Lista oficial: Irving, Winfield, Keegan, Pyburn y Stick. Godwin y Egbuka no están en ella."
     ],
     [
-     "Quarterback",
-     "Juega Mayfield, sano; le interceptaron dos pases contra New Orleans"
+     "Inactivos de Atlanta",
+     "Faltan Bowman y Henderson atrás, y Bijan Robinson y London en ataque."
     ],
     [
-     "Primer partido",
-     "16-0 para Tampa, en campo mojado; hoy es bajo techo"
-    ],
-    [
-     "A favor de la jugada",
-     "Hizo 20 o más en sus últimos cinco, y Tucker corrió bien el domingo"
+     "El riesgo",
+     "Sin Wirfs, a Mayfield lo pueden presionar más, y Tampa pasa poco por aire."
     ]
    ],
    "n": [
     {
-     "f": "TheSpread",
-     "u": "https://www.thespread.com/nfl-articles/buccaneers-vs-falcons-odds-preview-december-27-2026/"
+     "f": "Buccaneers",
+     "u": "https://www.buccaneers.com/news/bucs-falcons-inactives-alex-anzalone-overcomes-ankle-injury-again"
     },
     {
-     "f": "Winners and Whiners",
-     "u": "https://winnersandwhiners.com/free-picks/nfl/buccaneers-vs-falcons-picks-prediction-odds-and-line-movement-for-sunday-december-27-2026"
-    },
-    {
-     "f": "NFL.com",
-     "u": "https://www.nfl.com/news/nfl-week-16-injury-report-2026-season"
+     "f": "Buccaneers, previa",
+     "u": "https://www.buccaneers.com/news/2026-game-preview-buccaneers-falcons-week-16"
     }
    ]
   },
   "401873149": {
-   "t": 1798369249656,
+   "t": 1798390887600,
    "n1": 1798369249656,
    "j": {
     "id": "PV",
     "l": 9.5
    },
    "v": "pasa",
-   "c": "Ravens sigue sin Lamar Jackson y juega partidos cerrados",
-   "m": "Arranca Brissett, que todavía no gana con Baltimore. Sus últimos cinco partidos se decidieron por tres puntos o menos, y Cleveland ya le ganó en octubre.",
+   "c": "Baltimore no gana desde octubre y va sin Lamar",
+   "m": "Arranca Brissett, que no ha ganado con Baltimore. El riesgo es Sanders, que perdió tres balones la semana pasada, pero no alcanza para tumbarla.",
    "d": [
     [
-     "Quarterbacks",
-     "Brissett por Ravens y Shedeur Sanders por Browns"
+     "Quién lanza",
+     "Brissett por Baltimore, confirmado por su técnico; Shedeur Sanders por Cleveland."
     ],
     [
-     "Bajas de Ravens",
-     "Fuera Mike Green, su líder en capturas; Hamilton y Humphrey en duda"
+     "Ya se vieron",
+     "Cleveland ganó 13-10 en octubre, también sin Lamar Jackson."
     ],
     [
-     "Primer partido",
-     "Browns ganó 13-10 en octubre"
+     "Récord",
+     "Cleveland 8-6; Baltimore 4-9 y un empate, 13-13 con Pittsburgh."
     ],
     [
-     "Lo que preocupa",
-     "Sanders perdió tres balones el domingo pasado"
+     "Sin confirmar",
+     "No vi la lista final de inactivos de este partido."
     ]
    ],
    "n": [
     {
-     "f": "ESPN",
-     "u": "https://www.espn.com/nfl/preview/_/gameId/401873149"
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/football/player-news/2026-12-22/minter-brissett-will-start-against-browns"
     },
     {
-     "f": "TheSpread",
-     "u": "https://www.thespread.com/nfl-articles/browns-vs-ravens-odds-preview-december-27-2026/"
-    },
-    {
-     "f": "Ebony Bird",
-     "u": "https://ebonybird.com/ravens-final-injury-report-mike-green-out-kyle-hamilton-questionable-and-more"
+     "f": "Baltimore Chronicle",
+     "u": "https://baltimorechronicle.com/sport/ravens-vs-browns-december-27-kickoff-tv-winless-streak/"
     }
    ]
   },
@@ -427,37 +415,41 @@
    }
   },
   "401878735": {
-   "t": 1798380053359,
+   "t": 1798390887600,
    "n1": 1798369249656,
    "j": {
-    "id": "o25",
+    "id": "Vg2",
     "l": null
    },
    "v": "opinion",
-   "c": "Faltan goleadores: Palace sin Mateta ni Sarr, Arsenal sin Saka",
-   "m": "La racha de goles es cierta, pero hoy faltan atacantes en los dos lados y Arsenal anota poco fuera de casa.",
+   "c": "Arsenal va sin Saka y fuera de casa le cuesta meter dos",
+   "m": "Sus dos últimas salidas de liga acabaron 1-1, y los goles de su racha llegaron en casa. A favor: Palace recibe muchos goles en su campo.",
    "d": [
     [
+     "Baja clave",
+     "Saka está fuera; varias previas coinciden."
+    ],
+    [
+     "Salidas recientes",
+     "1-1 con Brentford y 1-1 con Tottenham; los 4-1 y 3-2 fueron en casa."
+    ],
+    [
      "Palace",
-     "Mateta tiene una lesión de semanas y Sarr no está disponible. Strand Larsen, que podría ser su relevo, es duda."
+     "Mateta apunta a baja y Sarr está fuera: Arsenal puede ganar sin tener que buscar más goles."
     ],
     [
-     "Arsenal",
-     "Saka sigue fuera; su técnico no quiere apurarlo. De visita llevan 9 goles en 8 partidos."
-    ],
-    [
-     "A favor de la jugada",
-     "Arsenal lleva semanas sin dejar su arco en cero y Palace también tiene bajas atrás."
+     "Sin confirmar",
+     "Todavía no salen las alineaciones."
     ]
    ],
    "n": [
     {
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/crystal-palace-vs-arsenal-lineups-team-news-mateta-chilwell-27-december.html"
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/soccer/crystal-palace-vs-arsenal-predicted-lineups-premier-league-12-27-26"
     },
     {
-     "f": "Football Faithful",
-     "u": "https://thefootballfaithful.com/crystal-palace-vs-arsenal-match-preview/"
+     "f": "Squawka",
+     "u": "https://www.squawka.com/us/news/premier-league/match-preview-crystal-palace-vs-arsenal-27-12-26-premier-league/"
     }
    ]
   },
@@ -1783,31 +1775,31 @@
    ]
   },
   "401910203": {
-   "t": 1798383635303,
+   "t": 1798390887600,
    "n1": 1798383635303,
    "j": {
-    "id": "ML",
-    "l": 2.5
+    "id": "UV",
+    "l": 117.5
    },
    "v": "pasa",
-   "c": "Haliburton no juega, Indiana jugó anoche y Jokic sí está",
-   "m": "En contra: Denver perdió sus dos últimos en casa y le faltan suplentes. Pero los datos de OVA son ciertos y Jokic y Murray salen como titulares.",
+   "c": "Indiana jugó anoche y sigue sin Haliburton",
+   "m": "Llega cansada, en el quinto partido de la gira, y ya se quedó en 102 contra Denver. En contra: anoche hizo 118 y hace una semana 132.",
    "d": [
     [
-     "Indiana",
-     "Fuera Haliburton, Sheppard y Quenton Jackson. Ayer ganó 118-114 en Utah."
+     "Quién falta",
+     "Haliburton, Quenton Jackson y Sheppard, fuera por Indiana."
+    ],
+    [
+     "Cansancio",
+     "Ganó 118-114 en Utah anoche; ha ganado 2 de 7 cuando juega dos días seguidos."
+    ],
+    [
+     "Ya se vieron",
+     "Denver ganó 114-102 en noviembre, en México."
     ],
     [
      "Denver",
-     "Jokic y Murray se esperan de titulares. DeRozan no está y Hachimura es duda por enfermedad."
-    ],
-    [
-     "En casa",
-     "Denver perdió ahí con Atlanta y Lakers, pero después ganó tres seguidos fuera."
-    ],
-    [
-     "Entre ellos",
-     "Denver ganó 114-102 en noviembre."
+     "Hachimura en duda; DeRozan y Brazile fuera."
     ]
    ],
    "n": [
@@ -1816,8 +1808,8 @@
      "u": "https://www.nba.com/pacers/news/preview-pacers-nuggets-261227"
     },
     {
-     "f": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/games/2026-12-27-ind-at-den"
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/denver-nuggets/injury-report-vs-pacers-december-27/"
     }
    ]
   },
@@ -1857,6 +1849,41 @@
     {
      "f": "iHeart",
      "u": "https://iheartsportsbayarea.iheart.com/content/2026-12-27-timberwolves-vs-warriors-injury-report-dec-27/"
+    }
+   ]
+  },
+  "401910205": {
+   "t": 1798390887600,
+   "n1": 1798390887600,
+   "j": {
+    "id": "MV",
+    "l": 5.5
+   },
+   "v": "opinion",
+   "c": "Sin Embiid, a Philadelphia le cuesta ganar por varios puntos",
+   "m": "Tiene buen récord, pero en la temporada recibe más puntos de los que mete y perdió 6 de sus últimos 10. A favor: los Clippers juegan dos días seguidos.",
+   "d": [
+    [
+     "Embiid",
+     "Dos fuentes lo dan fuera y otra muy en duda, por el tobillo izquierdo."
+    ],
+    [
+     "Fuera de casa",
+     "Perdió por 32 en Orlando y por 11 en Charlotte antes de ganar por 22 a los Lakers."
+    ],
+    [
+     "Clippers",
+     "Garland, Beal y Miller salían como bajas ayer; su reporte de hoy no había salido."
+    ]
+   ],
+   "n": [
+    {
+     "f": "StatChasers",
+     "u": "https://statchasers.com/nba/la-clippers-vs-philadelphia-76ers/2026-12-27/"
+    },
+    {
+     "f": "Roundtable",
+     "u": "https://roundtable.io/sports/nba/76ers/game-day/76ers-vs-clippers-injury-report-joel-embiids-status-revealed"
     }
    ]
   },
@@ -1904,5 +1931,5 @@
    ]
   }
  },
- "hecho": 1798387221717
+ "hecho": 1798390887600
 }
