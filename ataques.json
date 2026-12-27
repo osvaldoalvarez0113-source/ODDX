@@ -1096,41 +1096,45 @@
    ]
   },
   "401893011": {
-   "t": 1798383635303,
+   "t": 1798415980606,
    "n1": 1798383635303,
    "j": {
     "id": "PL",
     "l": 1.5
    },
    "v": "opinion",
-   "c": "MacKinnon ya volvió: las derrotas de Colorado fueron sin él",
-   "m": "La mala racha en que se apoya OVA fue con MacKinnon lesionado. Volvió el 20 de diciembre con dos goles, y a Anaheim le falta Terry.",
+   "c": "MacKinnon ya volvió: la mala racha de Colorado fue sin él",
+   "m": "OVA se apoya en derrotas de cuando MacKinnon estaba lesionado. Hoy sale en la primera línea, y la portería de Anaheim viene floja, juegue quien juegue.",
    "d": [
     [
      "MacKinnon",
-     "Faltó 16 juegos, regresó el día 20 y hoy sale en la primera línea."
+     "Regresó en el último juego, que Colorado ganó 5-4 en tiempo extra. Hoy va con Lehkonen y Necas; Makar también juega."
     ],
     [
-     "Portero de Colorado",
-     "Es cierto que falta Blackwood. Iría Wedgewood o Nabokov, sin confirmar."
+     "Porteros",
+     "Ninguno está confirmado. Se espera a Wedgewood por Colorado; por Anaheim, una fuente pone a Dostal y otra nombra primero a Husso."
     ],
     [
-     "Anaheim",
-     "Troy Terry sigue fuera por lesión."
+     "Bajas",
+     "Es cierto que falta Blackwood, y Manson sigue fuera. En Anaheim no están Terry, Washe ni Malott."
     ],
     [
-     "Entre ellos",
-     "Colorado ganó 4-0 en noviembre, con Wedgewood en la portería."
+     "A favor de la jugada",
+     "Colorado solo ha ganado una vez en tiempo normal desde el 5 de diciembre."
     ]
    ],
    "n": [
     {
-     "f": "Last Word on Sports",
-     "u": "https://lastwordonsports.com/hockey/2026/12/27/nhl-predictions-col-ana-sun/"
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/colorado-avalanche-anaheim-ducks-game-preview-december-27-2026"
     },
     {
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-colorado-avalanche-at-anaheim-ducks-with-line-combinations-12-27-2026/"
+     "f": "Colorado Hockey Now (Yahoo)",
+     "u": "https://sports.yahoo.com/nhl/articles/avalanche-game-37-anaheim-ducks-211717718.html"
+    },
+    {
+     "f": "Last Word on Sports",
+     "u": "https://lastwordonsports.com/hockey/2026/12/27/nhl-predictions-col-ana-sun/"
     }
    ]
   },
@@ -1974,5 +1978,5 @@
    ]
   }
  },
- "hecho": 1798412399066
+ "hecho": 1798415980606
 }
