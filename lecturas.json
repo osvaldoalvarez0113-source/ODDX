@@ -2962,12 +2962,12 @@
    }
   },
   "401893007": {
-   "t": 1798389577062,
+   "t": 1798407538586,
    "n1": 1798389577062,
    "l": [
-    "Los Blues llegan bien: ganaron cuatro de los últimos cinco y en casa son un equipo serio. Buchnevich se llevó un golpe en la barbilla en la práctica del sábado, pero su técnico dijo que juega, así que el ataque sale casi completo.",
-    "Los Rangers vienen con la enfermería llena. No está Shesterkin, su portero titular, y tampoco Tolvanen, Bjorkstrand, Veleno ni Smits. En la alineación proyectada aparecen Garand y Korpisalo en la portería, pero no encontré confirmado cuál de los dos empieza; tampoco el de los Blues, donde salen Hofer y Binnington. Fuera de casa, Nueva York pierde más de lo que gana.",
-    "Lo que no cuadra del todo: a los Blues les tiran mucho y deberían recibir más goles de los que reciben, así que los Rangers van a tener sus ratos. Los dos descansaron cinco días y el arranque puede salir trabado. Aun así, me imagino a los Blues encontrando goles contra una portería sin su titular, en un juego más parejo de lo que dicen las rachas."
+    "Los Blues llegan bien: ganaron cuatro de los últimos cinco y en casa son un equipo serio. Buchnevich se llevó un golpe en la barbilla en la práctica del sábado, pero su técnico dijo que juega, y Robert Thomas y Snuggerud salen en la alineación proyectada, así que el ataque está casi completo. En la portería ya está confirmado Joel Hofer, el que más ha jugado este año.",
+    "En los Rangers ya se sabe quién ataja: Joonas Korpisalo, confirmado. Es el suplente que cubre la baja larga de Shesterkin, y este año le han metido más de tres goles por juego. También faltan Tolvanen, Bjorkstrand, Veleno y Smits, pero el equipo ya lleva tiempo sin varios de ellos. Lafreniere y Fox sí salen en la alineación proyectada. Fuera de casa, Nueva York pierde más de lo que gana.",
+    "Lo que no cuadra del todo: a los Blues les tiran mucho y deberían recibir más goles de los que reciben, así que los Rangers van a tener sus ratos. Los dos descansaron cinco días y el arranque puede salir trabado. Aun así, me imagino a los Blues encontrando goles contra Korpisalo, en un juego más parejo de lo que dicen las rachas."
    ],
    "f": {
     "l": [
@@ -2977,13 +2977,13 @@
      ],
      [
       "Torey Krug",
-      "lista de lesionados"
+      "tobillo, lista de lesionados"
      ]
     ],
     "v": [
      [
       "Igor Shesterkin",
-      "parte baja del cuerpo"
+      "rodilla derecha, fuera toda la temporada"
      ],
      [
       "Eeli Tolvanen",
@@ -3009,9 +3009,14 @@
    },
    "n": [
     {
-     "t": "Shesterkin sigue fuera; Garand y Korpisalo son los porteros proyectados de los Rangers, sin titular confirmado.",
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/new-york-rangers-st-louis-blues-game-preview-december-27-2026"
+     "t": "Joonas Korpisalo está confirmado en la portería de los Rangers.",
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies"
+    },
+    {
+     "t": "Joel Hofer está confirmado en la portería de los Blues.",
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies"
     },
     {
      "t": "Buchnevich juega con los Blues pese al golpe en la barbilla del sábado, según el técnico Jim Montgomery.",
@@ -3022,9 +3027,9 @@
    "p": {
     "id": "GL",
     "l": 2.5,
-    "t": "Los Blues juegan en casa, vienen anotando y enfrente no está Shesterkin, el portero titular de los Rangers.",
-    "p": 0.669,
-    "c": 66,
+    "t": "Está confirmado que ataja Korpisalo, el suplente de Shesterkin, que recibe más de tres goles por juego, y los Blues salen con su ataque casi completo.",
+    "p": 0.677,
+    "c": 67,
     "n": "Blues más de 2.5 goles"
    }
   },
@@ -4771,5 +4776,5 @@
    }
   }
  },
- "hecho": 1798403950608
+ "hecho": 1798407538586
 }
