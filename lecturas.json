@@ -1104,6 +1104,94 @@
     "n": "Aston Villa o empate"
    }
   },
+  "401879195": {
+   "t": 1798342725454,
+   "n1": 1798342725454,
+   "l": [
+    "El United llega último de la tabla y con el agua al cuello: Pochettino perdió cinco de sus primeros seis partidos de liga y viene de caer 3-2 con Arsenal. En casa sí ataca y sale a proponer, pero atrás se le abre todo: le meten más de dos por partido en Old Trafford. Y la defensa llega remendada, sin Yoro y con De Ligt y Lisandro Martínez en duda.",
+    "Forest viene más tranquilo: no ha perdido en sus últimos cinco y le acaba de ganar 2-1 a Everton. Glasner juega con tres centrales y dos carrileros, espera y sale con Gibbs-White, Ndoye y Delap. Murillo faltó al último por sanción y ya puede jugar. Lo que no cuadra es que fuera de casa casi no gana: lo suyo ahí es empatar.",
+    "Me lo imagino con el United empujando, con la vuelta posible de Cunha arriba, y dejando espacios atrás. Mbeumo salió tocado del tobillo contra Arsenal y las fuentes no se ponen de acuerdo en si será titular. Veo goles de los dos lados y un partido que al United le cuesta cerrar."
+   ],
+   "f": {
+    "l": [
+     [
+      "Manuel Ugarte",
+      "rodilla"
+     ],
+     [
+      "Benjamin Sesko",
+      "espinilla"
+     ],
+     [
+      "Carlos Baleba",
+      "muslo"
+     ],
+     [
+      "Leny Yoro",
+      "muslo"
+     ],
+     [
+      "Lisandro Martínez",
+      "en duda, golpe"
+     ],
+     [
+      "Matthijs de Ligt",
+      "en duda, golpe"
+     ],
+     [
+      "Bryan Mbeumo",
+      "en duda, tobillo"
+     ]
+    ],
+    "v": [
+     [
+      "Nicolo Savona",
+      "rodilla"
+     ],
+     [
+      "Chris Wood",
+      "muslo"
+     ],
+     [
+      "James McAtee",
+      "en duda, muslo"
+     ],
+     [
+      "Nicolas Dominguez",
+      "en duda, muslo"
+     ],
+     [
+      "Murillo",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "El United es último y Pochettino perdió cinco de sus seis partidos de liga; siguen fuera Ugarte, Sesko, Baleba y Yoro.",
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/man-utd/injury-news/team-news/man-united-vs-nottingham-forest-injury-suspension-list-predicted-xis_611818.html"
+    },
+    {
+     "t": "Murillo ya cumplió su sanción y vuelve a estar disponible para Forest.",
+     "f": "Khel Now",
+     "u": "https://khelnow.com/football/manchester-united-vs-nottingham-forest-preview-premier-league-202612"
+    },
+    {
+     "t": "Cunha podría volver como delantero centro del United, con Rashford por la izquierda.",
+     "f": "Sports Illustrated",
+     "u": "https://si.com/soccer/man-utd-vs-nottingham-forest-predicted-lineups-premier-league-12-27-26"
+    }
+   ],
+   "p": {
+    "id": "XV",
+    "l": null,
+    "t": "El United pierde casi siempre con Pochettino y tiene la defensa remendada, y Forest lleva cinco sin perder y fuera saca muchos empates.",
+    "p": 0.539,
+    "c": 54,
+    "n": "Nottm Forest o empate"
+   }
+  },
   "401879196": {
    "t": 1798295992570,
    "n1": 1798249235546,
@@ -2949,5 +3037,5 @@
    }
   }
  },
- "hecho": 1798339202329
+ "hecho": 1798342725454
 }
