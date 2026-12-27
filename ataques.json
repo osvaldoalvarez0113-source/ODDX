@@ -258,6 +258,45 @@
     }
    ]
   },
+  "401873154": {
+   "t": 1798387221717,
+   "n1": 1798387221717,
+   "j": {
+    "id": "PV",
+    "l": 1.5
+   },
+   "v": "pasa",
+   "c": "Vuelve Lawrence y Jacksonville todavía se juega algo",
+   "m": "Lo mejor en contra es que Dallas anota mucho, juega en casa y Jacksonville tiene la línea tocada. No alcanza: la defensa de Dallas es de las peores.",
+   "d": [
+    [
+     "Mariscal de Jacksonville",
+     "Lawrence ya salió del protocolo de conmoción y va a empezar."
+    ],
+    [
+     "Racha de Dallas",
+     "Lleva tres derrotas seguidas y ya está fuera de los playoffs."
+    ],
+    [
+     "Lo que se juega",
+     "Jacksonville ya ganó su división, pero pelea un mejor puesto."
+    ],
+    [
+     "Sin confirmar",
+     "Travis Hunter no practicó el jueves por el pulgar. No vi el reporte final de bajas."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Yahoo: Lawrence",
+     "u": "https://sports.yahoo.com/nfl/article/trevor-lawrence-clears-concussion-protocol-will-start-for-jaguars-in-week-16-game-against-cowboys-195901711.html"
+    },
+    {
+     "f": "Yahoo: bajas",
+     "u": "https://sports.yahoo.com/nfl/articles/jaguars-week-16-injury-report-144217392.html"
+    }
+   ]
+  },
   "401878732": {
    "t": 1798311712763,
    "n1": 1798282988288,
@@ -466,41 +505,41 @@
    ]
   },
   "401879195": {
-   "t": 1798383635303,
+   "t": 1798387221717,
    "n1": 1798340367878,
    "j": {
     "id": "Vg1",
     "l": null
    },
    "v": "pasa",
-   "c": "Al United le faltan tres centrales y Forest llega bien",
-   "m": "Lo mejor en contra es que Forest no tiene a Wood y mete poco. No alcanza: la defensa del United llega muy remendada.",
+   "c": "Confirmado: la defensa del United sigue sin tres centrales",
+   "m": "Lo mejor en contra es que Igor Jesus queda en la banca y Forest mete poco. No alcanza: ataca con Delap, Gibbs-White y Ndoye contra una zaga parchada.",
    "d": [
     [
+     "Alineaciones",
+     "Ya salieron y tres medios dan los mismos once."
+    ],
+    [
      "Defensa del United",
-     "Su técnico dijo que Lisandro Martínez y De Ligt no llegan; Yoro también está fuera."
+     "De Ligt, Martínez y Yoro no están. Shaw juega de central y Dorgu entra por la izquierda."
+    ],
+    [
+     "Portero",
+     "Lammens es titular y todavía no termina un partido de esta temporada sin recibir gol."
     ],
     [
      "Ataque de Forest",
-     "Wood sigue lesionado. McAtee y Domínguez ya entrenan y pueden ir convocados."
-    ],
-    [
-     "Cómo llega Forest",
-     "Lleva cinco partidos de liga sin perder; el último, 2-1 al Everton."
-    ],
-    [
-     "Alineaciones",
-     "Al revisar todavía no habían salido las oficiales."
+     "Empiezan Delap, Gibbs-White y Ndoye."
     ]
    ],
    "n": [
     {
-     "f": "Last Word on Sports",
-     "u": "https://lastwordonsports.com/football/2026/12/27/manchester-united-vs-nottingham-forest-confirmed-lineups/"
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/man-utd/news/no-cunha-dalot-dropped-man-utd-forest-team-news-confirmed_611897.html"
     },
     {
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/man-utd/injury-news/team-news/man-united-vs-nottingham-forest-injury-suspension-list-predicted-xis_611818.html"
+     "f": "Man Utd News",
+     "u": "https://manutdnews.com/confirmed-man-united-xi-vs-forest-pochettino-makes-two-changes-dorgu-returns-dalot-dropped"
     }
    ]
   },
@@ -1674,41 +1713,37 @@
    ]
   },
   "401910201": {
-   "t": 1798380053359,
+   "t": 1798387221717,
    "n1": 1798376497171,
    "j": {
-    "id": "GV",
-    "l": 100.5
+    "id": "GL",
+    "l": 103.5
    },
-   "v": "opinion",
-   "c": "El ataque de Portland viene flojo y visita a una buena defensa",
-   "m": "Portland jugó ayer, sigue sin tres jugadores y en sus últimos 10 anota menos de lo normal. Detroit juega lento y defiende bien.",
+   "v": "pasa",
+   "c": "A Detroit le faltan piezas, pero sigue pasando de 103",
+   "m": "Lo mejor en contra: sin Cunningham, Collins ni Prince, y los dos jugaron ayer. Aun así, Detroit pasó de 103 en cuatro de sus últimos cinco.",
    "d": [
     [
-     "Bajas de Portland",
-     "Lillard, Sharpe y Krejci siguen fuera."
+     "Bajas de Detroit",
+     "Cunningham, Collins y Prince están fuera. Duren sigue en duda por el muslo."
     ],
     [
-     "Sus últimos partidos",
-     "Hizo 95 en Brooklyn, y los 104 de Boston y los 119 de Charlotte fueron con tiempo extra."
+     "Sus puntos",
+     "En sus últimos 10 partidos promedia 111, casi igual que en toda la temporada."
     ],
     [
-     "Detroit",
-     "Está entre los que menos puntos reciben y entre los de ritmo más lento."
-    ],
-    [
-     "A favor de la jugada",
-     "Ayer Portland hizo 113, Detroit también jugó ayer y le cuesta cerrar el rebote."
+     "Defensa de Portland",
+     "En sus últimos 10 recibe 113 por partido y viene de tres derrotas seguidas."
     ]
    ],
    "n": [
     {
-     "f": "Statchasers",
-     "u": "https://statchasers.com/nba/detroit-pistons-vs-portland-trail-blazers/2026-12-27/"
+     "f": "Yahoo Sports (AP)",
+     "u": "https://sports.yahoo.com/nba/articles/portland-faces-detroit-3-game-070324944.html"
     },
     {
-     "f": "ESPN",
-     "u": "https://www.espn.co.uk/nba/game/_/gameId/401910201/trail-blazers-pistons"
+     "f": "iHeart",
+     "u": "https://550thezone.iheart.com/content/2026-12-27-trail-blazers-vs-pistons-injury-report-dec-27/"
     }
    ]
   },
@@ -1785,7 +1820,89 @@
      "u": "https://hoopsnightly.com/games/2026-12-27-ind-at-den"
     }
    ]
+  },
+  "401910204": {
+   "t": 1798387221717,
+   "n1": 1798387221717,
+   "j": {
+    "id": "PV",
+    "l": 5.5
+   },
+   "v": "pasa",
+   "c": "Curry apunta a jugar, pero a Warriors le falta medio equipo",
+   "m": "La noticia detrás del precio puede ser que Edwards no juega y Curry sí. No alcanza: Warriors perdió seis de siete y tiene cuatro bajas.",
+   "d": [
+    [
+     "Curry",
+     "Sale como probable por el codo y se espera que juegue."
+    ],
+    [
+     "Bajas de Warriors",
+     "Butler, Moody, Melton y Porzingis están fuera."
+    ],
+    [
+     "Bajas de Minnesota",
+     "Edwards está fuera por la rodilla. Kuminga y otros están en duda."
+    ],
+    [
+     "En contra",
+     "Warriors es fuerte en casa y ya le ganó a Minnesota en octubre, por cinco."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/golden-state-warriors-release-injury-075947504.html"
+    },
+    {
+     "f": "iHeart",
+     "u": "https://iheartsportsbayarea.iheart.com/content/2026-12-27-timberwolves-vs-warriors-injury-report-dec-27/"
+    }
+   ]
+  },
+  "401910206": {
+   "t": 1798387221717,
+   "n1": 1798387221717,
+   "j": {
+    "id": "PL",
+    "l": 5.5
+   },
+   "v": "opinion",
+   "c": "Doncic casi seguro no juega y Memphis viene arrollando",
+   "m": "Lo que dice OVA es cierto, pero Doncic pasó a dudoso. Lakers perdió por 22 sus dos últimos y Memphis ganó tres seguidos por 12 o más.",
+   "d": [
+    [
+     "Doncic",
+     "Dudoso por un golpe en el muslo derecho. Tampoco jugó en Navidad, cuando Lakers perdió por 22."
+    ],
+    [
+     "Ty Jerome",
+     "Cierto: sigue fuera. Pero Memphis viene ganando con esas bajas."
+    ],
+    [
+     "Cansancio",
+     "Cierto: Memphis jugó ayer, pero le ganó por 22 a Clippers en la misma ciudad y no tuvo que viajar."
+    ],
+    [
+     "A favor de OVA",
+     "Lakers ya ganó en Denver sin Doncic este mes, y Reaves está sano."
+    ]
+   ],
+   "n": [
+    {
+     "f": "ClutchPoints",
+     "u": "https://clutchpoints.com/nba/los-angeles-lakers/lakers-vs-grizzlies-injury-report-luka-doncic-playing-tonight"
+    },
+    {
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401910206"
+    },
+    {
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/los-angeles-lakers/injury-report-vs-grizzlies-december-27/"
+    }
+   ]
   }
  },
- "hecho": 1798383635303
+ "hecho": 1798387221717
 }
