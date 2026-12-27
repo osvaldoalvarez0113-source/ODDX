@@ -1046,15 +1046,19 @@
    }
   },
   "401873152": {
-   "t": 1798371588801,
+   "t": 1798403950608,
    "n1": 1798371588801,
    "l": [
     "Es el último partido de los Raiders en su casa, y se juntan dos quarterbacks jóvenes que fueron primeros del draft: Cam Ward con Tennessee y Fernando Mendoza con Las Vegas. Mendoza ha sido el titular en las últimas semanas y todo apunta a que sigue, aunque no vi el anuncio oficial para este domingo.",
     "Los Raiders recuperan entero a Brock Bowers, que entrenó completo, y eso compensa que falte Michael Mayer. Enfrente tienen una defensa que recibe muchos puntos y que pierde a John Franklin-Myers y Truman Jones. Viene de frenar a Indianápolis, pero antes casi todos le habían anotado bastante.",
-    "Tennessee llega mejor de lo que dice su récord: Ward está en su mejor racha y Tony Pollard corre muy bien. Lo que lo complica es que no están Carnell Tate ni Wan'Dale Robinson. La defensa de Las Vegas también deja jugar, y más si Maxx Crosby, en duda por el hombro, no puede. Lo imagino abierto y con puntos de los dos lados; veo más claro que los Raiders anoten que saber quién gana."
+    "Tennessee llega mejor de lo que dice su récord: Ward está en su mejor racha y Tony Pollard corre muy bien. Lo que lo complica es que no están Carnell Tate ni Wan'Dale Robinson. Pero ya es oficial que Maxx Crosby no juega por el hombro, y tampoco Jeremy Chinn: Ward debería tener más tiempo para tirar contra una defensa que ya dejaba jugar. Lo imagino abierto y con puntos de los dos lados; veo más claro que los Raiders anoten que saber quién gana."
    ],
    "f": {
     "l": [
+     [
+      "Maxx Crosby",
+      "hombro"
+     ],
      [
       "Michael Mayer",
       "rodilla"
@@ -1062,10 +1066,6 @@
      [
       "Jeremy Chinn",
       "espalda"
-     ],
-     [
-      "Maxx Crosby",
-      "hombro, en duda"
      ],
      [
       "Brock Bowers",
@@ -1093,9 +1093,14 @@
    },
    "n": [
     {
-     "t": "Mayer y Chinn no juegan, Crosby está en duda y Bowers quedó sin restricción.",
-     "f": "Raiders.com",
-     "u": "https://www.raiders.com/news/raiders-titans-week-16-injury-report"
+     "t": "Crosby quedó inactivo por el hombro; tampoco juegan Mayer ni Chinn.",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/maxx-crosby-is-inactive-for-raiders-titans-in-week-16"
+    },
+    {
+     "t": "Tate, Franklin-Myers y Truman Jones están entre los inactivos de Tennessee.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nfl/articles/titans-vs-las-vegas-raiders-193752003.html"
     },
     {
      "t": "Cam Ward llega en buena racha y Pollard firma su mejor temporada corriendo.",
@@ -1106,22 +1111,30 @@
    "p": {
     "id": "GL",
     "l": 21.5,
-    "t": "Con Bowers entero y en casa, enfrentan a una defensa que recibe mucho y llega sin dos hombres de su línea.",
-    "p": 0.721,
-    "c": 76,
+    "t": "Con Bowers disponible, enfrentan a una defensa que recibe mucho y llega sin Franklin-Myers ni Truman Jones en la línea.",
+    "p": 0.739,
+    "c": 75,
     "n": "Raiders más de 21.5 puntos"
    }
   },
   "401873153": {
-   "t": 1798371588801,
+   "t": 1798403950608,
    "n1": 1798371588801,
    "l": [
     "San Francisco tiene el mejor récord de los dos y se juega el primer lugar de su conferencia, pero visita a su bestia negra: Kyle Shanahan nunca le ha ganado a Kansas City con los 49ers. Llega con más descanso y con siete triunfos seguidos.",
-    "El problema es a quién le va a tirar Brock Purdy: no juegan Mike Evans ni Deebo Samuel, y en la línea falta Dominick Puni. Enfrente está una defensa de Kansas City que recibe pocos puntos, aunque por las yardas que permite debería haber recibido algo más. Fred Warner sí está listo, pero atrás falta Deommodore Lenoir y Dre Greenlaw está en duda.",
-    "Los Chiefs han perdido tres de los últimos cuatro, casi siempre por poco. Patrick Mahomes entrenó completo toda la semana, y habrá que ver si juega su centro, Creed Humphrey. El mismo Purdy espera un partido trabado los cuatro cuartos, y yo también: cerrado, con posesiones largas y decidido al final. Lo que no cuadra es esperar otra paliza de los 49ers con tantos receptores fuera."
+    "El problema es a quién le va a tirar Brock Purdy: quedó confirmado que no juegan Mike Evans ni Deebo Samuel, y en la línea falta Dominick Puni. Enfrente está una defensa de Kansas City que recibe pocos puntos, aunque por las yardas que permite debería haber recibido algo más. La buena noticia para San Francisco es que Fred Warner y Dre Greenlaw sí juegan; atrás falta Deommodore Lenoir.",
+    "Los Chiefs han perdido tres de los últimos cuatro, casi siempre por poco. Patrick Mahomes entrenó completo toda la semana y su centro, Creed Humphrey, sí juega. Lo raro es que dejaron fuera a su pateador, Harrison Butker, por decisión del técnico, y eso pesa si se define con un gol de campo. Lo veo trabado y cerrado hasta el final. Lo que no cuadra es esperar otra paliza de los 49ers con tantos receptores fuera."
    ],
    "f": {
     "l": [
+     [
+      "Harrison Butker",
+      "decisión del técnico"
+     ],
+     [
+      "Fred Johnson",
+      "inactivo"
+     ],
      [
       "Felix Anudike-Uzomah",
       "codo"
@@ -1132,7 +1145,7 @@
      ],
      [
       "Creed Humphrey",
-      "rodilla, en duda"
+      "disponible"
      ],
      [
       "Patrick Mahomes",
@@ -1157,12 +1170,12 @@
       "rodilla"
      ],
      [
-      "Dre Greenlaw",
-      "cuello, en duda"
+      "Isaac Guerendo",
+      "pectoral"
      ],
      [
-      "Isaac Guerendo",
-      "pectoral, en duda; falta que lo activen"
+      "Dre Greenlaw",
+      "disponible"
      ],
      [
       "Fred Warner",
@@ -1172,14 +1185,14 @@
    },
    "n": [
     {
-     "t": "Evans, Samuel, Lenoir y Puni no juegan con San Francisco.",
-     "f": "49ers.com",
-     "u": "https://www.49ers.com/news/evans-lenoir-puni-and-samuel-sr-ruled-out-vs-chiefs-practice-report-sfvskc"
+     "t": "Warner y Greenlaw juegan; Evans, Samuel, Puni y Lenoir quedaron inactivos.",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/football/player-news/2026-12-27/fred-warner-dre-greenlaw-active-vs-chiefs"
     },
     {
-     "t": "Mahomes entrenó completo; Creed Humphrey está en duda.",
-     "f": "Chiefs.com",
-     "u": "https://www.chiefs.com/news/week-16-injury-report-49ers-vs-chiefs-2026"
+     "t": "Creed Humphrey, que estaba en duda, sí juega con Kansas City.",
+     "f": "Arrowhead Pride",
+     "u": "https://www.arrowheadpride.com/kansas-city-chiefs-injuries/220521/chiefs-49ers-inactives-creed-humphrey-will-play"
     },
     {
      "t": "Shanahan no le ha ganado a Kansas City como técnico de los 49ers.",
@@ -1190,8 +1203,8 @@
    "p": {
     "id": "UV",
     "l": 28.5,
-    "t": "San Francisco va sin Evans ni Samuel a la casa de una defensa que recibe poco, y el partido pinta cerrado.",
-    "p": 0.649,
+    "t": "Confirmado que San Francisco va sin Evans, Samuel ni Puni, y enfrente hay una defensa que recibe poco.",
+    "p": 0.672,
     "c": 68,
     "n": "49ers menos de 28.5 puntos"
    }
@@ -4758,5 +4771,5 @@
    }
   }
  },
- "hecho": 1798400350596
+ "hecho": 1798403950608
 }
