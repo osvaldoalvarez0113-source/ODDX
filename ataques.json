@@ -624,49 +624,47 @@
    ]
   },
   "401893002": {
-   "t": 1798293691447,
+   "t": 1798336780653,
    "n1": 1798293691447,
    "j": {
     "id": "L",
     "l": null
    },
    "v": "pasa",
-   "c": "Flames viene mal, pero Canucks llega sin Pettersson ni Demko",
-   "m": "Los récords y las bajas son ciertos. La mala racha de Flames preocupa, pero Canucks llega con más bajas y no encontré con qué tumbarla.",
+   "c": "Calgary casi completo; Vancouver con más bajas.",
+   "m": "Los récords y las bajas principales cuadran con la NHL. Calgary no gana hace rato, pero no salió ninguna baja nueva que cambie el partido.",
    "d": [
     [
-     "Bajas de Canucks",
-     "Pettersson, el centro, está en duda día a día por un golpe en la cabeza. Demko, DeBrusk, Buium y Chytil siguen fuera."
+     "Porteros",
+     "Se espera a Wolf por Calgary y a Meriläinen por Vancouver. Ninguno de los dos está confirmado en lo que leí."
     ],
     [
-     "Bajas de Flames",
-     "Bahl no vuelve esta temporada; Parekh y Othmann también aparecen fuera."
+     "Bajas de Vancouver",
+     "Siguen fuera DeBrusk, Buium, Chytil, Demko y Brisebois. Un Elias Pettersson sale lesionado; el defensa del mismo nombre está en la alineación."
     ],
     [
-     "En contra",
-     "Canucks le ganó 4–1 en octubre, y Flames perdió sus últimos cinco."
+     "Bajas de Calgary",
+     "Fuera Bahl, Parekh y Othmann. Los dos últimos están cerca de volver."
     ],
     [
-     "Sin confirmar",
-     "Todavía no anuncian los porteros titulares de ninguno de los dos."
+     "Lo mejor en contra",
+     "Vancouver viene de ganarle 5-1 a Utah con Meriläinen en gran noche, y repite casi la misma alineación."
     ]
    ],
    "n": [
     {
-     "f": "Fox Sports",
-     "u": "https://www.foxsports.com/articles/nhl/flames-bring-losing-streak-into-home-matchup-against-the-canucks"
+     "f": "NHL",
+     "u": "https://www.nhl.com/news/vancouver-canucks-calgary-flames-game-preview-december-26-2026"
     },
     {
-     "f": "Covers",
-     "u": "https://www.covers.com/sport/hockey/nhl/matchup/382885"
+     "f": "Calgary Flames",
+     "u": "https://www.nhl.com/flames/news/projected-lineup-flames-vs-canucks-26-12-26"
+    },
+    {
+     "f": "The Hockey News",
+     "u": "https://sports.yahoo.com/nhl/articles/lineup-notes-bains-draws-meril-183922187.html"
     }
-   ],
-   "r": {
-    "duda": "Flames perdió cinco seguidos. ¿Se le puede creer como favorito?",
-    "pesa": "Crea más ocasiones de las que mete y enfrenta a un equipo que perdió 29 y llega sin Demko en el arco. Alcanza, pero sin sobrar.",
-    "ojo": "Flames recibe muchos goles, no tiene a Bahl atrás y Canucks ya le ganó 4–1 en octubre.",
-    "cambia": "Si Pettersson vuelve hoy con Canucks, yo esperaría."
-   }
+   ]
   },
   "401909097": {
    "t": 1798214728609,
@@ -1101,5 +1099,5 @@
    }
   }
  },
- "hecho": 1798333242921
+ "hecho": 1798336780653
 }
