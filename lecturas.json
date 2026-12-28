@@ -3444,6 +3444,146 @@
     "n": "Lightning menos de 3.5 goles"
    }
   },
+  "401893017": {
+   "t": 1798461591297,
+   "n1": 1798461591297,
+   "l": [
+    "Se cruzan dos equipos que vienen bien. San José lleva seis triunfos seguidos y Celebrini ha sumado puntos en 14 juegos al hilo; el sábado ganó en Las Vegas en penales. Winnipeg ganó cuatro de sus últimos cinco, el último en Minnesota con Skinner parando 30 tiros.",
+    "La racha de los Sharks tapa un problema: es de los equipos que más goles reciben y de los peores cuando juega con uno menos. Encima sigue sin Askarov, su portero principal, y lo esperado es que tape Nedeljkovic, el suplente. Por ahí van a entrar Connor y Scheifele.",
+    "Lo que complica a los Jets es que no está Vilardi y siguen moviendo las líneas; tampoco está DeMelo atrás, y eso le abre espacio a Celebrini. Me imagino un partido parejo, con ocasiones de los dos lados y Winnipeg encontrando sus goles. Ninguno de los dos porteros estaba confirmado al escribir esto."
+   ],
+   "f": {
+    "l": [
+     [
+      "Gabriel Vilardi",
+      "en la lista de lesionados, sin fecha de vuelta"
+     ],
+     [
+      "Dylan DeMelo",
+      "lesión de la parte baja, el técnico dice que le falta"
+     ],
+     [
+      "Nico Daws",
+      "portero, en la lista de lesionados"
+     ]
+    ],
+    "v": [
+     [
+      "Yaroslav Askarov",
+      "portero, mano, semana a semana"
+     ],
+     [
+      "Michael Misa",
+      "en duda, parte alta del cuerpo"
+     ],
+     [
+      "Igor Chernyshov",
+      "en duda, viaja con el equipo"
+     ],
+     [
+      "Quentin Musty",
+      "parte alta del cuerpo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Se espera a Skinner y a Nedeljkovic en las porterías; Vilardi y DeMelo no están con los Jets.",
+     "f": "JetsNation",
+     "u": "https://jetsnation.ca/news/final-home-game-2026-san-jose-sharks-winnipeg-jets-game-day"
+    },
+    {
+     "t": "San José es de los peores de la liga defendiendo con uno menos y en goles recibidos.",
+     "f": "Hockey.com",
+     "u": "https://www.hockey.com/nhl/scores/2026020624"
+    },
+    {
+     "t": "Celebrini suma puntos en 14 juegos seguidos e igualó el récord del club.",
+     "f": "Hockey.com",
+     "u": "https://www.hockey.com/nhl/scores/2026020624"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 2.5,
+    "t": "Los Sharks no tienen a Askarov, su portero principal, y son de los que más goles reciben y peor defienden con uno menos.",
+    "p": 0.69,
+    "c": 68,
+    "n": "Jets más de 2.5 goles"
+   }
+  },
+  "401893018": {
+   "t": 1798461591297,
+   "n1": 1798461591297,
+   "l": [
+    "Vancouver es el último de su división y está muy golpeado: no están Pettersson, su centro principal, ni DeBrusk, ni Chytil, ni Buium en la defensa. Ya era un equipo que tira poco, y sin ellos casi todo el ataque pasa por Boeser y Lekkerimaki.",
+    "Los Kings vienen de ganarle 4-0 a Utah con dos goles de Kempe, que está en gran momento, y tienen a Panarin para crear. Van a querer el disco y meter tiros, porque a los Canucks les entran muchos. Su problema está en su propia portería: Kuemper sigue lesionado y el peso cae en Forsberg, que ha tapado bien. También les falta Mikey Anderson atrás.",
+    "Lo que no cuadra es que Vancouver ya les ganó 3-2 en Los Ángeles este mes, así que no es un paseo. Me imagino a los Kings mandando y a los Canucks aguantando, con pocas llegadas para hacer muchos goles. El portero de los Kings no estaba confirmado en lo que leí."
+   ],
+   "f": {
+    "l": [
+     [
+      "Elias Pettersson",
+      "cabeza según FOX; otra fuente dice parte alta"
+     ],
+     [
+      "Jake DeBrusk",
+      "parte alta del cuerpo"
+     ],
+     [
+      "Zeev Buium",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Filip Chytil",
+      "parte alta del cuerpo"
+     ],
+     [
+      "Thatcher Demko",
+      "portero, cadera"
+     ],
+     [
+      "Arshdeep Bains",
+      "en duda, día a día"
+     ]
+    ],
+    "v": [
+     [
+      "Darcy Kuemper",
+      "portero, lesionado"
+     ],
+     [
+      "Mikey Anderson",
+      "defensa, en la lista de lesionados"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Los Canucks siguen sin Pettersson, DeBrusk, Buium y Chytil; los Kings, sin Kuemper.",
+     "f": "FOX Sports",
+     "u": "https://www.foxsports.com/articles/nhl/kings-visit-the-canucks-after-kempes-2goal-game"
+    },
+    {
+     "t": "Los Kings vienen de ganarle 4-0 a Utah con dos goles de Kempe.",
+     "f": "FOX Sports",
+     "u": "https://www.foxsports.com/articles/nhl/kings-visit-the-canucks-after-kempes-2goal-game"
+    },
+    {
+     "t": "Vancouver es de los equipos que menos tiran por juego en la liga.",
+     "f": "Pick Dawgz",
+     "u": "https://pickdawgz.com/nhl-picks/kings-vs-canucks-prediction-12-28-2026-todays-nhl-picks/"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 3.5,
+    "t": "Los Canucks juegan sin Pettersson, DeBrusk ni Chytil y ya eran de los que menos tiran y menos goles hacen.",
+    "p": 0.726,
+    "c": 73,
+    "n": "Canucks menos de 3.5 goles"
+   }
+  },
   "401909097": {
    "t": 1798216710744,
    "n1": 1798170037787,
@@ -5343,7 +5483,87 @@
     "c": 80,
     "n": "Celtics +1.5"
    }
+  },
+  "401910209": {
+   "t": 1798461591297,
+   "n1": 1798461591297,
+   "l": [
+    "Golden State llega a Phoenix casi sin veteranos. Curry se lastimó la rodilla derecha el domingo, al final del triunfo por un punto sobre Minnesota, y no juega. Tampoco van Draymond Green ni Horford, que descansan, ni Melton, por la rodilla. El peso queda en el novato Lendeborg, que viene de 28 puntos y de cerrar ese partido, y en Podziemski. Además, jugaron anoche.",
+    "Phoenix va a buscar a Booker, que anda encendido: metió 31 en Dallas y ha pasado de 40 en noches recientes. Descansó un día y arranca una serie de cinco juegos en casa. Le falta Dillon Brooks, que hace 17 puntos por juego, y por eso Lendeborg puede tener una buena noche.",
+    "Lo que no me deja tranquilo es que los Suns tampoco han sido sólidos: en Dallas perdieron una ventaja de 14 y en casa tienen marca perdedora. Aun así, me imagino a Phoenix sacando ventaja cuando a los Warriors se les acabe la banca y las piernas, más que un final apretado."
+   ],
+   "f": {
+    "l": [
+     [
+      "Dillon Brooks",
+      "rodilla izquierda, sigue semana a semana"
+     ],
+     [
+      "Koa Peat",
+      "tobillo"
+     ],
+     [
+      "Mark Williams",
+      "operado del hombro"
+     ]
+    ],
+    "v": [
+     [
+      "Stephen Curry",
+      "se lastimó la rodilla derecha el domingo"
+     ],
+     [
+      "Draymond Green",
+      "descansa, segundo juego en dos noches"
+     ],
+     [
+      "Al Horford",
+      "descansa"
+     ],
+     [
+      "De'Anthony Melton",
+      "rodilla"
+     ],
+     [
+      "Jimmy Butler III",
+      "rodilla"
+     ],
+     [
+      "Moses Moody",
+      "rodilla"
+     ],
+     [
+      "Kristaps Porzingis",
+      "no está con el equipo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Curry queda fuera ante los Suns; el lunes le hacen una resonancia en la rodilla.",
+     "f": "95.3 The Score",
+     "u": "https://www.953thescore.com/2026/12/28/warriors-will-be-without-injured-stephen-curry-at-suns/"
+    },
+    {
+     "t": "Sin Curry, los Warriors han perdido sus siete juegos de visita, todos por 9 puntos o más.",
+     "f": "Squawka",
+     "u": "https://squawka.com/ca/news/nba/warriors-vs-suns-prediction-team-news"
+    },
+    {
+     "t": "Booker metió 31 en Dallas, pero los Suns dejaron ir una ventaja de 14.",
+     "f": "95.3 The Score",
+     "u": "https://www.953thescore.com/2026/12/28/warriors-will-be-without-injured-stephen-curry-at-suns/"
+    }
+   ],
+   "p": {
+    "id": "L",
+    "l": null,
+    "t": "Los Warriors van sin Curry, Green, Horford ni Melton, jugaron anoche y han perdido los siete juegos de visita sin Curry.",
+    "p": 0.768,
+    "c": 77,
+    "n": "Gana Suns"
+   }
   }
  },
- "hecho": 1798458015819
+ "hecho": 1798461591297
 }
