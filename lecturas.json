@@ -1210,15 +1210,35 @@
    }
   },
   "401873154": {
-   "t": 1798375193734,
+   "t": 1798418398978,
    "n1": 1798375193734,
    "l": [
     "Jacksonville recupera a Trevor Lawrence: pasó el protocolo de conmoción y va de titular, después de que Quinn Ewers sacara el 16-10 contra Houston. Le toca una defensa de Dallas que casi no frena a nadie, sobre todo por tierra, así que lo lógico es que corran mucho y le quiten la presión a Lawrence en su regreso.",
-    "Dallas llega eliminado, pero sigue anotando: su ataque es de los mejores de la liga con CeeDee Lamb. Lo malo es que pierde a Jake Ferguson, y a Camden Brown tampoco lo tiene. La duda grande del otro lado es Travis Hunter, tocado del pulgar: si no juega o juega poco, Lamb respira.",
-    "Me lo imagino con puntos de los dos lados y Jacksonville un paso adelante, porque es el único de los dos que también defiende y además quita más balones. Lo que no cuadra del todo: los Jaguars vienen anotando más de lo que valían sus yardas, así que no los veo paseándose."
+    "Ya salieron los inactivos y hay una baja grande de cada lado. Travis Hunter no juega por el pulgar, y eso le quita a Jacksonville un esquinero y un receptor: CeeDee Lamb respira. Dallas perdió a Malik Hooker, su profundo, por espasmos en la espalda, y sigue sin Jake Ferguson ni DaRon Bland. Shavon Revel sí juega, a pocos días de operarse un dedo.",
+    "Me lo imagino con puntos de los dos lados y Jacksonville un paso adelante, porque es el único que también defiende y además quita más balones. Lo que no cuadra del todo: los Jaguars vienen anotando más de lo que valían sus yardas, y sin Hunter su defensa baja. Aun así, a Dallas le metieron 30 o más en sus últimos cinco partidos, y ahora le falta otro defensor atrás."
    ],
    "f": {
     "l": [
+     [
+      "Malik Hooker",
+      "fuera: espalda"
+     ],
+     [
+      "Otito Ogbonnia",
+      "fuera: tobillo"
+     ],
+     [
+      "Zacch Pickens",
+      "fuera: inactivo"
+     ],
+     [
+      "Elijah Klein",
+      "fuera: inactivo"
+     ],
+     [
+      "Justin Barron",
+      "fuera: inactivo"
+     ],
      [
       "Camden Brown",
       "fuera: clavícula"
@@ -1237,11 +1257,7 @@
      ],
      [
       "Tyler Goodson",
-      "en duda: rodilla"
-     ],
-     [
-      "Otito Ogbonnia",
-      "en duda: tobillo"
+      "disponible: volvió de la lista de lesionados"
      ]
     ],
     "v": [
@@ -1250,47 +1266,67 @@
       "disponible: pasó el protocolo de conmoción"
      ],
      [
+      "Travis Hunter",
+      "fuera: pulgar"
+     ],
+     [
       "LeQuint Allen Jr.",
       "fuera: hombro"
+     ],
+     [
+      "Daniel Faalele",
+      "fuera: tobillo"
+     ],
+     [
+      "Bryan Thomas Jr.",
+      "fuera: inactivo"
+     ],
+     [
+      "Albert Regis",
+      "fuera: inactivo"
+     ],
+     [
+      "Kaevon Merriweather",
+      "fuera: inactivo"
+     ],
+     [
+      "Jalen Huskey",
+      "fuera: inactivo"
      ],
      [
       "Zach Durfee",
       "fuera: oblicuo"
      ],
      [
-      "Travis Hunter",
-      "en duda: pulgar"
-     ],
-     [
-      "Daniel Faalele",
-      "en duda: tobillo"
+      "Cole Van Lanen",
+      "fuera: tobillo"
      ]
     ]
    },
    "n": [
     {
+     "t": "Travis Hunter está inactivo por el pulgar",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/sunday-night-football-jaguars-cb-travis-hunter-cowboys-s-malik-hooker-are-inactive"
+    },
+    {
+     "t": "Malik Hooker no juega: le dieron espasmos en la espalda",
+     "f": "Dallas Sports Journal",
+     "u": "https://dallassportsjournal.com/cowboys-jaguars-inactives-week-16/"
+    },
+    {
      "t": "Trevor Lawrence salió del protocolo de conmoción y será titular en Dallas",
      "f": "NFL.com",
      "u": "https://nfl.com/news/jaguars-qb-trevor-lawrence-clears-concussion-protocol-will-start-vs-cowboys"
-    },
-    {
-     "t": "Travis Hunter está en duda por el pulgar y lo llevan día a día",
-     "f": "NBC Sports",
-     "u": "https://nbcsports.com/fantasy/football/player-news/2026-12-25/travis-hunter-thumb-questionable-for-week-16"
-    },
-    {
-     "t": "Dallas descartó a Camden Brown; Goodson y Ogbonnia quedan en duda",
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/nfl/cowboys/onsi/dallas-cowboys-final-injury-report-rules-out-fan-favorite-wr-nfl-week-16-jaguars"
     }
    ],
    "p": {
-    "id": "V",
-    "l": null,
-    "t": "Vuelve Lawrence contra una de las peores defensas de la liga, y Jacksonville es el único de los dos que sí defiende.",
-    "p": 0.617,
-    "c": 63,
-    "n": "Gana Jaguars"
+    "id": "GV",
+    "l": 24.5,
+    "t": "Vuelve Lawrence contra una defensa que recibió 30 o más en sus últimos cinco juegos y que hoy también pierde a Malik Hooker atrás.",
+    "p": 0.719,
+    "c": 73,
+    "n": "Jaguars más de 24.5 puntos"
    }
   },
   "401878731": {
@@ -4512,78 +4548,90 @@
    }
   },
   "401910203": {
-   "t": 1798386005733,
+   "t": 1798418398978,
    "n1": 1798386005733,
    "l": [
-    "Denver viene en buena racha: tres ganados seguidos, el último en la cancha de Golden State en Navidad, con triple-doble de Jokic y 27 puntos de Murray. Va a querer lo de siempre: que todo pase por Jokic y que Murray remate. Le faltan piezas alrededor, porque DeRozan no está por motivos personales, Brazile y Spencer Jones tienen el pulgar lastimado y Hachimura está enfermo y es poco probable que juegue.",
-    "Indiana sigue sin Haliburton, pero no viene muerta: ha ganado la mayoría de sus juegos de diciembre y anoche se llevó el de Utah 118-114, con Siakam repartiendo mucho y Zubac fuerte en los rebotes. El problema es el cansancio: juega en noches seguidas, con viaje y en la altura de Denver, y esta temporada casi siempre pierde el segundo de esos juegos.",
-    "Me imagino un juego parejo un buen rato y a Denver despegándose al final, cuando a los Pacers les pesen las piernas. Lo que no cuadra es que Denver en casa ha perdido más de lo que ha ganado y llega con la banca corta, así que no contaría con una paliza."
+    "Denver viene en buena racha: tres ganados seguidos, el último en la cancha de Golden State en Navidad, con triple-doble de Jokic y 27 puntos de Murray. Va a querer lo de siempre: que todo pase por Jokic y que Murray remate. Le faltan piezas alrededor: Hachimura ya aparece fuera por enfermedad, y tampoco están DeRozan, Brazile ni Spencer Jones. Derrick Jones Jr. apunta a entrar de titular.",
+    "Indiana cambió mucho desde esta tarde. Siakam no juega por motivos personales y Nesmith tampoco, por el tobillo, y ya estaban sin Haliburton. Encima jugó anoche en Utah y le toca viaje y altura. Quedan Nembhard, Oubre y Zubac para cargar con todo, con suplentes en los puestos de alero.",
+    "Me imagino a Denver mandando y a los Pacers batallando para anotar, más todavía al final, cuando pesen las piernas. Lo que no cuadra es que Denver en casa ha perdido más de lo que ha ganado y también tiene la banca corta. Si el juego se rompe temprano, los suplentes pueden meter puntos fáciles."
    ],
    "f": {
     "l": [
      [
       "Rui Hachimura",
-      "en duda, enfermo"
+      "fuera, enfermo"
      ],
      [
       "DeMar DeRozan",
-      "motivos personales"
+      "fuera, motivos personales"
      ],
      [
       "Trevon Brazile",
-      "pulgar"
+      "fuera, pulgar"
      ],
      [
       "Spencer Jones",
-      "pulgar"
+      "fuera, pulgar"
      ]
     ],
     "v": [
      [
+      "Pascal Siakam",
+      "fuera, motivos personales"
+     ],
+     [
+      "Aaron Nesmith",
+      "fuera, tobillo"
+     ],
+     [
+      "Johnny Furphy",
+      "fuera, rodilla"
+     ],
+     [
       "Tyrese Haliburton",
-      "muslo"
+      "fuera, muslo"
      ],
      [
       "Quenton Jackson",
-      "pie"
+      "fuera, pie"
      ],
      [
       "Ben Sheppard",
-      "rodilla"
+      "fuera, rodilla"
      ]
     ]
    },
    "n": [
     {
+     "t": "Siakam no juega en Denver, por motivos personales",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-27/pascal-siakam-personal-out-sunday-vs-nuggets"
+    },
+    {
+     "t": "Nesmith tampoco juega; Hachimura y Furphy ya salen como bajas, aunque horas antes otras listas los tenían en duda",
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/nba/pacers/onsi/pacers-to-rest-some-starters-at-nuggets-preview-injuries-lineups-how-to-watch-01mawztv42g2"
+    },
+    {
      "t": "Indiana ganó anoche en Utah y lleva 2 ganados y 5 perdidos en el segundo juego de noches seguidas.",
-     "f": "NBA.com",
-     "u": "https://www.nba.com/pacers/news/preview-pacers-nuggets-261227"
-    },
-    {
-     "t": "Hachimura está enfermo y es poco probable que juegue; DeRozan no está por motivos personales.",
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/denver-nuggets/injury-report-vs-pacers-december-27/"
-    },
-    {
-     "t": "Denver ya le ganó a Indiana 114-102 el 7 de noviembre en Ciudad de México.",
      "f": "NBA.com",
      "u": "https://www.nba.com/pacers/news/preview-pacers-nuggets-261227"
     }
    ],
    "p": {
-    "id": "L",
-    "l": null,
-    "t": "Denver llega descansado, en racha y con Jokic y Murray, contra unos Pacers que jugaron anoche en Utah y suelen caer en el segundo juego seguido.",
-    "p": 0.771,
-    "c": 79,
-    "n": "Gana Nuggets"
+    "id": "UV",
+    "l": 115.5,
+    "t": "Indiana juega sin Siakam, Nesmith ni Haliburton, y anoche jugó en Utah: le quedan pocos que anoten.",
+    "p": 0.693,
+    "c": 71,
+    "n": "Pacers menos de 115.5 puntos"
    }
   },
   "401910204": {
-   "t": 1798386005733,
+   "t": 1798418398978,
    "n1": 1798386005733,
    "l": [
-    "La noticia es Curry: se perdió dos partidos por el codo derecho, pero lo pusieron como probable y él dice que va a jugar con la molestia. Con él, Golden State va a mover la pelota y a tirar de tres todo lo que pueda. Lo necesita, porque ha perdido seis de sus últimos siete y siguen fuera Butler, Moody, Melton y Porzingis. Lo bueno es que en casa es otro equipo y casi siempre gana.",
+    "Curry sigue como probable por el codo derecho, después de perderse dos partidos; no encontré todavía la confirmación de que sale de titular. Con él, Golden State va a mover la pelota y a tirar de tres todo lo que pueda. Draymond Green ya no está en la lista de lesionados. Lo necesitan, porque han perdido seis de sus últimos siete y siguen fuera Butler, Moody, Melton y Porzingis. Lo bueno es que en casa es otro equipo y casi siempre gana.",
     "Minnesota tiene mejor récord y una de las defensas más duras, pero llega muy golpeada. No está Edwards, y tampoco DiVincenzo ni Jaylen Clark, que son de los que mejor podían perseguir a Curry. Kuminga, que volvería a la cancha de su antiguo equipo, está en duda. Le toca a LaMelo Ball cargar con el ataque. Ojo: sin Edwards han ganado más de lo que han perdido, y fuera de casa les va muy bien.",
     "Me imagino un juego cerrado que se decide al final. Lo que no cuadra es la defensa de Minnesota: en toda la temporada recibe poco, pero en cuatro de sus últimos cinco le metieron 114 o más. Con Curry en la cancha, veo a los Warriors anotando bien aunque no me fío de quién gana. Si a última hora Curry no juega, esto cambia."
    ],
@@ -4608,6 +4656,10 @@
      [
       "Kristaps Porzingis",
       "fuera del equipo, esperando cambio"
+     ],
+     [
+      "Draymond Green",
+      "disponible"
      ]
     ],
     "v": [
@@ -4643,9 +4695,9 @@
    },
    "n": [
     {
-     "t": "Curry está probable con el codo derecho lastimado y dice que va a jugar así.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/golden-state-warriors-release-injury-075947504.html"
+     "t": "Los Warriors tienen a Curry como probable y Draymond Green salió de la lista de lesionados",
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/236662-steph-curry-injury-update-ahead-of-timberwolves"
     },
     {
      "t": "Kuminga está en duda; no jugó en la derrota de Navidad contra Oklahoma City.",
@@ -4659,12 +4711,9 @@
     }
    ],
    "p": {
-    "id": "GL",
-    "l": 106.5,
-    "t": "Curry apunta a volver, los Warriors están en casa y a Minnesota le faltan sus mejores defensores de afuera justo cuando le vienen metiendo muchos puntos.",
-    "p": 0.74,
-    "c": 75,
-    "n": "Warriors más de 106.5 puntos"
+    "id": "ninguna",
+    "l": null,
+    "t": "Solo queda escoger ganador, y eso depende de Curry, que todavía no está confirmado."
    }
   },
   "401910205": {
@@ -4799,5 +4848,5 @@
    }
   }
  },
- "hecho": 1798414712461
+ "hecho": 1798418398978
 }
