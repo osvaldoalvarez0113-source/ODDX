@@ -5563,7 +5563,91 @@
     "c": 77,
     "n": "Gana Suns"
    }
+  },
+  "401910210": {
+   "t": 1798465214862,
+   "n1": 1798465214862,
+   "l": [
+    "Los dos jugaron anoche, pero llegan distinto. Denver se quedó en casa y le ganó cómodo a Indiana, con 38 de Murray y 24 puntos y 12 asistencias de Jokic. Minnesota perdió por uno en San Francisco, dejó ir la ventaja en el último cuarto y tuvo que viajar a la altura de Denver.",
+    "El problema de los Timberwolves es quién anota. Edwards sigue fuera hasta enero, y tampoco están Shannon, Hyland ni DiVincenzo. Anoche se lastimó Kuminga del hombro derecho: salió con el brazo en cabestrillo y le van a hacer una resonancia. El reporte todavía lo pone en duda, pero suena difícil. La carga cae en McDaniels, Dosunmu y LaMelo Ball, que anoche jugaron más de 30 minutos.",
+    "Lo que no cuadra con una noche fácil: Minnesota defiende mejor que Denver en la temporada, ha sido muy bueno de visita y Gobert viene de 15 rebotes. Denver apenas va parejo en casa y le faltan Hachimura y DeRozan. Me lo imagino peleado un buen rato, con Jokic y Murray mandando al final porque al otro lado quedan pocas manos."
+   ],
+   "f": {
+    "l": [
+     [
+      "Rui Hachimura",
+      "enfermo, fuera"
+     ],
+     [
+      "DeMar DeRozan",
+      "asunto personal, fuera"
+     ],
+     [
+      "Spencer Jones",
+      "pulgar, fuera"
+     ],
+     [
+      "Trevon Brazile",
+      "pulgar, en duda"
+     ]
+    ],
+    "v": [
+     [
+      "Anthony Edwards",
+      "rodilla, vuelve en enero"
+     ],
+     [
+      "Jonathan Kuminga",
+      "hombro derecho, en duda; le harán resonancia"
+     ],
+     [
+      "Donte DiVincenzo",
+      "tendón de Aquiles, fuera"
+     ],
+     [
+      "Terrence Shannon Jr.",
+      "muñeca, fuera"
+     ],
+     [
+      "Bones Hyland",
+      "tobillo, fuera"
+     ],
+     [
+      "Joan Beringer",
+      "rodilla, fuera"
+     ],
+     [
+      "Jaylen Clark",
+      "muslo, en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Kuminga salió con el brazo en cabestrillo y le harán una resonancia; no se sabe cuánto estará fuera.",
+     "f": "BasketNews",
+     "u": "https://basketnews.com/news-261987-alarming-jonathan-kuminga-injury-update-emerges-after-timberwolves-loss.html"
+    },
+    {
+     "t": "El reporte de hoy deja fuera a Edwards, DiVincenzo, Shannon, Hyland y Beringer por Minnesota, y a Hachimura, DeRozan y Jones por Denver.",
+     "f": "KFAN",
+     "u": "https://mykfan.iheart.com/content/2026-12-28-timberwolves-vs-nuggets-injury-report-dec-28/"
+    },
+    {
+     "t": "Murray metió 38 y Jokic sumó 24 puntos y 12 asistencias en el triunfo del domingo sobre Indiana.",
+     "f": "Razón y Saber",
+     "u": "https://www.razonysaber.com/en/2026/nba/nuggets-timberwolves-preview-jokic-ball-december-28-2026/"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 2.5,
+    "t": "Minnesota va sin Edwards, DiVincenzo, Shannon ni Hyland, con Kuminga lastimado, y viajó anoche; Denver tiene a Jokic y Murray y no se movió de casa.",
+    "p": 0.73,
+    "c": 70,
+    "n": "Nuggets +2.5"
+   }
   }
  },
- "hecho": 1798461591297
+ "hecho": 1798465214862
 }
