@@ -197,3 +197,6 @@
 {"e":"resultado","a":"2026-12-28T01:51:14Z","tipo":"p","key":"nba/401910196","ts":"2026-12-27T23:00:00Z","t":"Cavaliers gana por más de 2.5","lado":"ML","l":2.5,"res":1,"fin":"104–123","h":"93183cfa890b2c00"}
 {"e":"resultado","a":"2026-12-28T01:51:14Z","tipo":"p","key":"nba/401910199","ts":"2026-12-27T23:00:00Z","t":"Gana Magic","lado":"L","l":null,"res":1,"fin":"92–113","h":"e98f77398add10f0"}
 {"e":"resultado","a":"2026-12-28T01:51:14Z","tipo":"p","key":"nba/401910197","ts":"2026-12-27T23:00:00Z","t":"Heat gana por más de 6.5","lado":"ML","l":6.5,"res":0,"fin":"129–123","h":"86ee577d7b8acf7c"}
+{"e":"motor","a":"2026-12-28T02:21:13Z","ver":"85c8a28580","commit":"fd1da707bc1bb1508c296c6599224e622266ce15","h":"99c111494de1875f"}
+{"e":"resultado","a":"2026-12-28T02:21:13Z","tipo":"p","key":"nba/401910202","ts":"2026-12-28T00:00:00Z","t":"Spurs +3.5","lado":"PL","l":3.5,"res":1,"fin":"96–132","h":"2558377e91a5b7f3"}
+{"e":"resultado","a":"2026-12-28T02:21:13Z","tipo":"h","key":"nba/401910202","ts":"2026-12-28T00:00:00Z","t":"Gana Hawks","lado":"V","l":null,"res":0,"fin":"96–132","h":"74d1a8c7f9bc3e23"}
