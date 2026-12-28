@@ -243,41 +243,41 @@
    ]
   },
   "401873154": {
-   "t": 1798387221717,
+   "t": 1798419586762,
    "n1": 1798387221717,
    "j": {
     "id": "PV",
     "l": 1.5
    },
    "v": "pasa",
-   "c": "Vuelve Lawrence y Jacksonville todavía se juega algo",
-   "m": "Lo mejor en contra es que Dallas anota mucho, juega en casa y Jacksonville tiene la línea tocada. No alcanza: la defensa de Dallas es de las peores.",
+   "c": "Lawrence está activo y a Dallas le falta Hooker atrás",
+   "m": "Lo mejor en contra es que Jacksonville sale sin Travis Hunter y sin su tackle derecho. No alcanza: su mariscal juega y Dallas también tiene bajas en defensa.",
    "d": [
     [
-     "Mariscal de Jacksonville",
-     "Lawrence ya salió del protocolo de conmoción y va a empezar."
+     "Mariscal",
+     "Confirmado: Lawrence está activo tras perderse el juego anterior por conmoción."
     ],
     [
-     "Racha de Dallas",
-     "Lleva tres derrotas seguidas y ya está fuera de los playoffs."
+     "Bajas de Jacksonville",
+     "Hunter, por el pulgar, y Faalele, el tackle derecho, no juegan. Es lo que más pesa en contra."
     ],
     [
-     "Lo que se juega",
-     "Jacksonville ya ganó su división, pero pelea un mejor puesto."
+     "Bajas de Dallas",
+     "Hooker, por la espalda, y dos hombres de la línea defensiva, Ogbonnia y Pickens, están fuera."
     ],
     [
-     "Sin confirmar",
-     "Travis Hunter no practicó el jueves por el pulgar. No vi el reporte final de bajas."
+     "Ojo con el nombre",
+     "El Bryan Thomas Jr. que no juega es un ala defensiva, no el receptor Brian Thomas Jr."
     ]
    ],
    "n": [
     {
-     "f": "Yahoo: Lawrence",
-     "u": "https://sports.yahoo.com/nfl/article/trevor-lawrence-clears-concussion-protocol-will-start-for-jaguars-in-week-16-game-against-cowboys-195901711.html"
+     "f": "Jaguars.com",
+     "u": "https://www.jaguars.com/news/in-and-out-2026-week-16-lawrence-active-hunter-and-faalele-inactive-for-jaguars-vs-cowboys"
     },
     {
-     "f": "Yahoo: bajas",
-     "u": "https://sports.yahoo.com/nfl/articles/jaguars-week-16-injury-report-144217392.html"
+     "f": "Dallas Sports Journal",
+     "u": "https://dallassportsjournal.com/cowboys-jaguars-inactives-week-16/"
     }
    ]
   },
@@ -1861,41 +1861,41 @@
    ]
   },
   "401910204": {
-   "t": 1798387221717,
+   "t": 1798419586762,
    "n1": 1798387221717,
    "j": {
     "id": "PV",
-    "l": 5.5
+    "l": 7.5
    },
    "v": "pasa",
-   "c": "Curry apunta a jugar, pero a Warriors le falta medio equipo",
-   "m": "La noticia detrás del precio puede ser que Edwards no juega y Curry sí. No alcanza: Warriors perdió seis de siete y tiene cuatro bajas.",
+   "c": "A Minnesota le faltan seis, pero siguen sus titulares grandes",
+   "m": "Lo mejor en contra es que Minnesota viene muy corto de escoltas y Curry apunta a jugar. No alcanza para darle una paliza: Warriors tampoco está completo.",
    "d": [
     [
-     "Curry",
-     "Sale como probable por el codo y se espera que juegue."
-    ],
-    [
-     "Bajas de Warriors",
-     "Butler, Moody, Melton y Porzingis están fuera."
-    ],
-    [
      "Bajas de Minnesota",
-     "Edwards está fuera por la rodilla. Kuminga y otros están en duda."
+     "Fuera Edwards, DiVincenzo, Shannon, Hyland, Clark y Beringer. Kuminga está en duda."
     ],
     [
-     "En contra",
-     "Warriors es fuerte en casa y ya le ganó a Minnesota en octubre, por cinco."
+     "Quién le queda",
+     "Ball, Dosunmu, McDaniels y Gobert no salen en el reporte de bajas."
+    ],
+    [
+     "Warriors",
+     "Curry sale como probable por el codo. Butler, Moody, Melton y Porzingis no juegan."
+    ],
+    [
+     "El precio",
+     "Se movió hacia Warriors. Puede ser por tantas bajas de Minnesota, pero no vi una noticia que lo confirme."
     ]
    ],
    "n": [
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/golden-state-warriors-release-injury-075947504.html"
+     "f": "Reporte oficial NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_06_45PM.pdf"
     },
     {
-     "f": "iHeart",
-     "u": "https://iheartsportsbayarea.iheart.com/content/2026-12-27-timberwolves-vs-warriors-injury-report-dec-27/"
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/warriors-vs-timberwolves-injury-report-184938059.html"
     }
    ]
   },
@@ -1935,48 +1935,44 @@
    ]
   },
   "401910206": {
-   "t": 1798387221717,
+   "t": 1798419586762,
    "n1": 1798387221717,
    "j": {
     "id": "PL",
-    "l": 5.5
+    "l": 9.5
    },
    "v": "opinion",
-   "c": "Doncic casi seguro no juega y Memphis viene arrollando",
-   "m": "Lo que dice OVA es cierto, pero Doncic pasó a dudoso. Lakers perdió por 22 sus dos últimos y Memphis ganó tres seguidos por 12 o más.",
+   "c": "Doncic no juega y ahora Reaves está en duda por enfermo",
+   "m": "Lo de OVA es cierto, pero Lakers puede quedarse sin sus dos que crean juego. Sin Doncic en Navidad perdió por 22, y ese día Reaves sí jugó.",
    "d": [
     [
      "Doncic",
-     "Dudoso por un golpe en el muslo derecho. Tampoco jugó en Navidad, cuando Lakers perdió por 22."
+     "Ya está descartado por el golpe en el muslo derecho."
     ],
     [
-     "Ty Jerome",
-     "Cierto: sigue fuera. Pero Memphis viene ganando con esas bajas."
+     "Reaves",
+     "Es lo nuevo: pasó a dudoso por enfermedad. El técnico dijo que va a tratar de jugar."
     ],
     [
-     "Cansancio",
-     "Cierto: Memphis jugó ayer, pero le ganó por 22 a Clippers en la misma ciudad y no tuvo que viajar."
+     "Memphis",
+     "Cierto: Jerome está fuera y el equipo jugó ayer. Pippen Jr. y Murray están en duda por la espalda."
     ],
     [
      "A favor de OVA",
-     "Lakers ya ganó en Denver sin Doncic este mes, y Reaves está sano."
+     "Si Reaves juega y Pippen Jr. no, esta razón pierde fuerza. No vi las alineaciones confirmadas."
     ]
    ],
    "n": [
     {
-     "f": "ClutchPoints",
-     "u": "https://clutchpoints.com/nba/los-angeles-lakers/lakers-vs-grizzlies-injury-report-luka-doncic-playing-tonight"
+     "f": "Heavy: Reaves y Doncic",
+     "u": "https://heavy.com/sports/nba/los-angeles-lakers/lakers-austin-reaves-illness-luka-doncic-out/"
     },
     {
-     "f": "ESPN",
-     "u": "https://www.espn.com/nba/game/_/gameId/401910206"
-    },
-    {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/los-angeles-lakers/injury-report-vs-grizzlies-december-27/"
+     "f": "Reporte oficial NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_06_45PM.pdf"
     }
    ]
   }
  },
- "hecho": 1798415980606
+ "hecho": 1798419586762
 }
