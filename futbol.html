@@ -2506,9 +2506,14 @@ function pintarGameBodyCopa(bodyEl, p){
 }
 
 /* sigla (o el nombre corto) y récord G-E-P para la tarjeta tipo Apple Sports (diseño Noche); en los otros diseños no se ven */
+/* sus últimos 5 en bolitas (la última es la más nueva); solo se ven en Noche color */
+function fmDataF(nom){
+  try{ var d=(detalleForma(nom)||[]).slice(0,5).reverse(); if(!d.length) return '';
+    return '<b class="fm" role="img" aria-label="Últimos '+d.length+': '+d.filter(function(x){ return x.r==='G'||x.r==='V'; }).length+' ganados">'+d.map(function(x){ return '<u class="'+(x.r==='G'||x.r==='V'?'v':x.r==='E'?'e':'d')+'"></u>'; }).join('')+'</b>'; }catch(e){ return ''; }
+}
 function eqExtraF(ab, rc, nom){
   var t = ab || String(nom||'').replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]/g,'').trim().split(/\s+/).slice(-1)[0] || '';
-  return '<b class="ab">'+escT(t)+'</b><small class="rc">'+escT(rc ? rc.split('-').length===3 ? rc.replace(/^(\d+)-(\d+)-(\d+)$/,'$1G $2E $3P') : rc : '')+'</small>';
+  return '<b class="ab">'+escT(t)+'</b><small class="rc">'+escT(rc ? rc.split('-').length===3 ? rc.replace(/^(\d+)-(\d+)-(\d+)$/,'$1G $2E $3P') : rc : '')+'</small>'+fmDataF(nom);
 }
 function pintarJuegos(partidos){
   var cont = document.getElementById('juegos');

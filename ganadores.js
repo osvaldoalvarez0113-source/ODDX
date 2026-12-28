@@ -376,7 +376,8 @@ function ponerPct(){
  [].forEach.call(gs,function(g){
   var h=g.querySelector('.head'); if(!h||h.querySelector('.gnLp')) return;
   var x=deLaLista(items,app,ahora,textoDe(h)); if(!x) return;
-  var c=mk('div','gnLp'+(x.conMercado?'':' mo')); c.appendChild(mk('b','',Math.round(x.p*100)+'%')); c.appendChild(mk('small','',corto(g,x)+(x.conMercado?'':' · mod.')));
+  var c=mk('div','gnLp'+(x.conMercado?'':' mo')); c.appendChild(mk('b','',Math.round(x.p*100)+'%')); var eq=app==='fut'?h.querySelectorAll('.eq')[x.local?0:1]:null, si=eq&&eq.querySelector('.ab'); c.appendChild(mk('small','',((si&&si.textContent.trim())||corto(g,x))+(x.conMercado?'':' · mod.')));
+  g.setAttribute('data-fav',(!!x.local)===(app==='fut')?'i':'d'); g.style.setProperty('--fp',Math.round(x.p*100)+'%');
   c.title=x.fav+' gana: '+Math.round(x.p*100)+'%'+(x.conMercado?' (mercado)':' (solo tu modelo)');
   var ref=h.querySelector('.hora')||h.querySelector('.chev'); if(ref&&ref.parentNode===h) h.insertBefore(c,ref); else h.appendChild(c);
  });

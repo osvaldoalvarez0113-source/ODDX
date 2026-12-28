@@ -395,6 +395,8 @@
     try { if (window.OVAHoy) window.OVAHoy.publicar(DEP, filas.slice(0, 10).map(x => ({ n: x.f.n + (x.loc ? ' vs ' : ' @ ') + x.r.n, p: x.p * 100, sub: etiquetaDia(x.ts) + ' · ' + horaTxt(x.ts) + (x.pre ? ' · pretemporada' : '') }))); } catch (e) { }
     cont.innerHTML = filas.map((x, i) => `<div class="fila-rank"><div class="pos">${i + 1}</div><img src="${esc(x.f.logo)}" alt="" onerror="this.style.display='none'"><div class="nom">${esc(x.f.n)} ${x.loc ? 'vs' : '@'} ${esc(x.r.n)}<small>${esc(etiquetaDia(x.ts))} · ${horaTxt(x.ts)} · margen esperado ${x.m.toFixed(SP.dec)}${x.mk ? ' · precio del mercado' : ''}${x.pre ? ' · pretemporada' : ''}</small></div><div class="pct">${pct1(x.p)}</div></div>`).join('');
   }
+  /* sus últimos 5 en bolitas (la última es la más nueva); solo se ven en Noche color */
+  function fmData(id){ const l=[]; for(let i=GAMES.length-1;i>=0&&l.length<5;i--){ const g=GAMES[i]; if((g.h!==id&&g.a!==id)||g.hs==null||g.as==null||g.live||g.done===false) continue; const d=(g.hs-g.as)*(g.h===id?1:-1); l.unshift(d>0?'v':d<0?'d':'e'); } return l.length?`<b class="fm" role="img" aria-label="Últimos ${l.length}: ${l.filter(x=>x==='v').length} ganados">${l.map(x=>`<u class="${x}"></u>`).join('')}</b>`:''; }
   function pintarJuegos() {
     pintarAlGane();
     const cont = $('juegos'), lista = listaActual();
@@ -409,8 +411,8 @@
       const H = T(g.h), A = T(g.a);
       const hora = g.live ? `<div class="hora">${window.OVAMarcador.html(g.as, g.hs, g.detail)}</div>` : `<div class="hora">${horaTxt(g.ts)}</div>`;
       html += `<div class="game" data-i="${i}" data-id="${g.id}" data-h="${g.h}" data-a="${g.a}" data-ab-a="${esc(A.ab)}" data-ab-h="${esc(H.ab)}"><div class="head"><div class="crestpair">
-        <div class="eq"><img src="${esc(A.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(A.n)}</span><b class="ab">${esc(A.ab)}</b><small class="rc">${esc(A.rec || '')}</small></div>
-        <div class="eq"><img src="${esc(H.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(H.n)}</span><span class="tag">${g.neutral ? 'NEUTRAL' : 'LOCAL'}</span><b class="ab">${esc(H.ab)}</b><small class="rc">${esc(H.rec || '')}</small></div>
+        <div class="eq"><img src="${esc(A.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(A.n)}</span><b class="ab">${esc(A.ab)}</b><small class="rc">${esc(A.rec || '')}</small>${fmData(g.a)}</div>
+        <div class="eq"><img src="${esc(H.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(H.n)}</span><span class="tag">${g.neutral ? 'NEUTRAL' : 'LOCAL'}</span><b class="ab">${esc(H.ab)}</b><small class="rc">${esc(H.rec || '')}</small>${fmData(g.h)}</div>
         </div>${hora}<div class="chev">▾</div></div><div class="body"></div></div>`;
     });
     cont.innerHTML = html;

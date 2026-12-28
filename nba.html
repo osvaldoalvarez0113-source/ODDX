@@ -676,8 +676,8 @@ function pintarJuegos(){
     const H=T(g.h),A=T(g.a);
     const hora=g.live?`<div class="hora">${window.OVAMarcador.html(g.as,g.hs,g.detail)}</div>`:`<div class="hora">${horaTxt(g.ts)}</div>`;
     html+=`<div class="game" data-i="${i}" data-id="${g.id}" data-h="${g.h}" data-a="${g.a}" data-ab-a="${esc(A.ab)}" data-ab-h="${esc(H.ab)}"><div class="head"><div class="crestpair">
-      <div class="eq"><img src="${esc(A.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(A.n)}</span>${eqExtra(A)}</div>
-      <div class="eq"><img src="${esc(H.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(H.n)}</span><span class="tag">LOCAL</span>${eqExtra(H)}</div>
+      <div class="eq"><img src="${esc(A.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(A.n)}</span>${eqExtra(A,g.a)}</div>
+      <div class="eq"><img src="${esc(H.logo)}" alt="" onerror="this.style.display='none'"><span class="n">${esc(H.n)}</span><span class="tag">LOCAL</span>${eqExtra(H,g.h)}</div>
       </div>${hora}<div class="chev">▾</div></div><div class="body"></div></div>`;
   });
   cont.innerHTML=html;
@@ -696,7 +696,9 @@ function pintarJuegos(){
 /* récord de la temporada de ESPN («11-16»), solo números y guiones */
 function recDe(x){ var r=(x&&x.records)||[], t=r.filter(function(y){ return y&&(y.type==='total'||/overall|total/i.test(y.name||'')); })[0]||r[0]; return t&&/^[0-9]{1,3}(-[0-9]{1,3}){1,2}$/.test(String(t.summary||''))?String(t.summary):''; }
 /* sigla y récord para la tarjeta tipo Apple Sports (diseño Noche); en los otros diseños no se ven */
-function eqExtra(t){ return `<b class="ab">${esc(t.ab||'')}</b><small class="rc">${esc(t.rec||'')}</small>`; }
+/* sus últimos 5 en bolitas (la última es la más nueva); solo se ven en Noche color */
+function fmData(id){ const l=[]; for(let i=GAMES.length-1;i>=0&&l.length<5;i--){ const g=GAMES[i]; if((g.h!==id&&g.a!==id)||g.hs==null||g.as==null||g.live||g.done===false) continue; const d=(g.hs-g.as)*(g.h===id?1:-1); l.unshift(d>0?'v':d<0?'d':'e'); } return l.length?`<b class="fm" role="img" aria-label="Últimos ${l.length}: ${l.filter(x=>x==='v').length} ganados">${l.map(x=>`<u class="${x}"></u>`).join('')}</b>`:''; }
+function eqExtra(t,id){ return `<b class="ab">${esc(t.ab||'')}</b><small class="rc">${esc(t.rec||'')}</small>${fmData(id)}`; }
 function ringSvg(pA,pH){
   const g=1.4, d='M 50 8 A 42 42 0 1 1 49.99 8';
   const seg=(p,cls,ini)=>`<path class="sg ${cls}" d="${d}" pathLength="100" style="stroke-dasharray:${Math.max(0.1,p*100-g).toFixed(2)} 100;stroke-dashoffset:-${(ini*100+g/2).toFixed(2)}"/>`;

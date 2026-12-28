@@ -129,6 +129,46 @@ html[data-ui="noche"] .game>.head:has(.eq>.ab)>.hora small{display:block;font:50
 html[data-ui="noche"] .game>.head:has(.eq>.ab)>.chev{display:none!important}
 html[data-ui="noche"] .game>.head:has(.eq>.ab)>.gnLp{grid-row:2;flex-direction:row;gap:6px;margin:0!important;border:1px solid var(--line2);border-radius:999px;padding:4px 11px}
 html[data-ui="noche"] .game.open>.body .pvHead .cu{display:none}
+/* 28-dic-2026: tarjeta de la lista como los cuadros «NBA 71%» de la portada. data-fav y --fp los pone ganadores.js; .fm (últimos 5) cada app */
+html:not([data-ui="noche"]) .game .eq>.fm,html[data-ui="noche"]:not([data-col]) .game .eq>.fm{display:none}
+html[data-ui="noche"][data-col]{--dc:#F0CE6B}
+html[data-ui="noche"][data-col][data-app="fut"]{--dc:#3DD68C}
+html[data-ui="noche"][data-col][data-app="nba"]{--dc:#FF8A3D}
+html[data-ui="noche"][data-col][data-app="nhl"]{--dc:#7FB7FF}
+html[data-ui="noche"][data-col][data-app="nfl"]{--dc:#C98A5A}
+html[data-ui="noche"][data-col][data-app="tenis"]{--dc:#D7F04A}
+html[data-ui="noche"][data-col] .game:not(.open){--gx:50%;position:relative;overflow:hidden!important;border-radius:22px!important;border:1px solid color-mix(in srgb,var(--dc) 22%,#1d1912)!important;background:#13110D!important;box-shadow:none!important;transition:transform .2s}
+html[data-ui="noche"][data-col] .game:not(.open)[data-fav="i"]{--gx:4%}
+html[data-ui="noche"][data-col] .game:not(.open)[data-fav="d"]{--gx:96%}
+html[data-ui="noche"][data-col] .game:not(.open)[data-fav]{background:radial-gradient(230px 170px at var(--gx) 34%,color-mix(in srgb,var(--dc) 30%,transparent),transparent 78%),#13110D!important}
+html[data-ui="noche"][data-col] .game:not(.open):active{transform:scale(.985)}
+html[data-ui="noche"][data-col] .game:not(.open)::after{content:"";position:absolute;bottom:0;height:3px;width:0;background:var(--dc);pointer-events:none}
+html[data-ui="noche"][data-col] .game:not(.open)[data-fav]::after{width:var(--fp,0);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+html[data-ui="noche"][data-col] .game:not(.open)[data-fav="i"]::after{left:0;border-radius:0 3px 3px 0}
+html[data-ui="noche"][data-col] .game:not(.open)[data-fav="d"]::after{right:0;border-radius:3px 0 0 3px}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;gap:0 8px!important;padding:16px 18px 19px!important;background:none!important}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab) .crestpair>.eq{grid-row:1/3!important;align-items:center!important;text-align:center!important;min-width:74px;gap:2px!important}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab) .eq>img{width:56px!important;height:56px!important;margin:0 0 7px!important}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab) .eq>.ab{font-size:18px!important;font-weight:500!important}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab) .eq>.rc{font-size:13px!important}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab) .eq>.tag{display:none!important}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab) .eq>.fm{order:4;display:flex;gap:4px;margin-top:8px}
+html[data-ui="noche"][data-col] .game.open>.head .eq>.fm{display:none}
+html[data-ui="noche"][data-col] .game:not(.open) .fm u{width:7px;height:7px;border-radius:50%;box-sizing:border-box;border:1px solid #6b5f49;text-decoration:none}
+html[data-ui="noche"][data-col] .game:not(.open) .fm .v{border-color:#6FD39A;background:#6FD39A;box-shadow:0 0 6px rgba(111,211,154,.5)}
+html[data-ui="noche"][data-col] .game:not(.open) .fm .e{border-color:#8f8469;background:#5a513d}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab)>.hora{grid-column:2!important;grid-row:1!important;align-self:start!important;font:400 15px/1.2 Archivo,"Helvetica Neue",sans-serif!important;color:var(--mut)!important;padding-top:3px!important}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab)>.gnLp{grid-column:2!important;grid-row:2!important;flex-direction:column!important;gap:5px!important;align-self:center;padding:0!important;border:0!important;border-radius:0!important}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab)>.gnLp b{font-size:47px!important;font-weight:250!important;letter-spacing:-.05em;line-height:.9;color:var(--txt)!important;font-variant-numeric:tabular-nums}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab)>.gnLp small{max-width:132px!important;font-size:14px!important;letter-spacing:0!important;color:var(--mut)!important}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab)>.gnLp small::before{content:"gana "}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab)>.gnLp.mo b{color:var(--mut)!important}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab):has(.mv)>.hora{color:var(--txt)!important;align-self:center!important}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab):has(.mv)>.gnLp{flex-direction:row!important;align-items:baseline!important;gap:6px!important}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab):has(.mv)>.gnLp b{font-size:17px!important;font-weight:400!important;letter-spacing:0}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.mcN) .gnLp{border:0!important;flex-direction:column!important;gap:4px!important}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.mcN):not(:has(.mv)) .gnLp b{font-size:40px!important;font-weight:250!important;letter-spacing:-.05em;line-height:.9}
+html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.mcN) .gnLp small::before{content:"gana "}
 
 /* =========================================================== CRISTAL =========================================================== */
 html[data-ui="cristal"] body{background-attachment:fixed;background-image:radial-gradient(120% 55% at 10% -8%,rgba(80,120,255,.2),transparent 55%),radial-gradient(90% 45% at 100% 18%,rgba(170,90,255,.15),transparent 55%),radial-gradient(80% 40% at 50% 110%,rgba(34,211,238,.1),transparent 60%)}
