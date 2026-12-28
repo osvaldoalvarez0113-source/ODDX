@@ -2325,48 +2325,52 @@
    ]
   },
   "401910210": {
-   "t": 1798466354097,
+   "t": 1798473580634,
    "n1": 1798466354097,
    "j": {
-    "id": "UL",
-    "l": 125.5
+    "id": "PL",
+    "l": 2.5
    },
    "v": "pasa",
-   "c": "Denver viene cansado y sin Hachimura, ante una defensa fuerte",
-   "m": "Los datos cuadran. El peligro es que Denver anda caliente: Murray metió 38 anoche y el equipo pasó de 125 en dos de sus últimos cinco.",
+   "c": "Minnesota llega con más bajas y Denver con sus dos estrellas",
+   "m": "Los datos cuadran y no hallé cómo tumbarla. Falta el parte oficial de hoy: los dos jugaron anoche y alguno podría descansar.",
    "d": [
     [
-     "Bajas de Denver",
-     "Para hoy siguen fuera Hachimura, Spencer Jones y DeRozan. Brazile sale fuera en ESPN y en duda en otro reporte. Jokic y Murray no aparecen en la lista."
+     "Quién juega",
+     "Jokic y Murray jugaron anoche y no salen en la lista de lesionados que vi. El parte oficial de hoy todavía no estaba publicado."
+    ],
+    [
+     "Bajas de Minnesota",
+     "Kuminga salió anoche golpeado del hombro derecho y está en duda. Edwards, DiVincenzo, Shannon y Hyland aparecen fuera, pero Edwards lleva casi todo el año sin jugar."
+    ],
+    [
+     "Aaron Gordon",
+     "Ya no está en Denver: lo cambiaron a los Clippers el 16 de diciembre. No cuentes con él; los últimos juegos ya fueron sin él."
     ],
     [
      "Cansancio",
-     "Los dos jugaron ayer: Denver ganó en casa a Indiana y Minnesota perdió por un punto en Golden State."
-    ],
-    [
-     "Defensa de Minnesota",
-     "Permite 108.5 puntos por juego, de las mejores de la liga, y Gobert está disponible."
-    ],
-    [
-     "Lo que va en contra",
-     "Kuminga está en duda por el hombro y Denver promedia cerca de 121 en sus últimos diez, todavía por debajo de la línea."
+     "Los dos jugaron anoche. Denver sigue en casa y Minnesota viaja desde San Francisco después de perder por un punto."
     ]
    ],
    "n": [
     {
-     "f": "KFAN",
-     "u": "https://kfan.iheart.com/content/2026-12-28-timberwolves-vs-nuggets-injury-report-dec-28/"
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/nba-game-preview-wolves-nuggets-130000617.html"
     },
     {
-     "f": "ESPN",
-     "u": "https://www.espn.com/nba/game/_/gameId/401910210/timberwolves-nuggets"
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-27/kuminga-shoulder-exits-during-third-quarter"
     },
     {
-     "f": "Predictem",
-     "u": "https://www.predictem.com/nba/timberwolves-at-nuggets-nba-prediction-odds-dec-28-2026/"
+     "f": "iHeart",
+     "u": "https://sportsradio957.iheart.com/content/2026-12-28-timberwolves-vs-nuggets-injury-report-dec-28/"
+    },
+    {
+     "f": "Razón y Saber",
+     "u": "https://www.razonysaber.com/en/2026/nba/nuggets-timberwolves-preview-jokic-ball-december-28-2026/"
     }
    ]
   }
  },
- "hecho": 1798469946193
+ "hecho": 1798473580634
 }
