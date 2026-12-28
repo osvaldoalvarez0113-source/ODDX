@@ -3210,18 +3210,18 @@
    }
   },
   "401893013": {
-   "t": 1798454419171,
+   "t": 1798501156261,
    "n1": 1798454419171,
    "l": [
-    "Buffalo está en su mejor momento: siete victorias seguidas, la última un 5-1 a New Jersey con cuatro puntos de Tage Thompson. Pero llega con la enfermería llena. Josh Norris salió lastimado de ese juego, y siguen fuera Samuelsson, uno de sus mejores defensas, Ostlund y Zucker.",
-    "La gran duda es el portero. Los datos ponen a Luukkonen, pero la prensa que sigue al equipo cree que hoy todavía no vuelve. Entonces tocaría Lyon, que ya jugó en Detroit, o Ellis, que salió el sábado. No hay nada confirmado.",
-    "Detroit deja tirar poco y mete menos de lo que valen sus ocasiones. Se espera a Michal Postava, el suplente, que en pocos juegos lo ha hecho muy bien. Arvidsson y Chiarot están en duda. Me imagino a Buffalo mandando con Thompson y a Detroit aguantando, más parejo de lo que dice la racha."
+    "Buffalo está en su mejor momento: siete victorias seguidas, con Tage Thompson encendido. Pero llega con la enfermería llena: no están Norris, Samuelsson, Ostlund ni Luukkonen, su portero principal. Se espera a Colten Ellis en la portería, que ha parado menos de lo normal. Zucker y Kulich patinaron hoy y podrían volver.",
+    "Detroit deja tirar poco y mete menos de lo que valen sus ocasiones. Se espera otra vez a Michal Postava, que empezó de suplente y se ha ganado el puesto: casi todo lo que le tiran lo para. No juega Arvidsson, uno de los que más produce, y Chiarot aparece fuera de la alineación.",
+    "Me imagino a Buffalo mandando con Thompson y a Detroit aguantando atrás. Lo que no cuadra es que Buffalo viene de meter cuatro o cinco cada noche, y hoy choca con un portero en racha y un equipo que concede pocos tiros."
    ],
    "f": {
     "l": [
      [
       "Josh Norris",
-      "se lastimó en el último juego"
+      "fuera, se lastimó en el último juego"
      ],
      [
       "Mattias Samuelsson",
@@ -3232,30 +3232,30 @@
       "parte baja del cuerpo"
      ],
      [
-      "Jason Zucker",
-      "lista de lesionados"
+      "Ukko-Pekka Luukkonen",
+      "parte baja del cuerpo"
      ],
      [
       "Matt Grzelcyk",
       "parte baja del cuerpo"
      ],
      [
-      "Ukko-Pekka Luukkonen",
-      "en duda, la prensa cree que hoy no juega"
+      "Jason Zucker",
+      "en duda, patinó hoy y podría volver"
      ],
      [
       "Jiri Kulich",
-      "en duda, las fuentes no coinciden"
+      "en duda, patinó hoy y podría volver"
      ]
     ],
     "v": [
      [
       "Viktor Arvidsson",
-      "en duda, parte alta del cuerpo"
+      "fuera, parte alta del cuerpo"
      ],
      [
       "Ben Chiarot",
-      "en duda, parte alta del cuerpo"
+      "fuera de la alineación esperada"
      ],
      [
       "Mason Appleton",
@@ -3269,98 +3269,111 @@
    },
    "n": [
     {
-     "t": "Buffalo ganó su séptimo seguido, perdió a Norris y Luukkonen probablemente no está el lunes.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nhl/articles/sabres-streak-reaches-seven-lose-234754133.html"
+     "t": "Se espera a Postava por Detroit, su séptimo juego de los últimos ocho; Zucker y Kulich podrían volver con Buffalo.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/detroit-red-wings-buffalo-sabres-game-preview-december-28-2026"
     },
     {
-     "t": "Kulich: AP lo da por fuera, pero la prensa local dice que está día a día.",
-     "f": "Buffalo Hockey Beat",
-     "u": "https://buffalohockeybeat.com/sabres-injury-updates-jiri-kulich-noah-ostlund-mattias-samuelsson-and-upl-day-to-day"
-    },
-    {
-     "t": "Arvidsson y Chiarot están en duda en Detroit.",
-     "f": "AP / ABC News",
-     "u": "https://abcnews.com/Sports/wireStory/buffalo-win-streak-alive-hosts-detroit-139193220"
+     "t": "Se espera a Ellis en la portería de Buffalo; siguen fuera Norris, Samuelsson y Ostlund.",
+     "f": "The Hockey News",
+     "u": "https://thehockeynews.com/nhl/buffalo-sabres/game-day/buffalo-sabres-vs-detroit-red-wings---lineups-injury-updates-and-game-notes"
     }
    ],
    "p": {
-    "id": "ninguna",
-    "l": null,
-    "t": "No se sabe quién será el portero de Buffalo y le faltan varios importantes: demasiado sin confirmar."
+    "id": "UL",
+    "l": 4.5,
+    "t": "Buffalo pierde a Norris y Ostlund en el centro y se espera enfrente a Postava, que casi no deja pasar nada, con un equipo que permite pocos tiros.",
+    "p": 0.749,
+    "c": 75,
+    "n": "Sabres menos de 4.5 goles"
    }
   },
   "401893014": {
-   "t": 1798454419171,
+   "t": 1798501156261,
    "n1": 1798454419171,
    "l": [
-    "Es de los partidos más parejos del día: Florida y Nashville van casi iguales en la tabla. Los Panthers son fuertes en casa y tienen a los hermanos Tkachuk, Brady metiendo goles y Matthew repartiendo. Vienen de ganar 4-1 a Tampa Bay, aunque antes les metieron siete los Blues.",
-    "Nashville es de los que mejor viajan. Se apoya en Juuse Saros, que para más de lo normal, porque su equipo deja tirar bastante. Ahí está lo que no cuadra: recibe menos goles de los que valen los tiros que concede, y eso depende de que Saros siga fino. Mavrik Bourque está en duda por un golpe en la parte alta del cuerpo.",
-    "Se esperan los dos porteros titulares, Markstrom y Saros, pero no encontré que los equipos lo hayan confirmado. Me imagino a Florida con más tiros y a Nashville esperando su momento, con el partido abierto hasta el final."
+    "Cambió lo más importante: hoy no salen los porteros titulares. Florida pone a Akira Schmid, que lleva unas dos semanas sin jugar, y Nashville a Justus Annunen en lugar de Juuse Saros. Una previa de la mañana todavía esperaba a Saros, pero el reporte más reciente da a Annunen.",
+    "Eso le pega más a Nashville. Es un equipo que deja tirar bastante y vivía de que Saros lo salvara; Annunen ha parado bastante menos este año. Tampoco juega Mavrik Bourque. Lo que sí tiene es una buena defensa cuando está con un hombre de menos.",
+    "Florida es fuerte en casa, tira mucho y tiene a los hermanos Tkachuk y a Barkov, que lleva nueve juegos seguidos con puntos. Me imagino un partido más abierto de lo que parecía, con Florida cargando y Nashville respondiendo, porque Schmid tampoco da mucha seguridad."
    ],
    "f": {
     "l": [
      [
       "Jonah Gadjovich",
-      "cuello, no ha jugado este año"
+      "lista de lesionados"
      ]
     ],
     "v": [
      [
       "Mavrik Bourque",
-      "en duda, parte alta del cuerpo"
+      "fuera, parte alta del cuerpo"
      ]
     ]
    },
    "n": [
     {
-     "t": "Bourque está día a día y Gadjovich sigue en la lista de lesionados.",
-     "f": "Bang the Book",
-     "u": "https://bangthebook.com/nashville-predators-vs-florida-panthers-prediction-2026-12-28/"
+     "t": "Juegan los dos suplentes en la portería, Schmid y Annunen, y Bourque queda fuera.",
+     "f": "Hockey.com",
+     "u": "https://www.hockey.com/nhl/scores/2026020621"
     },
     {
-     "t": "Nashville le ganó 3-1 a Detroit y Florida 4-1 a Tampa Bay en su último juego.",
-     "f": "Fubo",
-     "u": "https://www.fubo.tv/news/nhl/nashville-predators-vs-florida-panthers-where-to-watch-december-28-2026/"
+     "t": "Schmid vuelve a la portería después de unas dos semanas; esta previa aún esperaba a Saros.",
+     "f": "Florida Hockey Now",
+     "u": "https://floridahockeynow.com/nashville-predators-at-florida-panthers-dec-28-2026-game-preview-how-to-watch-stream-lines-goalies-betting-odds/"
     }
    ],
    "p": {
-    "id": "ninguna",
-    "l": null,
-    "t": "Dos equipos parejos, casi completos y con porteros sin confirmar: no hay un hecho de hoy que incline ninguna."
+    "id": "GL",
+    "l": 2.5,
+    "t": "Nashville juega con Annunen y no con Saros, y ese equipo deja tirar bastante contra uno de los mejores ataques, en su casa.",
+    "p": 0.708,
+    "c": 70,
+    "n": "Panthers más de 2.5 goles"
    }
   },
   "401893015": {
-   "t": 1798458015819,
+   "t": 1798501156261,
    "n1": 1798458015819,
    "l": [
-    "Edmonton ganó anoche en Columbus en tiempo extra y hoy juega otra vez, ya en Washington. Los Capitals descansaron el domingo, después de meterle seis a ese mismo Columbus con tres goles de Tuch.",
-    "Levi jugó todo el partido de anoche, así que lo normal es que hoy le toque a Jarry, el suplente. Nadie lo ha confirmado, y tampoco a Thompson por Washington. Los Capitals también esperan noticias de Chychrun, su defensa de más minutos, y de Kyrou: los dos practicaron ayer con camiseta normal, pero no hay confirmación de que jueguen.",
-    "Me imagino a Washington saliendo fuerte y tirando más, y a Edmonton viviendo de McDavid y Draisaitl, sobre todo cuando tenga un hombre de más. El cansancio favorece a los Capitals, pero su portería deja pasar bastante y Edmonton casi no pierde fuera. Lo veo parejo y con goles de los dos."
+    "Edmonton ganó anoche en Columbus en tiempo extra y hoy juega otra vez, ya en Washington. No hizo práctica en la mañana. Los Capitals descansaron el domingo, después de meterle seis a ese mismo Columbus.",
+    "Por Edmonton se espera a Jarry, el suplente, porque Levi jugó anoche; siguen fuera Hyman, Frederic y Mukhamadullin. Por Washington se espera a Logan Thompson, su duodécimo juego seguido. Chychrun, su defensa de más minutos, apunta a volver tras perderse once juegos. Kyrou no juega y Matt Roy se decide a última hora.",
+    "Me imagino a Washington saliendo fuerte y tirando más, y a Edmonton viviendo de McDavid y Draisaitl, que hoy aparecen en la misma línea. El cansancio favorece a los Capitals, pero su portería deja pasar bastante y Edmonton casi no pierde fuera. Lo veo parejo y con goles de los dos."
    ],
    "f": {
     "l": [
      [
       "Jakob Chychrun",
-      "en duda, ya practicó con camiseta normal"
+      "en duda, todo apunta a que vuelve"
+     ],
+     [
+      "Matt Roy",
+      "en duda, se decide a última hora"
      ],
      [
       "Jordan Kyrou",
-      "en duda, día a día"
+      "fuera, parte alta del cuerpo"
      ],
      [
       "Boone Jenner",
-      "fuera"
+      "fuera, parte alta del cuerpo"
      ]
     ],
     "v": [
      [
       "Zach Hyman",
-      "en duda, migraña; está cerca de volver"
+      "fuera, migraña"
      ],
      [
       "Trent Frederic",
+      "fuera, parte alta del cuerpo"
+     ],
+     [
+      "Shakir Mukhamadullin",
       "fuera"
+     ],
+     [
+      "Filip Hallander",
+      "fuera, rodilla"
      ],
      [
       "Frederik Andersen",
@@ -3370,27 +3383,22 @@
    },
    "n": [
     {
-     "t": "Edmonton ganó 4-3 en Columbus anoche con gol de McDavid en el extra, y Levi jugó todo el partido.",
-     "f": "Hockey.com",
-     "u": "https://www.hockey.com/nhl/scores/2026020622"
+     "t": "Chychrun apunta a volver, Kyrou no juega y Thompson va por su duodécimo juego seguido en la portería.",
+     "f": "RMNB",
+     "u": "https://russianmachineneverbreaks.com/2026/12/28/capitals-morning-skate-injury-updates-carbery-line-matching-mcdavid-thompson-starts-oilers/"
     },
     {
-     "t": "Se espera a Jarry contra Thompson, aunque ninguno está confirmado.",
-     "f": "Puckcast",
-     "u": "https://puckcast.ai/matchup/2026020622"
-    },
-    {
-     "t": "Chychrun practicó el domingo con camiseta normal, pero su regreso no está confirmado.",
-     "f": "Hockey.com",
-     "u": "https://www.hockey.com/nhl/scores/2026020622"
+     "t": "McDavid y Draisaitl aparecen juntos en la primera línea; Hyman y Mukhamadullin están fuera.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/edmonton-oilers-washington-capitals-game-preview-december-28-2026"
     }
    ],
    "p": {
     "id": "GV",
     "l": 1.5,
-    "t": "McDavid lleva 16 juegos seguidos con puntos, Draisaitl está sano y los dos porteros de Washington paran poco este año, juegue quien juegue.",
-    "p": 0.79,
-    "c": 80,
+    "t": "McDavid y Draisaitl juegan y se esperan en la misma línea, contra una portería de Washington que ha parado poco este año.",
+    "p": 0.784,
+    "c": 78,
     "n": "Oilers más de 1.5 goles"
    }
   },
@@ -5393,12 +5401,12 @@
    }
   },
   "401910207": {
-   "t": 1798454419171,
+   "t": 1798501156261,
    "n1": 1798454419171,
    "l": [
-    "Toronto sigue sin Scottie Barnes, su mejor anotador, que no juega desde el 16 de diciembre por la rodilla. Tampoco están Kawhi Leonard, que casi no ha jugado este año, ni Trayce Jackson-Davis. Con Barnes fuera, Quickley y Barrett tienen que cargar con los puntos, y se nota: los Raptors vienen de quedarse en 84 y perdieron los últimos tres.",
-    "New Orleans llega con cinco derrotas seguidas, pero sin nadie en su lista de lesionados. Zion Williamson, Trey Murphy y compañía deberían estar. Su problema es atrás: recibe muchos puntos casi todas las noches y fuera de casa ha ganado poco.",
-    "Me imagino un partido feo y parejo. Toronto es mejor equipo y juega en casa, pero sin Barnes le cuesta despegarse. Lo que no cuadra para los Pelicans es que varias de sus últimas derrotas fueron por diez o más, así que si se les apaga el tiro se pueden ir lejos."
+    "Toronto sigue sin Scottie Barnes, su mejor anotador, que no juega desde el 16 de diciembre por la rodilla. Tampoco están Kawhi Leonard, que casi no ha jugado este año, ni Trayce Jackson-Davis. Se espera que salgan Quickley, Barrett, Walter, Murray-Boyles y Poeltl. Sin Barnes les cuesta anotar: vienen de quedarse en 84 y perdieron los últimos tres.",
+    "New Orleans llega con cinco derrotas seguidas, pero con sus principales disponibles. Se esperan de titulares Zion Williamson, Porter Jr., Jalen Green y Fears. Su problema es atrás: es de las peores defensas de la liga y en el último cuarto se suele caer.",
+    "Me imagino un partido feo y parejo. Toronto es mejor equipo, juega en casa y agarra más rebotes, pero sin Barnes le cuesta despegarse. Lo que no cuadra para los Pelicans es que varias de sus últimas derrotas fueron por diez o más, así que si se les apaga el tiro se pueden ir lejos."
    ],
    "f": {
     "l": [
@@ -5423,22 +5431,22 @@
    },
    "n": [
     {
-     "t": "Barnes no juega el lunes por la rodilla; lo más pronto que volvería es el miércoles ante Wizards.",
-     "f": "RotoWire",
-     "u": "https://rotowire.com/basketball/headlines/scottie-barnes-injury-remains-out-for-monday-545762"
+     "t": "Barnes, Leonard y Jackson-Davis están fuera; Battle sigue en duda. Zion no aparece en la lista de lesionados.",
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/236832-nba-injury-report-leonard-barnes-listed-on-monday-december-28"
     },
     {
-     "t": "Los Pelicans llegan sin nadie en el reporte de lesionados.",
-     "f": "iHeart Sports",
-     "u": "https://www.newsbreak.com/iheartsports-399562707/5094501820625-pelicans-vs-raptors-injury-report-dec-28"
+     "t": "Alineaciones esperadas de los dos equipos, con Zion y Barrett de titulares.",
+     "f": "NBA Lineups",
+     "u": "https://nba-lineups.com/"
     }
    ],
    "p": {
     "id": "PV",
     "l": 11.5,
-    "t": "Toronto juega sin Barnes, su mejor anotador, y New Orleans llega sin lesionados: cuesta verlo ganar por una paliza.",
-    "p": 0.715,
-    "c": 72,
+    "t": "Toronto juega sin Barnes, su mejor anotador, y New Orleans tiene a sus principales disponibles: cuesta verlo ganar por una paliza.",
+    "p": 0.718,
+    "c": 73,
     "n": "Pelicans +11.5"
    }
   },
@@ -5654,5 +5662,5 @@
    }
   }
  },
- "hecho": 1798483141214
+ "hecho": 1798501156261
 }
