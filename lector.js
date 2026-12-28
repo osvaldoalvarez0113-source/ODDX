@@ -185,8 +185,14 @@
      La que escoge OVA; si no escoge ninguna, la que más sale costando 75¢ o menos en Kalshi. «Menos de 2.5» y «ambos anotan: no» quedan fuera: medido, no cumplen su % */
   /* la misma cuenta que calculadora.js → masSale (la usa el robot para llevarle su récord aparte); hay prueba que las compara */
   function masSale(js) { return js.filter(function (j) { return j.kal && j.c > 0 && j.c <= TOPE && j.p >= 0.55 && j.a !== '-2.5' && j.id !== 'nbt'; }).sort(function (a, b) { return b.p - a.p || a.c - b.c; })[0] || null; }
+  /* BUEN PICK, PERO CARO (28-dic-2026, Osvaldo: «rechazar ese pick por el precio no es correcto… engañas al no decir que ese equipo puede ganar»): los datos la apoyan igual que a una de OVA
+     (2 razones o más, y más que en contra) y el precio es justo (hasta 3¢ sobre su %), pero pasa del tope de 75¢. No es de OVA: no lleva ★, no entra al récord y la regla no cambia.
+     Medido con los seis deportes: las de 75-80% salieron 77.6% (4,094), las de 80-85% 82.5% (2,878) y las de 85% o más 91.0% (2,578). Tope 90¢: más arriba casi no deja nada */
+  function soloPrecio(j) { return !!j && j.c > 75 && j.c <= 90 && j.c - 100 * j.p <= 3.05 && j.a !== '-2.5' && (j.f || []).length >= 2 && (j.k || []).length < (j.f || []).length; }
+  function cara(d) { var g = function (j) { return j.id === 'L' || j.id === 'V' ? 1 : 0; }; return ((d.d && d.d.otras) || []).filter(soloPrecio).sort(function (a, b) { return g(b) - g(a) || b.f.length - b.k.length - a.f.length + a.k.length || a.c - b.c; })[0] || null; }
   function jugada(d) {
-    if (!d || !d.js) return null; if (d.j) return { j: d.j, ova: true, est: d.est };
+    if (!d || !d.js) return null; var q = cara(d); if (d.j) return { j: d.j, ova: true, est: d.est, caro: d.est === 'casi' && soloPrecio(d.j), cara: q };
+    if (q) return { j: q, ova: false, est: 'no', caro: true };
     var C = root.OVACalculadora, j = (C && C.masSale ? C.masSale : masSale)(d.js); return j ? { j: j, ova: false, est: 'no' } : null;
   }
   /* cuántas veces pasó esa jugada en los partidos del local en casa y de la visita fuera. cal = OVAPartido.calificar */
@@ -268,7 +274,7 @@
     var P = root.OVAPartido, ms = ''; if (P && P.marcadores && x.gL > 0) { var M = P.marcadores(x.gL, x.gV), l = []; M.forEach(function (f, i) { f.forEach(function (p, k) { l.push([p, i + '-' + k]); }); }); l.sort(function (p, q) { return q[0] - p[0]; }); ms = 'El marcador que más me sale es ' + l[0][1] + ', y detrás ' + l[1][1] + ' y ' + l[2][1] + '. Ninguno pasa de ' + Math.ceil(100 * l[0][0]) + '%.'; }
     pon('Mi marcador', ms);
     if (jg) { var fu = pj && pj.co[0], fa = pj && pj.fa[0], ch = pj && pj.cof >= 1.6, j = jg.j, min = function (t) { return /^(Solo|No|Pasó|Ninguno)/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; };
-      pon('Con qué me quedo', (jg.ova ? (jg.est === 'casi' ? 'A OVA le gusta «' + limpio(j.n) + '», pero espera que baje a ' + Math.min(TOPE, Math.floor(100 * j.p + 3.05)) + '¢. ' : 'OVA escoge «' + limpio(j.n) + '». ') + (ch ? 'Yo iría con cuidado: ' + min(fu) : 'Me cuadra' + (fa ? ': ' + min(fa) : '.')) : 'OVA no escoge ninguna. La que más sale es «' + limpio(j.n) + '»' + (fa ? ': ' + min(fa) : '.') + (ch ? ' Pero ojo: ' + min(fu) : '')) + ' Sale ' + pc(j.p) + ' de cada 100, así que también falla ' + (100 - pc(j.p)) + '.' +
+      pon('Con qué me quedo', (jg.ova ? (jg.caro ? 'Es buen pick, pero caro: «' + limpio(j.n) + '» cuesta ' + Math.round(j.c) + '¢. ' : jg.est === 'casi' ? 'A OVA le gusta «' + limpio(j.n) + '», pero espera que baje a ' + Math.min(TOPE, Math.floor(100 * j.p + 3.05)) + '¢. ' : 'OVA escoge «' + limpio(j.n) + '». ') + (ch ? 'Yo iría con cuidado: ' + min(fu) : 'Me cuadra' + (fa ? ': ' + min(fa) : '.')) : (jg.caro ? 'Buen pick, pero caro: «' + limpio(j.n) + '» cuesta ' + Math.round(j.c) + '¢' : 'OVA no escoge ninguna. La que más sale es «' + limpio(j.n) + '»') + (fa ? ': ' + min(fa) : '.') + (ch ? ' Pero ojo: ' + min(fu) : '')) + ' Sale ' + pc(j.p) + ' de cada 100, así que también falla ' + (100 - pc(j.p)) + '.' +
         (x.once ? '' : ' Si cambia la alineación o el precio pasa de ' + Math.min(TOPE, Math.floor(100 * j.p + 3.05)) + '¢, la vuelvo a mirar.')); }
     return o;
   }

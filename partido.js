@@ -165,6 +165,7 @@
     '.pvJl .p{text-align:right;font-size:16px;font-weight:600}.pvJl .p small{display:block;font-size:12px;font-weight:400;color:var(--mut)}' +
     '.pvChip{display:inline-flex;align-items:center;gap:5px;font-size:12px;border:1px solid currentColor;border-radius:999px;padding:2px 8px;white-space:nowrap}.pvChip i{width:5px;height:5px;border-radius:50%;background:currentColor}' +
     '.pvTres>div{cursor:pointer}.pvTres>div[aria-expanded="true"]{box-shadow:inset 0 0 0 1px #F0CE6B}.pvTres .q small,.pvMs.q>b{color:#F0A35E}.pvMs{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.pvMs:not([hidden])~.pvTq{display:none}.pvMs[hidden]{display:none}.pvMs>b{font-weight:500;font-size:14px}.pvMs.g>b{color:var(--hot)}.pvMs.v>b{color:var(--pvV,var(--acc2,var(--acc)))}.pvMs p{margin:5px 0 0;font-size:13.5px;line-height:1.42;color:var(--mut)}' +
+    '.ltP .pvCara b{color:#FFB224!important;font-weight:500!important}' +
     '.pvBtS{background:transparent!important;color:var(--mut)!important;border:1px solid var(--line)!important}.pvAl{color:var(--mut)}.pvJl.ova{background:rgba(61,220,140,.07);box-shadow:-10px 0 0 rgba(61,220,140,.07),10px 0 0 rgba(61,220,140,.07)}' +
     '.pvChip.al{color:var(--good)}.pvChip.me{color:var(--hot)}.pvChip.ba{color:var(--mut)}' +
     '.pvGr{display:grid;grid-template-columns:30px repeat(4,minmax(0,1fr));gap:3px;font-size:12px}' +
@@ -453,7 +454,7 @@
     var arriba = k ? 'Kalshi · compras el <b>' + k.s + '</b>' :   /* el mercado completo ya sale arriba, en la jugada */
       (j.kal ? 'Kalshi' : 'La casa') + ' · ' + claro(j, c).t;
     var tope = d.j ? ' <small>no más de ' + j.tope + '¢</small>' : '';
-    return '<div class="pvBar"><div><small>' + arriba + (d.j ? '' : ' · OVA no la escoge') + '</small><b>' + cu + '¢' + tope + '</b>' +
+    return '<div class="pvBar"><div><small>' + arriba + (d.j ? '' : (jg && jg.caro ? ' · buena, pero cara' : ' · OVA no la escoge')) + '</small><b>' + cu + '¢' + tope + '</b>' +
       (d.j ? '<small>De cada 10 así, acierta cerca de ' + Math.round(10 * j.p) + '.</small>' : '') + '</div>' +
       (ok ? '<button type="button" class="pvBtn' + (d.j ? '' : ' pvBtS') + '" data-pv-guardar="' + esc(j.id) + '" data-pv-l="' + esc(lin(j)) + '">' + (d.j ? 'Guardar pick' : 'Guardar igual') + '</button>' : '<small style="max-width:120px">Esta no se califica sola: anótala tú</small>') + '</div>';
   }
@@ -538,6 +539,7 @@
     var e = d && d.corta && d.est === 'no' ? ['es', 'Faltan precios de Kalshi'] : ESTL[d ? d.est : ''] || ['no', 'Sin precio todavía'], m = ''; if (lt.fi && d.est === 'si' && (lt.fi.r === 'es' || lt.fi.r === 'div')) e = lt.fi.r === 'es' ? ['es', 'Espera: un agente la para'] : ['es', 'Dividido'];   /* el pick se queda, pero deja de salir en verde */
     if (c.f && c.mod) { var a = pc(c.f[c.fi]), b = pc(c.mod[c.fi]), mismo = (c.mod[0] >= c.mod[2]) === (c.fi === 0);
       m = !mismo ? 'Tu modelo ve distinto: le da más al otro.' : Math.abs(a - b) <= 4 ? 'Tu modelo ve casi lo mismo que el precio: ' + b + '% y ' + a + '%.' : 'Tu modelo le da ' + b + '% y el precio ' + a + '%.'; }
+    if (lt.jg && lt.jg.caro) e = ['es', 'Los datos la apoyan'];
     var PX = c.empate ? root.OVALector : root.OVALectorUS, pl = lt.pel != null ? lt.pel : PX && PX.delPeligro ? PX.delPeligro(lt.x, lt.hs, lt.T) : ''; if (pl) m = /casi lo mismo/.test(m) || !m ? pl : m + ' ' + pl;   /* si el modelo y el precio dicen lo mismo, esa línea la ocupa el peligro */
     var emp = lt.T.pf < 0.5 && lt.T.con && lt.T.con.a === 'x' ? 'Ojo con el empate si te gusta ' + lt.x[lt.T.fav].c + '. ' : '';
     var cb = root.OVALector.cambios(c, lt, c._mem);
@@ -557,6 +559,8 @@
   function queHacer(c, d, lt) {
     var g = lt.jg, C = root.OVACalculadora, f = lt.fi && lt.fi.r; if (d.corta && d.est === 'no') return { v: 'Todavía no se sabe', j: '' }; if (!g) return { v: 'Pásalo', j: 'Aquí no hay ninguna jugada que valga la pena.' };
     var j = g.j, k = j.kal && C && C.enKalshi && d.g ? C.enKalshi(d.g, j) : null, n = k ? '<b>' + k.s + ' a «' + esc(k.m) + '»</b>' : '<b>' + claro(j, c).t + '</b>', t = Math.min(75, Math.floor(100 * j.p + 3.05));
+    /* 28-dic-2026: rechazada solo por el precio no es «Pásalo» (lector.js → cara) */
+    if (g.caro) return { v: 'Buen pick, pero caro', j: n + (k && k.s === 'No' ? ' (' + claro(j, c).t + ')' : '') + ': sale ' + pc(j.p) + ' de cada 100 y cuesta ' + Math.round(j.c) + '¢.' + (f === 'es' ? ' El agente 2 la para: confirma antes.' : f === 'div' && !soloOtra(lt.fi) ? ' Un agente está en contra.' : ''), c: 1 };
     if (!g.ova) return { v: 'Pásalo', j: 'Si la juegas igual: ' + n + ', hasta ' + t + '¢.' };
     if (d.est === 'casi') return { v: 'Espera el precio', j: n + ', cuando baje a ' + t + '¢.' };
     if (f === 'es' || d.est === 'es') return { v: 'Espera', j: n + ', hasta ' + t + '¢, si se confirma lo que falta.' };
@@ -569,9 +573,9 @@
     var j = g.j, C = root.OVACalculadora, k = j.kal && C && C.enKalshi && d.g ? C.enKalshi(d.g, j) : null, q = claro(j, c), full = d.js.filter(function (x) { return misma(x, j); })[0] || j, no = '';
     if (!g.ova) { var z = d.d ? (d.d.otras || []).filter(function (x) { return misma(x, j); })[0] : null, f = z && z.f ? z.f.length : 0, en = z && z.k ? z.k.length : 0;
       no = !z ? '' : j.c - 100 * j.p > 3.05 ? 'cuesta más de lo que vale' : f < 2 ? c.leer ? 'su regla pide 2 razones en cómo vienen jugando los equipos y ' + (f ? 'solo hay ' + f : 'no hay ninguna') : 'pide 2 razones a favor y ' + (f ? 'solo encontró ' + f : 'no encontró ninguna') : en >= f ? 'tiene tantas razones en contra como a favor' : 'no pasa su regla'; }
-    return '<div class="pvJug">' + aro(j.p, d.est === 'si' && !(lt.fi && /^(es|div)$/.test(lt.fi.r)) ? 'si' : '') + '<div class="t"><div class="k">' + (g.ova ? '★ LA JUGADA DE OVA' : 'LA QUE MÁS SALE') + '</div><div class="ltJ">' + (k ? '<span class="ltK">' + k.s + '</span> a «' + esc(k.m) + '»' : q.t) + '</div>' +
+    return '<div class="pvJug">' + aro(j.p, d.est === 'si' && !(lt.fi && /^(es|div)$/.test(lt.fi.r)) ? 'si' : '') + '<div class="t"><div class="k">' + (g.caro ? 'BUEN PICK, PERO CARO' : g.ova ? '★ LA JUGADA DE OVA' : 'LA QUE MÁS SALE') + '</div><div class="ltJ">' + (k ? '<span class="ltK">' + k.s + '</span> a «' + esc(k.m) + '»' : q.t) + '</div>' +
       '<div class="s">' + (k ? 'En Kalshi cuesta ' : 'En la casa cuesta ') + Math.round(j.c) + '¢: ' + gana10(j) + '</div></div></div>' +
-      '<div class="ltP"><p><b>Se pierde si</b> ' + full.pierde + ': ' + (100 - pc(j.p)) + ' de cada 100.</p>' + (no && d.corta ? '<p class="m">Faltan precios de Kalshi: puede haber otra mejor.</p>' : no ? '<p class="m">OVA no la escoge porque ' + no + (j.kal && Math.round(j.c) > pc(j.p) && !/más de lo que vale/.test(no) ? ', y cuesta ' + (Math.round(j.c) - pc(j.p)) + '¢ más que su %' : '') + '.</p>' : '') + '</div>' + (d.aviso ? '<div class="pvAviso">' + esc(d.aviso) + '</div>' : '');
+      '<div class="ltP"><p><b>Se pierde si</b> ' + full.pierde + ': ' + (100 - pc(j.p)) + ' de cada 100.</p>' + (g.caro ? '<p class="m">Los datos van con ella' + (j.f && j.f.length ? ': ' + j.f.slice(0, 2).map(function (r) { return r.t; }).join(' y ') : '') + '.</p><p class="m">OVA no la escoge solo por el precio: paga hasta 75¢. A ' + Math.round(j.c) + '¢ tiene que salir ' + Math.round(j.c) + ' de cada 100 para no perder dinero.</p>' : no && d.corta ? '<p class="m">Faltan precios de Kalshi: puede haber otra mejor.</p>' : no ? '<p class="m">OVA no la escoge porque ' + no + (j.kal && Math.round(j.c) > pc(j.p) && !/más de lo que vale/.test(no) ? ', y cuesta ' + (Math.round(j.c) - pc(j.p)) + '¢ más que su %' : '') + '.</p>' : '') + (g.ova && g.cara && !g.caro ? '<p class="m pvCara"><b>También es buen pick, pero caro:</b> ' + claro(g.cara, c).t + ', ' + pc(g.cara.p) + '% a ' + Math.round(g.cara.c) + '¢.</p>' : '') + '</div>' + (g.caro ? d.i && (c.empate ? !d.i.once : (d.i.dep === 'nba' || d.i.dep === 'nhl') && c.ts - Date.now() > 54e5) ? '<div class="pvAviso">Todavía falta saber quién juega. Vuelve a mirar como 1 hora antes.</div>' : '' : d.aviso ? '<div class="pvAviso">' + esc(d.aviso) + '</div>' : '');
   }
   var IC = { ok: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3DD68C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.6L16 9.6"/></svg>',
     no: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF8A7F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.4M12 16.3v.1"/></svg>' };
@@ -675,7 +679,7 @@
     var fr = i === 0 ? 'Así está el partido ahora.' : i === 3 ? 'Queda medio partido. ' + (P[1] >= P[0] && P[1] >= P[2] ? 'Lo que más sale es el empate.' : x[mx === 0 ? 'l' : 'v'].c + ' todavía sale un poco más, pero el empate sube a ' + P[1] + '%.') : 'Con el gol en el minuto 20, ' + (P[mx] >= 50 ? (mx === 1 ? 'lo que más sale es el empate' : x[mx === 0 ? 'l' : 'v'].c + ' queda con ' + P[mx] + '%') : 'nadie llega a la mitad') + '.';
     return '<section class="pvSec"><div class="pvEt"><span>El guion del partido</span></div><div class="ltG">' + N.map(function (n, k) { return '<button type="button" data-lt-g="' + k + '" aria-pressed="' + (k === i) + '" class="' + (k === i ? 'on' : '') + '">' + esc(n) + '</button>'; }).join('') + '</div>' +
       '<div class="ltB" aria-hidden="true"><i style="flex:' + P[0] + ' 1 0"></i><i style="flex:' + P[1] + ' 1 0"></i><i style="flex:' + P[2] + ' 1 0"></i></div><div class="ltN"><span>' + esc(x.l.c) + ' <b>' + P[0] + '%</b></span><span>Empate <b>' + P[1] + '%</b></span><span>' + esc(x.v.c) + ' <b>' + P[2] + '%</b></span></div><p class="ltS">' + esc(fr) + '</p>' +
-      (jg && pj != null ? '<div class="ltY"><span>' + (jg.ova ? 'La jugada de OVA' : 'La que más sale') + ' (' + claro(jg.j, c).t + ')</span><b>' + pc(pj) + '%</b></div>' : '') + '</section>';
+      (jg && pj != null ? '<div class="ltY"><span>' + (jg.caro ? 'La buena, pero cara' : jg.ova ? 'La jugada de OVA' : 'La que más sale') + ' (' + claro(jg.j, c).t + ')</span><b>' + pc(pj) + '%</b></div>' : '') + '</section>';
   }
   /* EE. UU. (lectorus.js): sin empate, la visita a la izquierda. NBA sale de relojus.js; NFL y NHL de docs/MEDICION-GUION-US-2026-12.md */
   function guionUS(c, lt, i) {
@@ -683,7 +687,7 @@
     var fr = i === 0 ? 'Así está el juego ahora.' : P[m] <= 52 ? 'Queda casi parejo.' : [x.v.c, x.l.c][m] + (i === 3 ? ' sigue con un poco más: ' : ' queda con ') + P[m] + '%.';
     return '<section class="pvSec"><div class="pvEt"><span>El guion del juego</span></div><div class="ltG">' + N.map(function (n, k) { return '<button type="button" data-lt-g="' + k + '" aria-pressed="' + (k === i) + '" class="' + (k === i ? 'on' : '') + '">' + esc(n) + '</button>'; }).join('') + '</div>' +
       '<div class="ltB" aria-hidden="true"><i style="flex:' + P[0] + ' 1 0"></i><i style="flex:' + P[1] + ' 1 0"></i></div><div class="ltN"><span>' + esc(x.v.c) + ' <b>' + P[0] + '%</b></span><span>' + esc(x.l.c) + ' <b>' + P[1] + '%</b></span></div><p class="ltS">' + esc(fr) + '</p>' +
-      (jg && pj != null ? '<div class="ltY"><span>' + (jg.ova ? 'La jugada de OVA' : 'La que más sale') + ' (' + claro(jg.j, c).t + ')</span><b>' + pc(pj) + '%</b></div>' : '') + '</section>';
+      (jg && pj != null ? '<div class="ltY"><span>' + (jg.caro ? 'La buena, pero cara' : jg.ova ? 'La jugada de OVA' : 'La que más sale') + ' (' + claro(jg.j, c).t + ')</span><b>' + pc(pj) + '%</b></div>' : '') + '</section>';
   }
   function campoLt(lt) {
     var a = lt.x.l, b = lt.x.v, A = a.d.aqui, B = b.d.aqui, U = a.d.alla, W = b.d.alla; if (A.n < 3 || B.n < 3) return ''; var f = function (n, d) { return d ? (n / d).toFixed(1) : '—'; };
