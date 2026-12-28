@@ -209,3 +209,8 @@
 {"e":"resultado","a":"2026-12-28T03:51:05Z","tipo":"p","key":"nba/401910203","ts":"2026-12-28T01:00:00Z","t":"Nuggets gana por más de 4.5","lado":"ML","l":4.5,"res":1,"fin":"102–125","h":"3f1fc427012df575"}
 {"e":"resultado","a":"2026-12-28T04:21:15Z","tipo":"p","key":"nba/401910204","ts":"2026-12-28T01:30:00Z","t":"Timberwolves +7.5","lado":"PV","l":7.5,"res":1,"fin":"104–105","h":"118cd60233d89918"}
 {"e":"resultado","a":"2026-12-28T04:21:15Z","tipo":"h","key":"nba/401910204","ts":"2026-12-28T01:30:00Z","t":"Gana Timberwolves","lado":"V","l":null,"res":0,"fin":"104–105","h":"59025ffaa10ce518"}
+{"e":"resultado","a":"2026-12-28T04:51:18Z","tipo":"p","key":"nfl/401873154","ts":"2026-12-28T01:20:00Z","t":"Jaguars +1.5","lado":"PV","l":1.5,"res":1,"fin":"30–24","h":"425acc7bb3a282d7"}
+{"e":"resultado","a":"2026-12-28T04:51:18Z","tipo":"p","key":"nba/401910206","ts":"2026-12-28T02:00:00Z","t":"Lakers +5.5","lado":"PL","l":5.5,"res":1,"fin":"98–110","h":"ce0fad7d6339fa07"}
+{"e":"resultado","a":"2026-12-28T04:51:18Z","tipo":"p","key":"nba/401910205","ts":"2026-12-28T02:00:00Z","t":"76ers gana por más de 5.5","lado":"MV","l":5.5,"res":0,"fin":"119–117","h":"900160ba918a3dcb"}
+{"e":"resultado","a":"2026-12-28T04:51:18Z","tipo":"p","key":"nba/401910206","ts":"2026-12-28T02:00:00Z","t":"Lakers +9.5","lado":"PL","l":9.5,"res":1,"fin":"98–110","h":"6184a3853ffed3a2"}
+{"e":"resultado","a":"2026-12-28T04:51:18Z","tipo":"p","key":"nba/401910205","ts":"2026-12-28T02:00:00Z","t":"76ers gana por más de 7.5","lado":"MV","l":7.5,"res":0,"fin":"119–117","h":"100bdbbfc8c5c11b"}
