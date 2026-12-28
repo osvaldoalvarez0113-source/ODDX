@@ -82,6 +82,30 @@ html[data-ui="noche"] body .diaSelector .sepTour:first-child{display:none}
 html[data-ui="noche"] body #ovaAsFab,html[data-ui="noche"] body #btnCargar,html[data-ui="noche"] body .vacio p{font-weight:400!important}
 html[data-ui="noche"] .navbar button.on,html[data-ui="noche"] .tabbar .tbar-btn.on{color:#F0CE6B!important;background:none!important;box-shadow:none!important}
 html[data-ui="noche"] .navbar button.on svg,html[data-ui="noche"] .tabbar .tbar-btn.on svg{filter:none!important}
+/* 28-dic-2026: el menú de abajo como los círculos de la portada (mismos colores de NC_COL en hubestilos.js). data-nk lo pone iconos() */
+html[data-ui="noche"][data-col] [data-nk]>svg.ic2{display:none!important}
+html[data-ui="noche"][data-col] [data-nk]{--c:#F0CE6B;gap:5px!important;padding:7px 2px 5px!important;color:var(--mut)!important;opacity:1!important}
+html[data-ui="noche"][data-col] [data-nk]::before{content:"🏆";box-sizing:border-box;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 34%,transparent),color-mix(in srgb,var(--c) 10%,transparent) 72%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 46%,transparent);transition:transform .2s,box-shadow .2s,background .2s}
+html[data-ui="noche"][data-col] [data-nk].on{color:var(--txt)!important}
+html[data-ui="noche"][data-col] .navbar [data-nk]>span,html[data-ui="noche"][data-col] .tabbar [data-nk]>.lb{font-size:12px!important}
+html[data-ui="noche"][data-col] [data-nk].on::before{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 72%,transparent),color-mix(in srgb,var(--c) 26%,transparent) 74%);box-shadow:inset 0 0 0 2px var(--c),0 0 16px color-mix(in srgb,var(--c) 38%,transparent)}
+html[data-ui="noche"][data-col] [data-nk]:active::before{transform:scale(.92)}
+html[data-ui="noche"][data-col] [data-nk="picks"]{--c:#FF8FA3}
+html[data-ui="noche"][data-col] [data-nk="picks"]::before{content:"🎟️"}
+html[data-ui="noche"][data-col] [data-nk="ajustes"]{--c:#7FC8D8}
+html[data-ui="noche"][data-col] [data-nk="ajustes"]::before{content:"⚙️"}
+html[data-ui="noche"][data-col][data-app="fut"] [data-nk="juegos"]{--c:#3DD68C}
+html[data-ui="noche"][data-col][data-app="fut"] [data-nk="juegos"]::before{content:"⚽"}
+html[data-ui="noche"][data-col][data-app="nba"] [data-nk="juegos"]{--c:#FF8A3D}
+html[data-ui="noche"][data-col][data-app="nba"] [data-nk="juegos"]::before{content:"🏀"}
+html[data-ui="noche"][data-col][data-app="nhl"] [data-nk="juegos"]{--c:#7FB7FF}
+html[data-ui="noche"][data-col][data-app="nhl"] [data-nk="juegos"]::before{content:"🏒"}
+html[data-ui="noche"][data-col][data-app="nfl"] [data-nk="juegos"]{--c:#C98A5A}
+html[data-ui="noche"][data-col][data-app="nfl"] [data-nk="juegos"]::before{content:"🏈"}
+html[data-ui="noche"][data-col][data-app="mlb"] [data-nk="juegos"]{--c:#F0CE6B}
+html[data-ui="noche"][data-col][data-app="mlb"] [data-nk="juegos"]::before{content:"⚾"}
+html[data-ui="noche"][data-col][data-app="tenis"] [data-nk="juegos"]{--c:#D7F04A}
+html[data-ui="noche"][data-col][data-app="tenis"] [data-nk="juegos"]::before{content:"🎾"}
 html[data-ui="noche"] .diaBtn{background:none!important;border:1px solid var(--line2)!important;color:var(--mut)!important}
 html[data-ui="noche"] .diaBtn.on{background:#F0CE6B!important;border-color:#F0CE6B!important;color:#14110A!important}
 html[data-ui="noche"] .btnAncho:not(.sec){background:#F0CE6B!important;color:#14110A!important}
@@ -695,7 +719,7 @@ function iconos(){
   var ui=html.getAttribute('data-ui');
   [].forEach.call(doc.querySelectorAll('.navbar button, .tabbar .tbar-btn'),function(b){
     var lab=b.querySelector('.lb')||b.querySelector('span:not(.ic)'), txt=lab?lab.textContent:'', k=claveIcono(txt);
-    var host=b.querySelector('svg')||b.querySelector('.ic'); if(!host||!k) return;
+    if(k) b.setAttribute('data-nk',({trophy:'gane',mark:'picks',sliders:'ajustes'})[k]||(k==='bars'||k==='chart'?'otro':'juegos')); var host=b.querySelector('svg')||b.querySelector('.ic'); if(!host||!k) return;
     if(!ui){   /* clásico: devolver el original */
       var o=b.getAttribute('data-ui-orig'); if(o!==null&&b.querySelector('svg.ic2')){ var s=b.querySelector('svg.ic2'); var tmp=doc.createElement('div'); tmp.innerHTML=o; var nuevo=tmp.firstChild; if(nuevo&&s.parentNode) s.parentNode.replaceChild(nuevo,s); b.removeAttribute('data-ui-orig'); }
       return;

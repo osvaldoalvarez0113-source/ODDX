@@ -11,18 +11,20 @@
   var css = doc.createElement('style');
   css.textContent = [
     V + '{overflow:hidden}' + V + ' body{overflow:hidden}',
-    V + ' .game.open.vtA{position:fixed!important;top:0!important;bottom:0!important;left:max(0px,calc(50% - 340px))!important;right:max(0px,calc(50% - 340px))!important;width:auto!important;height:auto!important;max-height:none!important;margin:0!important;z-index:30!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow-x:clip!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 0 calc(env(safe-area-inset-bottom,0px) + 28px)!important;--barra:calc(env(safe-area-inset-top,0px) + 108px);transform:none}',
-    V + ' .game.open.vtA>.head{cursor:default;margin-top:calc(env(safe-area-inset-top,0px) + 54px)!important}' + V + ' .game.open.vtA>.head .chev{display:none!important}',
+    V + ' .game.open.vtA{position:fixed!important;top:0!important;bottom:0!important;left:max(0px,calc(50% - 340px))!important;right:max(0px,calc(50% - 340px))!important;width:auto!important;height:auto!important;max-height:none!important;margin:0!important;z-index:44!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--vtF,#0A0908)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow-x:clip!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 0 calc(env(safe-area-inset-bottom,0px) + 28px)!important;--barra:calc(env(safe-area-inset-top,0px) + 108px);transform:none}',
+    V + ' .game.open.vtA>.head{cursor:default;position:relative!important;top:auto!important;margin-top:calc(env(safe-area-inset-top,0px) + 54px)!important}' + V + ' .game.open.vtA>.head .chev{display:none!important}',
     V + ' .game.open.vtA>.body{padding-left:16px!important;padding-right:16px!important;min-height:60vh}',
     V + ' .game.open.vtA>.body>.tabs{position:sticky!important;top:calc(env(safe-area-inset-top,0px) + 54px)!important;z-index:6!important}',
     /* fondo liso detrás de las pestañas para que lo de abajo no se vea por los lados */
     V + ' .game.open.vtA>.body>.tabs{box-shadow:0 0 0 7px var(--vtF,#0A0908)!important}',
-    '#vtB{position:fixed;z-index:31;top:0;left:max(0px,calc(50% - 340px));right:max(0px,calc(50% - 340px));display:none;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 5px) 14px 5px;background:var(--vtF,#0A0908);color:var(--txt,#F7F2E7)}',
+    V + ' .game.open.vtA>.body>.tabs:not([data-pv]){background:var(--vtF,#0A0908)!important}',
+    '#vtB{position:fixed;z-index:45;top:0;left:max(0px,calc(50% - 340px));right:max(0px,calc(50% - 340px));display:none;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 5px) 14px 5px;background:var(--vtF,#0A0908);color:var(--txt,#F7F2E7)}',
     V + ' #vtB{display:grid}',
     '#vtB button{all:unset;box-sizing:border-box;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:1px solid var(--line2,#43381F);color:var(--txt,#F7F2E7);-webkit-tap-highlight-color:transparent}#vtB button:active{opacity:.6}#vtB button:focus-visible{outline:2px solid var(--hot,#F0CE6B);outline-offset:2px}#vtB svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
     '#vtB p{margin:0;text-align:center;font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .2s}#vtB.t p{opacity:1}'
   ].join('\n');
   doc.head.appendChild(css);
+  function solido(c) { return !!c && c !== 'transparent' && !/^rgba\([^)]*,\s*(0|0?\.\d+)\)$/.test(c); }
   function haz() {
     if (barra) return; barra = doc.createElement('div'); barra.id = 'vtB';
     var b = doc.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Volver a los juegos'); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>'; b.addEventListener('click', volver);
@@ -37,7 +39,7 @@
   function alBajar() { if (!act || !barra) return; var t = act.scrollTop > 150; if (t) barra.children[1].textContent = titulo(act); barra.classList.toggle('t', t); }
   function entra(g, sin) {
     haz(); if (!act) y = root.scrollY || 0; act = g; id = g.getAttribute('data-id'); g.classList.add('vtA'); html.setAttribute('data-vent', '1');
-    var f = root.getComputedStyle(g).backgroundColor; if (!f || /rgba\(.*, 0\)|transparent/.test(f)) f = root.getComputedStyle(doc.body).backgroundColor; html.style.setProperty('--vtF', f);
+    var f = root.getComputedStyle(g).backgroundColor; if (!solido(f)) f = root.getComputedStyle(doc.body).backgroundColor; if (!solido(f)) f = root.getComputedStyle(html).getPropertyValue('--bg').trim() || '#0A0908'; html.style.setProperty('--vtF', f);
     g.scrollTop = 0; barra.classList.remove('t'); barra.children[1].textContent = ''; g.addEventListener('scroll', alBajar, { passive: true });
     if (!puse) try { root.history.pushState({ vent: id }, ''); puse = true; } catch (e) { }
     if (!sin && !quieto() && g.animate) [g, barra].forEach(function (e) { e.animate([{ transform: 'translateX(100%)' }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.22,.8,.24,1)' }); });
