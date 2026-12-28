@@ -3333,6 +3333,11 @@ console.log('\n· Equipos tipo Apple Sports (diseño Noche): logo, sigla y réco
 { const nb=rd('nba.html'), us=rd('usdeporte.js'), fu=rd('futbol.html'), it=rd('interior.js');
  const rec=new Function(nb.match(/function recDe\(x\)\{[^\n]*\}/)[0]+'; return recDe;')();
  ok('récord de ESPN: toma el total («11-16», «18-10-4») y no deja pasar texto raro',rec({records:[{type:'home',summary:'5-8'},{type:'total',summary:'11-16'}]})==='11-16'&&rec({records:[{name:'overall',summary:'18-10-4'}]})==='18-10-4'&&rec({records:[{type:'total',summary:'<b>'}]})===''&&rec({})==='');
+ { const F=require('./familia.js'), fs=require('fs'), ev=fs.readFileSync(__dirname+'/envivo.js','utf8');
+  ok('aro chiquito: 82% enciende 10 de 12, 50% enciende 6, y nunca las 12 si puede fallar',F.luces(82)===10&&F.luces(50)===6&&F.luces(97)===11&&F.luces(100)===12&&F.luces(2)===1&&F.luces(0)===0);
+  ok('barra de arriba: separa el emoji del nombre',JSON.stringify([F.parte('🏀 NBA '),F.parte('⚽ FÚTBOL'),F.parte('MLB ')])==='[["🏀","NBA"],["⚽","FÚTBOL"],null]');
+  ok('familia.js no mete nada dentro de lo que vigila lectura.js (se quedarían repintando los dos)',!/insertAdjacentHTML/.test(fs.readFileSync(__dirname+'/familia.js','utf8')));
+  ok('En vivo busca primero por los dos equipos de la tarjeta, no por todo el texto del partido',ev.indexOf(".head .crestpair>.eq")>0&&ev.indexOf(".head .crestpair>.eq")<ev.indexOf('for(var n=0;a&&n<8')); }
  { const A=require('./arco.js');
   ok('arco del partido: siempre 20 bolitas repartidas según los %',JSON.stringify(A.reparte([23,77],20))==='[5,15]'&&JSON.stringify(A.reparte([19,26,55],20))==='[4,5,11]'&&A.reparte([33,33,33],20).reduce((a,b)=>a+b)===20&&A.reparte([57,43],20).reduce((a,b)=>a+b)===20);
   ok('arco del partido: nadie con chance se queda sin bolita',JSON.stringify(A.reparte([1,99],20))==='[1,19]'&&JSON.stringify(A.reparte([0,100],20))==='[0,20]');
