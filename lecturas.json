@@ -1329,6 +1329,82 @@
     "n": "Jaguars más de 24.5 puntos"
    }
   },
+  "401873155": {
+   "t": 1798458015819,
+   "n1": 1798458015819,
+   "l": [
+    "Detroit ya está en playoffs y quiere seguir vivo por su división; Nueva York puede amarrar la suya si gana y Washington no. Los dos tienen motivos para salir con todo.",
+    "El partido se mueve por las bajas. A los Giants les faltan sus esquineros Adebo y Banks, y Newsome está en la lista de lesionados, así que cubrirán el novato Colton Hood y Nic Jones. Eso ayuda a explicar que el mercado se haya movido hacia Detroit. Del otro lado, St. Brown juega con dolor de costillas y se decide a última hora, y la línea que cuida a Goff está sin Sewell ni Miller. Ahí tienen los Giants su mejor opción: llegarle a Goff antes de que encuentre a alguien solo.",
+    "Me imagino a Detroit corriendo mucho con Gibbs para no exponer a esa línea y buscando a Jameson Williams contra los esquineros nuevos. Los Giants pueden aguantar un buen rato con Nabers y Skattebo, pero pierden más balones que Detroit y en esa casa los Lions solo han caído una vez."
+   ],
+   "f": {
+    "l": [
+     [
+      "Amon-Ra St. Brown",
+      "en duda, costillas; se decide a última hora"
+     ],
+     [
+      "Isiah Pacheco",
+      "en duda, tobillo"
+     ],
+     [
+      "Penei Sewell",
+      "fuera, rodilla"
+     ],
+     [
+      "Blake Miller",
+      "fuera, rodilla"
+     ]
+    ],
+    "v": [
+     [
+      "Paulson Adebo",
+      "fuera, hombro"
+     ],
+     [
+      "Deonte Banks",
+      "fuera, conmoción"
+     ],
+     [
+      "Greg Newsome II",
+      "fuera, en la lista de lesionados"
+     ],
+     [
+      "Darnell Mooney",
+      "fuera, rodilla"
+     ],
+     [
+      "Jon Runyan",
+      "fuera, rodilla"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Los Giants llegan sin Adebo ni Banks y con Newsome en la lista de lesionados; se espera que empiecen Hood y Jones.",
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nfl/detroit-lions/lions-giants-monday-night-injury-update"
+    },
+    {
+     "t": "St. Brown está en duda por las costillas y Detroit no sabe todavía si podrá jugar.",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/lions-list-amon-ra-st-brown-as-questionable-for-monday-night"
+    },
+    {
+     "t": "Sin Sewell ni Miller, la presión de los Giants sobre Goff es lo que más preocupa a Detroit.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nfl/articles/giants-vs-lions-one-york-170002232.html"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 1.5,
+    "t": "A los Giants les faltan tres esquineros y enfrente está Detroit en su casa; para que falle tendrían que ganar allá, y por dos o más.",
+    "p": 0.765,
+    "c": 77,
+    "n": "Lions +1.5"
+   }
+  },
   "401878731": {
    "t": 1798295992570,
    "n1": 1798249235546,
@@ -3249,6 +3325,125 @@
     "t": "Dos equipos parejos, casi completos y con porteros sin confirmar: no hay un hecho de hoy que incline ninguna."
    }
   },
+  "401893015": {
+   "t": 1798458015819,
+   "n1": 1798458015819,
+   "l": [
+    "Edmonton ganó anoche en Columbus en tiempo extra y hoy juega otra vez, ya en Washington. Los Capitals descansaron el domingo, después de meterle seis a ese mismo Columbus con tres goles de Tuch.",
+    "Levi jugó todo el partido de anoche, así que lo normal es que hoy le toque a Jarry, el suplente. Nadie lo ha confirmado, y tampoco a Thompson por Washington. Los Capitals también esperan noticias de Chychrun, su defensa de más minutos, y de Kyrou: los dos practicaron ayer con camiseta normal, pero no hay confirmación de que jueguen.",
+    "Me imagino a Washington saliendo fuerte y tirando más, y a Edmonton viviendo de McDavid y Draisaitl, sobre todo cuando tenga un hombre de más. El cansancio favorece a los Capitals, pero su portería deja pasar bastante y Edmonton casi no pierde fuera. Lo veo parejo y con goles de los dos."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jakob Chychrun",
+      "en duda, ya practicó con camiseta normal"
+     ],
+     [
+      "Jordan Kyrou",
+      "en duda, día a día"
+     ],
+     [
+      "Boone Jenner",
+      "fuera"
+     ]
+    ],
+    "v": [
+     [
+      "Zach Hyman",
+      "en duda, migraña; está cerca de volver"
+     ],
+     [
+      "Trent Frederic",
+      "fuera"
+     ],
+     [
+      "Frederik Andersen",
+      "fuera, rodilla"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Edmonton ganó 4-3 en Columbus anoche con gol de McDavid en el extra, y Levi jugó todo el partido.",
+     "f": "Hockey.com",
+     "u": "https://www.hockey.com/nhl/scores/2026020622"
+    },
+    {
+     "t": "Se espera a Jarry contra Thompson, aunque ninguno está confirmado.",
+     "f": "Puckcast",
+     "u": "https://puckcast.ai/matchup/2026020622"
+    },
+    {
+     "t": "Chychrun practicó el domingo con camiseta normal, pero su regreso no está confirmado.",
+     "f": "Hockey.com",
+     "u": "https://www.hockey.com/nhl/scores/2026020622"
+    }
+   ],
+   "p": {
+    "id": "GV",
+    "l": 1.5,
+    "t": "McDavid lleva 16 juegos seguidos con puntos, Draisaitl está sano y los dos porteros de Washington paran poco este año, juegue quien juegue.",
+    "p": 0.79,
+    "c": 80,
+    "n": "Oilers más de 1.5 goles"
+   }
+  },
+  "401893016": {
+   "t": 1798458015819,
+   "n1": 1798458015819,
+   "l": [
+    "Carolina es el que más goles mete en la liga y en su casa casi no pierde; viene de hacerle ocho a Pittsburgh. Tampa llega al revés: en diciembre le cuesta mucho anotar y el sábado perdió en Florida.",
+    "El estilo de Carolina complica todavía más a Tampa: tiene el disco casi todo el tiempo y deja tirar muy poco. En noviembre ya le ganó 3-1, aunque esa noche Tampa sí tiró bastante y lo frenó Bussi. El portero de hoy no está confirmado: Kochetkov practicó donde suele ponerse el que va a empezar, pero si siguen turnándose le tocaría a Bussi. No encontré una noticia única que explique por qué el mercado se movió hacia Carolina; lo que hay es que está completa y que Tampa anota poco.",
+    "Me imagino a Carolina empujando desde el principio y a Tampa esperando un contragolpe o un castigo para que Kucherov y Guentzel hagan lo suyo. Si Vasilevskiy tiene una gran noche se queda apretado, pero no veo a Tampa metiendo muchos."
+   ],
+   "f": {
+    "l": [],
+    "v": [
+     [
+      "Yanni Gourde",
+      "fuera, semana a semana"
+     ],
+     [
+      "Brandon Hagel",
+      "en duda, sin confirmar si juega"
+     ],
+     [
+      "Pontus Holmberg",
+      "fuera"
+     ],
+     [
+      "Conor Geekie",
+      "fuera, operado del hombro"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Carolina no reporta lesionados y Tampa apenas pasa de dos goles por juego en diciembre, de lo más bajo de la liga.",
+     "f": "NHL.com (Hurricanes)",
+     "u": "https://www.nhl.com/hurricanes/news/preview-december-28-vs-tampa-bay"
+    },
+    {
+     "t": "Kochetkov practicó el domingo en la portería del que suele empezar, pero por turno le tocaría a Bussi.",
+     "f": "NHL.com (Hurricanes)",
+     "u": "https://www.nhl.com/hurricanes/news/preview-december-28-vs-tampa-bay"
+    },
+    {
+     "t": "Tampa perdió 4-1 en Florida el sábado, y mañana los dos equipos vuelven a jugar.",
+     "f": "NHL.com (Lightning)",
+     "u": "https://www.nhl.com/lightning/news/nuts-bolts-back-to-back-opens-in-raleigh"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 3.5,
+    "t": "Carolina está completa y deja tirar muy poco, y Tampa apenas pasa de dos goles por juego en diciembre; vale con cualquiera de los dos porteros.",
+    "p": 0.719,
+    "c": 73,
+    "n": "Lightning menos de 3.5 goles"
+   }
+  },
   "401909097": {
    "t": 1798216710744,
    "n1": 1798170037787,
@@ -5101,7 +5296,54 @@
     "c": 72,
     "n": "Pelicans +11.5"
    }
+  },
+  "401910208": {
+   "t": 1798458015819,
+   "n1": 1798458015819,
+   "l": [
+    "Boston llega descansado, en casa y con once victorias seguidas; no juega desde el viernes, cuando le pasó por encima a Miami. Cleveland jugó anoche, le ganó a Washington y viajó para jugar otra vez hoy.",
+    "Los Cavaliers vienen mejor de lo que dice su marca: cuatro triunfos al hilo, con Mitchell y Harden metiendo mucho anoche. Lo que no cuadra con esa racha es su defensa: permiten muchos puntos y les tiran bien de tres, y Boston es de los que más triples mete. Además, fuera de casa Cleveland ha perdido más de lo que ha ganado.",
+    "Me imagino a Cleveland compitiendo la primera mitad con sus dos bases y a Boston separándose cuando pesen las piernas. No encontré a ningún titular de Boston en duda. De Cleveland, el reporte de hoy solo trae fuera a Tyson y Tomlin, pero tras jugar anoche conviene mirar si descansan a alguien."
+   ],
+   "f": {
+    "l": [
+     [
+      "Amari Williams",
+      "en duda, molestia dental; juega poco"
+     ]
+    ],
+    "v": [
+     [
+      "Jaylon Tyson",
+      "fuera, tobillo"
+     ],
+     [
+      "Nae'Qwan Tomlin",
+      "fuera, espalda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Cleveland jugó el domingo contra Washington y vuelve a jugar hoy; Boston descansa desde el viernes.",
+     "f": "Razón y Saber",
+     "u": "https://www.razonysaber.com/en/2026/nba/celtics-cavaliers-preview-tatum-harden-december-28-2026/"
+    },
+    {
+     "t": "El reporte de lesiones de hoy pone fuera a Tyson y Tomlin por Cleveland, y en Boston solo trae a Amari Williams, día a día.",
+     "f": "iHeart",
+     "u": "https://wone.iheart.com/content/2026-12-28-cavaliers-vs-celtics-injury-report-dec-28/"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 1.5,
+    "t": "Cleveland jugó anoche y viajó, y Boston lo espera descansado y sin titulares en el reporte de lesiones.",
+    "p": 0.814,
+    "c": 80,
+    "n": "Celtics +1.5"
+   }
   }
  },
- "hecho": 1798454419171
+ "hecho": 1798458015819
 }
