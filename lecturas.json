@@ -3146,12 +3146,12 @@
    }
   },
   "401893012": {
-   "t": 1798454419171,
+   "t": 1798483141214,
    "n1": 1798454419171,
    "l": [
-    "Minnesota juega en casa, donde casi no pierde, pero trae tres derrotas seguidas. Hoy el portero apunta a ser Filip Gustavsson, el suplente, y no Jesper Wallstedt. Gustavsson volvió a finales de noviembre de una operación de cadera y le han entrado muchos goles en los pocos juegos que lleva.",
-    "Vegas también viene mal, con una sola victoria en sus últimos cinco, y perdió en penales con San José. Le faltarían Victor Olofsson, Rasmus Andersson y Brett Howden, pero Eichel, Stone y Marner aparecen en la alineación prevista. En su portería se espera a Carter Hart, aunque el equipo no lo ha confirmado.",
-    "Me imagino a los Wild llevando el peso con Kaprizov y Boldy, y a Vegas con ocasiones de sobra para hacer daño. Marcus Foligno se decide a última hora y Zach Bogosian no juega. Lo que lo complica para Vegas es que Minnesota deja tirar poco."
+    "Minnesota juega en casa, donde casi no pierde, pero trae tres derrotas seguidas. En la portería sale Filip Gustavsson, el suplente, y no Jesper Wallstedt, que venía de un mal diciembre. Gustavsson ha jugado poco esta temporada y le han entrado muchos goles.",
+    "Vegas también viene mal, con una sola victoria en sus últimos cinco, aunque tres de esas cuatro derrotas fueron por un solo gol. No tendría a Victor Olofsson, Rasmus Andersson ni Brett Howden, pero Eichel, Stone y Marner aparecen en la alineación prevista. Su portero no está claro: unos esperan a Adin Hill y otros dicen que podría ser Carter Hart.",
+    "Me imagino a los Wild llevando el peso con Kaprizov y Boldy, y a Vegas cerca en el marcador hasta el final. Marcus Foligno se decide a última hora y Zach Bogosian no juega. Lo que lo complica para Vegas es que Minnesota deja tirar poco y que le faltan piezas de peso."
    ],
    "f": {
     "l": [
@@ -3175,33 +3175,38 @@
      ],
      [
       "Victor Olofsson",
-      "en duda, la liga lo pone lesionado"
+      "lesionado, no aparece en la alineación prevista"
      ],
      [
       "Rasmus Andersson",
-      "en duda, parte baja del cuerpo"
+      "parte baja del cuerpo"
      ]
     ]
    },
    "n": [
     {
-     "t": "Se espera a Gustavsson en la portería de los Wild.",
-     "f": "CBS Sports",
-     "u": "https://www.cbssports.com/fantasy/hockey/news/wilds-filip-gustavsson-battling-golden-knights/"
+     "t": "Gustavsson está confirmado en la portería de los Wild; el de Vegas sigue sin confirmar y ahí esperan a Hill.",
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies/2026-12-28"
     },
     {
      "t": "Hart podría ser el portero de Vegas; Bogosian no juega y Marcus Foligno se decide a última hora.",
      "f": "NHL.com",
      "u": "https://www.nhl.com/news/vegas-golden-knights-minnesota-wild-game-preview-december-28-2026"
+    },
+    {
+     "t": "Olofsson, Andersson y Howden son baja en Vegas.",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/marcus-foligno-injury-wild-golden-knights/"
     }
    ],
    "p": {
-    "id": "GV",
+    "id": "PV",
     "l": 1.5,
-    "t": "Minnesota apunta a salir con Gustavsson, el suplente, al que le han entrado muchos goles desde su operación, y Vegas tiene a Eichel, Stone y Marner.",
-    "p": 0.803,
-    "c": 79,
-    "n": "Golden Knights más de 1.5 goles"
+    "t": "Minnesota sale con Gustavsson, el suplente, al que le han entrado muchos goles, y Vegas tiene a Eichel, Stone y Marner para no quedarse lejos.",
+    "p": 0.645,
+    "c": 65,
+    "n": "Golden Knights +1.5"
    }
   },
   "401893013": {
@@ -5649,5 +5654,5 @@
    }
   }
  },
- "hecho": 1798465214862
+ "hecho": 1798483141214
 }
