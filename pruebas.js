@@ -2547,6 +2547,7 @@ sec('Liga de modelos');
   const rv={items:{'futbol|401933794':{dep:'futbol',ext:'401933794',res:'L',gl:3,gv:2,p:{mercado:[.284,.465,.251]},mk:{tot:{l:4.5,p:{mercado:.4},res:'O'}},jg:[{e:{x:'res',s:'AD'},p:.688,r:0}]}}};
   ok('los partidos de copa viejos se recalifican a 90 una sola vez (resultado, total y jugadas)',LG.corregir90(rv)===1&&LG.corregir90(rv)===0&&rv.items['futbol|401933794'].res==='D'&&rv.items['futbol|401933794'].mk.tot.res==='U'&&rv.items['futbol|401933794'].jg[0].r===1);
  }
+ reg.items['nhl|n1'].p.modelo=reg.items['nhl|n1'].p.ova.slice();   /* el % del modelo sale de los datos de hoy: sin esto, n1 a veces era otro duelo y daban 20 */
  for(let i=0;i<19;i++) reg.items['nhl|x'+i]={dep:'nhl',ts:t0-50*H,p:{ova:[.6,.4,0],modelo:[.45,.55,0]},res:'A'};
  let e={titular:{},cambios:[]}, tb=LG.resumen(reg,e,t0); LG.ascensos(reg,tb,e,t0);
  ok('con menos de 20 duelos no sube nadie aunque gane todos',tb.nhl.titular==='ova');
