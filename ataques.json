@@ -2329,44 +2329,44 @@
    ]
   },
   "401910210": {
-   "t": 1798477219564,
+   "t": 1798480779766,
    "n1": 1798466354097,
    "j": {
-    "id": "UV",
-    "l": 119.5
+    "id": "PL",
+    "l": 2.5
    },
    "v": "pasa",
-   "c": "Timberwolves jugó anoche y le faltan varios anotadores",
-   "m": "Las bajas apoyan la jugada y no hallé cómo tumbarla. El riesgo es que Nuggets también jugó anoche y puede defender cansado.",
+   "c": "Rachas ciertas y Minnesota llega con más bajas de peso",
+   "m": "Comprobé las rachas y las bajas, y no hallé una razón seria para tumbarla. El riesgo es que Minnesota juega bien de visita y Denver no ha sido fuerte en casa.",
    "d": [
     [
-     "Bajas de Timberwolves",
-     "Edwards, Shannon, DiVincenzo y Hyland siguen fuera. Kuminga está en duda por el hombro."
+     "Quién juega en Denver",
+     "Jokic, Murray, Braun, Gordon y Johnson no salen en las listas de lesionados que revisé. DeRozan está fuera; Hachimura está en duda o fuera, según la fuente."
+    ],
+    [
+     "Quién falta en Minnesota",
+     "Edwards sigue fuera, pero ha faltado casi toda la temporada. Hyland sale como baja, Kuminga está en duda y a DiVincenzo y Shannon casi todas las fuentes los dan fuera."
     ],
     [
      "Cansancio",
-     "Timberwolves perdió anoche 105-104 en San Francisco y viajó a Denver."
+     "Los dos jugaron anoche: Denver ganó en su casa y Minnesota perdió por un punto en San Francisco, así que solo Minnesota tuvo que viajar."
     ],
     [
-     "Puntos recientes",
-     "Hizo 104 anoche y 107 en Navidad, lejos de los 120."
-    ],
-    [
-     "Nuggets",
-     "Jokic y Murray jugaron anoche y no salen como lesionados. Hachimura sigue fuera por enfermedad."
+     "Lo que va en contra",
+     "Minnesota tiene mejor récord y defiende mejor en la temporada, y de visita ha ganado mucho más de lo que ha perdido."
     ]
    ],
    "n": [
     {
      "f": "KFAN",
-     "u": "https://mykfan.iheart.com/content/2026-12-28-timberwolves-vs-nuggets-injury-report-dec-28/"
+     "u": "https://kfan.iheart.com/content/2026-12-28-timberwolves-vs-nuggets-injury-report-dec-28/"
     },
     {
-     "f": "Razón y Saber",
-     "u": "https://www.razonysaber.com/en/2026/nba/nuggets-timberwolves-preview-jokic-ball-december-28-2026/"
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401910210/timberwolves-nuggets"
     }
    ]
   }
  },
- "hecho": 1798477219564
+ "hecho": 1798480779766
 }
