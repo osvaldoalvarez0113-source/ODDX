@@ -1152,7 +1152,13 @@ function puntajeEq(t,txt){
 }
 /* Busca, de adentro hacia afuera, el primer contenedor del juego donde aparezcan los dos equipos de un juego de la lista */
 function juegoDe(el){
- var a=el;
+ var a=el, tj=el&&el.closest&&el.closest('.game'), eq=tj?tj.querySelectorAll('.head .crestpair>.eq'):[];
+ /* 28-dic-2026: primero los dos equipos de la tarjeta. Adentro del partido también salen los rivales de los últimos juegos, y Tottenham–Brighton enseñaba el Hull–Leeds */
+ if(eq.length===2){
+  var t0=normTxt(textoDe(eq[0])), t1=normTxt(textoDe(eq[1])), mj=null, mx=0;
+  for(var q=0;q<S.games.length;q++){ var h=S.games[q], x=Math.max(Math.min(puntajeEq(h.home,t0),puntajeEq(h.away,t1)),Math.min(puntajeEq(h.home,t1),puntajeEq(h.away,t0))); if(x>=0.5&&x>mx){ mx=x; mj=h; } }
+  return mj;
+ }
  for(var n=0;a&&n<8;n++,a=a.parentNode){
   if(a._pk!=null){ for(var i=0;i<S.games.length;i++) if(String(S.games[i].id)===String(a._pk)) return S.games[i]; }
   var txt=normTxt(textoDe(a)), mejor=null, mp=0;
