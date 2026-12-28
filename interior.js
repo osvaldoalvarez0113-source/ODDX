@@ -784,13 +784,16 @@ function colorear(){
 var ST={id:'clasico'};
 function leer(){ try{ if(!root.localStorage.getItem('ova_ui_noche1')){ root.localStorage.setItem('ova_ui_noche1','1'); root.localStorage.setItem('ova_ui_r6','1'); root.localStorage.setItem(KEY,'noche'); root.localStorage.setItem('ova_skin','oro'); }
  if(!root.localStorage.getItem('ova_ui_color1')){ root.localStorage.setItem('ova_ui_color1','1'); if(root.localStorage.getItem(KEY)==='noche') root.localStorage.setItem(KEY,'color'); }
- if(!root.localStorage.getItem('ova_ui_r6')){ root.localStorage.setItem('ova_ui_r6','1'); root.localStorage.setItem(KEY,'clasico'); } var v=root.localStorage.getItem(KEY); if(VIS.indexOf(v)>=0) return v; if(v&&BY[v]){ root.localStorage.setItem(KEY,'paneles'); return 'paneles'; } return 'clasico'; }catch(e){ return 'clasico'; } }
+ if(!root.localStorage.getItem('ova_ui_r6')){ root.localStorage.setItem('ova_ui_r6','1'); root.localStorage.setItem(KEY,'clasico'); }
+ /* 28-dic-2026: Noche color es la predeterminada de OVA. Se le pone UNA vez a todos los teléfonos, también a quien tenía otra; después manda lo que cada uno escoja */
+ if(!root.localStorage.getItem('ova_ui_def1')){ root.localStorage.setItem('ova_ui_def1','1'); root.localStorage.setItem(KEY,'color'); root.localStorage.setItem('ova_skin','oro'); if(html&&html.getAttribute&&html.getAttribute('data-skin')) html.setAttribute('data-skin','oro'); }
+ var v=root.localStorage.getItem(KEY); if(VIS.indexOf(v)>=0) return v; if(v&&BY[v]){ root.localStorage.setItem(KEY,'paneles'); return 'paneles'; } return 'color'; }catch(e){ return 'color'; } }
 function inyectar(){
   if(doc.getElementById('uiInteriorCss')) return;
   var s=doc.createElement('style'); s.id='uiInteriorCss'; s.textContent=CSS; (doc.head||html).appendChild(s);
 }
 function aplicar(id,opts){
-  opts=opts||{}; if(!BY[id]) id='clasico'; ST.id=id; inyectar();
+  opts=opts||{}; if(!BY[id]) id='color'; ST.id=id; inyectar();
   if(opts.guardar!==false){ try{ root.localStorage.setItem(KEY,id); }catch(e){} }
   if(id==='clasico') html.removeAttribute('data-ui'); else html.setAttribute('data-ui',id==='color'?'noche':id);
   if(id==='color') html.setAttribute('data-col','1'); else html.removeAttribute('data-col');

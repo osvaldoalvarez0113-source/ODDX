@@ -3076,6 +3076,7 @@ console.log('\n· Tus picks todos juntos (tuspicks.js), la portada Noche y el r�
 console.log('\n· Noche color (21-dic-2026): el partido por dentro como la portada');
 { const P=require(path.join(__dirname,'partido.js')), it=rd('interior.js'), pj=rd('partido.js');
  ok('va encima de Noche (data-ui sigue en noche, así la lista y Equipos no cambian) y al escoger otro se quita',/setAttribute\('data-ui',id==='color'\?'noche':id\)/.test(it)&&/if\(id==='color'\) html\.setAttribute\('data-col','1'\); else html\.removeAttribute\('data-col'\)/.test(it));
+ ok('Noche color es la predeterminada: se pone una vez a todos (ova_ui_def1) y es a la que cae si falla algo',/if\(!root\.localStorage\.getItem\('ova_ui_def1'\)\)\{ root\.localStorage\.setItem\('ova_ui_def1','1'\); root\.localStorage\.setItem\(KEY,'color'\)/.test(it)&&/return 'color'; \}catch\(e\)\{ return 'color'; \}/.test(it)&&!/id='clasico'; ST/.test(it));
  ok('se estrena UNA vez y solo a quien tenía Noche: si escoge otro, no se lo vuelve a poner',/if\(!root\.localStorage\.getItem\('ova_ui_color1'\)\)\{ root\.localStorage\.setItem\('ova_ui_color1','1'\); if\(root\.localStorage\.getItem\(KEY\)==='noche'\)/.test(it));
  ok('lo que solo es de Noche color está escondido en los demás diseños',/'\.pvBs,\.pvIc,\.pvBl,\.pvU5\{display:none\}'/.test(pj)&&['pvBs','pvIc','pvBl','pvU5'].every(k=>pj.indexOf("K + '."+k+'{display:')>0));
  const h=P.ultimos5([['Blues',[12,9,3,8,7]],['Lightning',[9,8,7,6,5]]],6.5,'goles',true);
