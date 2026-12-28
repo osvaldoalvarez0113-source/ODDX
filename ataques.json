@@ -281,6 +281,45 @@
     }
    ]
   },
+  "401873155": {
+   "t": 1798459170808,
+   "n1": 1798459170808,
+   "j": {
+    "id": "L",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "St. Brown está en duda, pero a Giants le faltan sus esquineros",
+   "m": "La duda de St. Brown y una línea ofensiva con bajas son lo más serio en contra. Giants está peor atrás: no tiene a sus tres primeros esquineros.",
+   "d": [
+    [
+     "St. Brown",
+     "Tiene una costilla rota y quiere jugar. El equipo podría decidir poco antes de empezar."
+    ],
+    [
+     "Línea de Lions",
+     "Miller y Manu están fuera y Cochran en duda: Goff tendrá suplentes protegiéndolo."
+    ],
+    [
+     "Bajas de Giants",
+     "Fuera Adebo y Banks, y Newsome en la lista de lesionados. Se espera que empiece el novato Hood."
+    ],
+    [
+     "Movimiento del precio",
+     "Subió a favor de Lions. No vi una noticia que lo explique; las bajas de Giants apuntan al mismo lado."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/lions-list-amon-ra-st-brown-as-questionable-for-monday-night"
+    },
+    {
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nfl/detroit-lions/lions-giants-monday-night-injury-update/"
+    }
+   ]
+  },
   "401878732": {
    "t": 1798311712763,
    "n1": 1798282988288,
@@ -1251,6 +1290,41 @@
     }
    ]
   },
+  "401893017": {
+   "t": 1798459170808,
+   "n1": 1798459170808,
+   "j": {
+    "id": "L",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Es cierto que falta Askarov y Jets tiene a sus figuras",
+   "m": "A Sharks le falta su portero titular y se espera al suplente Nedeljkovic. Lo que preocupa es que Jets no tiene a Vilardi y que Celebrini y Smith llegan muy bien.",
+   "d": [
+    [
+     "Porteros",
+     "Se espera a Skinner por Jets y a Nedeljkovic por Sharks. Ninguno de los dos estaba confirmado."
+    ],
+    [
+     "Bajas de Jets",
+     "Siguen fuera Vilardi y DeMelo. Connor, Scheifele y Morrissey salen en la alineación esperada."
+    ],
+    [
+     "El peligro",
+     "Smith lleva 5 goles en sus últimos 5 partidos y Celebrini 7 puntos."
+    ]
+   ],
+   "n": [
+    {
+     "f": "JetsNation",
+     "u": "https://jetsnation.ca/news/final-home-game-2026-san-jose-sharks-winnipeg-jets-game-day"
+    },
+    {
+     "f": "San Jose Hockey Now",
+     "u": "https://sanjosehockeynow.com/san-jose-sharks-lines/"
+    }
+   ]
+  },
   "401909097": {
    "t": 1798214728609,
    "n1": 1798171188103,
@@ -2120,7 +2194,42 @@
      "u": "https://sports.yahoo.com/nba/articles/toronto-raptors-discouraging-injury-report-055141051.html"
     }
    ]
+  },
+  "401910208": {
+   "t": 1798459170808,
+   "n1": 1798459170808,
+   "j": {
+    "id": "GV",
+    "l": 100.5
+   },
+   "v": "pasa",
+   "c": "Cavaliers jugó ayer, pero sus figuras no salen como bajas",
+   "m": "Lo peor es jugar dos días seguidos contra una de las mejores defensas. No alcanza para tumbarla: su ataque está entre los buenos y solo faltan dos suplentes.",
+   "d": [
+    [
+     "Quién juega",
+     "En las listas que vi solo faltan Tyson y Tomlin. El reporte de Cavaliers para hoy todavía no había salido."
+    ],
+    [
+     "Cansancio",
+     "Ayer Mitchell jugó 37 minutos y Harden 36. No vi anuncio de que alguno descanse hoy."
+    ],
+    [
+     "El rival",
+     "Celtics llega descansado, sin bajas de peso y es de los que menos puntos permite."
+    ]
+   ],
+   "n": [
+    {
+     "f": "iHeart",
+     "u": "https://wncoam.iheart.com/content/2026-12-28-cavaliers-vs-celtics-injury-report-dec-28/"
+    },
+    {
+     "f": "Predictem",
+     "u": "https://www.predictem.com/nba/cavaliers-at-celtics-nba-prediction-odds-pick-for-dec-28/"
+    }
+   ]
   }
  },
- "hecho": 1798455668186
+ "hecho": 1798459170808
 }
