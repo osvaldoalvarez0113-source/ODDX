@@ -378,8 +378,8 @@ sec('Presentaciones del hub (6 diseños)');
  globalThis.addEventListener=()=>{};globalThis.removeEventListener=()=>{};
  globalThis.document=D;globalThis.localStorage=mk();globalThis.sessionStorage=mk();globalThis.location={search:'',pathname:'/hub.html',reload(){recargas++;}};
  const HB=require(path.join(__dirname,'hubestilos.js'));
- const IDS=['oro','noche','carrusel','orbita','paneles','mazo','tablero','cartas','deportiva','lujo','retro'];
- ok('hay 11 diseños: '+IDS.join(', '),JSON.stringify(HB.ESTILOS.map(e=>e.id))===JSON.stringify(IDS));
+ const IDS=['oro','luz','noche','carrusel','orbita','paneles','mazo','tablero','cartas','deportiva','lujo','retro'];
+ ok('hay 12 diseños: '+IDS.join(', '),JSON.stringify(HB.ESTILOS.map(e=>e.id))===JSON.stringify(IDS));
  ok('los 6 deportes llevan a MLB, fútbol, NBA, NHL, NFL y tenis, y «Lo mejor» a uno.html (19-dic-2026: una sola app)',HB.TOP.href==='uno.html'&&fs.existsSync(D0('uno.html'))&&/pnTop/.test(HB._html.paneles())&&JSON.stringify(HB.DEP.map(d=>d.href))===JSON.stringify(['index.html','futbol.html','nba.html','nhl.html','nfl.html','tenis.html'])&&HB.DEP.every(d=>fs.existsSync(D0(d.href))));
  function D0(f){return path.join(__dirname,f);}
  IDS.slice(1).forEach(id=>{const h=HB._html[id]();ok('diseño '+id+': arma sus 6 enlaces y el logo para cambiar de diseño',['index.html','futbol.html','nba.html','nhl.html','nfl.html','tenis.html'].every(x=>h.indexOf('href="'+x+'"')>=0)&&h.indexOf('hl-brand')>=0);});
@@ -620,7 +620,7 @@ sec('Ajustes organizado (ajustes.js + pestañas de Apariencia)');
  ok('los botones del menú no son <button> (los diseños con !important no los pueden pintar de amarillo)',/mk\('div','ajRow'\)/.test(rd('ajustes.js')));
  ok('Apariencia: los diseños que eligió Osvaldo (Noche desde el 20-dic-2026, Oro negro, Cristal, Paneles, Bento); el tema de color va con el diseño',JSON.stringify(require(path.join(__dirname,'interior.js')).VIS)===JSON.stringify(['color','noche','clasico','cristal','paneles','bento'])&&/\.uiSec \.uiSeg\{display:none\}/.test(ic)&&/var TEMA=\{color:'oro',noche:'oro',clasico:'oro',cristal:'cristal'\}/.test(ic));
  ok('Clásico se llama Oro negro y un diseño viejo guardado pasa a Paneles',/\{id:'clasico',n:'Oro negro'/.test(ic)&&/root\.localStorage\.setItem\(KEY,'paneles'\); return 'paneles';/.test(ic));
- ok('Presentación del inicio: Noche, Oro negro, Paneles, Cartas y las revistas Deportiva, Lujo y Retro 70 (lo demás vuelve a Oro negro)',JSON.stringify(require(path.join(__dirname,'hubestilos.js')).VIS)===JSON.stringify(['noche','oro','paneles','cartas','deportiva','lujo','retro'])&&/VIS\.indexOf\(v\)>=0\?v:'oro'/.test(rd('hubestilos.js')));
+ ok('Presentación del inicio: Con luz, Noche, Oro negro, Paneles, Cartas y las revistas Deportiva, Lujo y Retro 70 (lo demás vuelve a Oro negro)',JSON.stringify(require(path.join(__dirname,'hubestilos.js')).VIS)===JSON.stringify(['luz','noche','oro','paneles','cartas','deportiva','lujo','retro'])&&/VIS\.indexOf\(v\)>=0\?v:'oro'/.test(rd('hubestilos.js')));
  ok('fútbol y NBA: Ajustes tiene la entrada Apariencia que abre la hoja 🎨',/dsApar/.test(dj)&&/#ovaSheet/.test(dj));
 }
 
@@ -3314,7 +3314,7 @@ sec('Los 3 filtros, el agente 2 y los lesionados (24-dic-2026)');
  ok('tus picks de hoy por terminar son los que se buscan en ESPN (los terminados y los de otro día no)',cs.length===2&&cs.some(x=>x.ev==='777')&&cs.every(x=>!x.est));
  prV.then(r=>ok('En vivo: trae el marcador de ESPN y dice cómo va (Rayo o empate, 0-1 al 63\' = va perdiendo)',r.length===1&&r[0].va==='P'&&r[0].g.det==="63'"&&r[0].g.a.sc===1));
  const hu=rd('hubestilos.js'), hb=rd('hub.html'), un=rd('uno.js'), sw=rd('sw.js');
- ok('portada Noche: está en la lista, se ve primero en la pulsación larga y se estrena sola UNA vez (ova_hub_noche_v1), sin que después la pisen Deportiva ni Cartas',/\{id:'noche',n:'Noche'/.test(hu)&&/var VIS=\['noche',/.test(hu)&&/getItem\('ova_hub_noche_v1'\)!=='1'\)\{[^}]*setItem\('ova_hub_revista_v1','1'\)[^}]*setItem\('ova_hub_cartas_v1','1'\)[^}]*id='noche'/.test(hu)&&hu.indexOf("ova_hub_noche_v1")<hu.indexOf("getItem('ova_hub_revista_v1')"));
+ ok('portada Noche: está en la lista, se ve primero en la pulsación larga y se estrena sola UNA vez (ova_hub_noche_v1), sin que después la pisen Deportiva ni Cartas',/\{id:'noche',n:'Noche'/.test(hu)&&/var VIS=\['luz','noche',/.test(hu)&&/getItem\('ova_hub_noche_v1'\)!=='1'\)\{[^}]*setItem\('ova_hub_revista_v1','1'\)[^}]*setItem\('ova_hub_cartas_v1','1'\)[^}]*id='noche'/.test(hu)&&hu.indexOf("ova_hub_noche_v1")<hu.indexOf("getItem('ova_hub_revista_v1')"));
  ok('portada Noche: el hub carga tuspicks.js antes de hubestilos.js, y sw.js lo trae rápido (RAPIDO) y en SHELL',hb.indexOf('src="tuspicks.js"')>0&&hb.indexOf('src="tuspicks.js"')<hb.indexOf('src="hubestilos.js"')&&/RAPIDO = \[[^\]]*'tuspicks\.js'/.test(sw)&&/SHELL = \[[^\]]*'tuspicks\.js'/.test(sw));
  ok('Hoy → Mis picks enseña también los que guardaste en las apps (tuspicks.js cargado antes de uno.js)',/function deApps\(\)/.test(un)&&(un.match(/deApps\(\)\+respaldo\(\)/g)||[]).length===2&&rd('uno.html').indexOf('src="tuspicks.js"')<rd('uno.html').indexOf('src="uno.js"'));
 }
@@ -3339,13 +3339,21 @@ console.log('\n· Equipos tipo Apple Sports (diseño Noche): logo, sigla y réco
  ok('las piezas que leen los nombres siguen leyendo span (la sigla va en <b> y el récord en <small>, que asistente.js no toma)',/\.head \.eq span:not\(\.tag\):not\(\.esc\)/.test(rd('asistente.js')));
 }
 ok('Hoy (uno.html) tiene flecha ‹ arriba para volver a la portada sin pasar por Más (hub.html?apps=1: no rebota a Hoy)',/<header><a class="vuelve" href="hub\.html\?apps=1"/.test(rd('uno.html')));
+{ /* 27-dic-2026: portada Con luz */
+ const hu=rd('hubestilos.js'), H=require(path.join(__dirname,'hubestilos.js')), A=H._luz.arco, n=(h,x)=>h.split(x).length-1;
+ const a=A([{k:'nba',r:1},{k:'fut',r:0},{k:'nhl',r:null}]);
+ ok('portada Con luz: una bolita por jugada, encendida solo la que acertó y punteada la que no tiene final',n(a,'class="lz-b"')===3&&n(a,'url(#lznba)')===1&&!/url\(#lzfut\)|url\(#lznhl\)/.test(a)&&n(a,'stroke-dasharray')===1);
+ ok('portada Con luz: aguanta 1, 40 y 150 jugadas sin números rotos',[1,40,150].every(c=>{const h=A(Array.from({length:c},(_,i)=>({k:'nba',r:i%2})));return n(h,'class="lz-b"')===c&&!/NaN|undefined|Infinity/.test(h);}));
+ ok('portada Con luz: se estrena UNA vez y solo a quien tenía Noche; no enseña jugadas por venir y lleva el botón Hoy',/id==='noche'&&root\.localStorage\.getItem\('ova_hub_luz_v1'\)!=='1'/.test(hu)&&!/ncMejorHtml/.test(hu.slice(hu.indexOf('function htmlLuz'),hu.indexOf('function initLuz')))&&/class="lz-hoy" href="'\+TOP\.href/.test(hu));
+ ok('portada Con luz: respeta «Reducir movimiento» y no repite la entrada al repintar cada minuto',/L-luz\.in:not\(\.ya\) \.lz-b/.test(hu)&&/if\(reduce\|\|!b\|\|!fin\)/.test(hu));
+}
 ok('portada Noche: si hoy ya no quedan juegos no manda a Hoy, lo dice claro',/Hoy ya no quedan juegos\. La jugada de mañana sale aquí temprano\./.test(rd('hubestilos.js')));
 { const RG=require(path.join(__dirname,'scripts/uno_registro.js')), A=Date.parse('2026-12-21T06:00:00Z'), pk=(k,ts,res,dep)=>({key:k,dep,ts,p:.65,c:60,res,t:'x',par:'a – b',lado:'L'});
  const r=RG.resumen({desde:1,picks:{a:pk('a',Date.parse('2026-12-19T20:00:00Z'),1,'nba'),b:pk('b',Date.parse('2026-12-20T20:00:00Z'),0,'fut'),c:pk('c',Date.parse('2026-12-10T20:00:00Z'),1,'fut'),d:pk('d',A+36e5,null,'nhl')},hem:{}},A);
  ok('récord: los últimos 7 días de Houston, de más viejo a hoy, con lo que acertó cada día (para la portada)',r.siete.length===7&&r.siete[0].dia==='2026-12-15'&&r.siete[6].dia==='2026-12-21'&&r.siete[4].n===1&&r.siete[4].si===1&&r.siete[5].si===0&&r.siete[6].abiertos===1,JSON.stringify(r.siete.map(d=>d.n)));
  ok('récord: cada deporte en los últimos 7 días (sin lo de hace 10 días)',JSON.stringify(r.semdep)==='{"fut":{"n":1,"si":0,"esp":0.7},"nba":{"n":1,"si":1,"esp":0.7}}',JSON.stringify(r.semdep));
  const hu=rd('hubestilos.js');
- ok('portada Noche: abajo trae Mañana, Los últimos 7 días y Por deporte (con «pocas» bajo 10), y se repintan cada minuto',/data-nc="mas">'\+ncManana\(a\)\+ncSiete\(\)\+ncDeps\(\)/.test(hu)&&/var x=q\('mas'\); if\(x\) x\.innerHTML=ncManana\(a\)\+ncSiete\(\)\+ncDeps\(\);/.test(hu)&&/o\.n<10\?' · pocas'/.test(hu));
+ ok('portada Noche: abajo trae Mañana, Los últimos 7 días y Por deporte (con «pocas» bajo 10), y se repintan cada minuto',/data-nc="mas">'\+ncManana\(a\)\+ncSiete\(\)\+ncDeps\(\)/.test(hu)&&/x=q\('mas'\); if\(x\) x\.innerHTML=luz\?[^;]*:ncManana\(a\)\+ncSiete\(\)\+ncDeps\(\);/.test(hu)&&/o\.n<10\?' · pocas'/.test(hu));
 }
 ok('portada Noche cabe en una pantalla: sin el botón grande de «Ver todo lo de hoy» (va arriba como «Ver todo ›» y la jugada entera se toca), barras de 7 días bajas y deportes en cuadrícula de 2',!/class="nc-btn"/.test(rd('hubestilos.js'))&&/<a class="nc-vt" href="'\+TOP\.href\+'">Ver todo ›<\/a>/.test(rd('hubestilos.js'))&&/<a class="nc-mj" href="'\+TOP\.href/.test(rd('hubestilos.js'))&&/var NC_BH=50;/.test(rd('hubestilos.js'))&&/class="nc-dg"/.test(rd('hubestilos.js')));
 ok('portada Noche llena la pantalla sin pasarse: mide dónde termina lo último (no scrollHeight), y si sobra espacio crecen las barras de 7 días y se separan las tarjetas',/function ajustar\(\)/.test(rd('hubestilos.js'))&&/sc\.lastElementChild/.test(rd('hubestilos.js'))&&/height:var\(--nc-bh,50px\)/.test(rd('hubestilos.js'))&&/ajustar\(\); return;/.test(rd('hubestilos.js')));
