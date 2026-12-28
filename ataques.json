@@ -2239,37 +2239,45 @@
    ]
   },
   "401910208": {
-   "t": 1798459170808,
+   "t": 1798469946193,
    "n1": 1798459170808,
    "j": {
-    "id": "GV",
-    "l": 100.5
+    "id": "ML",
+    "l": 3.5
    },
    "v": "pasa",
-   "c": "Cavaliers jugó ayer, pero sus figuras no salen como bajas",
-   "m": "Lo peor es jugar dos días seguidos contra una de las mejores defensas. No alcanza para tumbarla: su ataque está entre los buenos y solo faltan dos suplentes.",
+   "c": "Boston llega sano y descansado; Cleveland jugó anoche",
+   "m": "Los datos cuadran en otras fuentes. Lo más flojo: dos de las últimas cinco victorias de Boston fueron por solo 3 puntos, pero no alcanza para tumbarla.",
    "d": [
     [
-     "Quién juega",
-     "En las listas que vi solo faltan Tyson y Tomlin. El reporte de Cavaliers para hoy todavía no había salido."
+     "Quién juega en Boston",
+     "Ningún titular sale lesionado. Solo aparece en duda Amari Williams, un suplente, por un problema dental."
     ],
     [
-     "Cansancio",
-     "Ayer Mitchell jugó 37 minutos y Harden 36. No vi anuncio de que alguno descanse hoy."
+     "Quién juega en Cleveland",
+     "Siguen fuera Tyson y Tomlin. Mitchell y Harden no salen lesionados, pero anoche faltaba el reporte oficial de Cleveland para hoy."
     ],
     [
-     "El rival",
-     "Celtics llega descansado, sin bajas de peso y es de los que menos puntos permite."
+     "Descanso",
+     "Cleveland le ganó el domingo a Washington 123-104 y viajó a Boston. Boston no juega desde el viernes."
+    ],
+    [
+     "Lo que va en contra",
+     "Cleveland lleva cuatro victorias seguidas y entre Mitchell y Harden metieron 63 puntos anoche."
     ]
    ],
    "n": [
     {
-     "f": "iHeart",
-     "u": "https://wncoam.iheart.com/content/2026-12-28-cavaliers-vs-celtics-injury-report-dec-28/"
+     "f": "Razón y Saber",
+     "u": "https://www.razonysaber.com/en/2026/nba/celtics-cavaliers-preview-tatum-harden-december-28-2026/"
     },
     {
-     "f": "Predictem",
-     "u": "https://www.predictem.com/nba/cavaliers-at-celtics-nba-prediction-odds-pick-for-dec-28/"
+     "f": "Hoops Nightly",
+     "u": "https://hoopsnightly.com/games/2026-12-28-cle-at-bos"
+    },
+    {
+     "f": "iHeart",
+     "u": "https://1390thegambler.iheart.com/content/2026-12-28-cavaliers-vs-celtics-injury-report-dec-28/"
     }
    ]
   },
@@ -2360,5 +2368,5 @@
    ]
   }
  },
- "hecho": 1798466354097
+ "hecho": 1798469946193
 }
