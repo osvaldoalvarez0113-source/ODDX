@@ -1138,6 +1138,119 @@
     }
    ]
   },
+  "401893013": {
+   "t": 1798455668186,
+   "n1": 1798455668186,
+   "j": {
+    "id": "L",
+    "l": null
+   },
+   "v": "opinion",
+   "c": "Sabres sin Norris, Samuelsson ni Ostlund, y con portero sin definir",
+   "m": "La racha es real, pero tres de sus últimas cinco fueron por un gol. Le faltan piezas y Red Wings crea más peligro de lo que dicen sus goles.",
+   "d": [
+    [
+     "Portero de Sabres",
+     "Luukkonen, el que aparece para hoy, probablemente no juega. El equipo no ha dicho si va Ellis o Lyon."
+    ],
+    [
+     "Bajas nuevas",
+     "Norris se lastimó el sábado y estará fuera un tiempo. Samuelsson y Ostlund todavía no entrenan con el grupo; Kulich se decide hoy."
+    ],
+    [
+     "Ocasiones",
+     "Red Wings genera más de lo que anota y concede menos que Sabres. Buffalo mete más de lo que crea."
+    ],
+    [
+     "A favor de Sabres",
+     "Lleva siete victorias seguidas, la última con Ellis en el arco, y Thompson no aparece lesionado."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Buffalo Sabres",
+     "u": "https://www.nhl.com/sabres/news/buffalo-sabres-practice-braden-schneider-norris-upl"
+    },
+    {
+     "f": "The Hockey News / Yahoo",
+     "u": "https://sports.yahoo.com/nhl/articles/sabres-streak-reaches-seven-lose-234754133.html"
+    }
+   ]
+  },
+  "401893015": {
+   "t": 1798455668186,
+   "n1": 1798455668186,
+   "j": {
+    "id": "UL",
+    "l": 4.5
+   },
+   "v": "pasa",
+   "c": "Oilers llega con portero suplente y sin descanso, pero no basta",
+   "m": "Lo peor para la jugada es que Edmonton jugó ayer y pondría a Jarry. Aun así, Capitals necesita cinco goles y eso le pasa poco.",
+   "d": [
+    [
+     "Porteros",
+     "Se esperan Jarry por Oilers y Thompson por Capitals. Ninguno está confirmado todavía."
+    ],
+    [
+     "Ataque de Capitals",
+     "Kyrou sigue en duda y no jugó el sábado. Chychrun ya entrenó con todos, pero lleva once partidos fuera."
+    ],
+    [
+     "Lo que va en contra",
+     "Capitals acaba de meter seis goles y tuvo dos días de descanso; Oilers solo uno."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-27-2026"
+    },
+    {
+     "f": "PuckCast",
+     "u": "https://puckcast.ai/matchup/2026020622"
+    }
+   ]
+  },
+  "401893016": {
+   "t": 1798455668186,
+   "n1": 1798455668186,
+   "j": {
+    "id": "L",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Hurricanes sale completo y Lightning viene metiendo pocos goles",
+   "m": "Las bajas de Lightning son ciertas y en Hurricanes no aparece ningún lesionado. Lo mejor en contra es que Hagel ya volvió, pero no alcanza para tumbarla.",
+   "d": [
+    [
+     "Quién juega",
+     "La alineación prevista de Hurricanes trae a Aho, Svechnikov y Slavin. En Lightning están Kucherov, Guentzel, Point y Hedman."
+    ],
+    [
+     "Porteros",
+     "Lo probable es Kochetkov, con cinco victorias seguidas, contra Vasilevskiy. Falta confirmarlo."
+    ],
+    [
+     "Calendario",
+     "Hurricanes juega otra vez mañana en Pittsburgh, así que podría repartir porteros. Los dos descansaron ayer."
+    ],
+    [
+     "El precio",
+     "Se movió a favor de Hurricanes y no encontré una noticia que lo explique."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sportsnaut",
+     "u": "https://sportsnaut.com/nhl/carolina-hurricanes/carolina-hurricanes-game-38-lines-notes-goalies-and-how-to-watch-vs-lightning"
+    },
+    {
+     "f": "Covers",
+     "u": "https://www.covers.com/sport/hockey/nhl/matchup/382899"
+    }
+   ]
+  },
   "401909097": {
    "t": 1798214728609,
    "n1": 1798171188103,
@@ -1972,7 +2085,42 @@
      "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_06_45PM.pdf"
     }
    ]
+  },
+  "401910207": {
+   "t": 1798455668186,
+   "n1": 1798455668186,
+   "j": {
+    "id": "UL",
+    "l": 120.5
+   },
+   "v": "pasa",
+   "c": "Barnes no juega y Raptors viene anotando muy poco",
+   "m": "Confirmado que Raptors sale sin Barnes ni Leonard. En contra está la mala defensa de Pelicans, pero Raptors no ha llegado a 121 en sus últimos cinco.",
+   "d": [
+    [
+     "Barnes",
+     "Descartado para hoy por la rodilla; no juega desde el 16 de diciembre. Eso puede explicar que bajara el precio de Raptors."
+    ],
+    [
+     "Los demás",
+     "Battle está en duda. Barrett, Quickley, Walter y Poeltl no salen en la lista de lesionados."
+    ],
+    [
+     "Lo que va en contra",
+     "Pelicans es de las defensas que más puntos permite, sobre todo cerca del aro, y no tiene bajas en la lista."
+    ]
+   ],
+   "n": [
+    {
+     "f": "RotoWire",
+     "u": "https://rotowire.com/basketball/headlines/scottie-barnes-injury-remains-out-for-monday-545762"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/toronto-raptors-discouraging-injury-report-055141051.html"
+    }
+   ]
   }
  },
- "hecho": 1798419586762
+ "hecho": 1798455668186
 }
