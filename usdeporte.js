@@ -370,13 +370,14 @@
   function hace(ts) { const n = Math.round((new Date().setHours(0,0,0,0)-new Date(ts).setHours(0,0,0,0))/864e5); return n <= 0 ? 'hoy' : n === 1 ? 'ayer' : (n < 45 ? 'hace ' + n + ' d' : new Date(ts).getDate() + '/' + (new Date(ts).getMonth() + 1)); }
 
   /* ---------- lista de juegos ---------- */
+  function agData(l) { return ` data-n="${l.length}" data-h="${l.length ? Math.min(...l.map(g => g.ts)) : ''}"`; }
   function pintarSelector() {
     const cont = $('diaSel'), dias = [];
     PEND.forEach(g => { const k = localDay(g.ts); if (dias.indexOf(k) < 0) dias.push(k); });
     if (!dias.length) { cont.innerHTML = ''; DIA = 'TODOS'; return; }
     if (DIA === null || (DIA !== 'TODOS' && dias.indexOf(DIA) < 0)) DIA = dias[0];
     const btns = dias.map(k => ({ v: k, l: etiquetaDia(PEND.find(g => localDay(g.ts) === k).ts) })); btns.push({ v: 'TODOS', l: 'Todos' });
-    cont.innerHTML = btns.map(b => `<button class="diaBtn${b.v === DIA ? ' on' : ''}" data-v="${b.v}">${esc(b.l)}</button>`).join('');
+    cont.innerHTML = btns.map(b => `<button class="diaBtn${b.v === DIA ? ' on' : ''}" data-v="${b.v}"${agData(PEND.filter(g => b.v === 'TODOS' || localDay(g.ts) === b.v))}>${esc(b.l)}</button>`).join('');
     cont.querySelectorAll('.diaBtn').forEach(b => b.onclick = () => { DIA = b.dataset.v === 'TODOS' ? 'TODOS' : +b.dataset.v; pintarSelector(); pintarJuegos(); });
   }
   const ICO_BALON = DEP === 'nhl' ? '<ellipse cx="12" cy="13" rx="8" ry="3.4"/><path d="M4 13v3.2c0 1.9 3.6 3.4 8 3.4s8-1.5 8-3.4V13"/><path d="M4 13V9.8C4 7.9 7.6 6.4 12 6.4s8 1.5 8 3.4V13"/>' : '<ellipse cx="12" cy="12" rx="9" ry="5.6" transform="rotate(-35 12 12)"/><path d="M8.2 15.8l7.6-7.6M10.4 13.6l1.2 1.2M12.2 11.8l1.2 1.2M8.6 9.6l5.8 5.8"/>';

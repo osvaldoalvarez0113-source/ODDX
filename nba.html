@@ -636,13 +636,15 @@ const horaTxt=ts=>new Date(ts).toLocaleTimeString([],{hour:'numeric',minute:'2-d
 function hace(ts){ const n=Math.round((new Date().setHours(0,0,0,0)-new Date(ts).setHours(0,0,0,0))/864e5); return n<=0?'hoy':n===1?'ayer':(n<45?'hace '+n+' d':new Date(ts).getDate()+'/'+(new Date(ts).getMonth()+1)); }
 
 // ---------- juegos ----------
+/* cuántos juegos y a qué hora empieza el primero: lo dibuja tira.js */
+function agData(l){ return ` data-n="${l.length}" data-h="${l.length?Math.min(...l.map(g=>g.ts)):''}"`; }
 function pintarSelector(){
   const cont=$('diaSel'), dias=[];
   PEND.forEach(g=>{ const k=localDay(g.ts); if(dias.indexOf(k)<0) dias.push(k); });
   if(!dias.length){ cont.innerHTML=''; DIA='TODOS'; return; }
   if(DIA===null||(DIA!=='TODOS'&&dias.indexOf(DIA)<0)) DIA=dias[0];
   const btns=dias.map(k=>({v:k,l:etiquetaDia(PEND.find(g=>localDay(g.ts)===k).ts)})); btns.push({v:'TODOS',l:'Todos'});
-  cont.innerHTML=btns.map(b=>`<button class="diaBtn${b.v===DIA?' on':''}" data-v="${b.v}">${esc(b.l)}</button>`).join('');
+  cont.innerHTML=btns.map(b=>`<button class="diaBtn${b.v===DIA?' on':''}" data-v="${b.v}"${agData(PEND.filter(g=>b.v==='TODOS'||localDay(g.ts)===b.v))}>${esc(b.l)}</button>`).join('');
   cont.querySelectorAll('.diaBtn').forEach(b=>b.onclick=()=>{ DIA=b.dataset.v==='TODOS'?'TODOS':+b.dataset.v; pintarSelector(); pintarJuegos(); });
 }
 const ICO_BALON='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.2 3.2 3.2 9.6 0 12.8M18.4 5.6c-3.2 3.2-3.2 9.6 0 12.8"/>';
@@ -1307,5 +1309,6 @@ iniciar();
 <script src="lectorus.js"></script>
 <script src="partido.js"></script>
 <script src="ventana.js"></script>
+<script src="tira.js"></script>
 </body>
 </html>

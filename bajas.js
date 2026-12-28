@@ -79,7 +79,7 @@
 
   /* juegos = [{a: {l}, b: {l}, por: cambio de portero}] → lo que dice la barra; '' = la barra no sale */
   function resumen(dep, js) {
-    var nu = [], du = [], por = 0, con = 0, F = 0; js.forEach(function (j) { var hay = 0; if (j.por) por++; [j.a, j.b].forEach(function (e) { ((e && e.l) || []).forEach(function (x) { hay++; if (x.e === 'fuera') F++; if (x.nueva) nu.push(x); else if (x.e === 'duda' && x.v >= 0.75) du.push(x); }); }); if (hay) con++; });
+    var nu = [], du = [], por = 0, con = 0, F = 0, ya = {}; js.forEach(function (j) { var hay = 0; if (j.por) por++; [j.a, j.b].forEach(function (e) { ((e && e.l) || []).forEach(function (x) { hay++; if (dep !== 'fut') { if (ya[x.n]) return; ya[x.n] = 1; } if (x.e === 'fuera') F++; if (x.nueva) nu.push(x); else if (x.e === 'duda' && x.v >= 0.75) du.push(x); }); }); if (hay) con++; });
     if (dep === 'fut') return con ? { t: pl(F, 'baja confirmada', 'bajas confirmadas') + ' en ' + pl(con, 'partido', 'partidos'), s: js.length && js.every(function (j) { return j.on; }) ? 'Con la alineación oficial' : 'Las noticias que leyó el agente y la alineación, cuando sale' } : null;
     if (!nu.length && !du.length && !por) return null;
     var g = nu.filter(function (x) { return x.v >= 0.75; }).map(function (x) { return x.n; }), d = du.map(function (x) { return x.n; }), t = [], cor = function (l) { return l.length > 2 ? l.slice(0, 2).join(', ') + ' y ' + (l.length - 2) + ' más' : y2(l); };

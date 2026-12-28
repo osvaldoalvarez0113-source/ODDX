@@ -187,7 +187,7 @@
   function pintarSelector() {
     const ds = diasDisp(); if (!DIA || ds.indexOf(DIA) < 0) DIA = ds.indexOf(ymdLocal(Date.now())) >= 0 ? ymdLocal(Date.now()) : (ds.find(d => d >= ymdLocal(Date.now())) || ds[ds.length - 1]);
     const t = [['t', 'Todos'], ['a', 'ATP'], ['w', 'WTA']];
-    const html = ds.map(d => `<button class="diaBtn${d === DIA ? ' on' : ''}" data-d="${d}">${esc(nomDia(d))}</button>`).join('') + '<span class="sepTour"></span>' + t.map(([k, n]) => `<button class="diaBtn tourBtn${k === TOUR ? ' on' : ''}" data-t="${k}">${n}</button>`).join('');
+    const html = ds.map(d => `<button class="diaBtn${d === DIA ? ' on' : ''}" data-d="${d}" data-n="${PART.filter(m => ymdLocal(m.ts) === d && (TOUR === 't' || m.tour === TOUR)).length}">${esc(nomDia(d))}</button>`).join('') + '<span class="sepTour"></span>' + t.map(([k, n]) => `<button class="diaBtn tourBtn${k === TOUR ? ' on' : ''}" data-t="${k}">${n}</button>`).join('');
     ['diaSel', 'diaSel2'].forEach(id => {
       const el = $(id); if (!el) return; el.innerHTML = html;
       el.onclick = e => { const b = e.target.closest('.diaBtn'); if (!b) return; if (b.dataset.d) DIA = b.dataset.d; if (b.dataset.t) { TOUR = b.dataset.t; LS.set(K.tour, TOUR); } pintarTodo(); };

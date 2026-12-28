@@ -2469,8 +2469,8 @@ function pintarSelectorDias(){
   var botones = fechas.map(function(f){ return {val:f, lbl:etiquetaFecha(f)}; });
   botones.push({val:'TODOS', lbl:'Todos'});
   cont.innerHTML = botones.map(function(b){
-    var on = b.val===DIA_SELECCIONADO ? ' on' : '';
-    return '<button class="diaBtn'+on+'" data-fecha="'+b.val+'">'+b.lbl+'</button>';
+    var on = b.val===DIA_SELECCIONADO ? ' on' : '', l = PENDIENTES_TODOS.filter(function(p){ return b.val==='TODOS' || p.fecha===b.val; }), h = l.map(function(p){ return +p.ts||0; }).filter(Boolean);
+    return '<button class="diaBtn'+on+'" data-fecha="'+b.val+'" data-n="'+l.length+'" data-h="'+(h.length?Math.min.apply(null,h):'')+'">'+b.lbl+'</button>';
   }).join('');
   cont.querySelectorAll('.diaBtn').forEach(function(btn){
     btn.addEventListener('click', function(){
@@ -3757,5 +3757,6 @@ h3{display:flex;align-items:center;gap:6px}
 <script src="lector.js"></script>
 <script src="partido.js"></script>
 <script src="ventana.js"></script>
+<script src="tira.js"></script>
 </body>
 </html>
