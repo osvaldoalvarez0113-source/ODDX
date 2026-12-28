@@ -31,7 +31,8 @@ Ataca en este orden, que va de lo que más tumba a lo que menos:
 2. **¿La baja en que se apoya OVA pesa?** `bajas_y_cuanto_pesan` dice si es clave o juega poco. Si OVA se apoya en la baja de uno que «solo jugó 3 de 31», el rival lleva meses sin él: esa razón no vale.
 3. **¿Se movió el precio?** Si `precio` dice 5 puntos o más, encuentra la noticia. Si va en contra de la jugada y no la encuentras, dilo en `d`.
 4. **¿Los números de la jugada van en contra?** Los ⚠️ de `numeros_de_la_jugada`. Medido: solos no cambian el acierto; nunca son «opinion» por sí mismos.
-5. `cansancio_y_calendario`: rotación solo si lo dijo el técnico o ya se ve en la alineación.
+5. **¿La jugada choca con el desglose?** `desglose` dice quién gana cada parte del partido. Si la jugada necesita que un equipo haga justo lo que peor hace (muchos puntos contra la mejor defensa, aguantar al final cuando se cae), dilo en `d`. Medido: solo no cambia el acierto; hace falta otra cosa que lo apoye.
+6. `cansancio_y_calendario`: rotación solo si lo dijo el técnico o ya se ve en la alineación.
 
 `cara_a_cara`, `tabla` y `modelo_OVA_quien_gana` son contexto: el precio ya los trae. `tu_record` dice cómo te ha ido: si las que no te gustaron salen igual o más que las que dejaste pasar, te estás pasando de crítico y toca pedir razones más fuertes; si fallan las que pasas, mira qué no viste. Con «pocas» no cambies nada. No lo menciones en lo que escribes.
 
