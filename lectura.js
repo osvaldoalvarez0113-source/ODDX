@@ -222,8 +222,8 @@
     var nt = q[0] + q[1] + ig, me = nt < 3 || q[0] === q[1] ? -1 : q[0] > q[1] ? 0 : 1; z.p3.s.style.display = nt ? '' : 'none';
     z.p3.g.innerHTML = me < 0 ? '<b>Están repartidos:</b> ' + q[0] + ' a ' + q[1] + '.' : '<b>' + esc(L[me]) + ' es mejor en ' + q[me] + ' de ' + nt + '.</b>' + (q[1 - me] ? ' ' + esc(L[1 - me]) + ' gana en ' + q[1 - me] + (ig ? ' y empatan en ' + ig : '') + '.' : ig ? ' Empatan en ' + ig + '.' : '');
     z.p3.h.innerHTML = '<div class="lcR h"><b class="i">' + esc(L[0]) + '</b><b class="d">' + esc(L[1]) + '</b></div>' + h3 + '<p class="lcX">En color, el que gana en ese dato.</p>';
-    /* 28-dic-2026: en NBA, el desglose de 10 partes con el puesto en la liga (desglose.js) en lugar de las 5 filas */
-    var dz = null, sgl = A(body.parentNode, '.head .eq .ab').map(T); if (root.OVADesglose && D.documentElement.getAttribute('data-app') === 'nba' && sgl.length === 2) dz = root.OVADesglose.de(sgl, L, o.casa, function () { var m = Q(body, '[data-pv-p="pveq"]'); if (m && m._lcPinta) m._lcPinta(); });
+    /* 28-dic-2026: el desglose, parte por parte, con el puesto en la liga (desglose.js) en lugar de las 5 filas */
+    var dz = null, sgl = A(body.parentNode, '.head .eq .ab').map(T); if (root.OVADesglose && sgl.length === 2) dz = root.OVADesglose.de(sgl, L, o.casa, D.documentElement.getAttribute('data-app'), function () { var m = Q(body, '[data-pv-p="pveq"]'); if (m && m._lcPinta) m._lcPinta(); });
     if (dz) { z.p3.s.querySelector('.lcN span').textContent = 'El partido, parte por parte'; z.p3.s.style.display = ''; z.p3.g.innerHTML = dz.g; z.p3.h.innerHTML = dz.h; me = dz.me; q = dz.c; nt = dz.n; ig = dz.ig; }
     /* 4 · qué inclina la balanza */
     var col = o.dos(A(ctx, '.anCol').concat([null, null]).slice(0, 2)), an = [0, 1].map(function (i) { return A(col[i], '.anI').filter(function (x) { return !/Cambió el portero/.test(T(x)); }).map(function (x) { return x.innerHTML; }); }), pr = o.fut ? esc(L[0]) + ' ' + o.p[0] + '%, empate ' + o.x + '% y ' + esc(L[1]) + ' ' + o.p[1] + '%' : o.p[0] + '–' + o.p[1];

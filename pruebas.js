@@ -3339,15 +3339,16 @@ console.log('\n· Equipos tipo Apple Sports (diseño Noche): logo, sigla y réco
   ok('barra de arriba: separa el emoji del nombre',JSON.stringify([F.parte('🏀 NBA '),F.parte('⚽ FÚTBOL'),F.parte('MLB ')])==='[["🏀","NBA"],["⚽","FÚTBOL"],null]');
   ok('familia.js no mete nada dentro de lo que vigila lectura.js (se quedarían repintando los dos)',!/insertAdjacentHTML/.test(fs.readFileSync(__dirname+'/familia.js','utf8')));
   ok('En vivo busca primero por los dos equipos de la tarjeta, no por todo el texto del partido',ev.indexOf(".head .crestpair>.eq")>0&&ev.indexOf(".head .crestpair>.eq")<ev.indexOf('for(var n=0;a&&n<8')); }
- { const R=require('./scripts/desglose.js'), Z=require('./desglose.js');
-  const eq=(id,ab,p,q,t3)=>({id,ab,p,q,s:[40,88,t3,38,16,20,10,44,14,17,46,12,25],j:[[id+'1','Fulano '+ab,34,p/4,5,5]]}), C={}, T=['AAA','BBB','CCC','DDD']; let n=0;
-  for(let v=0;v<4;v++) T.forEach((a,i)=>T.forEach((b,j)=>{ if(i<j) C[++n]={t:n*1e8,l:[eq(a,a,120-i*4,[32-i,30,29-i*2,29-i],16-i*2),eq(b,b,110-j*4,[27-j,28,28-j*2,27-j],14-j*2)]}; }));
-  const J=R.arma(C,Date.now()), D=Z.arma(J,['DDD','AAA'],['Ddd','Aaa'],1), H=Z.html(D,['Ddd','Aaa']);
-  ok('desglose: los puestos van del mejor al peor (anotar más es mejor; que te anoten menos es mejor)',J.e.AAA.m.of[1]===1&&J.e.DDD.m.of[1]===4&&J.de===4);
-  ok('desglose: 10 partes, el mejor equipo las lleva y no sale ningún dato roto',D.P.length===10&&D.me===1&&D.c[0]+D.c[1]+D.ig===10&&!/undefined|NaN|null/.test(H.g+H.h));
-  ok('desglose: con el orden al revés gana el mismo',Z.arma(J,['AAA','DDD'],['Aaa','Ddd'],0).c.join()===[D.c[1],D.c[0]].join());
-  ok('desglose: la final de la Copa y la pretemporada no cuentan',R.saca({header:{season:{type:2},gameNote:'NBA Cup Championship',competitions:[{status:{type:{name:'STATUS_FINAL'}},competitors:[]}]}})===null&&R.saca({header:{season:{type:1},competitions:[{status:{type:{name:'STATUS_FINAL'}},competitors:[]}]}})===null);
-  ok('desglose: sin datos no pinta nada (se queda lo de antes)',Z.arma({v:1,e:{}},['X','Y'],['x','y'],1)===null); }
+ { const R=require('./scripts/desglose.js'), Z=require('./desglose.js'), T=['AAA','BBB','CCC','DDD','EEE','FFF'];
+  const nS={nba:13,nhl:7,nfl:10,futbol:4}, nQ={nba:4,nhl:3,nfl:4,futbol:2}, J={};
+  Object.keys(nS).forEach(d=>{ const C={}; let n=0; const eq=(a,i,c)=>({id:a,ab:a,p:20-i*2+c,w:0,q:Array.from({length:nQ[d]},(_,k)=>5-i*.5+k%2),s:Array.from({length:nS[d]},(_,k)=>30-i*(k%3)+k),j:d==='nfl'?[[a+'p','Fulano '+a,200+i,'por aire']]:[[a+'1','Fulano '+a,3+i,1]]});
+    for(let v=0;v<3;v++) T.forEach((a,i)=>T.forEach((b,j)=>{ if(i<j){ const l=[eq(a,i,1),eq(b,j,0)]; l[0].w=1; C[++n]={t:n*1e8,l}; } else if(i>j){ const l=[eq(a,i,1),eq(b,j,0)]; l[1].w=1; C[++n]={t:n*1e8,l}; } })); J[d]=R.arma(C,d); });
+  ok('desglose: los puestos van del mejor al peor (anotar más es mejor; que te anoten menos es mejor)',J.nba.e.AAA.m.of[1]===1&&J.nba.e.FFF.m.of[1]===6&&J.nba.de===6);
+  ok('desglose: los cuatro deportes arman sus partes sin ningún dato roto',Object.keys(J).every(d=>{ const D=Z.arma(J[d],['FFF','AAA'],['F','A'],1,d), H=Z.html(D,['F','A']); return D.n===({nba:10,nhl:11,nfl:12,futbol:11})[d]&&D.c[0]+D.c[1]+D.ig===D.n&&!/undefined|NaN|null|Infinity/.test(H.g+H.h); }));
+  ok('desglose: con el orden al revés gana el mismo',Object.keys(J).every(d=>Z.arma(J[d],['AAA','DDD'],['A','D'],0,d).c.join()===Z.arma(J[d],['DDD','AAA'],['D','A'],1,d).c.reverse().join()));
+  ok('desglose: la final de la Copa y la pretemporada no cuentan',R.saca({header:{season:{type:2},gameNote:'NBA Cup Championship',competitions:[{status:{type:{name:'STATUS_FINAL'}},competitors:[]}]}},'nba')===null&&R.saca({header:{season:{type:1},competitions:[{status:{type:{name:'STATUS_FINAL'}},competitors:[]}]}},'nba')===null);
+  ok('desglose: sin datos no pinta nada (se queda lo de antes) y equipos de ligas distintas no se comparan',Z.arma({v:2,e:{}},['X','Y'],['x','y'],1,'nba')===null&&Z.liga({ligas:{a:{e:{X:1}},b:{e:{Y:1}}}},['X','Y'])===null);
+  ok('desglose: los agentes lo reciben en frases y ninguna regla de OVA lo usa',Z.frases({ligas:{nba:J.nba}},['FFF','AAA'],['F','A'],1,'nba').partes.length===10&&/pon\('desglose'/.test(require('fs').readFileSync(__dirname+'/scripts/contexto.js','utf8'))&&!/desglose/i.test(require('fs').readFileSync(__dirname+'/calculadora.js','utf8'))); }
  { const A=require('./arco.js');
   ok('arco del partido: siempre 20 bolitas repartidas según los %',JSON.stringify(A.reparte([23,77],20))==='[5,15]'&&JSON.stringify(A.reparte([19,26,55],20))==='[4,5,11]'&&A.reparte([33,33,33],20).reduce((a,b)=>a+b)===20&&A.reparte([57,43],20).reduce((a,b)=>a+b)===20);
   ok('arco del partido: nadie con chance se queda sin bolita',JSON.stringify(A.reparte([1,99],20))==='[1,19]'&&JSON.stringify(A.reparte([0,100],20))==='[0,20]');

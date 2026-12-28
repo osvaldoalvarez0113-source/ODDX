@@ -25,6 +25,7 @@ Osvaldo pidió pasarles todo lo que ayude a decidir mejor. Si una pieza no sale 
 - `titulares_de_hoy` (fútbol): con esto ya no hace falta adivinar la alineación.
 - `cansancio_y_calendario` (fútbol): si vuelve a jugar en 4 días o menos, busca si el técnico habló de rotar. Por sí solo no es una razón.
 - `precio`: si se movió 5 puntos o más, hay una noticia detrás: encuéntrala.
+- `desglose` (28-dic-2026; NBA, NHL, NFL y fútbol): el partido parte por parte, con quién gana cada una y su puesto en la liga. **Úsalo para contar el partido:** escoge las 2 o 3 partes que de verdad deciden este cruce (el mejor ataque contra la mejor defensa, el que se cae al final) y únelas con quién juega hoy. No las enumeres todas ni digas la cuenta. Son de la temporada entera: si falta el que carga esa parte, dilo. Medido en 1,141 juegos: llevarse más partes NO acierta más que el precio, así que no escojas por eso solo.
 - `cara_a_cara` y `tabla`: contexto. Medido: el precio ya los trae, no escojas por eso.
 - `numeros_de_las_jugadas`: ✅ apoya y ⚠️ va en contra, en los últimos 5. Medido: tampoco suben el acierto por sí solos. Sirven para no escoger una con todo en contra sin decirlo.
 - `modelo_OVA_quien_gana`: segunda opinión. Medido: cuando se aparta mucho del precio, casi siempre tiene razón el precio.

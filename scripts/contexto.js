@@ -3,7 +3,7 @@
    Junta lo que OVA ya sabe y antes no les llegaba: qué es y cuánto pesa cada baja, quiénes son los importantes que hay que confirmar, cara a cara, tabla, cansancio y próximo partido,
    clima, cuánto se movió el precio, los números de cada jugada y su propio récord. Cada pieza va por separado: si una falla o no hay dato, esa no sale y lo demás sigue.
    Solo informa: no cambia ningún %, la regla de OVA ni cómo se califica. Lo llama scripts/agente.js; las funciones puras se prueban en pruebas.js */
-const path = require('path'), R = path.join(__dirname, '..'), C = require(R + '/calculadora.js'), B = require(R + '/bajas.js'), D = 864e5;
+const path = require('path'), R = path.join(__dirname, '..'), C = require(R + '/calculadora.js'), B = require(R + '/bajas.js'), Z = require(R + '/desglose.js'), D = 864e5;
 const RAW = 'https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/', S = 'https://site.api.espn.com/apis/site/v2/sports/', MEM = {};
 const pide = u => MEM[u] = MEM[u] || C.callado(C.pedir(u)), eqs = g => [g.h, g.a], intenta = f => { try { return f(); } catch (e) { return undefined; } }, vacio = o => o == null || (typeof o === 'object' && !Object.keys(o).length);
 
@@ -64,6 +64,8 @@ async function expediente(g, js) {
     pon('confirma_si_juegan', () => por(e => { const f = lista(e).map(x => B.limpia(x.n)); if (val) return ((val.eq || {})[e.id] || []).filter(z => !f.includes(B.limpia(z[1]))).slice(0, 5).map(z => z[1] + ' (juega ' + Math.round(z[3]) + ' minutos)'); const L = ((r.leaders || []).find(z => String((z.team || {}).id) === e.id) || {}).leaders || [], u = {}; L.forEach(k => { const a = (k.leaders || [])[0]; if (a && a.athlete && !f.includes(B.limpia(a.athlete.displayName))) u[a.athlete.displayName] = (u[a.athlete.displayName] || []).concat((k.displayName || k.name) + ' ' + a.displayValue); }); return Object.entries(u).slice(0, 5).map(([n, t]) => n + ' (' + t.join('; ') + ')'); }));
   }
   if (g.dep === 'nhl') pon('porteros_de_hoy', () => por(e => { const j = ((les && les.juegan) || []).find(z => String(z.id) === g.id), n = j && (e === g.h ? j.gh : j.ga); if (!n) return 'todavía sin anunciar: búscalo'; return porteroTxt(n, r, e.id, (j.cambios || []).find(c => c.ahora === n)); }));
+  /* el partido, parte por parte (28-dic-2026): lo mismo que se ve en Equipos, en frases */
+  if (g.dep !== 'mlb') { const d = fut ? 'futbol' : g.dep, H = await pide(RAW + 'peligro/desglose-' + d + '.json'), l = fut ? [g.h, g.a] : [g.a, g.h]; if (H && H.v === 2 && g.ts - Date.parse(H.generado) < 5 * D) pon('desglose', () => Z.frases(H, l.map(e => e.ab), l.map(e => e.c), fut ? 0 : 1, d)); }
   pon('cara_a_cara', () => caraACara(r, g));
   if (g.dep !== 'mlb') pon('tabla', () => por(e => { const s = C.estado(r, e.id); return s.pos ? s.pos + '.º de ' + s.n + (fut ? '' : ' en su división o grupo') : undefined; }));
   pon('clima', () => clima(r)); pon('precio', () => movimiento(C.cuotas(li), g));
