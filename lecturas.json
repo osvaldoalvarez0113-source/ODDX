@@ -4717,22 +4717,26 @@
    }
   },
   "401910205": {
-   "t": 1798386005733,
+   "t": 1798421989400,
    "n1": 1798386005733,
    "l": [
-    "Philadelphia llega descansada y con confianza, después de pasarle por encima a los Lakers en Navidad 126-104. Lo más probable es que Embiid no juegue por el tobillo, así que la pelota va a ser de Maxey y LeBron, corriendo y atacando el aro.",
-    "Los Clippers la están pasando muy mal: están casi al fondo del Oeste, anoche perdieron por 22 contra Memphis y hoy vuelven a jugar sin descanso. Siguen fuera Beal y Jordan Miller. Garland, que anoche no jugó por el tobillo, no está confirmado, e Isaiah Jackson, que estaba enfermo, tampoco. Sin Garland, el novato Keaton Wagler tendría que llevar el ataque.",
-    "Me imagino a los 76ers tomando ventaja temprano y a los Clippers sin piernas ni puntos para alcanzarlos. Lo que no cuadra es que Philadelphia es muy irregular: antes de los Lakers perdió feo con Houston y también en Charlotte. Además, los Clippers le ganaron a Golden State hace unos días. El riesgo es una noche floja tirando de tres, que no es su fuerte."
+    "Cambió bastante desde la primera lectura: LeBron James no juega, le están cuidando la espalda. Y Embiid, que parecía fuera, subió a duda por el tobillo; a esta hora no está confirmado. Si no sale, lo normal es que empiece Adem Bona. La pelota va a ser de Maxey, Edgecombe y Jaylen Brown.",
+    "Los Clippers están peor: anoche perdieron por 22 contra Memphis y hoy vuelven a jugar sin Garland, Ingram, Beal, Isaiah Jackson, Jordan Miller ni Baba Miller. Al novato Keaton Wagler le toca llevar el ataque casi sin ayuda, y ya venían siendo un equipo al que le cuesta anotar.",
+    "Me imagino a Philadelphia mandando, pero sin LeBron ya no lo veo tan cómodo, y viene muy irregular. Lo que sí veo claro es que a los Clippers les va a costar hacer puntos. Lo que podría dañarlo es una noche encendida de triples de Strus y compañía, o que la defensa de los 76ers se relaje como en Charlotte y Houston."
    ],
    "f": {
     "l": [
      [
       "Darius Garland",
-      "en duda, tobillo"
+      "tobillo"
+     ],
+     [
+      "Brandon Ingram",
+      "talón"
      ],
      [
       "Isaiah Jackson",
-      "en duda, enfermo"
+      "enfermo"
      ],
      [
       "Bradley Beal",
@@ -4741,12 +4745,20 @@
      [
       "Jordan Miller",
       "hombro"
+     ],
+     [
+      "Baba Miller",
+      "pie"
      ]
     ],
     "v": [
      [
+      "LeBron James",
+      "espalda"
+     ],
+     [
       "Joel Embiid",
-      "en duda, tobillo (poco probable)"
+      "en duda, tobillo"
      ],
      [
       "Ariel Hukporti",
@@ -4756,42 +4768,51 @@
    },
    "n": [
     {
-     "t": "Embiid es poco probable por el tobillo izquierdo; otra página ya lo da como fuera.",
-     "f": "Roundtable",
-     "u": "https://roundtable.io/sports/nba/76ers/game-day/76ers-vs-clippers-injury-report-joel-embiids-status-revealed"
+     "t": "LeBron James no juega hoy: le cuidan la espalda baja y la ciática.",
+     "f": "Philadelphia Inquirer",
+     "u": "https://www.inquirer.com/sixers/lebron-james-nba-los-angeles-clippers-lakers-christmas-joel-embiid-20261227.html"
     },
     {
-     "t": "Garland no jugó contra Memphis por el tobillo y no está confirmado; Beal y Jordan Miller siguen fuera.",
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/basketball/philadelphia-76ers/preview/philadelphia-76ers-vs-los-angeles-clippers-player-props-injury-report-and-prediction--nba_611891.html"
+     "t": "Embiid mejoró a duda por el tobillo izquierdo; faltó a los últimos tres juegos.",
+     "f": "RotoWire",
+     "u": "https://www.rotowire.com/basketball/headlines/joel-embiid-injury-upgraded-to-questionable-sunday-545805"
+    },
+    {
+     "t": "Los Clippers salen con Wagler, Sanders, Strus, Gordon y Lopez, sin Garland ni Ingram.",
+     "f": "RotoWire",
+     "u": "https://www.rotowire.com/basketball/nba-lineups.php"
     }
    ],
    "p": {
-    "id": "V",
-    "l": null,
-    "t": "Los 76ers son mucho mejor equipo y llegan descansados, y los Clippers jugaron anoche, perdieron feo y tienen a Garland sin confirmar.",
-    "p": 0.766,
-    "c": 78,
-    "n": "Gana 76ers"
+    "id": "UL",
+    "l": 111.5,
+    "t": "A los Clippers les faltan Garland, Ingram y Beal, jugaron anoche y el ataque queda en manos del novato Wagler.",
+    "p": 0.714,
+    "c": 73,
+    "n": "Clippers menos de 111.5 puntos"
    }
   },
   "401910206": {
-   "t": 1798389577062,
+   "t": 1798421989400,
    "n1": 1798389577062,
    "l": [
-    "Todo gira alrededor de Doncic. Está muy en duda por un golpe en el muslo derecho y lo más probable es que no juegue. Ya faltó en Navidad, también con gripe, y los Lakers perdieron feo contra Philadelphia. Sin él, la pelota pasa por Reaves y Grimes, y ese día entre los dos la perdieron nueve veces. Vienen de sus primeras dos derrotas seguidas de la temporada.",
-    "Memphis llega con tres victorias seguidas y es de los que mejor defienden, además de ser muy bueno fuera de casa. Lo que lo complica son las piernas: jugó anoche contra los Clippers. Ayuda que esa la ganó cómoda y que ya volvió Cameron Boozer, que su técnico espera tener hoy, quizá con minutos medidos. Siguen fuera Jerome, Jackson y Lopez, y Post está en duda por el tobillo.",
-    "Ojo con un dato: en noviembre los Lakers ganaron en Memphis en un juego de pocos puntos, pero con una noche enorme de Doncic. Sin él me imagino un partido trabado, con los Lakers sufriendo para anotar y Memphis aguantando hasta donde le den las piernas. Si Doncic termina jugando, esta lectura cambia."
+    "Ya es seguro: Doncic no juega, por segundo partido seguido, por el muslo derecho. Austin Reaves estaba en duda por enfermedad, pero va a jugar, y le toca cargar con el ataque sin estar al cien. Tampoco está Carr. Los Lakers vienen de sus primeras dos derrotas seguidas.",
+    "Memphis llega con tres victorias seguidas, defiende muy bien y es de los mejores fuera de casa. Cuenta con Cameron Boozer y con Zach Edey, que estorba mucho cerca del aro. Lo que lo complica son las piernas, porque jugó anoche, y una banca más corta: faltan Post, Kris Murray, Jerome, Jackson y Lopez.",
+    "Me imagino un partido trabado y parejo, con los Lakers sufriendo para anotar. En noviembre ganaron en Memphis en un juego de pocos puntos, y eso que Doncic tuvo una noche enorme. Lo que podría cambiarlo es que a Memphis se le acaben las piernas en el último cuarto y los Lakers corran."
    ],
    "f": {
     "l": [
      [
       "Luka Doncic",
-      "en duda (muy difícil que juegue), golpe en el muslo derecho"
+      "golpe en el muslo derecho"
      ],
      [
       "Cameron Carr",
-      "en duda, golpe en la cadera derecha"
+      "cadera derecha"
+     ],
+     [
+      "Austin Reaves",
+      "disponible"
      ]
     ],
     "v": [
@@ -4809,44 +4830,48 @@
      ],
      [
       "Richie Saunders",
-      "fuera"
+      "rodilla"
      ],
      [
       "Quinten Post",
-      "en duda, tobillo"
+      "tobillo"
+     ],
+     [
+      "Kris Murray",
+      "espalda"
      ],
      [
       "Lawson Lovering",
-      "en duda"
+      "en duda, dedo del pie"
      ]
     ]
    },
    "n": [
     {
-     "t": "Doncic sigue muy en duda por el golpe en el muslo derecho; también faltó en Navidad.",
-     "f": "ClutchPoints",
-     "u": "https://clutchpoints.com/nba/los-angeles-lakers/lakers-vs-grizzlies-injury-report-luka-doncic-playing-tonight"
+     "t": "Doncic queda fuera por segundo juego seguido por el muslo derecho.",
+     "f": "RotoWire",
+     "u": "https://www.rotowire.com/basketball/headlines/luka-doncic-injury-sidelined-again-sunday-545795"
     },
     {
-     "t": "Memphis ganó anoche a los Clippers y su técnico espera contar hoy con Cameron Boozer.",
-     "f": "The Ticket",
-     "u": "https://www.theticket.com/2026/12/27/amid-two-game-skid-lakers-eager-to-apply-brakes-vs-grizzlies/"
+     "t": "Reaves estaba en duda por enfermedad, pero va a jugar.",
+     "f": "RotoWire",
+     "u": "https://www.rotowire.com/basketball/headlines/austin-reaves-news-will-play-sunday-545813"
     },
     {
-     "t": "Quinten Post está en duda por el tobillo; Jerome, Jackson y Lopez no juegan.",
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/basketball/la-lakers/preview/memphis-grizzlies-vs-los-angeles-lakers-player-props-injury-report-and-prediction--nba_611895.html"
+     "t": "Memphis tiene disponibles a Zach Edey y a Cameron Boozer.",
+     "f": "Wire Report",
+     "u": "https://wire.report/article/grizzlies-bring-zach-edey-and-cameron-boozer-into-sunday-mat-2026-12-27"
     }
    ],
    "p": {
     "id": "UL",
-    "l": 114.5,
-    "t": "Lo más probable es que falte Doncic, el que más anota en los Lakers, y enfrente está una defensa de Memphis que deja pocos puntos.",
-    "p": 0.598,
-    "c": 61,
-    "n": "Lakers menos de 114.5 puntos"
+    "l": 118.5,
+    "t": "Doncic está fuera confirmado, Reaves juega enfermo y enfrente está la defensa de Memphis, con Edey cuidando el aro.",
+    "p": 0.708,
+    "c": 71,
+    "n": "Lakers menos de 118.5 puntos"
    }
   }
  },
- "hecho": 1798418398978
+ "hecho": 1798421989400
 }
