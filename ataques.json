@@ -2315,7 +2315,50 @@
      "u": "https://statchasers.com/nba/golden-state-warriors-vs-phoenix-suns/2026-12-28/"
     }
    ]
+  },
+  "401910210": {
+   "t": 1798466354097,
+   "n1": 1798466354097,
+   "j": {
+    "id": "UL",
+    "l": 125.5
+   },
+   "v": "pasa",
+   "c": "Denver viene cansado y sin Hachimura, ante una defensa fuerte",
+   "m": "Los datos cuadran. El peligro es que Denver anda caliente: Murray metió 38 anoche y el equipo pasó de 125 en dos de sus últimos cinco.",
+   "d": [
+    [
+     "Bajas de Denver",
+     "Para hoy siguen fuera Hachimura, Spencer Jones y DeRozan. Brazile sale fuera en ESPN y en duda en otro reporte. Jokic y Murray no aparecen en la lista."
+    ],
+    [
+     "Cansancio",
+     "Los dos jugaron ayer: Denver ganó en casa a Indiana y Minnesota perdió por un punto en Golden State."
+    ],
+    [
+     "Defensa de Minnesota",
+     "Permite 108.5 puntos por juego, de las mejores de la liga, y Gobert está disponible."
+    ],
+    [
+     "Lo que va en contra",
+     "Kuminga está en duda por el hombro y Denver promedia cerca de 121 en sus últimos diez, todavía por debajo de la línea."
+    ]
+   ],
+   "n": [
+    {
+     "f": "KFAN",
+     "u": "https://kfan.iheart.com/content/2026-12-28-timberwolves-vs-nuggets-injury-report-dec-28/"
+    },
+    {
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401910210/timberwolves-nuggets"
+    },
+    {
+     "f": "Predictem",
+     "u": "https://www.predictem.com/nba/timberwolves-at-nuggets-nba-prediction-odds-dec-28-2026/"
+    }
+   ]
   }
  },
- "hecho": 1798462780463
+ "hecho": 1798466354097
 }
