@@ -2251,45 +2251,45 @@
    ]
   },
   "401910208": {
-   "t": 1798469946193,
+   "t": 1798495186990,
    "n1": 1798459170808,
    "j": {
-    "id": "ML",
-    "l": 3.5
+    "id": "GV",
+    "l": 102.5
    },
-   "v": "pasa",
-   "c": "Boston llega sano y descansado; Cleveland jugó anoche",
-   "m": "Los datos cuadran en otras fuentes. Lo más flojo: dos de las últimas cinco victorias de Boston fueron por solo 3 puntos, pero no alcanza para tumbarla.",
+   "v": "opinion",
+   "c": "Boston recibe unos 103 por juego: casi justo la línea",
+   "m": "Lo que OVA dice que permite Boston sale de sus últimos cinco partidos. En toda la temporada recibe bastante menos, y Cleveland llega cansado y de visita.",
    "d": [
     [
-     "Quién juega en Boston",
-     "Ningún titular sale lesionado. Solo aparece en duda Amari Williams, un suplente, por un problema dental."
+     "Quién juega en Cleveland",
+     "Mitchell, Harden, Mobley y Allen no salen como baja en ningún reporte de hoy. Siguen fuera Tyson y Tomlin. Esto favorece la jugada."
     ],
     [
-     "Quién juega en Cleveland",
-     "Siguen fuera Tyson y Tomlin. Mitchell y Harden no salen lesionados, pero anoche faltaba el reporte oficial de Cleveland para hoy."
+     "La defensa de Boston",
+     "En la temporada recibe 103.9 puntos por juego, lo mínimo de la liga. Los 109.4 son de sus últimos cinco, con un juego de 129 que los sube."
     ],
     [
      "Descanso",
-     "Cleveland le ganó el domingo a Washington 123-104 y viajó a Boston. Boston no juega desde el viernes."
+     "Cleveland jugó anoche contra Washington y hoy va de visita. Boston no juega desde el viernes y tiene a todos sus titulares."
     ],
     [
-     "Lo que va en contra",
-     "Cleveland lleva cuatro victorias seguidas y entre Mitchell y Harden metieron 63 puntos anoche."
+     "Lo que va a favor",
+     "Cleveland anota 115.6 por juego y pasó de 102.5 en sus últimos cinco, pero en tres de ellos enfrente estaban Washington o Utah."
     ]
    ],
    "n": [
-    {
-     "f": "Razón y Saber",
-     "u": "https://www.razonysaber.com/en/2026/nba/celtics-cavaliers-preview-tatum-harden-december-28-2026/"
-    },
     {
      "f": "Hoops Nightly",
      "u": "https://hoopsnightly.com/games/2026-12-28-cle-at-bos"
     },
     {
-     "f": "iHeart",
-     "u": "https://1390thegambler.iheart.com/content/2026-12-28-cavaliers-vs-celtics-injury-report-dec-28/"
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/236832-nba-injury-report-leonard-barnes-listed-on-monday-december-28"
+    },
+    {
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/nba/cavaliers/onsi/cavaliers-vs-celtics-injuries-storylines-and-x-factors-01maxgkp2c6b"
     }
    ]
   },
@@ -2376,5 +2376,5 @@
    ]
   }
  },
- "hecho": 1798484352797
+ "hecho": 1798495186990
 }
