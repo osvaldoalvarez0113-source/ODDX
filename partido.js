@@ -465,9 +465,9 @@
     if (lt) {
       if (dd && c._ex && !c._memv) { c._memv = 1; try { c._mem = root.OVALector.memoria(c, lt); } catch (e) { } }
       var tod = dec.querySelector('[data-lt-todo]'), lg = dec.querySelector('.ovaLiga'), rs = dec.querySelector('[data-pv-resto]'), abt = [].map.call(dec.querySelectorAll('[data-pv-caja][aria-expanded="true"]'), function (x) { return x.getAttribute('data-pv-caja'); })[0], gu = dec.querySelector('.pvBtn[disabled]');
-      var fi = dd && lt.jg && lt.jg.ova && root.OVALector.filtros ? root.OVALector.filtros(dd, c._ag, c._aq) : null; lt.fi = fi;
+      var fi = dd && lt.jg && (lt.jg.ova || lt.jg.caro) && root.OVALector.filtros ? root.OVALector.filtros(lt.jg.caro ? Object.assign({}, dd, { j: lt.jg.j, est: 'si' }) : dd, c._ag, c._aq) : null; lt.fi = fi;
       dec.querySelector('[data-pv-jug]').innerHTML = lecturaHtml(c, dd, lt);
-      dec.querySelector('[data-pv-op]').innerHTML = dd ? '<section class="pvSec">' + jugadaLt(c, dd, lt) + '</section>' + (fi ? agentesHtml(c, dd, lt, fi) : razonesLt(lt, c._av && lt.jg && lt.jg.ova && X_turno(c)) + tresHtml(c, dd)) : '<section class="pvSec">' + jugadaHtml(c, d) + '</section>';
+      dec.querySelector('[data-pv-op]').innerHTML = dd ? '<section class="pvSec">' + jugadaLt(c, dd, lt) + '</section>' + (fi ? agentesHtml(c, dd, lt, fi) : razonesLt(lt, c._av && lt.jg && (lt.jg.ova || lt.jg.caro) && X_turno(c)) + tresHtml(c, dd)) : '<section class="pvSec">' + jugadaHtml(c, d) + '</section>';
       lt._g = dd && dd.g || null; var todo = completaLt(c, lt, !!(tod && tod.open), !!(dec.querySelector('[data-lt-prop]') || {}).open), LG = '<div data-pv-liga></div>';
       rs.innerHTML = (fi ? todo.replace(/<\/details>$/, function () { return revisoHtml(fi) + '<div class="rzM">' + tresHtml(c, dd) + LG + '</div></details>'; }) : todo + LG) + (dd ? barraHtml(c, dd, lt.jg) : '');
       if (lg) rs.querySelector('[data-pv-liga]').appendChild(lg); if (abt) { var bx = dec.querySelector('[data-pv-caja="' + abt + '"]'), ms = dec.querySelector('[data-pv-mas="' + abt + '"]'); if (bx && ms) { bx.setAttribute('aria-expanded', 'true'); ms.hidden = false; } }
@@ -539,7 +539,7 @@
     var e = d && d.corta && d.est === 'no' ? ['es', 'Faltan precios de Kalshi'] : ESTL[d ? d.est : ''] || ['no', 'Sin precio todavía'], m = ''; if (lt.fi && d.est === 'si' && (lt.fi.r === 'es' || lt.fi.r === 'div')) e = lt.fi.r === 'es' ? ['es', 'Espera: un agente la para'] : ['es', 'Dividido'];   /* el pick se queda, pero deja de salir en verde */
     if (c.f && c.mod) { var a = pc(c.f[c.fi]), b = pc(c.mod[c.fi]), mismo = (c.mod[0] >= c.mod[2]) === (c.fi === 0);
       m = !mismo ? 'Tu modelo ve distinto: le da más al otro.' : Math.abs(a - b) <= 4 ? 'Tu modelo ve casi lo mismo que el precio: ' + b + '% y ' + a + '%.' : 'Tu modelo le da ' + b + '% y el precio ' + a + '%.'; }
-    if (lt.jg && lt.jg.caro) e = ['es', 'Los datos la apoyan'];
+    if (lt.jg && lt.jg.caro) e = lt.fi && lt.fi.r === 'es' ? ['es', 'Espera: un agente la para'] : ['es', 'Los datos la apoyan'];
     var PX = c.empate ? root.OVALector : root.OVALectorUS, pl = lt.pel != null ? lt.pel : PX && PX.delPeligro ? PX.delPeligro(lt.x, lt.hs, lt.T) : ''; if (pl) m = /casi lo mismo/.test(m) || !m ? pl : m + ' ' + pl;   /* si el modelo y el precio dicen lo mismo, esa línea la ocupa el peligro */
     var emp = lt.T.pf < 0.5 && lt.T.con && lt.T.con.a === 'x' ? 'Ojo con el empate si te gusta ' + lt.x[lt.T.fav].c + '. ' : '';
     var cb = root.OVALector.cambios(c, lt, c._mem);
@@ -556,11 +556,17 @@
     var g = lt.jg, X = root.OVALector; if (!g) return lt.T.t; var s = X && X.ladoJ ? X.ladoJ(g.j.id) : ''; if (s && s === String(lt.T.fav || '').toUpperCase()) return lt.T.t; return lt.fi && lt.pj && lt.pj.fa[0] || '';
   }
   function conclusion(c, d, lt) { var o = queHacer(c, d, lt); o.p = porque(lt); return o; }
+  /* qué papel tomó el agente 2 con una buena pero cara (28-dic-2026, pedido por Osvaldo). Sin noticia de los agentes no dice nada */
+  function caroAg(f) {
+    if (!f) return ''; var b = f.a2.k, a = f.a1.k === 'no' && !soloOtra(f);
+    return b === 'no' ? (a ? ' Los dos agentes están en contra.' : ' El agente 2 está en contra.') : (b === 'si' ? ' El agente 2 no pudo tumbarla' : ' El agente 2 todavía no la ha mirado') + (a ? ', pero el agente 1 va en contra.' : '.');
+  }
   function queHacer(c, d, lt) {
     var g = lt.jg, C = root.OVACalculadora, f = lt.fi && lt.fi.r; if (d.corta && d.est === 'no') return { v: 'Todavía no se sabe', j: '' }; if (!g) return { v: 'Pásalo', j: 'Aquí no hay ninguna jugada que valga la pena.' };
     var j = g.j, k = j.kal && C && C.enKalshi && d.g ? C.enKalshi(d.g, j) : null, n = k ? '<b>' + k.s + ' a «' + esc(k.m) + '»</b>' : '<b>' + claro(j, c).t + '</b>', t = Math.min(75, Math.floor(100 * j.p + 3.05));
     /* 28-dic-2026: rechazada solo por el precio no es «Pásalo» (lector.js → cara) */
-    if (g.caro) return { v: 'Buen pick, pero caro', j: n + (k && k.s === 'No' ? ' (' + claro(j, c).t + ')' : '') + ': sale ' + pc(j.p) + ' de cada 100 y cuesta ' + Math.round(j.c) + '¢.' + (f === 'es' ? ' El agente 2 la para: confirma antes.' : f === 'div' && !soloOtra(lt.fi) ? ' Un agente está en contra.' : ''), c: 1 };
+    if (g.caro && f === 'es') return { v: 'Espera', j: n + '. Es buen pick, pero cuesta ' + Math.round(j.c) + '¢ y el agente 2 la para: ' + esc(String(lt.fi.c || '').replace(/\.$/, '')) + '.', c: 1 };
+    if (g.caro) return { v: 'Buen pick, pero caro', j: n + (k && k.s === 'No' ? ' (' + claro(j, c).t + ')' : '') + ': sale ' + pc(j.p) + ' de cada 100 y cuesta ' + Math.round(j.c) + '¢.' + caroAg(lt.fi), c: 1 };
     if (!g.ova) return { v: 'Pásalo', j: 'Si la juegas igual: ' + n + ', hasta ' + t + '¢.' };
     if (d.est === 'casi') return { v: 'Espera el precio', j: n + ', cuando baje a ' + t + '¢.' };
     if (f === 'es' || d.est === 'es') return { v: 'Espera', j: n + ', hasta ' + t + '¢, si se confirma lo que falta.' };
@@ -588,13 +594,13 @@
     if (!f.a2.para && soloOtra(f)) return b === 'no' ? [R, 'El agente 2 dice no'] : [A, 'El agente 1 prefiere otra'];
     return f.a2.para ? [R, 'El agente 2 la para'] : a === 'no' && b === 'no' ? [R, 'Los agentes dicen no'] : a === 'si' && b === 'si' ? [V, 'Los agentes dicen sí'] : a === 'nada' || b === 'nada' ? (a === 'no' || b === 'no' ? [A, 'Un agente dice no'] : [A, 'Un agente dice sí']) : [A, 'Los agentes no se ponen de acuerdo'];
   }
-  function historiaAg(f, H) {
-    var h = H && (f.r === 'casi' ? H.si : H[f.r]); if (!h || !h.n) return '';
-    return (f.r === 'div' ? (soloOtra(f) && f.a2.k !== 'no' ? 'Cuando algún agente no va con la misma' : 'Con algún agente en contra') : f.r === 'es' ? 'Cuando el agente 2 la para' : 'Con los dos agentes de acuerdo') + ', OVA ha ganado ' + h.si + ' de ' + h.n + '.' + (h.n < 30 ? ' Son pocas todavía.' : '');
+  function historiaAg(f, H, caro) {
+    if (caro) H = H && H.caro; var h = H && (f.r === 'casi' ? H.si : H[f.r]); if (!h || !h.n) return '';
+    return (f.r === 'div' ? (soloOtra(f) && f.a2.k !== 'no' ? 'Cuando algún agente no va con la misma' : 'Con algún agente en contra') : f.r === 'es' ? 'Cuando el agente 2 la para' : 'Con los dos agentes de acuerdo') + (caro ? ', las buenas pero caras han salido ' : ', OVA ha ganado ') + h.si + ' de ' + h.n + '.' + (h.n < 30 ? ' Son pocas todavía.' : '');
   }
   function agentesHtml(c, d, lt, f) {
     var col = { si: '#3DD68C', no: '#FF8A7F', nada: '#6B6250' }, pt = { si: '<path d="M8 12.4l2.7 2.6L16 9.6"/>', no: '<path d="M9 9l6 6M15 9l-6 6"/>', nada: '<path d="M9 12h6"/>' }, NQ = { si: 'de acuerdo', no: 'en contra', nada: 'sin opinión' };
-    var C = root.OVACalculadora, ot = f.a1.otra && C && C.enKalshi && d.g ? C.enKalshi(d.g, { id: f.a1.otra.id, l: f.a1.otra.l, kal: true }) : null, T = tituloAg(f), hi = historiaAg(f, c._fil), o2 = f.a2.otra, k2 = o2 && C && C.enKalshi && d.g ? C.enKalshi(d.g, { id: o2.id, l: o2.l, kal: true }) : null, X = root.OVALector, x2 = c.x || {},
+    var C = root.OVACalculadora, ot = f.a1.otra && C && C.enKalshi && d.g ? C.enKalshi(d.g, { id: f.a1.otra.id, l: f.a1.otra.l, kal: true }) : null, T = tituloAg(f), hi = historiaAg(f, c._fil, lt.jg && lt.jg.caro), o2 = f.a2.otra, k2 = o2 && C && C.enKalshi && d.g ? C.enKalshi(d.g, { id: o2.id, l: o2.l, kal: true }) : null, X = root.OVALector, x2 = c.x || {},
       t2 = o2 ? 'OVA cambió de jugada después. ' + (X && X.turno2 && !c.fin ? X.turno2(c.ts, x2.dep || c.dep || 'fut', x2.slug || c.slug) : '') : '',
       q2 = o2 ? 'Miró otra' + (k2 ? ': ' + k2.s + ' a «' + esc(k2.m) + '»' : ' jugada') + (f.a2.v === 'pasa' ? ', y no pudo tumbarla' : f.a2.v === 'dato' ? ', y la paró' : ', y no le gustó') : f.a2.q;
     var fila = function (x, quien, q, t) { var so = x === f.a1 && soloOtra(f); return '<div class="ltR"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="' + (so ? '#FFB224' : col[x.k]) + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="' + (so ? 'prefiere otra' : NQ[x.k]) + '"><circle cx="12" cy="12" r="9"/>' + pt[so ? 'nada' : x.k] + '</svg><div><span class="fiQ">' + quien + '</span> · ' + q + (x.t ? '<small class="fiT">' + esc(x.t) + '</small>' : '') + ((x.k !== 'nada' || x.otra) && t ? '<small>' + mas1(hace(t)) + (d.i && d.i.once && t < c.ts - 48e5 ? ', antes de la alineación' : '') + '</small>' : '') + (x.otra && x.k === 'nada' ? '<small>' + esc(t2) + '</small>' : '') + '</div></div>'; };

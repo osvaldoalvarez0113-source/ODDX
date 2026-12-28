@@ -190,6 +190,8 @@
      Medido con los seis deportes: las de 75-80% salieron 77.6% (4,094), las de 80-85% 82.5% (2,878) y las de 85% o más 91.0% (2,578). Tope 90¢: más arriba casi no deja nada */
   function soloPrecio(j) { return !!j && j.c > 75 && j.c <= 90 && j.c - 100 * j.p <= 3.05 && j.a !== '-2.5' && (j.f || []).length >= 2 && (j.k || []).length < (j.f || []).length; }
   function cara(d) { var g = function (j) { return j.id === 'L' || j.id === 'V' ? 1 : 0; }; return ((d.d && d.d.otras) || []).filter(soloPrecio).sort(function (a, b) { return g(b) - g(a) || b.f.length - b.k.length - a.f.length + a.k.length || a.c - b.c; })[0] || null; }
+  /* la buena pero cara de un juego donde OVA no escoge ninguna, desde lo que da decide(); lo usan el agente 2 y el récord, para que miren la misma que sale en Decidir */
+  function caraDe(r) { return !r || r.va ? null : r.casi ? (soloPrecio(r.casi) ? r.casi : null) : cara({ d: r }); }
   function jugada(d) {
     if (!d || !d.js) return null; var q = cara(d); if (d.j) return { j: d.j, ova: true, est: d.est, caro: d.est === 'casi' && soloPrecio(d.j), cara: q };
     if (q) return { j: q, ova: false, est: 'no', caro: true };
@@ -398,7 +400,7 @@
   function ataque(id) { if (!root.fetch) return Promise.resolve(null); if (!ATQ || Date.now() - ATQ.t > 6e5) { ATQ = { t: Date.now(), p: pide(RAMA + 'ataques.json?v=' + Math.floor(Date.now() / 6e5)) }; } return ATQ.p.then(function (j) { var z = j && j.partidos && j.partidos[String(id)]; return z && z.t && z.j && Date.now() - z.t < DIA ? z : null; }); }
   /* cómo le ha ido a OVA según lo que dijeron los agentes (uno.json → fil; lo llena scripts/uno_registro.js) */
   var FIL = null;
-  function historiaAg() { if (!root.fetch) return Promise.resolve(null); if (!FIL || Date.now() - FIL.t > 18e5) { FIL = { t: Date.now(), p: pide('https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/uno/uno.json?v=' + Math.floor(Date.now() / 18e5)) }; } return FIL.p.then(function (j) { return (j && j.fil) || null; }); }
+  function historiaAg() { if (!root.fetch) return Promise.resolve(null); if (!FIL || Date.now() - FIL.t > 18e5) { FIL = { t: Date.now(), p: pide('https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/uno/uno.json?v=' + Math.floor(Date.now() / 18e5)) }; } return FIL.p.then(function (j) { return j && j.fil ? Object.assign({}, j.fil, { caro: (j.caro && j.caro.fil) || null }) : null; }); }
   /* el archivo del peligro: el robot lo pone al día varias veces al día. Si lleva más de 8 días parado no se usa: diría la temporada a medias */
   var PEL = null;
   function peligro() { if (!root.fetch) return Promise.resolve(null); if (!PEL || Date.now() - PEL.t > 18e5) { PEL = { t: Date.now(), p: pide('https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/peligro/xg.json?v=' + Math.floor(Date.now() / 18e5)) }; PEL.p.then(function (j) { if (!j) PEL = null; }); } return PEL.p.then(function (j) { return j && j.p && Date.now() - j.hecho < 8 * DIA ? j.p : null; }); }
@@ -426,6 +428,6 @@
   /* ¿se leyeron los dos archivos y los agentes siguen trabajando? Si no hay internet o están apagados no se promete nada */
   function vivos() { return Promise.all([agente('0'), ataque('0')]).then(function () { return Promise.all([LEC && LEC.p, ATQ && ATQ.p]); }).then(function (a) { return !!(a[0] && a[1]) && Date.now() - Math.max(a[0].hecho || 0, a[1].hecho || 0) < 2 * DIA; }); }
 
-  var API = { delPeligro: delPeligro, peligro: peligro, peligroDe: peligroDe, turno: turno, turno2: turno2, vivos: vivos, AGLIGA: AGLIGA, filtros: filtros, choca: choca, ladoJ: ladoJ, ataque: ataque, historiaAg: historiaAg, conAgente: conAgente, masSale: masSale, abre: abre, pero: pero, memoria: memoria, cambios: cambios, repaso: repaso, equipo: equipo, resumen: resumen, suspendidos: suspendidos, hechos: hechos, dicho: dicho, titular: titular, jugada: jugada, pasoEn: pasoEn, paraJugada: paraJugada, guion: guion, enEscena: enEscena, juntas: juntas, texto: texto, preguntas: preguntas, leer: leer, lista: lista, extra: extra, agente: agente, apellido: apellido, esc: esc, mas1: mas1, y2: y2, TOPE: TOPE };
+  var API = { caraDe: caraDe, delPeligro: delPeligro, peligro: peligro, peligroDe: peligroDe, turno: turno, turno2: turno2, vivos: vivos, AGLIGA: AGLIGA, filtros: filtros, choca: choca, ladoJ: ladoJ, ataque: ataque, historiaAg: historiaAg, conAgente: conAgente, masSale: masSale, abre: abre, pero: pero, memoria: memoria, cambios: cambios, repaso: repaso, equipo: equipo, resumen: resumen, suspendidos: suspendidos, hechos: hechos, dicho: dicho, titular: titular, jugada: jugada, pasoEn: pasoEn, paraJugada: paraJugada, guion: guion, enEscena: enEscena, juntas: juntas, texto: texto, preguntas: preguntas, leer: leer, lista: lista, extra: extra, agente: agente, apellido: apellido, esc: esc, mas1: mas1, y2: y2, TOPE: TOPE };
   root.OVALector = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

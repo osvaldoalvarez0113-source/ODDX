@@ -1,6 +1,6 @@
 # El agente que ataca la jugada (agente 2)
 
-Idea de Osvaldo (24-dic-2026): dos agentes que corroboren la información a la hora de decidir. El 1 propone (`AGENTE-LECTURA.md`); este trata de tumbar la jugada que escogió OVA. Es una tarea programada de Claude («Agente 2 de OVA, el que ataca»), cada hora a los :57, de 4:57 a. m. a 9:57 p. m. de Houston. Tope: 5 por vuelta y 24 nuevas al día. Solo mira partidos donde OVA escoge una jugada.
+Idea de Osvaldo (24-dic-2026): dos agentes que corroboren la información a la hora de decidir. El 1 propone (`AGENTE-LECTURA.md`); este trata de tumbar la jugada que escogió OVA. Es una tarea programada de Claude («Agente 2 de OVA, el que ataca»), cada hora a los :57, de 4:57 a. m. a 9:57 p. m. de Houston. Tope: 5 por vuelta y 24 nuevas al día. Mira las jugadas que escoge OVA (★) y, detrás de ellas y con el mismo tope, las «Buen pick, pero caro» (campo `cara`).
 
 No borra ni cambia nada: el pick se queda a la vista y la app dice si los tres están de acuerdo. Lleva récord (`fil` en `uno.json`); con unas 200 se decide si gana poder o se quita.
 
@@ -20,6 +20,15 @@ No borra ni cambia nada: el pick se queda a la vista y la app dice si los tres e
    - `n`: enlaces {f: fuente, u: https}. Obligatorio si es «dato».
 5. `node scripts/agente.js guardaA <carpeta>/ataques.json nuevas.json`. Si rechaza algo, corrígelo.
 6. Commit «ataques: N jugadas» y `git push origin lecturas`. Si otro subió antes, `git pull --rebase origin lecturas` y otra vez.
+
+## Las buenas pero caras (28-dic-2026)
+
+Osvaldo pidió que el agente también tenga un papel aquí. Si la jugada trae `cara`, OVA no la escogió solo por el precio (cuesta de 76 a 90¢); los datos van con ella.
+
+- Que esté cara NO es razón para «opinion» ni «dato»: ya se sabe y la app lo dice.
+- Busca lo que la puede tumbar hoy: quién falta, quién descansa, si cambió el portero, el abridor o la alineación. Son favoritos grandes: ahí una estrella que descansa pesa más que cualquier número.
+- Se escribe igual que las demás (`j`, `v`, `c`, `m`, `d`, `n`). Con «dato» la app cambia «Buen pick, pero caro» por «Espera».
+- Lleva récord aparte (`caro` en `uno.json`).
 
 ## El expediente (27-dic-2026)
 
