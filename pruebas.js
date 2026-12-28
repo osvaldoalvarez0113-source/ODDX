@@ -3336,6 +3336,9 @@ console.log('\n· Equipos tipo Apple Sports (diseño Noche): logo, sigla y réco
  { const A=require('./arco.js');
   ok('arco del partido: siempre 20 bolitas repartidas según los %',JSON.stringify(A.reparte([23,77],20))==='[5,15]'&&JSON.stringify(A.reparte([19,26,55],20))==='[4,5,11]'&&A.reparte([33,33,33],20).reduce((a,b)=>a+b)===20&&A.reparte([57,43],20).reduce((a,b)=>a+b)===20);
   ok('arco del partido: nadie con chance se queda sin bolita',JSON.stringify(A.reparte([1,99],20))==='[1,19]'&&JSON.stringify(A.reparte([0,100],20))==='[0,20]');
+  ok('arco.js: ninguna clase se quita sin mirar si está (el observador daría vueltas para siempre y pega la app)',!/[^)] g\.classList\.remove\('vhT'\)/.test(require('fs').readFileSync(__dirname+'/arco.js','utf8')));
+  ok('aro de la jugada: 70% enciende 14 de 20 y apaga 6',(A.aro(70).match(/class="f"/g)||[]).length===14&&(A.aro(70).match(/class="x"/g)||[]).length===6);
+  ok('la jugada: saca el precio, el máximo y lo que deja del texto',JSON.stringify(A.cuentas('En Kalshi cuesta 77¢: con $10 ganas $2.99','77¢ no más de 75¢'))==='{"c":77,"g":"$2.99","m":75}'&&A.cuentas('Sin precio de Kalshi todavía','')===null&&A.cuentas('Cuesta 60¢ · con $10 ganas $6.67','').m===null);
   ok('arco del partido: dibuja las 20 y no inventa otro número',(A.arco([23,77],['n','f']).match(/<g class="f"/g)||[]).length===15&&(A.arco([23,77],['n','f']).match(/<g /g)||[]).length===20); }
  { const T=require('./tira.js'), h=new Date(2026,11,28);
   ok('tira de días: lee las fechas de las apps y las nombra',T.corto(T.fecha('20261228'),h)==='Hoy'&&T.corto(T.fecha('29.12.2026'),h)==='Mañana'&&T.corto(T.fecha('2026-12-30'),h)==='Mié'&&T.fecha('TODOS')===null&&T.fecha('t')===null);
