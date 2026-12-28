@@ -1217,31 +1217,31 @@
    ]
   },
   "401893015": {
-   "t": 1798484352797,
+   "t": 1798498762586,
    "n1": 1798455668186,
    "j": {
     "id": "UL",
     "l": 4.5
    },
    "v": "pasa",
-   "c": "Edmonton permite poco y Jarry viene parando bien",
-   "m": "No hallé cómo tumbarla. El riesgo es que Edmonton jugó ayer con alargue y que a Washington le puede volver Chychrun, un defensa que ayuda al ataque.",
+   "c": "Kyrou no juega y no hallé razón seria para tumbarla",
+   "m": "Lo mejor en contra: Edmonton jugó ayer con alargue y Chychrun, defensa que ayuda al ataque, puede volver. No basta para esperar cinco goles de Washington.",
    "d": [
     [
-     "Porteros",
-     "Una página de porteros da a Jarry y a Thompson como confirmados; la liga los pone como probables."
+     "Bajas de Washington",
+     "Kyrou y Jenner siguen fuera, dos delanteros menos. Matt Roy se decide a última hora."
     ],
     [
-     "Quién juega en Washington",
-     "Tuch, Strome, Ovechkin y Hutson salen en la alineación probable. Kyrou y Jenner siguen fuera; Roy se decide antes del juego."
+     "Chychrun",
+     "Patinó en la mañana y puede volver, pero no juega desde el 28 de noviembre."
     ],
     [
-     "Defensa de Edmonton",
-     "En diciembre es el equipo que menos goles permite por juego. Solo le falta Mukhamadullin atrás."
+     "Cansancio",
+     "Edmonton ganó ayer en Columbus en el alargue y hoy no hizo práctica de la mañana."
     ],
     [
-     "Lo que va en contra",
-     "Edmonton juega dos días seguidos y Chychrun podría volver tras 11 juegos fuera."
+     "Portero de Edmonton",
+     "Las páginas que leí nombran a Jarry y a Levi, sin confirmar cuál empieza."
     ]
    ],
    "n": [
@@ -1250,51 +1250,47 @@
      "u": "https://www.nhl.com/news/edmonton-oilers-washington-capitals-game-preview-december-28-2026"
     },
     {
-     "f": "GoaliePost",
-     "u": "https://goaliepost.com/"
-    },
-    {
-     "f": "Covers",
-     "u": "https://www.covers.com/nhl/oilers-vs-capitals-prediction-picks-dec-28-2026"
+     "f": "RMNB",
+     "u": "https://russianmachineneverbreaks.com/2026/12/28/capitals-morning-skate-injury-updates-carbery-line-matching-mcdavid-thompson-starts-oilers/"
     }
    ]
   },
   "401893016": {
-   "t": 1798455668186,
+   "t": 1798498762586,
    "n1": 1798455668186,
    "j": {
     "id": "L",
     "l": null
    },
    "v": "pasa",
-   "c": "Hurricanes sale completo y Lightning viene metiendo pocos goles",
-   "m": "Las bajas de Lightning son ciertas y en Hurricanes no aparece ningún lesionado. Lo mejor en contra es que Hagel ya volvió, pero no alcanza para tumbarla.",
+   "c": "Carolina sale completa y con Kochetkov en la portería",
+   "m": "El equipo no reporta lesionados y espera a Kochetkov. La duda es Hagel, de Tampa: las fuentes no coinciden, pero aunque juegue no alcanza para tumbarla.",
    "d": [
     [
-     "Quién juega",
-     "La alineación prevista de Hurricanes trae a Aho, Svechnikov y Slavin. En Lightning están Kucherov, Guentzel, Point y Hedman."
+     "Carolina",
+     "Aho, Svechnikov, Jarvis y Slavin están en la alineación prevista, sin lesionados en la lista."
     ],
     [
-     "Porteros",
-     "Lo probable es Kochetkov, con cinco victorias seguidas, contra Vasilevskiy. Falta confirmarlo."
+     "Portero",
+     "El equipo espera a Kochetkov, que viene de ganarle a Pittsburgh el sábado."
     ],
     [
-     "Calendario",
-     "Hurricanes juega otra vez mañana en Pittsburgh, así que podría repartir porteros. Los dos descansaron ayer."
+     "Hagel",
+     "ESPN lo da fuera hoy; la previa de Raw Charge, escrita antes, lo ponía jugando. Queda sin confirmar."
     ],
     [
      "El precio",
-     "Se movió a favor de Hurricanes y no encontré una noticia que lo explique."
+     "Se movió a favor de Carolina. No encontré una noticia que lo explique con seguridad."
     ]
    ],
    "n": [
     {
-     "f": "Sportsnaut",
-     "u": "https://sportsnaut.com/nhl/carolina-hurricanes/carolina-hurricanes-game-38-lines-notes-goalies-and-how-to-watch-vs-lightning"
+     "f": "Hurricanes",
+     "u": "https://www.nhl.com/hurricanes/news/projected-lineup-december-28-vs-tampa-bay"
     },
     {
-     "f": "Covers",
-     "u": "https://www.covers.com/sport/hockey/nhl/matchup/382899"
+     "f": "Raw Charge",
+     "u": "https://www.rawcharge.com/tampa-bay-lightning-at-carolina-hurricanes-no-time-for-moral-victories-betting-odds-how-to-watch-starting-goaltenders/"
     }
    ]
   },
@@ -2376,5 +2372,5 @@
    ]
   }
  },
- "hecho": 1798495186990
+ "hecho": 1798498762586
 }
