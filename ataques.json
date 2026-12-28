@@ -1217,37 +1217,37 @@
    ]
   },
   "401893015": {
-   "t": 1798455668186,
+   "t": 1798477219564,
    "n1": 1798455668186,
    "j": {
-    "id": "UL",
-    "l": 4.5
+    "id": "UV",
+    "l": 3.5
    },
    "v": "pasa",
-   "c": "Oilers llega con portero suplente y sin descanso, pero no basta",
-   "m": "Lo peor para la jugada es que Edmonton jugó ayer y pondría a Jarry. Aun así, Capitals necesita cinco goles y eso le pasa poco.",
+   "c": "Oilers jugó ayer y viene de partidos de pocos goles",
+   "m": "No hallé cómo tumbarla. El riesgo es el ataque de McDavid y Draisaitl, que ayer hizo cuatro goles en Columbus con alargue.",
    "d": [
     [
+     "Cansancio",
+     "Oilers ganó 4-3 en alargue ayer en Columbus y hoy juega otra vez fuera."
+    ],
+    [
      "Porteros",
-     "Se esperan Jarry por Oilers y Thompson por Capitals. Ninguno está confirmado todavía."
+     "Se espera a Thompson con Capitals y a Jarry con Oilers. No vi a ninguno confirmado."
     ],
     [
-     "Ataque de Capitals",
-     "Kyrou sigue en duda y no jugó el sábado. Chychrun ya entrenó con todos, pero lleva once partidos fuera."
+     "Goles del mes",
+     "Casi todos los partidos de Oilers en diciembre terminaron con menos de siete goles."
     ],
     [
-     "Lo que va en contra",
-     "Capitals acaba de meter seis goles y tuvo dos días de descanso; Oilers solo uno."
+     "Sin confirmar",
+     "No encontré si Chychrun vuelve hoy a la defensa de Capitals."
     ]
    ],
    "n": [
     {
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-27-2026"
-    },
-    {
-     "f": "PuckCast",
-     "u": "https://puckcast.ai/matchup/2026020622"
+     "f": "Covers",
+     "u": "https://www.covers.com/nhl/oilers-vs-capitals-prediction-picks-dec-28-2026"
     }
    ]
   },
@@ -2204,37 +2204,41 @@
    ]
   },
   "401910207": {
-   "t": 1798455668186,
+   "t": 1798477219564,
    "n1": 1798455668186,
    "j": {
-    "id": "UL",
-    "l": 120.5
+    "id": "PV",
+    "l": 10.5
    },
    "v": "pasa",
-   "c": "Barnes no juega y Raptors viene anotando muy poco",
-   "m": "Confirmado que Raptors sale sin Barnes ni Leonard. En contra está la mala defensa de Pelicans, pero Raptors no ha llegado a 121 en sus últimos cinco.",
+   "c": "Raptors sale sin Barnes ni Leonard; Pelicans está sano",
+   "m": "La baja de Barnes es de este juego y pesa. En contra: Pelicans lleva siete derrotas seguidas y Raptors ha jugado mejor en casa.",
    "d": [
     [
-     "Barnes",
-     "Descartado para hoy por la rodilla; no juega desde el 16 de diciembre. Eso puede explicar que bajara el precio de Raptors."
+     "Bajas de Raptors",
+     "Barnes, Leonard y Jackson-Davis están fuera. Battle está en duda por el tobillo."
     ],
     [
-     "Los demás",
-     "Battle está en duda. Barrett, Quickley, Walter y Poeltl no salen en la lista de lesionados."
+     "Pelicans",
+     "Zion no sale en la lista de lesionados. Solo faltan jugadores que están en la liga de desarrollo."
     ],
     [
      "Lo que va en contra",
-     "Pelicans es de las defensas que más puntos permite, sobre todo cerca del aro, y no tiene bajas en la lista."
+     "Raptors ganó cuatro de sus últimos cinco en casa y Pelicans perdió siete seguidos."
+    ],
+    [
+     "Movimiento del precio",
+     "Raptors bajó, a favor de la jugada. No vi una noticia que lo explique; Barnes fuera encaja."
     ]
    ],
    "n": [
     {
-     "f": "RotoWire",
-     "u": "https://rotowire.com/basketball/headlines/scottie-barnes-injury-remains-out-for-monday-545762"
+     "f": "Raptors Republic",
+     "u": "https://raptorsrepublic.com/2026/12/28/gameday-pelicans-raptors-december-28/"
     },
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/toronto-raptors-discouraging-injury-report-055141051.html"
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/236832-nba-injury-report-leonard-barnes-listed-on-monday-december-28"
     }
    ]
   },
@@ -2325,45 +2329,37 @@
    ]
   },
   "401910210": {
-   "t": 1798473580634,
+   "t": 1798477219564,
    "n1": 1798466354097,
    "j": {
-    "id": "PL",
-    "l": 2.5
+    "id": "UV",
+    "l": 119.5
    },
    "v": "pasa",
-   "c": "Minnesota llega con más bajas y Denver con sus dos estrellas",
-   "m": "Los datos cuadran y no hallé cómo tumbarla. Falta el parte oficial de hoy: los dos jugaron anoche y alguno podría descansar.",
+   "c": "Timberwolves jugó anoche y le faltan varios anotadores",
+   "m": "Las bajas apoyan la jugada y no hallé cómo tumbarla. El riesgo es que Nuggets también jugó anoche y puede defender cansado.",
    "d": [
     [
-     "Quién juega",
-     "Jokic y Murray jugaron anoche y no salen en la lista de lesionados que vi. El parte oficial de hoy todavía no estaba publicado."
-    ],
-    [
-     "Bajas de Minnesota",
-     "Kuminga salió anoche golpeado del hombro derecho y está en duda. Edwards, DiVincenzo, Shannon y Hyland aparecen fuera, pero Edwards lleva casi todo el año sin jugar."
-    ],
-    [
-     "Aaron Gordon",
-     "Ya no está en Denver: lo cambiaron a los Clippers el 16 de diciembre. No cuentes con él; los últimos juegos ya fueron sin él."
+     "Bajas de Timberwolves",
+     "Edwards, Shannon, DiVincenzo y Hyland siguen fuera. Kuminga está en duda por el hombro."
     ],
     [
      "Cansancio",
-     "Los dos jugaron anoche. Denver sigue en casa y Minnesota viaja desde San Francisco después de perder por un punto."
+     "Timberwolves perdió anoche 105-104 en San Francisco y viajó a Denver."
+    ],
+    [
+     "Puntos recientes",
+     "Hizo 104 anoche y 107 en Navidad, lejos de los 120."
+    ],
+    [
+     "Nuggets",
+     "Jokic y Murray jugaron anoche y no salen como lesionados. Hachimura sigue fuera por enfermedad."
     ]
    ],
    "n": [
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/nba-game-preview-wolves-nuggets-130000617.html"
-    },
-    {
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-27/kuminga-shoulder-exits-during-third-quarter"
-    },
-    {
-     "f": "iHeart",
-     "u": "https://sportsradio957.iheart.com/content/2026-12-28-timberwolves-vs-nuggets-injury-report-dec-28/"
+     "f": "KFAN",
+     "u": "https://mykfan.iheart.com/content/2026-12-28-timberwolves-vs-nuggets-injury-report-dec-28/"
     },
     {
      "f": "Razón y Saber",
@@ -2372,5 +2368,5 @@
    ]
   }
  },
- "hecho": 1798473580634
+ "hecho": 1798477219564
 }
