@@ -1217,34 +1217,42 @@
    ]
   },
   "401893015": {
-   "t": 1798477219564,
+   "t": 1798484352797,
    "n1": 1798455668186,
    "j": {
-    "id": "UV",
-    "l": 3.5
+    "id": "UL",
+    "l": 4.5
    },
    "v": "pasa",
-   "c": "Oilers jugó ayer y viene de partidos de pocos goles",
-   "m": "No hallé cómo tumbarla. El riesgo es el ataque de McDavid y Draisaitl, que ayer hizo cuatro goles en Columbus con alargue.",
+   "c": "Edmonton permite poco y Jarry viene parando bien",
+   "m": "No hallé cómo tumbarla. El riesgo es que Edmonton jugó ayer con alargue y que a Washington le puede volver Chychrun, un defensa que ayuda al ataque.",
    "d": [
     [
-     "Cansancio",
-     "Oilers ganó 4-3 en alargue ayer en Columbus y hoy juega otra vez fuera."
-    ],
-    [
      "Porteros",
-     "Se espera a Thompson con Capitals y a Jarry con Oilers. No vi a ninguno confirmado."
+     "Una página de porteros da a Jarry y a Thompson como confirmados; la liga los pone como probables."
     ],
     [
-     "Goles del mes",
-     "Casi todos los partidos de Oilers en diciembre terminaron con menos de siete goles."
+     "Quién juega en Washington",
+     "Tuch, Strome, Ovechkin y Hutson salen en la alineación probable. Kyrou y Jenner siguen fuera; Roy se decide antes del juego."
     ],
     [
-     "Sin confirmar",
-     "No encontré si Chychrun vuelve hoy a la defensa de Capitals."
+     "Defensa de Edmonton",
+     "En diciembre es el equipo que menos goles permite por juego. Solo le falta Mukhamadullin atrás."
+    ],
+    [
+     "Lo que va en contra",
+     "Edmonton juega dos días seguidos y Chychrun podría volver tras 11 juegos fuera."
     ]
    ],
    "n": [
+    {
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/edmonton-oilers-washington-capitals-game-preview-december-28-2026"
+    },
+    {
+     "f": "GoaliePost",
+     "u": "https://goaliepost.com/"
+    },
     {
      "f": "Covers",
      "u": "https://www.covers.com/nhl/oilers-vs-capitals-prediction-picks-dec-28-2026"
@@ -2368,5 +2376,5 @@
    ]
   }
  },
- "hecho": 1798480779766
+ "hecho": 1798484352797
 }
