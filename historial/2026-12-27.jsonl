@@ -204,3 +204,6 @@
 {"e":"resultado","a":"2026-12-28T02:51:13Z","tipo":"p","key":"nhl/401893009","ts":"2026-12-28T00:00:00Z","t":"Gana Devils","lado":"L","l":null,"res":0,"fin":"4–1","h":"956d8952e96cf87e"}
 {"e":"resultado","a":"2026-12-28T02:51:13Z","tipo":"h","key":"nhl/401893008","ts":"2026-12-28T00:00:00Z","t":"Gana Canadiens","lado":"L","l":null,"res":1,"fin":"2–3","h":"d23e269e10d3c110"}
 {"e":"resultado","a":"2026-12-28T02:51:13Z","tipo":"p","key":"nhl/401893010","ts":"2026-12-28T00:00:00Z","t":"Gana Senators","lado":"V","l":null,"res":0,"fin":"1–2","h":"dbbc31db8a40bd53"}
+{"e":"resultado","a":"2026-12-28T03:51:05Z","tipo":"p","key":"nba/401910203","ts":"2026-12-28T01:00:00Z","t":"Pacers menos de 117.5 puntos","lado":"UV","l":117.5,"res":1,"fin":"102–125","h":"6efee9be0c32c6a0"}
+{"e":"resultado","a":"2026-12-28T03:51:05Z","tipo":"p","key":"nhl/401893011","ts":"2026-12-28T01:00:00Z","t":"Ducks +1.5","lado":"PL","l":1.5,"res":1,"fin":"3–4","h":"ba7805dd117d4cb8"}
+{"e":"resultado","a":"2026-12-28T03:51:05Z","tipo":"p","key":"nba/401910203","ts":"2026-12-28T01:00:00Z","t":"Nuggets gana por más de 4.5","lado":"ML","l":4.5,"res":1,"fin":"102–125","h":"3f1fc427012df575"}
