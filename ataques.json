@@ -1325,6 +1325,49 @@
     }
    ]
   },
+  "401893018": {
+   "t": 1798462780463,
+   "n1": 1798462780463,
+   "j": {
+    "id": "V",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Forsberg apunta a la portería y Canucks sigue muy golpeado",
+   "m": "El récord y las bajas de Canucks son ciertos. A Kings le falta Kuemper, pero Forsberg viene parando bien y no hallé razón seria para tumbarla.",
+   "d": [
+    [
+     "Porteros",
+     "Se esperan Forsberg por Kings y Merilainen por Canucks; ninguno está confirmado todavía."
+    ],
+    [
+     "Kuemper",
+     "Sigue en la lista de lesionados. Ya patinó con el equipo el domingo, pero no se le espera hoy."
+    ],
+    [
+     "Dudas de Kings",
+     "Mikey Anderson y Erik Haula faltaron a la práctica del domingo por golpes. El técnico daría noticias hoy."
+    ],
+    [
+     "Canucks",
+     "Pettersson está fuera y DeBrusk no practicó el domingo. Aun así, le ganaron 3-2 a Kings este mes."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Hockey.com",
+     "u": "https://www.hockey.com/nhl/scores/2026020625"
+    },
+    {
+     "f": "PuckCast",
+     "u": "https://puckcast.ai/matchup/2026020625"
+    },
+    {
+     "f": "FSRoundup",
+     "u": "https://www.fsroundup.com/nhl/line-combinations/los-angeles-kings"
+    }
+   ]
+  },
   "401909097": {
    "t": 1798214728609,
    "n1": 1798171188103,
@@ -2229,7 +2272,50 @@
      "u": "https://www.predictem.com/nba/cavaliers-at-celtics-nba-prediction-odds-pick-for-dec-28/"
     }
    ]
+  },
+  "401910209": {
+   "t": 1798462780463,
+   "n1": 1798462780463,
+   "j": {
+    "id": "ML",
+    "l": 1.5
+   },
+   "v": "pasa",
+   "c": "Curry no viaja y Warriors jugó ayer; Booker está sano",
+   "m": "La baja de Curry es de este juego y se confirma en otra fuente. Lo que preocupa es que Suns no es fuerte en casa, pero no alcanza para tumbarla.",
+   "d": [
+    [
+     "Curry",
+     "Se lastimó la rodilla derecha el domingo contra Minnesota y no hace el viaje a Phoenix."
+    ],
+    [
+     "Otras bajas de Warriors",
+     "Melton, Butler, Moody y Porzingis salen fuera en dos listas. Lo de Green y Horford solo lo vi en una página de pronósticos."
+    ],
+    [
+     "Suns",
+     "Falta Dillon Brooks por la rodilla. Booker, Bridges, Gillespie y Murray no aparecen lesionados."
+    ],
+    [
+     "Lo que va en contra",
+     "Suns perdió sus dos últimos, lleva 7-9 en casa y le cuesta cerrar el rebote, donde Warriors es bueno."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Yardbarker",
+     "u": "https://www.yardbarker.com/nba/articles/warriors_will_be_without_injured_stephen_curry_at_suns/s1_17045_44767981"
+    },
+    {
+     "f": "Fox Sports",
+     "u": "https://foxsportsabq.iheart.com/content/2026-12-28-warriors-vs-suns-injury-report-dec-28/"
+    },
+    {
+     "f": "StatChasers",
+     "u": "https://statchasers.com/nba/golden-state-warriors-vs-phoenix-suns/2026-12-28/"
+    }
+   ]
   }
  },
- "hecho": 1798459170808
+ "hecho": 1798462780463
 }
