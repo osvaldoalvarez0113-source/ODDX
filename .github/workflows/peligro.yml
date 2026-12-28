@@ -12,6 +12,7 @@ on:
     paths:
       - scripts/peligro.js
       - scripts/peligro_us.js
+      - scripts/desglose.js
       - .github/workflows/peligro.yml
 
 permissions:
@@ -37,6 +38,7 @@ jobs:
           git fetch -q --depth 1 "$URL" peligro 2>/dev/null && git checkout -q FETCH_HEAD -- . 2>/dev/null || echo "primera corrida"
           cd "$GITHUB_WORKSPACE" && node scripts/peligro.js /tmp/peligro || echo "::warning::futbol: ESPN no contesto, se queda lo de antes"
           node scripts/peligro_us.js /tmp/peligro || echo "::warning::NBA o NFL: ESPN no contesto, se queda lo de antes"
+          node scripts/desglose.js /tmp/peligro || echo "::warning::desglose de NBA: ESPN no contesto, se queda lo de antes"
       - name: Guardar en la rama peligro
         run: |
           URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
