@@ -3333,6 +3333,10 @@ console.log('\n· Equipos tipo Apple Sports (diseño Noche): logo, sigla y réco
 { const nb=rd('nba.html'), us=rd('usdeporte.js'), fu=rd('futbol.html'), it=rd('interior.js');
  const rec=new Function(nb.match(/function recDe\(x\)\{[^\n]*\}/)[0]+'; return recDe;')();
  ok('récord de ESPN: toma el total («11-16», «18-10-4») y no deja pasar texto raro',rec({records:[{type:'home',summary:'5-8'},{type:'total',summary:'11-16'}]})==='11-16'&&rec({records:[{name:'overall',summary:'18-10-4'}]})==='18-10-4'&&rec({records:[{type:'total',summary:'<b>'}]})===''&&rec({})==='');
+ { const A=require('./arco.js');
+  ok('arco del partido: siempre 20 bolitas repartidas según los %',JSON.stringify(A.reparte([23,77],20))==='[5,15]'&&JSON.stringify(A.reparte([19,26,55],20))==='[4,5,11]'&&A.reparte([33,33,33],20).reduce((a,b)=>a+b)===20&&A.reparte([57,43],20).reduce((a,b)=>a+b)===20);
+  ok('arco del partido: nadie con chance se queda sin bolita',JSON.stringify(A.reparte([1,99],20))==='[1,19]'&&JSON.stringify(A.reparte([0,100],20))==='[0,20]');
+  ok('arco del partido: dibuja las 20 y no inventa otro número',(A.arco([23,77],['n','f']).match(/<g class="f"/g)||[]).length===15&&(A.arco([23,77],['n','f']).match(/<g /g)||[]).length===20); }
  { const T=require('./tira.js'), h=new Date(2026,11,28);
   ok('tira de días: lee las fechas de las apps y las nombra',T.corto(T.fecha('20261228'),h)==='Hoy'&&T.corto(T.fecha('29.12.2026'),h)==='Mañana'&&T.corto(T.fecha('2026-12-30'),h)==='Mié'&&T.fecha('TODOS')===null&&T.fecha('t')===null);
   ok('tira de días: una bolita por juego y el aro entero si no caben',(T.aro(4).match(/<circle/g)||[]).length===4&&T.aro(0)===''&&(T.aro(25).match(/<circle/g)||[]).length===1);
