@@ -3069,6 +3069,186 @@
     "n": "Blues más de 2.5 goles"
    }
   },
+  "401893012": {
+   "t": 1798454419171,
+   "n1": 1798454419171,
+   "l": [
+    "Minnesota juega en casa, donde casi no pierde, pero trae tres derrotas seguidas. Hoy el portero apunta a ser Filip Gustavsson, el suplente, y no Jesper Wallstedt. Gustavsson volvió a finales de noviembre de una operación de cadera y le han entrado muchos goles en los pocos juegos que lleva.",
+    "Vegas también viene mal, con una sola victoria en sus últimos cinco, y perdió en penales con San José. Le faltarían Victor Olofsson, Rasmus Andersson y Brett Howden, pero Eichel, Stone y Marner aparecen en la alineación prevista. En su portería se espera a Carter Hart, aunque el equipo no lo ha confirmado.",
+    "Me imagino a los Wild llevando el peso con Kaprizov y Boldy, y a Vegas con ocasiones de sobra para hacer daño. Marcus Foligno se decide a última hora y Zach Bogosian no juega. Lo que lo complica para Vegas es que Minnesota deja tirar poco."
+   ],
+   "f": {
+    "l": [
+     [
+      "Yakov Trenin",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Zach Bogosian",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Marcus Foligno",
+      "en duda, se decide antes del juego"
+     ]
+    ],
+    "v": [
+     [
+      "Brett Howden",
+      "parte alta del cuerpo"
+     ],
+     [
+      "Victor Olofsson",
+      "en duda, la liga lo pone lesionado"
+     ],
+     [
+      "Rasmus Andersson",
+      "en duda, parte baja del cuerpo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Se espera a Gustavsson en la portería de los Wild.",
+     "f": "CBS Sports",
+     "u": "https://www.cbssports.com/fantasy/hockey/news/wilds-filip-gustavsson-battling-golden-knights/"
+    },
+    {
+     "t": "Hart podría ser el portero de Vegas; Bogosian no juega y Marcus Foligno se decide a última hora.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/vegas-golden-knights-minnesota-wild-game-preview-december-28-2026"
+    }
+   ],
+   "p": {
+    "id": "GV",
+    "l": 1.5,
+    "t": "Minnesota apunta a salir con Gustavsson, el suplente, al que le han entrado muchos goles desde su operación, y Vegas tiene a Eichel, Stone y Marner.",
+    "p": 0.803,
+    "c": 79,
+    "n": "Golden Knights más de 1.5 goles"
+   }
+  },
+  "401893013": {
+   "t": 1798454419171,
+   "n1": 1798454419171,
+   "l": [
+    "Buffalo está en su mejor momento: siete victorias seguidas, la última un 5-1 a New Jersey con cuatro puntos de Tage Thompson. Pero llega con la enfermería llena. Josh Norris salió lastimado de ese juego, y siguen fuera Samuelsson, uno de sus mejores defensas, Ostlund y Zucker.",
+    "La gran duda es el portero. Los datos ponen a Luukkonen, pero la prensa que sigue al equipo cree que hoy todavía no vuelve. Entonces tocaría Lyon, que ya jugó en Detroit, o Ellis, que salió el sábado. No hay nada confirmado.",
+    "Detroit deja tirar poco y mete menos de lo que valen sus ocasiones. Se espera a Michal Postava, el suplente, que en pocos juegos lo ha hecho muy bien. Arvidsson y Chiarot están en duda. Me imagino a Buffalo mandando con Thompson y a Detroit aguantando, más parejo de lo que dice la racha."
+   ],
+   "f": {
+    "l": [
+     [
+      "Josh Norris",
+      "se lastimó en el último juego"
+     ],
+     [
+      "Mattias Samuelsson",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Noah Ostlund",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Jason Zucker",
+      "lista de lesionados"
+     ],
+     [
+      "Matt Grzelcyk",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Ukko-Pekka Luukkonen",
+      "en duda, la prensa cree que hoy no juega"
+     ],
+     [
+      "Jiri Kulich",
+      "en duda, las fuentes no coinciden"
+     ]
+    ],
+    "v": [
+     [
+      "Viktor Arvidsson",
+      "en duda, parte alta del cuerpo"
+     ],
+     [
+      "Ben Chiarot",
+      "en duda, parte alta del cuerpo"
+     ],
+     [
+      "Mason Appleton",
+      "lista de lesionados"
+     ],
+     [
+      "Sam Montembeault",
+      "parte baja del cuerpo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Buffalo ganó su séptimo seguido, perdió a Norris y Luukkonen probablemente no está el lunes.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nhl/articles/sabres-streak-reaches-seven-lose-234754133.html"
+    },
+    {
+     "t": "Kulich: AP lo da por fuera, pero la prensa local dice que está día a día.",
+     "f": "Buffalo Hockey Beat",
+     "u": "https://buffalohockeybeat.com/sabres-injury-updates-jiri-kulich-noah-ostlund-mattias-samuelsson-and-upl-day-to-day"
+    },
+    {
+     "t": "Arvidsson y Chiarot están en duda en Detroit.",
+     "f": "AP / ABC News",
+     "u": "https://abcnews.com/Sports/wireStory/buffalo-win-streak-alive-hosts-detroit-139193220"
+    }
+   ],
+   "p": {
+    "id": "ninguna",
+    "l": null,
+    "t": "No se sabe quién será el portero de Buffalo y le faltan varios importantes: demasiado sin confirmar."
+   }
+  },
+  "401893014": {
+   "t": 1798454419171,
+   "n1": 1798454419171,
+   "l": [
+    "Es de los partidos más parejos del día: Florida y Nashville van casi iguales en la tabla. Los Panthers son fuertes en casa y tienen a los hermanos Tkachuk, Brady metiendo goles y Matthew repartiendo. Vienen de ganar 4-1 a Tampa Bay, aunque antes les metieron siete los Blues.",
+    "Nashville es de los que mejor viajan. Se apoya en Juuse Saros, que para más de lo normal, porque su equipo deja tirar bastante. Ahí está lo que no cuadra: recibe menos goles de los que valen los tiros que concede, y eso depende de que Saros siga fino. Mavrik Bourque está en duda por un golpe en la parte alta del cuerpo.",
+    "Se esperan los dos porteros titulares, Markstrom y Saros, pero no encontré que los equipos lo hayan confirmado. Me imagino a Florida con más tiros y a Nashville esperando su momento, con el partido abierto hasta el final."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jonah Gadjovich",
+      "cuello, no ha jugado este año"
+     ]
+    ],
+    "v": [
+     [
+      "Mavrik Bourque",
+      "en duda, parte alta del cuerpo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Bourque está día a día y Gadjovich sigue en la lista de lesionados.",
+     "f": "Bang the Book",
+     "u": "https://bangthebook.com/nashville-predators-vs-florida-panthers-prediction-2026-12-28/"
+    },
+    {
+     "t": "Nashville le ganó 3-1 a Detroit y Florida 4-1 a Tampa Bay en su último juego.",
+     "f": "Fubo",
+     "u": "https://www.fubo.tv/news/nhl/nashville-predators-vs-florida-panthers-where-to-watch-december-28-2026/"
+    }
+   ],
+   "p": {
+    "id": "ninguna",
+    "l": null,
+    "t": "Dos equipos parejos, casi completos y con porteros sin confirmar: no hay un hecho de hoy que incline ninguna."
+   }
+  },
   "401909097": {
    "t": 1798216710744,
    "n1": 1798170037787,
@@ -4871,7 +5051,57 @@
     "c": 71,
     "n": "Lakers menos de 118.5 puntos"
    }
+  },
+  "401910207": {
+   "t": 1798454419171,
+   "n1": 1798454419171,
+   "l": [
+    "Toronto sigue sin Scottie Barnes, su mejor anotador, que no juega desde el 16 de diciembre por la rodilla. Tampoco están Kawhi Leonard, que casi no ha jugado este año, ni Trayce Jackson-Davis. Con Barnes fuera, Quickley y Barrett tienen que cargar con los puntos, y se nota: los Raptors vienen de quedarse en 84 y perdieron los últimos tres.",
+    "New Orleans llega con cinco derrotas seguidas, pero sin nadie en su lista de lesionados. Zion Williamson, Trey Murphy y compañía deberían estar. Su problema es atrás: recibe muchos puntos casi todas las noches y fuera de casa ha ganado poco.",
+    "Me imagino un partido feo y parejo. Toronto es mejor equipo y juega en casa, pero sin Barnes le cuesta despegarse. Lo que no cuadra para los Pelicans es que varias de sus últimas derrotas fueron por diez o más, así que si se les apaga el tiro se pueden ir lejos."
+   ],
+   "f": {
+    "l": [
+     [
+      "Scottie Barnes",
+      "rodilla"
+     ],
+     [
+      "Kawhi Leonard",
+      "rodilla"
+     ],
+     [
+      "Trayce Jackson-Davis",
+      "tobillo"
+     ],
+     [
+      "Jamison Battle",
+      "en duda, tobillo"
+     ]
+    ],
+    "v": []
+   },
+   "n": [
+    {
+     "t": "Barnes no juega el lunes por la rodilla; lo más pronto que volvería es el miércoles ante Wizards.",
+     "f": "RotoWire",
+     "u": "https://rotowire.com/basketball/headlines/scottie-barnes-injury-remains-out-for-monday-545762"
+    },
+    {
+     "t": "Los Pelicans llegan sin nadie en el reporte de lesionados.",
+     "f": "iHeart Sports",
+     "u": "https://www.newsbreak.com/iheartsports-399562707/5094501820625-pelicans-vs-raptors-injury-report-dec-28"
+    }
+   ],
+   "p": {
+    "id": "PV",
+    "l": 11.5,
+    "t": "Toronto juega sin Barnes, su mejor anotador, y New Orleans llega sin lesionados: cuesta verlo ganar por una paliza.",
+    "p": 0.715,
+    "c": 72,
+    "n": "Pelicans +11.5"
+   }
   }
  },
- "hecho": 1798421989400
+ "hecho": 1798454419171
 }
