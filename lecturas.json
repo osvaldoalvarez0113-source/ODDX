@@ -3704,6 +3704,198 @@
     "n": "Canucks menos de 3.5 goles"
    }
   },
+  "401893019": {
+   "t": 1798548025688,
+   "n1": 1798548025688,
+   "l": [
+    "Montreal perdió de golpe a dos de sus delanteros importantes: Dylan Larkin y Juraj Slafkovsky, los dos por varias semanas. Tampoco cuenta con Ivan Demidov, aunque él casi no ha jugado este año. El ataque ya era de los más flojos de la liga y ahora queda casi todo en Nick Suzuki, Cole Caufield y lo que arme Lane Hutson desde atrás.",
+    "Columbus tiene con qué molestar, con Zach Werenski y Kent Johnson, pero Adam Fantilli está en duda por enfermedad y se perdió el juego del domingo. Sus porteros han sido flojos: hoy se espera a Jet Greaves, contra Jacob Fowler, que ha parado bastante mejor.",
+    "Se vieron dos veces este mes y cada uno ganó una. Lo veo apretado: Montreal es un poco mejor por su portero y su defensa, pero con tantos goleadores fuera no me lo imagino metiendo muchos. Lo que lo puede cambiar es otra mala noche del portero de Columbus."
+   ],
+   "f": {
+    "l": [
+     [
+      "Dylan Larkin",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Juraj Slafkovsky",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Ivan Demidov",
+      "sin detalle de la lesión"
+     ],
+     [
+      "Kaiden Guhle",
+      "en duda, parte alta del cuerpo"
+     ]
+    ],
+    "v": [
+     [
+      "Adam Fantilli",
+      "en duda, enfermo"
+     ],
+     [
+      "Dmitri Voronkov",
+      "parte baja del cuerpo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Larkin y Slafkovsky están fuera; Fantilli es duda por enfermedad.",
+     "f": "Fubo",
+     "u": "https://www.fubo.tv/news/nhl/columbus-blue-jackets-vs-montreal-canadiens-where-to-watch-december-29-2026/"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 4.5,
+    "t": "Montreal, que ya anotaba poco, pierde por semanas a Larkin y a Slafkovsky.",
+    "p": 0.794,
+    "c": 78,
+    "n": "Canadiens menos de 4.5 goles"
+   }
+  },
+  "401893020": {
+   "t": 1798548025688,
+   "n1": 1798548025688,
+   "l": [
+    "A Dallas le faltan sus dos máximos anotadores: Jason Robertson, que el domingo cortó una racha de más de 400 juegos seguidos, y Mikko Rantanen, operado de la mano. Tampoco están Tyler Seguin, Radek Faksa ni Matt Duchene. Le toca cargar a Wyatt Johnston, que metió los dos goles en la derrota del domingo en Montreal.",
+    "Ottawa está casi completo, pero se le secó el gol: perdió cuatro de sus últimos cinco y en tres de esas derrotas metió uno o ninguno. Lo que sostiene al equipo es Linus Ullmark, esperado en la portería y con muy buen año. En casa casi no pierde.",
+    "Me lo imagino cerrado y de pocos goles. Dallas defiende muy bien y tiene a Jake Oettinger, así que puede aguantar, pero sin sus dos figuras le va a costar anotar varias veces. Su mejor salida es la ventaja numérica, aunque ahí también extrañará a los que faltan."
+   ],
+   "f": {
+    "l": [
+     [
+      "William Eklund",
+      "tobillo"
+     ],
+     [
+      "Warren Foegele",
+      "lesionado"
+     ]
+    ],
+    "v": [
+     [
+      "Jason Robertson",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Mikko Rantanen",
+      "operado de la mano"
+     ],
+     [
+      "Tyler Seguin",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Radek Faksa",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Matt Duchene",
+      "abdomen"
+     ],
+     [
+      "Casey DeSmith",
+      "asunto personal"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Robertson y Rantanen, los que más puntos llevan en Dallas, están fuera, igual que Seguin y Faksa.",
+     "f": "Dallas Sports Nation",
+     "u": "https://dalsportsnation.com/2026/12/29/stars-in-dire-desperation-with-injury-trouble/"
+    },
+    {
+     "t": "Se espera a Ullmark contra Oettinger; todavía no está confirmado.",
+     "f": "PuckCast",
+     "u": "https://puckcast.ai/matchup/2026020627"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 3.5,
+    "t": "Dallas juega sin Robertson ni Rantanen, sus dos máximos anotadores, contra una de las mejores defensas.",
+    "p": 0.753,
+    "c": 72,
+    "n": "Stars menos de 3.5 goles"
+   }
+  },
+  "401893021": {
+   "t": 1798548025688,
+   "n1": 1798548025688,
+   "l": [
+    "Tampa Bay viene golpeado: anoche Carolina le metió seis. Jake Guentzel salió en el primer periodo por un disco en la cabeza y su técnico no cree tenerlo hoy; el defensa Charle-Edouard D'Astous tampoco terminó. Brandon Hagel faltó anoche y no pude confirmar si vuelve. Queda mucho peso sobre Nikita Kucherov, que viene sumando puntos en cada juego.",
+    "En la portería, a Andrei Vasilevskiy lo sacaron anoche tras recibir cuatro goles en muy pocos tiros. Para hoy aparece Dennis Hildeby, el suplente, que ha parado menos. Falta que el equipo lo confirme.",
+    "Nashville también jugó anoche y perdió en tiempo extra en Florida, así que el cansancio es parejo. Pero llega más entero, juega muy bien de visita y se espera a Juuse Saros. Tampa suele tirar más y en casa es fuerte, por eso no lo doy por muerto; aun así, a Nashville le veo con qué anotar."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jake Guentzel",
+      "golpe en la cabeza"
+     ],
+     [
+      "Charle-Edouard D'Astous",
+      "lesionado anoche"
+     ],
+     [
+      "Brandon Hagel",
+      "en duda, parte baja del cuerpo"
+     ],
+     [
+      "Sam O'Reilly",
+      "parte alta del cuerpo"
+     ],
+     [
+      "Yanni Gourde",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Pontus Holmberg",
+      "lesionado"
+     ],
+     [
+      "Emil Lilleberg",
+      "lesionado"
+     ],
+     [
+      "Conor Geekie",
+      "hombro"
+     ]
+    ],
+    "v": [
+     [
+      "Ross Colton",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Carolina le ganó 6-2 a Tampa; Vasilevskiy salió tras recibir cuatro goles y entró Hildeby.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/tampa-bay-lightning-carolina-hurricanes-game-recap-december-28-2026"
+    },
+    {
+     "t": "Guentzel y D'Astous se lesionaron y no terminaron el juego de anoche.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nhl/articles/lightnings-jake-guentzel-leaves-being-025415308.html"
+    }
+   ],
+   "p": {
+    "id": "GV",
+    "l": 1.5,
+    "t": "Tampa pierde a D'Astous atrás y sus dos porteros recibieron goles anoche; Nashville llega casi completo.",
+    "p": 0.796,
+    "c": 78,
+    "n": "Predators más de 1.5 goles"
+   }
+  },
   "401909097": {
    "t": 1798216710744,
    "n1": 1798170037787,
@@ -6149,7 +6341,82 @@
     "c": 71,
     "n": "Grizzlies +11.5"
    }
+  },
+  "401910216": {
+   "t": 1798548025688,
+   "n1": 1798548025688,
+   "l": [
+    "La noticia es que Shai Gilgeous-Alexander ya no sale en el reporte de lesionados: se perdió el domingo en Houston por el tobillo y apunta a jugar hoy. También se espera que vuelvan Alex Caruso y Isaiah Hartenstein. Oklahoma City sigue sin Holmgren, Wallace ni Jalen Williams, pero lleva casi todo el año así; la baja que sí cambió al equipo es la de Ajay Mitchell.",
+    "Milwaukee llega muy corto: no están Myles Turner, Kyle Kuzma ni Jaime Jaquez Jr. Tiene la peor defensa de la liga, sin Turner cuida menos el aro, y justo la pintura es donde el Thunder saca más ventaja. Lo que le queda es Tyler Herro, Ryan Rollins y el triple, que a Oklahoma City le meten bastante.",
+    "Ojo con un detalle: a finales de noviembre los Bucks le ganaron en Milwaukee. Hoy, de visita y con menos gente, me imagino un Thunder que se despega poco a poco. Se complica si Herro y los tiradores salen encendidos."
+   ],
+   "f": {
+    "l": [
+     [
+      "Chet Holmgren",
+      "rodilla"
+     ],
+     [
+      "Jalen Williams",
+      "tobillo"
+     ],
+     [
+      "Ajay Mitchell",
+      "rodilla, fuera toda la temporada"
+     ],
+     [
+      "Cason Wallace",
+      "hombro"
+     ],
+     [
+      "Jaylin Williams",
+      "enfermo"
+     ],
+     [
+      "Thomas Sorber",
+      "rodilla"
+     ],
+     [
+      "Shai Gilgeous-Alexander",
+      "disponible"
+     ]
+    ],
+    "v": [
+     [
+      "Myles Turner",
+      "rodilla"
+     ],
+     [
+      "Kyle Kuzma",
+      "músculo del costado"
+     ],
+     [
+      "Jaime Jaquez Jr.",
+      "tobillo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Gilgeous-Alexander no aparece en el reporte de lesionados para el juego contra Milwaukee.",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-28/shai-gilgeous-alexander-ankle-off-injury-report"
+    },
+    {
+     "t": "Los Bucks van sin Turner, Kuzma ni Jaquez.",
+     "f": "The Oklahoman / Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/shai-gilgeous-alexander-injury-okc-233008710.html"
+    }
+   ],
+   "p": {
+    "id": "ML",
+    "l": 4.5,
+    "t": "Gilgeous-Alexander sale del reporte de lesionados y Milwaukee va sin Turner, Kuzma ni Jaquez.",
+    "p": 0.731,
+    "c": 77,
+    "n": "Thunder gana por más de 4.5"
+   }
   }
  },
- "hecho": 1798544416551
+ "hecho": 1798548025688
 }
