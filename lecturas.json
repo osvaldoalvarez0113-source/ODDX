@@ -1902,6 +1902,222 @@
     "n": "Aston Villa o empate"
    }
   },
+  "401879186": {
+   "t": 1798540832385,
+   "n1": 1798540832385,
+   "l": [
+    "Brighton llega como el equipo más completo de los dos: ataca mejor que nadie en la liga y casi no recibe goles. De Zerbi, que ahora dirige a los Spurs, se enfrenta a su antiguo club con un equipo al que le cuesta mucho meter.",
+    "La duda grande en casa es Maddison, su goleador. Le están cuidando los minutos por la lesión seria de rodilla que tuvo. The Standard lo ve en la banca y Football London lo pone de titular, pero los dos hablan de que necesita descanso. Siguen fuera Simons, Odobert, Mudryk y Savio, y Marmoush vuelve a la lista. El precio de los Spurs bajó bastante; no encontré una noticia que lo explique del todo.",
+    "A Brighton le falta Dunk, y Mitoma está en duda: una página lo da fuera y otra dice que ya entrena. Fuera de casa además pierde algo de gol y le crean más de lo que dice su marcador. Me imagino a los Spurs apretando en casa y sacando muchos córners, pero con Brighton más peligroso cada vez que salga. Un empate no me sorprendería; que ganen los Spurs, sí."
+   ],
+   "f": {
+    "l": [
+     [
+      "James Maddison",
+      "le cuidan los minutos, en duda para ser titular"
+     ],
+     [
+      "Xavi Simons",
+      "fuera"
+     ],
+     [
+      "Wilson Odobert",
+      "fuera"
+     ],
+     [
+      "Mykhailo Mudryk",
+      "fuera"
+     ],
+     [
+      "Savio",
+      "fuera"
+     ],
+     [
+      "Tosin Adarabioyo",
+      "fuera"
+     ],
+     [
+      "Martin Dubravka",
+      "fuera, portero suplente"
+     ],
+     [
+      "Omar Marmoush",
+      "disponible, vuelve a la lista"
+     ]
+    ],
+    "v": [
+     [
+      "Lewis Dunk",
+      "fuera"
+     ],
+     [
+      "Kaoru Mitoma",
+      "en duda: las fuentes no coinciden"
+     ],
+     [
+      "Evan Ferguson",
+      "fuera"
+     ],
+     [
+      "Stefanos Tzimas",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Maddison no apunta a titular porque le administran los minutos tras su lesión de rodilla; Simons, Odobert, Mudryk y Savio siguen fuera.",
+     "f": "The Standard",
+     "u": "https://www.newsbreak.com/the-standard-2033851/5096531133288-tottenham-xi-vs-brighton-predicted-lineup-confirmed-team-news-injury-latest-for-premier-league-today"
+    },
+    {
+     "t": "Otra alineación probable sí pone a Maddison de inicio, aunque avisa que puede necesitar descanso.",
+     "f": "Football London (AOL)",
+     "u": "https://www.aol.co.uk/articles/tottenham-predicted-team-vs-brighton-070000000.html"
+    },
+    {
+     "t": "Brighton viaja sin Dunk, y Tzimas es duda.",
+     "f": "Squawka",
+     "u": "https://www.squawka.com/us/news/premier-league/match-preview-tottenham-vs-brighton-29-12-26-premier-league/"
+    }
+   ],
+   "p": {
+    "id": "XV",
+    "l": null,
+    "t": "A Maddison, goleador de los Spurs, le cuidan los minutos y siguen fuera Simons y Odobert, justo contra la defensa que menos goles recibe.",
+    "p": 0.694,
+    "c": 71,
+    "n": "Brighton o empate"
+   }
+  },
+  "401879190": {
+   "t": 1798540832385,
+   "n1": 1798540832385,
+   "l": [
+    "Hull no ha perdido en su casa, pero llega con el equipo muy parchado. Norton-Cuffy y Gourna-Douath están suspendidos, Coyle sigue en el protocolo por golpe en la cabeza y Giles y Mendy arrastran molestias. Además, The Leeds Press da por fuera a McBurnie, su goleador, por el muslo; solo lo vi en esa página, así que hay que mirarlo cuando salga la alineación.",
+    "Leeds recupera a su capitán Ampadu, que ya cumplió su sanción. Espera hasta última hora por Stach y Gudmundsson. Su problema es otro: fuera de casa casi no mete, y se ha ido en blanco en más de la mitad de sus salidas.",
+    "Me lo imagino cerrado. Leeds con más pelota y Hull metido atrás, buscando una contra. Lo que no cuadra es la defensa de Hull: le crean bastante más de lo que le meten, y con tantos cambios atrás algún día lo paga. Aun así, a ninguno de los dos lo veo para una goleada."
+   ],
+   "f": {
+    "l": [
+     [
+      "Brooke Norton-Cuffy",
+      "suspendido"
+     ],
+     [
+      "Lucas Gourna-Douath",
+      "suspendido"
+     ],
+     [
+      "Lewie Coyle",
+      "golpe en la cabeza, en duda: una fuente lo da fuera"
+     ],
+     [
+      "Oliver McBurnie",
+      "muslo, en duda: una sola fuente lo da fuera"
+     ],
+     [
+      "Nobel Mendy",
+      "muslo, en duda"
+     ],
+     [
+      "Ryan Giles",
+      "pantorrilla, en duda"
+     ]
+    ],
+    "v": [
+     [
+      "Gabriel Gudmundsson",
+      "aductor, en duda"
+     ],
+     [
+      "Anton Stach",
+      "golpe en las costillas, en duda"
+     ],
+     [
+      "Ethan Ampadu",
+      "disponible, cumplió su sanción"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Ampadu vuelve tras un partido de sanción; Gudmundsson y Stach se deciden a última hora.",
+     "f": "Leeds United",
+     "u": "https://www.leedsunited.com/en/news/hull-city-vs-leeds-united-team-news-key-stats-and-everything-you-need-to-know"
+    },
+    {
+     "t": "Hull tiene dos suspendidos, no espera contar con Mendy y revisa a Giles; Coyle sigue en el protocolo por golpe en la cabeza.",
+     "f": "Dave.sport",
+     "u": "https://dave.sport/news/hull-vs-leeds-injury-news-update-29-dec-2026/"
+    },
+    {
+     "t": "Esta página pone fuera a McBurnie, por el muslo, y a otros ocho de Hull.",
+     "f": "The Leeds Press",
+     "u": "https://www.theleedspress.com/hull-city-vs-leeds-united-team-news-as-11-out-4-doubts-55097"
+    }
+   ],
+   "p": {
+    "id": "u35",
+    "l": null,
+    "t": "Hull pierde a dos suspendidos y puede faltarle McBurnie, su goleador; Leeds se quedó sin meter en 5 de sus 9 salidas.",
+    "p": 0.752,
+    "c": 76,
+    "n": "Menos de 3.5"
+   }
+  },
+  "401879192": {
+   "t": 1798540832385,
+   "n1": 1798540832385,
+   "l": [
+    "Everton viene de perder tres seguidos y hoy no puede usar a Grealish, porque está prestado por el propio City y no puede jugar contra su club. Tyrique George es el que más suena para su puesto. La buena es que vuelve Garner, que faltó por sanción y no por lesión, y le da orden al medio campo.",
+    "El City llega con Haaland en gran momento y lleva siete partidos de liga sin perder. Le falta Kovacic. El técnico Maresca dejó abierta la posibilidad de darle descanso al portero Donnarumma y poner a Rulli, pero no lo confirmó, así que eso se sabrá con la alineación.",
+    "Lo normal es que el City tenga la pelota y Everton espere para salir con Barry. Lo que lo complica es que al City le meten casi siempre, y en este mismo estadio empataron a tres en mayo. Me imagino al City mejor, sobre todo en el segundo tiempo, pero sin una noche tranquila."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jack Grealish",
+      "no puede jugar contra su club"
+     ],
+     [
+      "Christian Norgaard",
+      "tendón de Aquiles, fuera"
+     ],
+     [
+      "James Garner",
+      "disponible, cumplió su sanción"
+     ]
+    ],
+    "v": [
+     [
+      "Mateo Kovacic",
+      "fuera"
+     ],
+     [
+      "Gianluigi Donnarumma",
+      "en duda, pueden darle descanso"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Grealish no puede enfrentar al City, y Garner vuelve después de un partido de sanción.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/soccer/articles/everton-vs-man-city-match-224506967.html"
+    },
+    {
+     "t": "Maresca habló de un posible descanso para Donnarumma, sin confirmarlo; Kovacic no está para estas fechas.",
+     "f": "Dave.sport",
+     "u": "https://dave.sport/news/everton-vs-man-city-injury-news-29-dec-2026/"
+    }
+   ],
+   "p": {
+    "id": "ninguna",
+    "l": null,
+    "t": "El City es mejor, pero no se sabe si descansa Donnarumma y Everton recupera a Garner; ningún hecho confirmado pesa lo suficiente."
+   }
+  },
   "401879195": {
    "t": 1798386005733,
    "n1": 1798342725454,
@@ -5556,7 +5772,83 @@
     "c": 70,
     "n": "Gana Nuggets"
    }
+  },
+  "401910211": {
+   "t": 1798540832385,
+   "n1": 1798540832385,
+   "l": [
+    "Atlanta juega en casa sin dos de los que más anotan. Jalen Johnson sigue fuera por el tobillo y Aaron Wiggins por el tendón de Aquiles; los dos apuntan a enero. Sin ellos la carga cae en Alexander-Walker, Daniels, Okongwu y el novato Flemings, y se ha notado: en los últimos cinco juegos solo una vez pasaron de 111 puntos.",
+    "La posible ayuda es CJ McCollum, que no juega desde mediados de noviembre por la pantorrilla y está en duda. Si vuelve, lo lógico es que sea con cuidado después de tanto tiempo parado. Kispert también está en duda, por un asunto personal.",
+    "Lo que no cuadra es que enfrente hay una de las peores defensas de la liga, así que Atlanta va a tener tiros fáciles y segundas oportunidades. Chicago sigue sin Jalen Smith, y si Claxton tampoco juega por el pie se queda muy corto adentro. Me imagino a los Hawks mandando en la pintura y en los rebotes, y a los Bulls respondiendo porque atacan bien. Lo veo parejo hasta el último cuarto."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jalen Johnson",
+      "tobillo, fuera"
+     ],
+     [
+      "Aaron Wiggins",
+      "tendón de Aquiles, fuera"
+     ],
+     [
+      "Mouhamed Gueye",
+      "pie, fuera"
+     ],
+     [
+      "Asa Newell",
+      "dedo del pie, fuera"
+     ],
+     [
+      "Henri Veesaar",
+      "rodilla, fuera"
+     ],
+     [
+      "CJ McCollum",
+      "pantorrilla, en duda"
+     ],
+     [
+      "Corey Kispert",
+      "asunto personal, en duda"
+     ]
+    ],
+    "v": [
+     [
+      "Jalen Smith",
+      "pantorrilla, fuera"
+     ],
+     [
+      "Nic Claxton",
+      "pie izquierdo, en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "McCollum subió a duda para este juego; no participa desde mediados de noviembre por la pantorrilla izquierda.",
+     "f": "Hoops Rumors",
+     "u": "https://hoopsrumors.com/2026/12/injury-notes-mccollum-j-smith-mavericks-hornets.html"
+    },
+    {
+     "t": "Johnson y Wiggins siguen fuera, igual que Gueye, Newell y Veesaar.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/c-j-mccollum-returning-atlanta-035546119.html"
+    },
+    {
+     "t": "Claxton está en duda por un esguince en el pie izquierdo; es el centro titular mientras falta Jalen Smith.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/nic-claxton-gets-intriguing-injury-040807607.html"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 124.5,
+    "t": "Atlanta juega sin Jalen Johnson ni Wiggins, que juntos dan unos 34 puntos por juego, y McCollum volvería tras mes y medio parado.",
+    "p": 0.695,
+    "c": 69,
+    "n": "Hawks menos de 124.5 puntos"
+   }
   }
  },
- "hecho": 1798511965667
+ "hecho": 1798540832385
 }
