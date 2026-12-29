@@ -2714,66 +2714,74 @@
    ]
   },
   "401910211": {
-   "t": 1798556405406,
+   "t": 1798559984577,
    "n1": 1798549237421,
    "j": {
-    "id": "UV",
-    "l": 120.5
+    "id": "UL",
+    "l": 126.5
    },
    "v": "pasa",
-   "c": "Bulls necesita una noche mejor que la suya normal para tumbarla",
-   "m": "Bulls anota unos 115 por juego, también en sus últimos diez, y no tiene a Jalen Smith. El peligro es que sus anotadores principales están sanos.",
+   "c": "Hawks viene anotando menos y sigue sin Johnson ni Wiggins",
+   "m": "Las bajas de Johnson y Wiggins son ciertas y para hoy. El peligro es que Bulls defiende mal y McCollum puede volver.",
    "d": [
     [
-     "Quién juega en Bulls",
-     "Smith está fuera y Claxton en duda por el pie. Giddey, Powell, Buzelis y Wilson no salen como lesionados."
+     "Bajas de Hawks",
+     "Johnson (tobillo) y Wiggins (tendón de Aquiles) siguen fuera en el reporte de esta mañana. Entre los dos daban unos 34 puntos."
     ],
     [
-     "Quién juega en Hawks",
-     "Jalen Johnson no juega; McCollum y Kispert siguen en duda. Daniels y Okongwu, sus defensores, no aparecen en la lista."
+     "McCollum en duda",
+     "Está cuestionable por la pantorrilla. Si juega, Hawks tiene un anotador más; conviene mirarlo antes de empezar."
     ],
     [
-     "Lo que la amenaza",
-     "Bulls le hizo 125 a este mismo Hawks en noviembre y hace poco metió 143."
+     "Cómo viene anotando",
+     "En sus últimos diez promedia unos 109 puntos, menos que en la temporada. De los últimos cinco, solo contra Detroit pasó de 126."
+    ],
+    [
+     "Lo que va en contra",
+     "Bulls tiene una de las peores defensas y Claxton, su centro, está en duda. Daniels, Alexander-Walker y Okongwu no salen en el reporte."
     ]
    ],
    "n": [
     {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/chicago-bulls/injury-report-vs-hawks-december-29/"
-    },
-    {
-     "f": "ClutchPoints",
-     "u": "https://clutchpoints.com/nba/chicago-bulls/bulls-news-nic-claxton-injury-status-hawks-game"
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/236962-nba-injury-report-wembanyama-doncic-listed-on-tuesday-december-29"
     },
     {
      "f": "The Rx",
-     "u": "https://www.therx.com/nba/bulls-hawks-prediction-december-29-2026/58350/"
+     "u": "https://therx.com/nba/bulls-hawks-prediction-december-29-2026/58350"
+    },
+    {
+     "f": "Hoops Nightly",
+     "u": "https://hoopsnightly.com/games/2026-12-29-chi-at-atl"
     }
    ]
   },
   "401910212": {
-   "t": 1798556405406,
+   "t": 1798559984577,
    "n1": 1798542022116,
    "j": {
-    "id": "GV",
-    "l": 94.5
+    "id": "GL",
+    "l": 96.5
    },
    "v": "pasa",
-   "c": "La línea es baja y los que cargan el ataque de Magic están sanos",
-   "m": "Bane, Suggs, Black, Carter y da Silva no salen en ningún reporte de bajas. El peligro es la defensa de Hornets, que puede recuperar a Reid y Diabate.",
+   "c": "Miller y Allen están sanos, y Reid y Diabate apuntan a jugar",
+   "m": "Hornets lleva cuatro victorias seguidas anotando bien, dos de ellas sin White. El peligro es la defensa de Magic y que falta White.",
    "d": [
     [
-     "Quién juega en Magic",
-     "Siguen fuera Banchero y Wagner, algo que OVA ya contaba. Los demás titulares no aparecen como lesionados."
+     "Quién juega",
+     "Miller, Allen y Schroder no salen en el reporte. Reid (rodilla) y Diabate (golpe en la cabeza) están probables."
     ],
     [
-     "Quién juega en Hornets",
-     "El reporte de hoy pone a Reid y Diabate como probables; White y Knueppel no juegan."
+     "Quién falta",
+     "White está fuera por la ingle y es su tercer juego seguido sin jugar; da unos 18 puntos. Knueppel tampoco juega."
     ],
     [
-     "Lo que la amenaza",
-     "Magic se quedó en 94 y en 91 en dos de sus últimos cinco: sin sus dos estrellas tiene noches muy flojas."
+     "Cómo viene anotando",
+     "Le hizo 129 a este mismo Magic el 23 de diciembre y otros 129 a Heat el 27, ya sin White."
+    ],
+    [
+     "Lo que va en contra",
+     "En la temporada Hornets es de los que menos anotan y Magic es de los que menos permiten. Si se enfría el triple, se aprieta."
     ]
    ],
    "n": [
@@ -2782,8 +2790,12 @@
      "u": "https://heavy.com/sports/nba/charlotte-hornets/injury-report-vs-magic-december-29/"
     },
     {
-     "f": "ESPN",
-     "u": "https://www.espn.com/nba/preview?gameId=401910212"
+     "f": "At The Hive",
+     "u": "https://atthehive.com/charlotte-hornets-vs-orlando-magic-preview-and-discussion/"
+    },
+    {
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/236962-nba-injury-report-wembanyama-doncic-listed-on-tuesday-december-29"
     }
    ]
   },
@@ -3018,5 +3030,5 @@
    ]
   }
  },
- "hecho": 1798556405406
+ "hecho": 1798559984577
 }
