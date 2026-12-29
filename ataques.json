@@ -2823,45 +2823,45 @@
    ]
   },
   "401910216": {
-   "t": 1798556405406,
+   "t": 1798567285472,
    "n1": 1798556405406,
    "j": {
-    "id": "UL",
-    "l": 125.5
+    "id": "ML",
+    "l": 8.5
    },
    "v": "pasa",
-   "c": "Vuelve Shai, pero Thunder casi nunca llega a tantos puntos",
-   "m": "Shai regresa tras perderse un juego por el tobillo y Bucks defiende muy mal. Aun así, Thunder anota unos 115 y le faltan varios importantes.",
+   "c": "Shai ya está disponible y a Bucks le faltan tres importantes",
+   "m": "Las bajas de Bucks son de este juego y siguen en pie. Thunder también viene corto, pero ganó en Houston sin Shai. No encontré razón seria para tumbarla.",
    "d": [
     [
-     "Shai Gilgeous-Alexander",
-     "No jugó el domingo en Houston por el tobillo derecho; la prensa de Oklahoma dice que hoy sí juega."
+     "Shai",
+     "Se perdió el juego de Houston por el tobillo. Ya no sale en el reporte de lesionados y no vi que le vayan a limitar los minutos."
     ],
     [
-     "Bajas de Thunder",
-     "Fuera Jalen Williams, Holmgren, Mitchell, Wallace y Jaylin Williams: menos gente para anotar."
+     "Bajas de Bucks",
+     "Jaquez, Kuzma y Turner están fuera hoy según dos medios. Herro sale como titular probable."
     ],
     [
-     "Lo que la amenaza",
-     "A Bucks le han hecho unos 121 por juego en sus últimos diez, todos perdidos, y hoy no tiene a Turner en la pintura."
+     "Hartenstein y Caruso",
+     "Los dos venían con molestias y hoy aparecen disponibles, como titulares probables."
     ],
     [
-     "Si se abre temprano",
-     "Con mucha ventaja los titulares pueden sentarse, y eso le quita puntos a Thunder al final."
+     "Lo que va en contra",
+     "Bucks le ganó a Thunder en noviembre con 30 puntos de Ware, y a Thunder le faltan Holmgren, Jalen Williams, Mitchell y Wallace."
     ]
    ],
    "n": [
     {
-     "f": "KioskNews (Oklahoman)",
-     "u": "https://kiosknews.app/article/9988bcdf16336e41"
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/nba/bucks/onsi/sga-jaquez-kuzma-s-status-for-bucks-thunder-injuries-odds-how-to-watch-starters-01mb167aq7rp"
     },
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/full-injury-report-tuesdays-bucks-140131107.html"
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/236962-nba-injury-report-wembanyama-doncic-listed-on-tuesday-december-29"
     },
     {
-     "f": "ESPN",
-     "u": "https://www.espn.com/nba/preview?gameId=401910216"
+     "f": "RotoWire",
+     "u": "https://www.rotowire.com/basketball/headlines/shai-gilgeous-alexander-news-off-injury-report-for-tuesday-545998"
     }
    ]
   },
@@ -2940,5 +2940,5 @@
    ]
   }
  },
- "hecho": 1798563656141
+ "hecho": 1798567285472
 }
