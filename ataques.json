@@ -523,6 +523,45 @@
     }
    ]
   },
+  "401879190": {
+   "t": 1798549237421,
+   "n1": 1798549237421,
+   "j": {
+    "id": "u35",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Hull sin McBurnie, su goleador, y Leeds anota poco fuera",
+   "m": "Lo que falta en ataque apoya un partido de pocos goles. El riesgo es la defensa de Hull, que puede salir sin laterales naturales.",
+   "d": [
+    [
+     "Ataque de Hull",
+     "McBurnie está fuera por lesión según tres previas."
+    ],
+    [
+     "Defensa de Hull",
+     "Norton-Cuffy está suspendido; Coyle, Giles y Mendy están en duda. Leeds puede atacar por las bandas."
+    ],
+    [
+     "Leeds",
+     "Vuelve Ampadu, que protege a la defensa. Gudmundsson está en duda."
+    ],
+    [
+     "Fuera de casa",
+     "Leeds se quedó sin anotar en cinco de sus últimas seis salidas de liga."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Football365",
+     "u": "https://www.football365.com/match-preview/hull-vs-leeds-prediction-the-tigers-to-continue-their-unbeaten-home-record"
+    },
+    {
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/hull-city-vs-leeds-united-lineups-team-news-ampadu-norton-cuffy-29-december.html"
+    }
+   ]
+  },
   "401879192": {
    "t": 1798542022116,
    "n1": 1798542022116,
@@ -1399,6 +1438,49 @@
     }
    ]
   },
+  "401893019": {
+   "t": 1798549237421,
+   "n1": 1798549237421,
+   "j": {
+    "id": "GV",
+    "l": 1.5
+   },
+   "v": "pasa",
+   "c": "Fantilli es duda, pero sin él Blue Jackets siguió anotando",
+   "m": "Faltó a los últimos tres juegos por enfermedad y el equipo hizo tres o más goles en cada uno de los últimos cinco. El freno puede ser el portero Fowler.",
+   "d": [
+    [
+     "Fantilli",
+     "No aparece en las líneas proyectadas para hoy; sigue día a día."
+    ],
+    [
+     "Otras bajas",
+     "Voronkov está fuera y una fuente también da por fuera a Olivier."
+    ],
+    [
+     "Werenski",
+     "Aparece en la primera pareja y en la ventaja numérica, sin lesión."
+    ],
+    [
+     "Portero de Montreal",
+     "Se espera a Fowler, sin confirmar."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-columbus-blue-jackets-at-montreal-canadiens-with-line-combinations-12-29-2026/"
+    },
+    {
+     "f": "RotoBaller",
+     "u": "https://www.rotoballer.com/player-news/adam-fantilli-misses-third-straight-game-sunday/2032402"
+    },
+    {
+     "f": "PuckCast",
+     "u": "https://puckcast.ai/matchup/2026020626"
+    }
+   ]
+  },
   "401893021": {
    "t": 1798542022116,
    "n1": 1798542022116,
@@ -1540,6 +1622,76 @@
     {
      "f": "Bang the Book",
      "u": "https://bangthebook.com/vegas-golden-knights-vs-chicago-blackhawks-prediction-2026-12-29"
+    }
+   ]
+  },
+  "401893026": {
+   "t": 1798549237421,
+   "n1": 1798549237421,
+   "j": {
+    "id": "PV",
+    "l": 1.5
+   },
+   "v": "pasa",
+   "c": "Blackwood sigue fuera, pero Avalanche ya tiene a MacKinnon",
+   "m": "La baja del portero es cierta. Lo mejor en contra: MacKinnon volvió el 20 de diciembre y Avalanche es muy fuerte en casa, pero no alcanza para tumbarla.",
+   "d": [
+    [
+     "Portero de Avalanche",
+     "Proyectan a Wedgewood, que pasó a ser el primero el domingo; no está confirmado."
+    ],
+    [
+     "MacKinnon",
+     "Ya salió de la lista de lesionados y está en la primera línea."
+    ],
+    [
+     "Lo que va en contra",
+     "Avalanche genera más de lo que le generan y en casa suele ganar con margen; Blues mete más de lo que crea."
+    ],
+    [
+     "Blues",
+     "Se espera a Hofer en la portería. No pude abrir una previa con sus últimas noticias."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Colorado Hockey Now",
+     "u": "https://coloradohockeynow.com/colorado-avalanche-lines/"
+    }
+   ]
+  },
+  "401893027": {
+   "t": 1798549237421,
+   "n1": 1798549237421,
+   "j": {
+    "id": "UL",
+    "l": 3.5
+   },
+   "v": "pasa",
+   "c": "Mammoth llega seco, aunque puede no salir Hellebuyck",
+   "m": "Utah no anota antes del tercer periodo desde el 17 de diciembre. Ojo con el portero: un medio local espera a Jake Allen y no a Hellebuyck.",
+   "d": [
+    [
+     "Portero de Devils",
+     "Sin confirmar. New Jersey Hockey Now proyecta a Allen, que jugó el domingo; Hellebuyck es la otra opción."
+    ],
+    [
+     "Ataque de Utah",
+     "Viene de quedarse en cero en Los Ángeles y Keller lleva 10 juegos sin gol."
+    ],
+    [
+     "Defensa de Devils",
+     "Pesce sigue fuera; Kovacevic viaja con el equipo y se acerca a volver."
+    ]
+   ],
+   "n": [
+    {
+     "f": "New Jersey Hockey Now",
+     "u": "https://newjerseyhockeynow.com/devils-game-41-projected-lines-how-to-watch-vs-mammoth/"
+    },
+    {
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-new-jersey-devils-at-utah-mammoth-with-line-combinations-12-29-2026/"
     }
    ]
   },
@@ -2534,6 +2686,41 @@
     }
    ]
   },
+  "401910211": {
+   "t": 1798549237421,
+   "n1": 1798549237421,
+   "j": {
+    "id": "UL",
+    "l": 126.5
+   },
+   "v": "pasa",
+   "c": "Hawks sigue sin Johnson ni Wiggins; McCollum en duda",
+   "m": "El reporte de la liga confirma fuera a dos de sus mejores anotadores. Lo que más la amenaza es que vuelva McCollum contra una defensa floja.",
+   "d": [
+    [
+     "Bajas de Hawks",
+     "Jalen Johnson y Aaron Wiggins están fuera en el reporte oficial del lunes por la noche."
+    ],
+    [
+     "McCollum",
+     "Está en duda. No juega desde mediados de noviembre; si vuelve, Hawks gana un anotador."
+    ],
+    [
+     "Bulls",
+     "Claxton está en duda y Jalen Smith fuera: sin ellos la pintura de Bulls queda más floja."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_08_00PM.pdf"
+    },
+    {
+     "f": "Yardbarker",
+     "u": "https://www.yardbarker.com/nba/articles/cj_mccollum_could_return_from_calf_strain_against_bulls/s1_17810_44771053"
+    }
+   ]
+  },
   "401910212": {
    "t": 1798542022116,
    "n1": 1798542022116,
@@ -2683,5 +2870,5 @@
    ]
   }
  },
- "hecho": 1798545636529
+ "hecho": 1798549237421
 }
