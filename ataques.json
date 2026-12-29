@@ -488,6 +488,76 @@
     }
    ]
   },
+  "401879186": {
+   "t": 1798542022116,
+   "n1": 1798542022116,
+   "j": {
+    "id": "XV",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Brighton llega casi completo y en gran momento",
+   "m": "Los datos de la jugada cuadran. Spurs viene de ganarle a Bournemouth y juega en casa, pero no encontré una razón fuerte para dejarla.",
+   "d": [
+    [
+     "Brighton",
+     "Falta Dunk, y Mitoma apenas volvió a entrenar. Se espera el mismo equipo que le ganó 4-0 a Fulham."
+    ],
+    [
+     "Spurs",
+     "Se espera a Kinsky, Porro, Van de Ven, Tonali y Kudus. En Maddison no coinciden las alineaciones probables. Siguen fuera Simons, Odobert y Savio."
+    ],
+    [
+     "Precio",
+     "Spurs bajó desde que abrió, a favor de la jugada. No encontré una noticia que lo explique."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/spurs/injury-news/team-news/tottenham-vs-brighton-injury-suspension-list-predicted-xis_611905.html"
+    },
+    {
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/tottenham-vs-brighton-lineups-team-news-solanke-marmoush-dunk-29-december.html"
+    }
+   ]
+  },
+  "401879192": {
+   "t": 1798542022116,
+   "n1": 1798542022116,
+   "j": {
+    "id": "V",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "City va con Haaland; la duda es quién ataja",
+   "m": "Everton recupera a Garner y City quizá cambie de portero, pero no alcanza para tumbarla: Everton lleva siete de liga sin ganar.",
+   "d": [
+    [
+     "Portero de City",
+     "Donnarumma está en duda por sus errores. Una alineación probable lo pone a él y otra pone a Rulli."
+    ],
+    [
+     "Haaland",
+     "El técnico habló de darle descanso, pero las dos alineaciones probables lo ponen de titular."
+    ],
+    [
+     "Everton",
+     "Garner vuelve de suspensión. Grealish no puede jugar contra su club y Norgaard sigue lesionado."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/soccer/everton-vs-man-city-predicted-lineups-premier-league-12-29-26/app/"
+    },
+    {
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/everton/injury-news/team-news/everton-vs-man-city-injury-suspension-list-predicted-xis_611920.html"
+    }
+   ]
+  },
   "401879195": {
    "t": 1798387221717,
    "n1": 1798340367878,
@@ -1326,6 +1396,41 @@
     {
      "f": "Last Word on Sports",
      "u": "https://lastwordonsports.com/hockey/2026/12/28/nhl-predictions-la-van/"
+    }
+   ]
+  },
+  "401893021": {
+   "t": 1798542022116,
+   "n1": 1798542022116,
+   "j": {
+    "id": "UV",
+    "l": 3.5
+   },
+   "v": "opinion",
+   "c": "Tampa va con portero suplente y defensa golpeada",
+   "m": "Sin Vasilevskiy se espera a Hildeby, que para menos. También falta D'Astous atrás, y a Tampa le hicieron 4 o más en 3 de sus últimos 5.",
+   "d": [
+    [
+     "Portero de Tampa",
+     "Vasilevskiy sale como baja y se espera a Hildeby. Es lo esperado, no lo vi confirmado por el equipo."
+    ],
+    [
+     "Bajas de Tampa",
+     "D'Astous y Guentzel se lastimaron el lunes en Carolina. Hagel también sale como baja."
+    ],
+    [
+     "Predators",
+     "Llega casi completo. Anota unos tres por juego y solo pasó de 3 en uno de sus últimos 5: eso va a favor de la jugada."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Fantasy Roundup",
+     "u": "https://www.fsroundup.com/nhl/game/predators-at-lightning-2026-12-29"
+    },
+    {
+     "f": "Pro Hockey Rumors",
+     "u": "https://www.prohockeyrumors.com/2026/12/lightnings-jake-guentzel-charle-edouard-dastous-sustain-injuries.html"
     }
    ]
   },
@@ -2319,7 +2424,77 @@
      "u": "https://www.ibtimes.com.au/nuggets-timberwolves-injury-report-time-tv-livestream-1882203"
     }
    ]
+  },
+  "401910212": {
+   "t": 1798542022116,
+   "n1": 1798542022116,
+   "j": {
+    "id": "GL",
+    "l": 96.5
+   },
+   "v": "pasa",
+   "c": "Reid y Diabate apuntan a jugar; falta White",
+   "m": "Hornets anota poco en el año y pierde a White, pero la línea es baja y viene de hacerle 129 a este mismo Magic.",
+   "d": [
+    [
+     "Quién juega",
+     "Naz Reid y Diabate salen como probables en el reporte más nuevo. White y Knueppel no juegan."
+    ],
+    [
+     "Magic",
+     "Siguen fuera Banchero, Wagner y Bitadze. Richardson está en duda."
+    ],
+    [
+     "Lo que va en contra",
+     "Hornets tiene el peor ataque de la liga en el año y Magic defiende bien. En sus últimos 10 ha anotado mucho mejor."
+    ]
+   ],
+   "n": [
+    {
+     "f": "At The Hive",
+     "u": "https://atthehive.com/charlotte-hornets-vs-orlando-magic-preview-and-discussion/"
+    },
+    {
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/preview?gameId=401910212"
+    }
+   ]
+  },
+  "401910213": {
+   "t": 1798542022116,
+   "n1": 1798542022116,
+   "j": {
+    "id": "PL",
+    "l": 1.5
+   },
+   "v": "pasa",
+   "c": "Siakam y Garland en duda; lo demás cuadra",
+   "m": "Los récords y las bajas son ciertos. El riesgo es que Siakam no juegue y Garland sí, pero todavía no está decidido.",
+   "d": [
+    [
+     "Siakam",
+     "En duda por asuntos personales. Faltó el domingo y Pacers perdió por 23 con Denver."
+    ],
+    [
+     "Clippers",
+     "Garland está en duda por el tobillo. Ingram ya no sale en el reporte, así que se espera que juegue."
+    ],
+    [
+     "Nesmith",
+     "No jugó el domingo por el tobillo, pero ya no sale en el reporte de hoy."
+    ]
+   ],
+   "n": [
+    {
+     "f": "107.5 The Game",
+     "u": "https://www.1075thegame.com/2026/12/28/pacers-to-focus-on-details-in-visit-from-sinking-clippers/"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/pacers-announce-pascal-siakams-status-222632111.html"
+    }
+   ]
   }
  },
- "hecho": 1798513189866
+ "hecho": 1798542022116
 }
