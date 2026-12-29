@@ -115,6 +115,8 @@ function revisaA(N) {
   if (!N || !N.partidos || !Object.keys(N.partidos).length) return ['no trae partidos'];
   Object.keys(N.partidos).forEach(id => { const z = N.partidos[id], d = deClave(z.j); if (!/^\d{5,}$/.test(id)) m.push(id + ': el id es el de ESPN'); if (!d || d.id === 'ninguna') m.push(id + ' j: la clave de la jugada, como salió'); if (!/^(pasa|opinion|dato)$/.test(z.v || '')) m.push(id + ' v: pasa, opinion o dato'); tx(id + ' c', z.c, 10, 80); tx(id + ' m', z.m, 20, 200);
     if (!Array.isArray(z.d) || !z.d.length || z.d.length > 4) m.push(id + ' d: de 1 a 4 cosas revisadas'); else z.d.forEach((p, i) => { if (!Array.isArray(p) || p.length !== 2) m.push(id + ' d' + i + ': es [título, texto]'); else { tx(id + ' d' + i + ' título', p[0], 3, 32); tx(id + ' d' + i, p[1], 10, 220); } });
+    /* una figura en duda es «Espera», no un «no» (29-dic-2026) */
+    if (z.v === 'opinion' && /en duda|son duda|es duda|esperar a que|falta (saber|confirmar)|por confirmar|sin confirmar|puede no jugar/i.test(z.c + ' ' + z.m)) m.push(id + ' v: si la razón es que no se sabe si alguien juega, es «dato» (la app dice Espera). Si la razón es otra y ya es segura, dila en c y m sin la duda, que va en d');
     if (z.v === 'dato' && !(z.n || []).length) m.push(id + ' n: si la paras por un dato, pon de dónde salió'); (z.n || []).forEach((n, i) => { if (!/^https:\/\/[^\s"<>]+$/.test(n.u || '') || !n.f || n.f.length > 40) m.push(id + ' n' + i + ': fuente (f) y enlace https (u)'); }); if ((z.n || []).length > 4) m.push(id + ': hasta 4 enlaces'); });
   return m;
 }

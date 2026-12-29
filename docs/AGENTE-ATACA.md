@@ -14,6 +14,7 @@ No borra ni cambia nada: el pick se queda a la vista y la app dice si los tres e
 4. Escribe `nuevas.json` = {"partidos": {"<id>": {j, v, c, m, d, n}}}:
    - `j`: la `clave` tal como salió.
    - `v`: **pasa** (los datos son ciertos y no encontraste cómo tumbarla), **opinion** (los datos son ciertos, pero hay una razón seria para no entrar) o **dato** (algo en que se apoya es falso o está sin confirmar y cambia el partido).
+     - **Una figura en duda es «dato», no «opinion»** (29-dic-2026, aprobado por Osvaldo): si tu razón principal es que no se sabe si juega alguien que cambia el partido (estrella, portero, QB, abridor), va «dato»: la app dice «Espera» y tú la vuelves a mirar cada 4 horas. «opinion» es para lo que ya es seguro. Si la duda no alcanza para tumbarla, sigue siendo «pasa». El 29-dic Wembanyama en duda salió como un «no» y se quedó 11 horas sin repasar.
    - `c`: la razón en pocas palabras, 10 a 80 letras. Es lo único que se ve sin tocar.
    - `m`: una o dos frases, 20 a 200 letras.
    - `d`: 1 a 4 cosas revisadas, [título corto, texto].
