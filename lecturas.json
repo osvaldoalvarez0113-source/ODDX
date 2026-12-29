@@ -1,116 +1,5 @@
 {
  "partidos": {
-  "401873142": {
-   "t": 1798231120399,
-   "n1": 1798195212949,
-   "l": [
-    "Aquí se pelea el primer lugar de la Conferencia Americana. Buffalo trae el ataque más fuerte, con Josh Allen y James Cook, y va a querer correr por el centro: Denver no tiene a Alex Singleton, su líder en tacleadas, y tampoco a Jonathon Cooper para apretar por fuera. Lo bueno para Denver es que Malcolm Roach sí juega y ayuda a tapar por dentro.",
-    "La noticia de última hora es que Greg Rousseau, el mejor cazador de mariscales de Buffalo, vuelve después de perderse dos juegos por la rodilla, aunque entrenó limitado toda la semana. Le hacía falta: esa defensa permitió 28 y 37 puntos en los últimos dos, y siguen fuera los líneas Zane Durant, Greg Gaines y Landon Jackson. Denver también recibe ayuda, porque Mike McGlinchey juega y le cuida un costado a Bo Nix.",
-    "Me imagino un juego cerrado hasta el final. Las dudas de los dos lados se resolvieron para bien, así que ninguno sacó gran ventaja. Lo que no cuadra es que Denver gana mucho sin mover tanto la pelota: anota más de lo que valen sus yardas. El riesgo es que Buffalo controle el reloj por tierra, le deje pocas posesiones a Nix y se despegue."
-   ],
-   "f": {
-    "l": [
-     [
-      "Alex Singleton",
-      "tobillo"
-     ],
-     [
-      "Jonathon Cooper",
-      "tobillo"
-     ],
-     [
-      "Kage Casey",
-      "inactivo"
-     ],
-     [
-      "Dallen Bentley",
-      "inactivo"
-     ],
-     [
-      "Tyler Onyedim",
-      "inactivo"
-     ],
-     [
-      "Mike McGlinchey",
-      "disponible"
-     ],
-     [
-      "Malcolm Roach",
-      "disponible"
-     ],
-     [
-      "Nik Bonitto",
-      "disponible"
-     ],
-     [
-      "D.J. Jones",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Zane Durant",
-      "cuello"
-     ],
-     [
-      "Greg Gaines",
-      "tobillo"
-     ],
-     [
-      "Landon Jackson",
-      "conmoción"
-     ],
-     [
-      "Keleki Latu",
-      "pulgar"
-     ],
-     [
-      "Skyler Bell",
-      "inactivo"
-     ],
-     [
-      "Jude Bowry",
-      "inactivo"
-     ],
-     [
-      "Mike Danna",
-      "inactivo"
-     ],
-     [
-      "Jalon Kilgore",
-      "inactivo"
-     ],
-     [
-      "Greg Rousseau",
-      "disponible"
-     ],
-     [
-      "T.J. Sanders",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Greg Rousseau está activo con Buffalo tras faltar a dos juegos por la rodilla; en Denver, McGlinchey y Roach también juegan.",
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/greg-rousseau-is-active-for-the-bills-against-the-broncos"
-    },
-    {
-     "t": "Denver pierde a Singleton hasta los playoffs y a Cooper para este juego.",
-     "f": "SI, Broncos On SI",
-     "u": "https://www.si.com/nfl/broncos/onsi/broncos-bills-final-injury-report-illness-still-ripping-through-locker-room"
-    }
-   ],
-   "p": {
-    "id": "PL",
-    "l": 6.5,
-    "t": "Denver juega en casa, recupera a McGlinchey y Roach, y la defensa de Buffalo viene permitiendo muchos puntos: lo veo cerrado.",
-    "p": 0.617,
-    "c": 62,
-    "n": "Broncos +6.5"
-   }
-  },
   "401873143": {
    "t": 1798245560569,
    "n1": 1798198778838,
@@ -3621,30 +3510,30 @@
    }
   },
   "401893019": {
-   "t": 1798548025688,
+   "t": 1798587663474,
    "n1": 1798548025688,
    "l": [
-    "Montreal perdió de golpe a dos de sus delanteros importantes: Dylan Larkin y Juraj Slafkovsky, los dos por varias semanas. Tampoco cuenta con Ivan Demidov, aunque él casi no ha jugado este año. El ataque ya era de los más flojos de la liga y ahora queda casi todo en Nick Suzuki, Cole Caufield y lo que arme Lane Hutson desde atrás.",
-    "Columbus tiene con qué molestar, con Zach Werenski y Kent Johnson, pero Adam Fantilli está en duda por enfermedad y se perdió el juego del domingo. Sus porteros han sido flojos: hoy se espera a Jet Greaves, contra Jacob Fowler, que ha parado bastante mejor.",
-    "Se vieron dos veces este mes y cada uno ganó una. Lo veo apretado: Montreal es un poco mejor por su portero y su defensa, pero con tantos goleadores fuera no me lo imagino metiendo muchos. Lo que lo puede cambiar es otra mala noche del portero de Columbus."
+    "Montreal cambia de portero: hoy sale Jakub Dobes, el suplente, y no Jacob Fowler, que ha parado bastante mejor este año. Eso le quita parte de la ventaja que tenía atrás, porque Dobes y Jet Greaves, el de Columbus, vienen con números flojos y parecidos.",
+    "Además perdió de golpe a dos delanteros importantes, Dylan Larkin y Juraj Slafkovsky, los dos por varias semanas, y tampoco están Demidov ni Guhle. El ataque ya era de los más flojos de la liga y ahora queda casi todo en Nick Suzuki, Cole Caufield y lo que arme Lane Hutson desde atrás. Columbus tiene con qué molestar, con Zach Werenski y Kent Johnson; Adam Fantilli sigue en duda por enfermedad y no salía en las líneas previstas.",
+    "Se vieron dos veces este mes y cada uno ganó una. Lo veo apretado, de los que se deciden por un gol: a Montreal le falta gente para despegarse y a Columbus le cuesta cerrar atrás."
    ],
    "f": {
     "l": [
      [
       "Dylan Larkin",
-      "parte baja del cuerpo"
+      "parte baja del cuerpo, fuera"
      ],
      [
       "Juraj Slafkovsky",
-      "parte baja del cuerpo"
+      "parte baja del cuerpo, fuera"
      ],
      [
       "Ivan Demidov",
-      "sin detalle de la lesión"
+      "tobillo, fuera"
      ],
      [
       "Kaiden Guhle",
-      "en duda, parte alta del cuerpo"
+      "parte alta del cuerpo, fuera"
      ]
     ],
     "v": [
@@ -3654,24 +3543,29 @@
      ],
      [
       "Dmitri Voronkov",
-      "parte baja del cuerpo"
+      "parte baja del cuerpo, fuera"
      ]
     ]
    },
    "n": [
     {
-     "t": "Larkin y Slafkovsky están fuera; Fantilli es duda por enfermedad.",
-     "f": "Fubo",
-     "u": "https://www.fubo.tv/news/nhl/columbus-blue-jackets-vs-montreal-canadiens-where-to-watch-december-29-2026/"
+     "t": "Dobes por Montreal y Greaves por Columbus aparecen confirmados en la red.",
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies"
+    },
+    {
+     "t": "Larkin, Slafkovsky, Demidov y Guhle no están con Montreal.",
+     "f": "FS Roundup",
+     "u": "https://www.fsroundup.com/nhl/line-combinations/montreal-canadiens"
     }
    ],
    "p": {
-    "id": "UL",
-    "l": 4.5,
-    "t": "Montreal, que ya anotaba poco, pierde por semanas a Larkin y a Slafkovsky.",
-    "p": 0.794,
-    "c": 78,
-    "n": "Canadiens menos de 4.5 goles"
+    "id": "PV",
+    "l": 1.5,
+    "t": "Montreal juega sin Larkin ni Slafkovsky y con su portero suplente, así que le cuesta despegarse por dos goles.",
+    "p": 0.657,
+    "c": 68,
+    "n": "Blue Jackets +1.5"
    }
   },
   "401893020": {
@@ -3813,18 +3707,18 @@
    }
   },
   "401893022": {
-   "t": 1798551564815,
+   "t": 1798587663474,
    "n1": 1798551564815,
    "l": [
-    "Detroit jugó anoche: le ganó 6-2 a Buffalo y viaja a Nueva York sin descanso. Además Michael Brandsegg-Nygard salió lastimado de ese juego y está en duda, y Viktor Arvidsson, uno de sus atacantes importantes, lleva dos sin jugar. Los Rangers no juegan desde el domingo, cuando ganaron 4-2 en St. Louis.",
-    "En la portería de los Rangers se espera a Joonas Korpisalo, que se quedó con el puesto porque Igor Shesterkin está fuera por la rodilla. Paró 27 tiros en St. Louis. Con Detroit no hay acuerdo: unos datos ponen a Daniil Tarasov y otra previa a Michal Postava. Ninguno de los dos equipos lo ha confirmado.",
-    "Detroit tira más y deja tirar poco, pero perdona mucho. Los Rangers tiran poco, meten lo que tienen y son fuertes en casa y en ventaja numérica. Me imagino un juego cerrado, con los Rangers algo mejor por el descanso, pero sin goleada. El aviso: este mes ya le metieron cinco a Detroit."
+    "Cambio en la portería de los Rangers: hoy sale Dylan Garand y no Joonas Korpisalo, que venía jugando. Garand ha parado bien este año, así que no es un bajón. Por Detroit, un reportero que cubre al equipo da como titular a Daniil Tarasov.",
+    "Detroit jugó anoche, le ganó 6-2 a Buffalo y llega sin descanso. Viktor Arvidsson, uno de sus atacantes importantes, quedó en la lista de lesionados y Michael Rasmussen tampoco juega; por eso debuta el joven Dylan James. La buena noticia es que Michael Brandsegg-Nygard, que salió lastimado anoche, sí puede jugar según su técnico.",
+    "Detroit tira más y deja tirar poco, pero perdona mucho. Los Rangers tiran poco, tienen mejor puntería y son fuertes en casa y en ventaja numérica. Me imagino un juego cerrado, con los Rangers algo mejor por el descanso, pero sin goleada. El aviso: este mes ya le metieron cinco a Detroit."
    ],
    "f": {
     "l": [
      [
       "Igor Shesterkin",
-      "fuera, rodilla"
+      "rodilla, fuera"
      ],
      [
       "Eeli Tolvanen",
@@ -3846,11 +3740,11 @@
     "v": [
      [
       "Viktor Arvidsson",
-      "fuera el lunes, sin confirmar hoy"
+      "parte alta del cuerpo, fuera"
      ],
      [
-      "Michael Brandsegg-Nygard",
-      "en duda, salió lastimado anoche"
+      "Michael Rasmussen",
+      "fuera"
      ],
      [
       "Mason Appleton",
@@ -3859,19 +3753,23 @@
      [
       "Sam Montembeault",
       "fuera"
+     ],
+     [
+      "Michael Brandsegg-Nygard",
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Detroit ganó 6-2 en Buffalo el lunes; Brandsegg-Nygard salió lastimado y Arvidsson no jugó.",
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-detroit-red-wings-at-new-york-rangers-with-line-combinations-12-29-2026/"
+     "t": "Tarasov ataja por Detroit; Arvidsson y Rasmussen no juegan, Brandsegg-Nygard sí puede y debuta Dylan James.",
+     "f": "Detroit Sports Nation",
+     "u": "https://detroitsportsnation.com/red-wings-daniil-tarasov-starting-goalie-rangers/gkaplan/detroit-red-wings/12/29/2026/519990/"
     },
     {
-     "t": "Korpisalo es el portero principal de los Rangers y paró 27 tiros en el 4-2 en St. Louis.",
-     "f": "Hudson River Blue",
-     "u": "https://www.hudsonriverblue.com/korpisalo-takes-over-the-rangers-crease-with-27-save-win-in-st-louis/"
+     "t": "Dylan Garand aparece confirmado en la red de los Rangers.",
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies"
     }
    ],
    "p": {
@@ -3879,61 +3777,65 @@
     "l": 4.5,
     "t": "Los Rangers tiran poco y Detroit es de los que menos tiros permite; no han pasado de cuatro goles en sus últimos cinco.",
     "p": 0.776,
-    "c": 77,
+    "c": 75,
     "n": "Rangers menos de 4.5 goles"
    }
   },
   "401893023": {
-   "t": 1798555259130,
+   "t": 1798587663474,
    "n1": 1798555259130,
    "l": [
     "Carolina llega a repetir lo del último cruce, cuando le ganó 8-2 a estos mismos Penguins. Es el mejor ataque de la liga contra una de las defensas que más goles deja, y además casi no presta el disco: a Carolina le tiran muy poco.",
-    "Lo que lo complica es el cansancio: Carolina jugó anoche en casa contra Tampa, ganó 6-2 y tuvo que viajar, mientras Pittsburgh llega descansado. Apunta en la red Brandon Bussi, el suplente, aunque ha parado bien. A Pittsburgh le regresa Evgeni Malkin después de perderse tres juegos, pero sigue sin Rickard Rakell. Girard, Chinakhov y van Riemsdyk ya entrenaron y no está claro cuántos juegan. Tampoco está anunciado quién ataja por los Penguins.",
+    "Lo que lo complica es el cansancio: Carolina jugó anoche en casa contra Tampa, ganó 6-2 y tuvo que viajar, mientras Pittsburgh llega descansado. Se espera en su red a Brandon Bussi, el suplente, que ha parado bien. Por los Penguins ya aparece confirmado Sergei Murashov, en lugar de Arturs Silovs. Se espera que regresen Evgeni Malkin y Trevor van Riemsdyk, pero siguen fuera Rakell, Girard, Chinakhov y Lizotte.",
     "Me imagino a unos Penguins con más orgullo que la última vez, sobre todo al principio, pero con pocas llegadas claras. Carolina debería mandar con el disco y Pittsburgh sufrir para hacer muchos goles."
    ],
    "f": {
     "l": [
      [
       "Rickard Rakell",
-      "baja, parte alta del cuerpo, semana a semana"
+      "parte alta del cuerpo, fuera"
+     ],
+     [
+      "Samuel Girard",
+      "parte baja del cuerpo, fuera"
+     ],
+     [
+      "Egor Chinakhov",
+      "parte baja del cuerpo, fuera"
+     ],
+     [
+      "Blake Lizotte",
+      "parte baja del cuerpo, fuera"
      ],
      [
       "Evgeni Malkin",
       "disponible"
      ],
      [
-      "Samuel Girard",
-      "en duda, ya entrenó"
-     ],
-     [
-      "Egor Chinakhov",
-      "en duda, ya entrenó"
-     ],
-     [
       "Trevor van Riemsdyk",
-      "en duda, ya entrenó"
+      "en duda, se espera que vuelva"
      ]
     ],
     "v": []
    },
    "n": [
     {
-     "t": "Rakell sigue fuera y Malkin vuelve tras perderse tres juegos",
-     "f": "Cardiac Cane",
-     "u": "https://cardiaccane.com/hurricanes-penultimate-game-of-2026-pits-them-against-angry-penguins-squad"
+     "t": "Se espera el regreso de Malkin y van Riemsdyk; Rakell, Girard, Chinakhov y Lizotte siguen en la lista de lesionados.",
+     "f": "Pittsburgh Hockey Now",
+     "u": "https://pittsburghhockeynow.com/penguins-game-39-try-again-lines-notes-how-to-watch-vs-hurricanes/"
     },
     {
-     "t": "Carolina jugó anoche en casa y le ganó 6-2 a Tampa",
-     "f": "Cardiac Cane",
-     "u": "https://cardiaccane.com/hurricanes-penultimate-game-of-2026-pits-them-against-angry-penguins-squad"
+     "t": "Murashov aparece confirmado por Pittsburgh y Bussi como probable por Carolina.",
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies"
     }
    ],
    "p": {
     "id": "UL",
     "l": 3.5,
-    "t": "Pittsburgh sigue sin Rakell y enfrente tiene a la mejor defensa de la liga, la que menos deja tirar.",
-    "p": 0.694,
-    "c": 72,
+    "t": "Pittsburgh sigue sin Rakell ni Girard y enfrente tiene a la mejor defensa de la liga, la que menos deja tirar.",
+    "p": 0.699,
+    "c": 71,
     "n": "Penguins menos de 3.5 goles"
    }
   },
@@ -4286,74 +4188,6 @@
     "p": 0.749,
     "c": 77,
     "n": "Maple Leafs menos de 4.5 goles"
-   }
-  },
-  "401909099": {
-   "t": 1798234758228,
-   "n1": 1798195212949,
-   "l": [
-    "A los dos les falta su figura. Los Lakers no tienen a Luka Doncic, golpeado en el muslo el miércoles contra Denver, y Philadelphia no tiene a Joel Embiid por el tobillo izquierdo. LeBron James, ahora con los 76ers, seguía como probable poco más de una hora antes del juego; descansó el miércoles por la espalda. Lo nuevo es que Adem Bona, el que cubre a Embiid, ya está disponible.",
-    "Los Lakers ya saben jugar sin Doncic: Austin Reaves toma la pelota y se espera a Quentin Grimes de titular. En Philadelphia se esperan Maxey, Edgecombe, Jaylen Brown, LeBron y Bona. Con Bona tienen quien cuide el aro, pero sigue fuera Ariel Hukporti y detrás de él queda poco hombre grande. No encontré que LeBron tenga un límite de minutos anunciado.",
-    "Me imagino un juego más lento y trabado de lo que sugieren los nombres, decidido por Reaves y por cómo esté LeBron. Lo que no cuadra para los 76ers es su ataque: en sus últimos cinco juegos no pasaron de 111 puntos y perdieron cuatro. El riesgo es que LeBron salga encendido y que la defensa de los Lakers, a la que Denver le metió 132, vuelva a dormirse."
-   ],
-   "f": {
-    "l": [
-     [
-      "Luka Doncic",
-      "golpe en el muslo"
-     ],
-     [
-      "Quentin Grimes",
-      "disponible"
-     ],
-     [
-      "Adou Thiero",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Joel Embiid",
-      "tobillo izquierdo"
-     ],
-     [
-      "Ariel Hukporti",
-      "tendón de Aquiles"
-     ],
-     [
-      "LeBron James",
-      "en duda"
-     ],
-     [
-      "Adem Bona",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Adem Bona pasó a disponible para el juego contra los Lakers.",
-     "f": "Yahoo Sports / HoopsHype",
-     "u": "https://sports.yahoo.com/nba/articles/adem-bona-upgraded-available-sixers-203752887.html"
-    },
-    {
-     "t": "LeBron James seguía como probable en el reporte de la tarde del viernes.",
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/los-angeles-lakers/lebron-james-lakers-76ers-status/"
-    },
-    {
-     "t": "Doncic, Embiid y Hukporti están fuera.",
-     "f": "NBA.com",
-     "u": "https://www.nba.com/sixers/news/sixers-at-lakers-christmas-game-preview-injury-report-and-how-to-watch-12-25-2026"
-    }
-   ],
-   "p": {
-    "id": "UV",
-    "l": 114.5,
-    "t": "Sin Embiid y con LeBron cuidándose la espalda, a Philadelphia le cuesta anotar: no llegó a esa cifra en ninguno de sus últimos cinco juegos.",
-    "p": 0.704,
-    "c": 69,
-    "n": "76ers menos de 114.5 puntos"
    }
   },
   "401909100": {
@@ -6239,12 +6073,12 @@
    }
   },
   "401910211": {
-   "t": 1798540832385,
+   "t": 1798587663474,
    "n1": 1798540832385,
    "l": [
-    "Atlanta juega en casa sin dos de los que más anotan. Jalen Johnson sigue fuera por el tobillo y Aaron Wiggins por el tendón de Aquiles; los dos apuntan a enero. Sin ellos la carga cae en Alexander-Walker, Daniels, Okongwu y el novato Flemings, y se ha notado: en los últimos cinco juegos solo una vez pasaron de 111 puntos.",
-    "La posible ayuda es CJ McCollum, que no juega desde mediados de noviembre por la pantorrilla y está en duda. Si vuelve, lo lógico es que sea con cuidado después de tanto tiempo parado. Kispert también está en duda, por un asunto personal.",
-    "Lo que no cuadra es que enfrente hay una de las peores defensas de la liga, así que Atlanta va a tener tiros fáciles y segundas oportunidades. Chicago sigue sin Jalen Smith, y si Claxton tampoco juega por el pie se queda muy corto adentro. Me imagino a los Hawks mandando en la pintura y en los rebotes, y a los Bulls respondiendo porque atacan bien. Lo veo parejo hasta el último cuarto."
+    "Atlanta juega en casa sin dos de los que más anotan: Jalen Johnson, por el tobillo, y Aaron Wiggins, por el tendón de Aquiles. Sin ellos la carga cae en Alexander-Walker, Daniels, Okongwu y el novato Flemings, y se ha notado: en los últimos cinco juegos solo una vez pasaron de 111 puntos.",
+    "La ayuda puede ser CJ McCollum: el reporte oficial de la tarde lo subió a probable, después de estar parado desde mediados de noviembre por la pantorrilla. Ojo, otra página lo daba por fuera, así que falta verlo en la cancha. Kispert sigue en duda por un asunto personal.",
+    "A Chicago le mejoró el panorama adentro: Nic Claxton pasó a probable, aunque Zach Collins está en duda por enfermedad y Jalen Smith no juega. Enfrente hay una de las peores defensas de la liga, así que Atlanta va a tener tiros fáciles y segundas oportunidades, y los Bulls van a responder porque atacan bien. Lo veo parejo hasta el último cuarto."
    ],
    "f": {
     "l": [
@@ -6270,11 +6104,11 @@
      ],
      [
       "CJ McCollum",
-      "pantorrilla, en duda"
+      "en duda, pantorrilla (probable)"
      ],
      [
       "Corey Kispert",
-      "asunto personal, en duda"
+      "en duda, asunto personal"
      ]
     ],
     "v": [
@@ -6284,53 +6118,52 @@
      ],
      [
       "Nic Claxton",
-      "pie izquierdo, en duda"
+      "en duda, pie izquierdo (probable)"
+     ],
+     [
+      "Zach Collins",
+      "en duda, enfermo"
      ]
     ]
    },
    "n": [
     {
-     "t": "McCollum subió a duda para este juego; no participa desde mediados de noviembre por la pantorrilla izquierda.",
-     "f": "Hoops Rumors",
-     "u": "https://hoopsrumors.com/2026/12/injury-notes-mccollum-j-smith-mavericks-hornets.html"
+     "t": "McCollum y Claxton aparecen como probables en el reporte oficial de la tarde; Collins y Kispert, en duda.",
+     "f": "NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_03_30PM.pdf"
     },
     {
-     "t": "Johnson y Wiggins siguen fuera, igual que Gueye, Newell y Veesaar.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/c-j-mccollum-returning-atlanta-035546119.html"
-    },
-    {
-     "t": "Claxton está en duda por un esguince en el pie izquierdo; es el centro titular mientras falta Jalen Smith.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/nic-claxton-gets-intriguing-injury-040807607.html"
+     "t": "Johnson, Wiggins, Gueye, Newell y Veesaar están fuera con Atlanta.",
+     "f": "NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_03_30PM.pdf"
     }
    ],
    "p": {
     "id": "UL",
-    "l": 124.5,
-    "t": "Atlanta juega sin Jalen Johnson ni Wiggins, que juntos dan unos 34 puntos por juego, y McCollum volvería tras mes y medio parado.",
-    "p": 0.695,
-    "c": 69,
-    "n": "Hawks menos de 124.5 puntos"
+    "l": 126.5,
+    "t": "Atlanta juega sin Jalen Johnson ni Wiggins, que juntos dan unos 34 puntos por juego, y si McCollum vuelve será tras mes y medio parado.",
+    "p": 0.722,
+    "c": 73,
+    "n": "Hawks menos de 126.5 puntos"
    }
   },
   "401910212": {
-   "t": 1798544416551,
+   "t": 1798587663474,
    "n1": 1798544416551,
    "l": [
-    "Orlando llega sin sus dos anotadores grandes, Paolo Banchero y Franz Wagner. A Banchero casi no lo ha tenido este año, así que a eso ya está acostumbrado; lo de Wagner sí pesa. La ofensiva queda en manos de Desmond Bane, y aun con Wagner casi todo el año era de las flojas de la liga. Enfrente tiene una defensa de Charlotte que está entre las buenas.",
-    "Charlotte tampoco anda sobrado: es el equipo que peor ataca y le falta Coby White, que le da puntos. Naz Reid y Moussa Diabate salen como probables, pero hay que confirmarlos; si juegan los dos, el rebote es suyo. Lo que no cuadra es que el 24 de diciembre Charlotte ganó en Orlando metiendo 129.",
+    "Orlando llega sin sus dos anotadores grandes, Paolo Banchero y Franz Wagner. A Banchero casi no lo ha tenido este año, así que a eso ya está acostumbrado; lo de Wagner sí pesa. Recupera a Jase Richardson, que ya está disponible, pero la ofensiva queda en manos de Desmond Bane y ya era de las flojas de la liga. Enfrente tiene una defensa de Charlotte que está entre las buenas.",
+    "Charlotte tampoco anda sobrado: es el equipo que peor ataca y le falta Coby White, que le da puntos. Naz Reid y Moussa Diabate siguen como probables en el reporte oficial, aunque otra página ponía a Diabate fuera; si juegan los dos, el rebote es suyo. Lo que no cuadra es que el 24 de diciembre Charlotte ganó en Orlando metiendo 129.",
     "Me lo imagino trabado, con dos ataques cortos de gente y dos defensas serias. Orlando sabe cerrar los juegos y Charlotte se cae en el último cuarto, así que puede estar apretado hasta el final."
    ],
    "f": {
     "l": [
      [
       "Coby White",
-      "ingle"
+      "ingle, fuera"
      ],
      [
       "Kon Knueppel",
-      "muslo"
+      "muslo, fuera"
      ],
      [
       "Naz Reid",
@@ -6344,11 +6177,11 @@
     "v": [
      [
       "Paolo Banchero",
-      "tobillo"
+      "tobillo, fuera"
      ],
      [
       "Franz Wagner",
-      "tobillo"
+      "tobillo, fuera"
      ],
      [
       "Goga Bitadze",
@@ -6356,64 +6189,64 @@
      ],
      [
       "Jonathan Isaac",
-      "rodilla"
+      "rodilla, fuera"
      ],
      [
       "Noah Penda",
-      "muslo"
+      "muslo, fuera"
      ],
      [
       "Izaiyah Nelson",
-      "tobillo"
+      "tobillo, fuera"
      ],
      [
       "Jase Richardson",
-      "en duda, golpe en la cabeza"
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Banchero y Wagner siguen fuera con Orlando; Jase Richardson está en duda.",
-     "f": "StatChasers",
-     "u": "https://statchasers.com/nba/charlotte-hornets-vs-orlando-magic/2026-12-29/"
+     "t": "Banchero y Wagner están fuera; Jase Richardson ya está disponible.",
+     "f": "NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_03_30PM.pdf"
     },
     {
-     "t": "Charlotte no tendrá a Coby White ni a Kon Knueppel.",
-     "f": "iHeart Sports",
-     "u": "https://957wdae.iheart.com/content/2026-12-29-magic-vs-hornets-injury-report-dec-29/"
+     "t": "Reid y Diabate siguen como probables; White y Knueppel no juegan.",
+     "f": "NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_03_30PM.pdf"
     }
    ],
    "p": {
     "id": "UV",
     "l": 108.5,
     "t": "Orlando juega sin Banchero ni Wagner, y su ataque, ya flojo, choca con una de las mejores defensas de la liga.",
-    "p": 0.726,
+    "p": 0.725,
     "c": 72,
     "n": "Magic menos de 108.5 puntos"
    }
   },
   "401910213": {
-   "t": 1798544416551,
+   "t": 1798587663474,
    "n1": 1798544416551,
    "l": [
-    "Indiana vuelve a casa después de una gira de cinco juegos y recupera a Aaron Nesmith, que ya salió del reporte de lesionados. La duda grande es Pascal Siakam, su mejor anotador disponible: faltó en Denver por un asunto personal y no está confirmado. Si no juega, Obi Toppin ya ocupó su puesto y respondió. Tyrese Haliburton sigue fuera, pero llevan casi todo el año sin él.",
-    "Los Clippers han ganado un solo juego de visita en toda la temporada. Darius Garland, el que les maneja la ofensiva, está en duda por el tobillo y se perdió los dos últimos. Les hacen mucho daño cerca del aro y se caen en el último cuarto, justo donde Indiana aprieta.",
-    "Hace una semana Indiana les ganó en Los Ángeles, 132 a 124. Me imagino algo parecido: los Clippers aguantan un rato con el triple e Indiana se despega al final. Si faltan Siakam y Garland a la vez, se empareja un poco, pero no cambia quién llega mejor."
+    "Los Clippers se quedan sin Darius Garland, el que les maneja la ofensiva: por la tarde bajó a casi descartado por el tobillo y ya lo dan por fuera. Han ganado un solo juego de visita en toda la temporada, les hacen mucho daño cerca del aro y se caen en el último cuarto, justo donde Indiana aprieta.",
+    "Indiana vuelve a casa después de una gira de cinco juegos y recupera a Aaron Nesmith. La duda sigue siendo Pascal Siakam, por un asunto personal; si no juega, Obi Toppin ya ocupó su puesto en Denver. También está en duda Jarace Walker, enfermo. Tyrese Haliburton no está, pero llevan casi todo el año sin él.",
+    "Hace una semana Indiana les ganó en Los Ángeles, 132 a 124. Me imagino algo parecido: los Clippers aguantan un rato con el triple e Indiana se despega al final. Si falta Siakam se aprieta un poco, pero sin Garland a los Clippers les cuesta más cerrar."
    ],
    "f": {
     "l": [
      [
       "Tyrese Haliburton",
-      "muslo"
+      "muslo, fuera"
      ],
      [
       "Quenton Jackson",
-      "pie"
+      "pie, fuera"
      ],
      [
       "Ben Sheppard",
-      "menisco"
+      "menisco, fuera"
      ],
      [
       "Pascal Siakam",
@@ -6430,51 +6263,46 @@
     ],
     "v": [
      [
+      "Darius Garland",
+      "tobillo, fuera"
+     ],
+     [
       "Bradley Beal",
-      "rodilla"
+      "rodilla, fuera"
      ],
      [
       "Jordan Miller",
-      "hombro"
-     ],
-     [
-      "Darius Garland",
-      "en duda, tobillo"
+      "hombro, fuera"
      ],
      [
       "Isaiah Jackson",
-      "en duda, enfermo"
+      "en duda, enfermo (probable)"
      ],
      [
       "Baba Miller",
-      "en duda, pie"
+      "en duda, pie (probable)"
      ]
     ]
    },
    "n": [
     {
-     "t": "Siakam está en duda por un asunto personal; Toppin fue titular en su lugar en Denver.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/indiana-pacers-encouraging-pascal-siakam-045104846.html"
-    },
-    {
-     "t": "Nesmith ya no aparece en el reporte de lesionados.",
-     "f": "NBC Sports",
-     "u": "https://nbcsports.com/fantasy/basketball/player-news/2026-12-28/aaron-nesmith-ankle-off-injury-report-vs-lac"
-    },
-    {
-     "t": "Garland está en duda y se ha perdido los dos últimos juegos.",
+     "t": "Garland bajó de duda a casi descartado este martes por el tobillo.",
      "f": "Athlon Sports",
      "u": "https://athlonsports.com/nba/los-angeles-clippers/darius-garland-injury-status-clippers-pacers-december-29-2026"
+    },
+    {
+     "t": "Siakam y Jarace Walker siguen en duda en el reporte oficial de la tarde.",
+     "f": "NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_03_30PM.pdf"
     }
    ],
    "p": {
-    "id": "PL",
-    "l": 1.5,
-    "t": "Los Clippers solo han ganado una vez fuera y tienen en duda a Garland, mientras Indiana recupera a Nesmith.",
-    "p": 0.74,
-    "c": 73,
-    "n": "Pacers +1.5"
+    "id": "L",
+    "l": null,
+    "t": "Los Clippers juegan sin Garland, su armador, y solo han ganado una vez fuera de casa en toda la temporada.",
+    "p": 0.757,
+    "c": 77,
+    "n": "Gana Pacers"
    }
   },
   "401910214": {
@@ -6851,5 +6679,5 @@
    }
   }
  },
- "hecho": 1798573128555
+ "hecho": 1798587663474
 }
