@@ -1439,45 +1439,37 @@
    ]
   },
   "401893019": {
-   "t": 1798549237421,
+   "t": 1798552815642,
    "n1": 1798549237421,
    "j": {
-    "id": "GV",
-    "l": 1.5
+    "id": "GL",
+    "l": 2.5
    },
-   "v": "pasa",
-   "c": "Fantilli es duda, pero sin él Blue Jackets siguió anotando",
-   "m": "Faltó a los últimos tres juegos por enfermedad y el equipo hizo tres o más goles en cada uno de los últimos cinco. El freno puede ser el portero Fowler.",
+   "v": "opinion",
+   "c": "Montreal perdió a Larkin y Slafkovsky, y Demidov tampoco está",
+   "m": "Los goles que trae Montreal los hizo casi siempre con Slafkovsky y buena parte con Larkin. Hoy faltan los dos y su ataque ya era de los más flojos.",
    "d": [
     [
-     "Fantilli",
-     "No aparece en las líneas proyectadas para hoy; sigue día a día."
+     "Bajas",
+     "Larkin y Slafkovsky están fuera por varias semanas, y Demidov no se vistió en el último juego."
     ],
     [
-     "Otras bajas",
-     "Voronkov está fuera y una fuente también da por fuera a Olivier."
+     "Quién queda",
+     "Suzuki, Caufield y Hutson siguen en la primera línea y en la ventaja numérica. El golpe es a la segunda línea."
     ],
     [
-     "Werenski",
-     "Aparece en la primera pareja y en la ventaja numérica, sin lesión."
-    ],
-    [
-     "Portero de Montreal",
-     "Se espera a Fowler, sin confirmar."
+     "A favor de la jugada",
+     "Se espera a Greaves en la portería de Columbus, que viene parando poco. Por eso no es una jugada mala, solo más difícil."
     ]
    ],
    "n": [
     {
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-columbus-blue-jackets-at-montreal-canadiens-with-line-combinations-12-29-2026/"
+     "f": "FS Roundup",
+     "u": "https://www.fsroundup.com/nhl/line-combinations/montreal-canadiens"
     },
     {
-     "f": "RotoBaller",
-     "u": "https://www.rotoballer.com/player-news/adam-fantilli-misses-third-straight-game-sunday/2032402"
-    },
-    {
-     "f": "PuckCast",
-     "u": "https://puckcast.ai/matchup/2026020626"
+     "f": "Eyes on the Prize",
+     "u": "https://www.habseyesontheprize.com/canadiens-maple-leafs-2026-12-26-game-thread-lines-and-how-to-watch-tv-listings-online-stream/"
     }
    ]
   },
@@ -1692,6 +1684,41 @@
     {
      "f": "Inside The Rink",
      "u": "https://insidetherink.com/nhl-game-preview-new-jersey-devils-at-utah-mammoth-with-line-combinations-12-29-2026/"
+    }
+   ]
+  },
+  "401893029": {
+   "t": 1798552815642,
+   "n1": 1798552815642,
+   "j": {
+    "id": "UL",
+    "l": 4.5
+   },
+   "v": "pasa",
+   "c": "Ducks tira poco y Toronto espera a Stolarz, su mejor portero",
+   "m": "No encontré nada que la tumbe. Lo que más la amenaza es la puntería de Anaheim en casa, y que Toronto termine saliendo con Bobrovsky.",
+   "d": [
+    [
+     "Portero de Toronto",
+     "Se espera a Stolarz, pero no estaba confirmado. Bobrovsky, el otro, viene mucho peor: revisa antes de entrar."
+    ],
+    [
+     "Técnico nuevo",
+     "Gerard Gallant dirige hoy su primer juego con Toronto, que lleva siete derrotas seguidas. No se sabe cómo va a responder el equipo."
+    ],
+    [
+     "Ataque de Ducks",
+     "Gauthier está sano y Anaheim lleva cinco victorias seguidas en casa, pero tira menos que la mayoría y Troy Terry no está."
+    ]
+   ],
+   "n": [
+    {
+     "f": "El-Balad",
+     "u": "https://www.el-balad.com/17080828"
+    },
+    {
+     "f": "Puckwired",
+     "u": "https://www.puckwired.com/game-coverage/game-previews/maple-leafs-vs-ducks-prediction-picks-2026-12-29/"
     }
    ]
   },
@@ -2868,7 +2895,81 @@
      "u": "https://clutchpoints.com/nba/san-antonio-spurs/spurs-victor-wembanyama-remains-questionable-for-grizzlies-clash-after-missing-hawks-game"
     }
    ]
+  },
+  "401910217": {
+   "t": 1798552815642,
+   "n1": 1798552815642,
+   "j": {
+    "id": "UV",
+    "l": 113.5
+   },
+   "v": "pasa",
+   "c": "Nets llega casi completo, pero anota poco y Portland defiende bien",
+   "m": "Los datos cuadran en otra fuente. El riesgo es Clingan, el centro de Portland: está en duda, y sin él Nets tendría la pintura más fácil.",
+   "d": [
+    [
+     "Clingan",
+     "Está en duda por el tobillo derecho. Es quien cuida el aro de Portland."
+    ],
+    [
+     "Lillard",
+     "Pasó a estar en duda después de varias semanas fuera por la pantorrilla. Puede ser lo que movió el precio hacia Portland, aunque nadie lo confirma."
+    ],
+    [
+     "Ataque de Nets",
+     "Randle, Porter Jr. y Murphy no salen como lesionados. Hace una semana Nets le hizo 112 a Portland: se quedó cerca de la raya."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Hoops Nightly",
+     "u": "https://hoopsnightly.com/games/2026-12-29-bkn-at-por"
+    },
+    {
+     "f": "The Rx",
+     "u": "https://www.therx.com/nba/nets-blazers-prediction-december-29-2026/58355/"
+    }
+   ]
+  },
+  "401910218": {
+   "t": 1798552815642,
+   "n1": 1798552815642,
+   "j": {
+    "id": "MV",
+    "l": 5.5
+   },
+   "v": "opinion",
+   "c": "Embiid y LeBron están en duda y mañana juegan otra vez",
+   "m": "Ganar no es lo mismo que ganar por seis o más. Philadelphia juega también mañana contra Phoenix y puede guardar a una de sus dos estrellas.",
+   "d": [
+    [
+     "Las dos estrellas",
+     "Embiid está en duda por el tobillo y LeBron por la espalda. LeBron ya faltó el domingo contra Clippers."
+    ],
+    [
+     "Juegos seguidos",
+     "Este es el primero de dos noches seguidas: mañana toca Phoenix."
+    ],
+    [
+     "El margen",
+     "Solo uno de sus últimos cinco juegos lo ganó por más de cinco, y en la temporada recibe más puntos de los que hace."
+    ],
+    [
+     "A favor de la jugada",
+     "Maxey viene de meter 39, y Sacramento es el peor equipo de la liga y no tiene a Keegan Murray."
+    ]
+   ],
+   "n": [
+    {
+     "f": "PhillyVoice",
+     "u": "https://www.phillyvoice.com/sixers-news-76ers-analysis-injury-report-vs-kings-status-joel-embiid-lebron-james-nba-rumors/"
+    },
+    {
+     "f": "Sports Illustrated",
+     "u": "https://si.com/betting/lebron-james-injury-update-betting-impact-for-76ers-vs-kings-dec-29"
+    }
+   ]
   }
  },
- "hecho": 1798549237421
+ "hecho": 1798552815642
 }
