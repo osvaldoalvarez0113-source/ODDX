@@ -1699,49 +1699,6 @@
     }
    ]
   },
-  "401909099": {
-   "t": 1798232331769,
-   "n1": 1798102382613,
-   "j": {
-    "id": "GL",
-    "l": 103.5
-   },
-   "v": "pasa",
-   "c": "Lakers sigue anotando sin Doncic y 76ers defiende mal",
-   "m": "Lakers ganó cuatro de los cinco juegos sin Doncic. Lo mejor en contra: falta quien más anota y LeBron apunta a volver con 76ers, pero no basta para tumbarla.",
-   "d": [
-    [
-     "Doncic",
-     "Fuera de verdad por un golpe en el muslo derecho del juego del 23. Es quien más puntos mete en Lakers."
-    ],
-    [
-     "Quién sí está en Lakers",
-     "Reaves juega y sube mucho sus puntos cuando falta Doncic. Grimes está disponible y se espera de titular."
-    ],
-    [
-     "Defensa de 76ers",
-     "En sus últimos diez juegos es de las peores de la liga. Embiid y Hukporti están fuera."
-    ],
-    [
-     "LeBron y Bona",
-     "Los dos salen como probables en 76ers; falta la confirmación final."
-    ]
-   ],
-   "n": [
-    {
-     "f": "NBA.com (Sixers)",
-     "u": "https://www.nba.com/sixers/news/sixers-at-lakers-christmas-game-preview-injury-report-and-how-to-watch-12-25-2026"
-    },
-    {
-     "f": "Yardbarker",
-     "u": "https://www.yardbarker.com/nba/articles/lebron_james_returns_to_la_as_76ers_face_lakers_without_luka_doncic_injury_report_x_factors_and_prediction/s1_16751_44759299"
-    },
-    {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/los-angeles-lakers/injury-report-vs-76ers-december-25/"
-    }
-   ]
-  },
   "401909100": {
    "t": 1798243158919,
    "n1": 1798228805369,
@@ -2808,45 +2765,41 @@
    ]
   },
   "401910216": {
-   "t": 1798567285472,
+   "t": 1798577981713,
    "n1": 1798556405406,
    "j": {
-    "id": "ML",
-    "l": 8.5
+    "id": "UV",
+    "l": 114.5
    },
    "v": "pasa",
-   "c": "Shai ya está disponible y a Bucks le faltan tres importantes",
-   "m": "Las bajas de Bucks son de este juego y siguen en pie. Thunder también viene corto, pero ganó en Houston sin Shai. No encontré razón seria para tumbarla.",
+   "c": "Las cuatro bajas de Bucks son de este juego y pesan en su ataque",
+   "m": "Bucks llega sin Rollins, Jaquez, Kuzma ni Turner. Thunder recupera a Shai y a Hartenstein. No encontré razón seria para esperar muchos puntos de Bucks.",
    "d": [
     [
-     "Shai",
-     "Se perdió el juego de Houston por el tobillo. Ya no sale en el reporte de lesionados y no vi que le vayan a limitar los minutos."
-    ],
-    [
      "Bajas de Bucks",
-     "Jaquez, Kuzma y Turner están fuera hoy según dos medios. Herro sale como titular probable."
+     "Jaquez, Kuzma y Turner salen fuera en la lista de hoy. Rollins aún aparecía de titular por la mañana, pero después lo descartaron por la espalda."
     ],
     [
-     "Hartenstein y Caruso",
-     "Los dos venían con molestias y hoy aparecen disponibles, como titulares probables."
+     "Thunder",
+     "Shai, Hartenstein y Caruso salieron de la lista de lesionados. Sigue sin Holmgren, que protege el aro, pero lleva casi toda la temporada así."
     ],
     [
      "Lo que va en contra",
-     "Bucks le ganó a Thunder en noviembre con 30 puntos de Ware, y a Thunder le faltan Holmgren, Jalen Williams, Mitchell y Wallace."
+     "Bucks le hizo 119 a Thunder en noviembre, y Herro y Ware están previstos como titulares."
     ]
    ],
    "n": [
+    {
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-29/ryan-rollins-back-out-tuesday-vs-thunder"
+    },
     {
      "f": "Sports Illustrated",
      "u": "https://www.si.com/nba/bucks/onsi/sga-jaquez-kuzma-s-status-for-bucks-thunder-injuries-odds-how-to-watch-starters-01mb167aq7rp"
     },
     {
-     "f": "TalkBasket",
-     "u": "https://www.talkbasket.net/236962-nba-injury-report-wembanyama-doncic-listed-on-tuesday-december-29"
-    },
-    {
-     "f": "RotoWire",
-     "u": "https://www.rotowire.com/basketball/headlines/shai-gilgeous-alexander-news-off-injury-report-for-tuesday-545998"
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/oklahoma-city-thunder/injury-report-vs-bucks-december-29/"
     }
    ]
   },
@@ -2929,5 +2882,5 @@
    ]
   }
  },
- "hecho": 1798574435988
+ "hecho": 1798577981713
 }
