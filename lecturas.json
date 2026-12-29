@@ -5474,12 +5474,12 @@
    }
   },
   "401910210": {
-   "t": 1798465214862,
+   "t": 1798511965667,
    "n1": 1798465214862,
    "l": [
-    "Los dos jugaron anoche, pero llegan distinto. Denver se quedó en casa y le ganó cómodo a Indiana, con 38 de Murray y 24 puntos y 12 asistencias de Jokic. Minnesota perdió por uno en San Francisco, dejó ir la ventaja en el último cuarto y tuvo que viajar a la altura de Denver.",
-    "El problema de los Timberwolves es quién anota. Edwards sigue fuera hasta enero, y tampoco están Shannon, Hyland ni DiVincenzo. Anoche se lastimó Kuminga del hombro derecho: salió con el brazo en cabestrillo y le van a hacer una resonancia. El reporte todavía lo pone en duda, pero suena difícil. La carga cae en McDaniels, Dosunmu y LaMelo Ball, que anoche jugaron más de 30 minutos.",
-    "Lo que no cuadra con una noche fácil: Minnesota defiende mejor que Denver en la temporada, ha sido muy bueno de visita y Gobert viene de 15 rebotes. Denver apenas va parejo en casa y le faltan Hachimura y DeRozan. Me lo imagino peleado un buen rato, con Jokic y Murray mandando al final porque al otro lado quedan pocas manos."
+    "Los dos jugaron anoche, pero llegan distinto. Denver se quedó en casa y le ganó cómodo a Indiana, con 38 de Murray y 24 puntos y 12 asistencias de Jokic, y ninguno de los dos sale en el reporte de bajas de hoy. Minnesota perdió por uno en San Francisco, dejó ir la ventaja en el último cuarto y tuvo que viajar a la altura de Denver.",
+    "El problema de los Timberwolves es quién anota. Ya es seguro que Kuminga no juega: tiene un esguince en el hombro derecho y se pierde de tres a cuatro semanas. El técnico Finch pone a Cody Williams en su lugar. Tampoco están Edwards, Shannon, Hyland, Clark ni Beringer. Una ayuda sería DiVincenzo, que volvió en Navidad: el reporte de hoy que publica Yahoo no lo pone fuera, aunque otras páginas todavía lo dan de baja. La carga cae en McDaniels, Dosunmu y LaMelo Ball.",
+    "Denver también cambió: Aaron Gordon ya no está, se fue a los Clippers a mitad de mes, y hoy dejaron ir a DeRozan. Hachimura sigue enfermo y Derrick Jones Jr. ha cubierto su lugar. Lo que no cuadra con una noche fácil es que Minnesota defiende mejor, manda más en la pintura y ha sido muy bueno de visita, mientras Denver apenas va parejo en casa. Me lo imagino peleado un buen rato, con Jokic y Murray mandando al final porque al otro lado quedan pocas manos."
    ],
    "f": {
     "l": [
@@ -5488,16 +5488,16 @@
       "enfermo, fuera"
      ],
      [
-      "DeMar DeRozan",
-      "asunto personal, fuera"
-     ],
-     [
       "Spencer Jones",
       "pulgar, fuera"
      ],
      [
       "Trevon Brazile",
-      "pulgar, en duda"
+      "pulgar, fuera"
+     ],
+     [
+      "DeMar DeRozan",
+      "ya no es del equipo, lo dejaron ir hoy"
      ]
     ],
     "v": [
@@ -5507,11 +5507,7 @@
      ],
      [
       "Jonathan Kuminga",
-      "hombro derecho, en duda; le harán resonancia"
-     ],
-     [
-      "Donte DiVincenzo",
-      "tendón de Aquiles, fuera"
+      "hombro derecho, fuera de tres a cuatro semanas"
      ],
      [
       "Terrence Shannon Jr.",
@@ -5527,36 +5523,40 @@
      ],
      [
       "Jaylen Clark",
-      "muslo, en duda"
+      "muslo, fuera"
+     ],
+     [
+      "Donte DiVincenzo",
+      "tendón de Aquiles, en duda: las fuentes no coinciden"
      ]
     ]
    },
    "n": [
     {
-     "t": "Kuminga salió con el brazo en cabestrillo y le harán una resonancia; no se sabe cuánto estará fuera.",
-     "f": "BasketNews",
-     "u": "https://basketnews.com/news-261987-alarming-jonathan-kuminga-injury-update-emerges-after-timberwolves-loss.html"
+     "t": "Kuminga estará fuera de tres a cuatro semanas por un esguince en el hombro derecho, y Cody Williams será titular, según el técnico Chris Finch.",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-28/cody-williams-to-start-with-jonathan-kuminga-out"
     },
     {
-     "t": "El reporte de hoy deja fuera a Edwards, DiVincenzo, Shannon, Hyland y Beringer por Minnesota, y a Hachimura, DeRozan y Jones por Denver.",
-     "f": "KFAN",
-     "u": "https://mykfan.iheart.com/content/2026-12-28-timberwolves-vs-nuggets-injury-report-dec-28/"
+     "t": "El reporte de hoy deja fuera a Edwards, Kuminga, Shannon, Hyland, Clark y Beringer por Minnesota, y a Jones y Brazile por Denver.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/denver-nuggets-injury-report-every-214524942.html"
     },
     {
-     "t": "Murray metió 38 y Jokic sumó 24 puntos y 12 asistencias en el triunfo del domingo sobre Indiana.",
-     "f": "Razón y Saber",
-     "u": "https://www.razonysaber.com/en/2026/nba/nuggets-timberwolves-preview-jokic-ball-december-28-2026/"
+     "t": "Denver dejó ir a DeMar DeRozan este lunes, de común acuerdo; llevaba 26 juegos con el equipo.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/breaking-news/article/nuggets-to-reportedly-waive-demar-derozan-after-mutual-decision-to-part-ways-193341864.html"
     }
    ],
    "p": {
-    "id": "PL",
-    "l": 2.5,
-    "t": "Minnesota va sin Edwards, DiVincenzo, Shannon ni Hyland, con Kuminga lastimado, y viajó anoche; Denver tiene a Jokic y Murray y no se movió de casa.",
-    "p": 0.73,
+    "id": "L",
+    "l": null,
+    "t": "Kuminga ya está descartado y se suma a Edwards, Shannon y Hyland; Minnesota viajó anoche, y Denver tiene a Jokic y Murray y no se movió de casa.",
+    "p": 0.686,
     "c": 70,
-    "n": "Nuggets +2.5"
+    "n": "Gana Nuggets"
    }
   }
  },
- "hecho": 1798508353569
+ "hecho": 1798511965667
 }
