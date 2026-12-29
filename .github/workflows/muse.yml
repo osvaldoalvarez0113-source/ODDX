@@ -1,6 +1,6 @@
 name: Muse, la que lo ve todo
 
-# La IA de Meta lee los juegos que tocan: busca en internet, da su punto de vista sin ver el precio y despues, viendolo todo, dice que jugaria (scripts/muse.js).
+# La IA de Meta lee los juegos que tocan: busca en internet, escoge sola y despues, viendolo todo, la mantiene o la cambia (scripts/muse.js).
 # La dispara la liga cada media hora si hay algun juego. Guarda muse.json en la rama «muse». No cambia la jugada de OVA ni ningun %.
 # Tope de 8 dolares al mes. Clave: secreto MUSE_API_KEY.
 on: workflow_dispatch

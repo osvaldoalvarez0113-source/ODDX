@@ -2,19 +2,23 @@
 
 29-dic-2026, pedida y aprobada por Osvaldo con muestra: «que busque toda la información por su cuenta… y ella decide otro pick o si está de acuerdo».
 
-**Qué hace** (`scripts/muse.js`, robot `muse.yml`, rama `muse`). Cada juego en dos vueltas:
+**Qué hace** (`scripts/muse.js`, robot `muse.yml`, rama `muse`). La detective:
 
-1. **Su punto de vista, a ciegas.** Datos de OVA, los hechos y bajas del agente 1 y, en la lectura final, hasta 3 búsquedas en internet. No ve el precio, ni a OVA, ni lo que opinan los agentes. De aquí sale su % para la liga de modelos.
-2. **La decisión.** Ve todo: las jugadas de Kalshi con su % y precio (hasta 75¢), la de OVA y lo que dijeron los dos agentes. Escoge una o ninguna.
+1. **Sola.** Datos de los equipos y, en la lectura final, hasta 3 búsquedas suyas, que van a lo que falta: las dudas con nombre, lo que dijo el técnico, quién descansa. Escoge su jugada (`s`) de la lista de Kalshi sin ver %, precio, OVA ni agentes, y sin las noticias del agente 1 (solo las recibe en la previa, que no busca). En la final lo piensa tres veces (`voto`, `cuenta`): queda la que más repite y `vt` dice cuántas coinciden.
+2. **La decisión** (`j`). Ve todo: precios, OVA y los dos agentes. La mantiene, la cambia por un dato nuevo (`ap`) o dice ninguna. Trae su dato con enlace (`d`), la trampa de la jugada (`x`) y la duda que la tumbaría (`du`).
 
-**Cuándo.** Previa: hasta 14 horas antes, sin buscar (barata). Final: de 10 a 75 minutos antes, buscando; reemplaza a la previa. La dispara la liga cada media hora (`muse.js toca`).
+**El sello** (`sl`, función `sello`). Es una regla, no lo pone ella: lectura final, las tres veces el mismo lado y lo mantuvo, 60% o más, dos hechos o más con página que abrió, sin una duda que la tumbe y su propio % no contradice la jugada. En la prueba salió en 2 de 10. NO está probado que acierte más: récord aparte.
 
-**En la app** (`opinion-muse.js`, en Decidir, debajo de los agentes; fútbol, NBA, NHL, NFL y MLB). Con quién está de acuerdo lo calcula la app (`rel`, `con`): en la prueba ella se equivocó al decirlo. Los enlaces son solo de páginas que abrió: en la prueba se los inventaba. No cambia la jugada de OVA ni ningún %.
+**Por qué así.** La primera versión veía las noticias del agente 1 y su pick antes de escoger: fue por el mismo lado en 7 de 9 juegos. Sola primero, en 4 de 10. Y si se le pregunta dos veces a veces cambia de jugada: por eso las tres.
 
-**Récord.** Su jugada: `uno.json` → `muse` (`con` = cuando fue con la ★ de OVA, `dis` = cuando no, en los mismos juegos). Su % a ciegas: `liga.json` → `muse`, fuera del consenso, la mezcla, los «mismos juegos» y los ascensos. Con menos de 200 no se decide nada. Lo que importa: quién acierta cuando no van juntas, y si dice algo distinto del agente 1 (en la prueba coincidió casi siempre).
+**Cuándo.** Previa: hasta 14 horas antes, sin buscar (barata). Final: de 10 a 75 minutos antes, buscando; reemplaza a la previa. En fútbol, si se leyó sin alineación, mira otra vez a menos de 45 minutos. La dispara la liga cada media hora (`muse.js toca`).
+
+**En la app** (`opinion-muse.js`, en Decidir, debajo de los agentes; fútbol, NBA, NHL, NFL y MLB). Con quién está de acuerdo lo calcula la app (`rel`, `con`): ella se equivocaba. Los enlaces son solo de páginas que abrió: se los inventaba. No cambia la jugada de OVA ni ningún %.
+
+**Récord** (`uno.json` → `muse`). Todas sus jugadas, `sello` (las que lo llevan), `sola` (la que escogió antes de ver a nadie), `con` y `dis` (cuando fue o no con la ★ de OVA, en los mismos juegos). Su % a ciegas compite en la liga (`liga.json` → `muse`), fuera del consenso, la mezcla, los «mismos juegos» y los ascensos. Con menos de 200 no se decide nada; del sello, con menos de 50.
 
 **Límites.** No se puede medir con juegos viejos. Entra también a páginas de pronósticos. Puede leer mal una noticia.
 
-**Gasto.** Medido con 14 lecturas reales: 0.9 centavos por final. Topes: 14 finales y 6 previas por corrida, 60 juegos al día y 8 dólares al mes (desde 7, solo finales). Clave en el secreto `MUSE_API_KEY`. Para probar sin guardar: robot `muse-probar.yml` con ids de ESPN.
+**Gasto.** Medido con 10 lecturas reales: 1.1 centavos por final. Topes: 14 finales y 6 previas por corrida, 60 juegos al día y 8 dólares al mes (desde 7, solo finales). Clave en el secreto `MUSE_API_KEY`. Para probar sin guardar: robot `muse-probar.yml` con ids de ESPN.
 
 **Para quitarla:** borrar el paso «Disparar a Muse» de `liga.yml` y la línea de `opinion-muse.js` en las cinco apps.
