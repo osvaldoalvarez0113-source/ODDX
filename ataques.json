@@ -2282,44 +2282,44 @@
    ]
   },
   "401910210": {
-   "t": 1798480779766,
+   "t": 1798513189866,
    "n1": 1798466354097,
    "j": {
-    "id": "PL",
-    "l": 2.5
+    "id": "L",
+    "l": null
    },
    "v": "pasa",
-   "c": "Rachas ciertas y Minnesota llega con más bajas de peso",
-   "m": "Comprobé las rachas y las bajas, y no hallé una razón seria para tumbarla. El riesgo es que Minnesota juega bien de visita y Denver no ha sido fuerte en casa.",
+   "c": "Denver llega con sus figuras y Minnesota con seis bajas",
+   "m": "Las rachas y las bajas son ciertas. Le falta DeRozan a Denver y puede volver DiVincenzo con Minnesota, pero no alcanza para tumbarla.",
    "d": [
     [
      "Quién juega en Denver",
-     "Jokic, Murray, Braun, Gordon y Johnson no salen en las listas de lesionados que revisé. DeRozan está fuera; Hachimura está en duda o fuera, según la fuente."
+     "Jokic, Murray, Braun y Cam Johnson no salen en la lista de bajas. Falta DeRozan por asunto personal, baja que OVA no traía, y Hachimura está casi descartado por enfermedad."
     ],
     [
-     "Quién falta en Minnesota",
-     "Edwards sigue fuera, pero ha faltado casi toda la temporada. Hyland sale como baja, Kuminga está en duda y a DiVincenzo y Shannon casi todas las fuentes los dan fuera."
+     "Bajas de Minnesota",
+     "El reporte de hoy deja fuera a Edwards, Kuminga, Hyland, Clark, Shannon y Beringer. DiVincenzo no jugó el domingo, pero hoy se espera que esté; conviene confirmarlo."
     ],
     [
      "Cansancio",
-     "Los dos jugaron anoche: Denver ganó en su casa y Minnesota perdió por un punto en San Francisco, así que solo Minnesota tuvo que viajar."
+     "Los dos jugaron el domingo. Denver durmió en casa; Minnesota perdió por un punto en Golden State y tuvo que viajar."
     ],
     [
-     "Lo que va en contra",
-     "Minnesota tiene mejor récord y defiende mejor en la temporada, y de visita ha ganado mucho más de lo que ha perdido."
+     "Lo que puede salir mal",
+     "El rebote es un punto flojo de Denver y Minnesota ha sido fuerte de visita. Aún no hallé publicadas las alineaciones titulares."
     ]
    ],
    "n": [
     {
-     "f": "KFAN",
-     "u": "https://kfan.iheart.com/content/2026-12-28-timberwolves-vs-nuggets-injury-report-dec-28/"
+     "f": "Nuggets (NBA.com)",
+     "u": "https://nba.com/nuggets/news/nuggets-play-timberwolves-on-back-to-back"
     },
     {
-     "f": "ESPN",
-     "u": "https://www.espn.com/nba/game/_/gameId/401910210/timberwolves-nuggets"
+     "f": "IBTimes",
+     "u": "https://www.ibtimes.com.au/nuggets-timberwolves-injury-report-time-tv-livestream-1882203"
     }
    ]
   }
  },
- "hecho": 1798509551959
+ "hecho": 1798513189866
 }
