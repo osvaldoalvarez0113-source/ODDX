@@ -1287,45 +1287,45 @@
    ]
   },
   "401893018": {
-   "t": 1798462780463,
+   "t": 1798509551959,
    "n1": 1798462780463,
    "j": {
     "id": "V",
     "l": null
    },
    "v": "pasa",
-   "c": "Forsberg apunta a la portería y Canucks sigue muy golpeado",
-   "m": "El récord y las bajas de Canucks son ciertos. A Kings le falta Kuemper, pero Forsberg viene parando bien y no hallé razón seria para tumbarla.",
+   "c": "Kings llega con sus figuras y Forsberg en buen momento",
+   "m": "Los datos de OVA son ciertos y Canucks sigue con muchas bajas. Sin Kuemper ni Anderson, a Kings le queda equipo: no hallé razón seria para tumbarla.",
    "d": [
     [
-     "Porteros",
-     "Se esperan Forsberg por Kings y Merilainen por Canucks; ninguno está confirmado todavía."
+     "Portero de Kings",
+     "Se espera a Forsberg, aún sin confirmar. En sus cuatro salidas desde que cayó Kuemper, Kings ganó tres y dejó a Utah en cero."
     ],
     [
-     "Kuemper",
-     "Sigue en la lista de lesionados. Ya patinó con el equipo el domingo, pero no se le espera hoy."
-    ],
-    [
-     "Dudas de Kings",
-     "Mikey Anderson y Erik Haula faltaron a la práctica del domingo por golpes. El técnico daría noticias hoy."
+     "Quién juega",
+     "Panarin y Laferriere salen en la alineación prevista y Ceci vuelve. Haula se decide a última hora; Anderson no está."
     ],
     [
      "Canucks",
-     "Pettersson está fuera y DeBrusk no practicó el domingo. Aun así, le ganaron 3-2 a Kings este mes."
+     "Siguen fuera Demko, DeBrusk y Buium, y Bains tampoco va. Boeser y Lekkerimaki sí. Podría salir Lankinen, que lo está pasando mal."
+    ],
+    [
+     "Lo que va en contra",
+     "Canucks ya le ganó 3-2 a Kings este mes, y Forsberg tiene mal historial contra ellos. No basta para tumbarla."
     ]
    ],
    "n": [
     {
-     "f": "Hockey.com",
-     "u": "https://www.hockey.com/nhl/scores/2026020625"
+     "f": "NHL",
+     "u": "https://www.nhl.com/news/los-angeles-kings-vancouver-canucks-game-preview-december-28-2026"
     },
     {
-     "f": "PuckCast",
-     "u": "https://puckcast.ai/matchup/2026020625"
+     "f": "LA Kings Insider",
+     "u": "https://lakingsinsider.com/2026/12/28/12-28-preview-anderson-to-ir-haula-ceci-to-play-revange-game-forsbergs-play-kempe-nhl-star/"
     },
     {
-     "f": "FSRoundup",
-     "u": "https://www.fsroundup.com/nhl/line-combinations/los-angeles-kings"
+     "f": "Last Word on Sports",
+     "u": "https://lastwordonsports.com/hockey/2026/12/28/nhl-predictions-la-van/"
     }
    ]
   },
@@ -2321,5 +2321,5 @@
    ]
   }
  },
- "hecho": 1798505934446
+ "hecho": 1798509551959
 }
