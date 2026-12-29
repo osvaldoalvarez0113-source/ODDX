@@ -1408,37 +1408,41 @@
    ]
   },
   "401893019": {
-   "t": 1798552815642,
+   "t": 1798574435988,
    "n1": 1798549237421,
    "j": {
-    "id": "GL",
-    "l": 2.5
+    "id": "GV",
+    "l": 1.5
    },
-   "v": "opinion",
-   "c": "Montreal perdió a Larkin y Slafkovsky, y Demidov tampoco está",
-   "m": "Los goles que trae Montreal los hizo casi siempre con Slafkovsky y buena parte con Larkin. Hoy faltan los dos y su ataque ya era de los más flojos.",
+   "v": "pasa",
+   "c": "Fantilli es duda, pero Montreal saldría con su portero suplente",
+   "m": "Columbus podría jugar sin Fantilli, que está enfermo. Pero Johnson y Werenski salen en la alineación prevista y enfrente estaría Dobes, el portero que menos para de Montreal.",
    "d": [
     [
-     "Bajas",
-     "Larkin y Slafkovsky están fuera por varias semanas, y Demidov no se vistió en el último juego."
+     "Fantilli",
+     "Aparece con una enfermedad, día a día, y no sale en las líneas previstas. No está confirmado que falte."
     ],
     [
-     "Quién queda",
-     "Suzuki, Caufield y Hutson siguen en la primera línea y en la ventaja numérica. El golpe es a la segunda línea."
+     "El portero",
+     "Dos fuentes de hoy ponen a Dobes por Montreal. Una lista más temprana tenía a Fowler, que para más: si vuelve a cambiar, a Columbus se le complica."
     ],
     [
-     "A favor de la jugada",
-     "Se espera a Greaves en la portería de Columbus, que viene parando poco. Por eso no es una jugada mala, solo más difícil."
+     "Quién ataca",
+     "Kent Johnson y Zach Werenski están en la alineación prevista. Voronkov sigue fuera, pero juega poco."
     ]
    ],
    "n": [
     {
-     "f": "FS Roundup",
-     "u": "https://www.fsroundup.com/nhl/line-combinations/montreal-canadiens"
+     "f": "Sportsnaut",
+     "u": "https://sportsnaut.com/nhl/montreal-canadiens/canadiens-preview-dobes-starts-lineup-changes"
     },
     {
-     "f": "Eyes on the Prize",
-     "u": "https://www.habseyesontheprize.com/canadiens-maple-leafs-2026-12-26-game-thread-lines-and-how-to-watch-tv-listings-online-stream/"
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-columbus-blue-jackets-at-montreal-canadiens-with-line-combinations-12-29-2026/"
+    },
+    {
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies"
     }
    ]
   },
@@ -2847,37 +2851,41 @@
    ]
   },
   "401910217": {
-   "t": 1798552815642,
+   "t": 1798574435988,
    "n1": 1798552815642,
    "j": {
-    "id": "UV",
-    "l": 113.5
+    "id": "UL",
+    "l": 123.5
    },
    "v": "pasa",
-   "c": "Nets llega casi completo, pero anota poco y Portland defiende bien",
-   "m": "Los datos cuadran en otra fuente. El riesgo es Clingan, el centro de Portland: está en duda, y sin él Nets tendría la pintura más fácil.",
+   "c": "Lillard puede volver, pero Portland viene anotando poco",
+   "m": "Lo que más la amenaza es el regreso de Lillard, que sigue en duda. Aun así, Portland solo pasó de 110 puntos dos veces en sus últimos cinco partidos.",
    "d": [
     [
-     "Clingan",
-     "Está en duda por el tobillo derecho. Es quien cuida el aro de Portland."
-    ],
-    [
      "Lillard",
-     "Pasó a estar en duda después de varias semanas fuera por la pantorrilla. Puede ser lo que movió el precio hacia Portland, aunque nadie lo confirma."
+     "Sigue en duda por la pantorrilla. Una fuente espera que juegue tras 14 partidos fuera, pero no es oficial. No encontré si tendrá límite de minutos."
     ],
     [
-     "Ataque de Nets",
-     "Randle, Porter Jr. y Murphy no salen como lesionados. Hace una semana Nets le hizo 112 a Portland: se quedó cerca de la raya."
+     "Clingan",
+     "El centro está en duda por el tobillo; salió lastimado el domingo. Si falta, Portland pierde puntos y rebotes en ataque."
+    ],
+    [
+     "El precio",
+     "Portland subió bastante. El posible regreso de Lillard puede explicarlo, pero ninguna fuente lo dice."
     ]
    ],
    "n": [
     {
-     "f": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/games/2026-12-29-bkn-at-por"
+     "f": "ClutchPoints",
+     "u": "https://clutchpoints.com/nba/portland-trail-blazers/trail-blazers-news-damian-lillard-return-lineup-vs-nets"
     },
     {
-     "f": "The Rx",
-     "u": "https://www.therx.com/nba/nets-blazers-prediction-december-29-2026/58355/"
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/portland-trail-blazers/news-donovan-clingan-injury-update"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/nets-trail-blazers-game-preview-154815260.html"
     }
    ]
   },
@@ -2921,5 +2929,5 @@
    ]
   }
  },
- "hecho": 1798570836148
+ "hecho": 1798574435988
 }
