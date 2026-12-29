@@ -2605,41 +2605,37 @@
    ]
   },
   "401910212": {
-   "t": 1798563656141,
+   "t": 1798581599301,
    "n1": 1798542022116,
    "j": {
-    "id": "GV",
-    "l": 94.5
+    "id": "GL",
+    "l": 96.5
    },
    "v": "pasa",
-   "c": "Los anotadores de Magic que quedan salen de titulares",
-   "m": "Bane, Suggs y Carter no aparecen lesionados y se esperan de titulares. Lo que preocupa: sin Wagner, Magic se quedó corto en 2 de sus últimos 5 juegos.",
+   "c": "Hornets llega anotando mucho y espera a Reid y Diabate",
+   "m": "Reid y Diabate salen como probables y Miller no aparece lesionado. Lo que preocupa es la defensa de Magic, que viene muy fuerte en diciembre.",
    "d": [
     [
-     "Quién juega en Magic",
-     "La previa de hoy espera a Suggs, Bane, da Silva, Carter y Vucevic. Siguen fuera Banchero y Wagner; Richardson está en duda. OVA ya contaba esas bajas."
+     "Quién juega",
+     "Reid y Diabate probables. Miller, Allen y Schroder sin lesión en el reporte. Siguen fuera White y Knueppel."
     ],
     [
-     "Hornets se refuerza",
-     "Naz Reid y Diabate salen como probables. Con ellos hay más defensa cerca del aro que en los últimos juegos."
+     "Lo que va en contra",
+     "Magic dejó a Toronto en 84 y a Milwaukee en 92 hace poco, y los dos equipos juegan lento."
     ],
     [
-     "El ritmo",
-     "Los dos juegan despacio, Hornets más todavía. Es lo que más puede dejar corto a Magic."
-    ],
-    [
-     "El último entre ellos",
-     "El 23 de diciembre Magic perdió, pero hizo 114 puntos, ya sin Wagner ni Banchero."
+     "El último cruce",
+     "Hornets le metió 129 a Magic hace unos días, con 18 triples. No es normal repetir esa puntería."
     ]
    ],
    "n": [
     {
-     "f": "Orlando Magic Daily",
-     "u": "https://orlandomagicdaily.com/orlando-magic-charlotte-hornets-dec-29-2026-3-keys-odds-prediction-12292026"
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/charlotte-hornets-announce-injury-report-171929928.html"
     },
     {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/charlotte-hornets/injury-report-vs-magic-december-29/"
+     "f": "Orlando Magic Daily",
+     "u": "https://orlandomagicdaily.com/orlando-magic-charlotte-hornets-dec-29-2026-3-keys-odds-prediction-12292026"
     }
    ]
   },
@@ -2765,41 +2761,41 @@
    ]
   },
   "401910216": {
-   "t": 1798577981713,
+   "t": 1798581599301,
    "n1": 1798556405406,
    "j": {
-    "id": "UV",
-    "l": 114.5
+    "id": "UL",
+    "l": 125.5
    },
    "v": "pasa",
-   "c": "Las cuatro bajas de Bucks son de este juego y pesan en su ataque",
-   "m": "Bucks llega sin Rollins, Jaquez, Kuzma ni Turner. Thunder recupera a Shai y a Hartenstein. No encontré razón seria para esperar muchos puntos de Bucks.",
+   "c": "Vuelve Shai, pero Thunder no suele llegar a 126",
+   "m": "Shai, Hartenstein y Caruso vuelven contra una defensa muy floja, y ese es el riesgo. Aun así, Thunder no llegó a 126 en ninguno de sus últimos cinco juegos.",
    "d": [
     [
-     "Bajas de Bucks",
-     "Jaquez, Kuzma y Turner salen fuera en la lista de hoy. Rollins aún aparecía de titular por la mañana, pero después lo descartaron por la espalda."
+     "Quién vuelve",
+     "Shai, Hartenstein y Caruso ya no están en el reporte de lesiones, después de descansar el domingo."
     ],
     [
-     "Thunder",
-     "Shai, Hartenstein y Caruso salieron de la lista de lesionados. Sigue sin Holmgren, que protege el aro, pero lleva casi toda la temporada así."
+     "Quién falta",
+     "Thunder sigue sin Jalen Williams, Holmgren, Mitchell y Wallace, que también anotan."
     ],
     [
-     "Lo que va en contra",
-     "Bucks le hizo 119 a Thunder en noviembre, y Herro y Ware están previstos como titulares."
+     "El riesgo",
+     "Bucks recibe muchos puntos y le faltan Turner, Kuzma y Jaquez. Si Thunder se va arriba temprano, puede anotar de más."
+    ],
+    [
+     "El último cruce",
+     "En noviembre Thunder hizo 111 en casa de Bucks y perdió."
     ]
    ],
    "n": [
     {
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-29/ryan-rollins-back-out-tuesday-vs-thunder"
-    },
-    {
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/nba/bucks/onsi/sga-jaquez-kuzma-s-status-for-bucks-thunder-injuries-odds-how-to-watch-starters-01mb167aq7rp"
-    },
-    {
      "f": "Heavy",
      "u": "https://heavy.com/sports/nba/oklahoma-city-thunder/injury-report-vs-bucks-december-29/"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/shai-gilgeous-alexander-playing-vs-145308736.html"
     }
    ]
   },
@@ -2882,5 +2878,5 @@
    ]
   }
  },
- "hecho": 1798577981713
+ "hecho": 1798581599301
 }
