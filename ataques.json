@@ -1434,6 +1434,115 @@
     }
    ]
   },
+  "401893022": {
+   "t": 1798545636529,
+   "n1": 1798545636529,
+   "j": {
+    "id": "L",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Detroit jugó anoche y llega con delanteros tocados",
+   "m": "El descanso a favor de Rangers es real y a Detroit le faltan piezas de ataque. Shesterkin no está, pero eso ya se sabía.",
+   "d": [
+    [
+     "Cansancio",
+     "Detroit ganó anoche en Buffalo y hoy vuelve a jugar. Rangers no juega desde el día 27."
+    ],
+    [
+     "Bajas de Detroit",
+     "Arvidsson se perdió dos juegos seguidos y Brandsegg-Nygard salió lastimado anoche."
+    ],
+    [
+     "Portero de Rangers",
+     "Shesterkin sigue lesionado. Korpisalo ganó el último juego, pero nadie lo confirma para hoy."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-detroit-red-wings-at-new-york-rangers-with-line-combinations-12-29-2026/"
+    },
+    {
+     "f": "32 Hockey Updates",
+     "u": "https://hockeyupdates.substack.com/p/december-28-2026-hockey-updates"
+    }
+   ]
+  },
+  "401893023": {
+   "t": 1798545636529,
+   "n1": 1798545636529,
+   "j": {
+    "id": "V",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Carolina llega completo; solo le pesa haber jugado ayer",
+   "m": "No encontré bajas en Carolina y Pittsburgh sigue con varias dudas. El cansancio de jugar dos noches seguidas es lo único serio en contra.",
+   "d": [
+    [
+     "Bajas",
+     "En las fuentes que revisé Carolina no tiene lesionados. En Pittsburgh siguen en duda varios, y no pude confirmar si Malkin juega."
+    ],
+    [
+     "Cansancio",
+     "Es cierto que Carolina jugó anoche contra Tampa Bay y que Pittsburgh lleva días de descanso."
+    ],
+    [
+     "Porteros",
+     "Se habla de Bussi y Silovs, pero ninguno está confirmado todavía."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Doc's Sports",
+     "u": "https://www.docsports.com/free-picks/nhl-hockey/2026/carolina-hurricanes-vs-pittsburgh-penguins-prediction-12-29-2026-nhl-picks-best-bets-odds.html"
+    },
+    {
+     "f": "OG",
+     "u": "https://og.com/learn/hurricanes-vs-penguins-prediction-december-29-2026"
+    }
+   ]
+  },
+  "401893024": {
+   "t": 1798545636529,
+   "n1": 1798545636529,
+   "j": {
+    "id": "V",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Vegas jugó anoche, pero Chicago sigue sin Bedard ni Byram",
+   "m": "Vegas llega cansado y con dos jugadores en duda. Aun así, las bajas de Chicago pesan más y no encontré nada que cambie el partido.",
+   "d": [
+    [
+     "Cansancio",
+     "Vegas perdió anoche en tiempo extra en Minnesota y hoy vuelve a jugar. Chicago no juega desde el 27."
+    ],
+    [
+     "Dudas de Vegas",
+     "Olofsson y Andersson están día a día; Howden sigue fuera."
+    ],
+    [
+     "Bajas de Chicago",
+     "Bedard y Byram están fuera. No pude confirmar si Kane juega."
+    ],
+    [
+     "Porteros",
+     "Ninguno de los dos está confirmado todavía."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NHL",
+     "u": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season"
+    },
+    {
+     "f": "Bang the Book",
+     "u": "https://bangthebook.com/vegas-golden-knights-vs-chicago-blackhawks-prediction-2026-12-29"
+    }
+   ]
+  },
   "401909097": {
    "t": 1798214728609,
    "n1": 1798171188103,
@@ -2494,7 +2603,85 @@
      "u": "https://sports.yahoo.com/nba/articles/pacers-announce-pascal-siakams-status-222632111.html"
     }
    ]
+  },
+  "401910214": {
+   "t": 1798545636529,
+   "n1": 1798545636529,
+   "j": {
+    "id": "PL",
+    "l": 7.5
+   },
+   "v": "pasa",
+   "c": "Dallas viene ganando sin Irving y Flagg no sale lesionado",
+   "m": "Miami llega completo y a Dallas también le falta Washington, pero Dallas juega en casa y su buena racha no dependió de Irving.",
+   "d": [
+    [
+     "Irving",
+     "Sigue fuera por la rodilla y no juega desde el día 16."
+    ],
+    [
+     "Washington",
+     "También está fuera, por un dedo. Es titular y OVA no lo puso entre lo que va en contra."
+    ],
+    [
+     "Miami",
+     "Giannis y Adebayo no aparecen en el reporte de lesionados; se espera que empiecen."
+    ],
+    [
+     "Flagg",
+     "No sale en ningún reporte y se espera que sea titular."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Roundtable",
+     "u": "https://roundtable.io/sports/nba/heat/news/miami-heat-dallas-mavericks-injury-report"
+    },
+    {
+     "f": "ClutchPoints",
+     "u": "https://clutchpoints.com/nba/dallas-mavericks/mavericks-news-kyrie-irving-remains-out-tuesday-clash-heat"
+    }
+   ]
+  },
+  "401910215": {
+   "t": 1798545636529,
+   "n1": 1798545636529,
+   "j": {
+    "id": "PV",
+    "l": 2.5
+   },
+   "v": "opinion",
+   "c": "Wembanyama está en duda y Spurs ya va sin Fox ni Johnson",
+   "m": "Las razones de OVA son ciertas, pero no cuenta que la estrella de Spurs puede no jugar. Conviene esperar a que se sepa.",
+   "d": [
+    [
+     "Wembanyama",
+     "Se torció el tobillo izquierdo en Navidad, no jugó el 27 y sigue en duda para hoy."
+    ],
+    [
+     "Otras bajas de Spurs",
+     "Fox y Keldon Johnson están fuera, los dos por el muslo derecho."
+    ],
+    [
+     "Ty Jerome",
+     "Confirmado: sigue fuera. Tampoco juega Post, y Kris Murray está en duda."
+    ],
+    [
+     "A favor de la jugada",
+     "Sin Wembanyama, Spurs aplastó a Hawks en su último juego."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Air Alamo",
+     "u": "https://airalamo.com/spurs-grizzlies-injury-report-wemby-is-questionable-and-memphis-is-still-missing-ty-jerome"
+    },
+    {
+     "f": "ClutchPoints",
+     "u": "https://clutchpoints.com/nba/san-antonio-spurs/spurs-victor-wembanyama-remains-questionable-for-grizzlies-clash-after-missing-hawks-game"
+    }
+   ]
   }
  },
- "hecho": 1798542022116
+ "hecho": 1798545636529
 }
