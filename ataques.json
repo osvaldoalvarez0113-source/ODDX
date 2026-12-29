@@ -2243,45 +2243,41 @@
    ]
   },
   "401910209": {
-   "t": 1798462780463,
+   "t": 1798505934446,
    "n1": 1798462780463,
    "j": {
-    "id": "ML",
-    "l": 1.5
+    "id": "L",
+    "l": null
    },
    "v": "pasa",
-   "c": "Curry no viaja y Warriors jugó ayer; Booker está sano",
-   "m": "La baja de Curry es de este juego y se confirma en otra fuente. Lo que preocupa es que Suns no es fuerte en casa, pero no alcanza para tumbarla.",
+   "c": "Curry, Green y Horford no juegan; Suns llega con Booker",
+   "m": "El reporte oficial de la NBA de esta tarde confirma las bajas de Warriors para este juego. A Suns no le apareció ninguna baja nueva y no encontré cómo tumbarla.",
    "d": [
     [
-     "Curry",
-     "Se lastimó la rodilla derecha el domingo contra Minnesota y no hace el viaje a Phoenix."
+     "Bajas de Warriors",
+     "Curry (rodilla), Draymond Green y Horford (espalda) y Melton (rodilla) están fuera hoy. Curry sí jugó ayer, así que su ausencia es de este juego."
     ],
     [
-     "Otras bajas de Warriors",
-     "Melton, Butler, Moody y Porzingis salen fuera en dos listas. Lo de Green y Horford solo lo vi en una página de pronósticos."
+     "Quién juega en Suns",
+     "Fuera solo Brooks, Peat y Mark Williams, que OVA ya contaba. Booker, Bridges, Murray, Green y Gillespie no salen en el reporte de lesionados."
     ],
     [
-     "Suns",
-     "Falta Dillon Brooks por la rodilla. Booker, Bridges, Gillespie y Murray no aparecen lesionados."
+     "Descanso",
+     "Warriors jugó ayer contra Minnesota y hoy repite de visita; Suns no juega desde el sábado."
     ],
     [
      "Lo que va en contra",
-     "Suns perdió sus dos últimos, lleva 7-9 en casa y le cuesta cerrar el rebote, donde Warriors es bueno."
+     "Suns perdió sus dos últimos y en casa ha perdido más de lo que ha ganado. Sin Brooks le falta defensa, pero no basta para frenarla."
     ]
    ],
    "n": [
     {
-     "f": "Yardbarker",
-     "u": "https://www.yardbarker.com/nba/articles/warriors_will_be_without_injured_stephen_curry_at_suns/s1_17045_44767981"
+     "f": "NBA, reporte oficial",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_05_45PM.pdf"
     },
     {
-     "f": "Fox Sports",
-     "u": "https://foxsportsabq.iheart.com/content/2026-12-28-warriors-vs-suns-injury-report-dec-28/"
-    },
-    {
-     "f": "StatChasers",
-     "u": "https://statchasers.com/nba/golden-state-warriors-vs-phoenix-suns/2026-12-28/"
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/warriors-vs-suns-injury-report-203156099.html"
     }
    ]
   },
@@ -2325,5 +2321,5 @@
    ]
   }
  },
- "hecho": 1798502414256
+ "hecho": 1798505934446
 }
