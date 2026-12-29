@@ -3896,6 +3896,77 @@
     "n": "Predators más de 1.5 goles"
    }
   },
+  "401893022": {
+   "t": 1798551564815,
+   "n1": 1798551564815,
+   "l": [
+    "Detroit jugó anoche: le ganó 6-2 a Buffalo y viaja a Nueva York sin descanso. Además Michael Brandsegg-Nygard salió lastimado de ese juego y está en duda, y Viktor Arvidsson, uno de sus atacantes importantes, lleva dos sin jugar. Los Rangers no juegan desde el domingo, cuando ganaron 4-2 en St. Louis.",
+    "En la portería de los Rangers se espera a Joonas Korpisalo, que se quedó con el puesto porque Igor Shesterkin está fuera por la rodilla. Paró 27 tiros en St. Louis. Con Detroit no hay acuerdo: unos datos ponen a Daniil Tarasov y otra previa a Michal Postava. Ninguno de los dos equipos lo ha confirmado.",
+    "Detroit tira más y deja tirar poco, pero perdona mucho. Los Rangers tiran poco, meten lo que tienen y son fuertes en casa y en ventaja numérica. Me imagino un juego cerrado, con los Rangers algo mejor por el descanso, pero sin goleada. El aviso: este mes ya le metieron cinco a Detroit."
+   ],
+   "f": {
+    "l": [
+     [
+      "Igor Shesterkin",
+      "fuera, rodilla"
+     ],
+     [
+      "Eeli Tolvanen",
+      "fuera"
+     ],
+     [
+      "Alberts Smits",
+      "fuera"
+     ],
+     [
+      "Oliver Bjorkstrand",
+      "fuera"
+     ],
+     [
+      "Joe Veleno",
+      "fuera"
+     ]
+    ],
+    "v": [
+     [
+      "Viktor Arvidsson",
+      "fuera el lunes, sin confirmar hoy"
+     ],
+     [
+      "Michael Brandsegg-Nygard",
+      "en duda, salió lastimado anoche"
+     ],
+     [
+      "Mason Appleton",
+      "fuera"
+     ],
+     [
+      "Sam Montembeault",
+      "fuera"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Detroit ganó 6-2 en Buffalo el lunes; Brandsegg-Nygard salió lastimado y Arvidsson no jugó.",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-detroit-red-wings-at-new-york-rangers-with-line-combinations-12-29-2026/"
+    },
+    {
+     "t": "Korpisalo es el portero principal de los Rangers y paró 27 tiros en el 4-2 en St. Louis.",
+     "f": "Hudson River Blue",
+     "u": "https://www.hudsonriverblue.com/korpisalo-takes-over-the-rangers-crease-with-27-save-win-in-st-louis/"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 4.5,
+    "t": "Los Rangers tiran poco y Detroit es de los que menos tiros permite; no han pasado de cuatro goles en sus últimos cinco.",
+    "p": 0.776,
+    "c": 77,
+    "n": "Rangers menos de 4.5 goles"
+   }
+  },
   "401909097": {
    "t": 1798216710744,
    "n1": 1798170037787,
@@ -6416,7 +6487,167 @@
     "c": 77,
     "n": "Thunder gana por más de 4.5"
    }
+  },
+  "401910217": {
+   "t": 1798551564815,
+   "n1": 1798551564815,
+   "l": [
+    "Portland llega tocado: perdió los últimos tres y el domingo, contra Detroit, se le fue Donovan Clingan en el tercer cuarto con el tobillo derecho torcido. Está en duda. Si no sale, lo más probable es que empiece Robert Williams, que descansó ese día. También está en duda Damian Lillard, que viene de una lesión de pantorrilla y todavía necesita el permiso médico de la liga.",
+    "En el papel Portland es mejor donde más le duele a Brooklyn: debajo del aro, en los rebotes y en el último cuarto. Pero buena parte de eso pasa por Clingan. Y Brooklyn le ganó por 17 hace una semana, así que no llega asustado.",
+    "Me lo imagino con Portland arriba por poco y Brooklyn cerca casi toda la noche. Para que se rompa harían falta Clingan sano y Lillard entonado desde el primer día, y ninguna de las dos cosas está segura."
+   ],
+   "f": {
+    "l": [
+     [
+      "Donovan Clingan",
+      "en duda, tobillo derecho"
+     ],
+     [
+      "Damian Lillard",
+      "en duda, pantorrilla derecha"
+     ],
+     [
+      "Shaedon Sharpe",
+      "fuera, rodilla"
+     ],
+     [
+      "Vit Krejci",
+      "fuera, tobillo"
+     ]
+    ],
+    "v": [
+     [
+      "Nolan Traore",
+      "fuera, muslo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Clingan está en duda: salió lastimado del tobillo en el tercer cuarto del domingo contra Detroit.",
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/portland-trail-blazers/news-donovan-clingan-injury-update/"
+    },
+    {
+     "t": "Lillard subió a duda, pero su regreso depende de la revisión médica de la liga.",
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/portland-trail-blazers/news-donovan-clingan-injury-update/"
+    }
+   ],
+   "p": {
+    "id": "PV",
+    "l": 14.5,
+    "t": "Portland perdió tres seguidos, tiene en duda a Clingan y a Lillard, y Brooklyn ya le ganó por 17 hace una semana: no lo veo dando una paliza.",
+    "p": 0.708,
+    "c": 71,
+    "n": "Nets +14.5"
+   }
+  },
+  "401910218": {
+   "t": 1798551564815,
+   "n1": 1798551564815,
+   "l": [
+    "Todo gira en dos nombres de Filadelfia: Joel Embiid, por el tobillo, y LeBron James, por la espalda, están en duda. Embiid volvió el domingo contra los Clippers después de perderse tres juegos; LeBron se cayó de ese partido a última hora. Además es el primero de dos juegos en días seguidos, así que no extrañaría que cuiden a alguno.",
+    "Sacramento es de lo peor de la liga: solo dos triunfos en casa y una defensa casi en el fondo. Sigue sin Keegan Murray, su alero titular, y sin Leaky Black. Lo suyo son los rebotes de ataque, y con eso ha perdido por poco sus dos últimos.",
+    "Filadelfia debería ganar aun con bajas, porque roba balones y corre con Maxey y Edgecombe. Lo que no veo claro es una noche de muchísimos puntos: su ataque ha sido de la parte baja de la liga y le pueden faltar dos de sus mejores anotadores."
+   ],
+   "f": {
+    "l": [
+     [
+      "Keegan Murray",
+      "fuera, tobillo izquierdo"
+     ],
+     [
+      "Leaky Black",
+      "fuera, tobillo"
+     ],
+     [
+      "Ben Simmons",
+      "fuera, tendón de Aquiles"
+     ]
+    ],
+    "v": [
+     [
+      "Joel Embiid",
+      "en duda, tobillo"
+     ],
+     [
+      "LeBron James",
+      "en duda, espalda"
+     ],
+     [
+      "Ariel Hukporti",
+      "fuera, tendón de Aquiles"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Embiid y LeBron están en duda para el primero de dos juegos en días seguidos.",
+     "f": "PhillyVoice",
+     "u": "https://www.phillyvoice.com/sixers-news-76ers-analysis-injury-report-vs-kings-status-joel-embiid-lebron-james-nba-rumors/"
+    },
+    {
+     "t": "Sacramento no tendrá a Keegan Murray ni a Leaky Black.",
+     "f": "PhillyVoice",
+     "u": "https://www.phillyvoice.com/sixers-news-76ers-analysis-injury-report-vs-kings-status-joel-embiid-lebron-james-nba-rumors/"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 125.5,
+    "t": "El ataque de Filadelfia es de la parte baja de la liga, y Embiid y LeBron están en duda con otro juego al día siguiente.",
+    "p": 0.723,
+    "c": 73,
+    "n": "76ers menos de 125.5 puntos"
+   }
+  },
+  "401910219": {
+   "t": 1798551564815,
+   "n1": 1798551564815,
+   "l": [
+    "La pregunta es Luka Doncic. Se perdió los dos últimos juegos por un golpe en el muslo derecho y ahora está en duda; su técnico, JJ Redick, dice que va mejorando, sin prometer nada. Sin él los Lakers no se han caído: llevan cinco ganados y dos perdidos, y Austin Reaves viene de meter 40 contra Memphis.",
+    "Houston llega con el mejor ataque de la liga y no aparece ningún jugador importante en su reporte. Manda en los rebotes y suele irse arriba desde la primera mitad, y fuera de casa también saca buena ventaja. Los Lakers tienen cómo responder: también atacan muy bien y viven de robar balones.",
+    "Lo veo apretado, con Houston un poco mejor si Doncic no sale. Si sale, se empareja, pero vendría de un golpe en la pierna y contra un rival completo. En cualquiera de los dos casos me cuesta ver a los Lakers ganando con comodidad."
+   ],
+   "f": {
+    "l": [
+     [
+      "Luka Doncic",
+      "en duda, golpe en el muslo derecho"
+     ],
+     [
+      "Cameron Carr",
+      "fuera, cadera"
+     ],
+     [
+      "Quentin Grimes",
+      "disponible, dedo con férula"
+     ]
+    ],
+    "v": []
+   },
+   "n": [
+    {
+     "t": "Doncic está en duda tras perderse dos juegos; Redick dice que va progresando.",
+     "f": "Lakers Daily",
+     "u": "https://lakersdaily.com/lakers-upgrade-luka-doncic-as-they-release-full-injury-report-ahead-of-rockets-game/"
+    },
+    {
+     "t": "Reaves metió 40 contra Memphis y no está en el reporte de lesionados.",
+     "f": "Lakers Daily",
+     "u": "https://lakersdaily.com/lakers-upgrade-luka-doncic-as-they-release-full-injury-report-ahead-of-rockets-game/"
+    }
+   ],
+   "p": {
+    "id": "PV",
+    "l": 4.5,
+    "t": "Houston llega sin bajas importantes en el reporte y manda en los rebotes; Doncic está en duda y, si vuelve, viene de un golpe en el muslo.",
+    "p": 0.719,
+    "c": 68,
+    "n": "Rockets +4.5"
+   }
   }
  },
- "hecho": 1798548025688
+ "hecho": 1798551564815
 }
