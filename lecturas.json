@@ -1330,22 +1330,30 @@
    }
   },
   "401873155": {
-   "t": 1798458015819,
+   "t": 1798504738097,
    "n1": 1798458015819,
    "l": [
     "Detroit ya está en playoffs y quiere seguir vivo por su división; Nueva York puede amarrar la suya si gana y Washington no. Los dos tienen motivos para salir con todo.",
-    "El partido se mueve por las bajas. A los Giants les faltan sus esquineros Adebo y Banks, y Newsome está en la lista de lesionados, así que cubrirán el novato Colton Hood y Nic Jones. Eso ayuda a explicar que el mercado se haya movido hacia Detroit. Del otro lado, St. Brown juega con dolor de costillas y se decide a última hora, y la línea que cuida a Goff está sin Sewell ni Miller. Ahí tienen los Giants su mejor opción: llegarle a Goff antes de que encuentre a alguien solo.",
-    "Me imagino a Detroit corriendo mucho con Gibbs para no exponer a esa línea y buscando a Jameson Williams contra los esquineros nuevos. Los Giants pueden aguantar un buen rato con Nabers y Skattebo, pero pierden más balones que Detroit y en esa casa los Lions solo han caído una vez."
+    "Lo que cambió a última hora: St. Brown sí juega, aunque trae las costillas lastimadas desde la semana pasada. La sorpresa es que Isaac TeSlaa queda fuera sin haber salido en el reporte de lesiones, así que Detroit tiene un receptor menos. Tampoco está Pacheco, pero vuelve Vaki para darle descanso a Gibbs. A los Giants les faltan sus esquineros Adebo y Banks, y eso le abre la puerta a Goff. Su mejor respuesta es llegarle antes de que suelte el balón, porque la línea de Detroit está sin Sewell ni Miller.",
+    "Me imagino a Detroit corriendo mucho con Gibbs para no exponer a esa línea y buscando a Jameson Williams y a St. Brown contra los esquineros nuevos. Los Giants pueden aguantar un buen rato con Nabers y Skattebo, y suelen cerrar bien el último cuarto, pero pierden más balones que Detroit y en esa casa los Lions solo han caído una vez."
    ],
    "f": {
     "l": [
      [
       "Amon-Ra St. Brown",
-      "en duda, costillas; se decide a última hora"
+      "disponible, juega con las costillas lastimadas"
+     ],
+     [
+      "Isaac TeSlaa",
+      "fuera, no lo explicaron"
      ],
      [
       "Isiah Pacheco",
-      "en duda, tobillo"
+      "fuera, tobillo"
+     ],
+     [
+      "Sione Vaki",
+      "disponible, vuelve de una conmoción"
      ],
      [
       "Penei Sewell",
@@ -1381,26 +1389,26 @@
    },
    "n": [
     {
-     "t": "Los Giants llegan sin Adebo ni Banks y con Newsome en la lista de lesionados; se espera que empiecen Hood y Jones.",
+     "t": "St. Brown está activo esta noche; Pacheco, Miller y TeSlaa están entre los inactivos de Detroit.",
+     "f": "Detroit Lions",
+     "u": "https://www.detroitlions.com/news/inactives-lions-vs-giants-stbrown-teslaa-vaki"
+    },
+    {
+     "t": "La ausencia de TeSlaa fue la sorpresa: no venía en el reporte final y el equipo no la ha explicado.",
+     "f": "Detroit Sports Nation",
+     "u": "https://detroitsportsnation.com/detroit-lions-inactives-list-monday-night-football/ddrysdale/detroit-lions/12/28/2026/519527/"
+    },
+    {
+     "t": "Los Giants llegan sin Adebo ni Banks y con Newsome en la lista de lesionados.",
      "f": "Heavy",
      "u": "https://heavy.com/sports/nfl/detroit-lions/lions-giants-monday-night-injury-update"
-    },
-    {
-     "t": "St. Brown está en duda por las costillas y Detroit no sabe todavía si podrá jugar.",
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/lions-list-amon-ra-st-brown-as-questionable-for-monday-night"
-    },
-    {
-     "t": "Sin Sewell ni Miller, la presión de los Giants sobre Goff es lo que más preocupa a Detroit.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nfl/articles/giants-vs-lions-one-york-170002232.html"
     }
    ],
    "p": {
     "id": "PL",
     "l": 1.5,
-    "t": "A los Giants les faltan tres esquineros y enfrente está Detroit en su casa; para que falle tendrían que ganar allá, y por dos o más.",
-    "p": 0.765,
+    "t": "St. Brown quedó confirmado y a los Giants les faltan sus dos esquineros titulares; para que falle tendrían que ganar en Detroit, y por dos o más.",
+    "p": 0.775,
     "c": 77,
     "n": "Lions +1.5"
    }
@@ -5451,12 +5459,12 @@
    }
   },
   "401910208": {
-   "t": 1798458015819,
+   "t": 1798504738097,
    "n1": 1798458015819,
    "l": [
     "Boston llega descansado, en casa y con once victorias seguidas; no juega desde el viernes, cuando le pasó por encima a Miami. Cleveland jugó anoche, le ganó a Washington y viajó para jugar otra vez hoy.",
     "Los Cavaliers vienen mejor de lo que dice su marca: cuatro triunfos al hilo, con Mitchell y Harden metiendo mucho anoche. Lo que no cuadra con esa racha es su defensa: permiten muchos puntos y les tiran bien de tres, y Boston es de los que más triples mete. Además, fuera de casa Cleveland ha perdido más de lo que ha ganado.",
-    "Me imagino a Cleveland compitiendo la primera mitad con sus dos bases y a Boston separándose cuando pesen las piernas. No encontré a ningún titular de Boston en duda. De Cleveland, el reporte de hoy solo trae fuera a Tyson y Tomlin, pero tras jugar anoche conviene mirar si descansan a alguien."
+    "Me imagino a Cleveland compitiendo la primera mitad con sus dos bases y a Boston separándose cuando pesen las piernas. A última hora no encontré que Cleveland descanse a nadie: Mitchell, Harden, Mobley y Allen salen en el quinteto publicado, y solo faltan Tyson y Tomlin. Por Boston salen Tatum, George, White y Queta, con Jordan Walsh de quinto. Esa página no aclara si los quintetos ya son oficiales."
    ],
    "f": {
     "l": [
@@ -5478,21 +5486,26 @@
    },
    "n": [
     {
+     "t": "Los quintetos publicados traen a Mitchell, Harden, Mobley y Allen por Cleveland, y a Tatum, George y White por Boston.",
+     "f": "FantasyData",
+     "u": "https://fantasydata.com/nba/starting-lineups"
+    },
+    {
+     "t": "Cleveland solo tiene fuera a Tyson y Tomlin; Boston no tiene a nadie en la lista de ESPN.",
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401910208/cavaliers-celtics"
+    },
+    {
      "t": "Cleveland jugó el domingo contra Washington y vuelve a jugar hoy; Boston descansa desde el viernes.",
      "f": "Razón y Saber",
      "u": "https://www.razonysaber.com/en/2026/nba/celtics-cavaliers-preview-tatum-harden-december-28-2026/"
-    },
-    {
-     "t": "El reporte de lesiones de hoy pone fuera a Tyson y Tomlin por Cleveland, y en Boston solo trae a Amari Williams, día a día.",
-     "f": "iHeart",
-     "u": "https://wone.iheart.com/content/2026-12-28-cavaliers-vs-celtics-injury-report-dec-28/"
     }
    ],
    "p": {
     "id": "PL",
     "l": 1.5,
-    "t": "Cleveland jugó anoche y viajó, y Boston lo espera descansado y sin titulares en el reporte de lesiones.",
-    "p": 0.814,
+    "t": "Cleveland jugó anoche y viajó, y Boston lo espera descansado y sin titulares en la lista de lesionados.",
+    "p": 0.805,
     "c": 80,
     "n": "Celtics +1.5"
    }
@@ -5662,5 +5675,5 @@
    }
   }
  },
- "hecho": 1798501156261
+ "hecho": 1798504738097
 }
