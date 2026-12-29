@@ -1,108 +1,5 @@
 {
  "partidos": {
-  "401873141": {
-   "t": 1798220311780,
-   "n1": 1798195212949,
-   "l": [
-    "Chicago llega mejor en la tabla y recupera una pieza grande: vuelve el ala cerrada Colston Loveland, que ya le hizo mucho daño a Green Bay en los playoffs pasados. Lo normal es que Caleb Williams lo busque temprano por el medio y ataque por fuera, porque a los Packers les faltan los esquineros Brandon Cisse y Kamal Hadden y atrás les queda poco repuesto.",
-    "Green Bay se juega la entrada a los playoffs y sale con su gente de ataque: Josh Jacobs y Christian Watson están activos. Tiene por dónde entrar, porque Chicago juega sin Coby Bryant, Kyler Gordon, Elijah Hicks y Clark Phillips III atrás. Pero la defensa de los Bears llega menos rota de lo que se temía: ya está confirmado que juegan los profundos Dillon Thieneman, que pasó el protocolo de conmoción, y Cam Lewis, aunque una nota dice que Lewis aguanta un tobillo torcido.",
-    "Me imagino un juego parejo, con los dos moviendo la pelota por aire y Chicago un poco arriba por estar en casa. Los Bears pasaron de 20 puntos en sus cinco últimos juegos. Lo que no cuadra: Green Bay viene de dejar a su rival en 7 y tiene a Micah Parsons sin dudas. Si él aprieta a Williams toda la tarde, el ataque de Chicago se puede trabar."
-   ],
-   "f": {
-    "l": [
-     [
-      "Coby Bryant",
-      "rodilla"
-     ],
-     [
-      "Kyler Gordon",
-      "muslo"
-     ],
-     [
-      "Elijah Hicks",
-      "dedo del pie"
-     ],
-     [
-      "Clark Phillips III",
-      "rodilla"
-     ],
-     [
-      "Buddy Johnson",
-      "muslo"
-     ],
-     [
-      "Zavier Scott",
-      "pulgar"
-     ],
-     [
-      "Colston Loveland",
-      "disponible"
-     ],
-     [
-      "Jonah Jackson",
-      "disponible"
-     ],
-     [
-      "Dillon Thieneman",
-      "disponible"
-     ],
-     [
-      "Cam Lewis",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Brandon Cisse",
-      "tobillo"
-     ],
-     [
-      "Kamal Hadden",
-      "muslo"
-     ],
-     [
-      "Collin Oliver",
-      "pantorrilla"
-     ],
-     [
-      "Josh Jacobs",
-      "disponible"
-     ],
-     [
-      "Christian Watson",
-      "disponible"
-     ],
-     [
-      "Micah Parsons",
-      "disponible"
-     ],
-     [
-      "Warren Brinson",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Lista final: Thieneman, Loveland y Cam Lewis juegan con Chicago; Gordon, Phillips y Buddy Johnson no.",
-     "f": "Shaw Local",
-     "u": "https://www.shawlocal.com/bears/2026/12/25/chicago-bears-dillon-thieneman-colston-loveland-cam-lewis-all-active-against-packers-on-christmas/"
-    },
-    {
-     "t": "Green Bay sale sin los esquineros Cisse y Hadden; Jacobs y Watson están activos y Warren Brinson debuta en la temporada.",
-     "f": "Yahoo Sports / Packers Wire",
-     "u": "https://sports.yahoo.com/nfl/articles/packers-vs-bears-whos-whos-164554633.html"
-    }
-   ],
-   "p": {
-    "id": "GL",
-    "l": 20.5,
-    "t": "Chicago recupera a Loveland y ataca a una defensa sin dos de sus esquineros, y viene pasando de esa cifra en sus últimos cinco juegos.",
-    "p": 0.695,
-    "c": 72,
-    "n": "Bears más de 20.5 puntos"
-   }
-  },
   "401873142": {
    "t": 1798231120399,
    "n1": 1798195212949,
@@ -1903,18 +1800,30 @@
    }
   },
   "401879186": {
-   "t": 1798540832385,
+   "t": 1798569560582,
    "n1": 1798540832385,
    "l": [
     "Brighton llega como el equipo más completo de los dos: ataca mejor que nadie en la liga y casi no recibe goles. De Zerbi, que ahora dirige a los Spurs, se enfrenta a su antiguo club con un equipo al que le cuesta mucho meter.",
-    "La duda grande en casa es Maddison, su goleador. Le están cuidando los minutos por la lesión seria de rodilla que tuvo. The Standard lo ve en la banca y Football London lo pone de titular, pero los dos hablan de que necesita descanso. Siguen fuera Simons, Odobert, Mudryk y Savio, y Marmoush vuelve a la lista. El precio de los Spurs bajó bastante; no encontré una noticia que lo explique del todo.",
-    "A Brighton le falta Dunk, y Mitoma está en duda: una página lo da fuera y otra dice que ya entrena. Fuera de casa además pierde algo de gol y le crean más de lo que dice su marcador. Me imagino a los Spurs apretando en casa y sacando muchos córners, pero con Brighton más peligroso cada vez que salga. Un empate no me sorprendería; que ganen los Spurs, sí."
+    "Ya salió la alineación y los Spurs cambian a seis. Maddison, su goleador, empieza en la banca, igual que Solanke, y arriba salen Marmoush y Tel. Lo raro es que Tonali y Kudus ni están en la lista, cuando esta misma mañana los ponían de titulares; no encontré por qué. Kudus es el que más pases de gol da en este equipo, así que pesa, y puede tener que ver con lo que bajó el precio de los Spurs.",
+    "A Brighton le faltan Dunk y Mitoma, y tampoco está Boscagli, titular casi siempre atrás; tampoco vi el motivo. Fuera de casa además pierde algo de gol y le crean más de lo que dice su marcador. Me imagino a los Spurs apretando en casa y sacando muchos córners, pero con Brighton más peligroso cada vez que salga. Un empate no me sorprendería; que ganen los Spurs, sí."
    ],
    "f": {
     "l": [
      [
       "James Maddison",
-      "le cuidan los minutos, en duda para ser titular"
+      "en la banca, le cuidan los minutos"
+     ],
+     [
+      "Dominic Solanke",
+      "en la banca"
+     ],
+     [
+      "Mohammed Kudus",
+      "fuera, no está en la lista"
+     ],
+     [
+      "Sandro Tonali",
+      "fuera, no está en la lista"
      ],
      [
       "Xavi Simons",
@@ -1933,73 +1842,80 @@
       "fuera"
      ],
      [
-      "Tosin Adarabioyo",
-      "fuera"
-     ],
-     [
-      "Martin Dubravka",
-      "fuera, portero suplente"
-     ],
-     [
       "Omar Marmoush",
-      "disponible, vuelve a la lista"
+      "disponible, es titular"
      ]
     ],
     "v": [
      [
       "Lewis Dunk",
-      "fuera"
+      "fuera, lo esperan después de Año Nuevo"
      ],
      [
       "Kaoru Mitoma",
-      "en duda: las fuentes no coinciden"
+      "fuera, ya entrena pero no lo apuran"
+     ],
+     [
+      "Olivier Boscagli",
+      "fuera, no está en la lista"
+     ],
+     [
+      "Yasin Ayari",
+      "en la banca"
      ],
      [
       "Evan Ferguson",
       "fuera"
-     ],
-     [
-      "Stefanos Tzimas",
-      "en duda"
      ]
     ]
    },
    "n": [
     {
-     "t": "Maddison no apunta a titular porque le administran los minutos tras su lesión de rodilla; Simons, Odobert, Mudryk y Savio siguen fuera.",
-     "f": "The Standard",
-     "u": "https://www.newsbreak.com/the-standard-2033851/5096531133288-tottenham-xi-vs-brighton-predicted-lineup-confirmed-team-news-injury-latest-for-premier-league-today"
+     "t": "De Zerbi hace seis cambios y Maddison sale del equipo titular.",
+     "f": "Spurs Web",
+     "u": "https://www.spurs-web.com/spurs-news/tottenham-xi-vs-brighton-confirmed-as-roberto-de-zerbi-makes-six-changes-and-drops-james-maddison/"
     },
     {
-     "t": "Otra alineación probable sí pone a Maddison de inicio, aunque avisa que puede necesitar descanso.",
-     "f": "Football London (AOL)",
-     "u": "https://www.aol.co.uk/articles/tottenham-predicted-team-vs-brighton-070000000.html"
-    },
-    {
-     "t": "Brighton viaja sin Dunk, y Tzimas es duda.",
-     "f": "Squawka",
-     "u": "https://www.squawka.com/us/news/premier-league/match-preview-tottenham-vs-brighton-29-12-26-premier-league/"
+     "t": "Mitoma no llega aunque ya entrenó dos veces, y a Dunk lo esperan después de Año Nuevo.",
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/soccer/tottenham-hotspur-vs-brighton-lineups-confirmed-team-news"
     }
    ],
    "p": {
     "id": "XV",
     "l": null,
-    "t": "A Maddison, goleador de los Spurs, le cuidan los minutos y siguen fuera Simons y Odobert, justo contra la defensa que menos goles recibe.",
-    "p": 0.694,
-    "c": 71,
+    "t": "Los Spurs empiezan sin Maddison, su goleador, y sin Kudus ni Tonali en la lista, justo contra la defensa que menos goles recibe.",
+    "p": 0.711,
+    "c": 73,
     "n": "Brighton o empate"
    }
   },
   "401879190": {
-   "t": 1798540832385,
+   "t": 1798569560582,
    "n1": 1798540832385,
    "l": [
-    "Hull no ha perdido en su casa, pero llega con el equipo muy parchado. Norton-Cuffy y Gourna-Douath están suspendidos, Coyle sigue en el protocolo por golpe en la cabeza y Giles y Mendy arrastran molestias. Además, The Leeds Press da por fuera a McBurnie, su goleador, por el muslo; solo lo vi en esa página, así que hay que mirarlo cuando salga la alineación.",
-    "Leeds recupera a su capitán Ampadu, que ya cumplió su sanción. Espera hasta última hora por Stach y Gudmundsson. Su problema es otro: fuera de casa casi no mete, y se ha ido en blanco en más de la mitad de sus salidas.",
-    "Me lo imagino cerrado. Leeds con más pelota y Hull metido atrás, buscando una contra. Lo que no cuadra es la defensa de Hull: le crean bastante más de lo que le meten, y con tantos cambios atrás algún día lo paga. Aun así, a ninguno de los dos lo veo para una goleada."
+    "Ya salió la alineación y Hull llega tan parchado como se temía. McBurnie, su goleador, no está por el muslo y le quedan semanas fuera. Tampoco están Coyle, por el golpe en la cabeza, Mendy ni Stroud, y Norton-Cuffy y Gourna-Douath cumplen sanción. La buena para ellos: Giles sí empieza.",
+    "Leeds recupera a su capitán Ampadu y sale con Calvert-Lewin arriba. Gudmundsson, que era duda por el aductor, se queda en la banca. Su problema es otro: fuera de casa casi no mete, y se ha ido en blanco en más de la mitad de sus salidas.",
+    "Me lo imagino cerrado. Leeds con más pelota y Hull metido atrás, buscando una contra con Belloumi, pero sin el que las terminaba. Lo que no cuadra es la defensa de Hull: le crean bastante más de lo que le meten, y con tantos cambios atrás algún día lo paga. Aun así, a ninguno de los dos lo veo para una goleada."
    ],
    "f": {
     "l": [
+     [
+      "Oliver McBurnie",
+      "fuera, muslo"
+     ],
+     [
+      "Lewie Coyle",
+      "fuera, golpe en la cabeza"
+     ],
+     [
+      "Nobel Mendy",
+      "fuera, no está en la lista; venía con molestia en el muslo"
+     ],
+     [
+      "Elliot Stroud",
+      "fuera, pantorrilla"
+     ],
      [
       "Brooke Norton-Cuffy",
       "suspendido"
@@ -2009,60 +1925,48 @@
       "suspendido"
      ],
      [
-      "Lewie Coyle",
-      "golpe en la cabeza, en duda: una fuente lo da fuera"
-     ],
-     [
-      "Oliver McBurnie",
-      "muslo, en duda: una sola fuente lo da fuera"
-     ],
-     [
-      "Nobel Mendy",
-      "muslo, en duda"
-     ],
-     [
       "Ryan Giles",
-      "pantorrilla, en duda"
+      "disponible, es titular"
      ]
     ],
     "v": [
      [
       "Gabriel Gudmundsson",
-      "aductor, en duda"
+      "en la banca, venía con molestia en el aductor"
      ],
      [
       "Anton Stach",
-      "golpe en las costillas, en duda"
+      "no es titular, golpe en las costillas"
      ],
      [
       "Ethan Ampadu",
-      "disponible, cumplió su sanción"
+      "disponible, es titular"
      ]
     ]
    },
    "n": [
     {
-     "t": "Ampadu vuelve tras un partido de sanción; Gudmundsson y Stach se deciden a última hora.",
+     "t": "McBurnie sigue fuera por el muslo y le quedan semanas; Coyle, por el golpe en la cabeza, y Stroud, por la pantorrilla, tampoco están.",
+     "f": "The Football Faithful",
+     "u": "https://thefootballfaithful.com/hull-city-vs-leeds-united/"
+    },
+    {
+     "t": "Norton-Cuffy y Gourna-Douath están suspendidos por acumular amarillas; Mendy salió tocado contra Liverpool.",
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/hull-city-vs-leeds-united-lineups-team-news-ampadu-norton-cuffy-29-december.html"
+    },
+    {
+     "t": "Ampadu vuelve tras un partido de sanción; Gudmundsson y Stach llegaban en duda.",
      "f": "Leeds United",
      "u": "https://www.leedsunited.com/en/news/hull-city-vs-leeds-united-team-news-key-stats-and-everything-you-need-to-know"
-    },
-    {
-     "t": "Hull tiene dos suspendidos, no espera contar con Mendy y revisa a Giles; Coyle sigue en el protocolo por golpe en la cabeza.",
-     "f": "Dave.sport",
-     "u": "https://dave.sport/news/hull-vs-leeds-injury-news-update-29-dec-2026/"
-    },
-    {
-     "t": "Esta página pone fuera a McBurnie, por el muslo, y a otros ocho de Hull.",
-     "f": "The Leeds Press",
-     "u": "https://www.theleedspress.com/hull-city-vs-leeds-united-team-news-as-11-out-4-doubts-55097"
     }
    ],
    "p": {
     "id": "u35",
     "l": null,
-    "t": "Hull pierde a dos suspendidos y puede faltarle McBurnie, su goleador; Leeds se quedó sin meter en 5 de sus 9 salidas.",
-    "p": 0.752,
-    "c": 76,
+    "t": "Hull juega sin McBurnie, su goleador, y Leeds se quedó sin meter en 5 de sus 9 salidas.",
+    "p": 0.736,
+    "c": 75,
     "n": "Menos de 3.5"
    }
   },
@@ -4370,125 +4274,6 @@
     "p": 0.749,
     "c": 77,
     "n": "Maple Leafs menos de 4.5 goles"
-   }
-  },
-  "401909097": {
-   "t": 1798216710744,
-   "n1": 1798170037787,
-   "l": [
-    "Se vuelven a ver los finalistas de junio, pero llegan muy distintos. San Antonio trae 26-6 y casi no pierde de visita (14-2). Nueva York va 15-15 y perdió los últimos tres; Josh Hart ya habló del bajón como algo más que crítico.",
-    "La novedad de hoy es que Jordan Clarkson vuelve con los Knicks: ya le dieron permiso después de perderse diez juegos seguidos por el pie. Es un respiro para la banca, aunque viene de un parón y no sé cuántos minutos aguante. Siguen fuera McBride, Shamet y Diawara, así que la carga todavía le cae a Jalen Brunson, que regresó de la muñeca izquierda contra Utah con 29 puntos. Los Spurs siguen sin De'Aaron Fox ni Keldon Johnson: a Castle y Harper les toca llevar el balón, y su ataque ha salido más corto en varios de los últimos juegos.",
-    "Me lo imagino con Wembanyama cerrando el aro y Nueva York viviendo de Brunson y Towns. La defensa de San Antonio sigue firme: cuatro de sus últimos cinco rivales no pasaron de 103. Lo que no cuadra es que los Knicks sí han llegado a 113 o 114 en tres de sus últimos cinco, y en casa y en Navidad pueden calentarse de triple. Y Clarkson es otro que puede anotar desde la banca. Aun así, veo más fácil que se queden cortos que un juego de muchos puntos suyos."
-   ],
-   "f": {
-    "l": [
-     [
-      "Miles McBride",
-      "ingle; AP lo pone día a día"
-     ],
-     [
-      "Landry Shamet",
-      "pantorrilla derecha; AP lo pone día a día"
-     ],
-     [
-      "Jordan Clarkson",
-      "disponible: vuelve tras diez juegos fuera por el pie derecho"
-     ],
-     [
-      "Mohamed Diawara",
-      "pantorrilla izquierda"
-     ],
-     [
-      "Jalen Brunson",
-      "disponible: volvió de la muñeca izquierda"
-     ]
-    ],
-    "v": [
-     [
-      "De'Aaron Fox",
-      "muslo derecho, sin fecha clara"
-     ],
-     [
-      "Keldon Johnson",
-      "muslo derecho"
-     ],
-     [
-      "Jayden Quaintance",
-      "rodilla derecha"
-     ],
-     [
-      "Maliq Brown",
-      "en duda, pierna izquierda"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Clarkson recibió permiso para volver en Navidad ante los Spurs, tras diez juegos fuera por fascitis plantar.",
-     "f": "BasketNews",
-     "u": "https://basketnews.com/news-261891-knicks-receive-promising-injury-update-for-christmas-game-vs-spurs.html"
-    },
-    {
-     "t": "Brunson volvió contra Utah tras faltar un juego por la muñeca, y se espera que sea titular ante los Spurs.",
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/basketball/san-antonio-spurs/preview/san-antonio-spurs-vs-new-york-knicks-player-props-injury-report-and-prediction--nba_611733.html"
-    },
-    {
-     "t": "Fox, Keldon Johnson y Quaintance siguen fuera con los Spurs para el juego de Navidad.",
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/san-antonio-spurs/injury-report-vs-knicks-december-25/"
-    }
-   ],
-   "p": {
-    "id": "UL",
-    "l": 110.5,
-    "t": "Aunque vuelve Clarkson, a los Knicks les siguen faltando dos guardias y enfrente está una defensa que casi no deja anotar.",
-    "p": 0.734,
-    "c": 73,
-    "n": "Knicks menos de 110.5 puntos"
-   }
-  },
-  "401909098": {
-   "t": 1798223939543,
-   "n1": 1798195212949,
-   "l": [
-    "Boston llega con diez victorias seguidas y casi completo: solo falta Amari Williams, que es suplente. Se espera que salga con White, Tatum, Paul George, Walsh y Queta, aunque ese quinteto todavía no está confirmado. Los Celtics juegan despacio, cuidan bien su aro y buscan el triple, y Miami es de los que más triples permite. En casa solo han perdido dos veces.",
-    "Miami quiere correr y tiene a Giannis Antetokounmpo y Bam Adebayo para castigar por dentro, con muchos cortes al aro, que es algo que a Boston le cuesta defender. Andrew Wiggins sigue disponible tras las molestias en la espalda, pero últimamente sale de la banca. Ojo: Miami corre mucho, pero no saca buen provecho de sus contraataques, y viene de una paliza en su casa contra Chicago.",
-    "La clave es quién pone el ritmo. Me imagino un juego más lento de lo que le gusta a Miami, con los Celtics arriba al final. No espero paliza: Boston necesitó tiempo extra para ganarle a Portland por tres, con mala puntería. El riesgo es que Miami le ponga zona, que la usa mucho, y los triples de Boston sigan sin entrar."
-   ],
-   "f": {
-    "l": [
-     [
-      "Amari Williams",
-      "muelas del juicio"
-     ]
-    ],
-    "v": [
-     [
-      "Andrew Wiggins",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "El reporte de la mañana mantiene a Wiggins disponible y a Amari Williams fuera; Wiggins ha perdido su puesto de titular con Larsson.",
-     "f": "ClutchPoints",
-     "u": "https://clutchpoints.com/nba/miami-heat/is-andrew-wiggins-playing-today-heat-vs-celtics-injury-report"
-    },
-    {
-     "t": "Miami es de los que más usan la zona y el mejor cortando al aro; Boston viene de ganar en tiempo extra tirando mal.",
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/nba/celtics/onsi/celtics-put-10-game-win-streak-on-the-line-vs-giannis-heat-on-christmas-3-keys-injury-report-prediction-01maq007xj0h"
-    }
-   ],
-   "p": {
-    "id": "L",
-    "l": null,
-    "t": "Boston está casi completo, en casa casi no pierde y defiende bastante mejor que Miami, que además permite muchos triples.",
-    "p": 0.67,
-    "c": 68,
-    "n": "Gana Celtics"
    }
   },
   "401909099": {
@@ -7054,5 +6839,5 @@
    }
   }
  },
- "hecho": 1798558816682
+ "hecho": 1798569560582
 }
