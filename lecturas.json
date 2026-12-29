@@ -1971,12 +1971,12 @@
    }
   },
   "401879192": {
-   "t": 1798540832385,
+   "t": 1798573128555,
    "n1": 1798540832385,
    "l": [
-    "Everton viene de perder tres seguidos y hoy no puede usar a Grealish, porque está prestado por el propio City y no puede jugar contra su club. Tyrique George es el que más suena para su puesto. La buena es que vuelve Garner, que faltó por sanción y no por lesión, y le da orden al medio campo.",
-    "El City llega con Haaland en gran momento y lleva siete partidos de liga sin perder. Le falta Kovacic. El técnico Maresca dejó abierta la posibilidad de darle descanso al portero Donnarumma y poner a Rulli, pero no lo confirmó, así que eso se sabrá con la alineación.",
-    "Lo normal es que el City tenga la pelota y Everton espere para salir con Barry. Lo que lo complica es que al City le meten casi siempre, y en este mismo estadio empataron a tres en mayo. Me imagino al City mejor, sobre todo en el segundo tiempo, pero sin una noche tranquila."
+    "Ya salieron las alineaciones y la sorpresa está en Everton: Thierno Barry, su goleador, que había sido titular en todos los partidos de liga, empieza en la banca. Adelante van Brennan Johnson, Tyrique George y Alcaraz, y no hay un nueve claro. Grealish no puede jugar contra su club, y la buena es que vuelve Garner al medio campo.",
+    "El City sí movió el arco: Donnarumma va a la banca después del error que le costó un gol en Newcastle, y Rulli debuta en la Premier. También descansan de inicio Gvardiol y Enzo Fernández. Pero arriba está casi todo lo bueno: Haaland, Doku, Semenyo y Cherki.",
+    "Me imagino al City con la pelota y a Everton esperando para correr con Johnson y George. Lo que lo complica es un portero que debuta y un City al que casi siempre le meten. Aun así, Everton sin Barry tiene menos con qué cobrarlo, y el City suele despegarse en el segundo tiempo. Ojo con la banca: Barry puede entrar si el partido sigue vivo."
    ],
    "f": {
     "l": [
@@ -1989,8 +1989,12 @@
       "tendón de Aquiles, fuera"
      ],
      [
+      "Thierno Barry",
+      "en la banca"
+     ],
+     [
       "James Garner",
-      "disponible, cumplió su sanción"
+      "disponible, es titular"
      ]
     ],
     "v": [
@@ -2000,26 +2004,34 @@
      ],
      [
       "Gianluigi Donnarumma",
-      "en duda, pueden darle descanso"
+      "en la banca, ataja Rulli"
      ]
     ]
    },
    "n": [
     {
-     "t": "Grealish no puede enfrentar al City, y Garner vuelve después de un partido de sanción.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/soccer/articles/everton-vs-man-city-match-224506967.html"
+     "t": "Rulli debuta en la Premier y Donnarumma va a la banca; el City hace cuatro cambios.",
+     "f": "Manchester City",
+     "u": "https://www.mancity.com/news/mens/everton-v-city-team-news-december-29-63934163"
     },
     {
-     "t": "Maresca habló de un posible descanso para Donnarumma, sin confirmarlo; Kovacic no está para estas fechas.",
-     "f": "Dave.sport",
-     "u": "https://dave.sport/news/everton-vs-man-city-injury-news-29-dec-2026/"
+     "t": "Barry y Röhl empiezan en la banca de Everton; Garner es titular.",
+     "f": "Manchester City",
+     "u": "https://www.mancity.com/news/mens/everton-v-city-team-news-december-29-63934163"
+    },
+    {
+     "t": "Donnarumma sale del once tras su error en el gol del empate de Newcastle.",
+     "f": "Goal",
+     "u": "https://goal.com/en-in/news/maresca-carries-out-his-threat-donnarumma-on-the-manchester-city-bench-against-everton/blt04669477208cde9c"
     }
    ],
    "p": {
-    "id": "ninguna",
+    "id": "V",
     "l": null,
-    "t": "El City es mejor, pero no se sabe si descansa Donnarumma y Everton recupera a Garner; ningún hecho confirmado pesa lo suficiente."
+    "t": "Everton deja en la banca a Barry, su goleador, y el City sale con Haaland, Doku, Semenyo y Cherki de titulares.",
+    "p": 0.605,
+    "c": 62,
+    "n": "Gana Man City"
    }
   },
   "401879195": {
@@ -6839,5 +6851,5 @@
    }
   }
  },
- "hecho": 1798569560582
+ "hecho": 1798573128555
 }
