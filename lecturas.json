@@ -5848,7 +5848,308 @@
     "c": 69,
     "n": "Hawks menos de 124.5 puntos"
    }
+  },
+  "401910212": {
+   "t": 1798544416551,
+   "n1": 1798544416551,
+   "l": [
+    "Orlando llega sin sus dos anotadores grandes, Paolo Banchero y Franz Wagner. A Banchero casi no lo ha tenido este año, así que a eso ya está acostumbrado; lo de Wagner sí pesa. La ofensiva queda en manos de Desmond Bane, y aun con Wagner casi todo el año era de las flojas de la liga. Enfrente tiene una defensa de Charlotte que está entre las buenas.",
+    "Charlotte tampoco anda sobrado: es el equipo que peor ataca y le falta Coby White, que le da puntos. Naz Reid y Moussa Diabate salen como probables, pero hay que confirmarlos; si juegan los dos, el rebote es suyo. Lo que no cuadra es que el 24 de diciembre Charlotte ganó en Orlando metiendo 129.",
+    "Me lo imagino trabado, con dos ataques cortos de gente y dos defensas serias. Orlando sabe cerrar los juegos y Charlotte se cae en el último cuarto, así que puede estar apretado hasta el final."
+   ],
+   "f": {
+    "l": [
+     [
+      "Coby White",
+      "ingle"
+     ],
+     [
+      "Kon Knueppel",
+      "muslo"
+     ],
+     [
+      "Naz Reid",
+      "en duda, rodilla (probable)"
+     ],
+     [
+      "Moussa Diabate",
+      "en duda, golpe en la cabeza (probable)"
+     ]
+    ],
+    "v": [
+     [
+      "Paolo Banchero",
+      "tobillo"
+     ],
+     [
+      "Franz Wagner",
+      "tobillo"
+     ],
+     [
+      "Goga Bitadze",
+      "pectoral, fuera toda la temporada"
+     ],
+     [
+      "Jonathan Isaac",
+      "rodilla"
+     ],
+     [
+      "Noah Penda",
+      "muslo"
+     ],
+     [
+      "Izaiyah Nelson",
+      "tobillo"
+     ],
+     [
+      "Jase Richardson",
+      "en duda, golpe en la cabeza"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Banchero y Wagner siguen fuera con Orlando; Jase Richardson está en duda.",
+     "f": "StatChasers",
+     "u": "https://statchasers.com/nba/charlotte-hornets-vs-orlando-magic/2026-12-29/"
+    },
+    {
+     "t": "Charlotte no tendrá a Coby White ni a Kon Knueppel.",
+     "f": "iHeart Sports",
+     "u": "https://957wdae.iheart.com/content/2026-12-29-magic-vs-hornets-injury-report-dec-29/"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 108.5,
+    "t": "Orlando juega sin Banchero ni Wagner, y su ataque, ya flojo, choca con una de las mejores defensas de la liga.",
+    "p": 0.726,
+    "c": 72,
+    "n": "Magic menos de 108.5 puntos"
+   }
+  },
+  "401910213": {
+   "t": 1798544416551,
+   "n1": 1798544416551,
+   "l": [
+    "Indiana vuelve a casa después de una gira de cinco juegos y recupera a Aaron Nesmith, que ya salió del reporte de lesionados. La duda grande es Pascal Siakam, su mejor anotador disponible: faltó en Denver por un asunto personal y no está confirmado. Si no juega, Obi Toppin ya ocupó su puesto y respondió. Tyrese Haliburton sigue fuera, pero llevan casi todo el año sin él.",
+    "Los Clippers han ganado un solo juego de visita en toda la temporada. Darius Garland, el que les maneja la ofensiva, está en duda por el tobillo y se perdió los dos últimos. Les hacen mucho daño cerca del aro y se caen en el último cuarto, justo donde Indiana aprieta.",
+    "Hace una semana Indiana les ganó en Los Ángeles, 132 a 124. Me imagino algo parecido: los Clippers aguantan un rato con el triple e Indiana se despega al final. Si faltan Siakam y Garland a la vez, se empareja un poco, pero no cambia quién llega mejor."
+   ],
+   "f": {
+    "l": [
+     [
+      "Tyrese Haliburton",
+      "muslo"
+     ],
+     [
+      "Quenton Jackson",
+      "pie"
+     ],
+     [
+      "Ben Sheppard",
+      "menisco"
+     ],
+     [
+      "Pascal Siakam",
+      "en duda, asunto personal"
+     ],
+     [
+      "Jarace Walker",
+      "en duda, enfermo"
+     ],
+     [
+      "Aaron Nesmith",
+      "disponible"
+     ]
+    ],
+    "v": [
+     [
+      "Bradley Beal",
+      "rodilla"
+     ],
+     [
+      "Jordan Miller",
+      "hombro"
+     ],
+     [
+      "Darius Garland",
+      "en duda, tobillo"
+     ],
+     [
+      "Isaiah Jackson",
+      "en duda, enfermo"
+     ],
+     [
+      "Baba Miller",
+      "en duda, pie"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Siakam está en duda por un asunto personal; Toppin fue titular en su lugar en Denver.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/indiana-pacers-encouraging-pascal-siakam-045104846.html"
+    },
+    {
+     "t": "Nesmith ya no aparece en el reporte de lesionados.",
+     "f": "NBC Sports",
+     "u": "https://nbcsports.com/fantasy/basketball/player-news/2026-12-28/aaron-nesmith-ankle-off-injury-report-vs-lac"
+    },
+    {
+     "t": "Garland está en duda y se ha perdido los dos últimos juegos.",
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/los-angeles-clippers/darius-garland-injury-status-clippers-pacers-december-29-2026"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 1.5,
+    "t": "Los Clippers solo han ganado una vez fuera y tienen en duda a Garland, mientras Indiana recupera a Nesmith.",
+    "p": 0.74,
+    "c": 73,
+    "n": "Pacers +1.5"
+   }
+  },
+  "401910214": {
+   "t": 1798544416551,
+   "n1": 1798544416551,
+   "l": [
+    "Miami llega completo, con Giannis Antetokounmpo y Bam Adebayo, y con uno de los mejores ataques de la liga. Su problema está atrás: ha perdido tres seguidos y en los tres le metieron casi 130 o más. Va a querer correr y sacar ventaja temprano, porque suele irse arriba al descanso y aflojar al final.",
+    "Dallas no tiene a Kyrie Irving ni a P.J. Washington, que es de los que ayudan a defender a los grandes de enfrente. Aun así viene ganando casi siempre, con Cooper Flagg cargando el equipo: metió 41 puntos en el último, contra Phoenix. En casa es muy fuerte, domina la pintura y cierra bien los juegos.",
+    "Me imagino un juego de muchos puntos y parejo hasta el final. A Miami le va a ser fácil anotar y difícil frenar a Dallas. Quién gana lo veo muy abierto; ya en octubre Dallas ganó en Miami por cuatro."
+   ],
+   "f": {
+    "l": [
+     [
+      "Kyrie Irving",
+      "rodilla"
+     ],
+     [
+      "P.J. Washington",
+      "dedo"
+     ],
+     [
+      "Dereck Lively II",
+      "pie"
+     ],
+     [
+      "Jett Howard",
+      "rodilla"
+     ],
+     [
+      "Tobi Lawal",
+      "tobillo"
+     ]
+    ],
+    "v": []
+   },
+   "n": [
+    {
+     "t": "Irving y Washington no juegan con Dallas; tampoco Lively ni Howard.",
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401910214/heat-mavericks"
+    },
+    {
+     "t": "Miami no tiene a nadie en su lista de lesionados.",
+     "f": "iHeart Sports",
+     "u": "https://foxsports940.iheart.com/content/2026-12-29-heat-vs-mavericks-injury-report-dec-29/"
+    },
+    {
+     "t": "Flagg hizo 41 puntos y 15 asistencias en el triunfo sobre Phoenix.",
+     "f": "Pick Dawgz",
+     "u": "https://pickdawgz.com/nba-picks/heat-vs-mavericks-prediction-12-29-2026-nba-picks-today"
+    }
+   ],
+   "p": {
+    "id": "GV",
+    "l": 109.5,
+    "t": "Miami tiene a todos sanos y uno de los mejores ataques, contra un Dallas sin Washington para defender a Giannis y Adebayo.",
+    "p": 0.742,
+    "c": 73,
+    "n": "Heat más de 109.5 puntos"
+   }
+  },
+  "401910215": {
+   "t": 1798544416551,
+   "n1": 1798544416551,
+   "l": [
+    "Todo gira en Victor Wembanyama: se torció el tobillo izquierdo en Navidad, no jugó el domingo en Atlanta y está en duda para hoy. San Antonio tampoco tiene a De'Aaron Fox ni a Keldon Johnson. Lo raro es que sin Wembanyama le ganó por 36 a los Hawks, así que tiene con qué, con Stephon Castle, Devin Vassell y Dylan Harper.",
+    "Memphis sigue sin Ty Jerome, su mejor anotador, y se nota contra defensas buenas: con los equipos de arriba casi siempre pierde. A su favor, está en casa, mete bien el triple y hoy sí cuenta con Cameron Boozer, que faltó cuando los Spurs le ganaron ahí mismo por 18 a principios de mes.",
+    "Veo a San Antonio un poco mejor por su defensa, sobre todo si juega Wembanyama. Pero con tres nombres importantes fuera o en duda, y con Memphis que suele crecer en el último cuarto, no me imagino una paliza como la anterior."
+   ],
+   "f": {
+    "l": [
+     [
+      "Ty Jerome",
+      "muslo"
+     ],
+     [
+      "GG Jackson",
+      "pie"
+     ],
+     [
+      "Quinten Post",
+      "tobillo"
+     ],
+     [
+      "Karim Lopez",
+      "muslo"
+     ],
+     [
+      "Richie Saunders",
+      "rodilla"
+     ],
+     [
+      "Kris Murray",
+      "en duda, espalda"
+     ]
+    ],
+    "v": [
+     [
+      "De'Aaron Fox",
+      "muslo"
+     ],
+     [
+      "Keldon Johnson",
+      "muslo"
+     ],
+     [
+      "Jayden Quaintance",
+      "rodilla"
+     ],
+     [
+      "Victor Wembanyama",
+      "en duda, tobillo"
+     ],
+     [
+      "Jordan McLaughlin",
+      "en duda, enfermo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Wembanyama está en duda por el tobillo; se perdió el juego contra Atlanta.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/spurs-victor-wembanyama-remains-questionable-001845161.html"
+    },
+    {
+     "t": "Boozer está de vuelta tras faltar al cruce anterior; Jerome sigue fuera.",
+     "f": "Air Alamo",
+     "u": "https://airalamo.com/spurs-grizzlies-injury-report-wemby-is-questionable-and-memphis-is-still-missing-ty-jerome"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 11.5,
+    "t": "San Antonio va sin Fox ni Johnson, y Memphis, en casa, tiene a Boozer, que faltó en la derrota amplia de este mes.",
+    "p": 0.716,
+    "c": 71,
+    "n": "Grizzlies +11.5"
+   }
   }
  },
- "hecho": 1798540832385
+ "hecho": 1798544416551
 }
