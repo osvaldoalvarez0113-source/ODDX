@@ -1,6 +1,7 @@
 'use strict';
 /* MUSE EN LA LIGA (29-dic-2026, aprobado por Osvaldo): la IA de Meta lee el partido y da su %, y compite con récord aparte.
    node scripts/muse.js carpeta-de-la-liga   → lee liga-registro.json, le pregunta a Muse por los juegos que empiezan en 10 a 75 minutos y guarda muse.json
+   node scripts/muse.js carpeta-de-la-liga probar   → le pregunta por los próximos 2 juegos (uno de fútbol si hay) y enseña lo que contesta; NO guarda nada (muse-probar.yml)
    Una sola lectura por juego y siempre ANTES de que empiece. NO ve el precio, el mercado ni el Modelo OVA: si los viera los copiaría y no se mediría nada.
    No toca ningún % de la app: scripts/liga.js lo anota como competidor «muse», fuera del consenso, de la mezcla, de «mismos juegos» y de los ascensos.
    Sin la clave MUSE_API_KEY (GitHub Secrets) no hace nada. Topes: 8 juegos por vuelta, 40 al día (Houston) y 3 dólares al mes. */
@@ -50,17 +51,18 @@ if (require.main !== module) return;
 /* ---------- corrida ---------- */
 process.env.TZ = 'America/Chicago';   /* solo al correrlo: scripts/liga.js carga este archivo y no debe cambiar de hora */
 (async () => {
-  const dir = process.argv[2], f = path.join(dir, 'muse.json'), ahora = Date.now(), clave = process.env.MUSE_API_KEY || '';
+  const dir = process.argv[2], probar = process.argv[3] === 'probar', f = path.join(dir, 'muse.json'), ahora = Date.now(), clave = process.env.MUSE_API_KEY || '';
   const leer = (a, d) => { try { return JSON.parse(fs.readFileSync(a, 'utf8')); } catch (e) { return d; } };
   let M = leer(f, null); if (!M || !M.juegos || !M.uso) M = vacio();
-  const guarda = () => fs.writeFileSync(f, JSON.stringify(M));   /* después de cada juego: si GitHub corta el paso, no se pierde lo pagado */
-  const cierra = (estado, txt) => { M.estado = estado; M.generado = new Date(ahora).toISOString(); Object.keys(M.juegos).forEach(k => { if (ahora - M.juegos[k].ts > 400 * 864e5) delete M.juegos[k]; }); fs.writeFileSync(f, JSON.stringify(M)); console.log('muse: ' + txt); };
+  const guarda = () => probar ? 0 : fs.writeFileSync(f, JSON.stringify(M));   /* después de cada juego: si GitHub corta el paso, no se pierde lo pagado */
+  const cierra = (estado, txt) => { M.estado = estado; M.generado = new Date(ahora).toISOString(); Object.keys(M.juegos).forEach(k => { if (ahora - M.juegos[k].ts > 400 * 864e5) delete M.juegos[k]; }); guarda(); console.log('muse: ' + txt); };
   if (!clave) return cierra('sin-clave', 'falta el secreto MUSE_API_KEY; no compite todavía');
-  const l = tocan(leer(path.join(dir, 'liga-registro.json'), { items: {} }).items, M, ahora), n = cupo(M, ahora);
+  const items = leer(path.join(dir, 'liga-registro.json'), { items: {} }).items, van = Object.values(items).filter(i => !i.res && i.dep !== 'tenis' && i.ts > ahora + 6e5).sort((a, b) => a.ts - b.ts);
+  const l = probar ? [van.find(i => i.dep === 'futbol'), van.find(i => i.dep !== 'futbol')].filter(Boolean) : tocan(items, M, ahora), n = probar ? 2 : cupo(M, ahora);
   if (!l.length || !n) return cierra(n || !(M.uso[mes(ahora)] && M.uso[mes(ahora)].usd >= TOPE.mes) ? (M.estado && M.estado.indexOf('error') === 0 ? M.estado : 'bien') : 'tope', l.length + ' juegos tocan · cupo ' + n);
   const red = global.fetch; global.fetch = (u, o) => /^valores-nba\.json/.test(String(u)) ? Promise.resolve({ ok: true, status: 200, json: async () => leer(path.join(R, 'valores-nba.json'), {}) }) : red(u, o);
   const A = require('./agente.js'), K = require('./contexto.js'), C = require(R + '/calculadora.js'), T = require(R + '/tiempo.js'), G = {}, rutas = new Set(l.map(i => i.ruta.split('/').pop()));
-  await C.enFila(C.LIGAS.filter(x => rutas.has(x.dep === 'fut' ? x.slug : x.dep)).flatMap(x => [...new Set([ahora, ahora + VENTANA[1]].map(T.diaJuego))].map(d => [x, d])), 5, async ([x, d]) => { const j = await C.callado(C.pedir(C.url.dia(x, d))); if (j) T.leerJuegos(j, x).forEach(z => { if (z.st === 'pre' && !z.anulado) G[DEP[z.dep] + '|' + z.id] = z; }); });
+  await C.enFila(C.LIGAS.filter(x => rutas.has(x.dep === 'fut' ? x.slug : x.dep)).flatMap(x => [...new Set([ahora, ahora + VENTANA[1]].concat(probar ? l.map(i => i.ts) : []).map(T.diaJuego))].map(d => [x, d])), 5, async ([x, d]) => { const j = await C.callado(C.pedir(C.url.dia(x, d))); if (j) T.leerJuegos(j, x).forEach(z => { if (z.st === 'pre' && !z.anulado) G[DEP[z.dep] + '|' + z.id] = z; }); });
   const LE = await C.callado(C.pedir('https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/lecturas/lecturas.json')), prensa = g => noticias(LE && LE.partidos && LE.partidos[g.id], g, ahora);
   let bien = 0, corta = '', con = 0; const notas = [];
   await C.enFila(l.filter(i => G[i.id]).slice(0, n), 4, async it => {
@@ -70,9 +72,9 @@ process.env.TZ = 'America/Chicago';   /* solo al correrlo: scripts/liga.js carga
       if (!datos) { notas.push(it.id + ': sin datos de ESPN'); return; }
       const pr = prensa(g), cuerpo = JSON.stringify(pregunta(g, datos, ex, pr)); let r;
       for (let i = 0; i < 2; i++) { r = await red(URL_API, { method: 'POST', headers: { authorization: 'Bearer ' + clave, 'content-type': 'application/json' }, body: cuerpo, signal: AbortSignal.timeout(60e3) }); if (r.status !== 429 && r.status < 500) break; await new Promise(q => setTimeout(q, 6e3)); }
-      if (!r.ok) { if ([400, 401, 402, 403, 404].includes(r.status)) corta = 'error-' + r.status; notas.push(it.id + ': Meta contestó ' + r.status); return; }
+      if (!r.ok) { if ([400, 401, 402, 403, 404].includes(r.status)) corta = 'error-' + r.status; const e = probar ? String(await r.text().catch(() => '')).split(clave).join('***').slice(0, 300) : ''; notas.push(it.id + ': Meta contestó ' + r.status + (e ? ' ' + e : '')); return; }
       const j = await r.json(); gasto(M, j.usage, ahora); guarda();
-      const z = lee((((j.choices || [])[0] || {}).message || {}).content, g.dep === 'fut'), t = Date.now(); if (!z) { notas.push(it.id + ': respuesta que no sirve'); return; }
+      const z = lee((((j.choices || [])[0] || {}).message || {}).content, g.dep === 'fut'), t = Date.now(); if (probar) console.log(g.h.n + ' – ' + g.a.n + ' → ' + JSON.stringify(z) + ' · ' + JSON.stringify(j.usage) + ' · noticias: ' + (pr ? 'sí' : 'no')); if (!z) { notas.push(it.id + ': respuesta que no sirve'); return; }
       if (t < it.ts) { M.juegos[it.id] = { t, ts: it.ts, p: z.p, x: z.x, m: MODELO, pr: pr ? 1 : 0 }; bien++; if (pr) con++; guarda(); }
     } catch (e) { notas.push(it.id + ': ' + (e.name === 'TimeoutError' ? 'tardó mucho' : 'falló la conexión')); }
   });

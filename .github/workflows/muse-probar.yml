@@ -1,0 +1,22 @@
+name: Probar Muse
+
+# Solo a mano: le pregunta a Muse por dos juegos que vienen y enseña lo que contesta en el registro. No guarda nada ni cuenta en la liga.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          mkdir -p /tmp/liga && git fetch -q --depth 1 origin liga && git show FETCH_HEAD:liga-registro.json > /tmp/liga/liga-registro.json
+          node scripts/muse.js /tmp/liga probar
+        env:
+          MUSE_API_KEY: ${{ secrets.MUSE_API_KEY }}
