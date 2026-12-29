@@ -446,111 +446,123 @@
    ]
   },
   "401879186": {
-   "t": 1798542022116,
+   "t": 1798570836148,
    "n1": 1798542022116,
    "j": {
     "id": "XV",
     "l": null
    },
    "v": "pasa",
-   "c": "Brighton llega casi completo y en gran momento",
-   "m": "Los datos de la jugada cuadran. Spurs viene de ganarle a Bournemouth y juega en casa, pero no encontré una razón fuerte para dejarla.",
+   "c": "Spurs cambia a seis y no están Tonali ni Kudus",
+   "m": "La alineación oficial de Spurs confirma lo que dice OVA: Maddison y Solanke van a la banca, y Tonali y Kudus ni aparecen en la lista.",
    "d": [
     [
-     "Brighton",
-     "Falta Dunk, y Mitoma apenas volvió a entrenar. Se espera el mismo equipo que le ganó 4-0 a Fulham."
-    ],
-    [
-     "Spurs",
-     "Se espera a Kinsky, Porro, Van de Ven, Tonali y Kudus. En Maddison no coinciden las alineaciones probables. Siguen fuera Simons, Odobert y Savio."
+     "Alineación de Spurs",
+     "El club anunció seis cambios desde el triunfo contra Bournemouth."
     ],
     [
      "Precio",
-     "Spurs bajó desde que abrió, a favor de la jugada. No encontré una noticia que lo explique."
+     "Spurs bajó bastante. Los seis cambios pueden explicarlo, pero no vi una fuente que lo diga."
+    ],
+    [
+     "Brighton",
+     "Falta Boscagli en la defensa y Ayari empieza en la banca. No vi el motivo de lo de Boscagli."
+    ],
+    [
+     "En contra",
+     "Marmoush y Tel sí empiezan, y Maddison y Solanke pueden entrar después."
     ]
    ],
    "n": [
     {
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/spurs/injury-news/team-news/tottenham-vs-brighton-injury-suspension-list-predicted-xis_611905.html"
-    },
-    {
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/tottenham-vs-brighton-lineups-team-news-solanke-marmoush-dunk-29-december.html"
+     "f": "Tottenham Hotspur",
+     "u": "https://www.tottenhamhotspur.com/news/1272352/confirmed-line-ups-spurs-vs-brighton-december-2026-premier-league"
     }
    ]
   },
   "401879190": {
-   "t": 1798549237421,
+   "t": 1798570836148,
    "n1": 1798549237421,
    "j": {
     "id": "u35",
     "l": null
    },
    "v": "pasa",
-   "c": "Hull sin McBurnie, su goleador, y Leeds anota poco fuera",
-   "m": "Lo que falta en ataque apoya un partido de pocos goles. El riesgo es la defensa de Hull, que puede salir sin laterales naturales.",
+   "c": "A Hull le falta McBurnie, su goleador, y Leeds mete poco fuera",
+   "m": "Con las alineaciones ya puestas, lo que falta es sobre todo ataque de Hull. No encontré nada que haga pensar en un partido de muchos goles.",
    "d": [
     [
-     "Ataque de Hull",
-     "McBurnie está fuera por lesión según tres previas."
+     "McBurnie",
+     "Fuera por el muslo. Lleva 7 de los goles de Hull esta temporada."
     ],
     [
      "Defensa de Hull",
-     "Norton-Cuffy está suspendido; Coyle, Giles y Mendy están en duda. Leeds puede atacar por las bandas."
+     "Es el riesgo: no están Coyle ni Mendy, y Norton-Cuffy cumple suspensión. Giles, que era duda, sí empieza."
     ],
     [
-     "Leeds",
-     "Vuelve Ampadu, que protege a la defensa. Gudmundsson está en duda."
+     "Leeds de visita",
+     "Se quedó sin meter en cinco de sus últimas seis salidas."
     ],
     [
-     "Fuera de casa",
-     "Leeds se quedó sin anotar en cinco de sus últimas seis salidas de liga."
+     "En contra",
+     "Hull lleva siete partidos seguidos metiendo gol."
     ]
    ],
    "n": [
     {
-     "f": "Football365",
-     "u": "https://www.football365.com/match-preview/hull-vs-leeds-prediction-the-tigers-to-continue-their-unbeaten-home-record"
+     "f": "EPLsite",
+     "u": "https://www.eplsite.net/match/hull-vs-leeds-2026-12-29"
     },
     {
      "f": "The False 9",
      "u": "https://thefalse9.com/2026/12/hull-city-vs-leeds-united-lineups-team-news-ampadu-norton-cuffy-29-december.html"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/soccer/articles/hull-city-vs-leeds-united-043000210.html"
     }
    ]
   },
   "401879192": {
-   "t": 1798542022116,
+   "t": 1798570836148,
    "n1": 1798542022116,
    "j": {
     "id": "V",
     "l": null
    },
    "v": "pasa",
-   "c": "City va con Haaland; la duda es quién ataja",
-   "m": "Everton recupera a Garner y City quizá cambie de portero, pero no alcanza para tumbarla: Everton lleva siete de liga sin ganar.",
+   "c": "Se espera a Haaland de titular y Everton viene en mala racha",
+   "m": "Los datos de OVA cuadran. La duda es el portero de City y cuántos descansan, pero no alcanza para tumbarla.",
    "d": [
     [
-     "Portero de City",
-     "Donnarumma está en duda por sus errores. Una alineación probable lo pone a él y otra pone a Rulli."
-    ],
-    [
      "Haaland",
-     "El técnico habló de darle descanso, pero las dos alineaciones probables lo ponen de titular."
+     "Las tres previas lo ponen de titular. Ha marcado en sus últimos siete partidos. Falta la alineación oficial."
     ],
     [
-     "Everton",
-     "Garner vuelve de suspensión. Grealish no puede jugar contra su club y Norgaard sigue lesionado."
+     "Portero de City",
+     "Maresca dejó abierto darle descanso a Donnarumma; podría salir Rulli."
+    ],
+    [
+     "Bajas",
+     "City no tiene a Kovacic. Everton no tiene a Nørgaard, y Grealish no puede jugar contra su club."
+    ],
+    [
+     "En contra",
+     "Everton recupera a Garner y City puede mover varias piezas."
     ]
    ],
    "n": [
     {
      "f": "Sports Illustrated",
-     "u": "https://www.si.com/soccer/everton-vs-man-city-predicted-lineups-premier-league-12-29-26/app/"
+     "u": "https://www.si.com/soccer/everton-vs-man-city-predicted-lineups-premier-league-12-29-26"
     },
     {
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/everton/injury-news/team-news/everton-vs-man-city-injury-suspension-list-predicted-xis_611920.html"
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/soccer/articles/man-city-starting-xi-vs-152000702.html"
+    },
+    {
+     "f": "Khel Now",
+     "u": "https://khelnow.com/football/everton-vs-manchester-city-preview-premier-league-202612"
     }
    ]
   },
@@ -1610,27 +1622,31 @@
    ]
   },
   "401893027": {
-   "t": 1798549237421,
+   "t": 1798570836148,
    "n1": 1798549237421,
    "j": {
-    "id": "UL",
+    "id": "UV",
     "l": 3.5
    },
-   "v": "pasa",
-   "c": "Mammoth llega seco, aunque puede no salir Hellebuyck",
-   "m": "Utah no anota antes del tercer periodo desde el 17 de diciembre. Ojo con el portero: un medio local espera a Jake Allen y no a Hellebuyck.",
+   "v": "opinion",
+   "c": "Se apoya en una mala racha: Devils es el segundo que más mete",
+   "m": "Devils lleva cuatro juegos metiendo poco, pero sigue creando y tiene a sus figuras. Enfrente va una defensa floja y un portero que para poco.",
    "d": [
     [
-     "Portero de Devils",
-     "Sin confirmar. New Jersey Hockey Now proyecta a Allen, que jugó el domingo; Hellebuyck es la otra opción."
+     "La racha",
+     "Metió 6 goles en cuatro derrotas, pero en la última tiró 34 veces contra 16 de Boston."
     ],
     [
-     "Ataque de Utah",
-     "Viene de quedarse en cero en Los Ángeles y Keller lleva 10 juegos sin gol."
+     "Quién juega",
+     "Jack Hughes, Hischier y Bratt salen en las líneas previstas. Glass está en duda."
     ],
     [
-     "Defensa de Devils",
-     "Pesce sigue fuera; Kovacevic viaja con el equipo y se acerca a volver."
+     "Portero de Utah",
+     "Se espera a Vejmelka, sin confirmar. Esta temporada para menos que lo que paran los de Devils."
+    ],
+    [
+     "A favor de la jugada",
+     "Devils solo pasó de 3 goles en uno de sus últimos cinco."
     ]
    ],
    "n": [
@@ -1639,8 +1655,8 @@
      "u": "https://newjerseyhockeynow.com/devils-game-41-projected-lines-how-to-watch-vs-mammoth/"
     },
     {
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-new-jersey-devils-at-utah-mammoth-with-line-combinations-12-29-2026/"
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies"
     }
    ]
   },
@@ -1676,49 +1692,6 @@
     {
      "f": "Puckwired",
      "u": "https://www.puckwired.com/game-coverage/game-previews/maple-leafs-vs-ducks-prediction-picks-2026-12-29/"
-    }
-   ]
-  },
-  "401909098": {
-   "t": 1798225132010,
-   "n1": 1798225132010,
-   "j": {
-    "id": "GL",
-    "l": 109.5
-   },
-   "v": "pasa",
-   "c": "Boston llega completo y no hallé razón seria para tumbarla",
-   "m": "Tatum, Paul George y White salen como titulares probables. Lo único en contra es que Boston juega lento y pierde balones, y no alcanza para pararla.",
-   "d": [
-    [
-     "Quién juega en Boston",
-     "Solo falta Amari Williams, por las muelas del juicio. Tatum, Paul George y Derrick White aparecen en el quinteto probable."
-    ],
-    [
-     "Quién juega en Miami",
-     "Llega sin bajas. Wiggins, que tenía molestias en la espalda, quedó disponible."
-    ],
-    [
-     "Lo mejor en contra",
-     "Boston es de los equipos más lentos de la liga y ha perdido bastantes balones en su racha. Miami, en cambio, es el que más rápido juega."
-    ],
-    [
-     "Cómo llega Miami",
-     "Chicago le metió 143 puntos el 23 de diciembre. Es el primer cruce entre los dos esta temporada."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/boston-celtics-vs-miami-heat-132133253.html"
-    },
-    {
-     "f": "Covers",
-     "u": "https://www.covers.com/nba/heat-vs-celtics-prediction-picks-dec-25-2026"
-    },
-    {
-     "f": "Hot Hot Hoops",
-     "u": "https://hothothoops.com/2026/12/25/miami-heat-boston-celtics-christmas-day-preview-how-watch/"
     }
    ]
   },
@@ -2710,37 +2683,45 @@
    ]
   },
   "401910213": {
-   "t": 1798542022116,
+   "t": 1798570836148,
    "n1": 1798542022116,
    "j": {
-    "id": "PL",
-    "l": 1.5
+    "id": "GV",
+    "l": 99.5
    },
    "v": "pasa",
-   "c": "Siakam y Garland en duda; lo demás cuadra",
-   "m": "Los récords y las bajas son ciertos. El riesgo es que Siakam no juegue y Garland sí, pero todavía no está decidido.",
+   "c": "Garland está en duda, pero Ingram ya salió de la lista de lesionados",
+   "m": "El riesgo es que Clippers ataque sin Garland. Aun así, sin él hizo 117 el domingo, y a Pacers ya le anotó 124 este mes.",
    "d": [
     [
+     "Garland",
+     "Tobillo. No jugó los dos últimos y las previas lo dan en duda; el dato más nuevo de OVA lo pone difícil."
+    ],
+    [
+     "Ingram",
+     "Ya no aparece en el reporte de lesionados de Clippers."
+    ],
+    [
      "Siakam",
-     "En duda por asuntos personales. Faltó el domingo y Pacers perdió por 23 con Denver."
+     "En duda por motivos personales; se decide cerca del juego."
     ],
     [
-     "Clippers",
-     "Garland está en duda por el tobillo. Ingram ya no sale en el reporte, así que se espera que juegue."
-    ],
-    [
-     "Nesmith",
-     "No jugó el domingo por el tobillo, pero ya no sale en el reporte de hoy."
+     "En contra",
+     "Clippers es de los ataques más flojos de la liga y en dos de sus últimos cinco hizo 100 o menos."
     ]
    ],
    "n": [
     {
-     "f": "107.5 The Game",
-     "u": "https://www.1075thegame.com/2026/12/28/pacers-to-focus-on-details-in-visit-from-sinking-clippers/"
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/indiana-pacers/injury-report-vs-clippers-december-29/"
     },
     {
      "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/pacers-announce-pascal-siakams-status-222632111.html"
+     "u": "https://sports.yahoo.com/nba/articles/clippers-injury-report-vs-pacers-153933995.html"
+    },
+    {
+     "f": "Wire Report",
+     "u": "https://wire.report/article/garland-siakam-questionable-as-clippers-visit-pacers-tuesday-2026-12-29"
     }
    ]
   },
@@ -2940,5 +2921,5 @@
    ]
   }
  },
- "hecho": 1798567285472
+ "hecho": 1798570836148
 }
