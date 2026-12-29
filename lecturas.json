@@ -1,126 +1,5 @@
 {
  "partidos": {
-  "401873140": {
-   "t": 1798159160248,
-   "n1": 1798112351362,
-   "l": [
-    "Los dos ya están eliminados, así que esto es más de orgullo que de tabla. Philadelphia sale con Tanner McKee de mariscal: Jalen Hurts está en la lista de lesionados y Joe Milton se lastimó el tobillo contra Seattle. Tampoco está Saquon Barkley, y Will Shipley sigue fuera, así que la carrera queda casi toda para Tank Bigsby, con A.J. Dillon recién subido al equipo. Lo lógico es que intenten correr, soltar la pelota rápido y apoyarse en DeVonta Smith y en Dallas Goedert, que vuelve.",
-    "El problema es que esa línea ha dejado que le tumben mucho al mariscal, y enfrente viene Will Anderson Jr. Houston tiene la mejor defensa en ese duelo, pero su ataque tampoco convence: casi no corre bien, C.J. Stroud perdió tres balones la semana pasada y en sus tres derrotas seguidas no pasó de 19 puntos. Y hoy sale sin dos guardias, Ed Ingram y Wyatt Teller, y sin Tank Dell. A los Eagles les faltan los esquineros Riq Woolen y Jonathan Jones, pero Jalen Carter y Kelee Ringo sí juegan. Carter no entrenó en toda la semana, así que no se sabe cuánto va a aguantar.",
-    "Además se espera lluvia fuerte y viento. Me imagino un juego cerrado y trabado, con Houston un poco mejor por su defensa, pero sin una lluvia de puntos. Lo que no cuadra: Philadelphia metió 38 y 39 en dos juegos hace poco, aunque fue antes de quedarse sin Milton. El riesgo es que McKee regale balones cerca de su zona y Houston anote fácil."
-   ],
-   "f": {
-    "l": [
-     [
-      "Jalen Hurts",
-      "lista de lesionados"
-     ],
-     [
-      "Joe Milton III",
-      "tobillo"
-     ],
-     [
-      "Saquon Barkley",
-      "cuello"
-     ],
-     [
-      "Will Shipley",
-      "abdomen"
-     ],
-     [
-      "Darius Cooper",
-      "rodilla"
-     ],
-     [
-      "Riq Woolen",
-      "muslo"
-     ],
-     [
-      "Jonathan Jones",
-      "tobillo"
-     ],
-     [
-      "Byron Young",
-      "pectoral"
-     ],
-     [
-      "Grant Calcaterra",
-      "decisión del técnico"
-     ],
-     [
-      "Ajani Cornelius",
-      "decisión del técnico"
-     ],
-     [
-      "Jalen Carter",
-      "disponible"
-     ],
-     [
-      "Kelee Ringo",
-      "disponible"
-     ],
-     [
-      "Dallas Goedert",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Tank Dell",
-      "abdomen"
-     ],
-     [
-      "Ed Ingram",
-      "tobillo"
-     ],
-     [
-      "Wyatt Teller",
-      "inactivo, sin motivo publicado"
-     ],
-     [
-      "Tommy Togiai",
-      "cadera"
-     ],
-     [
-      "Henry To'oTo'o",
-      "mano y hombro"
-     ],
-     [
-      "Marlin Klein",
-      "conmoción"
-     ],
-     [
-      "Jaden Crumedy",
-      "inactivo, sin motivo publicado"
-     ],
-     [
-      "David Montgomery",
-      "lista de lesionados, pie"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Tanner McKee será el mariscal titular de los Eagles porque Joe Milton no puede jugar por el tobillo.",
-     "f": "Philadelphia Eagles",
-     "u": "https://www.philadelphiaeagles.com/news/texans-vs-eagles-injury-report-2026-week-16-christmas-eve"
-    },
-    {
-     "t": "Jalen Carter y Kelee Ringo juegan con los Eagles; Houston sale sin Tank Dell ni los guardias Ed Ingram y Wyatt Teller.",
-     "f": "Philadelphia Eagles",
-     "u": "https://www.philadelphiaeagles.com/news/texans-vs-eagles-inactives-nfl-week-16-thursday-night-football-christmas-eve-saquon-barkley-nolan-smith-joe-milton"
-    },
-    {
-     "t": "Se esperaba lluvia fuerte y viento en Philadelphia para la noche del partido.",
-     "f": "NBC10 Philadelphia",
-     "u": "https://www.nbcphiladelphia.com/weather/stories-weather/live-updates-christmas-eve-storm-pennsylvania-delaware-new-jersey-shore/4516955/"
-    }
-   ],
-   "p": {
-    "id": "ninguna",
-    "l": null,
-    "t": "Veo a Houston un poco mejor, pero sin dos guardias, con Carter enfrente y bajo la lluvia no me fío de su ataque para darlo por ganador."
-   }
-  },
   "401873141": {
    "t": 1798220311780,
    "n1": 1798195212949,
@@ -3534,18 +3413,18 @@
    }
   },
   "401893018": {
-   "t": 1798461591297,
+   "t": 1798508353569,
    "n1": 1798461591297,
    "l": [
-    "Vancouver es el último de su división y está muy golpeado: no están Pettersson, su centro principal, ni DeBrusk, ni Chytil, ni Buium en la defensa. Ya era un equipo que tira poco, y sin ellos casi todo el ataque pasa por Boeser y Lekkerimaki.",
-    "Los Kings vienen de ganarle 4-0 a Utah con dos goles de Kempe, que está en gran momento, y tienen a Panarin para crear. Van a querer el disco y meter tiros, porque a los Canucks les entran muchos. Su problema está en su propia portería: Kuemper sigue lesionado y el peso cae en Forsberg, que ha tapado bien. También les falta Mikey Anderson atrás.",
-    "Lo que no cuadra es que Vancouver ya les ganó 3-2 en Los Ángeles este mes, así que no es un paseo. Me imagino a los Kings mandando y a los Canucks aguantando, con pocas llegadas para hacer muchos goles. El portero de los Kings no estaba confirmado en lo que leí."
+    "Vancouver es el último de su división y está muy golpeado: no están Pettersson, su centro principal, ni DeBrusk, ni Chytil, ni Buium en la defensa, y ahora tampoco Bains. Ya era un equipo que tira poco, y sin ellos casi todo el ataque pasa por Boeser y Lekkerimaki, que sí están en la alineación prevista. El Pettersson que aparece ahí es el defensa, que se llama igual.",
+    "Los Kings vienen de ganarle 4-0 a Utah con dos goles de Kempe, que está en gran momento, y tienen a Panarin para crear. Van a querer el disco y meter tiros, porque a los Canucks les entran muchos. En la portería se espera a Forsberg, que viene de dejar en cero a Utah; Kuemper sigue lesionado. Atrás falta Mikey Anderson y entra Ceci. Haula se decide a última hora.",
+    "Lo que no cuadra es que Vancouver ya les ganó 3-2 en Los Ángeles este mes, con Forsberg en la portería, así que no es un paseo. Me imagino a los Kings mandando y a los Canucks aguantando, con pocas llegadas para hacer muchos goles. El portero de Vancouver no estaba confirmado en lo que leí."
    ],
    "f": {
     "l": [
      [
       "Elias Pettersson",
-      "cabeza según FOX; otra fuente dice parte alta"
+      "el centro, parte alta del cuerpo"
      ],
      [
       "Jake DeBrusk",
@@ -3565,7 +3444,7 @@
      ],
      [
       "Arshdeep Bains",
-      "en duda, día a día"
+      "parte alta del cuerpo"
      ]
     ],
     "v": [
@@ -3575,32 +3454,36 @@
      ],
      [
       "Mikey Anderson",
-      "defensa, en la lista de lesionados"
+      "defensa, parte baja del cuerpo"
+     ],
+     [
+      "Erik Haula",
+      "en duda, se decide a última hora"
      ]
     ]
    },
    "n": [
     {
-     "t": "Los Canucks siguen sin Pettersson, DeBrusk, Buium y Chytil; los Kings, sin Kuemper.",
-     "f": "FOX Sports",
-     "u": "https://www.foxsports.com/articles/nhl/kings-visit-the-canucks-after-kempes-2goal-game"
+     "t": "Bains también queda fuera de los Canucks y Fix-Wolansky entra en su lugar.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/los-angeles-kings-vancouver-canucks-game-preview-december-28-2026"
     },
     {
-     "t": "Los Kings vienen de ganarle 4-0 a Utah con dos goles de Kempe.",
-     "f": "FOX Sports",
-     "u": "https://www.foxsports.com/articles/nhl/kings-visit-the-canucks-after-kempes-2goal-game"
+     "t": "Se espera que Forsberg repita en la portería de los Kings; Haula se decide a última hora.",
+     "f": "LA Kings Insider",
+     "u": "https://lakingsinsider.com/2026/12/28/12-28-preview-anderson-to-ir-haula-ceci-to-play-revange-game-forsbergs-play-kempe-nhl-star/"
     },
     {
-     "t": "Vancouver es de los equipos que menos tiran por juego en la liga.",
-     "f": "Pick Dawgz",
-     "u": "https://pickdawgz.com/nhl-picks/kings-vs-canucks-prediction-12-28-2026-todays-nhl-picks/"
+     "t": "Mikey Anderson va a la lista de lesionados y Ceci vuelve a la defensa de los Kings.",
+     "f": "LA Kings Insider",
+     "u": "https://lakingsinsider.com/2026/12/28/12-28-preview-anderson-to-ir-haula-ceci-to-play-revange-game-forsbergs-play-kempe-nhl-star/"
     }
    ],
    "p": {
     "id": "UL",
     "l": 3.5,
-    "t": "Los Canucks juegan sin Pettersson, DeBrusk ni Chytil y ya eran de los que menos tiran y menos goles hacen.",
-    "p": 0.726,
+    "t": "Los Canucks juegan sin Pettersson, DeBrusk, Chytil ni Bains y ya eran de los que menos tiran y menos goles hacen.",
+    "p": 0.733,
     "c": 73,
     "n": "Canucks menos de 3.5 goles"
    }
@@ -5511,11 +5394,11 @@
    }
   },
   "401910209": {
-   "t": 1798461591297,
+   "t": 1798508353569,
    "n1": 1798461591297,
    "l": [
-    "Golden State llega a Phoenix casi sin veteranos. Curry se lastimó la rodilla derecha el domingo, al final del triunfo por un punto sobre Minnesota, y no juega. Tampoco van Draymond Green ni Horford, que descansan, ni Melton, por la rodilla. El peso queda en el novato Lendeborg, que viene de 28 puntos y de cerrar ese partido, y en Podziemski. Además, jugaron anoche.",
-    "Phoenix va a buscar a Booker, que anda encendido: metió 31 en Dallas y ha pasado de 40 en noches recientes. Descansó un día y arranca una serie de cinco juegos en casa. Le falta Dillon Brooks, que hace 17 puntos por juego, y por eso Lendeborg puede tener una buena noche.",
+    "Golden State llega a Phoenix casi sin veteranos. Curry tiene un golpe en el hueso de la rodilla derecha: no juega hoy y van a ir viendo día a día. Tampoco van Draymond Green ni Horford, a los que cuidan por la espalda, ni Melton, por la rodilla. El peso queda en el novato Lendeborg, que viene de 28 puntos, y en Podziemski, con Brandon Williams, Gui Santos y Bassey como los otros titulares que se esperan. Además, jugaron anoche.",
+    "Phoenix va a buscar a Booker, que anda encendido y sale de titular junto a Bridges y Murray. Los otros dos puestos no están claros: una fuente pone a Dunn y Maluach, y otra a Kennard e Ighodaro. Sigue sin Dillon Brooks, que hace 17 puntos por juego, y por eso Lendeborg puede tener una buena noche.",
     "Lo que no me deja tranquilo es que los Suns tampoco han sido sólidos: en Dallas perdieron una ventaja de 14 y en casa tienen marca perdedora. Aun así, me imagino a Phoenix sacando ventaja cuando a los Warriors se les acabe la banca y las piernas, más que un final apretado."
    ],
    "f": {
@@ -5536,15 +5419,15 @@
     "v": [
      [
       "Stephen Curry",
-      "se lastimó la rodilla derecha el domingo"
+      "golpe en el hueso de la rodilla derecha"
      ],
      [
       "Draymond Green",
-      "descansa, segundo juego en dos noches"
+      "lo cuidan por la espalda"
      ],
      [
       "Al Horford",
-      "descansa"
+      "lo cuidan por la espalda"
      ],
      [
       "De'Anthony Melton",
@@ -5566,27 +5449,27 @@
    },
    "n": [
     {
-     "t": "Curry queda fuera ante los Suns; el lunes le hacen una resonancia en la rodilla.",
-     "f": "95.3 The Score",
-     "u": "https://www.953thescore.com/2026/12/28/warriors-will-be-without-injured-stephen-curry-at-suns/"
+     "t": "Curry, Green, Horford y Melton están fuera; los Suns siguen sin Brooks, Peat ni Mark Williams.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/warriors-vs-suns-injury-report-203156099.html"
+    },
+    {
+     "t": "Booker, Bridges y Murray salen de titulares; Gillespie viene de la banca.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/warriors-vs-suns-injury-report-203156099.html"
     },
     {
      "t": "Sin Curry, los Warriors han perdido sus siete juegos de visita, todos por 9 puntos o más.",
      "f": "Squawka",
      "u": "https://squawka.com/ca/news/nba/warriors-vs-suns-prediction-team-news"
-    },
-    {
-     "t": "Booker metió 31 en Dallas, pero los Suns dejaron ir una ventaja de 14.",
-     "f": "95.3 The Score",
-     "u": "https://www.953thescore.com/2026/12/28/warriors-will-be-without-injured-stephen-curry-at-suns/"
     }
    ],
    "p": {
     "id": "L",
     "l": null,
     "t": "Los Warriors van sin Curry, Green, Horford ni Melton, jugaron anoche y han perdido los siete juegos de visita sin Curry.",
-    "p": 0.768,
-    "c": 77,
+    "p": 0.745,
+    "c": 75,
     "n": "Gana Suns"
    }
   },
@@ -5675,5 +5558,5 @@
    }
   }
  },
- "hecho": 1798504738097
+ "hecho": 1798508353569
 }
