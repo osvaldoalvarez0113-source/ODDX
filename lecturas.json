@@ -3967,6 +3967,233 @@
     "n": "Rangers menos de 4.5 goles"
    }
   },
+  "401893023": {
+   "t": 1798555259130,
+   "n1": 1798555259130,
+   "l": [
+    "Carolina llega a repetir lo del último cruce, cuando le ganó 8-2 a estos mismos Penguins. Es el mejor ataque de la liga contra una de las defensas que más goles deja, y además casi no presta el disco: a Carolina le tiran muy poco.",
+    "Lo que lo complica es el cansancio: Carolina jugó anoche en casa contra Tampa, ganó 6-2 y tuvo que viajar, mientras Pittsburgh llega descansado. Apunta en la red Brandon Bussi, el suplente, aunque ha parado bien. A Pittsburgh le regresa Evgeni Malkin después de perderse tres juegos, pero sigue sin Rickard Rakell. Girard, Chinakhov y van Riemsdyk ya entrenaron y no está claro cuántos juegan. Tampoco está anunciado quién ataja por los Penguins.",
+    "Me imagino a unos Penguins con más orgullo que la última vez, sobre todo al principio, pero con pocas llegadas claras. Carolina debería mandar con el disco y Pittsburgh sufrir para hacer muchos goles."
+   ],
+   "f": {
+    "l": [
+     [
+      "Rickard Rakell",
+      "baja, parte alta del cuerpo, semana a semana"
+     ],
+     [
+      "Evgeni Malkin",
+      "disponible"
+     ],
+     [
+      "Samuel Girard",
+      "en duda, ya entrenó"
+     ],
+     [
+      "Egor Chinakhov",
+      "en duda, ya entrenó"
+     ],
+     [
+      "Trevor van Riemsdyk",
+      "en duda, ya entrenó"
+     ]
+    ],
+    "v": []
+   },
+   "n": [
+    {
+     "t": "Rakell sigue fuera y Malkin vuelve tras perderse tres juegos",
+     "f": "Cardiac Cane",
+     "u": "https://cardiaccane.com/hurricanes-penultimate-game-of-2026-pits-them-against-angry-penguins-squad"
+    },
+    {
+     "t": "Carolina jugó anoche en casa y le ganó 6-2 a Tampa",
+     "f": "Cardiac Cane",
+     "u": "https://cardiaccane.com/hurricanes-penultimate-game-of-2026-pits-them-against-angry-penguins-squad"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 3.5,
+    "t": "Pittsburgh sigue sin Rakell y enfrente tiene a la mejor defensa de la liga, la que menos deja tirar.",
+    "p": 0.694,
+    "c": 72,
+    "n": "Penguins menos de 3.5 goles"
+   }
+  },
+  "401893024": {
+   "t": 1798555259130,
+   "n1": 1798555259130,
+   "l": [
+    "Vegas es más equipo en casi todo, y Chicago es de los que menos goles hacen en la liga. Sin Connor Bedard, operado del hombro, a los Blackhawks les cuesta mucho crear: tiran poco y pasan largos ratos defendiendo.",
+    "Y hoy podrían estar todavía más cortos. Patrick Kane volvió el domingo después de once juegos fuera, pero ayer descansó y está en duda; Teuvo Teravainen se lastimó ese mismo domingo y también está en duda. Del otro lado, Vegas no llega fresco: perdió anoche en Minnesota en tiempo extra y ha perdido cuatro de sus últimos cinco. Además, para el juego de ayer tenía lastimados a Victor Olofsson, Rasmus Andersson y Brett Howden, y no encontré que ninguno esté listo para hoy.",
+    "Me imagino un Vegas con el control pero sin apretar todo el juego, y un Chicago que vive de Spencer Knight, si es él quien sale, y de algún contragolpe. Los porteros no están confirmados por los equipos."
+   ],
+   "f": {
+    "l": [
+     [
+      "Patrick Kane",
+      "en duda, descansó el lunes"
+     ],
+     [
+      "Teuvo Teravainen",
+      "en duda, se lastimó el domingo"
+     ],
+     [
+      "Connor Bedard",
+      "baja, operado del hombro"
+     ]
+    ],
+    "v": [
+     [
+      "Victor Olofsson",
+      "en duda, no jugó ayer"
+     ],
+     [
+      "Rasmus Andersson",
+      "en duda, parte baja del cuerpo"
+     ],
+     [
+      "Brett Howden",
+      "baja, parte alta del cuerpo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Kane y Teravainen descansaron el lunes y están en duda para hoy",
+     "f": "On Tap Sports Net",
+     "u": "https://ontapsportsnet.com/nhl/chicago-blackhawks/kane-teravainen-questionable-blackhawks-golden-knights/"
+    },
+    {
+     "t": "Vegas perdió anoche 4-3 en tiempo extra en Minnesota y juega dos días seguidos",
+     "f": "Golden Knights",
+     "u": "https://www.nhl.com/goldenknights/news/morning-skate-report-dec-29-2026"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 3.5,
+    "t": "Chicago, uno de los ataques que menos anotan, está sin Bedard y tiene en duda a Kane y a Teravainen.",
+    "p": 0.681,
+    "c": 69,
+    "n": "Blackhawks menos de 3.5 goles"
+   }
+  },
+  "401893025": {
+   "t": 1798555259130,
+   "n1": 1798555259130,
+   "l": [
+    "San Jose viene encendido, con cinco victorias seguidas, y Calgary ha perdido cuatro de cinco. Pero en los números de toda la temporada los dos se parecen mucho: tiran casi lo mismo y les tiran casi lo mismo. Y los Flames ya les ganaron las dos veces que se vieron, ambas en San Jose.",
+    "Los Sharks jugaron anoche en Winnipeg, ganaron 5-0 y llegan con el viaje encima, mientras Calgary no juega desde el sábado. A San Jose le faltan varios atacantes: Michael Misa ya patinó pero aparece como baja, y Ostapchuk y Chernyshov ni viajaron. Tampoco está el portero Askarov. Anoche atajó Nedeljkovic, así que hoy podría tocarle a Eric Comrie, sin confirmar. En Calgary, Zayne Parekh volvió a entrenar y apunta a jugar.",
+    "Calgary crea bastante más de lo que mete: llega y perdona. Me imagino un juego apretado, con Celebrini como el gran peligro y unos Sharks con menos piernas que en la racha."
+   ],
+   "f": {
+    "l": [
+     [
+      "Zayne Parekh",
+      "en duda, ya entrenó y apunta a jugar"
+     ],
+     [
+      "Kevin Bahl",
+      "baja, tendón de Aquiles"
+     ]
+    ],
+    "v": [
+     [
+      "Michael Misa",
+      "baja, parte alta del cuerpo"
+     ],
+     [
+      "Zack Ostapchuk",
+      "baja, no viajó"
+     ],
+     [
+      "Igor Chernyshov",
+      "baja, no viajó"
+     ],
+     [
+      "Yaroslav Askarov",
+      "baja, mano izquierda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Ostapchuk y Chernyshov no viajaron con San Jose, y Misa sigue como baja",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-san-jose-sharks-at-calgary-flames-with-line-combinations-12-29-2026/"
+    },
+    {
+     "t": "Parekh volvió a entrenar el lunes tras perderse tres juegos",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-san-jose-sharks-at-calgary-flames-with-line-combinations-12-29-2026/"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 4.5,
+    "t": "San Jose jugó anoche en Winnipeg y llega sin Misa, Ostapchuk ni Chernyshov; para cinco goles le faltan piernas y atacantes.",
+    "p": 0.776,
+    "c": 78,
+    "n": "Sharks menos de 4.5 goles"
+   }
+  },
+  "401893026": {
+   "t": 1798555259130,
+   "n1": 1798555259130,
+   "l": [
+    "Colorado en casa es de lo más duro de la liga y tiene a Nathan MacKinnon de vuelta y metiendo goles. Va a querer un juego rápido, con mucho tiro, contra unos Blues que dejan tirar bastante.",
+    "El problema de Colorado está atrás: Mackenzie Blackwood, su portero principal, sigue fuera por el tobillo y todavía le falta. Scott Wedgewood, el que apunta a salir, viene de perder 4-3 con Anaheim y no ha estado muy fino; Ilya Nabokov es la otra opción. Josh Manson y Logan O'Connor están cerca, pero van día a día. St. Louis llegó a cuatro victorias seguidas antes de perder el domingo con los Rangers, y su técnico pidió recuperar piernas y velocidad.",
+    "Se han repartido los dos juegos del año, uno para cada uno. Me imagino a Colorado empujando casi todo el rato y a los Blues, que aprovechan bien lo poco que tiran, encontrando sus goles. El portero de St. Louis no está confirmado; apunta Joel Hofer."
+   ],
+   "f": {
+    "l": [
+     [
+      "Mackenzie Blackwood",
+      "baja, tobillo, le faltan semanas"
+     ],
+     [
+      "Josh Manson",
+      "en duda, tobillo, día a día"
+     ],
+     [
+      "Logan O'Connor",
+      "en duda, parte alta del cuerpo, día a día"
+     ],
+     [
+      "Nathan MacKinnon",
+      "disponible"
+     ]
+    ],
+    "v": [
+     [
+      "Dillon Dube",
+      "baja, cuello"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Blackwood aún no volvía a patinar el sábado; Manson y O'Connor van día a día",
+     "f": "Colorado Hockey Now",
+     "u": "https://coloradohockeynow.com/avalanche-injury-updates-josh-manson-logan-oconnor-mackenzie-blackwood/"
+    },
+    {
+     "t": "Colorado perdió 4-3 con Anaheim el domingo, con Wedgewood en la red",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/blues/news/preview-blues-at-avalanche-122926"
+    }
+   ],
+   "p": {
+    "id": "GV",
+    "l": 1.5,
+    "t": "Colorado sigue sin Blackwood, su portero principal, y los Blues aprovechan bien los tiros que tienen.",
+    "p": 0.782,
+    "c": 77,
+    "n": "Blues más de 1.5 goles"
+   }
+  },
   "401909097": {
    "t": 1798216710744,
    "n1": 1798170037787,
@@ -6649,5 +6876,5 @@
    }
   }
  },
- "hecho": 1798551564815
+ "hecho": 1798555259130
 }
