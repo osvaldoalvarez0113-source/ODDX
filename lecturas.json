@@ -4194,6 +4194,184 @@
     "n": "Blues más de 1.5 goles"
    }
   },
+  "401893027": {
+   "t": 1798558816682,
+   "n1": 1798558816682,
+   "l": [
+    "Los dos llegan apagados. Nueva Jersey lleva cuatro derrotas seguidas y Utah tres, y a Utah le está costando muchísimo anotar: en sus últimos cinco juegos nunca pasó de dos goles, y Clayton Keller no mete desde el 2 de diciembre.",
+    "Los Devils tienen uno de los mejores ataques de la liga y dejan tirar poco, así que a Utah le tocan pocas oportunidades. Lo que los complica es la defensa: les falta Brett Pesce, operado de la garganta, y Cody Glass sigue en duda. El portero tampoco está claro: OVA trae a Connor Hellebuyck, pero la prensa de Nueva Jersey pone a Jake Allen como probable y dice que no han anunciado a nadie.",
+    "Utah en su casa ha sido otro equipo y está casi completo, con Karel Vejmelka como portero probable. Me lo imagino cerrado, con los Devils tirando más y Utah aguantando, no un juego de muchos goles de los locales."
+   ],
+   "f": {
+    "l": [
+     [
+      "Michael Carcone",
+      "fuera, parte alta del cuerpo"
+     ],
+     [
+      "Maveric Lamoureux",
+      "fuera, no ha jugado este año"
+     ]
+    ],
+    "v": [
+     [
+      "Brett Pesce",
+      "fuera, operado de la garganta"
+     ],
+     [
+      "Cody Glass",
+      "en duda, parte alta del cuerpo"
+     ],
+     [
+      "Johnathan Kovacevic",
+      "fuera, tobillo; viaja con el equipo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Nueva Jersey no ha anunciado portero; la prensa local pone a Jake Allen como probable.",
+     "f": "New Jersey Hockey Now",
+     "u": "https://newjerseyhockeynow.com/devils-game-41-projected-lines-how-to-watch-vs-mammoth/"
+    },
+    {
+     "t": "Utah no anota antes del tercer periodo desde el 17 de diciembre.",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-new-jersey-devils-at-utah-mammoth-with-line-combinations-12-29-2026/"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 4.5,
+    "t": "Los Devils dejan tirar poco y Utah no anota antes del tercer periodo desde el 17 de diciembre; cinco goles le quedan lejos.",
+    "p": 0.787,
+    "c": 79,
+    "n": "Mammoth menos de 4.5 goles"
+   }
+  },
+  "401893028": {
+   "t": 1798558816682,
+   "n1": 1798558816682,
+   "l": [
+    "Seattle vuelve tras una semana sin jugar y con la defensa tocada: Ryker Evans, que juega muchos minutos atrás, está fuera. Ya con él era de los equipos que más tiros permiten, y además defiende muy mal cuando se queda con uno menos.",
+    "Filadelfia no es un gran ataque, y eso es lo que no cuadra: mete poco y perdió sus dos últimos. Pero aquí se topa con una de las peores defensas de la liga, y llega con Konecny, Zegras y Michkov en sus líneas. En el arco se espera a Dan Vladar, que es el suplente en los números de OVA y no juega desde el 30 de noviembre por una lesión.",
+    "Ese regreso le abre la puerta a Seattle, que tira poco pero con buena puntería. Lo veo parejo y con goles de los dos lados, con Filadelfia teniendo más llegadas."
+   ],
+   "f": {
+    "l": [
+     [
+      "Ryker Evans",
+      "fuera, parte alta del cuerpo"
+     ],
+     [
+      "Berkly Catton",
+      "fuera, operado de la rodilla"
+     ],
+     [
+      "Mackie Samoskevich",
+      "en duda, su regreso no está confirmado"
+     ]
+    ],
+    "v": [
+     [
+      "Dan Vladar",
+      "disponible, se espera que sea el portero"
+     ],
+     [
+      "Owen Tippett",
+      "fuera, en lista de lesionados"
+     ],
+     [
+      "Nikita Grebenkin",
+      "fuera, en lista de lesionados"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Se espera a Vladar en el arco, su primer juego desde el 30 de noviembre.",
+     "f": "Philly Hockey Now",
+     "u": "https://phillyhockeynow.com/flyers-game-41-lines-notes-how-to-watch-kraken/"
+    },
+    {
+     "t": "Seattle es el segundo peor de la liga defendiendo con un jugador menos.",
+     "f": "Philly Hockey Now",
+     "u": "https://phillyhockeynow.com/flyers-game-41-lines-notes-how-to-watch-kraken/"
+    }
+   ],
+   "p": {
+    "id": "GV",
+    "l": 2.5,
+    "t": "Seattle es de los que más tiros permiten, defiende muy mal con uno menos y hoy no tiene a Ryker Evans atrás.",
+    "p": 0.667,
+    "c": 66,
+    "n": "Flyers más de 2.5 goles"
+   }
+  },
+  "401893029": {
+   "t": 1798558816682,
+   "n1": 1798558816682,
+   "l": [
+    "Toronto estrena técnico: el domingo en la noche despidió a Jim Hiller y puso a Gerard Gallant, que ni siquiera alcanzó a dirigir la práctica del lunes. Lleva siete derrotas seguidas y casi no anota. Un cambio así puede despertar al grupo, pero sin entrenar juntos es difícil que el ataque se arregle de un día para otro.",
+    "Anaheim tiene de dónde meter, con Cutter Gauthier en gran momento, y Toronto permite muchos tiros. Lo que complica a los Ducks es el arco: Ville Husso salió lesionado el domingo ante Colorado. Una fuente lo tenía en duda y otra ya lo pone en la lista de lesionados. Lo normal es que juegue Lukas Dostal, que ha tenido un año flojo; el equipo no lo ha confirmado. Por Toronto se espera a Anthony Stolarz, también sin confirmar.",
+    "Veo a Anaheim un poco mejor en su casa. Toronto debería salir con más ganas y puede aprovechar a Dostal para meter alguno, pero no lo imagino con una noche de muchos goles."
+   ],
+   "f": {
+    "l": [
+     [
+      "Ville Husso",
+      "fuera, parte baja del cuerpo; una fuente lo daba en duda"
+     ],
+     [
+      "Troy Terry",
+      "fuera, en lista de lesionados"
+     ],
+     [
+      "Tim Washe",
+      "fuera, en lista de lesionados"
+     ],
+     [
+      "Jeff Malott",
+      "fuera, en lista de lesionados"
+     ]
+    ],
+    "v": [
+     [
+      "Max Domi",
+      "fuera, en lista de lesionados"
+     ],
+     [
+      "Miles Wood",
+      "fuera, en lista de lesionados"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Toronto despidió a Jim Hiller y Gerard Gallant debuta hoy como técnico.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/auston-matthews-maple-leafs-players-to-blame-for-jim-hiller-firing"
+    },
+    {
+     "t": "Husso salió lesionado el domingo; Dostal es el probable si no puede jugar.",
+     "f": "El-Balad",
+     "u": "https://www.el-balad.com/17080828"
+    },
+    {
+     "t": "Gallant no estuvo en la práctica del lunes y las líneas de Toronto pueden cambiar.",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-toronto-maple-leafs-at-anaheim-ducks-with-line-combinations-12-29-2026-2/"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 4.5,
+    "t": "Toronto tiene uno de los ataques más flojos de la liga y estrena técnico sin haber entrenado con él; cinco goles es mucho pedirle.",
+    "p": 0.749,
+    "c": 77,
+    "n": "Maple Leafs menos de 4.5 goles"
+   }
+  },
   "401909097": {
    "t": 1798216710744,
    "n1": 1798170037787,
@@ -6876,5 +7054,5 @@
    }
   }
  },
- "hecho": 1798555259130
+ "hecho": 1798558816682
 }
