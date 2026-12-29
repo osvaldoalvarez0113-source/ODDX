@@ -68,3 +68,6 @@
 {"e":"resultado","a":"2026-12-29T03:21:26Z","tipo":"p","key":"nba/401910207","ts":"2026-12-29T00:30:00Z","t":"Pelicans +11.5","lado":"PV","l":11.5,"res":0,"fin":"95–108","h":"5415c57280ede3b3"}
 {"e":"resultado","a":"2026-12-29T03:21:26Z","tipo":"p","key":"nba/401910207","ts":"2026-12-29T00:30:00Z","t":"Raptors menos de 120.5 puntos","lado":"UL","l":120.5,"res":1,"fin":"95–108","h":"5b059270fd554d34"}
 {"e":"resultado","a":"2026-12-29T03:21:26Z","tipo":"h","key":"nhl/401893014","ts":"2026-12-29T00:00:00Z","t":"Gana Predators","lado":"V","l":null,"res":0,"fin":"2–3","h":"3c833d006b7586d9"}
+{"e":"resultado","a":"2026-12-29T03:51:07Z","tipo":"p","key":"nba/401910208","ts":"2026-12-29T01:00:00Z","t":"Celtics gana por más de 3.5","lado":"ML","l":3.5,"res":1,"fin":"120–134","h":"8a5140076768b2b4"}
+{"e":"resultado","a":"2026-12-29T03:51:07Z","tipo":"p","key":"nba/401910208","ts":"2026-12-29T01:00:00Z","t":"Cavaliers más de 102.5 puntos","lado":"GV","l":102.5,"res":1,"fin":"120–134","h":"8925e3f096c3470a"}
+{"e":"resultado","a":"2026-12-29T03:51:07Z","tipo":"p","key":"nba/401910208","ts":"2026-12-29T01:00:00Z","t":"Cavaliers más de 100.5 puntos","lado":"GV","l":100.5,"res":1,"fin":"120–134","h":"82a8e7f8bf75baa7"}
