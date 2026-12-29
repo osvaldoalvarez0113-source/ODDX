@@ -66,6 +66,12 @@
    "doc": "MEDICION-TENIS-BASE-LARGA-2026-12.md"
   },
   {
+   "id": "muse-liga",
+   "desde": "2027-01-25T14:00:00Z",
+   "que": "comparar Muse con OVA en los mismos juegos (Herramientas → Liga); con menos de 200 no se decide nada",
+   "doc": "MUSE-LIGA-2026-12.md"
+  },
+  {
    "id": "xg-futbol",
    "desde": "2027-03-15T14:00:00Z",
    "que": "comparar «Modelo OVA + xG» con el Modelo OVA en los mismos partidos (Herramientas → Liga); con menos de 200 no se decide nada",

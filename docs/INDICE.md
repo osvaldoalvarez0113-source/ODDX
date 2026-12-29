@@ -4,6 +4,7 @@ Auditorías, mediciones y rondas de diseño de OVA, por tema.
 
 | Archivo | Tema |
 |---|---|
+| [`MUSE-LIGA-2026-12.md`](MUSE-LIGA-2026-12.md) | **Muse (IA de Meta) como competidor de la liga**: lee el partido sin ver el precio, con récord aparte. Se decide con 200 juegos |
 | [`MEDICION-PASO-MLB-2026-12.md`](MEDICION-PASO-MLB-2026-12.md) | **MLB, Paso a paso**: usaba Poisson y la app una curva más ancha; en 9,693 juegos Poisson fallaba por 4-5 puntos. Corregido |
 | [`FICHAS-MODELOS-2026-12.md`](FICHAS-MODELOS-2026-12.md) | **Fichas de los seis modelos** (variables, fórmula, fuente, qué pasa si falta un dato, medido, límite) y auditoría de cálculos del 21-dic-2026: sin fuga de información; 4 inconsistencias chicas |
 | [`MEDICION-CUATRO-IDEAS-2026-12.md`](MEDICION-CUATRO-IDEAS-2026-12.md) | **wOBA/wRC+, xERA (xwOBA en contra) y zurdos/derechos en MLB** (10,276 juegos) **y eficiencia por posesión en NBA** (6,210): ninguna pasa; dicen lo mismo que las carreras, el K-BB% y el margen. No entra |

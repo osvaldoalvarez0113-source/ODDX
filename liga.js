@@ -225,6 +225,14 @@
       return v(y.pct) - v(x.pct) || y.jugados - x.jugados;
     });
   }
+  /* Muse, la IA de Meta: récord aparte, sumando los deportes */
+  function museHtml(m) {
+    if (!m) return '';
+    var e = String(m.estado || ''), t = e === 'sin-clave' ? 'Lista, pero falta poner su clave en GitHub para que empiece.' : (e === 'tope' ? 'Llegó al tope de gasto del mes; sigue el día 1.' : (e.indexOf('error') === 0 ? 'La última vez Meta no contestó bien (' + esc(e) + ').' : ''));
+    var r = m.n ? 'En los mismos ' + m.n + (m.n === 1 ? ' juego' : ' juegos') + ' acertó <b>' + m.a + '</b> y OVA <b>' + m.t + '</b>. Cuando escogieron distinto y uno acertó: Muse ' + m.gana + ', OVA ' + m.pierde + '.' : 'Todavía no tiene juegos calificados.';
+    return '<div class="caja" style="padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.5"><b>🤖 Muse (IA de Meta)</b><br>Lee cada partido poco antes de empezar, sin ver el precio. No cambia ningún % ni tus jugadas.<br>' + r + (t ? '<br>' + t : '') +
+      '<div style="color:var(--mut2);font-size:12px;margin-top:4px">Por jugar: ' + (m.pend || 0) + ' · gasto del mes: $' + (+m.usd || 0).toFixed(2) + (m.n < 200 ? ' · con menos de 200 juegos no se decide nada' : '') + '</div></div>';
+  }
   function pantallaHtml(d) {
     if (!d) return '<div class="vacio" style="padding:16px">No se pudo leer la liga. Revisa la conexión y vuelve a abrir esta pestaña.</div>';
     var R = d.reglas || {}, h = '';
@@ -236,6 +244,7 @@
       ' · actualizado ' + esc(String(d.generado || '').slice(0, 16).replace('T', ' ')) + ' UTC</div></div>';
     var deps = ORDEN.filter(function (k) { return d.deportes && d.deportes[k]; });
     if (!deps.length) h += '<div class="vacio" style="padding:16px">Todavía no hay juegos guardados. El robot corre cada 30 minutos.</div>';
+    h += museHtml(d.muse);
     deps.forEach(function (k) {
       var T = d.deportes[k], min = R.CONF_MIN || 30, parejo = (T.iguales || 0) >= min, mods = ordenar(T, min);
       h += '<h3 style="margin:18px 2px 8px;font-size:16px">' + esc(T.nombre) + '</h3><table class="tab"><tr><th>Competidor</th><th>Mismos juegos</th><th>Todos los suyos</th><th>Brier</th><th>Por jugar</th></tr>';

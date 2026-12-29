@@ -29,6 +29,7 @@
                   Europa y copas (archivo propio). Peso ajustado en una temporada y medido en la otra (mediciones.futbol_descanso).
      modelo-once  fútbol, 5 ligas: el modelo OVA más lo que valen en el mercado los 11 que arrancan, cuando ESPN publica la alineación
                   (la última hora). Medido: docs/MEDICION-VALOR-ONCE-FUTBOL-2026-12.md. Solo compite: ni mezcla, ni consenso, ni titular.
+     muse         la IA de Meta lee el partido SIN ver el precio (scripts/muse.js). Récord aparte: no entra a nada más.
      modelo-xg    fútbol, 5 ligas: el modelo OVA con mitad goles y mitad xG (scripts/peligro.js, rama «peligro»). Medido: docs/MEDICION-PELIGRO-2026-12.md.
                   Solo compite: ni mezcla, ni consenso, ni titular.
      modelo-epa   NFL: el modelo OVA (con FPI) más el EPA por jugada de ataque y defensa de cada equipo (jugada a jugada de nflverse,
@@ -61,6 +62,7 @@ const fs = require('fs'), path = require('path');
 const RAIZ = path.join(__dirname, '..');
 const AR = require('../autoregistro.js');
 const US = require('../usdeporte.js');            // parseOdds: total y hándicap de ESPN, igual que las apps
+const MUSE = require('./muse.js');                // la IA de Meta como competidor aparte (rama liga, muse.json)
 const ONCE = require('./once_futbol.js');         // valor del once titular (fútbol)
 const PUB = require('../publico.js');
 const J = require('./jugadas.js');                // 📋 Lo más probable: todas las jugadas de cada juego y si pegan lo que dicen            // margenDe: el margen que da una probabilidad (mezcla con ESPN)           // lineaEspn, trio, norm: las mismas funciones que usa el teléfono
@@ -87,7 +89,7 @@ const NOMBRES = {
   ova: 'OVA (lo que muestra la app)', modelo: 'Modelo OVA', 'modelo-goles': 'Modelo OVA sin tiros', 'modelo-solo': 'Modelo OVA sin ESPN',
   mercado: 'Mercado', espn: 'ESPN', polymarket: 'Polymarket', consenso: 'Consenso',
   nfelo: 'nfelo', clubelo: 'ClubElo', tennisabstract: 'Tennis Abstract',
-  mezcla: 'Mezcla que aprende', 'modelo-viajes': 'Modelo OVA + viajes y altura', 'modelo-descanso': 'Modelo OVA + cansancio', 'modelo-epa': 'Modelo OVA + EPA', 'modelo-once': 'Modelo OVA + once', 'modelo-xg': 'Modelo OVA + xG', 'modelo-afinado': 'Modelo OVA afinado (fábrica)',
+  mezcla: 'Mezcla que aprende', 'modelo-viajes': 'Modelo OVA + viajes y altura', 'modelo-descanso': 'Modelo OVA + cansancio', 'modelo-epa': 'Modelo OVA + EPA', 'modelo-once': 'Modelo OVA + once', 'modelo-xg': 'Modelo OVA + xG', muse: 'Muse (IA de Meta)', 'modelo-afinado': 'Modelo OVA afinado (fábrica)',
 };
 let LES_NBA = null;   // {idEquipo: [nombres «Out»]} de la rama datos (lesiones-nba.json), para restar las bajas como nba.html
 let FAB = null;   // fabrica.json (scripts/fabrica.js): constantes que pasaron la fábrica, por deporte
@@ -733,7 +735,7 @@ function clubeloPara(lista, p) {
 
 /* ---------- mezcla que aprende sola ---------- */
 /* modelo-once no entra a la mezcla: solo existe la última hora, y la mezcla cambiaría de golpe justo antes del juego */
-const MEZCLA_MIN = 150, MEZCLA_FUERA = { consenso: 1, mezcla: 1, 'modelo-once': 1, 'modelo-xg': 1 };   // modelo-xg es casi el mismo modelo: contarlo dos veces le subiría el peso
+const MEZCLA_MIN = 150, MEZCLA_FUERA = { consenso: 1, mezcla: 1, muse: 1, 'modelo-once': 1, 'modelo-xg': 1 };   // modelo-xg es casi el mismo modelo: contarlo dos veces le subiría el peso
 /* pesos (softmax) que minimizan la pérdida logarítmica del promedio de probabilidades; un competidor que falta en un juego no cuenta ahí */
 function ajustarMezcla(items) {
   const ks = {}; items.forEach(it => Object.keys(it.p).forEach(k => { if (!MEZCLA_FUERA[k]) ks[k] = (ks[k] || 0) + 1; }));
@@ -814,6 +816,7 @@ function competidores(dep, p, extra) {
   const c = consenso([o.mercado, o.espn, o.polymarket, o.modelo]); if (c) o.consenso = c;
   Object.keys(o).forEach(k => { if (!o[k]) delete o[k]; });
   if (extra.pesos) { const mz = mezclar(o, extra.pesos); if (mz) o.mezcla = mz; }
+  const mu = extra.muse ? MUSE.para(extra.muse, dep, p) : null; if (mu && Object.keys(o).length) o.muse = arr(mu[0], mu[1], mu[2]);
   return o;
 }
 
@@ -946,15 +949,23 @@ function contraBase(reg, dep, k, base) {
   if (!r.n) return null; r.brier = +(r.brier / r.n).toFixed(4); r.brierBase = +(r.brierBase / r.n).toFixed(4); return r;
 }
 
+/* Muse contra lo que enseña OVA en la app (o el mercado en fútbol y MLB), en los MISMOS juegos y sumando los deportes */
+function museTotal(reg, tabla, MU, ahora) {
+  const t = { n: 0, a: 0, t: 0, gana: 0, pierde: 0, deportes: {}, estado: (MU && MU.estado) || 'sin-clave' }; let b = 0, bb = 0;
+  Object.keys(tabla).forEach(dep => { const c = contraBase(reg, dep, 'muse', DEPS[dep].titular0); if (!c) return; t.deportes[dep] = { n: c.n, a: c.a, t: c.t }; ['n', 'a', 't', 'gana', 'pierde'].forEach(k => { t[k] += c[k]; }); b += c.brier * c.n; bb += c.brierBase * c.n; });
+  if (t.n) { t.brier = +(b / t.n).toFixed(4); t.brierBase = +(bb / t.n).toFixed(4); }
+  t.pend = Object.values(reg.items).filter(i => !i.res && i.p.muse).length; const u = MU && MU.uso && MU.uso[new Date(ahora).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }).slice(0, 7)]; t.usd = u ? u.usd : 0;
+  return t;
+}
 /* ---------- tabla, ascensos y mapa ---------- */
 /* MISMOS JUEGOS: cada competidor solo tiene pronóstico en algunos juegos, así que sus % sueltos no se pueden comparar (al que le tocan juegos
    más fáciles sale arriba). «ig» = cómo le fue en los juegos donde pronosticaron TODOS los del grupo: los que están en la mitad o más de los
    juegos del que más tiene. El que tiene menos se queda fuera del grupo (si no, encogería la comparación de todos) y lleva «par»: en sus
    propios juegos, cuánto acertó él y cuánto el titular. Los retirados no entran. */
-const IGUALES_MIN = 0.5, RETIRADOS = { 'modelo-goles': 1 };
+const IGUALES_MIN = 0.5, RETIRADOS = { 'modelo-goles': 1 }, APARTE = { muse: 1 };   // APARTE: compite, pero no encoge los «mismos juegos» de los demás
 function mismosJuegos(its, mods, tit) {
   const cal = its.filter(it => it.res && it.res !== 'X'), max = Math.max(0, ...Object.values(mods).map(M => M.jugados));
-  const grupo = Object.keys(mods).filter(k => !RETIRADOS[k] && mods[k].jugados > 0 && mods[k].jugados >= IGUALES_MIN * max);
+  const grupo = Object.keys(mods).filter(k => !RETIRADOS[k] && !APARTE[k] && mods[k].jugados > 0 && mods[k].jugados >= IGUALES_MIN * max);
   const acerto = (it, k) => pickDe(it.p[k]).lado === it.res;
   const brier = (it, k) => [0, 1, 2].reduce((s, i) => s + (it.p[k][i] - ('LAD'[i] === it.res ? 1 : 0)) ** 2, 0);
   const com = grupo.length > 1 ? cal.filter(it => grupo.every(k => it.p[k])) : [];
@@ -1007,7 +1018,7 @@ function duelos(reg, dep, tit) {
   Object.keys(d).forEach(k => { const x = d[k], n = x.gana + x.pierde; x.n = n; x.z = n ? +((x.gana - n / 2) / Math.sqrt(n / 4)).toFixed(2) : 0; });
   return d;
 }
-const SIN_ASCENSO = { 'modelo-once': 1, 'modelo-xg': 1 };   // once: solo tiene pronóstico la última hora. xG: se decide con Osvaldo, no sube solo
+const SIN_ASCENSO = { muse: 1, 'modelo-once': 1, 'modelo-xg': 1 };   // once: solo tiene pronóstico la última hora. xG: se decide con Osvaldo, no sube solo
 function ascensos(reg, tabla, estado, ahora) {
   const hechos = [];
   estado.titular = estado.titular || {}; estado.cambios = estado.cambios || [];
@@ -1065,7 +1076,7 @@ function proximos(reg, tabla, ahora) {
   });
 }
 
-module.exports = { conXg, motorFutbol, modeloFutbol, taCache, contraBase, titularEn, sellarTitular, mismosJuegos, marcador90, corregir90, DEPS, REGLAS, NOMBRES, arr, pickDe, zonaDe, mismo, consenso, partidosDe, resultadoDe, competidores, registrar, calificar,
+module.exports = { museTotal, conXg, motorFutbol, modeloFutbol, taCache, contraBase, titularEn, sellarTitular, mismosJuegos, marcador90, corregir90, DEPS, REGLAS, NOMBRES, arr, pickDe, zonaDe, mismo, consenso, partidosDe, resultadoDe, competidores, registrar, calificar,
   pendientes, resumen, duelos, ascensos, mapa, proximos, prediccionPolymarket, modelosUS, modeloTenis, ymdUTC,
   ARCHIVO, mesesDesde, finalesDe, ajustarMezcla, mezclar, MEZCLA_MIN, rasgosViaje, mco, calendarioFut, descansoDe, medirDescanso, epaDeCSV, modeloEPA, pasa, ponerFabrica: f => { FAB = f; }, ponerLesiones: l => { LES_NBA = l; }, ajusteBajas, mercadosExtra, lineasModelo, resultadoMercado, resumenMercados, modeloNBA, motorFutbol, modeloFutbol, nfeloMapa, clubeloLista, clubeloWeb, clubeloPara, taElo, taBuscar, probTA, mismoClub };
 if (require.main !== module) return;
@@ -1093,6 +1104,7 @@ async function predictorESPN(core, ext) {
   const ahora = Date.now();
   const reg = leer(path.join(dir, 'liga-registro.json'), { v: 1, items: {} });
   FAB = leer(path.join(dir, 'fabrica.json'), null);
+  const MU = leer(path.join(dir, 'muse.json'), null);
   const HIST = leer(path.join(dir, 'historia.json'), null);   // scripts/historia_liga.js (los lunes): cuánto acertó el favorito por zona, con miles de juegos
   const previo = leer(path.join(dir, 'liga.json'), {});
   const estado = { titular: previo.titular || {}, cambios: previo.cambios || [] };
@@ -1225,7 +1237,7 @@ async function predictorESPN(core, ext) {
       await Promise.all(cola.map(p => predictorESPN(DEPS[dep].core, p.ext).then(v => { if (v !== null) espn[p.ext] = v; })));
     }
     const once = dep === 'futbol' ? await oncesFutbol(ps, ahora, log) : null;
-    const n = registrar(reg, dep, ps, p => ({ once: once, modelo: mod[dep] || null, espn: espn[p.ext] != null ? espn[p.ext] : null, pred: pred[dep],
+    const n = registrar(reg, dep, ps, p => ({ muse: MU, once: once, modelo: mod[dep] || null, espn: espn[p.ext] != null ? espn[p.ext] : null, pred: pred[dep],
       nfelo: ext.nfelo, clubelo: ext.clubelo, ta: ext.ta, sup: supT, pesos: pesos[dep], epa: mod.nflEPA }), ahora);
     const nExt = ps.filter(p => { const it = reg.items[dep + '|' + p.ext]; return it && (it.p.nfelo || it.p.clubelo || it.p.tennisabstract); }).length;
     if (dep === 'nfl' || dep === 'futbol' || dep === 'tenis') log.push(dep + ': con modelo de afuera ' + nExt);
@@ -1237,12 +1249,13 @@ async function predictorESPN(core, ext) {
   const tabla = resumen(reg, estado, ahora);
   const hechos = ascensos(reg, tabla, estado, ahora);
   if (tabla.futbol) { const c = ['modelo-once', 'modelo-xg'].map(k => contraBase(reg, 'futbol', k, 'modelo')).filter(Boolean); if (c.length) tabla.futbol.contra = c; }
+  const muse = museTotal(reg, tabla, MU, ahora);
   const nSel = sellarTitular(reg, tabla, estado, ahora); if (nSel) log.push('récord: ' + nSel + ' juegos sellados con el titular de ese momento');
   mapa(reg, tabla);
   const salida = { v: 1, generado: new Date(ahora).toISOString(), reglas: REGLAS, nombres: NOMBRES, titular: estado.titular, cambios: estado.cambios, pesos: pesos, mediciones: mediciones,
     fabrica: FAB ? { generado: FAB.generado, regla: FAB.regla, deportes: Object.fromEntries(Object.keys(FAB.deportes || {}).map(k => { const x = FAB.deportes[k]; return [k, { probadas: x.probadas, pasaron: x.pasaron, zExigido: x.zExigido, mejor: x.mejor ? { cambios: x.mejor.cambios, z: x.mejor.z } : null, casi: x.top5 && x.top5[0] ? { cambios: x.top5[0].cambios, z: x.top5[0].z } : null }]; })) } : null,
     deportes: tabla, proximos: proximos(reg, tabla, ahora), mercados: resumenMercados(reg), probables: J.resumen(Object.values(reg.items)),
-    historia: HIST && HIST.v === 1 ? HIST : null,
+    muse: muse, historia: HIST && HIST.v === 1 ? HIST : null,
     totales: { guardados: Object.keys(reg.items).length, calificados: Object.values(reg.items).filter(i => i.res && i.res !== 'X').length, anulados: Object.values(reg.items).filter(i => i.res === 'X').length } };
   // vigilante, detective y avisos al teléfono (scripts/liga-extras.js)
   const X = require('./liga-extras.js'), mes = new Date(ahora).getUTCMonth() + 1, extraP = [];
