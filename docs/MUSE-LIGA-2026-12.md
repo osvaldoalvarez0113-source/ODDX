@@ -15,6 +15,8 @@
 
 **En la app** (`opinion-muse.js`, en Decidir, debajo de los agentes; fútbol, NBA, NHL, NFL y MLB). Con quién está de acuerdo lo calcula la app (`rel`, `con`): ella se equivocaba. Los enlaces son solo de páginas que abrió: se los inventaba. No cambia la jugada de OVA ni ningún %.
 
+**Cómo se ve** (29-dic-2026, idea B escogida por Osvaldo entre cuatro). Cabecera con luz: el ojo (`ojo`, se abre una sola vez por partido), con quién va y tres puntitos = `vt`. Verde va con OVA, ámbar prefiere otra, rojo en contra, dorado con su sello. Cada lectura dice de quién es: «El análisis de Muse», «Leer el partido completo · Lo escribió el agente 1» (`quienLee` en `partido.js`) y la barra de abajo, «La jugada de OVA».
+
 **Récord** (`uno.json` → `muse`). Todas sus jugadas, `sello` (las que lo llevan), `sola` (la que escogió antes de ver a nadie), `con` y `dis` (cuando fue o no con la ★ de OVA, en los mismos juegos). Su % a ciegas compite en la liga (`liga.json` → `muse`), fuera del consenso, la mezcla, los «mismos juegos» y los ascensos. Con menos de 200 no se decide nada; del sello, con menos de 50.
 
 **Límites.** No se puede medir con juegos viejos. Entra también a páginas de pronósticos. Puede leer mal una noticia.
