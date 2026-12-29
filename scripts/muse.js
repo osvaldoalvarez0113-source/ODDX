@@ -79,7 +79,7 @@ function lee(j, fut) {
 const SITIOMAL = /predict|bet|odds|pick|tips|wager|lines|props|probalab|genie|kickwise|goolsport|lazyedge|og\.com|statz/i, soloL = t => String(t || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
 function hallazgos(l, src) {
   const ok = (src || []).filter(u => /^https:\/\/[^\s"<>]+$/.test(u) && !SITIOMAL.test(u.split('/')[2]) && !/picks|props|odds|betting|best-bet/i.test(u));
-  return (l || []).filter(h => h && h.hecho && !PRECIOS.test(h.hecho)).slice(0, 5).map(h => { const f = soloL(String(h.fuente).split('/')[0]), u = f.length > 3 && ok.find(x => { const d = soloL(x.split('/')[2].replace(/^www\./, '').replace(/\.[a-z]+$/, '')); return d.length > 3 && (d.includes(f) || f.includes(d)); }); return Object.assign({ t: limpia(h.hecho, 220), f: limpia(h.fuente, 40) }, u ? { u } : {}); });
+  return (l || []).filter(h => h && h.hecho && !PRECIOS.test(h.hecho)).slice(0, 5).map(h => { const f = soloL(String(h.fuente).split('/')[0]), u = f.length > 3 && ok.find(x => { const w = x.split('/')[2].replace(/^www\./, ''), d = soloL(w), n = soloL(w.replace(/\.[a-z]+$/, '')); return d.includes(f) || n.length > 3 && f.includes(n) && n.length >= 0.6 * f.length; });   /* «football» de football.london no es The Football Faithful */ return Object.assign({ t: limpia(h.hecho, 220), f: limpia(h.fuente, 40) }, u ? { u } : {}); });
 }
 /* EL SELLO: una regla, no una corazonada. z = lo guardado de un juego. X = lector.js (ladoJ) */
 function sello(z, X) {
