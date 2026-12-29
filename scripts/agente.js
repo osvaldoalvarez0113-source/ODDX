@@ -2,13 +2,13 @@
 /* EL AGENTE QUE LEE LOS PARTIDOS (24-dic-2026): lo que no necesita pensar lo hace este guion; el agente solo lee noticias y escribe. Instrucciones: docs/AGENTE-LECTURA.md
    node scripts/agente.js pendientes lecturas.json         → los partidos que tocan en esta vuelta, con lo que ya se sabe de cada uno (o «NADA»)
    node scripts/agente.js guarda lecturas.json nuevas.json → revisa lo que escribió el agente y lo junta; si algo está mal no guarda nada y dice qué
-   Toca un partido si: empieza en menos de 14 horas y no tiene lectura, la suya se escribió antes de esas 14 horas (ya es vieja y puede no traer pick), o empieza en menos de 80 minutos y la suya es de antes (ya salió la alineación o la lista de bajas).
-   Topes: 4 por vuelta y 24 lecturas nuevas por día de Houston, para no gastar el plan.
+   Toca un partido si: empieza en menos de 14 horas y no tiene lectura, la suya se escribió antes de esas 14 horas (ya es vieja y puede no traer pick), o empieza en menos de 80 minutos en fútbol, 90 en los demás, y la suya es de antes (ya salió la alineación o la lista de bajas).
+   Topes: 4 por vuelta (hasta 6 si son repasos de juegos que ya van a empezar) y 24 lecturas nuevas por día de Houston, para no gastar el plan.
    EL AGENTE 2, el que la ataca (24-dic-2026, instrucciones: docs/AGENTE-ATACA.md):
    node scripts/agente.js ataca ataques.json              → las jugadas que escoge OVA y le tocan (o «NADA»)
    node scripts/agente.js guardaA ataques.json nuevas.json → lo revisa y lo junta */
 process.env.TZ = 'America/Chicago';
-const fs = require('fs'), path = require('path'), { execFile } = require('child_process'), H = 36e5, MAXV = 4, MAXD = 24, MAXA = 5;
+const fs = require('fs'), path = require('path'), { execFile } = require('child_process'), H = 36e5, MAXV = 4, MAXF = 6, MAXD = 24, MAXA = 5;
 /* curl y no fetch: en la nube de Claude el internet pasa por un proxy que node no siempre usa */
 /* el puente de Kalshi no se abre desde la nube de Claude: se le pregunta a Kalshi directo; valores-nba.json se lee del repo */
 const directo = u => { u = String(u); if (!/kalshi-ova\./.test(u)) return u; const p = new URL(u); return 'https://api.elections.kalshi.com/trade-api/v2' + p.pathname + p.search; };
@@ -19,11 +19,13 @@ const K = require('./contexto.js'), X = require(R + '/lector.js'), dia = t => ne
 const GRANDES = { 'uefa.champions': 5, 'eng.1': 5, 'esp.1': 5, 'ita.1': 4, 'ger.1': 4, 'fra.1': 3, 'uefa.europa': 3, 'mex.1': 2, 'eng.fa': 1, 'esp.copa_del_rey': 1 }, PESO = { nfl: 6, nba: 4, nhl: 3, mlb: 3 };
 const leer = f => { try { const j = JSON.parse(fs.readFileSync(f, 'utf8')); return j && j.partidos ? j : { partidos: {} }; } catch (e) { return { partidos: {} }; } };
 /* cerca del juego: una sola vez en los últimos 80 minutos. Con una vuelta por hora siempre cae una ahí dentro, y a los 80 ya salió la alineación (con 100, el de las 9:00 se refrescaba a las 7:37, antes de la alineación, y a las 8:37 ya no) */
-const cerca = (ts, t, ahora) => ts - ahora < 80 * 6e4 && t < ts - 80 * 6e4 && ahora - t > 40 * 6e4;
+const cerca = (ts, t, ahora, min) => { const w = (min || 80) * 6e4; return ts - ahora < w && t < ts - w && ahora - t > 40 * 6e4; };
+/* el agente 1 pasa a los :37 y casi todos los juegos de EE. UU. son en punto: con 80 se quedaban fuera por 3 minutos y el repaso salía 20 minutos antes. Con 90 sale 80 antes. En fútbol siguen 80: antes no hay alineación (29-dic-2026) */
+const minutos = dep => dep && dep !== 'fut' ? 90 : 80;
 /* ¿le toca? 'nueva' | 'fresca' | '' */
-function toca(ts, z, ahora) { const f = ts - ahora; if (f < 6e5) return ''; if (!z || !z.t || z.t < ts - 14.5 * H) return f < 14 * H ? 'nueva' : ''; return cerca(ts, z.t, ahora) ? 'fresca' : ''; }
+function toca(ts, z, ahora, dep) { const f = ts - ahora; if (f < 6e5) return ''; if (!z || !z.t || z.t < ts - 14.5 * H) return f < 14 * H ? 'nueva' : ''; return cerca(ts, z.t, ahora, minutos(dep)) ? 'fresca' : ''; }
 /* primero lo que está por empezar y ya tenía lectura; después lo que escogió OVA, y luego por tamaño y hora */
-function orden(l) { const v = g => (g.toca === 'fresca' ? 100 : 0) + (g.ova ? 20 : 0) + (g.falta < 3 ? 6 : 0) + g.peso; return l.sort((a, b) => v(b) - v(a) || a.ts - b.ts); }
+function orden(l) { const v = g => (g.toca === 'fresca' ? 100 + (g.falta < 7 / 6 ? 50 : 0) : 0) + (g.ova ? 20 : 0) + (g.falta < 3 ? 6 : 0) + g.peso; return l.sort((a, b) => v(b) - v(a) || a.ts - b.ts); }
 async function datosFut(g) {
   const S = 'https://site.api.espn.com/apis/site/v2/sports/soccer/', y = new Date(g.ts - 180 * 24 * H).getFullYear(), v = {}, ter = [];
   (await Promise.all([g.h, g.a].map(e => C.callado(C.pedir(S + g.slug + '/teams/' + e.id + '/schedule?season=' + y))))).forEach(j => ((j && j.events) || []).forEach(e => { const c = e.competitions[0]; if (v[e.id] || !c.status.type.completed) return; v[e.id] = 1; const q = k => c.competitors.find(z => z.homeAway === k), s = z => +(z.score && z.score.value != null ? z.score.value : z.score), h = q('home'), a = q('away'); if (h && a) ter.push({ id: e.id, local: h.team.id, visita: a.team.id, golesLocal: s(h), golesVisita: s(a), ts: Date.parse(e.date) }); }));
@@ -58,13 +60,17 @@ function deClave(k) { k = String(k || ''); if (k === 'ninguna') return { id: 'ni
 const enK = (g, j) => { const k = C.enKalshi(g, j); return k ? k.s + ' a «' + k.m + '»' : String(j.n).replace(/<[^>]+>/g, ''); };
 const jugadaDe = g => C.callado(C.jugadaDatos({ dep: g.dep, slug: g.slug || '', id: g.id, local: g.h.n, visita: g.a.n, ts: g.ts }));
 const opciones = z => (z && z.js || []).filter(j => j.kal && j.p >= 0.5 && j.p <= 0.85 && j.c <= 80 && j.a !== '-2.5' && j.id !== 'nbt' && X.ladoJ(j.id)).sort((a, b) => b.p - a.p).slice(0, 16);
+/* los juegos con ★ de OVA, por el id de ESPN. Antes se cruzaba por deporte y hora y marcaba todos los de las 6:00 (29-dic-2026) */
+const deOva = u => new Set(Object.entries((u && u.picks) || {}).filter(([, p]) => p && p.res == null).map(([k]) => k.split('/').pop()));
+/* los de esta vuelta: 4, o hasta 6 si son repasos (5 juegos a la misma hora dejaban uno con la lectura de la mañana). El que no alcanza otra vuelta va primero */
+function tanda(q, cupo) { let nv = 0; const l = orden(q).filter(z => z.toca === 'fresca' || nv++ < cupo), fr = l.filter(z => z.toca === 'fresca').length; return l.slice(0, Math.max(MAXV, Math.min(MAXF, fr))); }
 async function pendientes(f, ahora) {
   const J = leer(f), hoy = Object.values(J.partidos).filter(z => z.n1 && dia(z.n1) === dia(ahora)).length, dias = [...new Set([ahora, ahora + 14 * H].map(T.diaJuego))], g = {};
   const l = C.LIGAS.filter(x => x.dep !== 'fut' ? PESO[x.dep] : GRANDES[x.slug]); let leidas = 0;
   await C.enFila(l.flatMap(x => dias.map(d => [x, d])), 5, async ([x, d]) => { const j = await C.callado(C.pedir(C.url.dia(x, d))); if (!j) return; leidas++; T.leerJuegos(j, x).forEach(z => { if (z.st === 'pre' && !z.anulado) g[z.key] = z; }); });
-  if (!leidas) throw new Error('ESPN no contestó'); const u = await C.callado(C.pedir(RAW + 'uno/uno.json')), ova = ((u && u.prox) || []).map(p => p.dep + p.ts);
-  let q = Object.values(g).map(z => ({ g: z, ts: z.ts, falta: (z.ts - ahora) / H, toca: toca(z.ts, J.partidos[z.id], ahora), ova: ova.includes(z.dep + z.ts), peso: z.dep === 'fut' ? GRANDES[z.slug] : PESO[z.dep] })).filter(z => z.toca);
-  const total = q.length, cupo = Math.max(0, MAXD - hoy); let nv = 0; q = orden(q).filter(z => z.toca === 'fresca' || nv++ < cupo).slice(0, MAXV);
+  if (!leidas) throw new Error('ESPN no contestó'); const ova = deOva(await C.callado(C.pedir(RAW + 'uno/uno-registro.json')));
+  let q = Object.values(g).map(z => ({ g: z, ts: z.ts, falta: (z.ts - ahora) / H, toca: toca(z.ts, J.partidos[z.id], ahora, z.dep), ova: ova.has(String(z.id)), peso: z.dep === 'fut' ? GRANDES[z.slug] : PESO[z.dep] })).filter(z => z.toca);
+  const total = q.length, cupo = Math.max(0, MAXD - hoy); q = tanda(q, cupo);
   const LG = q.length ? await C.callado(C.pedir(RAW + 'liga/liga.json')) : null, reg = q.length ? await K.registro() : null;
   const out = [], jg = {}; for (const z of q) { const jd = await jugadaDe(z.g), op = opciones(jd), ex = await K.expediente(z.g).catch(() => ({})); jg[z.g.id] = op.map(j => ({ k: clave(j), n: enK(z.g, j), p: Math.round(j.p * 1000) / 1000, c: Math.round(j.c), t: String(j.n).replace(/<[^>]+>/g, '') })); const s = await (z.g.dep === 'fut' ? datosFut(z.g) : datosUS(z.g)).catch(() => null); out.push({ id: z.g.id, deporte: z.g.dep, liga: z.g.liga, local: z.g.h.n, visita: z.g.a.n, empieza: new Date(z.ts).toLocaleString('es-US', { weekday: 'long', hour: 'numeric', minute: '2-digit' }), que: z.toca === 'nueva' ? 'escribir' : 'refrescar: mira alineación y bajas de última hora', antes: z.toca === 'fresca' ? J.partidos[z.g.id].l : undefined, datos: s, expediente: ex, modelo_OVA_quien_gana: modeloDe(((LG && LG.proximos) || []).find(y => String(y.ext) === String(z.g.id))), tu_record: K.record(reg, 1, z.g.dep), numeros_de_las_jugadas: Object.fromEntries(op.slice(0, 8).map(j => [clave(j), K.numeros(j, jd.i)]).filter(y => y[1])), jugadas: jg[z.g.id].map(j => j.k + ' = ' + j.n + ' (sale ' + Math.round(100 * j.p) + ' de 100, cuesta ' + j.c + ' centavos)') }); }
   try { fs.writeFileSync(f + '.jg', JSON.stringify(jg)); } catch (e) { }   /* para guardar el % con que lo escogió; no se sube */
@@ -123,4 +129,4 @@ if (require.main === module) (async () => {
   else if (q === 'guardaA') { const N = JSON.parse(fs.readFileSync(n, 'utf8')), m = revisaA(N); if (m.length) { console.log('NO GUARDÉ:\n- ' + m.join('\n- ')); process.exit(1); } fs.writeFileSync(f, JSON.stringify(juntaA(leer(f), N, ahora), null, 1)); console.log('Guardado: ' + Object.keys(N.partidos).length); }
   else { console.log('uso: pendientes lecturas.json | guarda lecturas.json nuevas.json | ataca ataques.json | guardaA ataques.json nuevas.json'); process.exit(1); }
 })().catch(e => { console.log('FALLÓ: ' + e.message); process.exit(1); });
-module.exports = { opciones, jugadaDe, enK, carasDe, datosFut, datosUS, GRANDES, PESO, toca, tocaA, orden, revisa, revisaP, revisaA, modeloDe, junta, juntaA, deClave, clave, MAXV, MAXD, MAXA };
+module.exports = { opciones, jugadaDe, enK, carasDe, datosFut, datosUS, GRANDES, PESO, toca, tocaA, orden, tanda, deOva, revisa, revisaP, revisaA, modeloDe, junta, juntaA, deClave, clave, MAXV, MAXF, MAXD, MAXA };

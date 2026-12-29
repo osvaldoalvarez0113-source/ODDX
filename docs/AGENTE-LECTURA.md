@@ -1,6 +1,6 @@
 # El agente que lee los partidos (agente 1, el que propone)
 
-Es una tarea programada de Claude («Agente de lecturas de OVA»): cada hora de 4:37 a. m. a 9:37 p. m., hora de Houston. Gasta del plan de Claude; si no toca ningún partido termina enseguida. Tope: 4 por vuelta y 24 lecturas nuevas al día (`MAXV` y `MAXD` en `scripts/agente.js`). Fútbol, NBA, NHL, NFL y MLB. La app lo lee de la rama `lecturas`.
+Es una tarea programada de Claude («Agente de lecturas de OVA»): cada hora de 4:37 a. m. a 9:37 p. m., hora de Houston. Gasta del plan de Claude; si no toca ningún partido termina enseguida. Tope: 4 por vuelta (hasta 6 si son repasos de juegos que ya van a empezar) y 24 lecturas nuevas al día (`MAXV`, `MAXF` y `MAXD` en `scripts/agente.js`). El repaso sale desde 90 minutos antes en NBA, NHL, NFL y MLB, y desde 80 en fútbol. Fútbol, NBA, NHL, NFL y MLB. La app lo lee de la rama `lecturas`.
 
 ## Pasos de cada vuelta
 
