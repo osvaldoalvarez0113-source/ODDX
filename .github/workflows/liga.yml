@@ -11,7 +11,6 @@ on:
     paths:
       - "scripts/liga.js"
       - "scripts/liga-extras.js"
-      - "scripts/muse.js"
       - "scripts/jugadas.js"
       - "scripts/fabrica.js"
       - "scripts/disparo-pinnacle.js"
@@ -46,13 +45,6 @@ jobs:
           # Polymarket del momento: GitHub atrasa el horario de pred.yml y la copia llegaba con mas de hora y media (22-dic-2026, baja de Curry).
           # Si no contesta, sigue con la copia de la rama.
           timeout 150 node scripts/pred.js && cp salida_pred/pred-*.json /tmp/pred/ || echo "::warning::Polymarket no contesto: se usa la copia de la rama pred"
-      - name: Muse lee los partidos
-        # La IA de Meta da su % antes del juego, sin ver el precio (scripts/muse.js). Sin la clave MUSE_API_KEY no hace nada. Si falla, la liga sigue igual.
-        timeout-minutes: 5
-        continue-on-error: true
-        run: node scripts/muse.js /tmp/liga
-        env:
-          MUSE_API_KEY: ${{ secrets.MUSE_API_KEY }}
       - name: Correr la liga
         run: node scripts/liga.js /tmp/liga /tmp/pred
         env:
@@ -126,6 +118,17 @@ jobs:
             [ -n "$WF" ] || continue
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/$WF/dispatches" -f ref=main && echo "Disparado $WF"
           done
+      - name: Disparar a Muse
+        # muse.yml: la IA de Meta lee los juegos que tocan (scripts/muse.js). Solo si hay alguno.
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/muse && curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/muse/muse.json?t=$(date +%s)" -o /tmp/muse/muse.json || echo "Muse: primera vez"
+          if [ "$(node scripts/muse.js toca /tmp/liga /tmp/muse)" = "si" ]; then
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/muse.yml/dispatches" -f ref=main && echo "Disparada Muse"
+          fi
       - name: Disparar la voz de las lecturas
         # voz.yml graba en mp3 lo que escribio el agente. Solo si hay algo sin grabar.
         if: always()

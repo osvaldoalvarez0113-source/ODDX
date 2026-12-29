@@ -259,7 +259,7 @@
     '@keyframes pvSube{from{transform:scaleY(0)}}@media (prefers-reduced-motion:reduce){.pvU5 .bs>i,.pvBs i u{animation:none}}';
   /* el lector (lector.js): fino, sin cajas de más */
   CSS += '.ltE{display:flex;align-items:center;gap:9px;font-size:15px;margin:0 0 9px;color:var(--mut)}.ltE i{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}.ltE.si{color:#3DD68C}.ltE.es{color:#FFB224}.ltE.no{color:var(--mut)}' +
-    '.agT{margin:0 0 4px!important;font-size:19px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}.agH{margin:12px 0 0;padding-top:14px;border-top:1px solid var(--line2);font-size:15.5px;line-height:1.45;color:var(--txt)}.rzM{margin-top:16px}' +
+    (root.OVAMuse ? root.OVAMuse.CSS : '') + '.agT{margin:0 0 4px!important;font-size:19px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}.agH{margin:12px 0 0;padding-top:14px;border-top:1px solid var(--line2);font-size:15.5px;line-height:1.45;color:var(--txt)}.rzM{margin-top:16px}' +
     '.ltV1{font-size:29px;line-height:1.15;font-weight:300;margin:0 0 4px;color:var(--txt)}.ltV2{font-size:16.5px;line-height:1.4;margin:0;color:var(--txt)}.ltV2 b{color:#F0CE6B;font-weight:500}.ltV3{font-size:15px;line-height:1.45;margin:10px 0 0;color:#D9CFB8;text-wrap:pretty}.ltL{font-size:20px;line-height:1.34;margin:0;color:var(--txt);text-wrap:pretty}.ltS{font-size:14.5px;line-height:1.45;color:var(--mut);margin:9px 0 0}.ltS b{color:var(--txt);font-weight:500}.ltJ{font-size:20.5px;line-height:1.24;font-weight:500;margin:4px 0 2px;color:var(--txt);text-wrap:balance}.ltJ .ltK{color:#F0CE6B}' +
     '.ltP{border-top:1px solid var(--line2);margin-top:14px;padding-top:11px;font-size:14.5px;line-height:1.45}.ltP p{margin:0}.ltP p+p{margin-top:5px}.ltP b{color:#FF8A7F;font-weight:500}.ltP .m,.ltT .m,.ltU .m{color:var(--mut)}' +
     '.ltR{display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 10px;font-size:15px;line-height:1.42}.ltR small{display:block;font-size:13px;color:var(--mut);margin-top:1px}.ltR+.ltR{border-top:1px solid var(--line2);margin-top:12px;padding-top:12px}' +
@@ -466,8 +466,9 @@
       if (dd && c._ex && !c._memv) { c._memv = 1; try { c._mem = root.OVALector.memoria(c, lt); } catch (e) { } }
       var tod = dec.querySelector('[data-lt-todo]'), lg = dec.querySelector('.ovaLiga'), rs = dec.querySelector('[data-pv-resto]'), abt = [].map.call(dec.querySelectorAll('[data-pv-caja][aria-expanded="true"]'), function (x) { return x.getAttribute('data-pv-caja'); })[0], gu = dec.querySelector('.pvBtn[disabled]');
       var fi = dd && lt.jg && (lt.jg.ova || lt.jg.caro) && root.OVALector.filtros ? root.OVALector.filtros(lt.jg.caro ? Object.assign({}, dd, { j: lt.jg.j, est: 'si' }) : dd, c._ag, c._aq) : null; lt.fi = fi;
+      var muA = !!(dec.querySelector('[data-muse-mas]') || {}).open;
       dec.querySelector('[data-pv-jug]').innerHTML = lecturaHtml(c, dd, lt);
-      dec.querySelector('[data-pv-op]').innerHTML = dd ? '<section class="pvSec">' + jugadaLt(c, dd, lt) + '</section>' + (fi ? agentesHtml(c, dd, lt, fi) : razonesLt(lt, c._av && lt.jg && (lt.jg.ova || lt.jg.caro) && X_turno(c)) + tresHtml(c, dd)) : '<section class="pvSec">' + jugadaHtml(c, d) + '</section>';
+      dec.querySelector('[data-pv-op]').innerHTML = dd ? '<section class="pvSec">' + jugadaLt(c, dd, lt) + '</section>' + (fi ? agentesHtml(c, dd, lt, fi) : razonesLt(lt, c._av && lt.jg && (lt.jg.ova || lt.jg.caro) && X_turno(c))) + museLt(c, dd, muA) + (fi ? '' : tresHtml(c, dd)) : '<section class="pvSec">' + jugadaHtml(c, d) + '</section>';
       lt._g = dd && dd.g || null; var todo = completaLt(c, lt, !!(tod && tod.open), !!(dec.querySelector('[data-lt-prop]') || {}).open), LG = '<div data-pv-liga></div>';
       rs.innerHTML = (fi ? todo.replace(/<\/details>$/, function () { return revisoHtml(fi) + '<div class="rzM">' + tresHtml(c, dd) + LG + '</div></details>'; }) : todo + LG) + (dd ? barraHtml(c, dd, lt.jg) : '');
       if (lg) rs.querySelector('[data-pv-liga]').appendChild(lg); if (abt) { var bx = dec.querySelector('[data-pv-caja="' + abt + '"]'), ms = dec.querySelector('[data-pv-mas="' + abt + '"]'); if (bx && ms) { bx.setAttribute('aria-expanded', 'true'); ms.hidden = false; } }
@@ -493,7 +494,7 @@
       if (d) pane._pvOk = Date.now(); pintarDecidir(pane, c, d == null ? 'nada' : d); pintarHora(pane, c);
       pintarJugadas(pane.parentNode, c, d);
       var X = root.OVALector; c._id = (c.p && c.p.id) || (d && d.g && d.g.id) || ''; if (X && c._id) { var otra = function () { if (!root.document.contains(pane)) return; pintarDecidir(pane, c, pane._pvRaw); pintarJugadas(pane.parentNode, c, pane._pvD); };
-        var XE = c.empate ? X : root.OVALectorUS; if (XE) XE.extra(c).then(function (e) { if (e) { c._ex = e; otra(); } }); if (XE && XE.peligro) XE.peligro(c.dep).then(function (p) { if (p) { c._pel = p; otra(); } }); X.agente(c._id).then(function (a) { if (a) { c._ag = a; otra(); } }); X.ataque(c._id).then(function (a) { if (a) { c._aq = a; otra(); } }); if (X.historiaAg) X.historiaAg().then(function (h) { if (h) { c._fil = h; otra(); } }); if (X.vivos) X.vivos().then(function (s) { if (s) { c._av = 1; if (X_turno(c)) otra(); } }); }
+        var XE = c.empate ? X : root.OVALectorUS; if (XE) XE.extra(c).then(function (e) { if (e) { c._ex = e; otra(); } }); if (XE && XE.peligro) XE.peligro(c.dep).then(function (p) { if (p) { c._pel = p; otra(); } }); X.agente(c._id).then(function (a) { if (a) { c._ag = a; otra(); } }); X.ataque(c._id).then(function (a) { if (a) { c._aq = a; otra(); } }); var MU = root.OVAMuse; if (MU && !c.fin) { MU.leer(x.dep, c._id).then(function (z) { if (z) { c._mu = z; otra(); } }); MU.record().then(function (h) { if (h) { c._muH = h; otra(); } }); } if (X.historiaAg) X.historiaAg().then(function (h) { if (h) { c._fil = h; otra(); } }); if (X.vivos) X.vivos().then(function (s) { if (s) { c._av = 1; if (X_turno(c)) otra(); } }); }
     }, function () { if (root.document.contains(pane)) pintarDecidir(pane, c, 'error'); });
   }
   /* ---------- EL PARTIDO SE PONE AL DÍA SOLO (25-dic-2026, Osvaldo: a 44 minutos del juego seguía diciendo «Espera» y «vuelve 1 hora antes») ----------
@@ -612,6 +613,7 @@
     return (f.a2.d || []).length ? '<div class="ltT"><h4>Qué revisó el agente 2' + (f.a2.otra ? ' (de la otra jugada)' : '') + '</h4>' + f.a2.d.map(function (x) { return '<p class="n"><b>' + esc(x[0]) + '.</b> ' + esc(x[1]) + '</p>'; }).join('') + (links ? '<p class="m">' + links + '</p>' : '') + '</div>' : '';
   }
   /* mientras los agentes no la han mirado, cuándo pasan (lector.js → turno) */
+  function museLt(c, d, ab) { var M = root.OVAMuse, j = d && d.j; return M && c._mu && !c.fin ? M.html({ z: c._mu, ova: j ? { id: j.id, l: j.l } : null, a1: c._ag, a2: c._aq, H: c._muH, abierta: ab }) : ''; }   /* Muse, la que lo ve todo (opinion-muse.js) */
   function X_turno(c) { var X = root.OVALector, x = c.x || {}; return X && X.turno && !c.fin ? X.turno(c.ts, x.dep || c.dep || 'fut', x.slug || c.slug) : ''; }
   function razonesLt(lt, tn) {
     var p = lt.pj; if (!p) return ''; var fila = function (ic, t, k) { return '<div class="ltR">' + ic + '<div>' + esc(t) + '<small>' + k + '</small></div></div>'; };

@@ -230,7 +230,7 @@
     if (!m) return '';
     var e = String(m.estado || ''), t = e === 'sin-clave' ? 'Lista, pero falta poner su clave en GitHub para que empiece.' : (e === 'tope' ? 'Llegó al tope de gasto del mes; sigue el día 1.' : (e.indexOf('error') === 0 ? 'La última vez Meta no contestó bien (' + esc(e) + ').' : ''));
     var r = m.n ? 'En los mismos ' + m.n + (m.n === 1 ? ' juego' : ' juegos') + ' acertó <b>' + m.a + '</b> y OVA <b>' + m.t + '</b>. Cuando escogieron distinto y uno acertó: Muse ' + m.gana + ', OVA ' + m.pierde + '.' : 'Todavía no tiene juegos calificados.';
-    return '<div class="caja" style="padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.5"><b>🤖 Muse (IA de Meta)</b><br>Lee cada partido poco antes de empezar, sin ver el precio. No cambia ningún % ni tus jugadas.<br>' + r + (t ? '<br>' + t : '') +
+    return '<div class="caja" style="padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.5"><b>🤖 Muse (IA de Meta)</b><br>Su opinión de quién gana, antes de ver el precio. Lo que jugaría sale en Decidir. No cambia ningún % ni tus jugadas.<br>' + r + (t ? '<br>' + t : '') +
       '<div style="color:var(--mut2);font-size:12px;margin-top:4px">Por jugar: ' + (m.pend || 0) + ' · gasto del mes: $' + (+m.usd || 0).toFixed(2) + (m.n < 200 ? ' · con menos de 200 juegos no se decide nada' : '') + '</div></div>';
   }
   function pantallaHtml(d) {

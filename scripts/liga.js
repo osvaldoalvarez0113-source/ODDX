@@ -29,7 +29,7 @@
                   Europa y copas (archivo propio). Peso ajustado en una temporada y medido en la otra (mediciones.futbol_descanso).
      modelo-once  fútbol, 5 ligas: el modelo OVA más lo que valen en el mercado los 11 que arrancan, cuando ESPN publica la alineación
                   (la última hora). Medido: docs/MEDICION-VALOR-ONCE-FUTBOL-2026-12.md. Solo compite: ni mezcla, ni consenso, ni titular.
-     muse         la IA de Meta lee el partido SIN ver el precio (scripts/muse.js). Récord aparte: no entra a nada más.
+     muse         la IA de Meta lee el partido SIN ver el precio (scripts/muse.js, rama muse). Récord aparte: no entra a nada más.
      modelo-xg    fútbol, 5 ligas: el modelo OVA con mitad goles y mitad xG (scripts/peligro.js, rama «peligro»). Medido: docs/MEDICION-PELIGRO-2026-12.md.
                   Solo compite: ni mezcla, ni consenso, ni titular.
      modelo-epa   NFL: el modelo OVA (con FPI) más el EPA por jugada de ataque y defensa de cada equipo (jugada a jugada de nflverse,
@@ -62,7 +62,7 @@ const fs = require('fs'), path = require('path');
 const RAIZ = path.join(__dirname, '..');
 const AR = require('../autoregistro.js');
 const US = require('../usdeporte.js');            // parseOdds: total y hándicap de ESPN, igual que las apps
-const MUSE = require('./muse.js');                // la IA de Meta como competidor aparte (rama liga, muse.json)
+const MUSE = require('./muse.js');                // la IA de Meta como competidor aparte (rama muse, muse.json)
 const ONCE = require('./once_futbol.js');         // valor del once titular (fútbol)
 const PUB = require('../publico.js');
 const J = require('./jugadas.js');                // 📋 Lo más probable: todas las jugadas de cada juego y si pegan lo que dicen            // margenDe: el margen que da una probabilidad (mezcla con ESPN)           // lineaEspn, trio, norm: las mismas funciones que usa el teléfono
@@ -951,8 +951,9 @@ function contraBase(reg, dep, k, base) {
 
 /* Muse contra lo que enseña OVA en la app (o el mercado en fútbol y MLB), en los MISMOS juegos y sumando los deportes */
 function museTotal(reg, tabla, MU, ahora) {
+  const D0 = (MU && MU.desde) || 0, desde = { items: Object.fromEntries(Object.entries(reg.items).filter(([, i]) => i.ts >= D0)) };   /* solo desde que lee así: antes no buscaba */
   const t = { n: 0, a: 0, t: 0, gana: 0, pierde: 0, deportes: {}, estado: (MU && MU.estado) || 'sin-clave' }; let b = 0, bb = 0;
-  Object.keys(tabla).forEach(dep => { const c = contraBase(reg, dep, 'muse', DEPS[dep].titular0); if (!c) return; t.deportes[dep] = { n: c.n, a: c.a, t: c.t }; ['n', 'a', 't', 'gana', 'pierde'].forEach(k => { t[k] += c[k]; }); b += c.brier * c.n; bb += c.brierBase * c.n; });
+  Object.keys(tabla).forEach(dep => { const c = contraBase(desde, dep, 'muse', DEPS[dep].titular0); if (!c) return; t.deportes[dep] = { n: c.n, a: c.a, t: c.t }; ['n', 'a', 't', 'gana', 'pierde'].forEach(k => { t[k] += c[k]; }); b += c.brier * c.n; bb += c.brierBase * c.n; });
   if (t.n) { t.brier = +(b / t.n).toFixed(4); t.brierBase = +(bb / t.n).toFixed(4); }
   t.pend = Object.values(reg.items).filter(i => !i.res && i.p.muse).length; const u = MU && MU.uso && MU.uso[new Date(ahora).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }).slice(0, 7)]; t.usd = u ? u.usd : 0;
   return t;
@@ -1104,7 +1105,7 @@ async function predictorESPN(core, ext) {
   const ahora = Date.now();
   const reg = leer(path.join(dir, 'liga-registro.json'), { v: 1, items: {} });
   FAB = leer(path.join(dir, 'fabrica.json'), null);
-  const MU = leer(path.join(dir, 'muse.json'), null);
+  const MU = await getJSON('https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/muse/muse.json?t=' + ahora);
   const HIST = leer(path.join(dir, 'historia.json'), null);   // scripts/historia_liga.js (los lunes): cuánto acertó el favorito por zona, con miles de juegos
   const previo = leer(path.join(dir, 'liga.json'), {});
   const estado = { titular: previo.titular || {}, cambios: previo.cambios || [] };

@@ -68,7 +68,7 @@
   {
    "id": "muse-liga",
    "desde": "2027-01-25T14:00:00Z",
-   "que": "comparar Muse con OVA en los mismos juegos (Herramientas → Liga); con menos de 200 no se decide nada",
+   "que": "comparar Muse con OVA en los mismos juegos (uno.json → muse, con y dis) y ver si dice algo distinto del agente 1; con menos de 200 no se decide nada",
    "doc": "MUSE-LIGA-2026-12.md"
   },
   {

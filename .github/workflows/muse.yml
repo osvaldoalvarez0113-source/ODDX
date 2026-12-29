@@ -1,0 +1,40 @@
+name: Muse, la que lo ve todo
+
+# La IA de Meta lee los juegos que tocan: busca en internet, da su punto de vista sin ver el precio y despues, viendolo todo, dice que jugaria (scripts/muse.js).
+# La dispara la liga cada media hora si hay algun juego. Guarda muse.json en la rama «muse». No cambia la jugada de OVA ni ningun %.
+# Tope de 8 dolares al mes. Clave: secreto MUSE_API_KEY.
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+concurrency:
+  group: muse
+  cancel-in-progress: false
+
+jobs:
+  muse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Leer los juegos
+        run: |
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          mkdir -p /tmp/muse /tmp/liga
+          git fetch -q --depth 1 "$URL" liga && git show FETCH_HEAD:liga-registro.json > /tmp/liga/liga-registro.json
+          git fetch -q --depth 1 "$URL" muse && git show FETCH_HEAD:muse.json > /tmp/muse/muse.json || echo "primera vez"
+          timeout 780 node scripts/muse.js lee /tmp/liga /tmp/muse
+        env:
+          MUSE_API_KEY: ${{ secrets.MUSE_API_KEY }}
+      - name: Guardar en la rama muse
+        if: always()
+        run: |
+          [ -s /tmp/muse/muse.json ] || exit 0
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          cd /tmp/muse && git init -q -b muse
+          git config user.name "muse-ova" && git config user.email "muse-ova@users.noreply.github.com"
+          git add muse.json && git commit -q -m "muse $(date -u +%FT%TZ)" && git push -q -f "$URL" HEAD:muse

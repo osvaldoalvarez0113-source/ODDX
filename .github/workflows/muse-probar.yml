@@ -1,7 +1,12 @@
 name: Probar Muse
 
-# Solo a mano: le pregunta a Muse por dos juegos que vienen y enseña lo que contesta en el registro. No guarda nada ni cuenta en la liga.
-on: workflow_dispatch
+# Solo a mano: Muse lee los juegos que se le digan (ids de ESPN) y enseña lo que contesta en el registro. No guarda nada ni cuenta en su récord.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: ids de ESPN separados por coma
+        required: true
 
 permissions:
   contents: read
@@ -16,7 +21,8 @@ jobs:
         with:
           node-version: "22"
       - run: |
-          mkdir -p /tmp/liga && git fetch -q --depth 1 origin liga && git show FETCH_HEAD:liga-registro.json > /tmp/liga/liga-registro.json
-          node scripts/muse.js /tmp/liga probar
+          mkdir -p /tmp/liga /tmp/muse && git fetch -q --depth 1 origin liga && git show FETCH_HEAD:liga-registro.json > /tmp/liga/liga-registro.json
+          node scripts/muse.js muestra /tmp/liga /tmp/muse "$IDS" && echo "MUESTRA $(base64 -w0 /tmp/muse/muse.json)"
         env:
+          IDS: ${{ inputs.ids }}
           MUSE_API_KEY: ${{ secrets.MUSE_API_KEY }}

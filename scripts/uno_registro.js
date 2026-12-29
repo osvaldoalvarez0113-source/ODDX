@@ -21,7 +21,9 @@ global.fetch = (u, o) => /^valores-nba\.json/.test(String(u)) ? Promise.resolve(
 const C = require('../calculadora.js'), T = require('../tiempo.js'), U = require('../uno.js'), HF = require('./historial_fijo.js'), LX = require('../lector.js');
 const RAMA = 'https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/lecturas/', idE = k => k.slice(k.lastIndexOf('/') + 1), leeA = async n => { const j = await C.callado(C.pedir(RAMA + n + '?v=' + Date.now())); return (j && j.partidos) || {}; };
 const DIR = process.argv[2] || '.', REG = path.join(DIR, 'uno-registro.json'), VENTANA = 6 * 36e5, DIA = ts => new Date(ts - 6 * 36e5).toISOString().slice(0, 10);   /* día de Houston */
-const leer = () => { let R; try { R = JSON.parse(fs.readFileSync(REG, 'utf8')); } catch (e) { R = { desde: Date.now(), picks: {} }; } if (!R.hem) R.hem = {}; if (!R.eq) R.eq = {}; if (!R.mas) R.mas = {}; if (!R.ag) R.ag = {}; if (!R.car) R.car = {}; return R; };
+/* el lado de una fila guardada (uno.js → ladoDe) en los lados de lector.js → ladoJ */
+const ladoUno = z => ({ L: 'L', ML: 'L', PL: 'L', LE: 'L', V: 'V', MV: 'V', PV: 'V', VE: 'V', M: '+', A: '+', N: '-', NA: '-', H: '+h', GL: '+L', GV: '+V', UL: '-L', UV: '-V' })[z] || z;
+const leer = () => { let R; try { R = JSON.parse(fs.readFileSync(REG, 'utf8')); } catch (e) { R = { desde: Date.now(), picks: {} }; } if (!R.hem) R.hem = {}; if (!R.eq) R.eq = {}; if (!R.mas) R.mas = {}; if (!R.ag) R.ag = {}; if (!R.car) R.car = {}; if (!R.mu) R.mu = {}; return R; };
 
 /* la jugada como se guarda: lo mínimo para calificar y enseñar */
 function fila(g, j, once, ahora) {
@@ -44,9 +46,15 @@ function resumen(R, ahora) {
   l.forEach(p => { (dias[DIA(p.ts)] = dias[DIA(p.ts)] || []).push(p); });
   Object.keys(dias).sort().forEach(d => { const x = dias[d]; if (x.some(p => p.res == null) || d >= DIA(ahora)) return; const e = C.escoger(x.filter(p => p.res !== 'x').map(p => ({ g: { key: p.key }, j: p })), true); if (e) mejor.push(e.mejor.j); });
   const fin = l.filter(p => p.res === 0 || p.res === 1).sort((a, b) => b.ts - a.ts);
-  return { hecho: ahora, desde: R.desde, todo: suma(l), dep, tipo, tramo, mejor: suma(mejor), verde: suma(l.filter(p => p.dice === 'si')), hembra: Object.assign(suma(hem), { abiertos: hem.filter(p => p.res == null).length }), equi: Object.assign(suma(eq), { abiertos: eq.filter(p => p.res == null).length }), mas: Object.assign(suma(mas), { abiertos: mas.filter(p => p.res == null).length }), caro: Object.assign(suma(car), { abiertos: car.filter(p => p.res == null).length, fil: { si: FI('si', car), div: FI('div', car), es: FI('es', car) } }), fil: { si: FI('si'), div: FI('div'), es: FI('es') }, agente: Object.assign(suma(ag), { abiertos: ag.filter(p => p.res == null).length }), abiertos: l.filter(p => p.res == null).length,
+  return { hecho: ahora, desde: R.desde, todo: suma(l), dep, tipo, tramo, mejor: suma(mejor), verde: suma(l.filter(p => p.dice === 'si')), hembra: Object.assign(suma(hem), { abiertos: hem.filter(p => p.res == null).length }), equi: Object.assign(suma(eq), { abiertos: eq.filter(p => p.res == null).length }), mas: Object.assign(suma(mas), { abiertos: mas.filter(p => p.res == null).length }), caro: Object.assign(suma(car), { abiertos: car.filter(p => p.res == null).length, fil: { si: FI('si', car), div: FI('div', car), es: FI('es', car) } }), fil: { si: FI('si'), div: FI('div'), es: FI('es') }, agente: Object.assign(suma(ag), { abiertos: ag.filter(p => p.res == null).length }), muse: museDe(R), abiertos: l.filter(p => p.res == null).length,
     ayer: ayerDe(l, ahora), siete: sieteDe(l, ahora), semdep: semDep(l, ahora), semana: suma(l.filter(p => p.ts > ahora - 7 * 864e5 && p.ts <= ahora)),
     ult: fin.slice(0, 15).map(p => ({ t: p.t, par: p.par, dep: p.dep, ts: p.ts, p: p.p, c: p.c, res: p.res, fin: p.fin })), prox: l.filter(p => p.res == null).sort((a, b) => a.ts - b.ts).slice(0, 10).map(p => ({ t: p.t, par: p.par, dep: p.dep, ts: p.ts, p: p.p, c: p.c, dice: p.dice })) };
+}
+/* Muse (rama muse): su jugada, su % y su precio de antes del juego. con/dis = cuando fue con la ★ de OVA y cuando no, en los mismos juegos */
+function filaMuse(z) { const j = z && z.j, l = j && j.id !== 'ninguna' && j.p ? U.ladoDe({ id: j.id, l: j.l }) : null; return l ? { key: z.key, dep: z.dep, liga: z.liga, ts: z.ts, par: z.par, t: j.n, id: j.id, lado: l[0], l: l[1] == null ? null : l[1], p: j.p, c: j.c, dice: 'mu', fin1: z.fin, visto: z.t, res: null } : null; }
+function museDe(R) {
+  const l = Object.values(R.mu || {}), ok = p => p && (p.res === 0 || p.res === 1), jun = l.filter(p => ok(p) && ok(R.picks[p.key])), q = x => ({ n: x.length, muse: x.reduce((s, p) => s + p.res, 0), ova: x.reduce((s, p) => s + R.picks[p.key].res, 0) });
+  return Object.assign(suma(l), { abiertos: l.filter(p => p.res == null).length, con: q(jun.filter(p => p.o === 'si')), dis: q(jun.filter(p => p.o !== 'si')) });
 }
 /* los últimos 7 días de Houston (de más viejo a hoy) y cada deporte en esos 7 días, para la portada (21-dic-2026) */
 function sieteDe(l, ahora) {
@@ -66,7 +74,7 @@ function ayerDe(l, ahora) {
     l: x.map(p => ({ t: p.t, par: p.par, dep: p.dep, ts: p.ts, p: p.p, c: p.c, res: p.res === 0 || p.res === 1 ? p.res : null, fin: p.fin || null })) });   /* la lista, para abrirla en la portada */
 }
 async function calificar(R, ahora) {
-  const ab = Object.values(R.picks).concat(Object.values(R.hem || {}), Object.values(R.eq || {}), Object.values(R.mas || {}), Object.values(R.ag || {}), Object.values(R.car || {})).filter(p => p.res == null && ahora - p.ts > 90 * 6e4), q = {}; let n = 0;
+  const ab = Object.values(R.picks).concat(Object.values(R.hem || {}), Object.values(R.eq || {}), Object.values(R.mas || {}), Object.values(R.ag || {}), Object.values(R.car || {}), Object.values(R.mu || {})).filter(p => p.res == null && ahora - p.ts > 90 * 6e4), q = {}; let n = 0;
   ab.forEach(p => { q[p.key.slice(0, p.key.lastIndexOf('/')) + '|' + T.diaJuego(p.ts)] = 1; });
   const g = {}; await C.enFila(Object.keys(q), 4, async k => { const [s, d] = k.split('|'), l = C.LIGAS.find(x => x.k === s); if (l) T.leerJuegos(await C.pedir(C.url.dia(l, d)), l).forEach(x => { g[x.key] = x; }); });
   ab.forEach(p => { const x = g[p.key]; if (x && x.st === 'post') { const r = U.nota(p, x); if (r != null) { p.res = r; p.fin = (x.dep === 'fut' ? [x.h, x.a] : [x.a, x.h]).map(e => e.sc).join('–'); n++; } }
@@ -99,6 +107,10 @@ async function correr(ahora) {
   Object.values(cn).forEach(f => { const v = R.car[f.key]; if (!v || v.ts > ahora && !quieto(f.key, v)) R.car[f.key] = f; });
   /* el pick propio del agente 1, con el % y el precio de cuando lo escogió; escoja o no OVA ese juego */
   Object.values(x.jg || {}).forEach(({ g }) => { const p = (A1[idE(g.key)] || {}).p, v = R.ag[g.key]; if (v && v.ts <= ahora) return; delete R.ag[g.key]; if (!p || p.id === 'ninguna' || !p.p) return; const f = fila(g, { id: p.id, l: p.l, n: p.n || p.id, p: p.p, c: p.c, kal: true }, null, ahora); if (f) { f.dice = 'ag'; R.ag[g.key] = f; } });
+  /* Muse: se escribe hasta que empieza y se anota si iba con la ★ de OVA (por lado). Lo que leyó después de empezar no entra */
+  const MJ = await C.callado(C.pedir(RAMA.replace('/lecturas/', '/muse/') + 'muse.json?v=' + Date.now()));
+  Object.values((MJ && MJ.juegos) || {}).forEach(z => { const v = R.mu[z.key], f = z.t < z.ts ? filaMuse(z) : null; if (v && (v.res != null || v.ts <= ahora)) return; if (!f) { if (z.ts > ahora) delete R.mu[z.key]; return; } R.mu[z.key] = f; });
+  Object.values(R.mu).forEach(f => { if (f.res != null || f.ts <= ahora && f.o) return; const v = R.picks[f.key]; f.o = v ? (v.lado === f.lado && v.l === f.l || LX.ladoJ(f.id) === ladoUno(v.lado) ? 'si' : 'no') : 'nada'; });
   const cal = await calificar(R, ahora), res = resumen(R, ahora);
   fs.writeFileSync(REG, JSON.stringify(R)); fs.writeFileSync(path.join(DIR, 'uno.json'), JSON.stringify(res));
   console.log('OVA Uno récord: miré ' + x.juegos + ' juegos que empiezan en 6 horas (a ' + Object.keys(x.corta || {}).length + ' les faltó algo de Kalshi) · guardé ' + puso + ' · quité ' + quito + ' · califiqué ' + cal + ' · total ' + res.todo.si + ' de ' + res.todo.n + ' (esperaba ' + res.todo.esp + ') · abiertos ' + res.abiertos + ' · equilibrada ' + res.equi.si + ' de ' + res.equi.n + ', abiertas ' + res.equi.abiertos + ' · la que más sale ' + res.mas.si + ' de ' + res.mas.n + ', abiertas ' + res.mas.abiertos + ' · tres de acuerdo ' + res.fil.si.si + ' de ' + res.fil.si.n + ', dividido ' + res.fil.div.si + ' de ' + res.fil.div.n + ', la paran ' + res.fil.es.si + ' de ' + res.fil.es.n + ' · buenas pero caras ' + res.caro.si + ' de ' + res.caro.n + ', abiertas ' + res.caro.abiertos + ' · agente ' + res.agente.si + ' de ' + res.agente.n + ', abiertas ' + res.agente.abiertos);
@@ -106,4 +118,4 @@ async function correr(ahora) {
   catch (e) { console.log('::warning::Historial fijo: falló ' + e.message); }
 }
 if (require.main === module) correr(Date.now()).catch(e => { console.log('OVA Uno récord: falló', e.message); process.exit(1); });
-module.exports = { fila, suma, resumen, ayerDe, sieteDe, semDep, VENTANA, calificar, DIA, tipoDe, tramoDe, TRAMOS };
+module.exports = { filaMuse, museDe, ladoUno, fila, suma, resumen, ayerDe, sieteDe, semDep, VENTANA, calificar, DIA, tipoDe, tramoDe, TRAMOS };
