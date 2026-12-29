@@ -1,48 +1,5 @@
 {
  "partidos": {
-  "401873141": {
-   "t": 1798217953637,
-   "n1": 1798196358836,
-   "j": {
-    "id": "PL",
-    "l": 3.5
-   },
-   "v": "pasa",
-   "c": "Lista oficial sin sorpresas: juega Caleb Williams",
-   "m": "Ya salieron los inactivos y no falta nadie nuevo que cambie el partido. Lo peor para Bears es que frena mal la carrera y habrá viento fuerte.",
-   "d": [
-    [
-     "Inactivos de Bears",
-     "Fuera Gordon, Phillips, Buddy Johnson, Ahmed, Keenum y Van den Berg. Todos estaban ya en la lista de OVA."
-    ],
-    [
-     "Regresos",
-     "Thieneman es titular y Loveland vuelve, aunque se espera que juegue con minutos medidos."
-    ],
-    [
-     "Packers",
-     "Fuera Cisse, Hadden y Oliver. Parsons y Jacobs no aparecen entre los inactivos."
-    ],
-    [
-     "Lo que va en contra",
-     "Viento con rachas fuertes que invita a correr, y Bears es de las peores defensas contra la carrera. Pero Packers corre poco y mal este año."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/nfl/bears/onsi/chicago-bears-green-bay-packers-inactives-who-in-out-week-16"
-    },
-    {
-     "f": "Chicago Sun-Times",
-     "u": "https://chicago.suntimes.com/bears/2026/12/25/bears-packers-inactives-secondary-looking-relatively-solid-for-christmas-day-game"
-    },
-    {
-     "f": "Packernet",
-     "u": "https://www.packernet.com/blog/2026/12/25/packers-at-bears-christmas-day-run-ball-cage-caleb-steal-one-chicago/"
-    }
-   ]
-  },
   "401873145": {
    "t": 1798318914460,
    "n1": 1798282988288,
@@ -1722,49 +1679,6 @@
     }
    ]
   },
-  "401909097": {
-   "t": 1798214728609,
-   "n1": 1798171188103,
-   "j": {
-    "id": "PV",
-    "l": 2.5
-   },
-   "v": "pasa",
-   "c": "Bajas y rachas confirmadas; Knicks viene flojo en su cancha",
-   "m": "Los datos de OVA coinciden en varias fuentes. Lo mejor en contra: Spurs va sin Fox ni Keldon Johnson y Knicks tiene a sus cinco titulares.",
-   "d": [
-    [
-     "Bajas de Spurs",
-     "Fox y Keldon Johnson, los dos por el muslo, siguen fuera para este juego. Wembanyama sale de titular probable."
-    ],
-    [
-     "Bajas de Knicks",
-     "Fuera McBride, Shamet y Diawara. Clarkson tampoco estaría, y esa baja no salía en la lista de OVA."
-    ],
-    [
-     "Lo que juega en contra",
-     "Knicks le ganó la final de junio a Spurs, y dos de esos cuatro triunfos fueron por 3 o más."
-    ],
-    [
-     "Sin confirmar",
-     "Los quintetos vistos son probables, de notas del 24; no pude abrir el reporte oficial de la liga."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Yahoo / Express-News",
-     "u": "https://www.yahoo.com/news/articles/spurs-vs-knicks-watch-christmas-171610086.html"
-    },
-    {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/san-antonio-spurs/injury-report-vs-knicks-december-25/"
-    },
-    {
-     "f": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/games/2026-12-25-sas-at-nyk"
-    }
-   ]
-  },
   "401909098": {
    "t": 1798225132010,
    "n1": 1798225132010,
@@ -2757,45 +2671,41 @@
    ]
   },
   "401910212": {
-   "t": 1798559984577,
+   "t": 1798563656141,
    "n1": 1798542022116,
    "j": {
-    "id": "GL",
-    "l": 96.5
+    "id": "GV",
+    "l": 94.5
    },
    "v": "pasa",
-   "c": "Miller y Allen están sanos, y Reid y Diabate apuntan a jugar",
-   "m": "Hornets lleva cuatro victorias seguidas anotando bien, dos de ellas sin White. El peligro es la defensa de Magic y que falta White.",
+   "c": "Los anotadores de Magic que quedan salen de titulares",
+   "m": "Bane, Suggs y Carter no aparecen lesionados y se esperan de titulares. Lo que preocupa: sin Wagner, Magic se quedó corto en 2 de sus últimos 5 juegos.",
    "d": [
     [
-     "Quién juega",
-     "Miller, Allen y Schroder no salen en el reporte. Reid (rodilla) y Diabate (golpe en la cabeza) están probables."
+     "Quién juega en Magic",
+     "La previa de hoy espera a Suggs, Bane, da Silva, Carter y Vucevic. Siguen fuera Banchero y Wagner; Richardson está en duda. OVA ya contaba esas bajas."
     ],
     [
-     "Quién falta",
-     "White está fuera por la ingle y es su tercer juego seguido sin jugar; da unos 18 puntos. Knueppel tampoco juega."
+     "Hornets se refuerza",
+     "Naz Reid y Diabate salen como probables. Con ellos hay más defensa cerca del aro que en los últimos juegos."
     ],
     [
-     "Cómo viene anotando",
-     "Le hizo 129 a este mismo Magic el 23 de diciembre y otros 129 a Heat el 27, ya sin White."
+     "El ritmo",
+     "Los dos juegan despacio, Hornets más todavía. Es lo que más puede dejar corto a Magic."
     ],
     [
-     "Lo que va en contra",
-     "En la temporada Hornets es de los que menos anotan y Magic es de los que menos permiten. Si se enfría el triple, se aprieta."
+     "El último entre ellos",
+     "El 23 de diciembre Magic perdió, pero hizo 114 puntos, ya sin Wagner ni Banchero."
     ]
    ],
    "n": [
     {
+     "f": "Orlando Magic Daily",
+     "u": "https://orlandomagicdaily.com/orlando-magic-charlotte-hornets-dec-29-2026-3-keys-odds-prediction-12292026"
+    },
+    {
      "f": "Heavy",
      "u": "https://heavy.com/sports/nba/charlotte-hornets/injury-report-vs-magic-december-29/"
-    },
-    {
-     "f": "At The Hive",
-     "u": "https://atthehive.com/charlotte-hornets-vs-orlando-magic-preview-and-discussion/"
-    },
-    {
-     "f": "TalkBasket",
-     "u": "https://www.talkbasket.net/236962-nba-injury-report-wembanyama-doncic-listed-on-tuesday-december-29"
     }
    ]
   },
@@ -3030,5 +2940,5 @@
    ]
   }
  },
- "hecho": 1798559984577
+ "hecho": 1798563656141
 }
