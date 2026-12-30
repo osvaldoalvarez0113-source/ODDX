@@ -628,154 +628,6 @@
     }
    ]
   },
-  "401892995": {
-   "t": 1798326057576,
-   "n1": 1798286912560,
-   "j": {
-    "id": "PV",
-    "l": 1.5
-   },
-   "v": "pasa",
-   "c": "Sorokin no juega, pero Bruins no viene para ganar por mucho",
-   "m": "Los datos cuadran: Bruins perdió sus últimos cuatro y cayó 5-2 con este rival el martes. Falta Sorokin, pero Varlamov viene de ganar dos seguidas.",
-   "d": [
-    [
-     "Portero de Islanders",
-     "Sorokin está fuera por un golpe muscular abajo; sale Varlamov, que paró 17 de 19 el martes."
-    ],
-    [
-     "Portero de Bruins",
-     "Se espera a DiPietro, sin confirmar. Ha rendido mejor que Swayman, y es lo que más preocupa."
-    ],
-    [
-     "Bajas",
-     "A Islanders le faltan Horvat, Pulock y otros; a Bruins, los dos Lindholm y Zadorov."
-    ]
-   ],
-   "n": [
-    {
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/islanders/news/game-preview-islanders-at-bruins-dec-26-2026"
-    },
-    {
-     "f": "Boston Hockey Now",
-     "u": "https://bostonhockeynow.com/2026-12-26-bruins-game-38-notes-lines-watch-islanders/"
-    }
-   ]
-  },
-  "401892997": {
-   "t": 1798326057576,
-   "n1": 1798286912560,
-   "j": {
-    "id": "L",
-    "l": null
-   },
-   "v": "opinion",
-   "c": "Canadiens sin Demidov ni Guhle, y Toronto con su mejor portero",
-   "m": "Los récords son ciertos, pero Canadiens ha perdido más de lo que ha ganado en casa, le faltan dos piezas y enfrente se espera a Stolarz, no a Bobrovsky.",
-   "d": [
-    [
-     "Bajas",
-     "Demidov y Guhle siguen fuera hoy; vuelve Texier."
-    ],
-    [
-     "Portero de Toronto",
-     "Se espera a Stolarz, con 9 ganados y 7 perdidos. Bobrovsky lleva 12 derrotas seguidas y queda de suplente."
-    ],
-    [
-     "En casa",
-     "Canadiens va 7-8 en su cancha, y el martes dejó ir dos ventajas en Columbus."
-    ],
-    [
-     "A favor",
-     "Toronto está entre los peores de la liga y Canadiens suma puntos en seis seguidos."
-    ]
-   ],
-   "n": [
-    {
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/toronto-maple-leafs-montreal-canadiens-game-preview-december-26-2026"
-    },
-    {
-     "f": "The Leafs Nation",
-     "u": "https://theleafsnation.com/news/toronto-maple-leafs-lineup-news-anthony-stolarz-projected-start-montreal-canadiens-ben-danford-skates-extra"
-    },
-    {
-     "f": "Sportsnaut",
-     "u": "https://sportsnaut.com/nhl/montreal-canadiens/canadiens-leafs-preview"
-    }
-   ]
-  },
-  "401892999": {
-   "t": 1798326057576,
-   "n1": 1798297286829,
-   "j": {
-    "id": "ML",
-    "l": 1.5
-   },
-   "v": "opinion",
-   "c": "Penguins llega mejor que su récord y suele perder por poco",
-   "m": "Carolina es mejor y está completa, pero hay que ganar por dos. Penguins ganó 6 de sus últimos 10 y sus dos derrotas más recientes fueron por un gol.",
-   "d": [
-    [
-     "Momento de Penguins",
-     "Ganó tres de sus últimos cinco; las dos que perdió fueron 4-3 y 3-2."
-    ],
-    [
-     "Margen de Carolina",
-     "De sus últimos cinco solo ganó dos por dos goles o más."
-    ],
-    [
-     "Porteros",
-     "Silovs sale por Penguins. En Carolina no está confirmado: Kochetkov o Bussi."
-    ],
-    [
-     "A favor",
-     "Malkin no viajó y Carolina no tiene lesionados."
-    ]
-   ],
-   "n": [
-    {
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/hurricanes/news/preview-december-26-vs-pittsburgh"
-    },
-    {
-     "f": "The Hockey News",
-     "u": "https://sports.yahoo.com/nhl/articles/lineup-notes-silovs-starts-malkin-184709550.html"
-    }
-   ]
-  },
-  "401893001": {
-   "t": 1798326057576,
-   "n1": 1798286912560,
-   "j": {
-    "id": "L",
-    "l": null
-   },
-   "v": "pasa",
-   "c": "Récords ciertos y Wild sale con Wallstedt; no hallé cómo tumbarla",
-   "m": "Wild manda en su división y pone a Wallstedt, que lleva 20 ganados. Jets sale con Skinner, que recibe más goles.",
-   "d": [
-    [
-     "Porteros",
-     "La previa da a Wallstedt por Wild y a Skinner por Jets."
-    ],
-    [
-     "Entre ellos",
-     "Van uno y uno: Jets ganó 5-2 en octubre y Wild 3-1 el 12 de diciembre."
-    ],
-    [
-     "Sin confirmar",
-     "No encontré una lista de bajas de hoy en otra fuente."
-    ]
-   ],
-   "n": [
-    {
-     "f": "The Hockey News",
-     "u": "https://thehockeynews.com/nhl/minnesota-wild/latest-news/12-26-26-wild-vs-jets-game-preview-line-combinations"
-    }
-   ]
-  },
   "401893002": {
    "t": 1798336780653,
    "n1": 1798293691447,
@@ -1565,41 +1417,41 @@
    ]
   },
   "401893032": {
-   "t": 1798628481538,
+   "t": 1798675146618,
    "n1": 1798628481538,
    "j": {
     "id": "V",
     "l": null
    },
    "v": "pasa",
-   "c": "DiPietro viene encendido, pero Boston sigue sin media defensa",
-   "m": "El portero de Bruins ganó sus dos últimos y repite. Aun así, a Boston le faltan tres defensas y su centro Elias Lindholm, y Oilers llega con McDavid y Draisaitl.",
+   "c": "Oilers sale con sus figuras y a Boston le faltan tres defensas",
+   "m": "DiPietro está confirmado en la portería de Bruins y viene bien, pero McDavid y Draisaitl están en la alineación prevista. No encontré una razón seria para no entrar.",
    "d": [
     [
      "Portero de Bruins",
-     "Sale Michael DiPietro por tercer juego seguido. Es el suplente, pero está parando mejor que el promedio del equipo."
+     "Michael DiPietro, confirmado por el técnico. Es el suplente, pero anda en buena racha: es lo que más puede dañar la jugada."
     ],
     [
      "Portero de Oilers",
-     "Se espera a Devon Levi; todavía no está confirmado."
+     "Se espera a Devon Levi; en lo que leí seguía sin confirmar."
     ],
     [
      "Bajas de Bruins",
-     "Siguen fuera Borgen, Hampus Lindholm, Zadorov y Elias Lindholm. Con tantos defensas menos, pueden permitir más."
+     "Siguen fuera Borgen, Hampus Lindholm, Zadorov y el centro Elias Lindholm. Sin esos defensas, es posible que permitan más."
     ],
     [
-     "Oilers",
-     "McDavid y Draisaitl jugaron el lunes y no aparecen lesionados. Ese día perdieron en Washington."
+     "Bajas de Oilers",
+     "Mukhamadullin, defensa que juega poco, pasó hoy a la lista de lesionados. Hyman sigue fuera."
     ]
    ],
    "n": [
     {
-     "f": "NHL Bruins",
-     "u": "https://www.nhl.com/bruins/news/practice-report-dipietro-prepares-for-oilers-swayman-gives-health-update"
+     "f": "NHL",
+     "u": "https://www.nhl.com/news/edmonton-oilers-boston-bruins-game-preview-december-30-2026"
     },
     {
-     "f": "NHL Oilers",
-     "u": "https://www.nhl.com/oilers/news/preview-oilers-at-bruins-12-29-26"
+     "f": "Boston Hockey Now",
+     "u": "https://bostonhockeynow.com/2026-12-30-bruins-game-40-notes-lines-watch-oilers/"
     }
    ]
   },
@@ -1643,41 +1495,6 @@
     {
      "f": "Edgehalla",
      "u": "https://www.edgehalla.com/nhl/games/maple-leafs-at-kings-2026-12-30-2026020641"
-    }
-   ]
-  },
-  "401910192": {
-   "t": 1798326057576,
-   "n1": 1798286912560,
-   "j": {
-    "id": "GL",
-    "l": 103.5
-   },
-   "v": "pasa",
-   "c": "Bulls hizo 107 o más en sus últimos cinco y Detroit defiende peor",
-   "m": "Los datos cuadran. A Detroit le han hecho 109 o más en cada uno de sus últimos cinco, y sigue sin Cunningham ni Duren.",
-   "d": [
-    [
-     "Quién juega en Bulls",
-     "Caleb Wilson y Essengue salen como probables; Patrick Williams y Jalen Smith, fuera."
-    ],
-    [
-     "Quién falta en Detroit",
-     "Cunningham, Duren y Prince siguen fuera."
-    ],
-    [
-     "Lo que preocupa",
-     "En toda la temporada Detroit sí ha defendido bien, y Wilson lleva más de un mes sin jugar."
-    ]
-   ],
-   "n": [
-    {
-     "f": "ClutchPoints",
-     "u": "https://clutchpoints.com/nba/chicago-bulls/are-caleb-wilson-patrick-williams-playing-tonight-bulls-pistons-injury-report"
-    },
-    {
-     "f": "ESPN",
-     "u": "https://www.espn.com/nba/game?gameId=401910192"
     }
    ]
   },
@@ -2668,37 +2485,37 @@
    ]
   },
   "401910222": {
-   "t": 1798635535965,
+   "t": 1798675146618,
    "n1": 1798635535965,
    "j": {
     "id": "MV",
-    "l": 5.5
+    "l": 8.5
    },
    "v": "pasa",
-   "c": "Celtics llega casi completo y a Bulls le falta Jalen Smith",
-   "m": "El reporte oficial de la mañana solo pone en duda a Devin Carter, que juega poco. No encontré una razón seria para no entrar.",
+   "c": "Celtics va con sus titulares y Bulls tiene en duda a Claxton",
+   "m": "Tatum, George, White y Queta salen como titulares previstos, sin lesión. Bulls jugó ayer y llega corto de hombres grandes. No encontré una razón seria para no entrar.",
    "d": [
     [
      "Celtics",
-     "Tatum, George, White, Pritchard y Queta no salen en el reporte oficial de la mañana."
+     "La única baja que aparece es Devin Carter, que juega poco. La alineación todavía es la prevista, no la confirmada."
     ],
     [
      "Bulls",
-     "Jugó ayer y todavía no había entregado su lista. Jalen Smith sigue fuera; sin su mejor reboteador, por ahí les pueden anotar más. Nic Claxton venía en duda por un pie."
+     "Fuera Jalen Smith, su mejor reboteador, y en duda Nic Claxton y Zach Collins. Sin ellos, por ahí les pueden anotar más."
     ],
     [
      "Lo que puede fallar",
-     "Tiene que ganar por 6 o más, y dos de sus últimos cinco triunfos fueron por 3."
+     "Ahora tiene que ganar por 9 o más, y dos de sus últimos cinco triunfos fueron por 3."
     ]
    ],
    "n": [
     {
-     "f": "NBA, reporte oficial",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_06_30AM.pdf"
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/boston-celtics-vs-chicago-bulls-175410263.html"
     },
     {
-     "f": "Fubo",
-     "u": "https://fubo.tv/news/nba/boston-celtics-vs-chicago-bulls-where-to-watch-december-30-2026"
+     "f": "FantasyTeamAdvice",
+     "u": "https://fantasyteamadvice.com/nba/starting-lineups"
     }
    ]
   },
@@ -2820,5 +2637,5 @@
    ]
   }
  },
- "hecho": 1798668024530
+ "hecho": 1798675146618
 }
