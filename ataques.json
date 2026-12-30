@@ -2816,37 +2816,41 @@
    ]
   },
   "401910224": {
-   "t": 1798635535965,
+   "t": 1798664463441,
    "n1": 1798635535965,
    "j": {
-    "id": "PV",
-    "l": 2.5
+    "id": "V",
+    "l": null
    },
    "v": "pasa",
-   "c": "Knicks va con sus titulares y Peterson está fuera",
-   "m": "El reporte oficial confirma la baja de Peterson y no trae a ningún titular de Knicks. Lo que pesa en contra es su mala racha, y eso ya se sabía.",
+   "c": "Knicks llega con sus titulares y a Jazz le falta Peterson",
+   "m": "El reporte oficial de esta mañana no trae a ningún titular de Knicks. Lo que pesa en contra es su mala racha y que Jazz ya le ganó hace una semana, pero eso ya se sabía.",
    "d": [
     [
-     "Knicks",
-     "Brunson, Towns, Anunoby, Hart y Bridges no salen en el reporte. Shamet probablemente juega; McBride y Diawara están fuera."
+     "Quién juega en Knicks",
+     "Brunson, Towns, Anunoby, Hart y Bridges no salen en el reporte de la liga. Faltan McBride y Diawara, que son suplentes; Shamet sale como probable."
     ],
     [
-     "Jazz",
-     "Peterson, Nurkic y Josh Green están fuera. Sin Peterson pierden a uno de los que más anota. Markkanen no sale en el reporte y viene de meter 25."
+     "Bajas de Jazz",
+     "Peterson, Nurkic y Green están fuera para este juego. Sin Nurkic le queda poca gente grande, y por ahí Towns podría sacar ventaja."
     ],
     [
-     "Lo que puede fallar",
-     "Jazz ya le ganó por 13 en Nueva York hace seis días."
+     "Lo que puede complicar",
+     "Markkanen, George, Bailey y Jackson Jr. no salen en el reporte de Jazz, así que en principio están disponibles."
+    ],
+    [
+     "Por confirmar",
+     "ESPN pone en duda a Hayes, otro centro de Jazz, pero no salía en el reporte de la mañana. Si falta, ayuda a Knicks."
     ]
    ],
    "n": [
     {
-     "f": "NBA, reporte oficial",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_06_30AM.pdf"
+     "f": "NBA, reporte de lesiones",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_08_15AM.pdf"
     },
     {
-     "f": "RotoWire",
-     "u": "https://rotowire.com/betting/nba/game/utah-jazz-vs-new-york-knicks-odds-2026-12-30-3018868"
+     "f": "Yahoo Sports, previa",
+     "u": "https://sports.yahoo.com/nba/articles/game-preview-knicks-jazz-december-050000490.html"
     }
    ]
   },
@@ -2890,5 +2894,5 @@
    ]
   }
  },
- "hecho": 1798660836647
+ "hecho": 1798664463441
 }
