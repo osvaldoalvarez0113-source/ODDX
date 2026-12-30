@@ -1758,6 +1758,65 @@
     "n": "Brighton o empate"
    }
   },
+  "401879187": {
+   "t": 1798630786247,
+   "n1": 1798630786247,
+   "l": [
+    "Newcastle sale a mandar en su casa después de perder con el City. La duda grande es Malick Thiaw, el central, por un golpe en la cabeza: su técnico espera tenerlo, y si no puede entraría Fabian Schär junto a Burn. Un medio espera ver al lateral Dedic en el once y otro a Miley, así que ese lado de la defensa no está claro.",
+    "A Forest se le hace largo viajar: ganó 1 de 9 fuera. Crea bastante más de lo que mete y viene de irse en cero en Old Trafford. Sigue sin Chris Wood, un delantero que podría ayudarle justo en eso, el remate, y Nicolás Domínguez es duda en el medio.",
+    "Lo que no cuadra es que Newcastle también concede: en su campo le crean más de lo que él crea, y Forest saca muchos empates de visita. Me imagino a Newcastle algo mejor, sobre todo en el segundo tiempo, y a Forest metido en el partido sin terminar de rematarlo."
+   ],
+   "f": {
+    "l": [
+     [
+      "Malick Thiaw",
+      "en duda, golpe en la cabeza"
+     ],
+     [
+      "Tino Livramento",
+      "muslo"
+     ],
+     [
+      "Ewen Jaouen",
+      "lesión muscular en la pierna"
+     ]
+    ],
+    "v": [
+     [
+      "Chris Wood",
+      "muslo"
+     ],
+     [
+      "Nicolò Savona",
+      "rodilla"
+     ],
+     [
+      "Nicolás Domínguez",
+      "en duda, molestia física"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "El técnico de Newcastle tiene esperanza de contar con Thiaw, que salió tocado del partido con el City.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/soccer/articles/newcastle-united-predicted-xi-vs-074000970.html"
+    },
+    {
+     "t": "Forest viaja sin Wood ni Savona, y Domínguez está en duda.",
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/newcastle-united/injury-news/team-news/newcastle-vs-nottingham-forest-injury-suspension-list-predicted-xis_611963.html"
+    }
+   ],
+   "p": {
+    "id": "LX",
+    "l": null,
+    "t": "Forest ganó 1 de 9 fuera, perdona mucho de lo que crea y viaja sin Chris Wood; aunque compita, le cuesta ganar estos partidos.",
+    "p": 0.739,
+    "c": 74,
+    "n": "Newcastle o empate"
+   }
+  },
   "401879188": {
    "t": 1798627205999,
    "n1": 1798627205999,
@@ -1856,6 +1915,82 @@
     "p": 0.788,
     "c": 80,
     "n": "Más de 1.5"
+   }
+  },
+  "401879189": {
+   "t": 1798630786247,
+   "n1": 1798630786247,
+   "l": [
+    "Ipswich es último, lleva 11 partidos sin ganar y juega con técnico interino, Sone Aluko. Con él sacó un empate sin goles ante Brentford. Lo lógico es que se cierre y busque aguantar, porque adelante casi no llega: se quedó en cero en 4 de sus últimos 5.",
+    "Chelsea tiene mucho más, pero la pregunta es João Pedro. Metió los tres en Coventry y salió con una molestia en la rodilla; Xabi Alonso dijo que había que esperar. Si no está, pierde a su goleador del momento y jugaría Welbeck. Atrás vuelve Colwill, que ya cumplió su sanción.",
+    "Con Emersonn, el goleador de Ipswich, las fuentes se contradicen: una lo da listo, otra fuera por la rodilla y otra en duda. Me imagino a Chelsea con la pelota y a Ipswich metido atrás. Lo que puede romper ese guion es un gol temprano, porque a Ipswich le crean mucho y tendría que abrirse."
+   ],
+   "f": {
+    "l": [
+     [
+      "Emersonn",
+      "en duda, las fuentes se contradicen"
+     ],
+     [
+      "Exequiel Palacios",
+      "en duda, muslo"
+     ],
+     [
+      "Darnell Furlong",
+      "rodilla"
+     ]
+    ],
+    "v": [
+     [
+      "João Pedro",
+      "en duda, rodilla"
+     ],
+     [
+      "Levi Colwill",
+      "disponible"
+     ],
+     [
+      "Reece James",
+      "rodilla"
+     ],
+     [
+      "Jorrel Hato",
+      "espalda"
+     ],
+     [
+      "Aarón Anselmino",
+      "muslo"
+     ],
+     [
+      "Emmanuel Emegha",
+      "muslo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "João Pedro salió con una molestia en la rodilla tras sus tres goles en Coventry y está por decidirse.",
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/ipswich-town-vs-chelsea-lineups-team-news-joao-pedro-colwill-30-december.html"
+    },
+    {
+     "t": "Colwill vuelve de su sanción; James, Hato, Anselmino y Emegha siguen fuera.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/soccer/articles/ipswich-town-vs-chelsea-premier-051900350.html"
+    },
+    {
+     "t": "Ipswich viene de empatar sin goles con Brentford y sigue último.",
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/ipswich-town/relegation-battle/preview/ipswich-vs-chelsea-prediction-team-news-lineups_611973.html"
+    }
+   ],
+   "p": {
+    "id": "u35",
+    "l": null,
+    "t": "Ipswich se quedó en cero en 4 de sus últimos 5 y viene de un 0-0 con su técnico interino; para pasar de tres, Chelsea tendría que hacer casi todo.",
+    "p": 0.695,
+    "c": 70,
+    "n": "Menos de 3.5"
    }
   },
   "401879190": {
@@ -2122,6 +2257,97 @@
     "p": 0.786,
     "c": 80,
     "n": "Más de 1.5"
+   }
+  },
+  "401879194": {
+   "t": 1798630786247,
+   "n1": 1798630786247,
+   "l": [
+    "Liverpool llega remendado. Kerkez está suspendido, Gravenberch sigue fuera, y Van Dijk, Gakpo y Barcola son duda después de perderse el empate con el Hull. Además hay enfermos en el grupo y Iraola dijo que no podía saber quiénes llegarán. La buena noticia es que vuelve Ronald Araujo.",
+    "Sin Kerkez pierde al lateral izquierdo de casi siempre, y es posible que por ese lado ataque menos y quede más expuesto. Villa ganó sus últimos tres de liga y tiene arriba a Jackson; Alysson podría volver tras faltar por motivos personales.",
+    "Ojo, que Villa también tiene huecos: en el medio no están Onana, Goretzka ni João Gomes, este último por sanción, y Lindelöf es duda atrás. Con ese medio corto, Liverpool puede tener la pelota y tirar bastante. Y en su casa Villa mete mucho menos y empata seguido. Lo veo parejo, con ocasiones para los dos."
+   ],
+   "f": {
+    "l": [
+     [
+      "João Gomes",
+      "suspendido"
+     ],
+     [
+      "Leon Goretzka",
+      "muslo"
+     ],
+     [
+      "Amadou Onana",
+      "rodilla"
+     ],
+     [
+      "Victor Lindelöf",
+      "en duda, muslo"
+     ],
+     [
+      "Alysson",
+      "en duda, faltó por motivos personales"
+     ]
+    ],
+    "v": [
+     [
+      "Milos Kerkez",
+      "suspendido"
+     ],
+     [
+      "Ryan Gravenberch",
+      "talón"
+     ],
+     [
+      "Conor Bradley",
+      "rodilla"
+     ],
+     [
+      "Wataru Endo",
+      "lesión muscular"
+     ],
+     [
+      "Hugo Ekitike",
+      "tendón de Aquiles"
+     ],
+     [
+      "Virgil van Dijk",
+      "en duda, rodilla"
+     ],
+     [
+      "Cody Gakpo",
+      "en duda, enfermedad"
+     ],
+     [
+      "Bradley Barcola",
+      "en duda, golpe"
+     ],
+     [
+      "Ronald Araujo",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Liverpool pierde a Kerkez por sanción, recupera a Araujo y tiene varios jugadores enfermos.",
+     "f": "Liverpool FC",
+     "u": "https://www.liverpoolfc.com/news/aston-villa-v-liverpool-team-news-december-2026"
+    },
+    {
+     "t": "Van Dijk, Gakpo y Barcola son duda; Villa no tiene a Onana, Goretzka ni João Gomes.",
+     "f": "ESPN",
+     "u": "https://www.espn.com/soccer/story/_/id/50899447/liverpool-vs-aston-villa-team-news-injury-updates"
+    }
+   ],
+   "p": {
+    "id": "LX",
+    "l": null,
+    "t": "Liverpool viaja sin Kerkez ni Gravenberch y con enfermos en el grupo, contra un Villa que ganó sus últimos tres de liga.",
+    "p": 0.619,
+    "c": 63,
+    "n": "Aston Villa o empate"
    }
   },
   "401879195": {
@@ -6706,7 +6932,66 @@
     "c": 68,
     "n": "Rockets +6.5"
    }
+  },
+  "401910220": {
+   "t": 1798630786247,
+   "n1": 1798630786247,
+   "l": [
+    "Detroit sigue sin Cade Cunningham, el que más anota y arma el juego, y tampoco tiene a John Collins, así que los puntos se los tiene que repartir el resto. Ya lleva muchos juegos sin Cade y aun así gana más de lo que pierde, porque defiende bien y saca puntos de los balones que roba.",
+    "Jalen Duren podría volver: entrenó buena parte de la práctica, pero falta ver cómo amanece, y solo ha jugado 3 veces. Si no sale, Paul Reed sigue de centro. Ahí está la puerta de New Orleans, que rebotea fuerte y hace daño cerca del aro con Zion Williamson.",
+    "El problema de los Pelicans es que no anotan: perdieron los últimos cinco y solo en uno llegaron a 110. Además Saddiq Bey es duda por enfermedad, y sin él tendrían menos ayuda anotando por fuera. Lo veo peleado un rato, con Detroit despegándose al final, que es cuando New Orleans se cae."
+   ],
+   "f": {
+    "l": [
+     [
+      "Cade Cunningham",
+      "rodilla derecha"
+     ],
+     [
+      "John Collins",
+      "tobillo izquierdo"
+     ],
+     [
+      "Taurean Prince",
+      "rodilla derecha"
+     ],
+     [
+      "Jalen Duren",
+      "en duda, muslo derecho"
+     ],
+     [
+      "Tolu Smith",
+      "en duda, rodilla"
+     ]
+    ],
+    "v": [
+     [
+      "Saddiq Bey",
+      "en duda, enfermedad"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Cunningham, Collins y Prince no juegan; Duren, Tolu Smith y Saddiq Bey están en duda.",
+     "f": "NBA.com",
+     "u": "https://www.nba.com/pelicans/news/pelicans-vs-pistons-injury-report-game-preview-12-30-2026"
+    },
+    {
+     "t": "Duren hizo buena parte de la práctica del martes; Collins va a tardar un poco más.",
+     "f": "Detroit Free Press (Yahoo)",
+     "u": "https://sports.yahoo.com/nba/articles/jalen-duren-injury-pistons-c-015435838.html"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 1.5,
+    "t": "La defensa de Detroit, de las cinco mejores, recibe a unos Pelicans que perdieron cinco seguidos, casi siempre por debajo de 110, y se caen en el último cuarto.",
+    "p": 0.788,
+    "c": 79,
+    "n": "Pistons +1.5"
+   }
   }
  },
- "hecho": 1798627205999
+ "hecho": 1798630786247
 }
