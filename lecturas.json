@@ -987,12 +987,12 @@
    }
   },
   "401878730": {
-   "t": 1798627205999,
+   "t": 1798656069319,
    "n1": 1798627205999,
    "l": [
-    "Brentford recupera a su portero Kelleher, que solo se perdió el último por sanción. Es buena noticia, porque le llegan más de lo que parece y casi siempre sale vivo. Lo que pierde es a Jensen, lesionado en Ipswich: puede faltarle algo de pase en el medio.",
-    "Coventry en casa sí se anima y ahí mete la mayoría de sus goles, pero atrás sufre mucho: es de las defensas más flojas de la liga contra uno de los mejores ataques. Además no está Yirenkyi, por sanción, y Rudoni, de los que más pesan arriba, está en duda por un golpe en el hombro. Sin él podría costarle más crear.",
-    "Me imagino a Coventry empujando al principio y a Brentford haciendo daño cuando encuentre espacios. Lo que no cuadra para darle el triunfo a la visita es que empata mucho fuera, así que es más fácil creer que no pierde."
+    "Brentford sale con su portero Kelleher, que ya cumplió su sanción. Es buena noticia, porque le llegan más de lo que parece y casi siempre sale vivo. Eso sí, cambia piezas: Ouattara y Sangaré, que suelen ser titulares, empiezan en la banca, y Jensen está lesionado. Puede faltarle algo de chispa al principio, pero los tiene para el final.",
+    "En Coventry se despejó la duda: Rudoni, de los que más pesan arriba, sí es titular. Con él crea mejor, y en casa es donde mete la mayoría de sus goles. Atrás sigue el problema: es de las defensas más flojas de la liga contra uno de los mejores ataques, y Yirenkyi está suspendido.",
+    "Me imagino a Coventry empujando al principio y a Brentford haciendo daño cuando encuentre espacios. Con Rudoni en la cancha está más parejo que ayer, y Brentford empata mucho fuera, así que es más fácil creer que no pierde a que gane."
    ],
    "f": {
     "l": [
@@ -1002,7 +1002,7 @@
      ],
      [
       "Jack Rudoni",
-      "en duda, golpe en el hombro"
+      "disponible"
      ],
      [
       "Taiwo Awoniyi",
@@ -1038,94 +1038,23 @@
    },
    "n": [
     {
+     "t": "Rudoni empieza con Coventry; Ouattara y Sangaré esperan en la banca de Brentford.",
+     "f": "WhoScored",
+     "u": "https://www.whoscored.com/news/ZNyts3osvEik0g7wxBWmeQ/show/coventry-vs-brentford-confirmed-lineups"
+    },
+    {
      "t": "Kelleher ya cumplió su sanción y puede volver al arco de Brentford; Jensen queda fuera por lesión.",
      "f": "Brentford FC",
      "u": "https://www.brentfordfc.com/en/news/first-team-coventry-city-v-brentford-team-news-mathias-jensen-injury"
-    },
-    {
-     "t": "Rudoni está en duda por el hombro y Lampard decide a última hora.",
-     "f": "The Football Faithful",
-     "u": "https://thefootballfaithful.com/coventry-city-vs-brentford/"
     }
    ],
    "p": {
     "id": "XV",
     "l": null,
-    "t": "Brentford recupera a su portero titular y Coventry, con una de las peores defensas de la liga, llega sin Yirenkyi y con Rudoni en duda.",
-    "p": 0.783,
+    "t": "Brentford recupera a su portero titular y ataca a una de las peores defensas de la liga, que juega sin Yirenkyi; Rudoni ayuda a Coventry, pero no arregla lo de atrás.",
+    "p": 0.782,
     "c": 80,
     "n": "Brentford o empate"
-   }
-  },
-  "401878731": {
-   "t": 1798295992570,
-   "n1": 1798249235546,
-   "l": [
-    "Ya salió la alineación. Los Spurs vienen de perder dos seguidos fuera, en Hull y en Liverpool, pero en casa les crean muy poco, y sus dos últimos ahí acabaron 1-1. Se aclaró la duda de Williams-Barnett: es titular, igual que Udogie. Juegan con Kudus, Maddison y Solanke arriba, y Tel y Robertson van a la banca. No están Tosin, Savio, Mudryk, Xavi Simons ni Odobert.",
-    "Bournemouth lleva cuatro sin ganar y solo metió dos goles en ese rato, aunque crea bastante más de lo que mete. Alex Scott, que era duda, sí arranca. El cambio está adelante: entran Kroupi y Rayan, y Evanilson y Adli esperan en la banca. No están Juanlu Sánchez ni Alex Toth. Fuera de casa se parte mucho y recibe más de dos por partido.",
-    "Me imagino a los Spurs con la pelota y a Bournemouth presionando arriba para robar y correr. Los locales tienen por dónde hacer daño, pero tampoco andan finos, así que el empate es muy posible. Lo que no cuadra es la mala puntería de Bournemouth: con lo que genera, en cualquier momento se le abre el arco, y ese es el riesgo. Aun así, ganar ahí le pide defender mucho mejor de lo que viene haciendo fuera."
-   ],
-   "f": {
-    "l": [
-     [
-      "Tosin Adarabioyo",
-      "pantorrilla"
-     ],
-     [
-      "Savio",
-      "muslo"
-     ],
-     [
-      "Mykhaylo Mudryk",
-      "tobillo"
-     ],
-     [
-      "Xavi Simons",
-      "rodilla"
-     ],
-     [
-      "Wilson Odobert",
-      "rodilla"
-     ],
-     [
-      "Luca Williams-Barnett",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Juanlu Sánchez",
-      "tobillo"
-     ],
-     [
-      "Alex Toth",
-      "muslo"
-     ],
-     [
-      "Alex Scott",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Alineaciones confirmadas: Udogie y Williams-Barnett vuelven con los Spurs; en Bournemouth juega Scott, y Kroupi y Rayan entran por Evanilson y Adli.",
-     "f": "Dave Sport",
-     "u": "https://dave.sport/news/tottenham-vs-bournemouth-confirmed-line-ups/"
-    },
-    {
-     "t": "De Zerbi dijo que Tosin estará fuera al menos diez días y que Savio y Mudryk todavía no vuelven.",
-     "f": "Sports Mole",
-     "u": "https://sportsmole.co.uk/football/spurs/injury-news/news/de-zerbi-reveals-spurs-fitness-boost-in-four-man-injury-update_611652.html"
-    }
-   ],
-   "p": {
-    "id": "LX",
-    "l": null,
-    "t": "A los Spurs les crean muy poco en casa y recuperan a Udogie y a Williams-Barnett; Bournemouth lleva cuatro sin ganar y se abre demasiado fuera.",
-    "p": 0.697,
-    "c": 72,
-    "n": "Spurs o empate"
    }
   },
   "401878732": {
@@ -1194,213 +1123,6 @@
     "p": 0.607,
     "c": 65,
     "n": "Ambos anotan"
-   }
-  },
-  "401878733": {
-   "t": 1798303504071,
-   "n1": 1798256343476,
-   "l": [
-    "Ya salió la alineación de Liverpool y trae sorpresas. Van Dijk no está ni en la banca, tampoco Gravenberch, y se cayeron de la lista Barcola y Gakpo. Atrás salen Gómez, Jacquet y Kerkez, con Muñoz y Frimpong también de titulares; Wirtz espera en la banca e Isak es el hombre de área.",
-    "Hull tampoco llega entero: no tiene a McBurnie, su goleador, y anda corto de laterales por las bajas de Targett y Coyle. No pude confirmar su once oficial. A su favor, no ha perdido en su casa y ahí sí crea ocasiones, y ahora enfrente tiene una defensa sin Van Dijk ni Araujo.",
-    "Me imagino a Liverpool con la pelota y a Hull esperando para salir rápido. A Hull le crean bastante más de lo que le meten, así que Liverpool debería tener las suyas, pero con menos gente de ataque que de costumbre. Veo a Hull haciendo daño al menos una vez y un partido apretado."
-   ],
-   "f": {
-    "l": [
-     [
-      "Oli McBurnie",
-      "lesión muscular en el muslo"
-     ],
-     [
-      "Lewie Coyle",
-      "golpe en la cabeza, protocolo de conmoción"
-     ],
-     [
-      "Matt Targett",
-      "tobillo"
-     ],
-     [
-      "Elliott Stroud",
-      "pantorrilla"
-     ],
-     [
-      "Eliot Matazo",
-      "rodilla"
-     ],
-     [
-      "Hidemasa Morita",
-      "lesión muscular"
-     ],
-     [
-      "Tim Iroegbunam",
-      "lesión muscular"
-     ],
-     [
-      "Ryan Giles",
-      "en duda, pantorrilla"
-     ]
-    ],
-    "v": [
-     [
-      "Virgil van Dijk",
-      "fuera de la convocatoria; venía con la rodilla lastimada"
-     ],
-     [
-      "Ryan Gravenberch",
-      "fuera de la convocatoria; venía con el talón lastimado"
-     ],
-     [
-      "Bradley Barcola",
-      "fuera de la convocatoria"
-     ],
-     [
-      "Cody Gakpo",
-      "fuera de la convocatoria"
-     ],
-     [
-      "Ronald Araujo",
-      "suspendido"
-     ],
-     [
-      "Conor Bradley",
-      "rodilla"
-     ],
-     [
-      "Hugo Ekitike",
-      "tendón de Aquiles"
-     ],
-     [
-      "Wataru Endo",
-      "pantorrilla"
-     ],
-     [
-      "Giovanni Leoni",
-      "disponible, en la banca"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Liverpool confirmó su once: Isak y Szoboszlai de titulares, Wirtz en la banca; Barcola y Gakpo no están en la lista.",
-     "f": "Liverpool FC",
-     "u": "https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-hull-city"
-    },
-    {
-     "t": "Araujo cumple un partido de suspensión y Leoni vuelve a la banca tras una lesión larga.",
-     "f": "Liverpool FC",
-     "u": "https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-hull-city"
-    },
-    {
-     "t": "A McBurnie le faltan al menos tres semanas y Coyle no juega por conmoción, según el técnico de Hull.",
-     "f": "Liverpool FC",
-     "u": "https://www.liverpoolfc.com/news/hull-city-v-liverpool-team-news-boxing-day"
-    }
-   ],
-   "p": {
-    "id": "Lg1",
-    "l": null,
-    "t": "Hull crea bien en su casa y Liverpool sale sin Van Dijk ni Araujo, así que lo veo metiendo uno aunque falte McBurnie.",
-    "p": 0.674,
-    "c": 68,
-    "n": "Hull mete gol"
-   }
-  },
-  "401878734": {
-   "t": 1798295992570,
-   "n1": 1798249235546,
-   "l": [
-    "Ya salió la alineación. Fulham lleva ocho de liga sin ganar y viene de perder feo en Leeds. Sin Antonee Robinson ni Shea Charles, sancionados, entran Kenny Tete y Timothy Castagne por las bandas. Hugo Larsson y Emile Smith Rowe ya están de vuelta, pero los dos empiezan en la banca. Arriba va Rodrigo Muniz. En casa crea más de lo que enseña el marcador, pero perdona.",
-    "Brighton llega mejor: ganó los dos últimos, el último por goleada a Ipswich. Pascal Struijk, que era duda, sí es titular, y Mats Wieffer está en la banca. Siguen fuera Lewis Dunk y Mitoma. Minteh, Rutter y Ayari esperan su turno, y el delantero es Kostoulas. El detalle es que fuera pierde el gol: se quedó en cero en la mitad de sus salidas.",
-    "Me imagino a Brighton con la pelota, cargando por el lado donde falta Robinson, y a Fulham buscando pegar rápido. Lo que no cuadra es la defensa de Brighton: recibe muy poco para lo que le crean, así que Fulham puede tener las suyas. Por eso no doy por hecho que gane Brighton, pero sí me cuesta ver ganar a Fulham. El riesgo es que por fin le entren las que viene fallando."
-   ],
-   "f": {
-    "l": [
-     [
-      "Antonee Robinson",
-      "sancionado"
-     ],
-     [
-      "Shea Charles",
-      "sancionado"
-     ],
-     [
-      "Ryan Sessegnon",
-      "lesionado"
-     ],
-     [
-      "Oscar Bobb",
-      "lesionado"
-     ],
-     [
-      "Joshua King",
-      "lesionado"
-     ],
-     [
-      "Benjamin Lecomte",
-      "lesionado"
-     ],
-     [
-      "Hugo Larsson",
-      "disponible"
-     ],
-     [
-      "Emile Smith Rowe",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Lewis Dunk",
-      "cadera"
-     ],
-     [
-      "Kaoru Mitoma",
-      "muslo"
-     ],
-     [
-      "Stefanos Tzimas",
-      "rodilla, le falta ritmo"
-     ],
-     [
-      "Evan Ferguson",
-      "lesionado"
-     ],
-     [
-      "Malick Yalcouye",
-      "lesionado"
-     ],
-     [
-      "Zadok Yohanna",
-      "lesionado"
-     ],
-     [
-      "Mats Wieffer",
-      "disponible"
-     ],
-     [
-      "Pascal Struijk",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Alineaciones confirmadas: Castagne cubre el hueco de Robinson y Tete entra de titular en Fulham.",
-     "f": "bet365 News",
-     "u": "https://news.bet365.com/en-gb/article/fulham-v-brighton-confirmed-lineups-and-team-news/2026122613202582833"
-    },
-    {
-     "t": "Struijk es titular con Brighton; Larsson y Smith Rowe van a la banca de Fulham.",
-     "f": "WhoScored",
-     "u": "https://www.whoscored.com/news/fOAKmzvVoUulVaKNy8D4CA/show/cng112-20261226-fulham-vs-brighton-confirmed-lineup-1798293513"
-    }
-   ],
-   "p": {
-    "id": "XV",
-    "l": null,
-    "t": "Fulham casi no gana en su casa, lleva ocho sin ganar y pierde a Robinson y a Charles; el empate también me sirve porque Brighton afloja fuera.",
-    "p": 0.801,
-    "c": 80,
-    "n": "Brighton o empate"
    }
   },
   "401878735": {
@@ -1671,18 +1393,18 @@
    }
   },
   "401879187": {
-   "t": 1798630786247,
+   "t": 1798656069319,
    "n1": 1798630786247,
    "l": [
-    "Newcastle sale a mandar en su casa después de perder con el City. La duda grande es Malick Thiaw, el central, por un golpe en la cabeza: su técnico espera tenerlo, y si no puede entraría Fabian Schär junto a Burn. Un medio espera ver al lateral Dedic en el once y otro a Miley, así que ese lado de la defensa no está claro.",
-    "A Forest se le hace largo viajar: ganó 1 de 9 fuera. Crea bastante más de lo que mete y viene de irse en cero en Old Trafford. Sigue sin Chris Wood, un delantero que podría ayudarle justo en eso, el remate, y Nicolás Domínguez es duda en el medio.",
+    "Newcastle sale a mandar en su casa después de perder con el City. Se despejó la duda grande: Thiaw, el central que venía de un golpe en la cabeza, es titular junto a Burn. Miley juega de lateral y Dedic espera en la banca. El único cambio es Willock por Joelinton, que puede quitarle algo de fuerza en el medio.",
+    "A Forest se le hace largo viajar: ganó 1 de 9 fuera. Crea bastante más de lo que mete y viene de irse en cero en Old Trafford. Le falta Daniel Muñoz, un habitual de la banda, y puede atacar menos por ese lado. Chris Wood, que se daba por fuera, aparece en la banca, y Domínguez también: si va perdiendo, tiene un rematador para el final.",
     "Lo que no cuadra es que Newcastle también concede: en su campo le crean más de lo que él crea, y Forest saca muchos empates de visita. Me imagino a Newcastle algo mejor, sobre todo en el segundo tiempo, y a Forest metido en el partido sin terminar de rematarlo."
    ],
    "f": {
     "l": [
      [
       "Malick Thiaw",
-      "en duda, golpe en la cabeza"
+      "disponible"
      ],
      [
       "Tino Livramento",
@@ -1695,50 +1417,66 @@
     ],
     "v": [
      [
+      "Daniel Muñoz",
+      "fuera de la lista"
+     ],
+     [
       "Chris Wood",
-      "muslo"
+      "disponible"
+     ],
+     [
+      "Nicolás Domínguez",
+      "disponible"
      ],
      [
       "Nicolò Savona",
       "rodilla"
-     ],
-     [
-      "Nicolás Domínguez",
-      "en duda, molestia física"
      ]
     ]
    },
    "n": [
     {
-     "t": "El técnico de Newcastle tiene esperanza de contar con Thiaw, que salió tocado del partido con el City.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/soccer/articles/newcastle-united-predicted-xi-vs-074000970.html"
+     "t": "Thiaw es titular y Willock por Joelinton es el único cambio de Newcastle.",
+     "f": "The Mag",
+     "u": "https://www.themag.co.uk/2026/12/confirmed-newcastle-united-team-v-nottingham-forest-as-ramsey-fernandez-pardo-hornicek-all-start/"
     },
     {
-     "t": "Forest viaja sin Wood ni Savona, y Domínguez está en duda.",
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/newcastle-united/injury-news/team-news/newcastle-vs-nottingham-forest-injury-suspension-list-predicted-xis_611963.html"
+     "t": "Wood y Domínguez están en la banca de Forest; Daniel Muñoz no aparece en la lista.",
+     "f": "WhoScored",
+     "u": "https://www.whoscored.com/news/HAj5jJt7002_ww-lOw0Dxg/show/newcastle-vs-nottingham-forest-confirmed-lineups"
     }
    ],
    "p": {
     "id": "LX",
     "l": null,
-    "t": "Forest ganó 1 de 9 fuera, perdona mucho de lo que crea y viaja sin Chris Wood; aunque compita, le cuesta ganar estos partidos.",
-    "p": 0.739,
-    "c": 74,
+    "t": "Newcastle tiene a Thiaw atrás, y Forest, que ganó 1 de 9 fuera y perdona mucho de lo que crea, viaja sin Daniel Muñoz.",
+    "p": 0.745,
+    "c": 75,
     "n": "Newcastle o empate"
    }
   },
   "401879188": {
-   "t": 1798627205999,
+   "t": 1798656069319,
    "n1": 1798627205999,
    "l": [
-    "Manchester United en casa es otro equipo: ahí mete la mayoría de sus goles y tiene disponibles a Bruno Fernandes y Mbeumo. Va a llevar la pelota. El problema es atrás, porque le meten dos por partido incluso en su estadio.",
-    "Sunderland llega muy recortado. No están Xhaka, que ordena el medio, ni Meunier, ni Angulo, que está sancionado, y Le Fée es duda por la rodilla. Sin ellos puede costarle salir jugando y defender mucho rato. A cambio vuelven Ballard e Isidor, que apunta a ser el delantero.",
-    "Me imagino a United encima y a Sunderland esperando una contra. No me fío del triunfo local, porque United ha dejado muchas puertas abiertas este año, pero sí de que haya goles. Lo que podría estropearlo es que Sunderland se encierre: el último entre ellos acabó sin goles."
+    "Manchester United en casa es otro equipo: ahí mete la mayoría de sus goles y sale con Bruno Fernandes, Mbeumo y Rashford. Va a llevar la pelota. El problema es atrás, porque le meten dos por partido incluso en su estadio, y siguen sin estar Lisandro Martínez ni Yoro. Cunha tampoco entró en la lista.",
+    "Sunderland llega muy recortado. No están Xhaka, que ordena el medio, ni Meunier, ni Angulo, que está sancionado, y Le Fée, el que más inventa, empieza en la banca. Sin ellos puede costarle salir jugando y defender mucho rato. Isidor sí es el delantero.",
+    "Me imagino a United encima y a Sunderland esperando una contra. No me fío del todo del triunfo local, porque United ha dejado muchas puertas abiertas este año, pero sí de que haya goles. Lo que podría estropearlo es que Sunderland se encierre: el último entre ellos acabó sin goles."
    ],
    "f": {
     "l": [
+     [
+      "Matheus Cunha",
+      "enfermedad y un golpe"
+     ],
+     [
+      "Lisandro Martínez",
+      "lesionado"
+     ],
+     [
+      "Mason Mount",
+      "golpe"
+     ],
      [
       "Benjamin Šeško",
       "lesión en la espinilla"
@@ -1756,16 +1494,8 @@
       "lesión muscular"
      ],
      [
-      "Matheus Cunha",
-      "en duda"
-     ],
-     [
-      "Lisandro Martínez",
-      "en duda"
-     ],
-     [
       "Patrick Dorgu",
-      "en duda"
+      "disponible"
      ]
     ],
     "v": [
@@ -1790,41 +1520,37 @@
       "lesión en el muslo"
      ],
      [
-      "Enzo Le Fée",
-      "en duda, rodilla"
-     ],
-     [
-      "Dan Ballard",
+      "Wilson Isidor",
       "disponible"
      ],
      [
-      "Wilson Isidor",
+      "Enzo Le Fée",
       "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Meunier no viaja por una lesión muscular; Ballard e Isidor sí vuelven.",
-     "f": "Archysport",
-     "u": "https://www.archysport.com/2026/12/thomas-meunier-miss-sunderlands-manchester-united-trip-muscle-injury/"
+     "t": "Cunha y Lisandro Martínez no entran en la lista de United; Rashford y Dorgu son titulares.",
+     "f": "BritBrief",
+     "u": "https://britbrief.co.uk/sports/football/man-united-xi-vs-sunderland-cunha-out-rashford-starts.html"
+    },
+    {
+     "t": "Santos ocupa el lugar de Mount, que está golpeado: es el único cambio de United.",
+     "f": "The Peoples Person",
+     "u": "https://thepeoplesperson.com/2026/12/30/man-united-xi-vs-sunderland-326488/"
     },
     {
      "t": "Xhaka recayó de la pantorrilla y se pierde el partido.",
      "f": "The Football Faithful",
      "u": "https://thefootballfaithful.com/manchester-united-vs-sunderland/"
-    },
-    {
-     "t": "Con Cunha no coinciden: una fuente lo da todavía fuera y otra solo cuenta que faltó el domingo por enfermedad y un golpe.",
-     "f": "101 Great Goals",
-     "u": "https://www.101greatgoals.com/match-previews/premier-league-matches/manchester-united-v-sunderland-preview-expected-line-ups-stream-where-to-watch/"
     }
    ],
    "p": {
     "id": "o15",
     "l": null,
-    "t": "United mete casi dos por partido en casa y recibe otros dos, y Sunderland llega sin Xhaka ni Meunier para protegerse.",
-    "p": 0.788,
+    "t": "United mete casi dos por partido en casa y recibe otros dos, y sale con Bruno, Mbeumo y Rashford contra un Sunderland sin Xhaka ni Meunier para protegerse.",
+    "p": 0.787,
     "c": 80,
     "n": "Más de 1.5"
    }
@@ -1986,11 +1712,11 @@
    }
   },
   "401879191": {
-   "t": 1798627205999,
+   "t": 1798656069319,
    "n1": 1798627205999,
    "l": [
-    "Arsenal va a tener la pelota y Fulham va a esperar atrás. El líder lleva doce de liga sin perder, pero fuera de casa se le seca el gol: ha metido casi la mitad que en su estadio. Tampoco está Saka, aunque eso no es nuevo, porque falta desde octubre.",
-    "Fulham recupera a Robinson y a Shea Charles, que cumplieron su sanción. Con ellos gana un lateral y un mediocampista de los de siempre, y puede cerrarse mejor que en su última derrota. Lo que le falta es gol: tiene el ataque más flojo de la liga y tampoco están Bobb ni King.",
+    "Arsenal va a tener la pelota y Fulham va a esperar atrás, con cinco defensas de oficio en el once. El líder lleva doce de liga sin perder, pero fuera de casa se le seca el gol: ha metido casi la mitad que en su estadio. Havertz es el delantero, y Gyökeres y Eze empiezan en la banca. Saka sigue fuera.",
+    "Arsenal también guarda a Calafiori, White y Konsa, tres defensas habituales, y juega con Timber e Hincapié por los lados. White es de los que más pases de gol da, así que puede atacar un poco menos por ahí. En Fulham vuelven Robinson y Shea Charles, los dos titulares. Lo que le falta es gol: tiene el ataque más flojo de la liga y no están Bobb ni King.",
     "Lo que no cuadra es que Arsenal viene de partidos con bastantes goles y Fulham recibe mucho en casa. Aun así me imagino a Arsenal mandando con paciencia, ganando por poco o atascándose como en otras visitas."
    ],
    "f": {
@@ -2022,29 +1748,29 @@
       "lesión en el muslo"
      ],
      [
-      "Kepa Arrizabalaga",
-      "en duda, motivos familiares"
+      "Myles Lewis-Skelly",
+      "fuera de la lista"
      ]
     ]
    },
    "n": [
     {
+     "t": "Havertz es el delantero de Arsenal; Gyökeres, Eze, Calafiori, White y Konsa van a la banca.",
+     "f": "Arsenal Station",
+     "u": "https://www.arsenalstation.com/2026/12/30/confirmed-line-ups-fulham-vs-arsenal-bruno-havertz-start-for-gunners/"
+    },
+    {
      "t": "Robinson y Shea Charles vuelven en Fulham tras cumplir su sanción.",
      "f": "The False 9",
      "u": "https://thefalse9.com/2026/12/fulham-vs-arsenal-lineups-team-news-saka-robinson-30-december.html"
-    },
-    {
-     "t": "Saka sigue fuera desde octubre y su regreso se espera para enero.",
-     "f": "Now Arsenal",
-     "u": "https://www.nowarsenal.com/fixtures/fulham-v-arsenal-preview-team-news-injury-latest-and-key-stats/"
     }
    ],
    "p": {
     "id": "u35",
     "l": null,
-    "t": "Fulham tiene el peor ataque de la liga y recupera a Robinson y Charles para defender, y Arsenal fuera mete poco más de un gol por partido.",
-    "p": 0.714,
-    "c": 73,
+    "t": "Fulham, con el peor ataque de la liga, junta a Robinson, Tete, Castagne y Bassey atrás, y Arsenal fuera mete poco más de un gol por partido.",
+    "p": 0.733,
+    "c": 74,
     "n": "Menos de 3.5"
    }
   },
@@ -2113,12 +1839,12 @@
    }
   },
   "401879193": {
-   "t": 1798627205999,
+   "t": 1798656069319,
    "n1": 1798627205999,
    "l": [
-    "Crystal Palace tiene la defensa que más sufre de la liga, y enfrente llega un Bournemouth que crea bastante más de lo que mete. Evanilson no fue titular contra Tottenham, pero su técnico dejó abierta la puerta a que vuelva hoy si entrenó bien.",
-    "Bournemouth tampoco está fino: lleva cinco de liga sin ganar y fuera le meten mucho. Le falta Truffert, sancionado, que había sido titular en todos; por su banda izquierda puede quedar un hueco que Palace busque con Pino.",
-    "Palace no tiene a Mateta ni a Sarr, así que pierde gol y velocidad, y eso lo frena. Aun así viene de cinco sin perder y metiendo en todos. Me lo imagino abierto, con llegadas de los dos lados y sin un dueño claro."
+    "Crystal Palace tiene la defensa que más sufre de la liga, y enfrente llega un Bournemouth que crea bastante más de lo que mete. Evanilson vuelve al once, así que hay alguien fijo para rematar. A cambio, Tavernier, su goleador con seis, empieza en la banca.",
+    "Bournemouth tampoco está fino: lleva cinco de liga sin ganar y fuera le meten mucho. Cambia los dos laterales de siempre: Truffert está sancionado y Adam Smith va a la banca. Por las bandas puede quedar un hueco que Palace busque con Pino.",
+    "Palace no tiene a Mateta ni a Sarr. Strand Larsen vuelve a ser el delantero, y McNeil entra por Mitchell, que es más defensa. Viene de cinco sin perder y metiendo en todos. Me lo imagino abierto, con llegadas de los dos lados y sin un dueño claro; lo que lo estropearía es que se note la falta de Tavernier y Mateta para rematar."
    ],
    "f": {
     "l": [
@@ -2132,11 +1858,11 @@
      ],
      [
       "Ben Chilwell",
-      "en duda, pantorrilla"
+      "fuera de la lista"
      ],
      [
       "Cheick Doucouré",
-      "en duda"
+      "fuera de la lista"
      ]
     ],
     "v": [
@@ -2152,22 +1878,27 @@
    },
    "n": [
     {
+     "t": "Palace hace dos cambios: McNeil entra por Mitchell y Strand Larsen vuelve como delantero.",
+     "f": "Crystal Palace FC",
+     "u": "https://www.cpfc.co.uk/news/first-team/team-news-your-palace-xi-to-face-bournemouth/"
+    },
+    {
+     "t": "Evanilson es titular en Bournemouth; Tavernier y Adam Smith empiezan en la banca.",
+     "f": "WhoScored",
+     "u": "https://www.whoscored.com/news/L1x_qadiME2m5XCNzhjWPw/show/crystal-palace-vs-bournemouth-confirmed-lineups"
+    },
+    {
      "t": "Truffert cumple un partido de sanción por acumular amarillas.",
      "f": "The False 9",
      "u": "https://thefalse9.com/2026/12/crystal-palace-vs-bournemouth-lineups-team-news-truffert-evanilson-30-december.html"
-    },
-    {
-     "t": "Las fuentes no coinciden con Chilwell: una lo da por fuera y otra dice que lo prueban a última hora.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/soccer/articles/crystal-palace-vs-bournemouth-match-054700172.html"
     }
    ],
    "p": {
     "id": "o15",
     "l": null,
-    "t": "La peor defensa de la liga recibe a un equipo que crea mucho, y Bournemouth, que fuera recibe dos por partido, juega sin su lateral titular Truffert.",
-    "p": 0.786,
-    "c": 80,
+    "t": "La peor defensa de la liga recibe a un Bournemouth con Evanilson de vuelta, y los visitantes juegan sin sus dos laterales de siempre, Truffert y Smith.",
+    "p": 0.778,
+    "c": 79,
     "n": "Más de 1.5"
    }
   },
@@ -2352,172 +2083,6 @@
     "p": 0.52,
     "c": 54,
     "n": "Nottm Forest o empate"
-   }
-  },
-  "401879196": {
-   "t": 1798295992570,
-   "n1": 1798249235546,
-   "l": [
-    "Ya salió la alineación. Ipswich está en plena sacudida: echó a Gary O'Neil el 20 de diciembre y Sone Aluko dirige por primera vez como interino. Perdió los últimos cuatro y en ellos metió un solo gol. No están Palacios ni Furlong, pero Leif Davis, que era duda por enfermedad, sí juega, y Lukic y Fatawu vuelven al once. Julio Enciso va a la banca.",
-    "Brentford viene de un 1-4 en casa contra Newcastle, donde expulsaron a su portero Kelleher. La sorpresa es que ataja Balcombe y no Valdimarsson, al que yo esperaba. Atrás faltan Collins, Henry, Hickey y Schuster, y Lewis-Potter aparece en la línea de defensa. A cambio vuelve Igor Thiago como titular.",
-    "Me imagino a Ipswich saliendo con ganas por el cambio de técnico y a Brentford esperando para correr y buscar a Thiago. Ipswich deja demasiadas ocasiones y eso no se arregla en unos días. Lo que no cuadra es que Brentford empata mucho fuera y le crean más de lo que recibe, justo con portero suplente y la defensa remendada. Ese es el riesgo, junto con el empujón que a veces da un técnico nuevo."
-   ],
-   "f": {
-    "l": [
-     [
-      "Exequiel Palacios",
-      "muslo"
-     ],
-     [
-      "Darnell Furlong",
-      "rodilla"
-     ],
-     [
-      "Leif Davis",
-      "disponible"
-     ],
-     [
-      "Sasa Lukic",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Caoimhin Kelleher",
-      "sancionado"
-     ],
-     [
-      "Nathan Collins",
-      "rodilla"
-     ],
-     [
-      "Jannik Schuster",
-      "tobillo"
-     ],
-     [
-      "Aaron Hickey",
-      "muslo"
-     ],
-     [
-      "Rico Henry",
-      "cadera y muslo"
-     ],
-     [
-      "Callum Wilson",
-      "muslo"
-     ],
-     [
-      "Igor Thiago",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Alineaciones confirmadas: Balcombe ataja con Brentford e Igor Thiago es titular; en Ipswich vuelven Lukic y Fatawu y Enciso va a la banca.",
-     "f": "bet365 News",
-     "u": "https://news.bet365.com/en-gb/article/ipswich-v-brentford-confirmed-lineups-and-team-news/2026122613311791003"
-    },
-    {
-     "t": "Ipswich despidió a Gary O'Neil el 20 de diciembre y Sone Aluko dirige como interino.",
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/ipswich-town-vs-brentford-lineups-team-news-aluko-kelleher-26-december.html"
-    }
-   ],
-   "p": {
-    "id": "V",
-    "l": null,
-    "t": "Ipswich perdió cuatro seguidos, estrena técnico interino y regala muchas ocasiones, justo cuando Brentford recupera a Igor Thiago.",
-    "p": 0.567,
-    "c": 57,
-    "n": "Gana Brentford"
-   }
-  },
-  "401879197": {
-   "t": 1798295992570,
-   "n1": 1798249235546,
-   "l": [
-    "Ya salió la alineación. Everton lleva seis de liga sin ganar, aunque en casa mete casi todos sus goles. James Garner está sancionado y Christian Norgaard lesionado, pero Hayden Hackney, que era duda, sí arranca en el medio junto a Harrison Armstrong. Arriba va Thierno Barry, con Grealish, Dewsbury-Hall y Dibling detrás.",
-    "Sunderland sale con tres centrales y muy corto de ataque. No están Brobbey, Xhaka ni Talbi, y tampoco aparecen Chris Rigg, Enzo Le Fée ni Omar Alderete en la lista del partido. Wilson Isidor llegó, pero va a la banca, así que adelante empiezan Nilson Angulo y Tymur Tutierov.",
-    "Me imagino a Sunderland metido atrás, buscando una contra o una pelota parada, y a Everton empujando sin mucha claridad. Eso me suena a partido de pocos goles. Lo que no cuadra es que a Sunderland le crean mucho fuera de casa: si Everton marca temprano, el juego se puede abrir, y ese es el riesgo."
-   ],
-   "f": {
-    "l": [
-     [
-      "James Garner",
-      "sancionado"
-     ],
-     [
-      "Christian Norgaard",
-      "tendón de Aquiles"
-     ],
-     [
-      "Hayden Hackney",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Brian Brobbey",
-      "lesionado"
-     ],
-     [
-      "Granit Xhaka",
-      "pantorrilla"
-     ],
-     [
-      "Chemsdine Talbi",
-      "muslo"
-     ],
-     [
-      "Alan Browne",
-      "tobillo"
-     ],
-     [
-      "Romaine Mundle",
-      "rodilla"
-     ],
-     [
-      "Chris Rigg",
-      "fuera de la lista"
-     ],
-     [
-      "Enzo Le Fée",
-      "fuera de la lista"
-     ],
-     [
-      "Omar Alderete",
-      "fuera de la lista"
-     ],
-     [
-      "Wilson Isidor",
-      "disponible"
-     ],
-     [
-      "Daniel Ballard",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Alineaciones confirmadas: Hackney es titular con Everton, e Isidor y Ballard van a la banca de Sunderland.",
-     "f": "WhoScored",
-     "u": "https://www.whoscored.com/news/PFeIS7is_EKZdLnc9u1Gvg/show/everton-vs-sunderland-confirmed-lineups"
-    },
-    {
-     "t": "Régis Le Bris no cuenta con Brian Brobbey ni con Granit Xhaka para este partido.",
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/everton-vs-sunderland-lineups-team-news-garner-xhaka-26-december.html"
-    }
-   ],
-   "p": {
-    "id": "u35",
-    "l": null,
-    "t": "Sunderland sale con tres centrales y sin sus delanteros de siempre, y a Everton le cuesta crear: no lo veo como partido de muchos goles.",
-    "p": 0.753,
-    "c": 76,
-    "n": "Menos de 3.5"
    }
   },
   "401892994": {
@@ -2929,116 +2494,6 @@
     "p": 0.757,
     "c": 78,
     "n": "Gana Hurricanes"
-   }
-  },
-  "401893000": {
-   "t": 1798299633390,
-   "n1": 1798299633390,
-   "l": [
-    "Detroit llega mejor de lo que dice su récord: ganó cuatro de sus últimos cinco. Todo el año ha creado más de lo que mete, y últimamente los goles por fin están cayendo.",
-    "Nashville tiene mejor marca, pero le crean bastante y ha recibido menos goles de los que tocaban. En casa no ha sido fuerte: trae tres derrotas seguidas ahí, contando las de tiempo extra y penales. Arriba tiene a Stamkos y a Marchessault, que viene encendido.",
-    "Me lo imagino parejo y decidido por poco, como el primer cruce del año, que Nashville ganó 3 a 2. Lo que lo complica para Detroit: no tiene al portero Montembeault y el defensa Chiarot está en duda. Ningún portero estaba confirmado."
-   ],
-   "f": {
-    "l": [],
-    "v": [
-     [
-      "Ben Chiarot",
-      "en duda, parte de arriba del cuerpo"
-     ],
-     [
-      "Sam Montembeault",
-      "fuera, parte de abajo del cuerpo"
-     ],
-     [
-      "Mason Appleton",
-      "fuera, lesión sin detallar"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Es el segundo cruce de la temporada; el primero lo ganó Nashville 3 a 2, y ahora trae tres derrotas seguidas en casa.",
-     "f": "AP / FOX Sports",
-     "u": "https://www.foxsports.com/articles/nhl/predators-play-the-red-wings-look-to-break-home-skid"
-    },
-    {
-     "t": "Detroit sacó puntos en seis de sus últimos siete juegos; Chiarot sigue día a día y Montembeault no está disponible.",
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-detroit-red-wings-at-nashville-predators-with-line-combinations-12-26-2026/"
-    }
-   ],
-   "p": {
-    "id": "PV",
-    "l": 1.5,
-    "t": "Detroit viene jugando bien y Nashville batalla en casa; si los Predators ganan, lo más natural es que sea por poco.",
-    "p": 0.657,
-    "c": 67,
-    "n": "Red Wings +1.5"
-   }
-  },
-  "401893001": {
-   "t": 1798299633390,
-   "n1": 1798299633390,
-   "l": [
-    "Minnesota vuelve de la pausa con ganas de borrar el 3 a 9 contra Los Ángeles, con Gustavsson en la portería. Antes de eso venía bien, y ya tiene de vuelta a Kaprizov, su mejor anotador. En casa casi no pierde en tiempo normal.",
-    "Winnipeg le saca puntos a juegos apretados, pero le crean más de lo que recibe y le tiran bastante. Sin Vilardi pierde gol, y atrás faltan DeMelo y quizá Salomonsson. El portero Daws está fuera, así que lo lógico es ver a Skinner, aunque no estaba anunciado.",
-    "Me lo imagino con el Wild llegando más y los Jets aguantando para llevarlo cerrado. Van uno y uno este año: Winnipeg ganó 5 a 2 en octubre y Minnesota 3 a 1 hace dos semanas. Ojo con quién ataja por Minnesota: Wallstedt ha sido mucho más firme que Gustavsson."
-   ],
-   "f": {
-    "l": [
-     [
-      "Yakov Trenin",
-      "fuera, parte de abajo del cuerpo"
-     ]
-    ],
-    "v": [
-     [
-      "Gabriel Vilardi",
-      "fuera, en lista de lesionados"
-     ],
-     [
-      "Nico Daws",
-      "fuera, enfermedad"
-     ],
-     [
-      "Dylan DeMelo",
-      "fuera, parte de abajo del cuerpo"
-     ],
-     [
-      "Nick Bjugstad",
-      "fuera, pectoral"
-     ],
-     [
-      "Elias Salomonsson",
-      "en duda"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Kaprizov regresó el 19 de diciembre después de perderse tres juegos por una lesión de la parte de abajo.",
-     "f": "OG",
-     "u": "https://og.com/learn/jets-vs-wild-prediction-dec-26-2026"
-    },
-    {
-     "t": "La serie del año va uno y uno: 5 a 2 para los Jets en octubre y 3 a 1 para el Wild el 12 de diciembre.",
-     "f": "ESPN",
-     "u": "https://www.espn.com/nhl/game/_/gameId/401893001"
-    },
-    {
-     "t": "Gustavsson estaba en la portería en la derrota de nueve goles contra Los Ángeles.",
-     "f": "Winners and Whiners",
-     "u": "https://winnersandwhiners.com/free-picks/nhl/winnipeg-jets-vs-minnesota-wild-picks-prediction-odds-and-line-movement-for-saturday-december-26-2026"
-    }
-   ],
-   "p": {
-    "id": "GL",
-    "l": 2.5,
-    "t": "El Wild metió tres en cada uno de sus últimos cinco juegos y Winnipeg permite muchas llegadas, con bajas en la defensa.",
-    "p": 0.718,
-    "c": 73,
-    "n": "Wild más de 2.5 goles"
    }
   },
   "401893002": {
@@ -4878,85 +4333,6 @@
     "p": 0.689,
     "c": 69,
     "n": "Kings más de 2.5 goles"
-   }
-  },
-  "401910187": {
-   "t": 1798306726877,
-   "n1": 1798281645679,
-   "l": [
-    "Portland llega con mejor equipo y juega bien fuera de casa, aunque perdió los dos últimos. Ja Morant está disponible, con máscara, y se espera que sea titular. No están Lillard ni Shaedon Sharpe, así que el peso del ataque se reparte entre menos.",
-    "Lo que cambió: Washington ya descartó a Anthony Davis por la espalda y a Kyshawn George por la ingle. Además metió a Deandre Ayton en duda por enfermedad, y hay tres más fuera. Pierde a su mejor hombre bajo el tablero y, si Ayton tampoco sale, se queda muy corto de gente grande. Le va a costar armar puntos.",
-    "Me imagino a Portland mandando con su defensa y a Washington tirando de los jóvenes. Lo que lo complica: sin Davis, Washington también defiende peor, y un partido suelto le daría puntos fáciles. Las alineaciones titulares todavía no estaban confirmadas cuando escribí esto."
-   ],
-   "f": {
-    "l": [
-     [
-      "Anthony Davis",
-      "fuera, espalda"
-     ],
-     [
-      "Kyshawn George",
-      "fuera, ingle derecha"
-     ],
-     [
-      "Deandre Ayton",
-      "en duda, enfermedad"
-     ],
-     [
-      "Tristan Vukcevic",
-      "fuera, cadera izquierda"
-     ],
-     [
-      "Justin Champagnie",
-      "fuera, pie derecho"
-     ],
-     [
-      "Jamir Watkins",
-      "fuera, rodilla izquierda"
-     ]
-    ],
-    "v": [
-     [
-      "Ja Morant",
-      "disponible, con máscara"
-     ],
-     [
-      "Damian Lillard",
-      "fuera, pantorrilla derecha"
-     ],
-     [
-      "Shaedon Sharpe",
-      "fuera, rodilla derecha"
-     ],
-     [
-      "Vit Krejci",
-      "fuera, tobillo izquierdo"
-     ],
-     [
-      "Chris Youngblood",
-      "fuera, con su equipo de la G League"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Washington descartó a Davis y a George, y puso en duda a Ayton por enfermedad.",
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/washington-wizards/anthony-davis-injury-update-blazers/"
-    },
-    {
-     "t": "Ja Morant vuelve con máscara y se espera que sea titular; Lillard sigue fuera.",
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/portland-trail-blazers/injury-report-vs-wizards-december-26/"
-    }
-   ],
-   "p": {
-    "id": "UL",
-    "l": 113.5,
-    "t": "Washington ya anota poco y ahora juega sin Davis ni George, contra una defensa decente; llegar a tantos puntos sería salirse de lo suyo.",
-    "p": 0.72,
-    "c": 72,
-    "n": "Wizards menos de 113.5 puntos"
    }
   },
   "401910188": {
@@ -7502,5 +6878,5 @@
    }
   }
  },
- "hecho": 1798641558550
+ "hecho": 1798656069319
 }
