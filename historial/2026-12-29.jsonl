@@ -134,3 +134,7 @@
 {"e":"resultado","a":"2026-12-30T03:51:08Z","tipo":"p","key":"nba/401910214","ts":"2026-12-30T01:00:00Z","t":"Mavericks +9.5","lado":"PL","l":9.5,"res":1,"fin":"99–115","h":"20df015e7f8d8306"}
 {"e":"resultado","a":"2026-12-30T03:51:08Z","tipo":"h","key":"nba/401910214","ts":"2026-12-30T01:00:00Z","t":"Gana Mavericks","lado":"L","l":null,"res":1,"fin":"99–115","h":"27f60ed9538c72d9"}
 {"e":"resultado","a":"2026-12-30T03:51:08Z","tipo":"h","key":"nhl/401893025","ts":"2026-12-30T01:00:00Z","t":"Gana Sharks","lado":"V","l":null,"res":0,"fin":"1–5","h":"4d50eccf73645da4"}
+{"e":"motor","a":"2026-12-30T04:51:06Z","ver":"7289235860","commit":"1dd8fe4c7caaea5402543196475adbc74a8ab535","h":"b98d56dbf3726e38"}
+{"e":"resultado","a":"2026-12-30T04:51:06Z","tipo":"p","key":"nhl/401893026","ts":"2026-12-30T02:00:00Z","t":"Blues +1.5","lado":"PV","l":1.5,"res":0,"fin":"3–5","h":"72d96df2a5e6cf38"}
+{"e":"resultado","a":"2026-12-30T04:51:06Z","tipo":"p","key":"nhl/401893027","ts":"2026-12-30T02:00:00Z","t":"Devils menos de 3.5 goles","lado":"UV","l":3.5,"res":1,"fin":"2–5","h":"8483ee5625055a84"}
+{"e":"resultado","a":"2026-12-30T04:51:06Z","tipo":"h","key":"nhl/401893027","ts":"2026-12-30T02:00:00Z","t":"Gana Devils","lado":"V","l":null,"res":0,"fin":"2–5","h":"f10114cdece7ccff"}
