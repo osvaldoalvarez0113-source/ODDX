@@ -1599,34 +1599,38 @@
    ]
   },
   "401893026": {
-   "t": 1798549237421,
+   "t": 1798592362792,
    "n1": 1798549237421,
    "j": {
     "id": "PV",
     "l": 1.5
    },
    "v": "pasa",
-   "c": "Blackwood sigue fuera, pero Avalanche ya tiene a MacKinnon",
-   "m": "La baja del portero es cierta. Lo mejor en contra: MacKinnon volvió el 20 de diciembre y Avalanche es muy fuerte en casa, pero no alcanza para tumbarla.",
+   "c": "Avalanche sale con su portero suplente, ya confirmado",
+   "m": "Blackwood no va y Wedgewood ha recibido más de 3 goles por juego. En contra: Avalanche está con sus figuras y en casa suele ganar con margen.",
    "d": [
     [
      "Portero de Avalanche",
-     "Proyectan a Wedgewood, que pasó a ser el primero el domingo; no está confirmado."
+     "Daily Faceoff ya da a Wedgewood como confirmado."
     ],
     [
-     "MacKinnon",
-     "Ya salió de la lista de lesionados y está en la primera línea."
+     "Portero de Blues",
+     "Se espera a Hofer, que viene parando bien, pero todavía no está confirmado."
     ],
     [
      "Lo que va en contra",
-     "Avalanche genera más de lo que le generan y en casa suele ganar con margen; Blues mete más de lo que crea."
+     "MacKinnon, Makar y Lehkonen salen en las líneas previstas, y Avalanche crea más de lo que le crean."
     ],
     [
      "Blues",
-     "Se espera a Hofer en la portería. No pude abrir una previa con sus últimas noticias."
+     "Thomas y Snuggerud salen en la primera línea prevista. No pude abrir la alineación de hoy de una fuente de Blues."
     ]
    ],
    "n": [
+    {
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies"
+    },
     {
      "f": "Colorado Hockey Now",
      "u": "https://coloradohockeynow.com/colorado-avalanche-lines/"
@@ -1634,41 +1638,41 @@
    ]
   },
   "401893027": {
-   "t": 1798570836148,
+   "t": 1798592362792,
    "n1": 1798549237421,
    "j": {
     "id": "UV",
     "l": 3.5
    },
    "v": "opinion",
-   "c": "Se apoya en una mala racha: Devils es el segundo que más mete",
-   "m": "Devils lleva cuatro juegos metiendo poco, pero sigue creando y tiene a sus figuras. Enfrente va una defensa floja y un portero que para poco.",
+   "c": "Devils crea mucho y Utah pone a un portero que para poco",
+   "m": "La mala racha de Devils es cierta, pero sus figuras están en las líneas previstas y Vejmelka, que viene flojo este año, ya sale confirmado con Utah.",
    "d": [
     [
-     "La racha",
-     "Metió 6 goles en cuatro derrotas, pero en la última tiró 34 veces contra 16 de Boston."
+     "Portero de Utah",
+     "Daily Faceoff ya da a Vejmelka como confirmado. Recibe casi 3 goles por juego y para menos que la mayoría."
     ],
     [
      "Quién juega",
-     "Jack Hughes, Hischier y Bratt salen en las líneas previstas. Glass está en duda."
+     "Jack Hughes, Hischier y Bratt salen en las líneas previstas. Glass sigue en duda, pero no cambia el partido."
     ],
     [
-     "Portero de Utah",
-     "Se espera a Vejmelka, sin confirmar. Esta temporada para menos que lo que paran los de Devils."
+     "El choque",
+     "Devils es de los que más meten y crean; la defensa de Utah está en la parte baja de la liga."
     ],
     [
      "A favor de la jugada",
-     "Devils solo pasó de 3 goles en uno de sus últimos cinco."
+     "Devils lleva cuatro derrotas metiendo poco y solo pasó de 3 goles en uno de sus últimos cinco."
     ]
    ],
    "n": [
     {
-     "f": "New Jersey Hockey Now",
-     "u": "https://newjerseyhockeynow.com/devils-game-41-projected-lines-how-to-watch-vs-mammoth/"
-    },
-    {
      "f": "Daily Faceoff",
      "u": "https://www.dailyfaceoff.com/starting-goalies"
+    },
+    {
+     "f": "New Jersey Hockey Now",
+     "u": "https://www.newsbreak.com/new-jersey-hockey-now-413592543/5096068843809-devils-game-41-west-trip-begins-lines-how-to-watch-at-mammoth"
     }
    ]
   },
@@ -2827,5 +2831,5 @@
    ]
   }
  },
- "hecho": 1798588916411
+ "hecho": 1798592362792
 }
