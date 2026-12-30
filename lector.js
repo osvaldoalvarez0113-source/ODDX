@@ -379,21 +379,25 @@
     if (!x || !y || x === y) return false; if (g(x) && g(y)) return true; if (e(x, b) && g(y) || e(y, a) && g(x)) return true;
     if (!/^[+-]/.test(x) || !/^[+-]/.test(y) || x[0] === y[0]) return false; var p = x.slice(1).replace('h', ''), q = y.slice(1).replace('h', ''); return !p || !q || p === q;
   }
+  /* ¿a va por el mismo lado que b pero es más fácil? (30-dic-2026) OVA necesita que GANE y el agente cubre el empate o perder por poco: Coventry–Brentford salió «Los agentes dicen sí»
+     y el agente 1 había escrito que Brentford empata mucho. Eso es apoyarla a medias → lo que cubre, o '' */
+  function cubre(a, b) { var x = /^(?:([LV])X|X([LV])|([LV])dnb|P([LV]))$/.exec(String(a || '')), y = /^M?([LV])$/.exec(String(b || '')); if (!x || !y || (x[1] || x[2] || x[3] || x[4]) !== y[1]) return ''; return x[4] ? 'cubre que pierda por poco' : 'cubre el empate'; }
   function mismaJ(a, b) { return a.id === b.id && (a.l == null ? null : +a.l) === (b.l == null ? null : +b.l); }
   /* d = datosJugada (hace falta la que escogió OVA), a1 = lecturas.json → partidos[id], a2 = ataques.json → partidos[id]. Con ninguno de los dos no hay filtros (null)
-     → {r: 'si' | 'casi' | 'div' | 'es' | 'falta', c: la razón corta, a1: {k, q, t}, a2: {k, q, t, d, n, para}, ova: 'si' | 'es'} ; k = 'si' | 'no' | 'nada'; a1.choca = false si solo prefiere otra jugada, sin ir en contra (sigue siendo 'no' para el récord); para = un dato falso o sin confirmar */
+     → {r: 'si' | 'med' (el agente 1 va por el mismo lado con una más fácil: cubre) | 'casi' | 'div' | 'es' | 'falta', c: la razón corta, a1: {k, q, t}, a2: {k, q, t, d, n, para}, ova: 'si' | 'es'} ; k = 'si' | 'no' | 'nada'; a1.choca = false si solo prefiere otra jugada, sin ir en contra (sigue siendo 'no' para el récord); para = un dato falso o sin confirmar */
   function filtros(d, a1, a2) {
     var j = d && d.j, p = a1 && a1.p, x = null, y = null, r, c; if (!j || !p && !a2) return null; var ls = ladoJ(j.id);
     if (!p) x = { k: 'nada', q: 'Todavía no la ha visto', t: '' };
     else if (p.id === 'ninguna') x = { k: 'no', q: 'No entra con ninguna', t: p.t };
     else if (mismaJ(p, j)) x = { k: 'si', q: 'Entra con la misma', t: p.t };
+    else if (cubre(p.id, j.id)) x = { k: 'si', med: cubre(p.id, j.id), q: 'La apoya a medias, ' + cubre(p.id, j.id), t: p.t, otra: { id: p.id, l: p.l } };
     else if (ladoJ(p.id) === ls) x = { k: 'si', q: 'Va por el mismo lado', t: p.t };
     else x = { k: 'no', q: 'Prefiere otra', t: p.t, otra: { id: p.id, l: p.l }, choca: choca(p.id, j.id) };
     if (!a2) y = { k: 'nada', q: 'Todavía no la ha mirado', t: '' };
-    else if (ladoJ(a2.j.id) !== ls) y = { k: 'nada', q: 'Miró otra jugada', t: a2.m, v: a2.v, otra: { id: a2.j.id, l: a2.j.l }, d: a2.d || [], n: a2.n || [] };   /* OVA cambió después: se enseña lo que dijo de la otra, pero no cuenta ni a favor ni en contra */
+    else if (ladoJ(a2.j.id) !== ls || a2.v === 'pasa' && cubre(a2.j.id, j.id)) y = { k: 'nada', q: 'Miró otra jugada', t: a2.m, v: a2.v, otra: { id: a2.j.id, l: a2.j.l }, d: a2.d || [], n: a2.n || [] };   /* OVA cambió después: se enseña lo que dijo de la otra, pero no cuenta ni a favor ni en contra. Tampoco si dejó pasar una más fácil: esta no la ha revisado */
     else y = { k: a2.v === 'pasa' ? 'si' : 'no', para: a2.v === 'dato', q: a2.v === 'pasa' ? 'No pudo tumbarla' : a2.v === 'dato' ? 'La para' : 'No le gusta', t: a2.m, d: a2.d || [], n: a2.n || [] };
-    r = y.para ? 'es' : x.k === 'no' || y.k === 'no' ? 'div' : x.k === 'nada' || y.k === 'nada' ? 'falta' : d.est === 'casi' ? 'casi' : 'si';
-    c = y.k === 'no' ? a2.c : x.k === 'no' ? 'El agente 1 ' + (p.id === 'ninguna' ? 'no entra con ninguna.' : 'prefiere otra.') : y.k === 'nada' ? 'Falta el agente que la ataca.' : x.k === 'nada' ? 'Falta el agente que propone.' : a2.c;
+    r = y.para ? 'es' : x.k === 'no' || y.k === 'no' ? 'div' : x.med ? 'med' : x.k === 'nada' || y.k === 'nada' ? 'falta' : d.est === 'casi' ? 'casi' : 'si';
+    c = y.k === 'no' ? a2.c : x.k === 'no' ? 'El agente 1 ' + (p.id === 'ninguna' ? 'no entra con ninguna.' : 'prefiere otra.') : x.med ? 'El agente 1 ' + x.med + '.' : y.k === 'nada' ? 'Falta el agente que la ataca.' : x.k === 'nada' ? 'Falta el agente que propone.' : a2.c;
     return { r: r, c: c, a1: x, a2: y, ova: d.est === 'casi' ? 'es' : 'si', t1: a1 && a1.t, t2: a2 && a2.t };
   }
   var ATQ = null, RAMA = 'https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/lecturas/';
@@ -428,6 +432,6 @@
   /* ¿se leyeron los dos archivos y los agentes siguen trabajando? Si no hay internet o están apagados no se promete nada */
   function vivos() { return Promise.all([agente('0'), ataque('0')]).then(function () { return Promise.all([LEC && LEC.p, ATQ && ATQ.p]); }).then(function (a) { return !!(a[0] && a[1]) && Date.now() - Math.max(a[0].hecho || 0, a[1].hecho || 0) < 2 * DIA; }); }
 
-  var API = { caraDe: caraDe, delPeligro: delPeligro, peligro: peligro, peligroDe: peligroDe, turno: turno, turno2: turno2, vivos: vivos, AGLIGA: AGLIGA, filtros: filtros, choca: choca, ladoJ: ladoJ, ataque: ataque, historiaAg: historiaAg, conAgente: conAgente, masSale: masSale, abre: abre, pero: pero, memoria: memoria, cambios: cambios, repaso: repaso, equipo: equipo, resumen: resumen, suspendidos: suspendidos, hechos: hechos, dicho: dicho, titular: titular, jugada: jugada, pasoEn: pasoEn, paraJugada: paraJugada, guion: guion, enEscena: enEscena, juntas: juntas, texto: texto, preguntas: preguntas, leer: leer, lista: lista, extra: extra, agente: agente, apellido: apellido, esc: esc, mas1: mas1, y2: y2, TOPE: TOPE };
+  var API = { caraDe: caraDe, delPeligro: delPeligro, peligro: peligro, peligroDe: peligroDe, turno: turno, turno2: turno2, vivos: vivos, AGLIGA: AGLIGA, filtros: filtros, choca: choca, cubre: cubre, ladoJ: ladoJ, ataque: ataque, historiaAg: historiaAg, conAgente: conAgente, masSale: masSale, abre: abre, pero: pero, memoria: memoria, cambios: cambios, repaso: repaso, equipo: equipo, resumen: resumen, suspendidos: suspendidos, hechos: hechos, dicho: dicho, titular: titular, jugada: jugada, pasoEn: pasoEn, paraJugada: paraJugada, guion: guion, enEscena: enEscena, juntas: juntas, texto: texto, preguntas: preguntas, leer: leer, lista: lista, extra: extra, agente: agente, apellido: apellido, esc: esc, mas1: mas1, y2: y2, TOPE: TOPE };
   root.OVALector = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

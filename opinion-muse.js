@@ -9,7 +9,7 @@
   /* la de Muse (m) contra otra (o): 'si' la misma o el mismo lado, 'otra' distinta sin chocar, 'no' en contra, '' no hay con qué comparar */
   function rel(m, o) {
     if (!m || !o || !m.id || !o.id) return ''; var a = m.id === 'ninguna', b = o.id === 'ninguna'; if (a && b) return 'si'; if (a || b) return 'no';
-    var L = X(); if (misma(m, o) || L.ladoJ(m.id) && L.ladoJ(m.id) === L.ladoJ(o.id)) return 'si'; return L.choca(m.id, o.id) ? 'no' : 'otra';
+    var L = X(); if (!misma(m, o) && L.cubre && L.cubre(m.id, o.id)) return 'otra'; if (misma(m, o) || L.ladoJ(m.id) && L.ladoJ(m.id) === L.ladoJ(o.id)) return 'si'; return L.choca(m.id, o.id) ? 'no' : 'otra';
   }
   /* con OVA (o null si no escogió), con el agente 1 (su pick) y con el agente 2 (si tumbó o dejó pasar la que miró) */
   function con(z, ova, a1, a2) {

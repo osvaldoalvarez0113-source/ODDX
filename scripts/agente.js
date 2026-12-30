@@ -93,7 +93,8 @@ function revisaP(N, JG) {
 const pickDe = (p, op) => { if (!p) return undefined; const d = deClave(p.j), o = (op || []).find(z => z.k === p.j) || {}; return Object.assign({ id: d.id, l: d.l, t: p.t }, o.p ? { p: o.p, c: o.c, n: o.t } : {}); };
 /* ---------- el agente 2 ---------- */
 /* ¿le toca atacarla? nueva (menos de 14 h), cambio (OVA ahora va por otro lado) o fresca (cerca del juego y la suya ya tiene rato) */
-function tocaA(ts, z, id, ahora) { const f = ts - ahora; if (f < 6e5 || f > 14 * H) return ''; if (!z || !z.t) return 'nueva'; if (X.ladoJ(z.j.id) !== X.ladoJ(id)) return 'cambio'; if (z.v === 'dato' && ahora - z.t > 4 * H) return 'fresca';   /* la paró por algo sin confirmar: se vuelve a mirar cada 4 horas */
+function tocaA(ts, z, id, ahora) { const f = ts - ahora; if (f < 6e5 || f > 14 * H) return ''; if (!z || !z.t) return 'nueva'; if (X.ladoJ(z.j.id) !== X.ladoJ(id) || z.v === 'pasa' && X.cubre(z.j.id, id)) return 'cambio';   /* también si dejó pasar «gana o empata» y ahora OVA necesita que gane */
+  if (z.v === 'dato' && ahora - z.t > 4 * H) return 'fresca';   /* la paró por algo sin confirmar: se vuelve a mirar cada 4 horas */
   return cerca(ts, z.t, ahora) ? 'fresca' : ''; }
 /* lo que dice el Modelo OVA contra el precio, en palabras (liga.json), y si ese modelo cuenta las bajas: el agente lo necesita para la duda */
 function modeloDe(p) {
