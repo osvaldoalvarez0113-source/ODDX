@@ -90,6 +90,18 @@
    "doc": "LECTOR-2026-12.md"
   },
   {
+   "id": "esquinero-nfl",
+   "desde": "2027-02-15T14:00:00Z",
+   "que": "volver a medir el esquinero que falta en NFL con la temporada 2026 completa y, si se puede, con la lista oficial de inactivos en vez del boxscore",
+   "doc": "MEDICION-BAJAS-POSICION-2026-12.md"
+  },
+  {
+   "id": "alero-nba",
+   "desde": "2027-04-15T14:00:00Z",
+   "que": "volver a medir si el rival anota más de lo que da la línea cuando falta un alero titular (NBA 2026-27)",
+   "doc": "MEDICION-BAJAS-POSICION-2026-12.md"
+  },
+  {
    "id": "clave-reloj",
    "desde": "2027-11-05T14:00:00Z",
    "que": "renovar la clave «reloj-ova» de GitHub, que vence el 21 de noviembre de 2027 y dispara la liga cada 30 minutos"

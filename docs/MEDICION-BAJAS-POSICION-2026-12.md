@@ -1,0 +1,122 @@
+# ¿Pesa más que falte un jugador según su posición? (29-dic-2026)
+
+Pregunta de Osvaldo. Guion: `scripts/medicion/bajas_posicion.py`. En 2026-10 ya se había medido en NBA el talento presente por posición (rama `resultados-jugadores-nba`:
+nada encima de la línea); esto lo mira al revés, quién FALTA, y agrega NFL y fútbol.
+
+**Regla fijada antes de correr:** entra a la app solo si |z| ≥ 3 (son muchas pruebas a la vez) y va al mismo lado en la mayoría de temporadas.
+
+## Respuesta corta
+
+- **NBA:** que falte un titular sí pesa (1.4 a 1.8 puntos de margen), pero **casi lo mismo en las tres posiciones**. Lo que cambia es quién es: el de más minutos, 2.9.
+  El precio de cierre ya lo trae y el modelo de NBA también (`valores-nba.json`, por producción).
+- **NFL:** el mariscal tampoco deja nada encima del precio. **Esquinero, en vigilancia:** el equipo gana unos 5 puntos menos que su precio (z −2.9, 6 de 8 temporadas; margen z −3.0).
+  No se aplica: ESPN solo lista al defensivo que tuvo alguna jugada, y el que va perdiendo recibe menos pases, así que parte es de la lista. Contando solo lo que se sabe antes
+  (ya faltó el juego anterior) baja a −3.3 con z −1.7.
+- **Fútbol:** portero, defensa, medio y ataque, nada encima del precio (|z| ≤ 1.5 en 11,935 partidos). «Falta» = esa línea sale con 30% menos valor de lo normal del equipo.
+- **NBA, alero y defensa, en vigilancia:** sin un alero titular el rival anota 0.7 puntos más de lo que da la línea (z 3.7), pero solo pasa de su línea 52.0% de las veces, y se midió
+  con quién jugó de verdad, no con la lista de antes. Demasiado poco para cambiar un pick.
+- **NHL:** solo el portero (medido el 17-nov-2026, no suma). El archivo no trae a los demás jugadores. **MLB:** el abridor ya va en la fórmula; por posición no se midió.
+
+No cambia ningún % de la app.
+
+## Qué podría estar mal
+
+- Son bajas del boxscore (quién jugó de verdad), no la lista de antes del juego. «Falta» incluye descanso y castigos.
+- La línea ofensiva de NFL no sale en ESPN: no se pudo medir.
+- ESPN da la posición de hoy del jugador, en NBA casi siempre solo G, F o C.
+- En fútbol es el valor de mercado de la línea, no el nombre del que falta.
+
+## Salida
+
+```
+NBA 5816 juegos
+
+1) Puntos de margen que pierde el equipo, contra el modelo sin bajas
+  falta base/escolta  -1.42 ± 0.39  z -7.2   veces  5472   temporadas negativas 5 de 5
+  falta alero         -1.77 ± 0.45  z -7.9   veces  3863   temporadas negativas 5 de 5
+  falta pívot         -1.66 ± 0.76  z -4.4   veces  1470   temporadas negativas 5 de 5
+
+2) Lo mismo, encima de la línea de cierre
+  falta base/escolta  -0.03 ± 0.38  z -0.1   veces  5472   temporadas negativas 3 de 5
+  falta alero         -0.44 ± 0.44  z -2.0   veces  3863   temporadas negativas 4 de 5
+  falta pívot         +0.11 ± 0.74  z +0.3   veces  1470   temporadas negativas 2 de 5
+
+3) Veces que gana, encima del precio (en puntos de %)
+  falta base/escolta  +0.35 ± 1.26  z +0.6   veces  5472   temporadas negativas 2 de 5
+  falta alero         -1.01 ± 1.40  z -1.4   veces  3863   temporadas negativas 3 de 5
+  falta pívot         +0.11 ± 2.46  z +0.1   veces  1470   temporadas negativas 2 de 5
+
+1b) El de más minutos, contra el modelo
+  falta el de más min  -2.92 ± 0.70  z -8.4   veces  2212   temporadas negativas 5 de 5
+
+2b) Encima de la línea
+  falta el de más min  +0.02 ± 0.66  z +0.1   veces  2212   temporadas negativas 2 de 5
+
+4) Puntos que ANOTA el equipo, contra la línea
+  falta base/escolta  +0.32 ± 0.31  z +2.0   veces  5472   temporadas negativas 0 de 5
+  falta alero         +0.23 ± 0.38  z +1.2   veces  3863   temporadas negativas 2 de 5
+  falta pívot         +0.42 ± 0.63  z +1.3   veces  1470   temporadas negativas 0 de 5
+
+5) Puntos que LE ANOTAN, contra la línea
+  falta base/escolta  +0.35 ± 0.32  z +2.2   veces  5472   temporadas negativas 2 de 5
+  falta alero         +0.67 ± 0.36  z +3.7   veces  3863   temporadas negativas 1 de 5
+  falta pívot         +0.30 ± 0.61  z +1.0   veces  1470   temporadas negativas 1 de 5
+
+6) Solo le falta UN titular y al otro ninguno: gana lo que dice el precio?
+  base/escolta    844 juegos   precio 43.2%   ganó 42.9%   z -0.2
+  alero           605 juegos   precio 43.5%   ganó 43.5%   z -0.0
+  pívot           214 juegos   precio 45.0%   ganó 47.7%   z +0.9
+  el de más min   308 juegos   precio 38.5%   ganó 40.9%   z +0.9
+
+7) Falta un alero (2+ menos de diferencia no se mira): ¿el rival pasa de los puntos que le daba la línea?
+  todas: 3313 veces, pasó 52.0% (z +2.3)
+  2021: 662 veces, pasó 53.6% (z +1.9)
+  2022: 559 veces, pasó 53.3% (z +1.6)
+  2023: 601 veces, pasó 48.8% (z -0.6)
+  2024: 752 veces, pasó 52.1% (z +1.2)
+  2025: 739 veces, pasó 52.0% (z +1.1)
+  sin faltar ninguno: 8319 veces, pasó 49.4%
+
+NFL 1581 juegos
+
+1) Puntos de margen, encima de la línea
+  falta mariscal      -0.70 ± 1.31  z -1.1   veces   448   temporadas negativas 5 de 8
+  falta corredor      +0.01 ± 1.42  z +0.0   veces   379   temporadas negativas 2 de 8
+  falta receptor 1    -0.99 ± 1.46  z -1.4   veces   309   temporadas negativas 6 de 8
+  falta ala cerrada   +0.39 ± 1.38  z +0.6   veces   444   temporadas negativas 3 de 8
+  falta línea def.    +0.37 ± 0.78  z +1.0   veces  1028   temporadas negativas 3 de 8
+  falta apoyador      +0.07 ± 0.88  z +0.2   veces   862   temporadas negativas 4 de 8
+  falta esquinero     -1.42 ± 0.93  z -3.0   veces   723   temporadas negativas 7 de 8
+  falta safety        -0.12 ± 1.15  z -0.2   veces   510   temporadas negativas 4 de 8
+
+2) Veces que gana, encima del precio (puntos de %)
+  falta mariscal      -2.37 ± 4.51  z -1.0   veces   448   temporadas negativas 6 de 8
+  falta corredor      -1.06 ± 5.00  z -0.4   veces   379   temporadas negativas 4 de 8
+  falta receptor 1    -3.62 ± 5.19  z -1.4   veces   309   temporadas negativas 7 de 8
+  falta ala cerrada   +1.71 ± 4.86  z +0.7   veces   444   temporadas negativas 3 de 8
+  falta línea def.    +0.49 ± 2.84  z +0.3   veces  1028   temporadas negativas 3 de 8
+  falta apoyador      +1.87 ± 3.10  z +1.2   veces   862   temporadas negativas 3 de 8
+  falta esquinero     -5.19 ± 3.53  z -2.9   veces   723   temporadas negativas 6 de 8
+  falta safety        -1.42 ± 4.09  z -0.7   veces   510   temporadas negativas 6 de 8
+
+FÚTBOL 11935 partidos
+
+1) Veces que gana o empata a medias, encima del precio de cierre (puntos de %)
+  falta portero       -0.01 ± 1.54  z -0.0   veces  2920   temporadas negativas 3 de 8
+  falta defensa       -0.71 ± 1.58  z -0.9   veces  2764   temporadas negativas 5 de 8
+  falta medio         -1.02 ± 1.41  z -1.5   veces  3692   temporadas negativas 5 de 8
+  falta ataque        +0.63 ± 1.29  z +1.0   veces  4679   temporadas negativas 2 de 8
+
+2) Veces que GANA, encima del precio (una fila por equipo)
+  falta portero       -0.69 ± 1.74  z -0.8   veces  2920   temporadas negativas 6 de 8
+  falta defensa       -0.55 ± 1.77  z -0.6   veces  2764   temporadas negativas 5 de 8
+  falta medio         -1.19 ± 1.57  z -1.5   veces  3692   temporadas negativas 5 de 8
+  falta ataque        +0.48 ± 1.44  z +0.7   veces  4679   temporadas negativas 3 de 8
+
+NFL, esquinero: separar la baja de verdad de «jugó pero no salió en la lista»
+  volvió el juego siguiente: 257 veces, gana -6.5 contra el precio (z -2.2), margen -1.57 (z -2.1)
+  ya faltó el juego anterior (se sabe antes), juegue o no hoy: 590 veces, gana -3.3 contra el precio (z -1.7), margen -0.58 (z -1.1)
+  último juego: 73 veces, gana +4.2 contra el precio (z +0.8), margen -0.21 (z -0.1)
+  siguió fuera: 285 veces, gana -6.4 contra el precio (z -2.5), margen -1.20 (z -1.6)
+  faltó el anterior y hoy también: 314 veces, gana -5.1 contra el precio (z -2.1), margen -1.64 (z -2.3)
+```
