@@ -235,41 +235,41 @@
    ]
   },
   "401878730": {
-   "t": 1798653575762,
+   "t": 1798657284866,
    "n1": 1798628481538,
    "j": {
-    "id": "V",
+    "id": "XV",
     "l": null
    },
    "v": "pasa",
-   "c": "Vuelve Kelleher y a Coventry le faltan varios",
-   "m": "Brentford recupera a su portero. Pierde a Jensen, que no era fijo. El riesgo es el empate, pero no hay razón fuerte para tumbarla.",
+   "c": "Vuelve el portero de Brentford y Coventry pierde a Yirenkyi",
+   "m": "Los datos son ciertos. Brentford deja a Ouattara y Sangare en la banca, pero recupera a Kelleher, y el empate también sirve en esta jugada.",
    "d": [
     [
-     "Portero",
-     "Kelleher ya cumplió su partido de suspensión y se espera que empiece."
+     "El portero",
+     "Kelleher cumplió un partido de suspensión y hoy empieza."
     ],
     [
-     "Bajas de Brentford",
-     "Faltan Jensen, Collins, Hickey, Henry y Wilson. Thiago sale en las alineaciones probables."
+     "Brentford",
+     "Jensen quedó golpeado en el partido con Ipswich. Ouattara empieza en la banca: puede atacar menos, y no encontré escrita la razón."
     ],
     [
-     "Bajas de Coventry",
-     "Yirenkyi está suspendido, Wright y Awoniyi están lesionados y Rudoni es duda por el hombro."
+     "Coventry",
+     "Yirenkyi está suspendido por tarjetas. Rudoni venía con dolor en el hombro, pero sale de titular."
     ],
     [
-     "Alineación",
-     "Todavía no hay alineaciones oficiales. Brentford tiene partidos muy seguidos y podría rotar, pero el técnico no lo ha dicho."
+     "El riesgo",
+     "Coventry mete mucho más en casa que fuera, y a Brentford le crean bastante."
     ]
    ],
    "n": [
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/soccer/articles/brentford-team-news-predicted-xi-173508472.html"
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/coventry-city-vs-brentford-lineups-team-news-rudoni-jensen-30-december.html"
     },
     {
-     "f": "The Football Faithful",
-     "u": "https://thefootballfaithful.com/coventry-city-vs-brentford-2/"
+     "f": "Flashscore",
+     "u": "https://www.flashscore.com/match/football/brentford-xYe7DwID/coventry-GOvB22xg/"
     }
    ]
   },
@@ -429,46 +429,81 @@
     }
    ]
   },
+  "401879187": {
+   "t": 1798657284866,
+   "n1": 1798657284866,
+   "j": {
+    "id": "LX",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Newcastle repite casi todo su equipo y Forest sale cambiado",
+   "m": "Newcastle solo cambia a Joelinton por Willock. Forest no tiene a Muñoz y deja a Schlager en la banca. El empate también sirve en esta jugada.",
+   "d": [
+    [
+     "Newcastle",
+     "El club confirmó un solo cambio desde la derrota con Manchester City. Wissa vuelve de su suspensión y está en la banca."
+    ],
+    [
+     "Forest",
+     "Muñoz salió al descanso en el último partido y hoy no está en la lista; no encontré escrita la razón. Sin él pueden atacar menos por la derecha."
+    ],
+    [
+     "El precio",
+     "Newcastle subió bastante. No hallé una noticia que lo explique; va a favor de esta jugada."
+    ],
+    [
+     "El riesgo",
+     "Forest crea más de lo que mete, y Gibbs-White, Ndoye y Delap sí empiezan."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Newcastle United",
+     "u": "https://www.newcastleunited.com/en/news/nottingham-forest-h-team-news-26-27"
+    },
+    {
+     "f": "WhoScored",
+     "u": "https://www.whoscored.com/news/HAj5jJt7002_ww-lOw0Dxg/show/cng112-20261230-newcastle-vs-nottingham-forest-confirmed-lineup-1798655189"
+    }
+   ]
+  },
   "401879189": {
-   "t": 1798628481538,
+   "t": 1798657284866,
    "n1": 1798628481538,
    "j": {
     "id": "V",
     "l": null
    },
    "v": "pasa",
-   "c": "João Pedro está en duda, pero Chelsea tiene con qué ganar",
-   "m": "Colwill ya cumplió su suspensión y puede jugar. La duda es João Pedro por la rodilla; aun sin él, Palmer, Rogers y Neto están disponibles.",
+   "c": "João Pedro sigue en duda, pero Chelsea tiene con qué sin él",
+   "m": "La baja de Colwill que cuenta OVA ya no va: cumplió su suspensión. João Pedro sigue en duda por la rodilla, pero Palmer, Rogers y Neto no tienen lesión reportada.",
    "d": [
     [
      "João Pedro",
-     "Salió tocado de la rodilla el domingo, después de meter tres. Un medio dice que los estudios descartaron algo serio, pero no está confirmado."
+     "Salió golpeado de la rodilla tras meter tres goles en Coventry. Los estudios calmaron el susto, pero no está confirmado. Sin él se va su mejor goleador."
     ],
     [
      "Colwill",
-     "OVA lo contaba como baja, pero solo se perdió un juego por tarjetas. Vuelve a estar disponible."
+     "Faltó al último por acumular tarjetas y ya puede volver a la defensa."
     ],
     [
      "Ipswich",
-     "Tiene técnico interino y no cuenta con Palacios ni Furlong. Emersonn es duda; viene de empatar a cero con Brentford."
+     "Lleva 11 de liga sin ganar y casi no mete. Emersonn está en duda o fuera, según la fuente."
     ],
     [
-     "Lo que preocupa",
-     "Chelsea mete más de lo que crea y de visita le llegan bastante. Un empate tumba la jugada."
+     "Alineación",
+     "Todavía no había salido cuando lo revisé."
     ]
    ],
    "n": [
     {
+     "f": "The Standard en AOL",
+     "u": "https://www.aol.com/articles/joao-pedro-play-chelsea-against-122618000.html"
+    },
+    {
      "f": "The False 9",
      "u": "https://thefalse9.com/2026/12/ipswich-town-vs-chelsea-lineups-team-news-joao-pedro-colwill-30-december.html"
-    },
-    {
-     "f": "Evening Standard",
-     "u": "https://www.aol.co.uk/articles/chelsea-xi-vs-ipswich-confirmed-100455000.html"
-    },
-    {
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/soccer/ipswich-vs-chelsea-predicted-lineups-premier-league-12-30-26"
     }
    ]
   },
@@ -516,45 +551,37 @@
    ]
   },
   "401879191": {
-   "t": 1798631934704,
+   "t": 1798657284866,
    "n1": 1798631934704,
    "j": {
     "id": "V",
     "l": null
    },
    "v": "pasa",
-   "c": "Arsenal llega casi completo y Fulham lleva tres sin meter gol",
-   "m": "Los datos de OVA son ciertos y no hay baja nueva que la tumbe. El riesgo es el empate: Arsenal empató sus últimas cuatro salidas de liga.",
+   "c": "Arsenal sale con su equipo fuerte; el riesgo es el empate",
+   "m": "Los datos de OVA son ciertos y la alineación ya salió. Lo que la puede dañar es el empate: Arsenal mete menos fuera de casa y viene de empatar con Crystal Palace.",
    "d": [
     [
-     "Quién juega en Arsenal",
-     "Raya, Gabriel, Rice, Ødegaard y Havertz salen en las alineaciones probables. Saka es la duda grande, pero no juega desde octubre y el equipo va primero sin él. La alineación oficial aún no ha salido."
+     "Alineación",
+     "Empiezan Raya, Saliba, Gabriel, Rice, Ødegaard y Havertz. Konsa, White y Calafiori quedan en la banca."
     ],
     [
-     "Fulham recupera a dos",
-     "Robinson y Shea Charles faltaron al último por suspensión y ya pueden volver. Siguen fuera Bobb, Sessegnon y King."
+     "Le falta uno",
+     "Saka todavía no está listo. Sin él puede costarle más abrir el partido por fuera; Madueke empieza."
     ],
     [
-     "Lo que va en contra",
-     "Arsenal lleva nueve partidos seguidos recibiendo gol, contando todas las copas, y empató cinco de sus últimos siete de liga."
+     "Fulham",
+     "Bobb y King no están en la lista del partido. No encontré escrito por qué. Son dos titulares habituales menos en el medio."
     ],
     [
-     "Cómo viene Fulham",
-     "Nueve partidos de liga sin ganar, y perdió los últimos tres sin anotar, el último 0-4 en casa contra Brighton."
+     "El riesgo",
+     "Arsenal empató 4 de sus 9 salidas de liga y ahí le cuesta más meter."
     ]
    ],
    "n": [
     {
-     "f": "Sports Mole",
-     "u": "https://sportsmole.co.uk/football/arsenal/preview/fulham-vs-arsenal-prediction-team-news-lineups_611947.html"
-    },
-    {
-     "f": "Opta Analyst",
-     "u": "https://theanalyst.com/articles/fulham-vs-arsenal-prediction-premier-league-preview-12-2026"
-    },
-    {
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/soccer/fulham-vs-arsenal-predicted-lineups-premier-league-12-30-26/app/"
+     "f": "Arsenal Station",
+     "u": "https://www.arsenalstation.com/2026/12/30/confirmed-line-ups-fulham-vs-arsenal-bruno-havertz-start-for-gunners/"
     }
    ]
   },
@@ -637,49 +664,6 @@
     {
      "f": "Man Utd News",
      "u": "https://manutdnews.com/confirmed-man-united-xi-vs-forest-pochettino-makes-two-changes-dorgu-returns-dalot-dropped"
-    }
-   ]
-  },
-  "401892994": {
-   "t": 1798308148454,
-   "n1": 1798300903605,
-   "j": {
-    "id": "M",
-    "l": 5.5
-   },
-   "v": "pasa",
-   "c": "No la pude tumbar: Tampa recupera gente de ataque",
-   "m": "Los goles por juego de los dos en la temporada apoyan la jugada, y Kucherov ya volvió. El mayor riesgo es Vasilevskiy, que suele frenar a Florida.",
-   "d": [
-    [
-     "Quién juega",
-     "Kucherov ya regresó y Hagel apunta a volver hoy, aunque la liga solo lo da como posible. Las bajas de Tampa que vio OVA siguen iguales."
-    ],
-    [
-     "Porteros",
-     "Se esperan Markstrom y Vasilevskiy, los dos todavía sin confirmar."
-    ],
-    [
-     "En contra",
-     "El 28 de noviembre Tampa ganó 2-1 en esta misma pista, y Vasilevskiy viene parando muy bien contra Florida desde hace dos temporadas."
-    ],
-    [
-     "A favor",
-     "Florida anota unos cuatro goles por juego en casa y Tampa sufre cuando juega con uno menos."
-    ]
-   ],
-   "n": [
-    {
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/panthers/news/preview-panthers-return-from-break-with-rivalry-game-vs-lightning"
-    },
-    {
-     "f": "Florida Hockey Now",
-     "u": "https://floridahockeynow.com/tampa-lightning-at-florida-panthers-game-preview-dec-26-2026-sunrise-how-to-watch-stream-lines-goalies-betting-odds/"
-    },
-    {
-     "f": "Daily Faceoff",
-     "u": "https://www.dailyfaceoff.com/starting-goalies/2026-12-26"
     }
    ]
   },
@@ -2902,5 +2886,5 @@
    ]
   }
  },
- "hecho": 1798653575762
+ "hecho": 1798657284866
 }
