@@ -1677,37 +1677,41 @@
    ]
   },
   "401893029": {
-   "t": 1798552815642,
+   "t": 1798596012802,
    "n1": 1798552815642,
    "j": {
     "id": "UL",
     "l": 4.5
    },
    "v": "pasa",
-   "c": "Ducks tira poco y Toronto espera a Stolarz, su mejor portero",
-   "m": "No encontré nada que la tumbe. Lo que más la amenaza es la puntería de Anaheim en casa, y que Toronto termine saliendo con Bobrovsky.",
+   "c": "El portero de Toronto sigue sin confirmar, pero no alcanza a tumbarla",
+   "m": "Lo más probable es que salga Stolarz, el mejor de los dos. Si al final sale Bobrovsky, Anaheim tendría más fácil hacer muchos goles.",
    "d": [
     [
      "Portero de Toronto",
-     "Se espera a Stolarz, pero no estaba confirmado. Bobrovsky, el otro, viene mucho peor: revisa antes de entrar."
-    ],
-    [
-     "Técnico nuevo",
-     "Gerard Gallant dirige hoy su primer juego con Toronto, que lleva siete derrotas seguidas. No se sabe cómo va a responder el equipo."
+     "Dos fuentes esperan a Stolarz y una, de la mañana, apuntaba a Bobrovsky. No vi confirmación oficial. Bobrovsky lleva peores números este año."
     ],
     [
      "Ataque de Ducks",
-     "Gauthier está sano y Anaheim lleva cinco victorias seguidas en casa, pero tira menos que la mayoría y Troy Terry no está."
+     "Gauthier y Carlsson aparecen en la alineación esperada. No encontré bajas nuevas de última hora."
+    ],
+    [
+     "Defensa de Toronto",
+     "Permite muchos tiros y Anaheim tiene puntería: por ahí se puede perder la jugada."
     ]
    ],
    "n": [
     {
-     "f": "El-Balad",
-     "u": "https://www.el-balad.com/17080828"
+     "f": "Pension Plan Puppets",
+     "u": "https://www.pensionplanpuppets.com/preview-maple-leafs-ducks-2/"
     },
     {
-     "f": "Puckwired",
-     "u": "https://www.puckwired.com/game-coverage/game-previews/maple-leafs-vs-ducks-prediction-picks-2026-12-29/"
+     "f": "Puckfeed",
+     "u": "https://www.puckfeed.com/team/TOR/lines"
+    },
+    {
+     "f": "Squawka",
+     "u": "https://www.squawka.com/ca/nhl/starting-goalies/"
     }
    ]
   },
@@ -2753,83 +2757,79 @@
    ]
   },
   "401910217": {
-   "t": 1798574435988,
+   "t": 1798596012802,
    "n1": 1798552815642,
    "j": {
     "id": "UL",
     "l": 123.5
    },
    "v": "pasa",
-   "c": "Lillard puede volver, pero Portland viene anotando poco",
-   "m": "Lo que más la amenaza es el regreso de Lillard, que sigue en duda. Aun así, Portland solo pasó de 110 puntos dos veces en sus últimos cinco partidos.",
+   "c": "Lillard vuelve y Clingan juega, pero 124 puntos siguen siendo muchos",
+   "m": "El regreso de Lillard es lo que más la amenaza. Aun así, viene de 14 partidos fuera y Portland no llegó a 124 en ninguno de sus últimos cinco.",
    "d": [
     [
      "Lillard",
-     "Sigue en duda por la pantorrilla. Una fuente espera que juegue tras 14 partidos fuera, pero no es oficial. No encontré si tendrá límite de minutos."
+     "Él mismo anunció que ya tiene permiso para jugar hoy, según ESPN. No encontré un comunicado del equipo ni un límite de minutos."
     ],
     [
      "Clingan",
-     "El centro está en duda por el tobillo; salió lastimado el domingo. Si falta, Portland pierde puntos y rebotes en ataque."
+     "Ya no está en duda por el tobillo y sale de titular."
     ],
     [
      "El precio",
-     "Portland subió bastante. El posible regreso de Lillard puede explicarlo, pero ninguna fuente lo dice."
+     "Portland subió bastante. El regreso de Lillard puede explicarlo, aunque ninguna fuente lo dice."
     ]
    ],
    "n": [
     {
-     "f": "ClutchPoints",
-     "u": "https://clutchpoints.com/nba/portland-trail-blazers/trail-blazers-news-damian-lillard-return-lineup-vs-nets"
+     "f": "Yardbarker",
+     "u": "https://www.yardbarker.com/nba/articles/portland_trail_blazers_damian_lillard_announces_return_on_tuesday/s1_17810_44774270"
     },
     {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/portland-trail-blazers/news-donovan-clingan-injury-update"
-    },
-    {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/nets-trail-blazers-game-preview-154815260.html"
+     "f": "CBS Sports",
+     "u": "https://www.cbssports.com/fantasy/basketball/news/trail-blazers-donovan-clingan-good-to-go-tuesday/"
     }
    ]
   },
   "401910218": {
-   "t": 1798552815642,
+   "t": 1798596012802,
    "n1": 1798552815642,
    "j": {
-    "id": "MV",
-    "l": 5.5
+    "id": "PV",
+    "l": 1.5
    },
-   "v": "opinion",
-   "c": "Embiid y LeBron están en duda y mañana juegan otra vez",
-   "m": "Ganar no es lo mismo que ganar por seis o más. Philadelphia juega también mañana contra Phoenix y puede guardar a una de sus dos estrellas.",
+   "v": "dato",
+   "c": "Embiid y LeBron siguen en duda, y Jaylen Brown ya no juega",
+   "m": "Si faltan también Embiid y LeBron, Philadelphia sale sin tres de sus figuras y el partido cambia. Espera a que den la alineación.",
    "d": [
     [
-     "Las dos estrellas",
-     "Embiid está en duda por el tobillo y LeBron por la espalda. LeBron ya faltó el domingo contra Clippers."
+     "Embiid y LeBron",
+     "En lo último que encontré, de esta tarde, los dos seguían en duda: Embiid por el tobillo y LeBron por la espalda."
     ],
     [
-     "Juegos seguidos",
-     "Este es el primero de dos noches seguidas: mañana toca Phoenix."
+     "Jaylen Brown",
+     "Confirmado fuera por una molestia en la pierna izquierda."
     ],
     [
-     "El margen",
-     "Solo uno de sus últimos cinco juegos lo ganó por más de cinco, y en la temporada recibe más puntos de los que hace."
+     "Mañana juegan otra vez",
+     "Philadelphia visita a Phoenix el miércoles. No vi que el equipo haya anunciado descansos."
     ],
     [
      "A favor de la jugada",
-     "Maxey viene de meter 39, y Sacramento es el peor equipo de la liga y no tiene a Keegan Murray."
+     "Sacramento es muy flojo en casa, sigue sin Keegan Murray, y Maxey aparece como titular esperado."
     ]
    ],
    "n": [
     {
      "f": "PhillyVoice",
-     "u": "https://www.phillyvoice.com/sixers-news-76ers-analysis-injury-report-vs-kings-status-joel-embiid-lebron-james-nba-rumors/"
+     "u": "https://phillyvoice.com/sixers-76ers-news-analysis-vs-kings-lebron-james-joel-embiid-jaylen-brown-injury-update-report-status-nba"
     },
     {
-     "f": "Sports Illustrated",
-     "u": "https://si.com/betting/lebron-james-injury-update-betting-impact-for-76ers-vs-kings-dec-29"
+     "f": "FS Roundup",
+     "u": "https://www.fsroundup.com/nba/starting-lineups/philadelphia-76ers"
     }
    ]
   }
  },
- "hecho": 1798592362792
+ "hecho": 1798596012802
 }
