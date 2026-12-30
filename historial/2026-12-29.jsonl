@@ -124,3 +124,10 @@
 {"e":"cambia","a":"2026-12-30T03:21:10Z","tipo":"h","key":"nba/401910219","ts":"2026-12-30T03:30:00Z","dep":"nba","liga":"NBA","par":"Rockets – Lakers","t":"Gana Lakers","lado":"L","l":null,"p":0.48,"c":47,"kal":true,"dice":"hem","ver":"4a6b386bf7","h":"7ec1612803c053b8"}
 {"e":"resultado","a":"2026-12-30T03:21:10Z","tipo":"p","key":"nhl/401893022","ts":"2026-12-30T00:00:00Z","t":"Gana Rangers","lado":"L","l":null,"res":1,"fin":"4–5","h":"1de14d5c9f9e1b25"}
 {"e":"resultado","a":"2026-12-30T03:21:10Z","tipo":"h","key":"nhl/401893022","ts":"2026-12-30T00:00:00Z","t":"Gana Red Wings","lado":"V","l":null,"res":0,"fin":"4–5","h":"249c35236884872d"}
+{"e":"resultado","a":"2026-12-30T03:39:59Z","tipo":"p","key":"nba/401910215","ts":"2026-12-30T01:00:00Z","t":"Spurs +4.5","lado":"PV","l":4.5,"res":1,"fin":"123–104","h":"c74b861afa9f9912"}
+{"e":"resultado","a":"2026-12-30T03:39:59Z","tipo":"p","key":"nba/401910216","ts":"2026-12-30T01:00:00Z","t":"Thunder gana por más de 8.5","lado":"ML","l":8.5,"res":1,"fin":"104–116","h":"288fd05886cbac46"}
+{"e":"resultado","a":"2026-12-30T03:39:59Z","tipo":"p","key":"nhl/401893024","ts":"2026-12-30T01:00:00Z","t":"Gana Golden Knights","lado":"V","l":null,"res":1,"fin":"5–2","h":"cbe7b869597c2426"}
+{"e":"resultado","a":"2026-12-30T03:39:59Z","tipo":"h","key":"nhl/401893024","ts":"2026-12-30T01:00:00Z","t":"Gana Blackhawks","lado":"L","l":null,"res":0,"fin":"5–2","h":"e8315d032a4f845b"}
+{"e":"resultado","a":"2026-12-30T03:39:59Z","tipo":"p","key":"nba/401910216","ts":"2026-12-30T01:00:00Z","t":"Thunder menos de 125.5 puntos","lado":"UL","l":125.5,"res":1,"fin":"104–116","h":"22c04ed883239287"}
+{"e":"resultado","a":"2026-12-30T03:39:59Z","tipo":"p","key":"nba/401910215","ts":"2026-12-30T01:00:00Z","t":"Spurs +2.5","lado":"PV","l":2.5,"res":1,"fin":"123–104","h":"075336a755d7e85d"}
+{"e":"resultado","a":"2026-12-30T03:39:59Z","tipo":"p","key":"nba/401910215","ts":"2026-12-30T01:00:00Z","t":"Spurs +1.5","lado":"PV","l":1.5,"res":1,"fin":"123–104","h":"0cbddea4c7d58f65"}
