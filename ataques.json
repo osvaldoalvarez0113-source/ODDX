@@ -1,48 +1,5 @@
 {
  "partidos": {
-  "401873145": {
-   "t": 1798318914460,
-   "n1": 1798282988288,
-   "j": {
-    "id": "MV",
-    "l": 5.5
-   },
-   "v": "opinion",
-   "c": "Sin Chase Brown y con Burrow tocado, ganar por 6 cuesta",
-   "m": "Los datos son ciertos, pero Brown quedó fuera, Burrow entrenó limitado por las costillas y a la defensa de Cincinnati le corren bien. Ganar sí; por 6 o más es otra cosa.",
-   "d": [
-    [
-     "Chase Brown",
-     "Fuera por el tobillo, confirmado hoy antes del juego. Entra Samaje Perine."
-    ],
-    [
-     "Joe Burrow",
-     "Juega, pero practicó limitado los tres días por las costillas."
-    ],
-    [
-     "Defensa de Cincinnati",
-     "Permite muchas yardas por acarreo y los Colts viven de correr. Además le crean más puntos de los que le han metido."
-    ],
-    [
-     "A favor de la jugada",
-     "A los Colts les faltan Stewart, Allen, Gardner y Walley atrás; Chase y Higgins están sanos."
-    ]
-   ],
-   "n": [
-    {
-     "f": "A to Z Sports",
-     "u": "https://atozsports.com/nfl/cincinnati-bengals-news/bengals-inactives-at-colts-nfl-week-16-chase-brown-inactive/"
-    },
-    {
-     "f": "Bengals",
-     "u": "https://www.bengals.com/news/week-16-2026-injury-report-colts-bengals"
-    },
-    {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nfl/live/bengals-colts-score-live-updates-highlights-stats-week-16-saturday-200648110.html"
-    }
-   ]
-  },
   "401873146": {
    "t": 1798390887600,
    "n1": 1798369249656,
@@ -1689,41 +1646,6 @@
     }
    ]
   },
-  "401910189": {
-   "t": 1798318914460,
-   "n1": 1798282988288,
-   "j": {
-    "id": "PV",
-    "l": 4.5
-   },
-   "v": "pasa",
-   "c": "Peterson sigue fuera; Markkanen y Nurkic en duda",
-   "m": "Los datos cuadran y las bajas de Utah son de hoy. Lo único que la complica es que Markkanen juegue: viene de meter 30 en Nueva York.",
-   "d": [
-    [
-     "Bajas de Utah",
-     "Peterson y Green fuera. Markkanen (pantorrilla) y Nurkic (pie) en duda; no vi la alineación confirmada."
-    ],
-    [
-     "Bajas de Indiana",
-     "Fuera Haliburton, Jackson y Sheppard. Siakam no sale con ningún problema."
-    ],
-    [
-     "Forma sin Haliburton",
-     "Indiana ganó siete de sus últimos diez aun sin él."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/utah-jazz/injury-report-vs-pacers-december-26/"
-    },
-    {
-     "f": "VAVEL",
-     "u": "https://www.vavel.com/en-us/nba/2026/12/26/1285170-pacers-vs-jazz-live-score-updates-stats-and-nba-play-by-play.html"
-    }
-   ]
-  },
   "401910192": {
    "t": 1798326057576,
    "n1": 1798286912560,
@@ -2664,41 +2586,45 @@
    ]
   },
   "401910220": {
-   "t": 1798628481538,
+   "t": 1798668024530,
    "n1": 1798628481538,
    "j": {
-    "id": "PL",
-    "l": 1.5
+    "id": "ML",
+    "l": 5.5
    },
    "v": "pasa",
-   "c": "Sin Cunningham ya venían jugando, y Duren puede volver",
-   "m": "Las bajas de Pistons son ciertas, pero no son nuevas. Duren subió a duda, y Pelicans llega con cinco derrotas seguidas.",
+   "c": "Las bajas y dudas nuevas son más de Pelicans que de Pistons",
+   "m": "Pistons lleva semanas jugando sin Cunningham y se ha sostenido. Lo que cambió hoy es del otro lado: Bey no juega y Porter Jr. está en duda, los dos enfermos.",
    "d": [
     [
-     "Cade Cunningham",
-     "Fuera por la rodilla. Se ha perdido más de la mitad de los juegos y Pistons sigue con buen récord."
-    ],
-    [
-     "Jalen Duren",
-     "Es duda por el muslo, pero mejoró y podría volver hoy. Si juega, ayuda en la pintura, donde Pelicans es mejor."
-    ],
-    [
-     "John Collins",
-     "Fuera por el tobillo: un anotador menos para Pistons."
+     "Pistons",
+     "Siguen fuera Cunningham, Collins y Prince. Duren está en duda, pero ya volvió a entrenar; si juega, ayuda."
     ],
     [
      "Pelicans",
-     "Zion Williamson y Trey Murphy no salen en el reporte de lesiones; Saddiq Bey es duda por enfermedad."
+     "El reporte más nuevo deja fuera a Bey y pone en duda a Porter Jr. Sin Porter pierden al que más rebotea."
+    ],
+    [
+     "Trey Murphy III",
+     "Ya no está en Pelicans: se fue a Brooklyn en el cambio por Porter Jr. Desde entonces el equipo ha ganado muy poco."
+    ],
+    [
+     "Lo que la puede tumbar",
+     "Sin Collins, y quizás sin Duren, Pistons queda corto por dentro contra Zion, y Pelicans es bueno en la pintura."
     ]
    ],
    "n": [
     {
-     "f": "NBA Pelicans",
-     "u": "https://www.nba.com/pelicans/news/pelicans-vs-pistons-injury-report-game-preview-12-30-2026"
+     "f": "NBC Sports",
+     "u": "https://nbcsports.com/fantasy/basketball/player-news/2026-12-30/michael-porter-jr-illness-questionable-vs-det"
     },
     {
-     "f": "Detroit Free Press",
-     "u": "https://sports.yahoo.com/nba/articles/jalen-duren-injury-pistons-c-015435515.html"
+     "f": "Detroit Sports Nation",
+     "u": "https://sports.yahoo.com/nba/articles/detroit-pistons-release-lengthy-injury-150000714.html"
+    },
+    {
+     "f": "SB Nation",
+     "u": "https://sports.yahoo.com/nba/articles/pistons-vs-pelicans-preview-last-163000972.html"
     }
    ]
   },
@@ -2894,5 +2820,5 @@
    ]
   }
  },
- "hecho": 1798664463441
+ "hecho": 1798668024530
 }
