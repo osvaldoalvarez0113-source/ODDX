@@ -986,6 +986,77 @@
     "n": "Lions +1.5"
    }
   },
+  "401878730": {
+   "t": 1798627205999,
+   "n1": 1798627205999,
+   "l": [
+    "Brentford recupera a su portero Kelleher, que solo se perdió el último por sanción. Es buena noticia, porque le llegan más de lo que parece y casi siempre sale vivo. Lo que pierde es a Jensen, lesionado en Ipswich: puede faltarle algo de pase en el medio.",
+    "Coventry en casa sí se anima y ahí mete la mayoría de sus goles, pero atrás sufre mucho: es de las defensas más flojas de la liga contra uno de los mejores ataques. Además no está Yirenkyi, por sanción, y Rudoni, de los que más pesan arriba, está en duda por un golpe en el hombro. Sin él podría costarle más crear.",
+    "Me imagino a Coventry empujando al principio y a Brentford haciendo daño cuando encuentre espacios. Lo que no cuadra para darle el triunfo a la visita es que empata mucho fuera, así que es más fácil creer que no pierde."
+   ],
+   "f": {
+    "l": [
+     [
+      "Caleb Yirenkyi",
+      "suspendido"
+     ],
+     [
+      "Jack Rudoni",
+      "en duda, golpe en el hombro"
+     ],
+     [
+      "Taiwo Awoniyi",
+      "lesión en el pie"
+     ],
+     [
+      "Josh Eccles",
+      "lesión de tobillo"
+     ],
+     [
+      "Haji Wright",
+      "lesión en el muslo"
+     ]
+    ],
+    "v": [
+     [
+      "Caoimhín Kelleher",
+      "disponible"
+     ],
+     [
+      "Mathias Jensen",
+      "lesión muscular"
+     ],
+     [
+      "Nathan Collins",
+      "lesión de rodilla"
+     ],
+     [
+      "Aaron Hickey",
+      "lesión muscular"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Kelleher ya cumplió su sanción y puede volver al arco de Brentford; Jensen queda fuera por lesión.",
+     "f": "Brentford FC",
+     "u": "https://www.brentfordfc.com/en/news/first-team-coventry-city-v-brentford-team-news-mathias-jensen-injury"
+    },
+    {
+     "t": "Rudoni está en duda por el hombro y Lampard decide a última hora.",
+     "f": "The Football Faithful",
+     "u": "https://thefootballfaithful.com/coventry-city-vs-brentford/"
+    }
+   ],
+   "p": {
+    "id": "XV",
+    "l": null,
+    "t": "Brentford recupera a su portero titular y Coventry, con una de las peores defensas de la liga, llega sin Yirenkyi y con Rudoni en duda.",
+    "p": 0.783,
+    "c": 80,
+    "n": "Brentford o empate"
+   }
+  },
   "401878731": {
    "t": 1798295992570,
    "n1": 1798249235546,
@@ -1687,6 +1758,106 @@
     "n": "Brighton o empate"
    }
   },
+  "401879188": {
+   "t": 1798627205999,
+   "n1": 1798627205999,
+   "l": [
+    "Manchester United en casa es otro equipo: ahí mete la mayoría de sus goles y tiene disponibles a Bruno Fernandes y Mbeumo. Va a llevar la pelota. El problema es atrás, porque le meten dos por partido incluso en su estadio.",
+    "Sunderland llega muy recortado. No están Xhaka, que ordena el medio, ni Meunier, ni Angulo, que está sancionado, y Le Fée es duda por la rodilla. Sin ellos puede costarle salir jugando y defender mucho rato. A cambio vuelven Ballard e Isidor, que apunta a ser el delantero.",
+    "Me imagino a United encima y a Sunderland esperando una contra. No me fío del triunfo local, porque United ha dejado muchas puertas abiertas este año, pero sí de que haya goles. Lo que podría estropearlo es que Sunderland se encierre: el último entre ellos acabó sin goles."
+   ],
+   "f": {
+    "l": [
+     [
+      "Benjamin Šeško",
+      "lesión en la espinilla"
+     ],
+     [
+      "Manuel Ugarte",
+      "lesión de rodilla"
+     ],
+     [
+      "Carlos Baleba",
+      "lesión muscular"
+     ],
+     [
+      "Leny Yoro",
+      "lesión muscular"
+     ],
+     [
+      "Matheus Cunha",
+      "en duda"
+     ],
+     [
+      "Lisandro Martínez",
+      "en duda"
+     ],
+     [
+      "Patrick Dorgu",
+      "en duda"
+     ]
+    ],
+    "v": [
+     [
+      "Nilson Angulo",
+      "suspendido"
+     ],
+     [
+      "Thomas Meunier",
+      "lesión muscular"
+     ],
+     [
+      "Granit Xhaka",
+      "lesión en la pantorrilla"
+     ],
+     [
+      "Brian Brobbey",
+      "lesión en el muslo"
+     ],
+     [
+      "Chemsdine Talbi",
+      "lesión en el muslo"
+     ],
+     [
+      "Enzo Le Fée",
+      "en duda, rodilla"
+     ],
+     [
+      "Dan Ballard",
+      "disponible"
+     ],
+     [
+      "Wilson Isidor",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Meunier no viaja por una lesión muscular; Ballard e Isidor sí vuelven.",
+     "f": "Archysport",
+     "u": "https://www.archysport.com/2026/12/thomas-meunier-miss-sunderlands-manchester-united-trip-muscle-injury/"
+    },
+    {
+     "t": "Xhaka recayó de la pantorrilla y se pierde el partido.",
+     "f": "The Football Faithful",
+     "u": "https://thefootballfaithful.com/manchester-united-vs-sunderland/"
+    },
+    {
+     "t": "Con Cunha no coinciden: una fuente lo da todavía fuera y otra solo cuenta que faltó el domingo por enfermedad y un golpe.",
+     "f": "101 Great Goals",
+     "u": "https://www.101greatgoals.com/match-previews/premier-league-matches/manchester-united-v-sunderland-preview-expected-line-ups-stream-where-to-watch/"
+    }
+   ],
+   "p": {
+    "id": "o15",
+    "l": null,
+    "t": "United mete casi dos por partido en casa y recibe otros dos, y Sunderland llega sin Xhaka ni Meunier para protegerse.",
+    "p": 0.788,
+    "c": 80,
+    "n": "Más de 1.5"
+   }
+  },
   "401879190": {
    "t": 1798569560582,
    "n1": 1798540832385,
@@ -1767,6 +1938,69 @@
     "n": "Menos de 3.5"
    }
   },
+  "401879191": {
+   "t": 1798627205999,
+   "n1": 1798627205999,
+   "l": [
+    "Arsenal va a tener la pelota y Fulham va a esperar atrás. El líder lleva doce de liga sin perder, pero fuera de casa se le seca el gol: ha metido casi la mitad que en su estadio. Tampoco está Saka, aunque eso no es nuevo, porque falta desde octubre.",
+    "Fulham recupera a Robinson y a Shea Charles, que cumplieron su sanción. Con ellos gana un lateral y un mediocampista de los de siempre, y puede cerrarse mejor que en su última derrota. Lo que le falta es gol: tiene el ataque más flojo de la liga y tampoco están Bobb ni King.",
+    "Lo que no cuadra es que Arsenal viene de partidos con bastantes goles y Fulham recibe mucho en casa. Aun así me imagino a Arsenal mandando con paciencia, ganando por poco o atascándose como en otras visitas."
+   ],
+   "f": {
+    "l": [
+     [
+      "Antonee Robinson",
+      "disponible"
+     ],
+     [
+      "Shea Charles",
+      "disponible"
+     ],
+     [
+      "Oscar Bobb",
+      "lesión en la ingle"
+     ],
+     [
+      "Josh King",
+      "lesión de tobillo"
+     ],
+     [
+      "Ryan Sessegnon",
+      "lesión en el muslo"
+     ]
+    ],
+    "v": [
+     [
+      "Bukayo Saka",
+      "lesión en el muslo"
+     ],
+     [
+      "Kepa Arrizabalaga",
+      "en duda, motivos familiares"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Robinson y Shea Charles vuelven en Fulham tras cumplir su sanción.",
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/fulham-vs-arsenal-lineups-team-news-saka-robinson-30-december.html"
+    },
+    {
+     "t": "Saka sigue fuera desde octubre y su regreso se espera para enero.",
+     "f": "Now Arsenal",
+     "u": "https://www.nowarsenal.com/fixtures/fulham-v-arsenal-preview-team-news-injury-latest-and-key-stats/"
+    }
+   ],
+   "p": {
+    "id": "u35",
+    "l": null,
+    "t": "Fulham tiene el peor ataque de la liga y recupera a Robinson y Charles para defender, y Arsenal fuera mete poco más de un gol por partido.",
+    "p": 0.714,
+    "c": 73,
+    "n": "Menos de 3.5"
+   }
+  },
   "401879192": {
    "t": 1798573128555,
    "n1": 1798540832385,
@@ -1829,6 +2063,65 @@
     "p": 0.605,
     "c": 62,
     "n": "Gana Man City"
+   }
+  },
+  "401879193": {
+   "t": 1798627205999,
+   "n1": 1798627205999,
+   "l": [
+    "Crystal Palace tiene la defensa que más sufre de la liga, y enfrente llega un Bournemouth que crea bastante más de lo que mete. Evanilson no fue titular contra Tottenham, pero su técnico dejó abierta la puerta a que vuelva hoy si entrenó bien.",
+    "Bournemouth tampoco está fino: lleva cinco de liga sin ganar y fuera le meten mucho. Le falta Truffert, sancionado, que había sido titular en todos; por su banda izquierda puede quedar un hueco que Palace busque con Pino.",
+    "Palace no tiene a Mateta ni a Sarr, así que pierde gol y velocidad, y eso lo frena. Aun así viene de cinco sin perder y metiendo en todos. Me lo imagino abierto, con llegadas de los dos lados y sin un dueño claro."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jean-Philippe Mateta",
+      "lesión muscular"
+     ],
+     [
+      "Ismaïla Sarr",
+      "lesión en la ingle"
+     ],
+     [
+      "Ben Chilwell",
+      "en duda, pantorrilla"
+     ],
+     [
+      "Cheick Doucouré",
+      "en duda"
+     ]
+    ],
+    "v": [
+     [
+      "Adrien Truffert",
+      "suspendido"
+     ],
+     [
+      "Evanilson",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Truffert cumple un partido de sanción por acumular amarillas.",
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/crystal-palace-vs-bournemouth-lineups-team-news-truffert-evanilson-30-december.html"
+    },
+    {
+     "t": "Las fuentes no coinciden con Chilwell: una lo da por fuera y otra dice que lo prueban a última hora.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/soccer/articles/crystal-palace-vs-bournemouth-match-054700172.html"
+    }
+   ],
+   "p": {
+    "id": "o15",
+    "l": null,
+    "t": "La peor defensa de la liga recibe a un equipo que crea mucho, y Bournemouth, que fuera recibe dos por partido, juega sin su lateral titular Truffert.",
+    "p": 0.786,
+    "c": 80,
+    "n": "Más de 1.5"
    }
   },
   "401879195": {
@@ -4099,86 +4392,6 @@
     "p": 0.705,
     "c": 71,
     "n": "Maple Leafs +1.5"
-   }
-  },
-  "401909101": {
-   "t": 1798252741413,
-   "n1": 1798206003535,
-   "l": [
-    "Denver llega con el ataque encendido: metió 126 y 132 puntos en sus dos últimos juegos, los dos en Los Ángeles, y Jamal Murray viene de anotar 39. Pero pierde una pieza a última hora: Rui Hachimura, uno de los que llegaron en el cambio por Aaron Gordon, quedó fuera hoy por enfermedad. Tampoco están DeRozan, Brazile ni Spencer Jones, así que Jokic y Murray van a cargar todavía más.",
-    "La buena noticia para Golden State es Stephen Curry: Rotowire ya lo da disponible y su técnico, Steve Kerr, dijo que espera que juegue, aunque otro reporte de esta noche avisaba que primero iba a probar el codo en el calentamiento. Draymond Green aparecía como probable y no encontré la confirmación final. Siguen fuera Butler, Moody, Melton y Porzingis, y la banca queda corta.",
-    "Con Curry en la cancha, lo que no cuadra es ver a Denver tan claro: Golden State ya le ganó las dos veces esta temporada, por paliza, y en su casa casi no pierde. Aun así, en esas dos derrotas Denver metió 114 y 117. Me imagino un juego parejo y de muchos puntos, con Denver anotando aunque no gane."
-   ],
-   "f": {
-    "l": [
-     [
-      "Stephen Curry",
-      "disponible, codo derecho"
-     ],
-     [
-      "Draymond Green",
-      "en duda, abdomen; es probable que juegue"
-     ],
-     [
-      "Jimmy Butler III",
-      "fuera, rodilla derecha"
-     ],
-     [
-      "Moses Moody",
-      "fuera, rodilla"
-     ],
-     [
-      "De'Anthony Melton",
-      "fuera, rodilla izquierda"
-     ],
-     [
-      "Kristaps Porzingis",
-      "fuera, lejos del equipo"
-     ]
-    ],
-    "v": [
-     [
-      "Rui Hachimura",
-      "fuera, enfermedad"
-     ],
-     [
-      "DeMar DeRozan",
-      "fuera, motivos personales"
-     ],
-     [
-      "Trevon Brazile",
-      "fuera, pulgar derecho"
-     ],
-     [
-      "Spencer Jones",
-      "fuera, pulgar"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Stephen Curry está disponible para el juego de hoy pese a la molestia en el codo.",
-     "f": "Rotowire",
-     "u": "https://www.rotowire.com/basketball/headlines/stephen-curry-news-available-to-play-friday-545531"
-    },
-    {
-     "t": "Denver sumó hoy a Rui Hachimura a sus bajas, por enfermedad.",
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/golden-state-warriors/denver-nuggets-vs-golden-state-warriors-injury-report-december-25-2026"
-    },
-    {
-     "t": "Golden State ganó los dos cruces de esta temporada: 134-114 en Denver y 142-117 en casa.",
-     "f": "ESPN",
-     "u": "https://www.espn.com/nba/game/_/gameId/401909101/nuggets-warriors"
-    }
-   ],
-   "p": {
-    "id": "GV",
-    "l": 112.5,
-    "t": "Denver pasó de esa marca en los dos cruces de esta temporada, aun perdiendo por mucho, y con Jokic y Murray sanos el ataque se sostiene aunque falte Hachimura.",
-    "p": 0.749,
-    "c": 74,
-    "n": "Nuggets más de 112.5 puntos"
    }
   },
   "401910187": {
@@ -6495,5 +6708,5 @@
    }
   }
  },
- "hecho": 1798598313758
+ "hecho": 1798627205999
 }
