@@ -1,97 +1,5 @@
 {
  "partidos": {
-  "401873143": {
-   "t": 1798245560569,
-   "n1": 1798198778838,
-   "l": [
-    "Seattle llega con tres victorias seguidas y con Sam Darnold jugando limpio, sin intercepciones en esa racha. En casa va a querer lo de siempre: que su defensa, de las que menos yardas permiten, le ponga el juego cómodo. No está su corredor Zach Charbonnet, y la sorpresa es que subieron a Joe Mixon, que apunta a titular sin haber jugado un partido en casi dos años. También le faltan dos esquineros, Josh Jobe y Julian Neal, y por ahí le pueden hacer daño.",
-    "El problema de los Rams es con quién aprovecharlo: no están Puka Nacua ni Davante Adams, sus dos receptores grandes. Matthew Stafford sí está listo del codo. Lo lógico es que se apoyen en Blake Corum, que viene de correr muchísimo contra Dallas. Atrás no está Omar Speights, pero Myles Garrett ya está confirmado como activo, aunque practicó poco esta semana por la rodilla.",
-    "Lo que no cuadra es que los Rams mueven más el balón que Seattle y han anotado menos de lo que valían sus yardas; no es un equipo caído. Me lo imagino apretado, con los Rams corriendo para acortar el juego y Seattle sacándolo al final por defensa y por casa. Si Garrett está entero y le llega a Darnold, se puede voltear."
-   ],
-   "f": {
-    "l": [
-     [
-      "Zach Charbonnet",
-      "conmoción"
-     ],
-     [
-      "Josh Jobe",
-      "rodilla"
-     ],
-     [
-      "Julian Neal",
-      "muslo"
-     ],
-     [
-      "Irvin Charles",
-      "costillas"
-     ],
-     [
-      "Bobby Hart",
-      "inactivo"
-     ],
-     [
-      "Chase Lundt",
-      "inactivo"
-     ],
-     [
-      "Deven Eastern",
-      "inactivo"
-     ]
-    ],
-    "v": [
-     [
-      "Davante Adams",
-      "muslo"
-     ],
-     [
-      "Puka Nacua",
-      "rodilla, en la lista de lesionados"
-     ],
-     [
-      "Omar Speights",
-      "rodilla"
-     ],
-     [
-      "Larrell Murchison",
-      "inactivo"
-     ],
-     [
-      "Desjuan Johnson",
-      "inactivo"
-     ],
-     [
-      "Myles Garrett",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Garrett está activo; en Seattle, Joe Mixon sube de la escuadra de práctica y apunta a titular.",
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/myles-garrett-is-active-for-rams-seahawks-on-christmas"
-    },
-    {
-     "t": "Speights, Murchison y Desjuan Johnson, entre los inactivos de los Rams.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nfl/articles/rams-inactives-vs-seahawks-000822339.html"
-    },
-    {
-     "t": "Seattle descartó a Charbonnet y a Jobe desde antes del partido.",
-     "f": "Seahawks.com",
-     "u": "https://www.seahawks.com/news/zach-charbonnet-josh-jobe-ruled-out-for-seahawks-week-16-game-vs-rams"
-    }
-   ],
-   "p": {
-    "id": "L",
-    "l": null,
-    "t": "La defensa de Seattle, en su casa, contra unos Rams sin sus dos mejores receptores sigue siendo la ventaja más clara del partido.",
-    "p": 0.644,
-    "c": 66,
-    "n": "Gana Seahawks"
-   }
-  },
   "401873144": {
    "t": 1798371588801,
    "n1": 1798371588801,
@@ -3840,173 +3748,172 @@
    }
   },
   "401893024": {
-   "t": 1798555259130,
+   "t": 1798591557200,
    "n1": 1798555259130,
    "l": [
-    "Vegas es más equipo en casi todo, y Chicago es de los que menos goles hacen en la liga. Sin Connor Bedard, operado del hombro, a los Blackhawks les cuesta mucho crear: tiran poco y pasan largos ratos defendiendo.",
-    "Y hoy podrían estar todavía más cortos. Patrick Kane volvió el domingo después de once juegos fuera, pero ayer descansó y está en duda; Teuvo Teravainen se lastimó ese mismo domingo y también está en duda. Del otro lado, Vegas no llega fresco: perdió anoche en Minnesota en tiempo extra y ha perdido cuatro de sus últimos cinco. Además, para el juego de ayer tenía lastimados a Victor Olofsson, Rasmus Andersson y Brett Howden, y no encontré que ninguno esté listo para hoy.",
-    "Me imagino un Vegas con el control pero sin apretar todo el juego, y un Chicago que vive de Spencer Knight, si es él quien sale, y de algún contragolpe. Los porteros no están confirmados por los equipos."
+    "Vegas es más equipo en casi todo, y Chicago es de los que menos goles hacen en la liga. Sin Connor Bedard, operado del hombro, a los Blackhawks les cuesta mucho crear, y hoy tampoco está Patrick Kane, por el pie. La buena para ellos es que se espera que Teuvo Teravainen sí juegue.",
+    "Vegas no llega fresco: perdió anoche en Minnesota en tiempo extra y ha perdido cuatro de sus últimos cinco. Le siguen faltando Victor Olofsson, Rasmus Andersson y Brett Howden. Como anoche atajó Carter Hart, hoy lo más probable es que salga Adin Hill; en Chicago se espera a Spencer Knight. Ninguno de los dos está confirmado.",
+    "Me imagino un Vegas con el control pero sin apretar todo el juego, y un Chicago que vive de lo que pare Knight y de algún contragolpe."
    ],
    "f": {
     "l": [
      [
       "Patrick Kane",
-      "en duda, descansó el lunes"
-     ],
-     [
-      "Teuvo Teravainen",
-      "en duda, se lastimó el domingo"
+      "pie"
      ],
      [
       "Connor Bedard",
-      "baja, operado del hombro"
+      "hombro"
+     ],
+     [
+      "Bowen Byram",
+      "parte de arriba del cuerpo"
+     ],
+     [
+      "Teuvo Teravainen",
+      "disponible"
      ]
     ],
     "v": [
      [
       "Victor Olofsson",
-      "en duda, no jugó ayer"
+      "lesionado"
      ],
      [
       "Rasmus Andersson",
-      "en duda, parte baja del cuerpo"
+      "parte de abajo del cuerpo"
      ],
      [
       "Brett Howden",
-      "baja, parte alta del cuerpo"
+      "parte de arriba del cuerpo"
      ]
     ]
    },
    "n": [
     {
-     "t": "Kane y Teravainen descansaron el lunes y están en duda para hoy",
-     "f": "On Tap Sports Net",
-     "u": "https://ontapsportsnet.com/nhl/chicago-blackhawks/kane-teravainen-questionable-blackhawks-golden-knights/"
+     "t": "Adin Hill es el portero probable de Vegas después de que Hart jugó el lunes",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/vegas-golden-knights-chicago-blackhawks-game-preview-december-29-2026"
     },
     {
-     "t": "Vegas perdió anoche 4-3 en tiempo extra en Minnesota y juega dos días seguidos",
-     "f": "Golden Knights",
-     "u": "https://www.nhl.com/goldenknights/news/morning-skate-report-dec-29-2026"
+     "t": "Kane no juega y Teravainen apunta a jugar",
+     "f": "On Tap Sports Net",
+     "u": "https://ontapsportsnet.com/nhl/chicago-blackhawks/blackhawks-vs-golden-knights-kane-out-teravainen-in/"
     }
    ],
    "p": {
     "id": "UL",
     "l": 3.5,
-    "t": "Chicago, uno de los ataques que menos anotan, está sin Bedard y tiene en duda a Kane y a Teravainen.",
-    "p": 0.681,
+    "t": "Chicago, que ya mete muy poco, juega sin Bedard ni Kane contra un Vegas que deja tirar poco",
+    "p": 0.676,
     "c": 69,
     "n": "Blackhawks menos de 3.5 goles"
    }
   },
   "401893025": {
-   "t": 1798555259130,
+   "t": 1798591557200,
    "n1": 1798555259130,
    "l": [
     "San Jose viene encendido, con cinco victorias seguidas, y Calgary ha perdido cuatro de cinco. Pero en los números de toda la temporada los dos se parecen mucho: tiran casi lo mismo y les tiran casi lo mismo. Y los Flames ya les ganaron las dos veces que se vieron, ambas en San Jose.",
-    "Los Sharks jugaron anoche en Winnipeg, ganaron 5-0 y llegan con el viaje encima, mientras Calgary no juega desde el sábado. A San Jose le faltan varios atacantes: Michael Misa ya patinó pero aparece como baja, y Ostapchuk y Chernyshov ni viajaron. Tampoco está el portero Askarov. Anoche atajó Nedeljkovic, así que hoy podría tocarle a Eric Comrie, sin confirmar. En Calgary, Zayne Parekh volvió a entrenar y apunta a jugar.",
-    "Calgary crea bastante más de lo que mete: llega y perdona. Me imagino un juego apretado, con Celebrini como el gran peligro y unos Sharks con menos piernas que en la racha."
+    "Ya se saben los porteros: Eric Comrie debuta con los Sharks y Dustin Wolf ataja por Calgary. San Jose jugó anoche en Winnipeg y llega con el viaje encima, sin Michael Misa, Ostapchuk ni el portero Askarov. En Calgary se espera de vuelta a Zayne Parekh en la defensa.",
+    "Calgary crea bastante más de lo que mete: llega y perdona. Me imagino un juego apretado, con Celebrini como el gran peligro y unos Sharks con menos piernas que en la racha. La duda grande es cómo responde Comrie en su primer juego."
    ],
    "f": {
     "l": [
      [
-      "Zayne Parekh",
-      "en duda, ya entrenó y apunta a jugar"
+      "Kevin Bahl",
+      "tendón de Aquiles"
      ],
      [
-      "Kevin Bahl",
-      "baja, tendón de Aquiles"
+      "Zayne Parekh",
+      "disponible"
      ]
     ],
     "v": [
      [
       "Michael Misa",
-      "baja, parte alta del cuerpo"
+      "lesionado"
      ],
      [
       "Zack Ostapchuk",
-      "baja, no viajó"
-     ],
-     [
-      "Igor Chernyshov",
-      "baja, no viajó"
+      "lesionado"
      ],
      [
       "Yaroslav Askarov",
-      "baja, mano izquierda"
+      "mano"
      ]
     ]
    },
    "n": [
     {
-     "t": "Ostapchuk y Chernyshov no viajaron con San Jose, y Misa sigue como baja",
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-san-jose-sharks-at-calgary-flames-with-line-combinations-12-29-2026/"
+     "t": "Eric Comrie sale de titular en su debut con San Jose",
+     "f": "San Jose Hockey Now",
+     "u": "https://sanjosehockeynow.com/san-jose-sharks-wolf-comrie-smith-calgary-flames-preview-lines-43/"
     },
     {
-     "t": "Parekh volvió a entrenar el lunes tras perderse tres juegos",
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-san-jose-sharks-at-calgary-flames-with-line-combinations-12-29-2026/"
+     "t": "Dustin Wolf ataja por Calgary y Parekh apunta a volver",
+     "f": "The Hockey News",
+     "u": "https://thehockeynews.com/nhl/calgary-flames/latest-news/calgary-flames-host-san-jose-sharks-as-zayne-parekh-set-to-return"
     }
    ],
    "p": {
     "id": "UV",
     "l": 4.5,
-    "t": "San Jose jugó anoche en Winnipeg y llega sin Misa, Ostapchuk ni Chernyshov; para cinco goles le faltan piernas y atacantes.",
-    "p": 0.776,
-    "c": 78,
+    "t": "Los Sharks jugaron anoche en Winnipeg, les faltan Misa y Ostapchuk, y enfrente está Wolf, el portero titular de Calgary",
+    "p": 0.782,
+    "c": 79,
     "n": "Sharks menos de 4.5 goles"
    }
   },
   "401893026": {
-   "t": 1798555259130,
+   "t": 1798591557200,
    "n1": 1798555259130,
    "l": [
-    "Colorado en casa es de lo más duro de la liga y tiene a Nathan MacKinnon de vuelta y metiendo goles. Va a querer un juego rápido, con mucho tiro, contra unos Blues que dejan tirar bastante.",
-    "El problema de Colorado está atrás: Mackenzie Blackwood, su portero principal, sigue fuera por el tobillo y todavía le falta. Scott Wedgewood, el que apunta a salir, viene de perder 4-3 con Anaheim y no ha estado muy fino; Ilya Nabokov es la otra opción. Josh Manson y Logan O'Connor están cerca, pero van día a día. St. Louis llegó a cuatro victorias seguidas antes de perder el domingo con los Rangers, y su técnico pidió recuperar piernas y velocidad.",
-    "Se han repartido los dos juegos del año, uno para cada uno. Me imagino a Colorado empujando casi todo el rato y a los Blues, que aprovechan bien lo poco que tiran, encontrando sus goles. El portero de St. Louis no está confirmado; apunta Joel Hofer."
+    "Colorado en casa es de lo más duro de la liga y tiene a Nathan MacKinnon metiendo goles. Va a querer un juego rápido, con mucho tiro, contra unos Blues que dejan tirar bastante. Además hoy vuelve el defensa Josh Manson, después de 24 juegos fuera por el tobillo.",
+    "El problema de Colorado está en la portería: Mackenzie Blackwood, el principal, sigue fuera. Ataja Scott Wedgewood, que viene de perder 4-3 con Anaheim. Logan O'Connor tampoco está. St. Louis llegó a cuatro victorias seguidas antes de perder el domingo con los Rangers; apunta a salir Joel Hofer, sin confirmar.",
+    "Se han repartido los dos juegos del año, uno para cada uno. Me imagino a Colorado empujando casi todo el rato y a los Blues, que aprovechan bien lo poco que tiran, encontrando sus goles."
    ],
    "f": {
     "l": [
      [
       "Mackenzie Blackwood",
-      "baja, tobillo, le faltan semanas"
-     ],
-     [
-      "Josh Manson",
-      "en duda, tobillo, día a día"
+      "parte de abajo del cuerpo"
      ],
      [
       "Logan O'Connor",
-      "en duda, parte alta del cuerpo, día a día"
+      "parte de arriba del cuerpo"
      ],
      [
-      "Nathan MacKinnon",
+      "Trent Miner",
+      "lesionado"
+     ],
+     [
+      "Josh Manson",
       "disponible"
      ]
     ],
     "v": [
      [
       "Dillon Dube",
-      "baja, cuello"
+      "cuello"
+     ],
+     [
+      "Torey Krug",
+      "tobillo"
      ]
     ]
    },
    "n": [
     {
-     "t": "Blackwood aún no volvía a patinar el sábado; Manson y O'Connor van día a día",
+     "t": "Wedgewood ataja por Colorado y Josh Manson vuelve a la defensa",
      "f": "Colorado Hockey Now",
-     "u": "https://coloradohockeynow.com/avalanche-injury-updates-josh-manson-logan-oconnor-mackenzie-blackwood/"
-    },
-    {
-     "t": "Colorado perdió 4-3 con Anaheim el domingo, con Wedgewood en la red",
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/blues/news/preview-blues-at-avalanche-122926"
+     "u": "https://coloradohockeynow.com/avalanche-game-38-vs-st-louis-blues-josh-manson-returns-lines-notes-how-to-watch/"
     }
    ],
    "p": {
     "id": "GV",
     "l": 1.5,
-    "t": "Colorado sigue sin Blackwood, su portero principal, y los Blues aprovechan bien los tiros que tienen.",
+    "t": "Colorado juega sin Blackwood, con Wedgewood en la portería, y los Blues son de los que mejor aprovechan sus tiros",
     "p": 0.782,
     "c": 77,
     "n": "Blues más de 1.5 goles"
@@ -4188,98 +4095,6 @@
     "p": 0.749,
     "c": 77,
     "n": "Maple Leafs menos de 4.5 goles"
-   }
-  },
-  "401909100": {
-   "t": 1798245560569,
-   "n1": 1798198778838,
-   "l": [
-    "Los dos llegan remendados. Oklahoma City sigue sin Chet Holmgren, Jalen Williams, Cason Wallace ni Ajay Mitchell, así que casi todo pasa por Shai Gilgeous-Alexander, con Jared McCain de segundo anotador. La buena noticia para ellos es que Alex Caruso ya salió limpio del tobillo. Últimamente les ha funcionado juntar a dos grandes, Isaiah Hartenstein y Aday Mara, y Mara viene de su mejor noche anotando en Nueva Orleans.",
-    "Minnesota no tiene a Anthony Edwards, pero lleva casi toda la temporada así y ha ganado bastante más de lo que ha perdido. Lo nuevo es que Jonathan Kuminga quedó fuera por el pie. Donte DiVincenzo sigue en duda, aunque lo esperan de titular. LaMelo Ball es el que prende el ataque, y Rudy Gobert viene de un partidazo en Milwaukee. Lo que no cuadra es la casa: perdió sus tres últimos ahí y en todos le metieron muchos puntos.",
-    "Me imagino a Minnesota cerrándole la pintura a Shai con Gobert y Jaden McDaniels y obligando a los demás a meterlas de fuera. Ya le ganó en noviembre en Oklahoma City. Con Caruso el Thunder defiende mejor y sin Kuminga Minnesota tiene menos banca, así que lo veo más apretado y más trabado que antes."
-   ],
-   "f": {
-    "l": [
-     [
-      "Anthony Edwards",
-      "rodilla"
-     ],
-     [
-      "Jonathan Kuminga",
-      "pie"
-     ],
-     [
-      "Terrence Shannon Jr.",
-      "muñeca"
-     ],
-     [
-      "Bones Hyland",
-      "tobillo"
-     ],
-     [
-      "Joan Beringer",
-      "rodilla"
-     ],
-     [
-      "Donte DiVincenzo",
-      "en duda, tendón de Aquiles; se espera que juegue"
-     ]
-    ],
-    "v": [
-     [
-      "Chet Holmgren",
-      "rodilla"
-     ],
-     [
-      "Jalen Williams",
-      "pierna izquierda"
-     ],
-     [
-      "Cason Wallace",
-      "hombro"
-     ],
-     [
-      "Ajay Mitchell",
-      "rodilla"
-     ],
-     [
-      "Thomas Sorber",
-      "rodilla"
-     ],
-     [
-      "Jaylin Williams",
-      "enfermo"
-     ],
-     [
-      "Alex Caruso",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Kuminga estaba en duda y quedó descartado la tarde del partido.",
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/minnesota-timberwolves/jonathan-kuminga-injury-status-timberwolves-thunder-december-25-2026"
-    },
-    {
-     "t": "DiVincenzo sigue en duda, pero lo proyectan de titular.",
-     "f": "Last Word On Sports",
-     "u": "https://lastwordonsports.com/basketball/2026/12/25/timberwolves-injury-rep/"
-    },
-    {
-     "t": "Caruso ya está recuperado del tobillo; el Thunder tiene seis bajas.",
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/oklahoma-city-thunder/injury-report-vs-timberwolves-december-25/"
-    }
-   ],
-   "p": {
-    "id": "UV",
-    "l": 115.5,
-    "t": "Con tantos anotadores fuera y Gobert cuidando el aro, al Thunder le cuesta llegar a un marcador alto.",
-    "p": 0.704,
-    "c": 70,
-    "n": "Thunder menos de 115.5 puntos"
    }
   },
   "401909101": {
@@ -6306,11 +6121,11 @@
    }
   },
   "401910214": {
-   "t": 1798544416551,
+   "t": 1798591557200,
    "n1": 1798544416551,
    "l": [
-    "Miami llega completo, con Giannis Antetokounmpo y Bam Adebayo, y con uno de los mejores ataques de la liga. Su problema está atrás: ha perdido tres seguidos y en los tres le metieron casi 130 o más. Va a querer correr y sacar ventaja temprano, porque suele irse arriba al descanso y aflojar al final.",
-    "Dallas no tiene a Kyrie Irving ni a P.J. Washington, que es de los que ayudan a defender a los grandes de enfrente. Aun así viene ganando casi siempre, con Cooper Flagg cargando el equipo: metió 41 puntos en el último, contra Phoenix. En casa es muy fuerte, domina la pintura y cierra bien los juegos.",
+    "Miami llega con todos los que juegan de verdad, con Giannis Antetokounmpo y Bam Adebayo, y con uno de los mejores ataques de la liga. Su problema está atrás: ha perdido tres seguidos y en los tres le metieron más de 120. Va a querer correr y sacar ventaja temprano, porque suele irse arriba al descanso y aflojar al final.",
+    "Dallas sigue sin Kyrie Irving, P.J. Washington ni Dereck Lively II, pero eso ya se sabía. Cooper Flagg no aparece en el reporte y apunta a salir con Caleb Martin, Morez Johnson Jr., Zaccharie Risacher y Daniel Gafford. En casa es fuerte, domina la pintura y cierra bien los juegos.",
     "Me imagino un juego de muchos puntos y parejo hasta el final. A Miami le va a ser fácil anotar y difícil frenar a Dallas. Quién gana lo veo muy abierto; ya en octubre Dallas ganó en Miami por cuatro."
    ],
    "f": {
@@ -6328,49 +6143,39 @@
       "pie"
      ],
      [
-      "Jett Howard",
-      "rodilla"
-     ],
-     [
       "Tobi Lawal",
       "tobillo"
+     ],
+     [
+      "Jett Howard",
+      "rodilla"
      ]
     ],
     "v": []
    },
    "n": [
     {
-     "t": "Irving y Washington no juegan con Dallas; tampoco Lively ni Howard.",
-     "f": "ESPN",
-     "u": "https://www.espn.com/nba/game/_/gameId/401910214/heat-mavericks"
-    },
-    {
-     "t": "Miami no tiene a nadie en su lista de lesionados.",
-     "f": "iHeart Sports",
-     "u": "https://foxsports940.iheart.com/content/2026-12-29-heat-vs-mavericks-injury-report-dec-29/"
-    },
-    {
-     "t": "Flagg hizo 41 puntos y 15 asistencias en el triunfo sobre Phoenix.",
-     "f": "Pick Dawgz",
-     "u": "https://pickdawgz.com/nba-picks/heat-vs-mavericks-prediction-12-29-2026-nba-picks-today"
+     "t": "El quinteto que se espera de Dallas es Flagg, Martin, Johnson Jr., Risacher y Gafford",
+     "f": "Hot Hot Hoops",
+     "u": "https://hothothoops.com/2026/12/29/game-preview-heat-take-on-cooper-flagg-mavericks-to-begin-three-game-road-trip/"
     }
    ],
    "p": {
-    "id": "GV",
-    "l": 109.5,
-    "t": "Miami tiene a todos sanos y uno de los mejores ataques, contra un Dallas sin Washington para defender a Giannis y Adebayo.",
-    "p": 0.742,
-    "c": 73,
-    "n": "Heat más de 109.5 puntos"
+    "id": "PL",
+    "l": 9.5,
+    "t": "Dallas juega en casa con Flagg y Gafford disponibles, contra una defensa de Miami que está entre las peores de la liga",
+    "p": 0.724,
+    "c": 72,
+    "n": "Mavericks +9.5"
    }
   },
   "401910215": {
-   "t": 1798544416551,
+   "t": 1798591557200,
    "n1": 1798544416551,
    "l": [
-    "Todo gira en Victor Wembanyama: se torció el tobillo izquierdo en Navidad, no jugó el domingo en Atlanta y está en duda para hoy. San Antonio tampoco tiene a De'Aaron Fox ni a Keldon Johnson. Lo raro es que sin Wembanyama le ganó por 36 a los Hawks, así que tiene con qué, con Stephon Castle, Devin Vassell y Dylan Harper.",
-    "Memphis sigue sin Ty Jerome, su mejor anotador, y se nota contra defensas buenas: con los equipos de arriba casi siempre pierde. A su favor, está en casa, mete bien el triple y hoy sí cuenta con Cameron Boozer, que faltó cuando los Spurs le ganaron ahí mismo por 18 a principios de mes.",
-    "Veo a San Antonio un poco mejor por su defensa, sobre todo si juega Wembanyama. Pero con tres nombres importantes fuera o en duda, y con Memphis que suele crecer en el último cuarto, no me imagino una paliza como la anterior."
+    "Todo gira en Victor Wembanyama: se torció el tobillo izquierdo en Navidad, no jugó el domingo en Atlanta y a media hora del juego seguía en duda, sin que nadie lo diera por listo ni por fuera. San Antonio tampoco tiene a De'Aaron Fox ni a Keldon Johnson. Si no sale, apunta Luke Kornet en su lugar. Aun sin él le ganó por 36 a los Hawks, con Stephon Castle, Devin Vassell y Dylan Harper.",
+    "Memphis sigue sin Ty Jerome, y Kris Murray está en duda por la espalda. Contra los equipos de arriba casi siempre pierde. A su favor, está en casa, mete bien el triple y hoy cuenta con Cameron Boozer, que faltó cuando los Spurs le ganaron ahí mismo por 18 a principios de mes.",
+    "Veo a San Antonio un poco mejor por su defensa, sobre todo si juega Wembanyama. Pero con tantos nombres fuera o en duda, y con Memphis que suele crecer en el último cuarto, no me imagino una paliza como la anterior."
    ],
    "f": {
     "l": [
@@ -6379,16 +6184,16 @@
       "muslo"
      ],
      [
-      "GG Jackson",
-      "pie"
-     ],
-     [
       "Quinten Post",
       "tobillo"
      ],
      [
       "Karim Lopez",
       "muslo"
+     ],
+     [
+      "GG Jackson",
+      "pie"
      ],
      [
       "Richie Saunders",
@@ -6400,6 +6205,10 @@
      ]
     ],
     "v": [
+     [
+      "Victor Wembanyama",
+      "en duda, tobillo izquierdo"
+     ],
      [
       "De'Aaron Fox",
       "muslo"
@@ -6413,10 +6222,6 @@
       "rodilla"
      ],
      [
-      "Victor Wembanyama",
-      "en duda, tobillo"
-     ],
-     [
       "Jordan McLaughlin",
       "en duda, enfermo"
      ]
@@ -6424,32 +6229,27 @@
    },
    "n": [
     {
-     "t": "Wembanyama está en duda por el tobillo; se perdió el juego contra Atlanta.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/spurs-victor-wembanyama-remains-questionable-001845161.html"
-    },
-    {
-     "t": "Boozer está de vuelta tras faltar al cruce anterior; Jerome sigue fuera.",
-     "f": "Air Alamo",
-     "u": "https://airalamo.com/spurs-grizzlies-injury-report-wemby-is-questionable-and-memphis-is-still-missing-ty-jerome"
+     "t": "Wembanyama sigue como decisión de última hora por el tobillo",
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401910215/spurs-grizzlies"
     }
    ],
    "p": {
     "id": "PL",
-    "l": 11.5,
-    "t": "San Antonio va sin Fox ni Johnson, y Memphis, en casa, tiene a Boozer, que faltó en la derrota amplia de este mes.",
-    "p": 0.716,
-    "c": 71,
-    "n": "Grizzlies +11.5"
+    "l": 13.5,
+    "t": "A San Antonio le faltan Fox y Keldon Johnson, y Memphis está en casa y esta vez sí tiene a Boozer",
+    "p": 0.731,
+    "c": 73,
+    "n": "Grizzlies +13.5"
    }
   },
   "401910216": {
-   "t": 1798548025688,
+   "t": 1798591557200,
    "n1": 1798548025688,
    "l": [
-    "La noticia es que Shai Gilgeous-Alexander ya no sale en el reporte de lesionados: se perdió el domingo en Houston por el tobillo y apunta a jugar hoy. También se espera que vuelvan Alex Caruso y Isaiah Hartenstein. Oklahoma City sigue sin Holmgren, Wallace ni Jalen Williams, pero lleva casi todo el año así; la baja que sí cambió al equipo es la de Ajay Mitchell.",
-    "Milwaukee llega muy corto: no están Myles Turner, Kyle Kuzma ni Jaime Jaquez Jr. Tiene la peor defensa de la liga, sin Turner cuida menos el aro, y justo la pintura es donde el Thunder saca más ventaja. Lo que le queda es Tyler Herro, Ryan Rollins y el triple, que a Oklahoma City le meten bastante.",
-    "Ojo con un detalle: a finales de noviembre los Bucks le ganaron en Milwaukee. Hoy, de visita y con menos gente, me imagino un Thunder que se despega poco a poco. Se complica si Herro y los tiradores salen encendidos."
+    "Shai Gilgeous-Alexander ya está listo: se perdió el domingo en Houston por el tobillo y hoy salió del reporte de lesionados. También vuelven Alex Caruso e Isaiah Hartenstein. Oklahoma City sigue sin Holmgren, Wallace, Jalen Williams ni Ajay Mitchell, y hoy tampoco está Jaylin Williams, enfermo.",
+    "Milwaukee llega todavía más corto que esta mañana: además de Myles Turner, Kyle Kuzma y Jaime Jaquez Jr., ESPN ya da por fuera a Ryan Rollins por la espalda, aunque un reporte más temprano lo ponía de titular. Eso le deja casi toda la creación a Tyler Herro. Atrás tiene la peor defensa de la liga, y la pintura es donde el Thunder saca más ventaja.",
+    "Me imagino un Thunder que se despega poco a poco y unos Bucks a los que les cuesta sumar. Se complica si Herro y los tiradores salen encendidos: a finales de noviembre le ganaron a Oklahoma City en Milwaukee, y al Thunder le meten bastantes triples."
    ],
    "f": {
     "l": [
@@ -6462,60 +6262,67 @@
       "tobillo"
      ],
      [
-      "Ajay Mitchell",
-      "rodilla, fuera toda la temporada"
-     ],
-     [
       "Cason Wallace",
       "hombro"
      ],
      [
-      "Jaylin Williams",
-      "enfermo"
+      "Ajay Mitchell",
+      "rodilla"
      ],
      [
       "Thomas Sorber",
       "rodilla"
      ],
      [
+      "Jaylin Williams",
+      "enfermo"
+     ],
+     [
       "Shai Gilgeous-Alexander",
+      "disponible"
+     ],
+     [
+      "Isaiah Hartenstein",
+      "disponible"
+     ],
+     [
+      "Alex Caruso",
       "disponible"
      ]
     ],
     "v": [
      [
-      "Myles Turner",
-      "rodilla"
+      "Ryan Rollins",
+      "espalda"
      ],
      [
       "Kyle Kuzma",
-      "músculo del costado"
+      "costado"
      ],
      [
       "Jaime Jaquez Jr.",
       "tobillo"
+     ],
+     [
+      "Myles Turner",
+      "rodilla"
      ]
     ]
    },
    "n": [
     {
-     "t": "Gilgeous-Alexander no aparece en el reporte de lesionados para el juego contra Milwaukee.",
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-28/shai-gilgeous-alexander-ankle-off-injury-report"
-    },
-    {
-     "t": "Los Bucks van sin Turner, Kuzma ni Jaquez.",
-     "f": "The Oklahoman / Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/shai-gilgeous-alexander-injury-okc-233008710.html"
+     "t": "Gilgeous-Alexander, Hartenstein y Caruso ya no están en el reporte de lesionados",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/oklahoma-city-thunder-announce-injury-210921585.html"
     }
    ],
    "p": {
-    "id": "ML",
-    "l": 4.5,
-    "t": "Gilgeous-Alexander sale del reporte de lesionados y Milwaukee va sin Turner, Kuzma ni Jaquez.",
-    "p": 0.731,
+    "id": "UV",
+    "l": 114.5,
+    "t": "Milwaukee juega sin Rollins, Kuzma, Turner ni Jaquez, y ya venía con uno de los ataques más flojos de la liga",
+    "p": 0.747,
     "c": 77,
-    "n": "Thunder gana por más de 4.5"
+    "n": "Bucks menos de 114.5 puntos"
    }
   },
   "401910217": {
@@ -6679,5 +6486,5 @@
    }
   }
  },
- "hecho": 1798587663474
+ "hecho": 1798591557200
 }
