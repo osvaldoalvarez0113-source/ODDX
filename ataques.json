@@ -1560,41 +1560,41 @@
    ]
   },
   "401893024": {
-   "t": 1798545636529,
+   "t": 1798588916411,
    "n1": 1798545636529,
    "j": {
     "id": "V",
     "l": null
    },
    "v": "pasa",
-   "c": "Vegas jugó anoche, pero Chicago sigue sin Bedard ni Byram",
-   "m": "Vegas llega cansado y con dos jugadores en duda. Aun así, las bajas de Chicago pesan más y no encontré nada que cambie el partido.",
+   "c": "Vegas llega cansado y con bajas, pero a Chicago le falta más",
+   "m": "Vegas jugó anoche y perdió en tiempo extra, y no tendrá a Olofsson ni a Andersson. Chicago sigue sin Kane, Bedard y Byram.",
    "d": [
     [
-     "Cansancio",
-     "Vegas perdió anoche en tiempo extra en Minnesota y hoy vuelve a jugar. Chicago no juega desde el 27."
-    ],
-    [
-     "Dudas de Vegas",
-     "Olofsson y Andersson están día a día; Howden sigue fuera."
-    ],
-    [
-     "Bajas de Chicago",
-     "Bedard y Byram están fuera. No pude confirmar si Kane juega."
-    ],
-    [
      "Porteros",
-     "Ninguno de los dos está confirmado todavía."
+     "Se espera a Adin Hill por Vegas y a Spencer Knight por Chicago. Ninguno estaba confirmado en lo que leí."
+    ],
+    [
+     "Vegas",
+     "Olofsson, Andersson y Howden salen como lesionados. Eichel, Stone y Marner están en la alineación probable."
+    ],
+    [
+     "Chicago",
+     "Kane no juega por el pie hinchado. Bedard y Byram siguen lesionados."
+    ],
+    [
+     "Lo que va en contra",
+     "Vegas perdió siete de sus últimos ocho y jugó ayer en Minnesota; Chicago descansó."
     ]
    ],
    "n": [
     {
-     "f": "NHL",
-     "u": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season"
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/vegas-golden-knights-chicago-blackhawks-game-preview-december-29-2026"
     },
     {
-     "f": "Bang the Book",
-     "u": "https://bangthebook.com/vegas-golden-knights-vs-chicago-blackhawks-prediction-2026-12-29"
+     "f": "Chicago Hockey Now",
+     "u": "https://chicagohockeynow.com/chicago-blackhawks-vegas-golden-knights-kane-out-preview-lineups-watch/"
     }
    ]
   },
@@ -1704,49 +1704,6 @@
     {
      "f": "Puckwired",
      "u": "https://www.puckwired.com/game-coverage/game-previews/maple-leafs-vs-ducks-prediction-picks-2026-12-29/"
-    }
-   ]
-  },
-  "401909100": {
-   "t": 1798243158919,
-   "n1": 1798228805369,
-   "j": {
-    "id": "PV",
-    "l": 7.5
-   },
-   "v": "pasa",
-   "c": "Bajas confirmadas; el primer cruce acabó por 7",
-   "m": "Kuminga y Edwards no juegan y Shai sí está. En contra: DiVincenzo ya quedó disponible y a Thunder le siguen faltando seis, pero no basta para tumbarla.",
-   "d": [
-    [
-     "Kuminga",
-     "El equipo ya lo dio por fuera para este juego. Edwards tampoco está."
-    ],
-    [
-     "DiVincenzo",
-     "Lo que faltaba por saber: quedó disponible y debuta hoy. Es ayuda nueva para Timberwolves, aunque vuelve de una lesión larga."
-    ],
-    [
-     "Thunder",
-     "Siguen fuera los mismos seis, con Holmgren y Jalen Williams. Shai, Hartenstein y Caruso salen en el quinteto, sin confirmar todavía."
-    ],
-    [
-     "Cruce del año",
-     "Timberwolves ganó 113-106 el 25 de noviembre en casa de Thunder: por 7, justo sin llegar a 8."
-    ]
-   ],
-   "n": [
-    {
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-25/divincenzo-achilles-officially-available-friday"
-    },
-    {
-     "f": "Last Word on Sports",
-     "u": "https://lastwordonsports.com/basketball/2026/12/25/timberwolves-injury-rep/"
-    },
-    {
-     "f": "FantasyData",
-     "u": "https://fantasydata.com/nba/starting-lineups"
     }
    ]
   },
@@ -2683,109 +2640,101 @@
    ]
   },
   "401910214": {
-   "t": 1798545636529,
+   "t": 1798588916411,
    "n1": 1798545636529,
    "j": {
     "id": "PL",
-    "l": 7.5
+    "l": 9.5
    },
    "v": "pasa",
-   "c": "Dallas viene ganando sin Irving y Flagg no sale lesionado",
-   "m": "Miami llega completo y a Dallas también le falta Washington, pero Dallas juega en casa y su buena racha no dependió de Irving.",
+   "c": "Flagg y Gafford están disponibles y Dallas aguanta bien en casa",
+   "m": "Las bajas de Dallas son las que OVA ya contó y no apareció ninguna nueva. Miami llega completo, pero con tres derrotas seguidas.",
    "d": [
     [
-     "Irving",
-     "Sigue fuera por la rodilla y no juega desde el día 16."
-    ],
-    [
-     "Washington",
-     "También está fuera, por un dedo. Es titular y OVA no lo puso entre lo que va en contra."
+     "Dallas",
+     "Siguen fuera Irving, Washington, Lively, Howard y Lawal. Flagg y Gafford no salen en la lista de lesionados y Caleb Martin puede jugar."
     ],
     [
      "Miami",
-     "Giannis y Adebayo no aparecen en el reporte de lesionados; se espera que empiecen."
+     "Giannis y Adebayo están disponibles. Solo faltan dos jugadores que están en la liga de desarrollo."
     ],
     [
-     "Flagg",
-     "No sale en ningún reporte y se espera que sea titular."
+     "El precio",
+     "Se movió en contra de Dallas y no encontré una noticia nueva que lo explique."
+    ],
+    [
+     "Alineación",
+     "Las que vi son probables; ninguna salía como confirmada."
     ]
    ],
    "n": [
     {
-     "f": "Roundtable",
-     "u": "https://roundtable.io/sports/nba/heat/news/miami-heat-dallas-mavericks-injury-report"
+     "f": "Dallas Sports Journal",
+     "u": "https://dallassportsjournal.com/miami-heat-injury-report-dallas-mavericks-december-29/"
     },
     {
-     "f": "ClutchPoints",
-     "u": "https://clutchpoints.com/nba/dallas-mavericks/mavericks-news-kyrie-irving-remains-out-tuesday-clash-heat"
+     "f": "Hot Hot Hoops",
+     "u": "https://hothothoops.com/2026/12/29/game-preview-heat-take-on-cooper-flagg-mavericks-to-begin-three-game-road-trip/"
     }
    ]
   },
   "401910215": {
-   "t": 1798545636529,
+   "t": 1798588916411,
    "n1": 1798545636529,
    "j": {
     "id": "PV",
     "l": 2.5
    },
-   "v": "opinion",
-   "c": "Wembanyama está en duda y Spurs ya va sin Fox ni Johnson",
-   "m": "Las razones de OVA son ciertas, pero no cuenta que la estrella de Spurs puede no jugar. Conviene esperar a que se sepa.",
+   "v": "dato",
+   "c": "Sigue sin saberse si juega Wembanyama; se decide a última hora",
+   "m": "Wembanyama está en duda por el tobillo izquierdo y Spurs lo decide a la hora del juego. Sin él, y sin Fox, el partido cambia.",
    "d": [
     [
      "Wembanyama",
-     "Se torció el tobillo izquierdo en Navidad, no jugó el 27 y sigue en duda para hoy."
+     "Se lastimó en Navidad y no jugó el domingo. No encontré ningún aviso de que juegue ni de que quede fuera."
     ],
     [
-     "Otras bajas de Spurs",
-     "Fox y Keldon Johnson están fuera, los dos por el muslo derecho."
+     "Lo que ayuda",
+     "Spurs le ganó fácil a Atlanta el domingo sin él."
     ],
     [
-     "Ty Jerome",
-     "Confirmado: sigue fuera. Tampoco juega Post, y Kris Murray está en duda."
-    ],
-    [
-     "A favor de la jugada",
-     "Sin Wembanyama, Spurs aplastó a Hawks en su último juego."
+     "Otras bajas",
+     "A Spurs le faltan Fox y Keldon Johnson. A Memphis le falta Ty Jerome, como dice OVA, y Kris Murray está en duda."
     ]
    ],
    "n": [
     {
-     "f": "Air Alamo",
-     "u": "https://airalamo.com/spurs-grizzlies-injury-report-wemby-is-questionable-and-memphis-is-still-missing-ty-jerome"
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/grizzlies-await-victor-wembanyama-spurs-194512594.html"
     },
     {
      "f": "ClutchPoints",
-     "u": "https://clutchpoints.com/nba/san-antonio-spurs/spurs-victor-wembanyama-remains-questionable-for-grizzlies-clash-after-missing-hawks-game"
+     "u": "https://clutchpoints.com/nba/san-antonio-spurs/spurs-vs-grizzlies-injury-report-is-victor-wembanyama-playing-tonight"
     }
    ]
   },
   "401910216": {
-   "t": 1798581599301,
+   "t": 1798588916411,
    "n1": 1798556405406,
    "j": {
     "id": "UL",
     "l": 125.5
    },
    "v": "pasa",
-   "c": "Vuelve Shai, pero Thunder no suele llegar a 126",
-   "m": "Shai, Hartenstein y Caruso vuelven contra una defensa muy floja, y ese es el riesgo. Aun así, Thunder no llegó a 126 en ninguno de sus últimos cinco juegos.",
+   "c": "Vuelve Shai, pero Thunder sigue sin varios que anotan",
+   "m": "El regreso de Shai, Hartenstein y Caruso es el riesgo, ante una defensa muy floja. No basta para tumbarla: Thunder lleva cinco juegos sin llegar a 126.",
    "d": [
     [
-     "Quién vuelve",
-     "Shai, Hartenstein y Caruso ya no están en el reporte de lesiones, después de descansar el domingo."
+     "Los que vuelven",
+     "Shai, Hartenstein y Caruso descansaron el domingo y ya no salen en la lista de lesionados."
     ],
     [
-     "Quién falta",
-     "Thunder sigue sin Jalen Williams, Holmgren, Mitchell y Wallace, que también anotan."
+     "Los que faltan",
+     "Holmgren, Jalen Williams, Mitchell, Wallace, Sorber y Jaylin Williams siguen fuera."
     ],
     [
-     "El riesgo",
-     "Bucks recibe muchos puntos y le faltan Turner, Kuzma y Jaquez. Si Thunder se va arriba temprano, puede anotar de más."
-    ],
-    [
-     "El último cruce",
-     "En noviembre Thunder hizo 111 en casa de Bucks y perdió."
+     "Bucks",
+     "No juegan Turner, Kuzma ni Jaquez. Sin ellos defiende peor, pero también es más fácil que el juego se decida temprano."
     ]
    ],
    "n": [
@@ -2794,8 +2743,8 @@
      "u": "https://heavy.com/sports/nba/oklahoma-city-thunder/injury-report-vs-bucks-december-29/"
     },
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/shai-gilgeous-alexander-playing-vs-145308736.html"
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/nba/bucks/onsi/sga-jaquez-kuzma-s-status-for-bucks-thunder-injuries-odds-how-to-watch-starters-01mb167aq7rp"
     }
    ]
   },
@@ -2878,5 +2827,5 @@
    ]
   }
  },
- "hecho": 1798585275682
+ "hecho": 1798588916411
 }
