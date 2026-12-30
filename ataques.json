@@ -234,6 +234,45 @@
     }
    ]
   },
+  "401878730": {
+   "t": 1798628481538,
+   "n1": 1798628481538,
+   "j": {
+    "id": "XV",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Brentford recupera a su portero y Coventry llega con bajas",
+   "m": "Kelleher ya cumplió su suspensión y se espera que vuelva. A Coventry le falta Yirenkyi y Rudoni es duda. No encontré una razón fuerte para tumbarla.",
+   "d": [
+    [
+     "Kelleher",
+     "Solo se perdió un juego por suspensión. Una alineación probable lo pone a él y otra a Balcombe, que dejó el arco en cero en Ipswich."
+    ],
+    [
+     "Coventry",
+     "Yirenkyi está suspendido y Rudoni se decide a última hora por el hombro. Tampoco están Wright ni Eccles."
+    ],
+    [
+     "Brentford",
+     "No cuenta con Jensen, Collins, Hickey ni Henry, pero casi todos los titulares de siempre salen en las alineaciones probables."
+    ],
+    [
+     "Lo que preocupa",
+     "A Brentford le crean más de lo que le meten, y Coventry anota bastante más en su casa."
+    ]
+   ],
+   "n": [
+    {
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/coventry-city-vs-brentford-lineups-team-news-rudoni-jensen-30-december.html"
+    },
+    {
+     "f": "Dave",
+     "u": "https://dave.sport/news/coventry-v-brentford-news/"
+    }
+   ]
+  },
   "401878732": {
    "t": 1798311712763,
    "n1": 1798282988288,
@@ -477,6 +516,49 @@
     {
      "f": "Tottenham Hotspur",
      "u": "https://www.tottenhamhotspur.com/news/1272352/confirmed-line-ups-spurs-vs-brighton-december-2026-premier-league"
+    }
+   ]
+  },
+  "401879189": {
+   "t": 1798628481538,
+   "n1": 1798628481538,
+   "j": {
+    "id": "V",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "João Pedro está en duda, pero Chelsea tiene con qué ganar",
+   "m": "Colwill ya cumplió su suspensión y puede jugar. La duda es João Pedro por la rodilla; aun sin él, Palmer, Rogers y Neto están disponibles.",
+   "d": [
+    [
+     "João Pedro",
+     "Salió tocado de la rodilla el domingo, después de meter tres. Un medio dice que los estudios descartaron algo serio, pero no está confirmado."
+    ],
+    [
+     "Colwill",
+     "OVA lo contaba como baja, pero solo se perdió un juego por tarjetas. Vuelve a estar disponible."
+    ],
+    [
+     "Ipswich",
+     "Tiene técnico interino y no cuenta con Palacios ni Furlong. Emersonn es duda; viene de empatar a cero con Brentford."
+    ],
+    [
+     "Lo que preocupa",
+     "Chelsea mete más de lo que crea y de visita le llegan bastante. Un empate tumba la jugada."
+    ]
+   ],
+   "n": [
+    {
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/ipswich-town-vs-chelsea-lineups-team-news-joao-pedro-colwill-30-december.html"
+    },
+    {
+     "f": "Evening Standard",
+     "u": "https://www.aol.co.uk/articles/chelsea-xi-vs-ipswich-confirmed-100455000.html"
+    },
+    {
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/soccer/ipswich-vs-chelsea-predicted-lineups-premier-league-12-30-26"
     }
    ]
   },
@@ -1715,46 +1797,42 @@
     }
    ]
   },
-  "401909101": {
-   "t": 1798253987781,
-   "n1": 1798217953637,
+  "401893032": {
+   "t": 1798628481538,
+   "n1": 1798628481538,
    "j": {
-    "id": "UL",
-    "l": 123.5
+    "id": "V",
+    "l": null
    },
-   "v": "opinion",
-   "c": "Curry ya está disponible y Warriors pasó la línea dos veces ante Denver",
-   "m": "Las bajas que usa OVA son ciertas, pero Curry salió de la duda a última hora. En los dos cruces de esta temporada Warriors hizo 134 y 142 puntos.",
+   "v": "pasa",
+   "c": "DiPietro viene encendido, pero Boston sigue sin media defensa",
+   "m": "El portero de Bruins ganó sus dos últimos y repite. Aun así, a Boston le faltan tres defensas y su centro Elias Lindholm, y Oilers llega con McDavid y Draisaitl.",
    "d": [
     [
-     "Curry",
-     "El reporte de la noche lo da disponible pese al codo derecho, y no se habla de límite de minutos."
+     "Portero de Bruins",
+     "Sale Michael DiPietro por tercer juego seguido. Es el suplente, pero está parando mejor que el promedio del equipo."
     ],
     [
-     "Draymond Green",
-     "Lo dan por recuperado y se espera que sea titular."
+     "Portero de Oilers",
+     "Se espera a Devon Levi; todavía no está confirmado."
     ],
     [
-     "Cruces del año",
-     "Warriors ganó 134-114 en Denver y 142-117 en casa, las dos veces por encima de la línea."
+     "Bajas de Bruins",
+     "Siguen fuera Borgen, Hampus Lindholm, Zadorov y Elias Lindholm. Con tantos defensas menos, pueden permitir más."
     ],
     [
-     "A favor de la jugada",
-     "Faltan Butler, Porzingis, Moody y Melton, y Warriors perdió 5 de sus últimos 6."
+     "Oilers",
+     "McDavid y Draisaitl jugaron el lunes y no aparecen lesionados. Ese día perdieron en Washington."
     ]
    ],
    "n": [
     {
-     "f": "NBC Sports",
-     "u": "https://nbcsports.com/fantasy/basketball/player-news/2026-12-25/stephen-curry-elbow-available-friday-vs-denver"
+     "f": "NHL Bruins",
+     "u": "https://www.nhl.com/bruins/news/practice-report-dipietro-prepares-for-oilers-swayman-gives-health-update"
     },
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/golden-state-warriors-announce-injury-074459033.html"
-    },
-    {
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/golden-state-warriors/denver-nuggets-vs-golden-state-warriors-injury-report-december-25-2026"
+     "f": "NHL Oilers",
+     "u": "https://www.nhl.com/oilers/news/preview-oilers-at-bruins-12-29-26"
     }
    ]
   },
@@ -2829,7 +2907,89 @@
      "u": "https://www.fsroundup.com/nba/starting-lineups/philadelphia-76ers"
     }
    ]
+  },
+  "401910220": {
+   "t": 1798628481538,
+   "n1": 1798628481538,
+   "j": {
+    "id": "PL",
+    "l": 1.5
+   },
+   "v": "pasa",
+   "c": "Sin Cunningham ya venían jugando, y Duren puede volver",
+   "m": "Las bajas de Pistons son ciertas, pero no son nuevas. Duren subió a duda, y Pelicans llega con cinco derrotas seguidas.",
+   "d": [
+    [
+     "Cade Cunningham",
+     "Fuera por la rodilla. Se ha perdido más de la mitad de los juegos y Pistons sigue con buen récord."
+    ],
+    [
+     "Jalen Duren",
+     "Es duda por el muslo, pero mejoró y podría volver hoy. Si juega, ayuda en la pintura, donde Pelicans es mejor."
+    ],
+    [
+     "John Collins",
+     "Fuera por el tobillo: un anotador menos para Pistons."
+    ],
+    [
+     "Pelicans",
+     "Zion Williamson y Trey Murphy no salen en el reporte de lesiones; Saddiq Bey es duda por enfermedad."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NBA Pelicans",
+     "u": "https://www.nba.com/pelicans/news/pelicans-vs-pistons-injury-report-game-preview-12-30-2026"
+    },
+    {
+     "f": "Detroit Free Press",
+     "u": "https://sports.yahoo.com/nba/articles/jalen-duren-injury-pistons-c-015435515.html"
+    }
+   ]
+  },
+  "401910221": {
+   "t": 1798628481538,
+   "n1": 1798628481538,
+   "j": {
+    "id": "PV",
+    "l": 14.5
+   },
+   "v": "dato",
+   "c": "Anthony Davis no juega y OVA no lo tenía entre las bajas",
+   "m": "Wizards lo está cambiando a Warriors y ya no está con el equipo. Tampoco se espera a los que llegan, y Kyshawn George es duda. Así es más fácil perder por mucho.",
+   "d": [
+    [
+     "Anthony Davis",
+     "Fuera: el cambio a Warriors no se ha cerrado, pero ya no está con Wizards. Jugaba 35 minutos por juego."
+    ],
+    [
+     "Los que llegan",
+     "No se espera que Draymond Green ni Moses Moody jueguen todavía con Wizards."
+    ],
+    [
+     "En duda",
+     "Kyshawn George por la ingle y Will Riley en Wizards; Immanuel Quickley por un dedo en Raptors."
+    ],
+    [
+     "A favor de la jugada",
+     "Scottie Barnes sigue fuera, y sin él a Raptors le cuesta más sacar una ventaja grande."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/washington-wizards/anthony-davis-injury-status-wizards-raptors-december-30-2026"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/injury-report-washington-wizards-vs-033645245.html"
+    },
+    {
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/toronto-raptors/toronto-raptors-injury-report-wizards-davis/"
+    }
+   ]
   }
  },
- "hecho": 1798596012802
+ "hecho": 1798628481538
 }
