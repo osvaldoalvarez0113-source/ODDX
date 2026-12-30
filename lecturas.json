@@ -6448,12 +6448,12 @@
    }
   },
   "401910219": {
-   "t": 1798551564815,
+   "t": 1798598313758,
    "n1": 1798551564815,
    "l": [
-    "La pregunta es Luka Doncic. Se perdió los dos últimos juegos por un golpe en el muslo derecho y ahora está en duda; su técnico, JJ Redick, dice que va mejorando, sin prometer nada. Sin él los Lakers no se han caído: llevan cinco ganados y dos perdidos, y Austin Reaves viene de meter 40 contra Memphis.",
-    "Houston llega con el mejor ataque de la liga y no aparece ningún jugador importante en su reporte. Manda en los rebotes y suele irse arriba desde la primera mitad, y fuera de casa también saca buena ventaja. Los Lakers tienen cómo responder: también atacan muy bien y viven de robar balones.",
-    "Lo veo apretado, con Houston un poco mejor si Doncic no sale. Si sale, se empareja, pero vendría de un golpe en la pierna y contra un rival completo. En cualquiera de los dos casos me cuesta ver a los Lakers ganando con comodidad."
+    "Lo nuevo es una baja de Houston: Tari Eason, que por la tarde estaba en duda por una molestia en el muslo izquierdo, al final no juega. Es un alero que aporta puntos y defensa desde muchos minutos, así que a los Rockets les queda una rotación más corta.",
+    "Luka Doncic sigue en duda por el golpe en el muslo derecho que lo dejó fuera de los dos últimos juegos, y no encontré confirmación de que salga. Sin él la carga es de Austin Reaves, que viene de meter 40 contra Memphis. Los Lakers también viven de robar balones y correr, y por ahí pueden hacer daño.",
+    "Aun sin Eason, Houston tiene el mejor ataque de la liga, manda en los rebotes y suele irse al descanso arriba, con Durant y Sengun sin aparecer en el reporte. Lo veo apretado hasta el final: los Lakers pueden ganarlo en su casa, sobre todo si sale Doncic, pero me cuesta verlos ganar con comodidad."
    ],
    "f": {
     "l": [
@@ -6463,36 +6463,37 @@
      ],
      [
       "Cameron Carr",
-      "fuera, cadera"
-     ],
-     [
-      "Quentin Grimes",
-      "disponible, dedo con férula"
+      "cadera"
      ]
     ],
-    "v": []
+    "v": [
+     [
+      "Tari Eason",
+      "molestia en el muslo izquierdo"
+     ]
+    ]
    },
    "n": [
     {
-     "t": "Doncic está en duda tras perderse dos juegos; Redick dice que va progresando.",
-     "f": "Lakers Daily",
-     "u": "https://lakersdaily.com/lakers-upgrade-luka-doncic-as-they-release-full-injury-report-ahead-of-rockets-game/"
+     "t": "Tari Eason no juega hoy contra los Lakers por la molestia en el muslo.",
+     "f": "NBC Sports",
+     "u": "https://nbcsports.com/fantasy/basketball/player-news/2026-12-29/tari-eason-thigh-will-not-play-on-tuesday-vs-lal"
     },
     {
-     "t": "Reaves metió 40 contra Memphis y no está en el reporte de lesionados.",
-     "f": "Lakers Daily",
-     "u": "https://lakersdaily.com/lakers-upgrade-luka-doncic-as-they-release-full-injury-report-ahead-of-rockets-game/"
+     "t": "Doncic seguía en duda unas horas antes del juego; se perdió los dos anteriores.",
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/los-angeles-lakers/lakers-last-minute-player-status-rockets/"
     }
    ],
    "p": {
     "id": "PV",
-    "l": 4.5,
-    "t": "Houston llega sin bajas importantes en el reporte y manda en los rebotes; Doncic está en duda y, si vuelve, viene de un golpe en el muslo.",
+    "l": 6.5,
+    "t": "Houston conserva a Durant y Sengun, manda en los rebotes y fuera de casa saca buena ventaja; aun sin Eason y aunque salga Doncic, a los Lakers les costaría despegarse.",
     "p": 0.719,
     "c": 68,
-    "n": "Rockets +4.5"
+    "n": "Rockets +6.5"
    }
   }
  },
- "hecho": 1798594875688
+ "hecho": 1798598313758
 }
