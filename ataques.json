@@ -605,6 +605,49 @@
     }
    ]
   },
+  "401879191": {
+   "t": 1798631934704,
+   "n1": 1798631934704,
+   "j": {
+    "id": "V",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Arsenal llega casi completo y Fulham lleva tres sin meter gol",
+   "m": "Los datos de OVA son ciertos y no hay baja nueva que la tumbe. El riesgo es el empate: Arsenal empató sus últimas cuatro salidas de liga.",
+   "d": [
+    [
+     "Quién juega en Arsenal",
+     "Raya, Gabriel, Rice, Ødegaard y Havertz salen en las alineaciones probables. Saka es la duda grande, pero no juega desde octubre y el equipo va primero sin él. La alineación oficial aún no ha salido."
+    ],
+    [
+     "Fulham recupera a dos",
+     "Robinson y Shea Charles faltaron al último por suspensión y ya pueden volver. Siguen fuera Bobb, Sessegnon y King."
+    ],
+    [
+     "Lo que va en contra",
+     "Arsenal lleva nueve partidos seguidos recibiendo gol, contando todas las copas, y empató cinco de sus últimos siete de liga."
+    ],
+    [
+     "Cómo viene Fulham",
+     "Nueve partidos de liga sin ganar, y perdió los últimos tres sin anotar, el último 0-4 en casa contra Brighton."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sports Mole",
+     "u": "https://sportsmole.co.uk/football/arsenal/preview/fulham-vs-arsenal-prediction-team-news-lineups_611947.html"
+    },
+    {
+     "f": "Opta Analyst",
+     "u": "https://theanalyst.com/articles/fulham-vs-arsenal-prediction-premier-league-preview-12-2026"
+    },
+    {
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/soccer/fulham-vs-arsenal-predicted-lineups-premier-league-12-30-26/app/"
+    }
+   ]
+  },
   "401879192": {
    "t": 1798570836148,
    "n1": 1798542022116,
@@ -1920,55 +1963,6 @@
     }
    ]
   },
-  "401910190": {
-   "t": 1798282988288,
-   "n1": 1798282988288,
-   "j": {
-    "id": "UV",
-    "l": 118.5
-   },
-   "v": "pasa",
-   "c": "Vuelve Zion, pero New Orleans lleva cinco juegos sin llegar a 115",
-   "m": "El regreso de Zion ayuda a su ataque y es lo único que me frena. Aun así, contra Brooklyn hicieron 111 y 116 esta temporada.",
-   "d": [
-    [
-     "Zion Williamson",
-     "Ya no sale en el reporte de lesiones: vuelve tras faltar un juego."
-    ],
-    [
-     "Mathurin y Matkovic",
-     "Los dos en duda; no juegan desde el 30 de noviembre."
-    ],
-    [
-     "Puntos recientes",
-     "Hicieron 113, 112, 96, 90 y 98 en los últimos cinco."
-    ],
-    [
-     "Contra Brooklyn",
-     "Hicieron 111 y 116 en los dos juegos de esta temporada."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/zion-williamson-back-two-more-030854073.html"
-    },
-    {
-     "f": "Athlon en Yahoo",
-     "u": "https://sports.yahoo.com/nba/articles/pelicans-vs-nets-injury-report-223048364.html"
-    },
-    {
-     "f": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/games/2026-12-26-nop-at-bkn"
-    }
-   ],
-   "r": {
-    "duda": "¿Le alcanza a New Orleans con el regreso de Zion para despertar su ataque?",
-    "pesa": "No llegó a 115 en ninguno de sus últimos cinco juegos, y Zion solo faltó a uno de ellos. Con él tampoco venían anotando mucho.",
-    "ojo": "A Brooklyn ya le hicieron 116 este mes, así que el margen no es tan grande.",
-    "cambia": "Si Zion y Mathurin juegan los dos sin límite de minutos, yo esperaría."
-   }
-  },
   "401910192": {
    "t": 1798326057576,
    "n1": 1798286912560,
@@ -2991,5 +2985,5 @@
    ]
   }
  },
- "hecho": 1798628481538
+ "hecho": 1798631934704
 }
