@@ -235,41 +235,41 @@
    ]
   },
   "401878730": {
-   "t": 1798628481538,
+   "t": 1798653575762,
    "n1": 1798628481538,
    "j": {
-    "id": "XV",
+    "id": "V",
     "l": null
    },
    "v": "pasa",
-   "c": "Brentford recupera a su portero y Coventry llega con bajas",
-   "m": "Kelleher ya cumplió su suspensión y se espera que vuelva. A Coventry le falta Yirenkyi y Rudoni es duda. No encontré una razón fuerte para tumbarla.",
+   "c": "Vuelve Kelleher y a Coventry le faltan varios",
+   "m": "Brentford recupera a su portero. Pierde a Jensen, que no era fijo. El riesgo es el empate, pero no hay razón fuerte para tumbarla.",
    "d": [
     [
-     "Kelleher",
-     "Solo se perdió un juego por suspensión. Una alineación probable lo pone a él y otra a Balcombe, que dejó el arco en cero en Ipswich."
+     "Portero",
+     "Kelleher ya cumplió su partido de suspensión y se espera que empiece."
     ],
     [
-     "Coventry",
-     "Yirenkyi está suspendido y Rudoni se decide a última hora por el hombro. Tampoco están Wright ni Eccles."
+     "Bajas de Brentford",
+     "Faltan Jensen, Collins, Hickey, Henry y Wilson. Thiago sale en las alineaciones probables."
     ],
     [
-     "Brentford",
-     "No cuenta con Jensen, Collins, Hickey ni Henry, pero casi todos los titulares de siempre salen en las alineaciones probables."
+     "Bajas de Coventry",
+     "Yirenkyi está suspendido, Wright y Awoniyi están lesionados y Rudoni es duda por el hombro."
     ],
     [
-     "Lo que preocupa",
-     "A Brentford le crean más de lo que le meten, y Coventry anota bastante más en su casa."
+     "Alineación",
+     "Todavía no hay alineaciones oficiales. Brentford tiene partidos muy seguidos y podría rotar, pero el técnico no lo ha dicho."
     ]
    ],
    "n": [
     {
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/coventry-city-vs-brentford-lineups-team-news-rudoni-jensen-30-december.html"
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/soccer/articles/brentford-team-news-predicted-xi-173508472.html"
     },
     {
-     "f": "Dave",
-     "u": "https://dave.sport/news/coventry-v-brentford-news/"
+     "f": "The Football Faithful",
+     "u": "https://thefootballfaithful.com/coventry-city-vs-brentford-2/"
     }
    ]
   },
@@ -311,51 +311,6 @@
      "u": "https://www.101greatgoals.com/football/premier-league/newcastle-vs-man-city-live-team-news-line-ups-where-to-watch-tv-channel-online-stream/"
     }
    ]
-  },
-  "401878733": {
-   "t": 1798304470565,
-   "n1": 1798257565998,
-   "j": {
-    "id": "V",
-    "l": null
-   },
-   "v": "opinion",
-   "c": "Liverpool sale sin Van Dijk ni Araujo y Hull no pierde en casa",
-   "m": "La baja de McBurnie es cierta, pero Liverpool llega con la defensa remendada y sin Barcola ni Gakpo. Hull sigue invicto en su estadio, y el empate tumba la jugada.",
-   "d": [
-    [
-     "McBurnie",
-     "Confirmado: fuera por el muslo y no será corto. Tampoco está Coyle, por un golpe en la cabeza."
-    ],
-    [
-     "Defensa de Liverpool",
-     "Van Dijk no entra ni en la banca y Araujo está suspendido. Salen Gomez y Jacquet de centrales."
-    ],
-    [
-     "Ataque de Liverpool",
-     "Isak y Szoboszlai son titulares. Barcola y Gakpo no están y Wirtz empieza en la banca."
-    ],
-    [
-     "Hull en casa",
-     "Sigue sin perder en su estadio en esta liga."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/liverpool/news/no-barcola-wirtz-benched-hull-liverpool-team-news-confirmed_611842.html"
-    },
-    {
-     "f": "bet365 News",
-     "u": "https://news.bet365.com/en-gb/article/hull-city-v-liverpool-confirmed-lineups-and-team-news/2026122615312654886"
-    }
-   ],
-   "r": {
-    "duda": "El precio va con Liverpool y el modelo le da más a Hull: ¿le alcanza a Liverpool con tantos ausentes?",
-    "pesa": "Hull pierde a McBurnie, su goleador, y Liverpool conserva a Isak y Szoboszlai de titulares. Eso ayuda, pero no resuelve la duda porque necesita ganar, no solo ser mejor.",
-    "ojo": "Hull no ha perdido en casa y Liverpool juega sin Van Dijk ni Araujo atrás; un empate basta para perder.",
-    "cambia": "Si Isak o Szoboszlai se caen a última hora en el calentamiento, yo la pasaría sin pensarlo."
-   }
   },
   "401878735": {
    "t": 1798394402616,
@@ -1746,55 +1701,6 @@
     }
    ]
   },
-  "401910188": {
-   "t": 1798304470565,
-   "n1": 1798282988288,
-   "j": {
-    "id": "GV",
-    "l": 96.5
-   },
-   "v": "pasa",
-   "c": "Hornets anota bien aun con bajas, pero le falta Coby White",
-   "m": "Las bajas son ciertas y Grayson Allen está en duda. Aun así, Hornets hizo 107 o más en sus últimos cinco juegos, uno de ellos con tiempo extra.",
-   "d": [
-    [
-     "Bajas de Hornets",
-     "Fuera White, Diabate y Knueppel. Allen está en duda por la rodilla derecha."
-    ],
-    [
-     "Brandon Miller",
-     "No sale en la lista de lesionados y aparece entre los titulares probables."
-    ],
-    [
-     "Últimos juegos",
-     "Hizo 129, 107, 108, 121 y 109. En Orlando llegó a 129 aunque White salió lesionado muy temprano."
-    ],
-    [
-     "Contra Hawks",
-     "El 20 de noviembre perdió 111-97: ese día esta jugada salió por muy poco."
-    ]
-   ],
-   "n": [
-    {
-     "f": "ESPN",
-     "u": "https://www.espn.com/nba/game/_/gameId/401910188/hornets-hawks"
-    },
-    {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/charlotte-hornets/injury-report-vs-hawks-december-26/"
-    },
-    {
-     "f": "WBTV",
-     "u": "https://www.wbtv.com/2026/11/21/jalen-johnson-scores-26-points-with-four-steals-hawks-overcome-slow-start-beat-hornets-111-97/"
-    }
-   ],
-   "r": {
-    "duda": "¿Puede Hornets llegar a 97 puntos sin Coby White y con Grayson Allen en duda?",
-    "pesa": "Hizo 107 o más en cinco juegos seguidos, y en Orlando llegó a 129 con White fuera casi todo el juego. Eso alcanza para dejarla pasar, no para darla por hecha.",
-    "ojo": "El 20 de noviembre Hawks lo dejó en 97 puntos, y ahora le faltan más manos para anotar.",
-    "cambia": "Si Brandon Miller no sale en el quinteto o Allen también queda fuera, yo esperaría."
-   }
-  },
   "401910189": {
    "t": 1798318914460,
    "n1": 1798282988288,
@@ -2883,45 +2789,41 @@
    ]
   },
   "401910223": {
-   "t": 1798635535965,
+   "t": 1798653575762,
    "n1": 1798635535965,
    "j": {
     "id": "PV",
     "l": 10.5
    },
    "v": "dato",
-   "c": "No se sabe si juegan Embiid, LeBron y Jaylen Brown",
-   "m": "76ers jugó ayer y no ha entregado su lista. Embiid y LeBron no han jugado dos noches seguidas este año; sin ellos es más fácil que Suns se despegue.",
+   "c": "Sin confirmar si juegan Embiid y LeBron",
+   "m": "Los dos jugaron anoche y este año no han jugado dos noches seguidas. El técnico no ha dicho qué hará. Sin ellos es más fácil que Suns se despegue.",
    "d": [
     [
      "Embiid y LeBron",
-     "Los dos jugaron anoche en Sacramento. Este año ninguno ha jugado los dos partidos cuando son en días seguidos."
+     "Anoche jugaron 28 y 23 minutos. La previa de hoy los pone sin confirmar para este juego."
     ],
     [
      "Jaylen Brown",
-     "Anoche descansó por cuidado del muslo. Podría volver hoy, pero no está confirmado."
+     "No jugó anoche por el muslo. Hoy sigue en duda, aunque podría volver."
     ],
     [
      "Suns",
-     "La baja de Dillon Brooks es cierta y es de este juego. También faltan Peat y Mark Williams."
+     "Se confirma que faltan Brooks, Peat y Williams. Booker no sale en la lista de lesionados."
     ],
     [
-     "A favor de la jugada",
-     "76ers ganó fácil anoche, así que LeBron y Embiid no se cargaron tanto, y el margen para aguantar es amplio."
+     "Qué perderían",
+     "Sin Embiid les falta tamaño cerca del aro; sin LeBron, el que reparte el juego."
     ]
    ],
    "n": [
     {
-     "f": "NBA, reporte oficial",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_06_30AM.pdf"
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/basketball/phoenix-suns/preview/philadelphia-76ers-vs-phoenix-suns-player-props-injury-report-and-prediction--nba_612081.html"
     },
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/sixers-vs-suns-game-preview-123103531.html"
-    },
-    {
-     "f": "Liberty Ballers",
-     "u": "https://libertyballers.com/76ers-game-previews/104597/sixers-suns-jaylen-brown-lebron-james-joel-embiid-tyrese-maxey-devin-booker"
+     "f": "KMJ",
+     "u": "https://www.kmjnow.com/2026/12/30/lebron-james-sixers-look-for-encore-in-encounter-vs-suns/"
     }
    ]
   },
@@ -2961,44 +2863,44 @@
    ]
   },
   "401910225": {
-   "t": 1798639511191,
+   "t": 1798653575762,
    "n1": 1798639511191,
    "j": {
-    "id": "PV",
-    "l": 1.5
+    "id": "V",
+    "l": null
    },
    "v": "pasa",
-   "c": "Curry y Davis siguen fuera y Rockets llega casi completo",
-   "m": "Las bajas de Warriors son de este juego. Lo que más pesa en contra es que Rockets jugó anoche, pero no vi señal de que descanse a nadie.",
+   "c": "Warriors sale sin Curry, Davis ni Green",
+   "m": "Las bajas son de este juego y hay más: Green y Porzingis se van en el cambio por Davis, que aún no puede jugar. Rockets jugó anoche, pero no se sabe de descansos.",
    "d": [
     [
-     "Bajas de Warriors",
-     "Curry, Davis, Butler y Melton salen fuera para hoy. Sin Curry y Davis les faltan sus dos mayores anotadores."
+     "Warriors",
+     "Curry, Butler y Melton están fuera. Davis espera que se complete el cambio."
+    ],
+    [
+     "El cambio",
+     "Green, Porzingis y Moody salen hacia Washington. Sin Green, por ahí les pueden anotar más cerca del aro."
     ],
     [
      "Rockets",
-     "Durant, Sengun, VanVleet y Thompson no salen en la lista de lesionados y se esperan de titulares. Solo Eason está en duda. Falta el reporte final."
-    ],
-    [
-     "Draymond Green",
-     "El martes salía en duda por descanso; en la lista de hoy ya no aparece. Nadie dice claro que juega."
+     "Se espera que Durant juegue; no ha faltado este año. Eason es duda por el muslo."
     ],
     [
      "Lo que va en contra",
-     "Rockets jugó anoche en Los Ángeles y Warriors, que en casa va 11-4, descansó."
+     "Rockets perdió anoche contra Lakers y juega dos noches seguidas. No vi su lista de hoy."
     ]
    ],
    "n": [
     {
-     "f": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/games/2026-12-30-hou-at-gsw"
+     "f": "WBBW",
+     "u": "https://www.wbbw.com/2026/12/30/rockets-visit-warriors-in-aftermath-of-golden-states-huge-trade/"
     },
     {
-     "f": "FanDuel Research",
-     "u": "https://fanduel.com/research/nba/player-news/injuries/draymond-green-dtd-december-30-2026-against-rockets-rest"
+     "f": "Heavy en Yahoo",
+     "u": "https://sports.yahoo.com/nba/articles/warriors-announce-injury-report-vs-164347544.html"
     }
    ]
   }
  },
- "hecho": 1798646357278
+ "hecho": 1798653575762
 }
