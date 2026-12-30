@@ -3920,12 +3920,12 @@
    }
   },
   "401893027": {
-   "t": 1798558816682,
+   "t": 1798594875688,
    "n1": 1798558816682,
    "l": [
-    "Los dos llegan apagados. Nueva Jersey lleva cuatro derrotas seguidas y Utah tres, y a Utah le está costando muchísimo anotar: en sus últimos cinco juegos nunca pasó de dos goles, y Clayton Keller no mete desde el 2 de diciembre.",
-    "Los Devils tienen uno de los mejores ataques de la liga y dejan tirar poco, así que a Utah le tocan pocas oportunidades. Lo que los complica es la defensa: les falta Brett Pesce, operado de la garganta, y Cody Glass sigue en duda. El portero tampoco está claro: OVA trae a Connor Hellebuyck, pero la prensa de Nueva Jersey pone a Jake Allen como probable y dice que no han anunciado a nadie.",
-    "Utah en su casa ha sido otro equipo y está casi completo, con Karel Vejmelka como portero probable. Me lo imagino cerrado, con los Devils tirando más y Utah aguantando, no un juego de muchos goles de los locales."
+    "Los dos llegan apagados. Nueva Jersey lleva cuatro derrotas seguidas y Utah tres, y a Utah le está costando muchísimo anotar: en sus últimos cinco juegos nunca pasó de dos goles.",
+    "La novedad es atrás en los Devils: Luke Hughes no juega, por una molestia en la parte baja del cuerpo, y se suma a Brett Pesce, operado de la garganta. A cambio vuelven Johnathan Kovacevic, que no jugaba desde noviembre, y Cody Glass, según dijo el equipo. Del portero no hay anuncio: la prensa local esperaba a Jake Allen y otras páginas ponen a Connor Hellebuyck.",
+    "Utah en su casa ha sido otro equipo y sale con Karel Vejmelka. La defensa remendada de Nueva Jersey le da un respiro, pero ese equipo deja tirar poco. Me lo imagino cerrado, con los Devils tirando más y Utah aguantando."
    ],
    "f": {
     "l": [
@@ -3940,47 +3940,56 @@
     ],
     "v": [
      [
+      "Luke Hughes",
+      "fuera, molestia en la parte baja del cuerpo"
+     ],
+     [
       "Brett Pesce",
       "fuera, operado de la garganta"
      ],
      [
       "Cody Glass",
-      "en duda, parte alta del cuerpo"
+      "disponible, vuelve según el equipo"
      ],
      [
       "Johnathan Kovacevic",
-      "fuera, tobillo; viaja con el equipo"
+      "disponible, vuelve tras meses fuera"
      ]
     ]
    },
    "n": [
     {
-     "t": "Nueva Jersey no ha anunciado portero; la prensa local pone a Jake Allen como probable.",
-     "f": "New Jersey Hockey Now",
-     "u": "https://newjerseyhockeynow.com/devils-game-41-projected-lines-how-to-watch-vs-mammoth/"
+     "t": "Luke Hughes no juega hoy en Utah por una molestia que arrastra desde antes del descanso.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/devils/news/topic/injury-reports/luke-hughes-injury-report-12-29-26"
     },
     {
-     "t": "Utah no anota antes del tercer periodo desde el 17 de diciembre.",
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-new-jersey-devils-at-utah-mammoth-with-line-combinations-12-29-2026/"
+     "t": "Glass y Kovacevic regresan a la alineación de los Devils.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nhl/articles/devils-announce-glass-kovacevic-decisions-233227018.html"
+    },
+    {
+     "t": "Vejmelka es el portero de Utah hoy.",
+     "f": "CBS Sports",
+     "u": "https://www.cbssports.com/fantasy/hockey/news/mammoths-karel-vejmelka-starting-next-two-games/"
     }
    ],
    "p": {
     "id": "UL",
     "l": 4.5,
-    "t": "Los Devils dejan tirar poco y Utah no anota antes del tercer periodo desde el 17 de diciembre; cinco goles le quedan lejos.",
-    "p": 0.787,
-    "c": 79,
+    "t": "Los Devils dejan tirar poco y Utah no ha pasado de dos goles en sus últimos cinco juegos; cinco le quedan lejos aun sin Luke Hughes enfrente.",
+    "p": 0.771,
+    "c": 78,
     "n": "Mammoth menos de 4.5 goles"
    }
   },
   "401893028": {
-   "t": 1798558816682,
+   "t": 1798594875688,
    "n1": 1798558816682,
    "l": [
-    "Seattle vuelve tras una semana sin jugar y con la defensa tocada: Ryker Evans, que juega muchos minutos atrás, está fuera. Ya con él era de los equipos que más tiros permiten, y además defiende muy mal cuando se queda con uno menos.",
-    "Filadelfia no es un gran ataque, y eso es lo que no cuadra: mete poco y perdió sus dos últimos. Pero aquí se topa con una de las peores defensas de la liga, y llega con Konecny, Zegras y Michkov en sus líneas. En el arco se espera a Dan Vladar, que es el suplente en los números de OVA y no juega desde el 30 de noviembre por una lesión.",
-    "Ese regreso le abre la puerta a Seattle, que tira poco pero con buena puntería. Lo veo parejo y con goles de los dos lados, con Filadelfia teniendo más llegadas."
+    "Seattle vuelve tras una semana sin jugar y con la defensa tocada: Ryker Evans, que juega muchos minutos atrás, está fuera. Ya con él era de los equipos que más tiros permiten, y además defiende muy mal cuando se queda con uno menos. Se espera a Philipp Grubauer en el arco y el regreso de Mackie Samoskevich adelante.",
+    "Filadelfia no es un gran ataque, y eso es lo que no cuadra: mete poco y perdió sus dos últimos. Pero aquí se topa con una de las peores defensas de la liga. En su arco se espera a Dan Vladar, que no juega desde el 30 de noviembre; NHL.com lo da como posible, no como seguro, y si no sale le toca a Joseph Woll.",
+    "Un portero sin ritmo le abre la puerta a Seattle, que tira poco pero con buena puntería. Lo veo parejo y con goles de los dos lados, con Filadelfia teniendo más llegadas."
    ],
    "f": {
     "l": [
@@ -3994,7 +4003,7 @@
      ],
      [
       "Mackie Samoskevich",
-      "en duda, su regreso no está confirmado"
+      "disponible, se espera que vuelva hoy"
      ]
     ],
     "v": [
@@ -4004,48 +4013,48 @@
      ],
      [
       "Owen Tippett",
-      "fuera, en lista de lesionados"
+      "fuera, no viajó con el equipo"
      ],
      [
       "Nikita Grebenkin",
-      "fuera, en lista de lesionados"
+      "fuera, operado de la espalda"
      ]
     ]
    },
    "n": [
     {
-     "t": "Se espera a Vladar en el arco, su primer juego desde el 30 de noviembre.",
-     "f": "Philly Hockey Now",
-     "u": "https://phillyhockeynow.com/flyers-game-41-lines-notes-how-to-watch-kraken/"
+     "t": "Se espera el regreso de Vladar, que no juega desde el 30 de noviembre.",
+     "f": "The Hockey News",
+     "u": "https://thehockeynews.com/nhl/philadelphia-flyers/latest-news/flyers-vs-kraken-game-preview-a-giant-returns-brings-rookie-with-him"
     },
     {
-     "t": "Seattle es el segundo peor de la liga defendiendo con un jugador menos.",
-     "f": "Philly Hockey Now",
-     "u": "https://phillyhockeynow.com/flyers-game-41-lines-notes-how-to-watch-kraken/"
+     "t": "Seattle va con Grubauer como portero probable y Samoskevich de vuelta.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/philadelphia-flyers-seattle-kraken-game-preview-december-29-2026"
     }
    ],
    "p": {
     "id": "GV",
     "l": 2.5,
     "t": "Seattle es de los que más tiros permiten, defiende muy mal con uno menos y hoy no tiene a Ryker Evans atrás.",
-    "p": 0.667,
+    "p": 0.673,
     "c": 66,
     "n": "Flyers más de 2.5 goles"
    }
   },
   "401893029": {
-   "t": 1798558816682,
+   "t": 1798594875688,
    "n1": 1798558816682,
    "l": [
-    "Toronto estrena técnico: el domingo en la noche despidió a Jim Hiller y puso a Gerard Gallant, que ni siquiera alcanzó a dirigir la práctica del lunes. Lleva siete derrotas seguidas y casi no anota. Un cambio así puede despertar al grupo, pero sin entrenar juntos es difícil que el ataque se arregle de un día para otro.",
-    "Anaheim tiene de dónde meter, con Cutter Gauthier en gran momento, y Toronto permite muchos tiros. Lo que complica a los Ducks es el arco: Ville Husso salió lesionado el domingo ante Colorado. Una fuente lo tenía en duda y otra ya lo pone en la lista de lesionados. Lo normal es que juegue Lukas Dostal, que ha tenido un año flojo; el equipo no lo ha confirmado. Por Toronto se espera a Anthony Stolarz, también sin confirmar.",
-    "Veo a Anaheim un poco mejor en su casa. Toronto debería salir con más ganas y puede aprovechar a Dostal para meter alguno, pero no lo imagino con una noche de muchos goles."
+    "Toronto estrena técnico: Gerard Gallant dirige su primer juego tras el despido de Jim Hiller, y ya confirmó a Anthony Stolarz en el arco. Lleva siete derrotas seguidas y casi no anota. Un cambio así puede despertar al grupo, pero casi no han tenido tiempo de trabajar juntos.",
+    "Anaheim tiene de dónde meter, con Cutter Gauthier en gran momento, y Toronto permite muchos tiros. Lo que complica a los Ducks es el arco: Ville Husso estará fuera varias semanas y lo normal es que salga Lukas Dostal, que ha tenido un año flojo. El equipo no lo ha confirmado.",
+    "Veo a Anaheim un poco mejor en su casa, pero en un juego apretado. Hace dos semanas le ganó a Toronto por un solo gol."
    ],
    "f": {
     "l": [
      [
       "Ville Husso",
-      "fuera, parte baja del cuerpo; una fuente lo daba en duda"
+      "fuera, parte baja del cuerpo; varias semanas"
      ],
      [
       "Troy Terry",
@@ -4073,28 +4082,23 @@
    },
    "n": [
     {
+     "t": "Gallant confirmó a Stolarz como portero para su debut.",
+     "f": "The Leafs Nation",
+     "u": "https://theleafsnation.com/news/maple-leafs-lineup-news-anthony-stolarz-start-anaheim-ducks-gerard-gallant-debut"
+    },
+    {
      "t": "Toronto despidió a Jim Hiller y Gerard Gallant debuta hoy como técnico.",
      "f": "NHL.com",
      "u": "https://www.nhl.com/news/auston-matthews-maple-leafs-players-to-blame-for-jim-hiller-firing"
-    },
-    {
-     "t": "Husso salió lesionado el domingo; Dostal es el probable si no puede jugar.",
-     "f": "El-Balad",
-     "u": "https://www.el-balad.com/17080828"
-    },
-    {
-     "t": "Gallant no estuvo en la práctica del lunes y las líneas de Toronto pueden cambiar.",
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-toronto-maple-leafs-at-anaheim-ducks-with-line-combinations-12-29-2026-2/"
     }
    ],
    "p": {
-    "id": "UV",
-    "l": 4.5,
-    "t": "Toronto tiene uno de los ataques más flojos de la liga y estrena técnico sin haber entrenado con él; cinco goles es mucho pedirle.",
-    "p": 0.749,
-    "c": 77,
-    "n": "Maple Leafs menos de 4.5 goles"
+    "id": "PV",
+    "l": 1.5,
+    "t": "Stolarz está confirmado en el arco de Toronto y Anaheim perdió a Husso, así que a los Ducks les cuesta despegarse por dos goles.",
+    "p": 0.705,
+    "c": 71,
+    "n": "Maple Leafs +1.5"
    }
   },
   "401909101": {
@@ -6326,22 +6330,22 @@
    }
   },
   "401910217": {
-   "t": 1798551564815,
+   "t": 1798594875688,
    "n1": 1798551564815,
    "l": [
-    "Portland llega tocado: perdió los últimos tres y el domingo, contra Detroit, se le fue Donovan Clingan en el tercer cuarto con el tobillo derecho torcido. Está en duda. Si no sale, lo más probable es que empiece Robert Williams, que descansó ese día. También está en duda Damian Lillard, que viene de una lesión de pantorrilla y todavía necesita el permiso médico de la liga.",
-    "En el papel Portland es mejor donde más le duele a Brooklyn: debajo del aro, en los rebotes y en el último cuarto. Pero buena parte de eso pasa por Clingan. Y Brooklyn le ganó por 17 hace una semana, así que no llega asustado.",
-    "Me lo imagino con Portland arriba por poco y Brooklyn cerca casi toda la noche. Para que se rompa harían falta Clingan sano y Lillard entonado desde el primer día, y ninguna de las dos cosas está segura."
+    "Damian Lillard ya tiene el permiso médico de la liga y planea jugar, después de perderse 14 juegos por la pantorrilla. Eso ayuda a explicar que Portland haya subido tanto en el precio. Ojo: una fuente espera que juegue pocos minutos y otra dice que no han anunciado ningún límite.",
+    "Donovan Clingan sigue en duda por el tobillo derecho, y eso pesa: donde Portland le saca más ventaja a Brooklyn es debajo del aro y en los rebotes, y buena parte pasa por él. Además viene de tres derrotas seguidas.",
+    "Brooklyn solo tiene fuera a Nolan Traore y le ganó por 17 hace una semana, así que no llega asustado. Me imagino a Portland arriba, sobre todo por cómo cierra los últimos cuartos, pero no una paliza."
    ],
    "f": {
     "l": [
      [
-      "Donovan Clingan",
-      "en duda, tobillo derecho"
+      "Damian Lillard",
+      "disponible, vuelve de lesión de pantorrilla"
      ],
      [
-      "Damian Lillard",
-      "en duda, pantorrilla derecha"
+      "Donovan Clingan",
+      "en duda, tobillo derecho"
      ],
      [
       "Shaedon Sharpe",
@@ -6361,32 +6365,32 @@
    },
    "n": [
     {
-     "t": "Clingan está en duda: salió lastimado del tobillo en el tercer cuarto del domingo contra Detroit.",
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/portland-trail-blazers/news-donovan-clingan-injury-update/"
+     "t": "Lillard está disponible hoy, en su regreso tras la lesión de pantorrilla.",
+     "f": "NBC Sports",
+     "u": "https://nbcsports.com/fantasy/basketball/player-news/2026-12-29/damian-lillard-calf-available-tuesday-vs-nets"
     },
     {
-     "t": "Lillard subió a duda, pero su regreso depende de la revisión médica de la liga.",
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/portland-trail-blazers/news-donovan-clingan-injury-update/"
+     "t": "Clingan sigue en duda tras irse lastimado del juego del domingo.",
+     "f": "El-Balad",
+     "u": "https://www.el-balad.com/17081006"
     }
    ],
    "p": {
     "id": "PV",
-    "l": 14.5,
-    "t": "Portland perdió tres seguidos, tiene en duda a Clingan y a Lillard, y Brooklyn ya le ganó por 17 hace una semana: no lo veo dando una paliza.",
-    "p": 0.708,
-    "c": 71,
-    "n": "Nets +14.5"
+    "l": 16.5,
+    "t": "Brooklyn llega casi completo y le ganó hace una semana; Portland trae a Lillard recién salido de una lesión y a Clingan en duda, poco para una paliza.",
+    "p": 0.72,
+    "c": 73,
+    "n": "Nets +16.5"
    }
   },
   "401910218": {
-   "t": 1798551564815,
+   "t": 1798594875688,
    "n1": 1798551564815,
    "l": [
-    "Todo gira en dos nombres de Filadelfia: Joel Embiid, por el tobillo, y LeBron James, por la espalda, están en duda. Embiid volvió el domingo contra los Clippers después de perderse tres juegos; LeBron se cayó de ese partido a última hora. Además es el primero de dos juegos en días seguidos, así que no extrañaría que cuiden a alguno.",
-    "Sacramento es de lo peor de la liga: solo dos triunfos en casa y una defensa casi en el fondo. Sigue sin Keegan Murray, su alero titular, y sin Leaky Black. Lo suyo son los rebotes de ataque, y con eso ha perdido por poco sus dos últimos.",
-    "Filadelfia debería ganar aun con bajas, porque roba balones y corre con Maxey y Edgecombe. Lo que no veo claro es una noche de muchísimos puntos: su ataque ha sido de la parte baja de la liga y le pueden faltar dos de sus mejores anotadores."
+    "Filadelfia ya perdió a uno de los suyos: Jaylen Brown no juega, por cuidarle el muslo. Y siguen en duda Joel Embiid, por el tobillo, y LeBron James, por la espalda. Mañana vuelven a jugar en Phoenix, así que no extrañaría que cuiden a alguno más.",
+    "Sacramento es de lo peor de la liga: solo dos triunfos en casa y una defensa casi en el fondo. Sigue sin Keegan Murray y sin Leaky Black. Lo suyo son los rebotes de ataque, y con eso ha perdido por poco sus dos últimos.",
+    "Filadelfia debería ganar aun con bajas, porque roba balones y corre con Maxey y Edgecombe. Lo que no veo claro es una noche de muchísimos puntos: su ataque ha sido de la parte baja de la liga, le falta Brown y le pueden faltar otros dos de sus mejores anotadores."
    ],
    "f": {
     "l": [
@@ -6396,7 +6400,7 @@
      ],
      [
       "Leaky Black",
-      "fuera, tobillo"
+      "fuera, molestia en el pie o tobillo"
      ],
      [
       "Ben Simmons",
@@ -6404,6 +6408,10 @@
      ]
     ],
     "v": [
+     [
+      "Jaylen Brown",
+      "fuera, muslo izquierdo"
+     ],
      [
       "Joel Embiid",
       "en duda, tobillo"
@@ -6420,9 +6428,9 @@
    },
    "n": [
     {
-     "t": "Embiid y LeBron están en duda para el primero de dos juegos en días seguidos.",
-     "f": "PhillyVoice",
-     "u": "https://www.phillyvoice.com/sixers-news-76ers-analysis-injury-report-vs-kings-status-joel-embiid-lebron-james-nba-rumors/"
+     "t": "Jaylen Brown quedó fuera; LeBron y Embiid siguen en duda.",
+     "f": "ESPN",
+     "u": "https://espn.com/nba/story/_/id/50913274/sixers-jaylen-brown-hamstring-management-vs-kings"
     },
     {
      "t": "Sacramento no tendrá a Keegan Murray ni a Leaky Black.",
@@ -6433,9 +6441,9 @@
    "p": {
     "id": "UV",
     "l": 125.5,
-    "t": "El ataque de Filadelfia es de la parte baja de la liga, y Embiid y LeBron están en duda con otro juego al día siguiente.",
-    "p": 0.723,
-    "c": 73,
+    "t": "Filadelfia juega sin Jaylen Brown, con Embiid y LeBron en duda, y su ataque ya era de la parte baja de la liga.",
+    "p": 0.748,
+    "c": 76,
     "n": "76ers menos de 125.5 puntos"
    }
   },
@@ -6486,5 +6494,5 @@
    }
   }
  },
- "hecho": 1798591557200
+ "hecho": 1798594875688
 }
