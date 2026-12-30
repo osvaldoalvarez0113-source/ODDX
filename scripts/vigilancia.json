@@ -98,7 +98,7 @@
   {
    "id": "alero-nba",
    "desde": "2027-04-15T14:00:00Z",
-   "que": "volver a medir si el rival anota más de lo que da la línea cuando falta un alero titular (NBA 2026-27)",
+   "que": "volver a medir los puntos de un equipo de NBA contra su línea según las bajas (puntos_bajas.py) con la temporada 2026-27, solo con bajas que se sabían antes del juego",
    "doc": "MEDICION-BAJAS-POSICION-2026-12.md"
   },
   {

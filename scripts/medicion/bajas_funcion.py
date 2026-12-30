@@ -40,3 +40,22 @@ for n, c in (('suplente bueno', 1), ('suplente flojo', 0)):
     al = [(m[2], (x[2] - x[3] - (x[4] - x[5])) * s, (x[2] - x[3] - (x[6] - x[7])) * s, x[1 if s > 0 else 0][1]) for x in F for m, s in ((x[0], 1), (x[1], -1)) if m[1] == 1 and m[2] is not None]; md = np.median([q[0] for q in al]); w = np.array([q[1:3] for q in al if (q[0] >= md) == bool(c) and q[3] <= 1])
     print(f'  {n}: {len(w)} juegos, contra el modelo {w[:, 0].mean():+.1f} ± {2 * w[:, 0].std() / len(w) ** .5:.1f}, contra la línea {w[:, 1].mean():+.1f} ± {2 * w[:, 1].std() / len(w) ** .5:.1f}')
 a = lambda k: np.array(RE[k], float).mean(0); print('\nEL QUE ENTRA (promedio normal → esa noche)', len(RE['min']), 'veces\n  minutos', a('min').round(1), ' puntos', a('pts').round(1), ' producción', a('prod').round(1), '\n  el que falta: puntos y minutos', a('porte').round(1), ' producción', a('fal').round(1), '\n  cada uno de los otros titulares, puntos', a('otros').round(1))
+# ---------------- ¿Metida en la cuenta acierta más? Pesos con las temporadas anteriores, prueba en la siguiente
+import math
+Phi = np.vectorize(lambda x: .5 * (1 + math.erf(x / 2 ** .5))); T = np.array([x[8] for x in F]); mar = np.array([x[2] - x[3] for x in F], float); gana = mar > 0
+fn = np.array([[x[0][0][k] - x[1][0][k] for k in FN] for x in F], float); nu = np.array([[x[0][1] - x[1][1]] for x in F], float)
+VJ = {}   # producción que falta entre los 5, como la cuenta de la app
+def prueba(nom, base, sd, X):
+    a0 = a1 = n = 0; l0 = l1 = 0.; tt = []
+    for q in sorted(set(T))[1:]:
+        e, m = T < q, T == q; b, *_ = np.linalg.lstsq(X[e], (mar - base)[e], rcond=None); p0, p1 = Phi(base[m] / sd), Phi((base[m] + X[m] @ b) / sd); y = gana[m]; L = lambda p: -np.log(np.clip(np.where(y, p, 1 - p), 1e-6, 1))
+        a0 += ((p0 > .5) == y).sum(); a1 += ((p1 > .5) == y).sum(); n += m.sum(); l0 += L(p0).sum(); l1 += L(p1).sum(); tt.append(((p1 > .5) == y).sum() - ((p0 > .5) == y).sum())
+    print(f'  {nom:44s} aciertos {100 * a0 / n:.2f}% → {100 * a1 / n:.2f}%   pérdida {l0 / n:.4f} → {l1 / n:.4f}   por temporada {[int(z) for z in tt]}  ({n} juegos)')
+mo = np.array([x[4] - x[5] for x in F]); li = np.array([x[6] - x[7] for x in F]); print('\n¿SUBE LOS ACIERTOS?  Quién gana')
+prueba('modelo + cuántos titulares faltan', mo, 13., nu); prueba('modelo + cuántos + función', mo, 13., np.c_[nu, fn]); prueba('PRECIO + cuántos titulares faltan', li, 12.75, nu); prueba('PRECIO + cuántos + función', li, 12.75, np.c_[nu, fn])
+print('Puntos de un equipo, más o menos que la línea (sin ajuste es 50%)'); A, Y, TT = [], [], []
+for x in F:
+    for m, o, s, e in ((x[0], x[1], x[2], x[6]), (x[1], x[0], x[3], x[7])): A.append([1] + [m[0][k] for k in FN] + [m[1]] + [o[0][k] for k in FN] + [o[1]]); Y.append(s - e); TT.append(x[8])
+A, Y, TT = np.array(A, float), np.array(Y), np.array(TT); D_ = []
+for q in sorted(set(TT))[1:]: b, *_ = np.linalg.lstsq(A[TT < q], Y[TT < q], rcond=None); D_ += [(d, y, q) for d, y in zip(A[TT == q] @ b, Y[TT == q]) if y]
+for c in (0, .5, 1, 1.5): w = [((d > 0) == (y > 0), q) for d, y, q in D_ if abs(d) >= c]; h = np.mean([z[0] for z in w]); print(f'  si el ajuste mueve {c}+ puntos: {len(w)} veces, acierta {100 * h:.1f}% (z {(h - .5) * 2 * len(w) ** .5:+.1f})  por temporada', [round(100 * float(np.mean([z[0] for z in w if z[1] == q])), 1) for q in sorted({z[1] for z in w})])

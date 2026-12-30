@@ -132,6 +132,13 @@ Pregunta de Osvaldo: ¿no depende de su función? Sí. Guion: `scripts/medicion/
 - Encima de la línea casi no queda nada (|z| ≤ 2.4). Con suplente bueno o flojo, la diferencia (0.8) puede ser suerte.
 - No se midió por qué lado se ataca ni quién controla la pelota: el archivo no trae zonas ni posesiones por jugador.
 
+**¿Metida en la cuenta acierta más?** (pesos con temporadas anteriores, prueba en la siguiente)
+
+- Quién gana: modelo 66.04% → 66.15%; con el precio, 68.19% → 68.19%. No.
+- Puntos de un equipo contra su línea (`scripts/medicion/puntos_bajas.py`): 52.2% con quién jugó de verdad (z 4.1), pero **51.2% (z 2.2) contando solo las bajas que ya venían del juego
+  anterior** y 51% en 2026-27, que no se usó para nada (635 filas). Cuando el ajuste es grande (1.5+ puntos) da 56%, 54% y 17 casos en 2026-27: vive en buena parte de bajas de última hora
+  que el teléfono no sabría a tiempo. **No se aplica; en vigilancia** (`vigilancia.json`, `alero-nba`): hace falta la lista de bajas guardada antes de cada juego.
+
 ```
 5810 juegos
 
@@ -153,4 +160,41 @@ EL QUE ENTRA (promedio normal → esa noche) 4152 veces
   minutos [19.3 25.1]  puntos [ 7.6 10.2]  producción [11.1 14.9] 
   el que falta: puntos y minutos [17.6 31.4]  producción 24.3 
   cada uno de los otros titulares, puntos [16.7 17.3]
+
+¿SUBE LOS ACIERTOS?  Quién gana
+  modelo + cuántos titulares faltan            aciertos 66.04% → 66.15%   pérdida 0.6157 → 0.6104   por temporada [-4, -10, 3, 16]  (4650 juegos)
+  modelo + cuántos + función                   aciertos 66.04% → 66.15%   pérdida 0.6157 → 0.6086   por temporada [-3, -4, 7, 5]  (4650 juegos)
+  PRECIO + cuántos titulares faltan            aciertos 68.19% → 68.19%   pérdida 0.5913 → 0.5920   por temporada [0, 0, 0, 0]  (4650 juegos)
+  PRECIO + cuántos + función                   aciertos 68.19% → 68.19%   pérdida 0.5913 → 0.5921   por temporada [-2, -1, 3, 0]  (4650 juegos)
+Puntos de un equipo, más o menos que la línea (sin ajuste es 50%)
+  si el ajuste mueve 0+ puntos: 9169 veces, acierta 52.2% (z +4.3)  por temporada [51.6, 50.3, 53.3, 53.8]
+  si el ajuste mueve 0.5+ puntos: 4940 veces, acierta 52.0% (z +2.8)  por temporada [51.5, 51.7, 52.0, 53.2]
+  si el ajuste mueve 1+ puntos: 1892 veces, acierta 52.8% (z +2.4)  por temporada [51.6, 51.6, 53.6, 54.6]
+  si el ajuste mueve 1.5+ puntos: 888 veces, acierta 56.3% (z +3.8)  por temporada [55.9, 51.3, 60.1, 59.2]
+
+==== puntos_bajas.py ====
+{2021: 2320, 2022: 2318, 2023: 2326, 2024: 2332, 2025: 2324, 2026: 644} filas (2 por juego)
+
+0) Control: solo «la línea se queda corta», sin mirar bajas
+  mueve 0+: 9804 veces, 50.6% (z +1.0) {2022: '51% de 2298', 2023: '50% de 2298', 2024: '51% de 2293', 2025: '51% de 2280', 2026: '49% de 635'}
+
+1) Con quién jugó de verdad
+  mueve 0+: 9804 veces, 52.2% (z +4.1) {2022: '52% de 2298', 2023: '50% de 2298', 2024: '53% de 2293', 2025: '54% de 2280', 2026: '51% de 635'}
+  mueve 1+: 1962 veces, 52.3% (z +1.9) {2022: '52% de 529', 2023: '52% de 463', 2024: '54% de 455', 2025: '55% de 445', 2026: '39% de 70'}
+  mueve 1.5+: 905 veces, 56.0% (z +3.5) {2022: '56% de 270', 2023: '51% de 236', 2024: '60% de 208', 2025: '59% de 174', 2026: '41% de 17'}
+  mueve 2+: 417 veces, 54.7% (z +1.8) {2022: '56% de 169', 2023: '54% de 114', 2024: '54% de 81', 2025: '61% de 46', 2026: '14% de 7'}
+
+2) Solo bajas que ya venían del juego anterior (se saben seguro antes)
+  mueve 0+: 9804 veces, 51.2% (z +2.2) {2022: '53% de 2298', 2023: '51% de 2298', 2024: '51% de 2293', 2025: '50% de 2280', 2026: '50% de 635'}
+  mueve 1+: 1233 veces, 53.5% (z +2.3) {2022: '55% de 327', 2023: '53% de 420', 2024: '50% de 254', 2025: '56% de 200', 2026: '53% de 32'}
+  mueve 1.5+: 474 veces, 54.4% (z +1.8) {2022: '54% de 215', 2023: '52% de 161', 2024: '56% de 63', 2025: '63% de 30', 2026: '60% de 5'}
+  mueve 2+: 163 veces, 49.1% (z -0.2) {2022: '51% de 78', 2023: '46% de 68', 2024: '50% de 14', 2025: '67% de 3'}
+
+3) Con las del juego anterior, juegue o no hoy (se sabe el día antes)
+  mueve 0+: 9804 veces, 50.6% (z +1.0) {2022: '51% de 2298', 2023: '51% de 2298', 2024: '50% de 2293', 2025: '51% de 2280', 2026: '49% de 635'}
+  mueve 1+: 1161 veces, 52.5% (z +1.6) {2022: '52% de 326', 2023: '54% de 389', 2024: '49% de 213', 2025: '56% de 200', 2026: '48% de 33'}
+  mueve 1.5+: 449 veces, 51.7% (z +0.7) {2022: '51% de 206', 2023: '51% de 166', 2024: '58% de 48', 2025: '55% de 20', 2026: '44% de 9'}
+  mueve 2+: 92 veces, 51.1% (z +0.2) {2022: '57% de 46', 2023: '53% de 38', 2024: '17% de 6', 2026: '0% de 2'}
+
+pesos (todas): {'fijo': np.float64(-0.42), 'suyo anota': np.float64(-0.62), 'suyo reparte': np.float64(-0.02), 'suyo rebotea': np.float64(0.02), 'suyos cuántos': np.float64(0.45), 'rival anota': np.float64(0.04), 'rival reparte': np.float64(-0.83), 'rival rebotea': np.float64(0.39), 'rival cuántos': np.float64(0.51)}
 ```
