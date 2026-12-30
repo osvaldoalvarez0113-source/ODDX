@@ -30,3 +30,7 @@
 {"e":"resultado","a":"2026-12-30T21:52:13Z","tipo":"p","key":"fut/eng.1/401879191","ts":"2026-12-30T19:30:00Z","t":"Gana Arsenal","lado":"V","l":null,"res":1,"fin":"1–2","h":"1052dcd7c00c5e64"}
 {"e":"resultado","a":"2026-12-30T21:52:13Z","tipo":"p","key":"fut/eng.1/401878730","ts":"2026-12-30T19:30:00Z","t":"Gana Brentford","lado":"V","l":null,"res":1,"fin":"1–3","h":"a154e32e3c45e652"}
 {"e":"resultado","a":"2026-12-30T21:52:13Z","tipo":"p","key":"fut/eng.1/401879191","ts":"2026-12-30T19:30:00Z","t":"Más de 1.5","lado":"M","l":1.5,"res":1,"fin":"1–2","h":"d8bc19618ee6ed27"}
+{"e":"sale","a":"2026-12-30T22:21:17Z","tipo":"p","key":"nba/401910220","ts":"2026-12-31T00:00:00Z","dep":"nba","liga":"NBA","par":"Pelicans – Pistons","t":"Pistons gana por más de 3.5","lado":"ML","l":3.5,"p":0.703,"c":73,"kal":true,"dice":"es","ver":"482d382225","h":"2d38650d1ff6cb32"}
+{"e":"cambia","a":"2026-12-30T22:21:17Z","tipo":"p","key":"nba/401910222","ts":"2026-12-31T01:00:00Z","dep":"nba","liga":"NBA","par":"Celtics – Bulls","t":"Celtics gana por más de 8.5","lado":"MV","l":8.5,"p":0.613,"c":64,"kal":true,"dice":"es","ver":"482d382225","h":"a2577ede4c35b104"}
+{"e":"resultado","a":"2026-12-30T22:21:17Z","tipo":"p","key":"fut/eng.1/401879189","ts":"2026-12-30T20:15:00Z","t":"Gana Chelsea","lado":"V","l":null,"res":1,"fin":"0–4","h":"73ac59d4ec15a4aa"}
+{"e":"resultado","a":"2026-12-30T22:21:17Z","tipo":"p","key":"fut/eng.1/401879194","ts":"2026-12-30T20:15:00Z","t":"Aston Villa o empate","lado":"LE","l":null,"res":0,"fin":"2–5","h":"0a90bef992b5edb0"}
