@@ -15,6 +15,7 @@ on:
     paths:
       - scripts/lesiones.js
       - scripts/roles.js
+      - scripts/foto_nba.js
       - .github/workflows/lesiones.yml
 
 permissions:
@@ -48,8 +49,10 @@ jobs:
           URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           # conserva los archivos de los deportes que esta corrida no pudo traer
           mkdir -p /tmp/datos && cd /tmp/datos && git init -q -b datos
-          git fetch -q --depth 1 "$URL" datos 2>/dev/null && git checkout -q FETCH_HEAD -- . 2>/dev/null || true
+          # si la rama existe y no se pudo leer, no se sube: el push -f borraría la foto de bajas (foto-nba.json), que no se puede volver a bajar
+          if git fetch -q --depth 1 "$URL" datos 2>/dev/null; then git checkout -q FETCH_HEAD -- .; elif git ls-remote --heads "$URL" datos | grep -q datos; then echo "::warning::no pude leer la rama datos: no subo nada"; exit 0; fi
           cp "$GITHUB_WORKSPACE"/salida/*.json .
+          node "$GITHUB_WORKSPACE"/scripts/foto_nba.js "$GITHUB_WORKSPACE"/salida/lesiones-nba.json "$GITHUB_WORKSPACE"/salida/odds-nba.json foto-nba.json || echo "::warning::la foto de NBA falló"
           git config user.name "lesiones-ova" && git config user.email "lesiones-ova@users.noreply.github.com"
           git add -A && git commit -q -m "lesionados $(date -u +%FT%TZ)" || exit 0
           git push -q -f "$URL" datos

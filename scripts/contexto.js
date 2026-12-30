@@ -11,6 +11,12 @@ const pide = u => MEM[u] = MEM[u] || C.callado(C.pedir(u)), eqs = g => [g.h, g.a
 function bajas(l, rol) {
   return l.map(x => { const r = rol(x.n); return { k: r && r.k != null ? r.k : -1, t: x.n + ': ' + [x.e, r ? B.dice(r) : 'sin datos de cuánto juega', x.c, x.r ? 'ESPN calcula que vuelve el ' + x.r : ''].filter(Boolean).map(t => String(t).replace(/\.$/, '')).join('. ') }; }).sort((a, b) => b.k - a.k).slice(0, 14).map(x => x.t);
 }
+/* qué pierde el equipo según la FUNCIÓN del que falta (NBA, 29-dic-2026, idea de Osvaldo; docs/MEDICION-BAJAS-POSICION-2026-12.md). fn = valores-nba.json → fn[id]; l = [{n, e, dud}] */
+const PIERDE = { anota: ['el que más anota', 'puntos', 'el equipo anota menos y la defensa queda casi igual'], reparte: ['el que más reparte', 'asistencias', 'baja un poco lo que anotan los dos'], rebotea: ['el que más rebotea', 'rebotes', 'anotan casi igual, pero el rival les anota más'] };
+function quePierde(fn, l) {
+  if (!fn) return []; const o = {}; Object.keys(PIERDE).forEach(k => { const n = fn[k] && fn[k][0], b = n && (l || []).find(x => B.limpia(x.n) === B.limpia(n)); if (!b || /probable/i.test(b.e)) return; const z = o[n] = o[n] || { d: b.dud || !/^(out|injured|susp|doubt)/i.test(b.e), q: [], p: [] }; z.q.push(PIERDE[k][0] + ' (' + fn[k][1] + ' ' + PIERDE[k][1] + ' por juego)'); z.p.push(PIERDE[k][2]); });
+  return Object.keys(o).map(n => (o[n].d ? 'En duda ' : 'Falta ') + n + ', ' + o[n].q.join(' y ') + '. Sin alguien así, lo normal: ' + o[n].p.join('; ') + '.');
+}
 /* los importantes de un equipo que NO están en la lista de bajas: hay que confirmar que juegan */
 function confirmar(E, fuera, max) {
   if (!E) return []; const ya = (fuera || []).map(B.limpia);
@@ -61,6 +67,7 @@ async function expediente(g, js) {
   } else if (g.dep !== 'mlb') {
     const eq = id => Object.values((les && les.equipos) || {}).find(z => String(z.id) === id), lista = e => { const m = {}; (((r.injuries || []).find(z => String((z.team || {}).id) === e.id) || {}).injuries || []).forEach(i => { const n = (i.athlete || {}).displayName; if (n) m[B.limpia(n)] = { n, e: i.status, dud: C.vuelve(i, g.ts) }; }); ((eq(e.id) || {}).l || []).forEach(x => { const q = m[B.limpia(x.n)]; if (q) { q.c = /…$/.test(x.c || '') || (x.c || '').length > 20 ? x.c : ''; q.r = x.r; } }); return Object.values(m).filter(x => !/active$/i.test(x.e || '') || /inactive/i.test(x.e)); };
     pon('bajas_y_cuanto_pesan', () => por(e => bajas(lista(e).map(x => ({ n: x.n, e: x.e + (x.dud ? ', pero puede volver hoy: confírmalo' : ''), c: x.c, r: x.dud ? '' : x.r })), rolDe(e.id))));
+    if (val) pon('que_pierde_cada_equipo', () => por(e => quePierde((val.fn || {})[e.id], lista(e))));
     pon('confirma_si_juegan', () => por(e => { const f = lista(e).map(x => B.limpia(x.n)); if (val) return ((val.eq || {})[e.id] || []).filter(z => !f.includes(B.limpia(z[1]))).slice(0, 5).map(z => z[1] + ' (juega ' + Math.round(z[3]) + ' minutos)'); const L = ((r.leaders || []).find(z => String((z.team || {}).id) === e.id) || {}).leaders || [], u = {}; L.forEach(k => { const a = (k.leaders || [])[0]; if (a && a.athlete && !f.includes(B.limpia(a.athlete.displayName))) u[a.athlete.displayName] = (u[a.athlete.displayName] || []).concat((k.displayName || k.name) + ' ' + a.displayValue); }); return Object.entries(u).slice(0, 5).map(([n, t]) => n + ' (' + t.join('; ') + ')'); }));
   }
   if (g.dep === 'nhl') pon('porteros_de_hoy', () => por(e => { const j = ((les && les.juegan) || []).find(z => String(z.id) === g.id), n = j && (e === g.h ? j.gh : j.ga); if (!n) return 'todavía sin anunciar: búscalo'; return porteroTxt(n, r, e.id, (j.cambios || []).find(c => c.ahora === n)); }));
@@ -72,4 +79,4 @@ async function expediente(g, js) {
   if (fut) { const c = await Promise.all(eqs(g).map(async e => { const j = await pide(S + 'soccer/all/teams/' + e.id + '/schedule?fixture=true'), n = ((j && j.events) || []).filter(v => Date.parse(v.date) > g.ts + 36e5).sort((a, b) => Date.parse(a.date) - Date.parse(b.date))[0], u = C.estado(r, e.id).ult[0], d = n && Math.round((Date.parse(n.date) - g.ts) / D); return [e.c, [u ? 'jugó hace ' + Math.round((g.ts - u.ts) / D) + ' días' : '', n ? 'vuelve a jugar en ' + d + (d === 1 ? ' día' : ' días') + ' (' + n.name + ((n.league || {}).name ? ', ' + n.league.name : '') + ')' + (d <= 4 ? ': puede rotar' : '') : ''].filter(Boolean).join('; ')]; })); pon('cansancio_y_calendario', () => Object.fromEntries(c.filter(x => x[1]))); }
   return o;
 }
-module.exports = { expediente, registro, record, numeros, bajas, confirmar, caraACara, movimiento, clima, porteroTxt };
+module.exports = { quePierde, expediente, registro, record, numeros, bajas, confirmar, caraACara, movimiento, clima, porteroTxt };

@@ -20,6 +20,7 @@ Es una tarea programada de Claude («Agente de lecturas de OVA»): cada hora de 
 Osvaldo pidió pasarles todo lo que ayude a decidir mejor. Si una pieza no sale es que no hay dato: no la inventes.
 
 - `bajas_y_cuanto_pesan` (NBA, NHL, NFL) e `importantes_que_hoy_no_empiezan` (fútbol, con alineación): qué juega cada uno y si es clave, importante, rotación o juega poco. Una baja «clave» de esta semana cambia el partido; la de uno que «solo jugó 3 de 31» no, porque el equipo lleva meses sin él. Dilo así.
+- **Di qué pierde el equipo, no solo quién falta (29-dic-2026, pedido por Osvaldo).** Si la baja importa, una frase con su función y por dónde se nota: «sin el que rebotea, por ahí les pueden anotar más», «sin el lateral que sube, atacan menos por ese lado». En NBA viene hecho en `que_pierde_cada_equipo` (medido en 5,810 juegos); en los demás deportes sácalo de su posición y de lo que digan las noticias, y si es idea tuya dilo como posibilidad. El precio ya cuenta la baja: sirve para explicar el partido, no para escoger por eso solo. No pongas los números de cuánto baja.
 - `confirma_si_juegan`: los que más pesan y nadie da por fuera. **Es lo primero que se busca.** Si uno de ellos está en duda, eso vale más que cualquier racha.
 - `porteros_de_hoy` (NHL): si dice SUPLENTE o cambió, ponlo en la lectura.
 - `titulares_de_hoy` (fútbol): con esto ya no hace falta adivinar la alineación.
