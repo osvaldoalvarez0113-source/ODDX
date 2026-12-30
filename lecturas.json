@@ -1057,74 +1057,6 @@
     "n": "Brentford o empate"
    }
   },
-  "401878732": {
-   "t": 1798313953109,
-   "n1": 1798281645679,
-   "l": [
-    "Ya salieron las alineaciones y Haaland es titular: no le tocó descanso. El City va a querer la pelota, con Semenyo y Doku por fuera, y deja en la banca a Cherki y Foden. Kovacic sigue siendo la baja clara.",
-    "Newcastle viene fuerte: ganó cuatro de sus últimos cinco de liga, el último 4-1 en Brentford. Lo raro es que en su casa ha sacado pocos puntos. Dan Burn se recuperó del tobillo y juega; Botman y Dedic quedan en la banca. Sin Wissa, sancionado, arriba arranca Fernández-Pardo, y Miley aparece en la defensa, donde falta Livramento.",
-    "Lo que no cuadra es ver al City como favorito claro: no pierde en liga hace seis partidos, pero lleva cuatro salidas sin ganar y fuera de casa crea bastante menos. Me imagino un partido abierto, con gol de los dos y sin dueño claro."
-   ],
-   "f": {
-    "l": [
-     [
-      "Yoane Wissa",
-      "fuera, sancionado"
-     ],
-     [
-      "Tino Livramento",
-      "fuera, lesión"
-     ],
-     [
-      "Ewen Jaouen",
-      "fuera, lesión"
-     ],
-     [
-      "Dan Burn",
-      "disponible, es titular"
-     ],
-     [
-      "Amar Dedic",
-      "disponible, en la banca"
-     ],
-     [
-      "Sven Botman",
-      "disponible, en la banca"
-     ]
-    ],
-    "v": [
-     [
-      "Mateo Kovacic",
-      "fuera, vuelve hasta el año nuevo"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Haaland y Dan Burn son titulares; Botman, Cherki y Foden empiezan en la banca.",
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/newcastle-vs-man-city-confirmed-lineups-26-december.html"
-    },
-    {
-     "t": "Wissa se pierde el partido por acumular amarillas y Livramento por lesión.",
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/soccer/newcastle-vs-manchester-city-lineups-confirmed-team-news"
-    },
-    {
-     "t": "El City lleva cuatro salidas de liga sin ganar, pero ha marcado en sus últimos 35 partidos de liga contra Newcastle.",
-     "f": "Opta Analyst",
-     "u": "https://theanalyst.com/articles/newcastle-vs-man-city-prediction-premier-league-preview-12-2026"
-    }
-   ],
-   "p": {
-    "id": "bt",
-    "l": null,
-    "t": "Con Haaland de titular el City casi siempre le marca a Newcastle, y Newcastle llega con gol frente a un City que fuera de casa no está cerrando los partidos.",
-    "p": 0.607,
-    "c": 65,
-    "n": "Ambos anotan"
-   }
-  },
   "401878735": {
    "t": 1798396727689,
    "n1": 1798375193734,
@@ -1556,22 +1488,22 @@
    }
   },
   "401879189": {
-   "t": 1798630786247,
+   "t": 1798659554484,
    "n1": 1798630786247,
    "l": [
-    "Ipswich es último, lleva 11 partidos sin ganar y juega con técnico interino, Sone Aluko. Con él sacó un empate sin goles ante Brentford. Lo lógico es que se cierre y busque aguantar, porque adelante casi no llega: se quedó en cero en 4 de sus últimos 5.",
-    "Chelsea tiene mucho más, pero la pregunta es João Pedro. Metió los tres en Coventry y salió con una molestia en la rodilla; Xabi Alonso dijo que había que esperar. Si no está, pierde a su goleador del momento y jugaría Welbeck. Atrás vuelve Colwill, que ya cumplió su sanción.",
-    "Con Emersonn, el goleador de Ipswich, las fuentes se contradicen: una lo da listo, otra fuera por la rodilla y otra en duda. Me imagino a Chelsea con la pelota y a Ipswich metido atrás. Lo que puede romper ese guion es un gol temprano, porque a Ipswich le crean mucho y tendría que abrirse."
+    "Ya hay alineaciones y trae sorpresa: João Pedro no empieza. Está en la banca por la molestia en la rodilla que se llevó de Coventry. En su lugar debuta Chizaram Ezenwata, delantero de 18 años que venía metiendo goles en las categorías juveniles. Welbeck ni está en la lista, y no encontré el motivo.",
+    "Sin João Pedro, Chelsea pierde a su goleador del momento, y es posible que le cueste más cerrar las jugadas con un chico que estrena. Lo que no pierde es quien le ponga la pelota: Palmer, Neto y Rogers sí salen. Atrás vuelve Colwill y en el medio entra Lavia.",
+    "Ipswich es último, sigue con el interino Sone Aluko y deja en la banca a Emersonn; arriba va Akpom. Casi no llega al arco, así que me lo imagino metido atrás y Chelsea con la pelota. Lo que rompe ese guion es un gol temprano, o que João Pedro entre en el segundo tiempo con espacios."
    ],
    "f": {
     "l": [
      [
       "Emersonn",
-      "en duda, las fuentes se contradicen"
+      "disponible"
      ],
      [
       "Exequiel Palacios",
-      "en duda, muslo"
+      "fuera de la lista; era duda por el muslo"
      ],
      [
       "Darnell Furlong",
@@ -1581,7 +1513,11 @@
     "v": [
      [
       "João Pedro",
-      "en duda, rodilla"
+      "en la banca, molestia en la rodilla"
+     ],
+     [
+      "Danny Welbeck",
+      "fuera de la lista, sin motivo conocido"
      ],
      [
       "Levi Colwill",
@@ -1607,26 +1543,21 @@
    },
    "n": [
     {
-     "t": "João Pedro salió con una molestia en la rodilla tras sus tres goles en Coventry y está por decidirse.",
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/ipswich-town-vs-chelsea-lineups-team-news-joao-pedro-colwill-30-december.html"
+     "t": "Ezenwata, de 18 años, debuta como delantero titular; João Pedro está en la banca y vuelve Colwill.",
+     "f": "Chelsea FC",
+     "u": "https://www.chelseafc.com/en/news/article/confirmed-chelsea-line-up-vs-ipswich-town-301226"
     },
     {
-     "t": "Colwill vuelve de su sanción; James, Hato, Anselmino y Emegha siguen fuera.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/soccer/articles/ipswich-town-vs-chelsea-premier-051900350.html"
-    },
-    {
-     "t": "Ipswich viene de empatar sin goles con Brentford y sigue último.",
+     "t": "João Pedro no empieza por un problema menor en la rodilla; Ipswich pone a Akpom y deja a Emersonn en la banca.",
      "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/ipswich-town/relegation-battle/preview/ipswich-vs-chelsea-prediction-team-news-lineups_611973.html"
+     "u": "https://www.sportsmole.co.uk/football/chelsea/news/ipswich-chelsea-starting-lineups-confirmed-alonso-hands-shock-start-to-blues-teenager_612125.html"
     }
    ],
    "p": {
     "id": "u35",
     "l": null,
-    "t": "Ipswich se quedó en cero en 4 de sus últimos 5 y viene de un 0-0 con su técnico interino; para pasar de tres, Chelsea tendría que hacer casi todo.",
-    "p": 0.695,
+    "t": "João Pedro empieza en la banca y arriba debuta un chico de 18 años, contra un Ipswich que se quedó en cero en 4 de sus últimos 5.",
+    "p": 0.696,
     "c": 70,
     "n": "Menos de 3.5"
    }
@@ -1903,12 +1834,12 @@
    }
   },
   "401879194": {
-   "t": 1798630786247,
+   "t": 1798659554484,
    "n1": 1798630786247,
    "l": [
-    "Liverpool llega remendado. Kerkez está suspendido, Gravenberch sigue fuera, y Van Dijk, Gakpo y Barcola son duda después de perderse el empate con el Hull. Además hay enfermos en el grupo y Iraola dijo que no podía saber quiénes llegarán. La buena noticia es que vuelve Ronald Araujo.",
-    "Sin Kerkez pierde al lateral izquierdo de casi siempre, y es posible que por ese lado ataque menos y quede más expuesto. Villa ganó sus últimos tres de liga y tiene arriba a Jackson; Alysson podría volver tras faltar por motivos personales.",
-    "Ojo, que Villa también tiene huecos: en el medio no están Onana, Goretzka ni João Gomes, este último por sanción, y Lindelöf es duda atrás. Con ese medio corto, Liverpool puede tener la pelota y tirar bastante. Y en su casa Villa mete mucho menos y empata seguido. Lo veo parejo, con ocasiones para los dos."
+    "Ya hay alineaciones. Liverpool sale sin Van Dijk, por la rodilla, y sin Gakpo, que viene de estar enfermo; ninguno está ni en la banca. Kerkez está suspendido y Tsimikas ocupa su lugar. Atrás juegan Araujo, que vuelve, y Jacquet. Lo bueno es arriba: Barcola llegó a tiempo y empieza con Isak y Wirtz.",
+    "Sin Van Dijk pierde al que manda en la defensa y mucho juego por arriba, y es posible que Jackson lo aproveche. Sin Kerkez, puede atacar menos por la izquierda. Villa tampoco está completo: Lindelöf quedó fuera de la lista y Alysson, su goleador, espera en la banca. En el medio siguen sin Onana, Goretzka ni João Gomes.",
+    "Me imagino a Liverpool con más pelota y más tiros, porque a Villa le faltan medios, y a Villa haciendo daño con su puntería cuando salga rápido. Lo que no cuadra es que Villa mete mucho menos en su casa. Lo veo parejo, con ocasiones para los dos."
    ],
    "f": {
     "l": [
@@ -1926,14 +1857,22 @@
      ],
      [
       "Victor Lindelöf",
-      "en duda, muslo"
+      "fuera de la lista; era duda por el muslo"
      ],
      [
       "Alysson",
-      "en duda, faltó por motivos personales"
+      "disponible"
      ]
     ],
     "v": [
+     [
+      "Virgil van Dijk",
+      "rodilla"
+     ],
+     [
+      "Cody Gakpo",
+      "enfermedad y golpe"
+     ],
      [
       "Milos Kerkez",
       "suspendido"
@@ -1955,16 +1894,12 @@
       "tendón de Aquiles"
      ],
      [
-      "Virgil van Dijk",
-      "en duda, rodilla"
-     ],
-     [
-      "Cody Gakpo",
-      "en duda, enfermedad"
+      "Víctor Muñoz",
+      "fuera de la lista"
      ],
      [
       "Bradley Barcola",
-      "en duda, golpe"
+      "disponible"
      ],
      [
       "Ronald Araujo",
@@ -1974,21 +1909,21 @@
    },
    "n": [
     {
-     "t": "Liverpool pierde a Kerkez por sanción, recupera a Araujo y tiene varios jugadores enfermos.",
-     "f": "Liverpool FC",
-     "u": "https://www.liverpoolfc.com/news/aston-villa-v-liverpool-team-news-december-2026"
+     "t": "Barcola empieza; Van Dijk y Gakpo no están en la lista, y Alysson va a la banca de Villa.",
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/aston-villa-vs-liverpool-confirmed-lineups-30-december.html"
     },
     {
-     "t": "Van Dijk, Gakpo y Barcola son duda; Villa no tiene a Onana, Goretzka ni João Gomes.",
-     "f": "ESPN",
-     "u": "https://www.espn.com/soccer/story/_/id/50899447/liverpool-vs-aston-villa-team-news-injury-updates"
+     "t": "Van Dijk sigue fuera por la rodilla y Kerkez cumple sanción por su quinta amarilla.",
+     "f": "Brit Brief",
+     "u": "https://britbrief.co.uk/sports/football/liverpool-xi-vs-aston-villa-team-news-injury-latest.html"
     }
    ],
    "p": {
     "id": "LX",
     "l": null,
-    "t": "Liverpool viaja sin Kerkez ni Gravenberch y con enfermos en el grupo, contra un Villa que ganó sus últimos tres de liga.",
-    "p": 0.619,
+    "t": "Confirmado: Liverpool juega sin Van Dijk, Kerkez ni Gakpo, con una defensa cambiada, y Villa ganó sus últimos tres de liga.",
+    "p": 0.614,
     "c": 63,
     "n": "Aston Villa o empate"
    }
@@ -3988,12 +3923,12 @@
    }
   },
   "401893030": {
-   "t": 1798638307746,
+   "t": 1798659554484,
    "n1": 1798638307746,
    "l": [
-    "A los Islanders les falta Bo Horvat, su centro principal, y también Palmieri y Duclair. Sin ellos pierden gol y los minutos difíciles del centro; Barzal pasó al medio para tapar el hueco. La buena noticia es atrás: Ryan Pulock apunta a volver tras 18 juegos fuera, y el novato fuerte de la defensa, Schaefer, sale en la alineación prevista.",
-    "Washington tira más y deja tirar poco, y tiene más puntería. Viene de ganarle a Edmonton 4-2 el lunes. Su punto flojo es el portero: a Logan Thompson le entran más de los que deberían. Kyrou está en duda.",
-    "La pregunta es la portería local. Sorokin se perdió los últimos tres juegos y su técnico ve bien su regreso, pero no encontré confirmado que empiece; si no, va Varlamov, que ganó 2-1 el domingo. Me imagino un juego cerrado, con Washington teniendo más el disco y los Islanders viviendo de su portero."
+    "A los Islanders les falta Bo Horvat, su centro principal, y también Palmieri, Duclair y Chaffee. Sin Horvat pierden gol y los minutos difíciles del centro; Barzal pasó al medio para tapar el hueco. Atrás mejoran: Ryan Pulock ya salió de la lista de lesionados y apunta a jugar por primera vez desde el 19 de noviembre.",
+    "En la portería, la NHL espera a Sorokin, que faltó tres juegos y practicó el martes, pero todavía no está confirmado. Si no sale, va Varlamov. Eso cambia mucho, porque Sorokin es de lo mejor que tienen y les tapa los tiros que permiten.",
+    "Washington tira más, deja tirar poco y tiene más puntería; Tuch, Strome y Hutson salen en su alineación prevista. Kyrou se decide a última hora y no aparece en las líneas. Su punto flojo es Logan Thompson, el portero que se espera: le entran más de los que deberían. Me imagino a Washington con más disco y a los Islanders viviendo de su portero."
    ],
    "f": {
     "l": [
@@ -4015,11 +3950,11 @@
      ],
      [
       "Alexander Romanov",
-      "lesionado"
+      "rodilla"
      ],
      [
       "Ilya Sorokin",
-      "en duda, puede volver hoy"
+      "en duda, se espera que empiece"
      ],
      [
       "Ryan Pulock",
@@ -4029,32 +3964,32 @@
     "v": [
      [
       "Jordan Kyrou",
-      "en duda"
+      "en duda, se decide a última hora"
      ],
      [
       "Boone Jenner",
-      "lesionado"
+      "dedo, operado"
      ]
     ]
    },
    "n": [
     {
-     "t": "Pulock salió de la lista de lesionados y Sorokin, que faltó tres juegos, apunta a volver.",
+     "t": "Se espera que Sorokin y Pulock vuelvan hoy; Kyrou se decide a última hora.",
      "f": "NHL.com",
-     "u": "https://www.nhl.com/islanders/news/game-preview-islanders-vs-capitals-dec-30-2026"
+     "u": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-30-2026"
     },
     {
-     "t": "Horvat quedó en la lista de lesionados el 21 de diciembre, con cuatro a seis semanas por delante.",
-     "f": "Yardbarker",
-     "u": "https://www.yardbarker.com/nhl/articles/bo_horvat_injury_update_islanders_captain_placed_on_ir/s1_17352_44746027"
+     "t": "Barzal sale de centro en la primera línea; Horvat, Palmieri, Duclair y Chaffee siguen fuera.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season"
     }
    ],
    "p": {
     "id": "UL",
     "l": 3.5,
-    "t": "Los Islanders están sin Horvat, Palmieri ni Duclair, y Washington es de los que menos tiros permite.",
-    "p": 0.694,
-    "c": 67,
+    "t": "Los Islanders juegan sin Horvat, Palmieri ni Duclair, y Washington es de los que menos tiros permite.",
+    "p": 0.706,
+    "c": 68,
     "n": "Islanders menos de 3.5 goles"
    }
   },
@@ -4333,86 +4268,6 @@
     "p": 0.689,
     "c": 69,
     "n": "Kings más de 2.5 goles"
-   }
-  },
-  "401910188": {
-   "t": 1798313953109,
-   "n1": 1798281645679,
-   "l": [
-    "Atlanta quiere mandar en su casa, pero juega sin Jalen Johnson ni CJ McCollum, y tampoco está Aaron Wiggins. La carga cae en Nickeil Alexander-Walker, que ha subido mucho sus puntos sin Johnson. En los cinco juegos sin Johnson ganaron tres y perdieron dos: compiten, pero no arrollan.",
-    "Charlotte ganó cuatro de los últimos cinco y defiende bien, pero a última hora perdió también a Grayson Allen, por la rodilla derecha. Ya no tenía a Kon Knueppel, Coby White ni Moussa Diabate, así que le faltan varios de los que meten puntos. Fuera de casa le ha ido mal. Va a depender de Brandon Miller y Naz Reid.",
-    "Atlanta ya le ganó las dos veces esta temporada y la veo un poco arriba por jugar en casa. Con tantas bajas de los dos lados, y ahora sin Allen, me imagino un juego trabado, con Charlotte batallando para anotar."
-   ],
-   "f": {
-    "l": [
-     [
-      "Jalen Johnson",
-      "fuera, tobillo izquierdo"
-     ],
-     [
-      "CJ McCollum",
-      "fuera, pantorrilla izquierda"
-     ],
-     [
-      "Aaron Wiggins",
-      "fuera, tendón de Aquiles izquierdo"
-     ],
-     [
-      "Mouhamed Gueye",
-      "fuera, pie izquierdo"
-     ],
-     [
-      "Asa Newell",
-      "fuera, dedo del pie izquierdo"
-     ],
-     [
-      "Henri Veesaar",
-      "fuera, rodilla derecha"
-     ]
-    ],
-    "v": [
-     [
-      "Kon Knueppel",
-      "fuera, muslo izquierdo"
-     ],
-     [
-      "Coby White",
-      "fuera, ingle izquierda"
-     ],
-     [
-      "Moussa Diabate",
-      "fuera, síntomas de conmoción"
-     ],
-     [
-      "Grayson Allen",
-      "fuera, rodilla derecha"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Grayson Allen pasó de duda a baja para este juego, por la rodilla derecha.",
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-26/grayson-allen-knee-downgraded-to-out-vs-hawks"
-    },
-    {
-     "t": "El reporte oficial deja fuera a Johnson y McCollum en Atlanta, y a Knueppel, White y Diabate en Charlotte.",
-     "f": "NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_09_15PM.pdf"
-    },
-    {
-     "t": "Atlanta va 3-2 en los cinco juegos que se ha perdido Jalen Johnson.",
-     "f": "At The Hive",
-     "u": "https://atthehive.com/charlotte-hornets-vs-atlanta-hawks-game-30-preview-and-discussion/"
-    }
-   ],
-   "p": {
-    "id": "UV",
-    "l": 110.5,
-    "t": "Charlotte ya anotaba poco y ahora juega sin Allen, Knueppel ni White, así que le veo difícil una tarde de muchos puntos.",
-    "p": 0.749,
-    "c": 75,
-    "n": "Hornets menos de 110.5 puntos"
    }
   },
   "401910189": {
@@ -6878,5 +6733,5 @@
    }
   }
  },
- "hecho": 1798656069319
+ "hecho": 1798659554484
 }
