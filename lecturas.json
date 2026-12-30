@@ -4532,6 +4532,216 @@
     "n": "Maple Leafs +1.5"
    }
   },
+  "401893030": {
+   "t": 1798638307746,
+   "n1": 1798638307746,
+   "l": [
+    "A los Islanders les falta Bo Horvat, su centro principal, y también Palmieri y Duclair. Sin ellos pierden gol y los minutos difíciles del centro; Barzal pasó al medio para tapar el hueco. La buena noticia es atrás: Ryan Pulock apunta a volver tras 18 juegos fuera, y el novato fuerte de la defensa, Schaefer, sale en la alineación prevista.",
+    "Washington tira más y deja tirar poco, y tiene más puntería. Viene de ganarle a Edmonton 4-2 el lunes. Su punto flojo es el portero: a Logan Thompson le entran más de los que deberían. Kyrou está en duda.",
+    "La pregunta es la portería local. Sorokin se perdió los últimos tres juegos y su técnico ve bien su regreso, pero no encontré confirmado que empiece; si no, va Varlamov, que ganó 2-1 el domingo. Me imagino un juego cerrado, con Washington teniendo más el disco y los Islanders viviendo de su portero."
+   ],
+   "f": {
+    "l": [
+     [
+      "Bo Horvat",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Kyle Palmieri",
+      "rodilla"
+     ],
+     [
+      "Anthony Duclair",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Mitchell Chaffee",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Alexander Romanov",
+      "lesionado"
+     ],
+     [
+      "Ilya Sorokin",
+      "en duda, puede volver hoy"
+     ],
+     [
+      "Ryan Pulock",
+      "disponible"
+     ]
+    ],
+    "v": [
+     [
+      "Jordan Kyrou",
+      "en duda"
+     ],
+     [
+      "Boone Jenner",
+      "lesionado"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Pulock salió de la lista de lesionados y Sorokin, que faltó tres juegos, apunta a volver.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/islanders/news/game-preview-islanders-vs-capitals-dec-30-2026"
+    },
+    {
+     "t": "Horvat quedó en la lista de lesionados el 21 de diciembre, con cuatro a seis semanas por delante.",
+     "f": "Yardbarker",
+     "u": "https://www.yardbarker.com/nhl/articles/bo_horvat_injury_update_islanders_captain_placed_on_ir/s1_17352_44746027"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 3.5,
+    "t": "Los Islanders están sin Horvat, Palmieri ni Duclair, y Washington es de los que menos tiros permite.",
+    "p": 0.694,
+    "c": 67,
+    "n": "Islanders menos de 3.5 goles"
+   }
+  },
+  "401893031": {
+   "t": 1798638307746,
+   "n1": 1798638307746,
+   "l": [
+    "Florida llega casi completa: Barkov con Reinhart y Brady Tkachuk en la primera línea, y Matthew Tkachuk en la segunda. En su casa es de los más fuertes, tira bastante más de lo que le tiran y viene de ganarle a Nashville en tiempo extra.",
+    "A Buffalo se le cortó el lunes una racha de siete triunfos con un 6-2 ante Detroit, y ahí mismo supo que pierde a Josh Norris por un mes o más. Tampoco está Samuelsson, el defensa de más minutos, que apunta al sábado; por ahí les pueden llegar más. Zucker es duda: una fuente dice que podría jugar hoy y otra lo ponía semana a semana. Arriba sí están Thompson y Benson, y con ellos siempre meten miedo.",
+    "En la portería, Luukkonen ya tiene permiso para volver después de faltar tres juegos, aunque ningún equipo ha confirmado a su portero. Me imagino a Florida mandando en tiros y a Buffalo contestando con su puntería, como en el 4-3 de noviembre."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jonah Gadjovich",
+      "cuello"
+     ]
+    ],
+    "v": [
+     [
+      "Josh Norris",
+      "pierna, un mes o más"
+     ],
+     [
+      "Mattias Samuelsson",
+      "parte baja, apunta al sábado"
+     ],
+     [
+      "Noah Ostlund",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Matt Grzelcyk",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Jason Zucker",
+      "en duda, puede volver hoy"
+     ],
+     [
+      "Ukko-Pekka Luukkonen",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Norris estará fuera al menos un mes; Samuelsson podría volver el sábado y Zucker quizá hoy.",
+     "f": "FingerLakes1",
+     "u": "https://www.fingerlakes1.com/2026/12/29/sabres-likely-to-lose-josh-norris-for-at-least-a-month-as-mattias-samuelsson-nears-return/"
+    },
+    {
+     "t": "El técnico Ruff dijo que Luukkonen ya tiene permiso médico para jugar.",
+     "f": "The Big 1050",
+     "u": "https://www.thebig1050.com/2026/12/29/with-winning-streak-dashed-sabres-to-start-fresh-at-panthers/"
+    },
+    {
+     "t": "La alineación prevista de Florida trae a Barkov, Reinhart y los dos Tkachuk.",
+     "f": "Inside the Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-buffalo-sabres-at-florida-panthers-with-line-combinations-12-30-2026/"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 2.5,
+    "t": "Florida tiene arriba a Barkov, Reinhart y los dos Tkachuk, y a Buffalo le falta Samuelsson, su defensa de más minutos.",
+    "p": 0.711,
+    "c": 71,
+    "n": "Panthers más de 2.5 goles"
+   }
+  },
+  "401893032": {
+   "t": 1798638307746,
+   "n1": 1798638307746,
+   "l": [
+    "Boston sale con la defensa remendada: Hampus Lindholm, Zadorov y Borgen están fuera, según la previa de los Oilers, y tampoco está Elias Lindholm, centro clave. Eso son muchos minutos difíciles que alguien más tiene que cubrir, justo contra McDavid, que lleva 17 juegos seguidos con punto, y Draisaitl.",
+    "Lo que lo complica para Edmonton es el portero: Michael DiPietro, el suplente, empieza por tercera vez seguida y ha parado muy bien. Swayman ya entrena después de una semana fuera por un susto de salud, pero no le toca hoy. Por el otro lado se espera a Devon Levi, sin confirmar.",
+    "Edmonton perdió 4-2 con Washington el lunes y se le cortó una racha de cuatro, pero de visita es de lo mejor de la liga y suele pegar primero. Ojo: mete más de lo que valen sus ocasiones, así que no siempre va a salir tan fácil. Me lo imagino adelante temprano y a Boston apretando en el tercer periodo, que es cuando mejor juega."
+   ],
+   "f": {
+    "l": [
+     [
+      "Elias Lindholm",
+      "muñeca"
+     ],
+     [
+      "Hampus Lindholm",
+      "parte alta del cuerpo"
+     ],
+     [
+      "Nikita Zadorov",
+      "antebrazo"
+     ],
+     [
+      "Will Borgen",
+      "lesionado"
+     ]
+    ],
+    "v": [
+     [
+      "Zach Hyman",
+      "lesionado"
+     ],
+     [
+      "Trent Frederic",
+      "lesionado"
+     ],
+     [
+      "Shakir Mukhamadullin",
+      "en duda"
+     ],
+     [
+      "Frederik Andersen",
+      "rodilla"
+     ],
+     [
+      "Filip Hallander",
+      "rodilla"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Boston juega sin los dos Lindholm, Zadorov ni Borgen, y DiPietro empieza por tercera vez seguida.",
+     "f": "NHL.com (Oilers)",
+     "u": "https://www.nhl.com/oilers/news/preview-oilers-at-bruins-12-29-26"
+    },
+    {
+     "t": "McDavid suma punto en 17 juegos seguidos y se espera a Levi en la portería.",
+     "f": "NHL.com (Oilers)",
+     "u": "https://www.nhl.com/oilers/news/preview-oilers-at-bruins-12-29-26"
+    }
+   ],
+   "p": {
+    "id": "GV",
+    "l": 2.5,
+    "t": "A Boston le faltan tres defensas de muchos minutos justo contra McDavid y Draisaitl.",
+    "p": 0.667,
+    "c": 66,
+    "n": "Oilers más de 2.5 goles"
+   }
+  },
   "401910187": {
    "t": 1798306726877,
    "n1": 1798281645679,
@@ -4810,89 +5020,6 @@
     "id": "ninguna",
     "l": null,
     "t": "New Orleans recupera a tres jugadores y Brooklyn casi no gana en su casa; no me fío de ninguno."
-   }
-  },
-  "401910191": {
-   "t": 1798288819861,
-   "n1": 1798288819861,
-   "l": [
-    "Este es un partido de equipos parchados. Orlando sigue sin Paolo Banchero ni Franz Wagner, sus dos anotadores grandes, y tampoco tiene a Bitadze, Isaac, Penda ni Nelson. Toronto viene igual de golpeado: sin Kawhi Leonard ni Scottie Barnes, y con Poeltl en duda.",
-    "Lo que no cuadra es Orlando en su casa: tiene récord ganador en total, pero ahí ha perdido casi siempre. Por eso no me fío de que gane fácil. Toronto tampoco da confianza: viene de recibir 141 en Memphis y le cuesta meter triples.",
-    "Me lo imagino trabado, con Bane y Suggs cargando a Orlando y con Toronto buscando los puntos a pura entrada de Barrett y Quickley. Veo más claro que a Toronto le cueste anotar que quién se lo lleva."
-   ],
-   "f": {
-    "l": [
-     [
-      "Paolo Banchero",
-      "tobillo"
-     ],
-     [
-      "Franz Wagner",
-      "tobillo"
-     ],
-     [
-      "Goga Bitadze",
-      "pectoral/hombro"
-     ],
-     [
-      "Jonathan Isaac",
-      "rodilla"
-     ],
-     [
-      "Noah Penda",
-      "muslo"
-     ],
-     [
-      "Izaiyah Nelson",
-      "tobillo"
-     ],
-     [
-      "Jase Richardson",
-      "en duda, conmoción"
-     ]
-    ],
-    "v": [
-     [
-      "Kawhi Leonard",
-      "rodilla"
-     ],
-     [
-      "Scottie Barnes",
-      "rodilla"
-     ],
-     [
-      "Trayce Jackson-Davis",
-      "tobillo"
-     ],
-     [
-      "Jakob Poeltl",
-      "en duda, oblicuo"
-     ],
-     [
-      "Jamison Battle",
-      "en duda, tobillo"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Banchero y Wagner siguen fuera en Orlando; Leonard y Barnes, en Toronto.",
-     "f": "iHeart",
-     "u": "https://969thegame.iheart.com/content/2026-12-26-raptors-vs-magic-injury-report-dec-26/"
-    },
-    {
-     "t": "Poeltl y Battle aparecen en duda, no descartados.",
-     "f": "Pick Dawgz",
-     "u": "https://pickdawgz.com/nba-picks/raptors-vs-magic-prediction-12-26-2026-nba-picks-today/"
-    }
-   ],
-   "p": {
-    "id": "UV",
-    "l": 113.5,
-    "t": "Toronto juega sin Leonard ni Barnes y enfrente tiene una defensa que suele permitir poco.",
-    "p": 0.734,
-    "c": 77,
-    "n": "Raptors menos de 113.5 puntos"
    }
   },
   "401910192": {
@@ -7164,7 +7291,78 @@
     "c": 72,
     "n": "Knicks +2.5"
    }
+  },
+  "401910225": {
+   "t": 1798638307746,
+   "n1": 1798638307746,
+   "l": [
+    "Los Warriors llegan partidos a la mitad por el cambio grande: se van Draymond Green, Kristaps Porzingis y Moses Moody a Washington por Anthony Davis, pero el trato no está cerrado y Davis no juega hoy. Curry tampoco, por la rodilla, y Melton sigue fuera. Queda un grupo de Podziemski, Lendeborg, Gui Santos y Bassey, sin el que más anota y sin el que ordenaba la defensa.",
+    "Houston trae el mejor ataque de la liga y domina la pintura y los rebotes, justo donde Golden State queda más corto. Lo que lo complica es el cansancio: anoche perdió con los Lakers por 18, Durant jugó 33 minutos y no metió ni un triple. No encontré que vayan a descansar a alguien, pero su presencia hoy tampoco la vi confirmada. Eason, que anoche no jugó, está en duda.",
+    "Me lo imagino con Houston mandando desde temprano y los Warriors sufriendo para anotar. Su esperanza es el triple, su casa y el último cuarto, donde Houston suele aflojar. Si Durant descansa, el juego se aprieta."
+   ],
+   "f": {
+    "l": [
+     [
+      "Stephen Curry",
+      "rodilla"
+     ],
+     [
+      "Anthony Davis",
+      "cambio sin cerrar"
+     ],
+     [
+      "Draymond Green",
+      "cambiado a Washington"
+     ],
+     [
+      "Kristaps Porzingis",
+      "cambiado a Washington"
+     ],
+     [
+      "Moses Moody",
+      "cambiado a Washington"
+     ],
+     [
+      "De'Anthony Melton",
+      "rodilla"
+     ],
+     [
+      "Jimmy Butler III",
+      "rodilla"
+     ],
+     [
+      "Will Richard",
+      "en duda, espalda"
+     ]
+    ],
+    "v": [
+     [
+      "Tari Eason",
+      "en duda, muslo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Green, Porzingis y Moody salen hacia Washington por Davis, que todavía no puede jugar hoy.",
+     "f": "KMJ",
+     "u": "https://www.kmjnow.com/2026/12/30/rockets-visit-warriors-in-aftermath-of-golden-states-huge-trade/"
+    },
+    {
+     "t": "Golden State ganó solo 4 de los 14 juegos sin Curry; Eason y Will Richard están en duda.",
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/basketball/golden-state-warriors/preview/golden-state-warriors-vs-houston-rockets-player-props-injury-report-and-prediction--nba_612075.html"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 114.5,
+    "t": "Sin Curry, con Davis sin poder debutar y con Green y Porzingis ya cambiados, a Golden State le quedan pocos que anoten.",
+    "p": 0.746,
+    "c": 76,
+    "n": "Warriors menos de 114.5 puntos"
+   }
   }
  },
- "hecho": 1798634395574
+ "hecho": 1798638307746
 }
