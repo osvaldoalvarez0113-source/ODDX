@@ -4742,6 +4742,144 @@
     "n": "Oilers más de 2.5 goles"
    }
   },
+  "401893033": {
+   "t": 1798641558550,
+   "n1": 1798641558550,
+   "l": [
+    "Seattle llega de ganarle 3-1 a Philadelphia anoche en su casa, y hoy le toca jugar otra vez, ahora en Vancouver. Es mejor equipo y ataca bastante mejor, pero viene de cuatro derrotas antes de esa victoria y con las piernas menos frescas. Recuperó a Mackie Samoskevich, que ya jugó anoche; sigue sin Ryker Evans, un defensa de muchos minutos.",
+    "Vancouver es el que peor anda: ataque flojo y la defensa que más goles recibe. Le faltan Elias Pettersson, Jake DeBrusk y Zeev Buium, o sea su centro principal, un ala de gol y un defensa que ayuda a sacar el disco. Sin ellos le puede costar todavía más crear peligro. Brock Boeser y Jonathan Lekkerimaki salen en las líneas que se esperan. Lo que no cuadra con su temporada es que últimamente casi todo lo pierde por poco: tres de sus últimas cuatro derrotas fueron por un gol.",
+    "Me lo imagino con Seattle mandando y Vancouver aguantando cerca, en un juego de no muchos goles. El peligro es que Vancouver en casa ha perdido varias veces por paliza. Los porteros no están confirmados: se espera a Joey Daccord por Seattle, porque anoche jugó Philipp Grubauer, y a Leevi Merilainen por Vancouver."
+   ],
+   "f": {
+    "l": [
+     [
+      "Elias Pettersson",
+      "lesión en la parte de arriba del cuerpo"
+     ],
+     [
+      "Jake DeBrusk",
+      "lesionado, semana a semana"
+     ],
+     [
+      "Zeev Buium",
+      "lesión en la parte de abajo del cuerpo"
+     ],
+     [
+      "Filip Chytil",
+      "lesión en la parte de arriba del cuerpo"
+     ],
+     [
+      "Thatcher Demko",
+      "cadera"
+     ],
+     [
+      "Cole Reinhardt",
+      "operado del apéndice"
+     ],
+     [
+      "Guillaume Brisebois",
+      "lesionado"
+     ],
+     [
+      "Arshdeep Bains",
+      "en duda, día a día"
+     ]
+    ],
+    "v": [
+     [
+      "Ryker Evans",
+      "lesión en la parte de arriba del cuerpo"
+     ],
+     [
+      "Berkly Catton",
+      "operado de la rodilla"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Seattle le ganó 3-1 a Philadelphia anoche, con Grubauer en la portería, y juega dos días seguidos.",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-seattle-kraken-at-vancouver-canucks-with-line-combinations-12-30-2026/"
+    },
+    {
+     "t": "Ninguno de los dos equipos ha confirmado a su portero.",
+     "f": "Hockey.com",
+     "u": "https://www.hockey.com/nhl/scores/2026020640"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 1.5,
+    "t": "Seattle jugó anoche en casa y hoy viaja a Vancouver, y tres de las últimas cuatro derrotas de los Canucks fueron por un solo gol.",
+    "p": 0.705,
+    "c": 71,
+    "n": "Canucks +1.5"
+   }
+  },
+  "401893034": {
+   "t": 1798641558550,
+   "n1": 1798641558550,
+   "l": [
+    "Toronto cambió de técnico hace unos días: echó a Jim Hiller y puso a Gerard Gallant de interino. Anoche fue su primer juego y ganaron 5-2 en Anaheim, después de cuatro derrotas seguidas. Hoy repiten en Los Angeles, segunda noche seguida. Auston Matthews es el que carga el ataque y no aparece como baja.",
+    "Los Kings descansaron ayer y llevan tres victorias seguidas, la última 3-2 en Vancouver. Artemi Panarin reparte el juego y Adrian Kempe mete los goles, y a ninguno lo dan por fuera. Les falta Mikey Anderson, un defensa de muchos minutos, y sin él pueden sufrir más atrás. También hay que decir que en casa no han sido buenos: ahí han perdido más de lo que han ganado.",
+    "Por donde lo veo es en los tiros: Toronto deja que le tiren mucho y le meten bastante, y los Kings suelen tirar más que el rival. Me imagino a Los Angeles con más llegadas y a Toronto vivo mientras Matthews tenga espacio, con la duda de cuánto cambia el equipo con Gallant. Los porteros no están confirmados: se espera a Sergei Bobrovsky, porque anoche jugó Anthony Stolarz, y a Anton Forsberg. Darcy Kuemper ya patinó, pero no se sabe si vuelve hoy."
+   ],
+   "f": {
+    "l": [
+     [
+      "Mikey Anderson",
+      "lesión en la parte de abajo del cuerpo, semana a semana"
+     ],
+     [
+      "Darcy Kuemper",
+      "en duda, ya patinó pero no está confirmado"
+     ]
+    ],
+    "v": [
+     [
+      "Marshall Rifai",
+      "lesión en la parte de abajo del cuerpo"
+     ],
+     [
+      "Max Domi",
+      "espalda"
+     ],
+     [
+      "Elvis Merzlikins",
+      "hombro"
+     ],
+     [
+      "Miles Wood",
+      "lesionado"
+     ],
+     [
+      "William Villeneuve",
+      "lesionado"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Toronto despidió a Jim Hiller y puso a Gerard Gallant como técnico interino.",
+     "f": "TSN",
+     "u": "https://tsn.ca/nhl/article/maple-leafs-fire-hiller-name-gallant-interim-head-coach/"
+    },
+    {
+     "t": "Toronto ganó 5-2 en Anaheim anoche con Stolarz en la portería; Kuemper ya patinó con los Kings, sin fecha confirmada.",
+     "f": "Hockey.com",
+     "u": "https://www.hockey.com/nhl/scores/2026020641"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 2.5,
+    "t": "Toronto jugó anoche en Anaheim y es de los que más tiros y goles permiten, y los Kings llegan descansados con Panarin y Kempe, que no aparecen como baja.",
+    "p": 0.689,
+    "c": 69,
+    "n": "Kings más de 2.5 goles"
+   }
+  },
   "401910187": {
    "t": 1798306726877,
    "n1": 1798281645679,
@@ -7364,5 +7502,5 @@
    }
   }
  },
- "hecho": 1798638307746
+ "hecho": 1798641558550
 }
