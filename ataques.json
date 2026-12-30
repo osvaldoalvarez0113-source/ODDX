@@ -2809,45 +2809,41 @@
    ]
   },
   "401910221": {
-   "t": 1798628481538,
+   "t": 1798646357278,
    "n1": 1798628481538,
    "j": {
     "id": "PV",
     "l": 14.5
    },
    "v": "dato",
-   "c": "Anthony Davis no juega y OVA no lo tenía entre las bajas",
-   "m": "Wizards lo está cambiando a Warriors y ya no está con el equipo. Tampoco se espera a los que llegan, y Kyshawn George es duda. Así es más fácil perder por mucho.",
+   "c": "Davis no juega, OVA no lo cuenta, y George sigue en duda",
+   "m": "El reporte de esta mañana ya da fuera a Anthony Davis, que no sale en las bajas de OVA. Kyshawn George sigue en duda: sin los dos, a Wizards le cuesta más no perder por mucho.",
    "d": [
     [
      "Anthony Davis",
-     "Fuera: el cambio a Warriors no se ha cerrado, pero ya no está con Wizards. Jugaba 35 minutos por juego."
-    ],
-    [
-     "Los que llegan",
-     "No se espera que Draymond Green ni Moses Moody jueguen todavía con Wizards."
+     "Fuera, ya no está con Wizards por el cambio a Warriors. Jugaba 35 minutos por juego."
     ],
     [
      "En duda",
-     "Kyshawn George por la ingle y Will Riley en Wizards; Immanuel Quickley por un dedo en Raptors."
+     "Kyshawn George por la ingle y Will Riley por migraña en Wizards; Immanuel Quickley por un dedo en Raptors, aunque jugó el lunes."
+    ],
+    [
+     "Los que sí están",
+     "Trae Young, Alex Sarr, AJ Dybantsa y Bilal Coulibaly no salen en el reporte de bajas."
     ],
     [
      "A favor de la jugada",
-     "Scottie Barnes sigue fuera, y sin él a Raptors le cuesta más sacar una ventaja grande."
+     "Scottie Barnes y Kawhi Leonard siguen fuera, y Wizards le ganó a Raptors la semana pasada."
     ]
    ],
    "n": [
     {
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/washington-wizards/anthony-davis-injury-status-wizards-raptors-december-30-2026"
+     "f": "ClutchPoints",
+     "u": "https://clutchpoints.com/nba/washington-wizards/wizards-vs-raptors-injury-report-immanuel-quickley-questionable-washington-anthony-davis-trade"
     },
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/injury-report-washington-wizards-vs-033645245.html"
-    },
-    {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/toronto-raptors/toronto-raptors-injury-report-wizards-davis/"
+     "f": "Raptors Republic",
+     "u": "https://raptorsrepublic.com/2026/12/30/gameday-wizards-raptors-december-30"
     }
    ]
   },
@@ -3004,5 +3000,5 @@
    ]
   }
  },
- "hecho": 1798639511191
+ "hecho": 1798646357278
 }
