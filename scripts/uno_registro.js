@@ -13,12 +13,13 @@
    La que más sale (24-dic-2026, fútbol, NBA, NHL y NFL, cuando OVA no escoge ninguna) va igual, en «mas»: la que da C.masSale.
    Los agentes (24-dic-2026, rama lecturas): a cada jugada de OVA se le anota qué decían antes del juego (fi: 'si' los tres de acuerdo, 'div' dividido, 'es' la paran por un dato) con la misma
       función de la app (lector.js → filtros), y en «ag» va el pick propio del agente 1. No cambian qué jugada se guarda: con unas 200 se verá si las que paran fallan más.
+   Las top (30-dic-2026): de esas mismas, las 5 al día que enseña Hoy (top.js → elige), con la marca tp en la fila. No son jugadas nuevas.
    5. Aparte, el historial fijo (historial_fijo.js, 21-dic-2026): anota sin borrar nunca cada jugada que sale, cambia o se retira. Si falla, el récord sigue igual.
    Uso: node scripts/uno_registro.js carpeta   (escribe uno-registro.json, todo, y uno.json, lo que lee la app, en la rama «uno») */
 const fs = require('fs'), path = require('path'), f0 = global.fetch;
 /* en el teléfono valores-nba.json se pide al mismo sitio; aquí se lee del repo */
 global.fetch = (u, o) => /^valores-nba\.json/.test(String(u)) ? Promise.resolve(new Response(fs.readFileSync(path.join(__dirname, '../valores-nba.json')))) : f0(u, o);
-const C = require('../calculadora.js'), T = require('../tiempo.js'), U = require('../uno.js'), HF = require('./historial_fijo.js'), LX = require('../lector.js');
+const C = require('../calculadora.js'), T = require('../tiempo.js'), U = require('../uno.js'), HF = require('./historial_fijo.js'), LX = require('../lector.js'), TP = require('../top.js');
 const RAMA = 'https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/lecturas/', idE = k => k.slice(k.lastIndexOf('/') + 1), leeA = async n => { const j = await C.callado(C.pedir(RAMA + n + '?v=' + Date.now())); return (j && j.partidos) || {}; };
 const DIR = process.argv[2] || '.', REG = path.join(DIR, 'uno-registro.json'), VENTANA = 6 * 36e5, DIA = ts => new Date(ts - 6 * 36e5).toISOString().slice(0, 10);   /* día de Houston */
 /* el lado de una fila guardada (uno.js → ladoDe) en los lados de lector.js → ladoJ */
@@ -46,7 +47,7 @@ function resumen(R, ahora) {
   l.forEach(p => { (dias[DIA(p.ts)] = dias[DIA(p.ts)] || []).push(p); });
   Object.keys(dias).sort().forEach(d => { const x = dias[d]; if (x.some(p => p.res == null) || d >= DIA(ahora)) return; const e = C.escoger(x.filter(p => p.res !== 'x').map(p => ({ g: { key: p.key }, j: p })), true); if (e) mejor.push(e.mejor.j); });
   const fin = l.filter(p => p.res === 0 || p.res === 1).sort((a, b) => b.ts - a.ts);
-  return { hecho: ahora, desde: R.desde, todo: suma(l), dep, tipo, tramo, mejor: suma(mejor), verde: suma(l.filter(p => p.dice === 'si')), hembra: Object.assign(suma(hem), { abiertos: hem.filter(p => p.res == null).length }), equi: Object.assign(suma(eq), { abiertos: eq.filter(p => p.res == null).length }), mas: Object.assign(suma(mas), { abiertos: mas.filter(p => p.res == null).length }), caro: Object.assign(suma(car), { abiertos: car.filter(p => p.res == null).length, fil: { si: FI('si', car), div: FI('div', car), es: FI('es', car) } }), fil: { si: FI('si'), div: FI('div'), es: FI('es') }, agente: Object.assign(suma(ag), { abiertos: ag.filter(p => p.res == null).length }), muse: museDe(R), abiertos: l.filter(p => p.res == null).length,
+  return { hecho: ahora, desde: R.desde, todo: suma(l), dep, tipo, tramo, mejor: suma(mejor), verde: suma(l.filter(p => p.dice === 'si')), hembra: Object.assign(suma(hem), { abiertos: hem.filter(p => p.res == null).length }), equi: Object.assign(suma(eq), { abiertos: eq.filter(p => p.res == null).length }), mas: Object.assign(suma(mas), { abiertos: mas.filter(p => p.res == null).length }), caro: Object.assign(suma(car), { abiertos: car.filter(p => p.res == null).length, fil: { si: FI('si', car), div: FI('div', car), es: FI('es', car) } }), fil: { si: FI('si'), div: FI('div'), es: FI('es') }, agente: Object.assign(suma(ag), { abiertos: ag.filter(p => p.res == null).length }), muse: museDe(R), top: TP.resumen(l, ahora), abiertos: l.filter(p => p.res == null).length,
     ayer: ayerDe(l, ahora), siete: sieteDe(l, ahora), semdep: semDep(l, ahora), semana: suma(l.filter(p => p.ts > ahora - 7 * 864e5 && p.ts <= ahora)),
     ult: fin.slice(0, 15).map(p => ({ t: p.t, par: p.par, dep: p.dep, ts: p.ts, p: p.p, c: p.c, res: p.res, fin: p.fin })), prox: l.filter(p => p.res == null).sort((a, b) => a.ts - b.ts).slice(0, 10).map(p => ({ t: p.t, par: p.par, dep: p.dep, ts: p.ts, p: p.p, c: p.c, dice: p.dice })) };
 }
@@ -89,6 +90,8 @@ async function correr(ahora) {
   ((x.r && x.r.todas) || []).forEach(z => { const f = fila(z.g, z.j, z.once, ahora); if (!f) return; nuevos[f.key] = f; const i = idE(f.key), fi = LX.filtros({ j: z.j, est: 'si' }, A1[i], A2[i]); if (fi) { f.fi = fi.r; f.a1 = fi.a1.k; f.a2 = fi.a2.k; } });
   Object.keys(x.ve || {}).forEach(k => { const v = R.picks[k]; if (v && v.ts > ahora && !nuevos[k] && !quieto(k, v)) { delete R.picks[k]; quito++; } });   /* ya no se sostiene */
   Object.values(nuevos).forEach(f => { const v = R.picks[f.key]; if (!v || v.ts > ahora && !quieto(f.key, v)) { R.picks[f.key] = f; puso++; } });
+  /* las top (top.js): se marcan las que siguen abiertas; la que ya empezó guarda su marca */
+  TP.marca(Object.values(R.picks).map(p => { if (p.ts > ahora) p.duda = p.fi === 'es' ? 1 : 0; return p; }), ahora);
   /* la hembra: la misma vuelta de antes de empezar; si ya no es hembra (subió de precio o pasó de 50%), se quita */
   const hn = {}; (x.hems || []).forEach(z => { const f = fila(z.g, z.j, null, ahora); if (f) { f.dice = 'hem'; hn[f.key] = f; } });
   Object.keys(R.hem).forEach(k => { const v = R.hem[k]; if (v.ts > ahora && x.ve && x.ve[k] && !hn[k] && !quieto(k, v)) delete R.hem[k]; });

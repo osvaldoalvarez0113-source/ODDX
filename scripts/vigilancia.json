@@ -84,6 +84,12 @@
    "doc": "MEDICION-EN-VIVO-2026-12.md"
   },
   {
+   "id": "las-top",
+   "desde": "2027-01-27T14:00:00Z",
+   "que": "comparar «Las top» (uno.json → top) con las demás ★ desde el 30-dic-2026: si aciertan lo que dicen (unas 73 de 100). Con menos de 100 no se decide nada",
+   "doc": "LECTOR-2026-12.md"
+  },
+  {
    "id": "clave-reloj",
    "desde": "2027-11-05T14:00:00Z",
    "que": "renovar la clave «reloj-ova» de GitHub, que vence el 21 de noviembre de 2027 y dispara la liga cada 30 minutos"
