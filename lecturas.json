@@ -1928,65 +1928,6 @@
     "n": "Nottm Forest o empate"
    }
   },
-  "401892994": {
-   "t": 1798324754574,
-   "n1": 1798288819861,
-   "l": [
-    "Clásico de Florida después del descanso navideño. Los Panthers anotan con facilidad: metieron tres o más en cada uno de sus últimos cinco juegos, y Matthew Tkachuk ya está de vuelta. Atrás es otra cosa, porque en cuatro de esos cinco recibieron cuatro o más. En la portería va Jacob Markstrom, ya confirmado, que ganó 11 de sus últimas 14 salidas.",
-    "Tampa llega frío al ataque: un solo gol en cada uno de sus dos últimos juegos. La buena noticia es Brandon Hagel, que según la prensa de Florida vuelve hoy tras cerca de un mes fuera; otra página todavía no lo refleja en sus líneas. Siguen sin Gourde, Holmberg, Lilleberg y Geekie. Se espera a Vasilevskiy en la portería, pero no vi confirmación del equipo.",
-    "Me lo imagino apretado y con ritmo. Tampa permite pocos tiros y Vasilevskiy es lo que más puede frenar a Florida. Hagel le da más filo a la visita, pero los locales llegan casi completos y con más gol."
-   ],
-   "f": {
-    "l": [
-     [
-      "Jonah Gadjovich",
-      "parte alta del cuerpo"
-     ]
-    ],
-    "v": [
-     [
-      "Yanni Gourde",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Emil Lilleberg",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Conor Geekie",
-      "hombro"
-     ],
-     [
-      "Pontus Holmberg",
-      "lesión sin detallar"
-     ],
-     [
-      "Brandon Hagel",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Hagel vuelve hoy con Tampa; siguen fuera Gourde, Holmberg, Lilleberg y Geekie",
-     "f": "Florida Hockey Now",
-     "u": "https://floridahockeynow.com/tampa-lightning-at-florida-panthers-game-preview-dec-26-2026-sunrise-how-to-watch-stream-lines-goalies-betting-odds/"
-    },
-    {
-     "t": "Markstrom confirmado en la portería de Florida; Vasilevskiy, sin confirmar",
-     "f": "Daily Faceoff",
-     "u": "https://www.dailyfaceoff.com/starting-goalies"
-    }
-   ],
-   "p": {
-    "id": "GL",
-    "l": 2.5,
-    "t": "Florida ha metido tres o más en sus últimos cinco juegos y llega casi completo.",
-    "p": 0.607,
-    "c": 61,
-    "n": "Panthers más de 2.5 goles"
-   }
-  },
   "401892995": {
    "t": 1798328380088,
    "n1": 1798292447661,
@@ -3974,11 +3915,11 @@
    }
   },
   "401893032": {
-   "t": 1798638307746,
+   "t": 1798673977742,
    "n1": 1798638307746,
    "l": [
-    "Boston sale con la defensa remendada: Hampus Lindholm, Zadorov y Borgen están fuera, según la previa de los Oilers, y tampoco está Elias Lindholm, centro clave. Eso son muchos minutos difíciles que alguien más tiene que cubrir, justo contra McDavid, que lleva 17 juegos seguidos con punto, y Draisaitl.",
-    "Lo que lo complica para Edmonton es el portero: Michael DiPietro, el suplente, empieza por tercera vez seguida y ha parado muy bien. Swayman ya entrena después de una semana fuera por un susto de salud, pero no le toca hoy. Por el otro lado se espera a Devon Levi, sin confirmar.",
+    "Boston sale con la defensa remendada: Hampus Lindholm, Zadorov y Borgen están fuera, y tampoco está Elias Lindholm, centro clave. Eso son muchos minutos difíciles que alguien más tiene que cubrir, justo contra McDavid, que lleva 17 juegos seguidos con punto, y Draisaitl.",
+    "Lo que lo complica para Edmonton es el portero: Michael DiPietro, el suplente, ya está confirmado y empieza por tercera vez seguida porque viene parando muy bien. Swayman, que estuvo enfermo, ya volvió a entrenar, pero hoy se queda de reserva. Por el otro lado lo más probable es Devon Levi, todavía sin confirmar.",
     "Edmonton perdió 4-2 con Washington el lunes y se le cortó una racha de cuatro, pero de visita es de lo mejor de la liga y suele pegar primero. Ojo: mete más de lo que valen sus ocasiones, así que no siempre va a salir tan fácil. Me lo imagino adelante temprano y a Boston apretando en el tercer periodo, que es cuando mejor juega."
    ],
    "f": {
@@ -4011,7 +3952,7 @@
      ],
      [
       "Shakir Mukhamadullin",
-      "en duda"
+      "lesionado"
      ],
      [
       "Frederik Andersen",
@@ -4025,21 +3966,21 @@
    },
    "n": [
     {
-     "t": "Boston juega sin los dos Lindholm, Zadorov ni Borgen, y DiPietro empieza por tercera vez seguida.",
-     "f": "NHL.com (Oilers)",
-     "u": "https://www.nhl.com/oilers/news/preview-oilers-at-bruins-12-29-26"
+     "t": "DiPietro está confirmado en la portería de Boston; Levi es el probable de Edmonton.",
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies"
     },
     {
-     "t": "McDavid suma punto en 17 juegos seguidos y se espera a Levi en la portería.",
-     "f": "NHL.com (Oilers)",
-     "u": "https://www.nhl.com/oilers/news/preview-oilers-at-bruins-12-29-26"
+     "t": "Edmonton puso hoy a Mukhamadullin en la lista de lesionados; McDavid y Draisaitl salen juntos en la primera línea prevista.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/edmonton-oilers-boston-bruins-game-preview-december-30-2026"
     }
    ],
    "p": {
     "id": "GV",
     "l": 2.5,
-    "t": "A Boston le faltan tres defensas de muchos minutos justo contra McDavid y Draisaitl.",
-    "p": 0.667,
+    "t": "A Boston le faltan tres defensas de muchos minutos justo contra McDavid y Draisaitl, que están en la primera línea prevista.",
+    "p": 0.654,
     "c": 66,
     "n": "Oilers más de 2.5 goles"
    }
@@ -4180,59 +4121,6 @@
     "p": 0.689,
     "c": 69,
     "n": "Kings más de 2.5 goles"
-   }
-  },
-  "401910190": {
-   "t": 1798324754574,
-   "n1": 1798285202226,
-   "l": [
-    "Brooklyn ha mejorado en diciembre: ganó 6 de sus últimos 10 y se apoya en Julius Randle, con el novato Mikel Brown Jr. sumando. Le ganó a New Orleans las dos veces que se vieron este año, la última en tiempo extra. Lo que no cuadra es su casa, donde solo ganó 4 de 15. Sigue sin Traore.",
-    "New Orleans lleva seis derrotas seguidas, pero hoy llega mucho más completo. Zion Williamson ya no sale en el reporte de lesionados, y en la actualización de esta tarde también pasaron a disponibles Mathurin y Matkovic. Una página de anoche todavía los daba fuera, pero es más vieja. Los dos llevan casi un mes parados, así que no sé cuántos minutos les darán.",
-    "Me lo imagino cerrado. New Orleans recupera puntos y banca, aunque su defensa sigue siendo de las que más reciben y eso le da aire a Brooklyn. Con tantos regresos del otro lado y lo mal que le va a Brooklyn en su casa, ya no veo un favorito claro. No encontré las alineaciones confirmadas."
-   ],
-   "f": {
-    "l": [
-     [
-      "Nolan Traore",
-      "muslo"
-     ]
-    ],
-    "v": [
-     [
-      "Zion Williamson",
-      "disponible"
-     ],
-     [
-      "Bennedict Mathurin",
-      "disponible"
-     ],
-     [
-      "Karlo Matkovic",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Mathurin y Matkovic pasaron a disponibles; Traore sigue fuera",
-     "f": "TalkBasket",
-     "u": "https://www.talkbasket.net/236453-nba-injury-report-davis-markkanen-listed-saturday-december-26"
-    },
-    {
-     "t": "Zion Williamson salió del reporte de lesionados el viernes",
-     "f": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/injuries/4215-zion-williamson-cleared"
-    },
-    {
-     "t": "Brooklyn ganó los dos juegos de este año entre ellos",
-     "f": "ByteWire",
-     "u": "https://bytewire.news/orleans-pelicans-seek-end-six-game-skid-against-brooklyn-nets/"
-    }
-   ],
-   "p": {
-    "id": "ninguna",
-    "l": null,
-    "t": "New Orleans recupera a tres jugadores y Brooklyn casi no gana en su casa; no me fío de ninguno."
    }
   },
   "401910192": {
@@ -6244,11 +6132,11 @@
    }
   },
   "401910221": {
-   "t": 1798634395574,
+   "t": 1798673977742,
    "n1": 1798634395574,
    "l": [
-    "Washington llega con el equipo a medio armar. Acordó mandar a Anthony Davis a Golden State y la liga ya lo tiene fuera hoy porque no está con el grupo. Los que vienen a cambio, Draymond Green, Moses Moody y Kristaps Porzingis, no se esperan esta noche porque el cambio todavía no se cierra. Y Kyshawn George, que es clave para ellos, está en duda.",
-    "Toronto tampoco está entero: sigue sin Scottie Barnes, su mejor anotador, y sin Kawhi Leonard. Lo de hoy es Immanuel Quickley, en duda por un dedo. Si no juega, RJ Barrett tendría que llevar más la pelota y el ataque se puede trabar.",
+    "Washington llega con el equipo a medio armar. Anthony Davis va camino a Golden State y no juega, y los que vienen a cambio, Draymond Green, Moses Moody y Kristaps Porzingis, tampoco están hoy. Y ahora se cayeron también los dos que estaban en duda: Kyshawn George, que es clave para ellos, y Will Riley.",
+    "Toronto tampoco está entero: sigue sin Scottie Barnes, su mejor anotador, y sin Kawhi Leonard. Immanuel Quickley, el que más reparte, aparece fuera por el dedo en el reporte más nuevo que vi, aunque otra página todavía lo daba en duda esta tarde. Sin él, RJ Barrett tendría que llevar más la pelota y el ataque se puede trabar.",
     "Me imagino un juego de pocos lujos. Toronto roba muchos balones y es más fuerte bajo el aro, justo donde Davis era la ayuda. Lo que no cuadra: Washington le ganó dos de las tres veces este año, pero hoy es otro equipo. Le va a tocar a Trae Young y al novato AJ Dybantsa cargar con casi todo."
    ],
    "f": {
@@ -6267,7 +6155,7 @@
      ],
      [
       "Immanuel Quickley",
-      "en duda, dedo de la mano derecha"
+      "dedo de la mano derecha"
      ],
      [
       "Nate Bittle",
@@ -6305,11 +6193,11 @@
      ],
      [
       "Kyshawn George",
-      "en duda, ingle"
+      "ingle"
      ],
      [
       "Will Riley",
-      "en duda, migraña"
+      "migraña"
      ]
     ]
    },
@@ -6320,9 +6208,9 @@
      "u": "https://sports.yahoo.com/nba/articles/wizards-announce-anthony-davis-status-221440328.html"
     },
     {
-     "t": "Green, Moody y Porzingis tampoco estarían hoy mientras se termina el cambio.",
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/toronto-raptors/toronto-raptors-injury-report-wizards-davis-2/"
+     "t": "Kyshawn George y Will Riley ya aparecen fuera; Young, Carrington, Dybantsa, Coulibaly y Sarr serían los titulares.",
+     "f": "Fantasy Team Advice",
+     "u": "https://fantasyteamadvice.com/nba/starting-lineups"
     },
     {
      "t": "Si Quickley no juega, Barrett podría ser quien arme las jugadas de Toronto.",
@@ -6332,19 +6220,19 @@
    ],
    "p": {
     "id": "UV",
-    "l": 113.5,
-    "t": "Washington juega sin Anthony Davis y sin los que llegan por él, contra una defensa que en tres juegos este año nunca lo dejó pasar de 109.",
-    "p": 0.74,
-    "c": 75,
-    "n": "Wizards menos de 113.5 puntos"
+    "l": 111.5,
+    "t": "Washington juega sin Davis, sin George y sin los que llegan en el cambio, contra un rival que en tres juegos este año nunca lo dejó pasar de 109.",
+    "p": 0.702,
+    "c": 71,
+    "n": "Wizards menos de 111.5 puntos"
    }
   },
   "401910222": {
-   "t": 1798634395574,
+   "t": 1798673977742,
    "n1": 1798634395574,
    "l": [
-    "Boston llega casi completo y en su mejor momento: solo tiene en duda a Devin Carter, que juega muy poco. Va a querer hacer lo de siempre, sacar ventaja temprano con triples y con la mejor defensa de la liga.",
-    "Chicago sabe anotar, pero le cuesta mucho parar a los demás, y hoy sigue sin Jalen Smith, su mejor reboteador. Sin él, Boston puede tener más segundas oportunidades. Además, Chicago jugó anoche y perdió por un punto, y Boston viene descansado.",
+    "Boston llega con todos sus titulares y en su mejor momento: solo le falta Devin Carter, que juega muy poco. Va a querer hacer lo de siempre, sacar ventaja temprano con triples y con la mejor defensa de la liga.",
+    "Chicago sabe anotar, pero le cuesta mucho parar a los demás, y hoy sigue sin Jalen Smith, su mejor reboteador. Sin él, Boston puede tener más segundas oportunidades. Además, Chicago jugó anoche y perdió por un punto, y Boston viene descansado. Nic Claxton, su centro, tiene una molestia en el pie: una fuente lo da como probable y otra lo pone en duda.",
     "Me lo imagino con Boston arriba desde la primera mitad. Lo que lo complica es el final: Chicago suele cerrar mejor los últimos cuartos, así que una ventaja grande se puede achicar cuando ya entran los suplentes. Este año Boston ya le ganó dos veces con claridad, aunque las dos fueron en su casa."
    ],
    "f": {
@@ -6352,29 +6240,38 @@
      [
       "Jalen Smith",
       "pantorrilla"
+     ],
+     [
+      "Nic Claxton",
+      "en duda, pie izquierdo"
      ]
     ],
     "v": [
      [
       "Devin Carter",
-      "en duda, muñeca derecha"
+      "muñeca derecha"
      ]
     ]
    },
    "n": [
     {
-     "t": "Boston solo tiene a Devin Carter en duda; Chicago tiene fuera a Jalen Smith.",
-     "f": "ESPN",
-     "u": "https://www.espn.co.uk/nba/game/_/gameId/401910222/celtics-bulls"
+     "t": "Jalen Smith está fuera por la pantorrilla y Nic Claxton sale como probable por el pie izquierdo.",
+     "f": "Bleacher Nation",
+     "u": "https://www.bleachernation.com/bulls/2026/12/30/bulls-celtics-pregame-3/"
+    },
+    {
+     "t": "Carter es el único jugador de Boston en el reporte de lesionados.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/boston-celtics-vs-chicago-bulls-175410263.html"
     }
    ],
    "p": {
     "id": "MV",
-    "l": 3.5,
-    "t": "Boston llega con todos sus titulares y la mejor defensa, y Chicago no para a nadie y juega sin Jalen Smith, su mejor reboteador.",
-    "p": 0.735,
-    "c": 77,
-    "n": "Celtics gana por más de 3.5"
+    "l": 5.5,
+    "t": "Boston llega con todos sus titulares y descansado, y Chicago jugó anoche, defiende mal y no tiene a Jalen Smith, su mejor reboteador.",
+    "p": 0.7,
+    "c": 74,
+    "n": "Celtics gana por más de 5.5"
    }
   },
   "401910223": {
@@ -6576,5 +6473,5 @@
    }
   }
  },
- "hecho": 1798670338810
+ "hecho": 1798673977742
 }
