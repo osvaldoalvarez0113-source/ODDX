@@ -1579,94 +1579,6 @@
     "n": "Más de 2.5"
    }
   },
-  "401878737": {
-   "t": 1798285202226,
-   "n1": 1798238355293,
-   "l": [
-    "Aston Villa viene de ganarle 2-0 a Chelsea el lunes y no pierde en la liga hace 12 partidos, pero su casa ha sido otra historia: de 8 juegos ahí ganó 2 y empató 4. Ya salió la alineación: João Gomes está suspendido y entra Barkley en el medio, con Kamara y McGinn. Atrás juega Mings y Pau Torres se queda en la banca. Adelante van Buendía, Manzambi y Jackson.",
-    "Leeds es de los que cuidan bien su arco, y sus rivales le meten menos de lo que valen las ocasiones que le crean. Su problema es viajar: fuera mete muy poco y se quedó en cero en la mitad de esos juegos. Llega sin Ampadu, su capitán, que está suspendido; lo cubre Gruev. Tampoco está Gudmundsson y entra Bard. Okafor sí volvió, pero empieza en la banca, así que arriba el peso es de Calvert-Lewin y Wilson.",
-    "Me lo imagino parejo y trabado, con Leeds esperando atrás y buscando a Calvert-Lewin. Lo que no cuadra es la racha de Villa: gana mucho fuera y se atora en casa, así que el empate está muy vivo. Lo que más me cuesta ver es a Leeds llevándose el partido sin su capitán y con lo poco que mete de visita."
-   ],
-   "f": {
-    "l": [
-     [
-      "João Gomes",
-      "suspendido"
-     ],
-     [
-      "Alysson",
-      "fuera de la lista"
-     ],
-     [
-      "Victor Lindelöf",
-      "lesión muscular en el muslo"
-     ],
-     [
-      "Amadou Onana",
-      "lesión de rodilla"
-     ],
-     [
-      "Leon Goretzka",
-      "lesión en el muslo"
-     ]
-    ],
-    "v": [
-     [
-      "Ethan Ampadu",
-      "suspendido"
-     ],
-     [
-      "Gabriel Gudmundsson",
-      "aductor"
-     ],
-     [
-      "Anton Stach",
-      "fuera de la lista"
-     ],
-     [
-      "Noah Okafor",
-      "disponible"
-     ],
-     [
-      "Brenden Aaronson",
-      "lesión de tobillo o pie"
-     ],
-     [
-      "Mateo Joseph",
-      "lesión de rodilla"
-     ],
-     [
-      "Bahoya",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Villa hace tres cambios: entran Mings, Barkley y Buendía, y Pau Torres va a la banca",
-     "f": "Dave",
-     "u": "https://dave.sport/news/aston-villa-vs-leeds-confirmed-line-ups/"
-    },
-    {
-     "t": "En Leeds, Gruev y Bard cubren a Ampadu y Gudmundsson",
-     "f": "Fantasy Football Scout",
-     "u": "https://www.fantasyfootballscout.co.uk/2026/12/26/aston-villa-v-leeds-team-news-no-alysson-or-gudmundsson"
-    },
-    {
-     "t": "Okafor vuelve de su lesión en la ingle, pero empieza en la banca",
-     "f": "Dave",
-     "u": "https://dave.sport/news/aston-villa-vs-leeds-confirmed-line-ups/"
-    }
-   ],
-   "p": {
-    "id": "LX",
-    "l": null,
-    "t": "Leeds mete muy poco de visita, no tiene a Ampadu y Villa lleva 12 partidos de liga sin perder.",
-    "p": 0.723,
-    "c": 73,
-    "n": "Aston Villa o empate"
-   }
-  },
   "401879186": {
    "t": 1798569560582,
    "n1": 1798540832385,
@@ -6991,7 +6903,268 @@
     "c": 79,
     "n": "Pistons +1.5"
    }
+  },
+  "401910221": {
+   "t": 1798634395574,
+   "n1": 1798634395574,
+   "l": [
+    "Washington llega con el equipo a medio armar. Acordó mandar a Anthony Davis a Golden State y la liga ya lo tiene fuera hoy porque no está con el grupo. Los que vienen a cambio, Draymond Green, Moses Moody y Kristaps Porzingis, no se esperan esta noche porque el cambio todavía no se cierra. Y Kyshawn George, que es clave para ellos, está en duda.",
+    "Toronto tampoco está entero: sigue sin Scottie Barnes, su mejor anotador, y sin Kawhi Leonard. Lo de hoy es Immanuel Quickley, en duda por un dedo. Si no juega, RJ Barrett tendría que llevar más la pelota y el ataque se puede trabar.",
+    "Me imagino un juego de pocos lujos. Toronto roba muchos balones y es más fuerte bajo el aro, justo donde Davis era la ayuda. Lo que no cuadra: Washington le ganó dos de las tres veces este año, pero hoy es otro equipo. Le va a tocar a Trae Young y al novato AJ Dybantsa cargar con casi todo."
+   ],
+   "f": {
+    "l": [
+     [
+      "Scottie Barnes",
+      "rodilla derecha"
+     ],
+     [
+      "Kawhi Leonard",
+      "rodilla"
+     ],
+     [
+      "Trayce Jackson-Davis",
+      "tobillo"
+     ],
+     [
+      "Immanuel Quickley",
+      "en duda, dedo de la mano derecha"
+     ],
+     [
+      "Nate Bittle",
+      "en duda, espinilla"
+     ]
+    ],
+    "v": [
+     [
+      "Anthony Davis",
+      "no está con el equipo, va camino a Golden State"
+     ],
+     [
+      "Draymond Green",
+      "el cambio no se ha cerrado"
+     ],
+     [
+      "Moses Moody",
+      "el cambio no se ha cerrado"
+     ],
+     [
+      "Kristaps Porzingis",
+      "el cambio no se ha cerrado"
+     ],
+     [
+      "Justin Champagnie",
+      "pie"
+     ],
+     [
+      "Tristan Vukcevic",
+      "cadera"
+     ],
+     [
+      "Jamir Watkins",
+      "operado de la rodilla"
+     ],
+     [
+      "Kyshawn George",
+      "en duda, ingle"
+     ],
+     [
+      "Will Riley",
+      "en duda, migraña"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Anthony Davis aparece fuera en el reporte oficial de la liga porque no está con el equipo.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/wizards-announce-anthony-davis-status-221440328.html"
+    },
+    {
+     "t": "Green, Moody y Porzingis tampoco estarían hoy mientras se termina el cambio.",
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/toronto-raptors/toronto-raptors-injury-report-wizards-davis-2/"
+    },
+    {
+     "t": "Si Quickley no juega, Barrett podría ser quien arme las jugadas de Toronto.",
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/nba/raptors/onsi/raptors-vs-wizards-anthony-davis-trade-changes-everything-for-this-matchup"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 113.5,
+    "t": "Washington juega sin Anthony Davis y sin los que llegan por él, contra una defensa que en tres juegos este año nunca lo dejó pasar de 109.",
+    "p": 0.74,
+    "c": 75,
+    "n": "Wizards menos de 113.5 puntos"
+   }
+  },
+  "401910222": {
+   "t": 1798634395574,
+   "n1": 1798634395574,
+   "l": [
+    "Boston llega casi completo y en su mejor momento: solo tiene en duda a Devin Carter, que juega muy poco. Va a querer hacer lo de siempre, sacar ventaja temprano con triples y con la mejor defensa de la liga.",
+    "Chicago sabe anotar, pero le cuesta mucho parar a los demás, y hoy sigue sin Jalen Smith, su mejor reboteador. Sin él, Boston puede tener más segundas oportunidades. Además, Chicago jugó anoche y perdió por un punto, y Boston viene descansado.",
+    "Me lo imagino con Boston arriba desde la primera mitad. Lo que lo complica es el final: Chicago suele cerrar mejor los últimos cuartos, así que una ventaja grande se puede achicar cuando ya entran los suplentes. Este año Boston ya le ganó dos veces con claridad, aunque las dos fueron en su casa."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jalen Smith",
+      "pantorrilla"
+     ]
+    ],
+    "v": [
+     [
+      "Devin Carter",
+      "en duda, muñeca derecha"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Boston solo tiene a Devin Carter en duda; Chicago tiene fuera a Jalen Smith.",
+     "f": "ESPN",
+     "u": "https://www.espn.co.uk/nba/game/_/gameId/401910222/celtics-bulls"
+    }
+   ],
+   "p": {
+    "id": "MV",
+    "l": 3.5,
+    "t": "Boston llega con todos sus titulares y la mejor defensa, y Chicago no para a nadie y juega sin Jalen Smith, su mejor reboteador.",
+    "p": 0.735,
+    "c": 77,
+    "n": "Celtics gana por más de 3.5"
+   }
+  },
+  "401910223": {
+   "t": 1798634395574,
+   "n1": 1798634395574,
+   "l": [
+    "Todo depende de quién se vista por Philadelphia. Anoche jugó en Sacramento y ganó fácil, y hoy repite en otra ciudad. Jaylen Brown no jugó anoche por un problema en el muslo y sigue en duda. LeBron James, que cuida la espalda, y Joel Embiid, que cuida el tobillo, sí jugaron ayer, pero nadie ha confirmado que jueguen dos noches seguidas.",
+    "A favor de ellos, la paliza de anoche dejó descansar a LeBron, que jugó solo 23 minutos. Si faltan los veteranos, la pelota queda en manos de Tyrese Maxey y VJ Edgecombe, con más minutos para Dominick Barlow y Anfernee Simons.",
+    "Phoenix descansó dos días, pero tampoco está entero: sigue sin Dillon Brooks, uno de sus mejores anotadores y defensores. Con Devin Booker fresco y un rival cansado tiene la mesa puesta. Lo que no cuadra es que en su casa no ha sido fuerte y Philadelphia viaja muy bien. Si juegan los tres veteranos, es un partido muy distinto."
+   ],
+   "f": {
+    "l": [
+     [
+      "Dillon Brooks",
+      "rodilla izquierda"
+     ],
+     [
+      "Koa Peat",
+      "tobillo"
+     ],
+     [
+      "Mark Williams",
+      "operado del hombro"
+     ],
+     [
+      "Collin Gillespie",
+      "en duda, tobillo derecho"
+     ]
+    ],
+    "v": [
+     [
+      "Jaylen Brown",
+      "en duda, muslo izquierdo"
+     ],
+     [
+      "Joel Embiid",
+      "en duda, tobillo y segunda noche seguida"
+     ],
+     [
+      "LeBron James",
+      "en duda, espalda y segunda noche seguida"
+     ],
+     [
+      "Ariel Hukporti",
+      "tendón de Aquiles"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Embiid y LeBron siguen sin confirmar por jugar dos noches seguidas; Brown está en duda.",
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/basketball/phoenix-suns/preview/philadelphia-76ers-vs-phoenix-suns-player-props-injury-report-and-prediction--nba_612081.html"
+    },
+    {
+     "t": "Brown no jugó anoche en Sacramento por el muslo.",
+     "f": "NBC10 Philadelphia",
+     "u": "https://www.nbcphiladelphia.com/news/local/sixers-kings-lebron-james-tyrese-maxey-jaylen-brown-joel-embiid-live-updates/4518402/"
+    }
+   ],
+   "p": {
+    "id": "ninguna",
+    "l": null,
+    "t": "Embiid, LeBron y Brown están sin confirmar, y cualquiera de los tres cambia el partido."
+   }
+  },
+  "401910224": {
+   "t": 1798634395574,
+   "n1": 1798634395574,
+   "l": [
+    "New York viene mal, con una victoria en sus últimos cinco juegos, y una de las derrotas fue contra este mismo Utah en casa. Hoy va a querer cobrársela con lo que mejor hace: defender, cuidar el rebote y dejarle el final a Jalen Brunson, que no sale en la lista de lesionados.",
+    "Utah anota bastante con Keyonte George y Lauri Markkanen, pero también deja anotar a cualquiera, y en su casa casi no gana. Le faltan Darryn Peterson, que es clave para crear jugadas, y el centro Jusuf Nurkic. Sin ellos hay menos tiro y menos cuerpo para el rebote contra Karl-Anthony Towns.",
+    "Me imagino a New York mandando a ratos y a Utah colgado del partido con sus rachas. Landry Shamet, que no estuvo en el juego anterior entre los dos, hoy es probable y le da otro tirador. El peligro es que New York ha anotado poco últimamente; si vuelve a fallar tiros, Utah tiene cómo ganarle otra vez."
+   ],
+   "f": {
+    "l": [
+     [
+      "Darryn Peterson",
+      "aductor"
+     ],
+     [
+      "Jusuf Nurkic",
+      "pie"
+     ],
+     [
+      "Josh Green",
+      "tobillo"
+     ]
+    ],
+    "v": [
+     [
+      "Miles McBride",
+      "ingle"
+     ],
+     [
+      "Mohamed Diawara",
+      "pantorrilla"
+     ],
+     [
+      "Landry Shamet",
+      "en duda, pantorrilla, pero probable"
+     ],
+     [
+      "Tyler Nickel",
+      "en duda, muslo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Utah juega sin Peterson, Nurkic ni Green; Brunson no aparece entre los lesionados de New York.",
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401910224/knicks-jazz"
+    },
+    {
+     "t": "En el juego de la semana pasada entre los dos, Shamet estaba fuera.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/jazz-vs-knicks-injury-report-131256381.html"
+    }
+   ],
+   "p": {
+    "id": "PV",
+    "l": 2.5,
+    "t": "Utah juega sin Peterson ni Nurkic, y New York tiene a Brunson fuera de la lista de lesionados y apunta a recuperar a Shamet.",
+    "p": 0.731,
+    "c": 72,
+    "n": "Knicks +2.5"
+   }
   }
  },
- "hecho": 1798630786247
+ "hecho": 1798634395574
 }
