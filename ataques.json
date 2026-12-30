@@ -898,47 +898,6 @@
     }
    ]
   },
-  "401892996": {
-   "t": 1798286912560,
-   "n1": 1798286912560,
-   "j": {
-    "id": "PL",
-    "l": 1.5
-   },
-   "v": "pasa",
-   "c": "Sabres viene ganando y Devils juega partidos cerrados",
-   "m": "La racha de Sabres es cierta y Devils perdió sus dos últimos por un gol. El peligro es Hellebuyck contra un portero suplente.",
-   "d": [
-    [
-     "Porteros",
-     "Se espera a Hellebuyck por Devils y a Ellis por Sabres. Ninguno está confirmado."
-    ],
-    [
-     "Racha de Sabres",
-     "Lleva seis victorias seguidas, cuatro de ellas en tiempo extra."
-    ],
-    [
-     "Bajas de Sabres",
-     "Zucker y Samuelsson no están; Luukkonen y Kulich podrían volver hoy."
-    ]
-   ],
-   "n": [
-    {
-     "f": "New Jersey Hockey Now",
-     "u": "https://newjerseyhockeynow.com/devils-game-39-projected-lines-how-to-watch-vs-sabres/"
-    },
-    {
-     "f": "Sabre Noise",
-     "u": "https://sabrenoise.com/buffalo-sabres-playoff-chances-rising-fast-at-nhl-s-christmas-break-01mahqqg2t6g"
-    }
-   ],
-   "r": {
-    "duda": "¿Puede Sabres mantenerlo cerca si Devils es mejor equipo y trae mejor portero?",
-    "pesa": "Sabres ganó seis seguidos y cuatro se fueron a tiempo extra, o sea que sabe vivir en juegos apretados. Aquí puede hasta perder por un gol, y por eso la dejo pasar.",
-    "ojo": "Devils crea bastante más peligro que Sabres, y a Ellis le han hecho muchos goles este año.",
-    "cambia": "Si Kulich y Luukkonen siguen fuera y además se cae Tage Thompson, yo la pasaría."
-   }
-  },
   "401892997": {
    "t": 1798326057576,
    "n1": 1798286912560,
@@ -2983,7 +2942,120 @@
      "u": "https://heavy.com/sports/nba/toronto-raptors/toronto-raptors-injury-report-wizards-davis/"
     }
    ]
+  },
+  "401910222": {
+   "t": 1798635535965,
+   "n1": 1798635535965,
+   "j": {
+    "id": "MV",
+    "l": 5.5
+   },
+   "v": "pasa",
+   "c": "Celtics llega casi completo y a Bulls le falta Jalen Smith",
+   "m": "El reporte oficial de la mañana solo pone en duda a Devin Carter, que juega poco. No encontré una razón seria para no entrar.",
+   "d": [
+    [
+     "Celtics",
+     "Tatum, George, White, Pritchard y Queta no salen en el reporte oficial de la mañana."
+    ],
+    [
+     "Bulls",
+     "Jugó ayer y todavía no había entregado su lista. Jalen Smith sigue fuera; sin su mejor reboteador, por ahí les pueden anotar más. Nic Claxton venía en duda por un pie."
+    ],
+    [
+     "Lo que puede fallar",
+     "Tiene que ganar por 6 o más, y dos de sus últimos cinco triunfos fueron por 3."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NBA, reporte oficial",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_06_30AM.pdf"
+    },
+    {
+     "f": "Fubo",
+     "u": "https://fubo.tv/news/nba/boston-celtics-vs-chicago-bulls-where-to-watch-december-30-2026"
+    }
+   ]
+  },
+  "401910223": {
+   "t": 1798635535965,
+   "n1": 1798635535965,
+   "j": {
+    "id": "PV",
+    "l": 10.5
+   },
+   "v": "dato",
+   "c": "No se sabe si juegan Embiid, LeBron y Jaylen Brown",
+   "m": "76ers jugó ayer y no ha entregado su lista. Embiid y LeBron no han jugado dos noches seguidas este año; sin ellos es más fácil que Suns se despegue.",
+   "d": [
+    [
+     "Embiid y LeBron",
+     "Los dos jugaron anoche en Sacramento. Este año ninguno ha jugado los dos partidos cuando son en días seguidos."
+    ],
+    [
+     "Jaylen Brown",
+     "Anoche descansó por cuidado del muslo. Podría volver hoy, pero no está confirmado."
+    ],
+    [
+     "Suns",
+     "La baja de Dillon Brooks es cierta y es de este juego. También faltan Peat y Mark Williams."
+    ],
+    [
+     "A favor de la jugada",
+     "76ers ganó fácil anoche, así que LeBron y Embiid no se cargaron tanto, y el margen para aguantar es amplio."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NBA, reporte oficial",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_06_30AM.pdf"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/sixers-vs-suns-game-preview-123103531.html"
+    },
+    {
+     "f": "Liberty Ballers",
+     "u": "https://libertyballers.com/76ers-game-previews/104597/sixers-suns-jaylen-brown-lebron-james-joel-embiid-tyrese-maxey-devin-booker"
+    }
+   ]
+  },
+  "401910224": {
+   "t": 1798635535965,
+   "n1": 1798635535965,
+   "j": {
+    "id": "PV",
+    "l": 2.5
+   },
+   "v": "pasa",
+   "c": "Knicks va con sus titulares y Peterson está fuera",
+   "m": "El reporte oficial confirma la baja de Peterson y no trae a ningún titular de Knicks. Lo que pesa en contra es su mala racha, y eso ya se sabía.",
+   "d": [
+    [
+     "Knicks",
+     "Brunson, Towns, Anunoby, Hart y Bridges no salen en el reporte. Shamet probablemente juega; McBride y Diawara están fuera."
+    ],
+    [
+     "Jazz",
+     "Peterson, Nurkic y Josh Green están fuera. Sin Peterson pierden a uno de los que más anota. Markkanen no sale en el reporte y viene de meter 25."
+    ],
+    [
+     "Lo que puede fallar",
+     "Jazz ya le ganó por 13 en Nueva York hace seis días."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NBA, reporte oficial",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_06_30AM.pdf"
+    },
+    {
+     "f": "RotoWire",
+     "u": "https://rotowire.com/betting/nba/game/utah-jazz-vs-new-york-knicks-odds-2026-12-30-3018868"
+    }
+   ]
   }
  },
- "hecho": 1798631934704
+ "hecho": 1798635535965
 }
