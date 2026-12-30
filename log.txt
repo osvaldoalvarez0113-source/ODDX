@@ -4,15 +4,15 @@ futbol xG: 1071 partidos
 nba viajes: {"pesos":{"altura":-0.104,"kmVisita":-0.751,"kmLocal":-0.851,"husoVisita":1.214,"descanso":0.426,"tres4":0.497},"pruebas":[{"ajuste":2024,"medido":2025,"juegos":1322,"aciertosSin":67.78,"aciertosCon":68.68,"perdidaSin":0.6,"perdidaCon":0.5998},{"ajuste":2024,"medido":2026,"juegos":491,"aciertosSin":63.95,"aciertosCon":64.97,"perdidaSin":0.6326,"perdidaCon":0.6294},{"ajuste":2025,"medido":2024,"juegos":920,"aciertosSin":66.85,"aciertosCon":66.3,"perdidaSin":0.6069,"perdidaCon":0.6048},{"ajuste":2025,"medido":2026,"juegos":491,"aciertosSin":63.95,"aciertosCon":65.38,"perdidaSin":0.6326,"perdidaCon":0.6278},{"ajuste":2026,"medido":2024,"juegos":920,"aciertosSin":66.85,"aciertosCon":66.3,"perdidaSin":0.6069,"perdidaCon":0.6033},{"ajuste":2026,"medido":2025,"juegos":1322,"aciertosSin":67.78,"aciertosCon":68.31,"perdidaSin":0.6,"perdidaCon":0.5996}],"entra":true}
 futbol descanso: {"peso":0,"partidos":3546,"pruebas":[{"ajuste":2024,"medido":2025,"peso":0,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.51,"perdidaSin":1.0018,"perdidaCon":1.0018},{"ajuste":2024,"medido":2026,"peso":0,"juegos":757,"aciertosSin":53.5,"aciertosCon":53.5,"perdidaSin":0.9831,"perdidaCon":0.9831},{"ajuste":2025,"medido":2024,"peso":0,"juegos":1038,"aciertosSin":51.16,"aciertosCon":51.16,"perdidaSin":0.9991,"perdidaCon":0.9991},{"ajuste":2025,"medido":2026,"peso":0,"juegos":757,"aciertosSin":53.5,"aciertosCon":53.5,"perdidaSin":0.9831,"perdidaCon":0.9831},{"ajuste":2026,"medido":2024,"peso":-0.03,"juegos":1038,"aciertosSin":51.16,"aciertosCon":50.87,"perdidaSin":0.9991,"perdidaCon":1.0027},{"ajuste":2026,"medido":2025,"peso":-0.03,"juegos":1751,"aciertosSin":51.51,"aciertosCon":51.8,"perdidaSin":1.0018,"perdidaCon":1.005}],"entra":false}
 nfl epa: entra false · peso 0.76
-afuera: nfelo 16 juegos · ClubElo 50 partidos · Tennis Abstract 400/600 jugadores
+afuera: nfelo 16 juegos · ClubElo 50 partidos · Tennis Abstract 400/500 jugadores
 nba: mezcla {"mercado":0.18,"espn":0.118,"polymarket":0.152,"modelo-solo":0.132,"modelo":0.12,"ova":0.176,"modelo-viajes":0.121}
 nhl: mezcla {"mercado":0.253,"polymarket":0.274,"modelo":0.223,"ova":0.25}
 nfl: mezcla esperando (88 de 150 calificados)
 mlb: mezcla esperando (0 de 150 calificados)
 futbol: mezcla {"mercado":0.431,"polymarket":0.23,"modelo":0.136,"clubelo":0.203}
 tenis: mezcla {"modelo":0.343,"tennisabstract":0.657}
-nba: 15 partidos vistos · 12 guardados/refrescados antes de empezar · ESPN 12
-nhl: 13 partidos vistos · 11 guardados/refrescados antes de empezar · ESPN 0
+nba: 15 partidos vistos · 14 guardados/refrescados antes de empezar · ESPN 14
+nhl: 13 partidos vistos · 12 guardados/refrescados antes de empezar · ESPN 0
 nfl: con modelo de afuera 16
 nfl: 16 partidos vistos · 16 guardados/refrescados antes de empezar · ESPN 16
 mlb: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
@@ -21,4 +21,4 @@ futbol: 7 partidos vistos · 7 guardados/refrescados antes de empezar · ESPN 0
 tenis: con modelo de afuera 0
 tenis: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
 avisos: tema privado sí · pendientes 0 · problemas del vigilante 0 · detective 0 grupos
-calificados ahora: 0 · ascensos: 0 · total guardados: 1357
+calificados ahora: 0 · ascensos: 0 · total guardados: 1360
