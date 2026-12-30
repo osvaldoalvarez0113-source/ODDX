@@ -59,98 +59,6 @@
     "n": "Steelers menos de 24.5 puntos"
    }
   },
-  "401873145": {
-   "t": 1798317555616,
-   "n1": 1798281645679,
-   "l": [
-    "Cincinnati llega metido en la pelea por los playoffs y no puede regalar este juego. Joe Burrow juega, con las costillas adoloridas. Lo que cambió es que Chase Brown no juega: el tobillo no le dio, y la carrera se la reparten Samaje Perine y Tahj Brooks. Tampoco está Colbie Young. Todo eso le carga más el juego al brazo de Burrow.",
-    "Indianapolis ya no juega por mucho y sigue apoyado en Jonathan Taylor y en las piernas de Anthony Richardson, que la semana pasada en Tennessee volvió a fallar pases. Le faltan Alec Pierce para el pase largo, Grover Stewart en la línea, y atrás Sauce Gardner y Justin Walley, justo contra un equipo que va a lanzar mucho. Recupera a Akeem Davis-Gaither, que puede ser titular en el centro de la defensa.",
-    "Me sigo imaginando que gana Cincinnati, pero sin Brown le cuesta más controlar el reloj y alejarse. Su defensa concede bastantes yardas y los Colts han perdido varios juegos por poco. Lo que puede romperlo es otra tarde de balones perdidos de Indianapolis, o que Burrow castigue a una secundaria tan golpeada."
-   ],
-   "f": {
-    "l": [
-     [
-      "Justin Walley",
-      "fuera, conmoción"
-     ],
-     [
-      "Alec Pierce",
-      "fuera, lista de lesionados"
-     ],
-     [
-      "Grover Stewart",
-      "fuera, lista de lesionados"
-     ],
-     [
-      "CJ Allen",
-      "fuera, lista de lesionados"
-     ],
-     [
-      "Sauce Gardner",
-      "fuera, cuello"
-     ],
-     [
-      "Akeem Davis-Gaither",
-      "disponible, rodilla"
-     ]
-    ],
-    "v": [
-     [
-      "Chase Brown",
-      "fuera, tobillo"
-     ],
-     [
-      "Colbie Young",
-      "fuera, costillas"
-     ],
-     [
-      "Joe Burrow",
-      "disponible, costillas"
-     ],
-     [
-      "Oren Burks",
-      "disponible, ingle"
-     ],
-     [
-      "Cedric Johnson",
-      "fuera, hombro"
-     ],
-     [
-      "Swayze Bozeman",
-      "fuera, cuello"
-     ],
-     [
-      "Kyle Dugger",
-      "fuera, tobillo"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Chase Brown y Colbie Young quedaron inactivos; Perine y Brooks se reparten la carrera.",
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/nfl/is-chase-brown-playing-week-16-bengals-inactives-colts"
-    },
-    {
-     "t": "Los Colts activaron a Akeem Davis-Gaither y mandaron a CJ Allen a la lista de lesionados.",
-     "f": "Yahoo Sports / Colts Wire",
-     "u": "https://sports.yahoo.com/nfl/articles/colts-activate-linebacker-injured-bengals-005525213.html"
-    },
-    {
-     "t": "Sauce Gardner se pierde lo que queda de temporada por el cuello, según reportes.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nfl/articles/report-sauce-gardner-season-neck-220543183.html"
-    }
-   ],
-   "p": {
-    "id": "PL",
-    "l": 16.5,
-    "t": "Cincinnati es mejor, pero sin Chase Brown y con una defensa que concede mucho, una paliza es mucho pedir.",
-    "p": 0.724,
-    "c": 69,
-    "n": "Colts +16.5"
-   }
-  },
   "401873146": {
    "t": 1798393168246,
    "n1": 1798368058063,
@@ -3994,12 +3902,12 @@
    }
   },
   "401893031": {
-   "t": 1798638307746,
+   "t": 1798670338810,
    "n1": 1798638307746,
    "l": [
-    "Florida llega casi completa: Barkov con Reinhart y Brady Tkachuk en la primera línea, y Matthew Tkachuk en la segunda. En su casa es de los más fuertes, tira bastante más de lo que le tiran y viene de ganarle a Nashville en tiempo extra.",
-    "A Buffalo se le cortó el lunes una racha de siete triunfos con un 6-2 ante Detroit, y ahí mismo supo que pierde a Josh Norris por un mes o más. Tampoco está Samuelsson, el defensa de más minutos, que apunta al sábado; por ahí les pueden llegar más. Zucker es duda: una fuente dice que podría jugar hoy y otra lo ponía semana a semana. Arriba sí están Thompson y Benson, y con ellos siempre meten miedo.",
-    "En la portería, Luukkonen ya tiene permiso para volver después de faltar tres juegos, aunque ningún equipo ha confirmado a su portero. Me imagino a Florida mandando en tiros y a Buffalo contestando con su puntería, como en el 4-3 de noviembre."
+    "Florida llega casi completa: Barkov con Reinhart y Brady Tkachuk en la primera línea, y Matthew Tkachuk en la segunda. En su casa es de los más fuertes y tira bastante más de lo que le tiran. En la portería vuelve Markstrom, que descansó el lunes.",
+    "A Buffalo se le cortó el lunes una racha de siete triunfos y hoy tampoco tiene a Jack Quinn, uno de los que más puntos le da; estuvo en el hielo en la mañana, pero no juega. También faltan Norris, que tardará un mes o más, Ostlund y Samuelsson, el defensa de más minutos: por ahí les pueden llegar más. Lo bueno es que Zucker regresa, a la segunda línea, y arriba siguen Thompson y Benson.",
+    "Luukkonen está confirmado en la portería de Buffalo después de faltar tres juegos, así que falta ver con qué ritmo vuelve. Me imagino a Florida mandando en tiros y a Buffalo contestando con su puntería, como en el 4-3 de noviembre."
    ],
    "f": {
     "l": [
@@ -4010,8 +3918,12 @@
     ],
     "v": [
      [
+      "Jack Quinn",
+      "día a día, no juega hoy"
+     ],
+     [
       "Josh Norris",
-      "pierna, un mes o más"
+      "parte baja, un mes o más"
      ],
      [
       "Mattias Samuelsson",
@@ -4027,7 +3939,7 @@
      ],
      [
       "Jason Zucker",
-      "en duda, puede volver hoy"
+      "disponible"
      ],
      [
       "Ukko-Pekka Luukkonen",
@@ -4037,27 +3949,27 @@
    },
    "n": [
     {
-     "t": "Norris estará fuera al menos un mes; Samuelsson podría volver el sábado y Zucker quizá hoy.",
-     "f": "FingerLakes1",
-     "u": "https://www.fingerlakes1.com/2026/12/29/sabres-likely-to-lose-josh-norris-for-at-least-a-month-as-mattias-samuelsson-nears-return/"
+     "t": "Luukkonen y Zucker vuelven hoy con Buffalo; Norris estará fuera al menos un mes.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-30-2026"
     },
     {
-     "t": "El técnico Ruff dijo que Luukkonen ya tiene permiso médico para jugar.",
-     "f": "The Big 1050",
-     "u": "https://www.thebig1050.com/2026/12/29/with-winning-streak-dashed-sabres-to-start-fresh-at-panthers/"
+     "t": "Los dos porteros están confirmados: Luukkonen y Markstrom.",
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies"
     },
     {
-     "t": "La alineación prevista de Florida trae a Barkov, Reinhart y los dos Tkachuk.",
-     "f": "Inside the Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-buffalo-sabres-at-florida-panthers-with-line-combinations-12-30-2026/"
+     "t": "Florida sale con Barkov, Reinhart y los dos Tkachuk; Quinn y Samuelsson aparecen lesionados.",
+     "f": "Florida Hockey Now",
+     "u": "https://floridahockeynow.com/buffalo-sabres-at-florida-panthers-dec-30-2026-game-preview-sunrise-how-to-watch-stream-lines-goalies-betting-odds/"
     }
    ],
    "p": {
     "id": "GL",
     "l": 2.5,
-    "t": "Florida tiene arriba a Barkov, Reinhart y los dos Tkachuk, y a Buffalo le falta Samuelsson, su defensa de más minutos.",
-    "p": 0.711,
-    "c": 71,
+    "t": "Florida sale con Barkov, Reinhart y los dos Tkachuk, y a Buffalo le falta Samuelsson, su defensa de más minutos, con Luukkonen apenas volviendo de lesión.",
+    "p": 0.722,
+    "c": 73,
     "n": "Panthers más de 2.5 goles"
    }
   },
@@ -4268,74 +4180,6 @@
     "p": 0.689,
     "c": 69,
     "n": "Kings más de 2.5 goles"
-   }
-  },
-  "401910189": {
-   "t": 1798321140634,
-   "n1": 1798285202226,
-   "l": [
-    "Utah vuelve a casa después de ganar en Nueva York, con 30 puntos de Markkanen y 17 asistencias de Keyonte George. La buena noticia es que Markkanen ya está disponible: el golpe en la pantorrilla no lo deja fuera. El que no juega es Nurkic, por el pie, y se espera que Jaxson Hayes salga de centro. Siguen fuera Josh Green y Darryn Peterson. Y su casa no le ha servido de mucho: ahí solo ha ganado 3 de 15.",
-    "Indiana sigue sin Haliburton, pero ha jugado casi toda la temporada así y ya sabe vivir sin él. Va a buscar a Siakam y a Zubac cerca del aro, y sin Nurkic ahí hay menos cuerpo para pararlos. Viene de aplastar a Phoenix fuera de casa. También cuida mejor el balón que Utah.",
-    "Con Markkanen adentro lo veo más parejo que antes: Utah tiene con qué contestar. Lo que no se arregla con él es la defensa, que recibe demasiados puntos. Por eso confío más en que Indiana anote bien que en decir quién gana."
-   ],
-   "f": {
-    "l": [
-     [
-      "Lauri Markkanen",
-      "disponible"
-     ],
-     [
-      "Jusuf Nurkic",
-      "pie"
-     ],
-     [
-      "Josh Green",
-      "tobillo"
-     ],
-     [
-      "Darryn Peterson",
-      "aductor"
-     ]
-    ],
-    "v": [
-     [
-      "Tyrese Haliburton",
-      "muslo"
-     ],
-     [
-      "Ben Sheppard",
-      "menisco"
-     ],
-     [
-      "Quenton Jackson",
-      "fractura en el pie"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Markkanen pasó de estar en duda a disponible para este partido",
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-26/lauri-markkanen-calf-upgraded-to-available"
-    },
-    {
-     "t": "Nurkic no juega por el pie; se espera a Jaxson Hayes de titular",
-     "f": "RotoWire",
-     "u": "https://www.rotowire.com/basketball/headlines/jusuf-nurkic-injury-out-saturday-545605"
-    },
-    {
-     "t": "Haliburton solo ha jugado 8 de los 30 partidos de Indiana",
-     "f": "NBA.com / Jazz",
-     "u": "https://www.nba.com/jazz/news/preview-utah-jazz-return-home-to-host-indiana-pacers"
-    }
-   ],
-   "p": {
-    "id": "GV",
-    "l": 111.5,
-    "t": "Utah recibe muchos puntos y le falta Nurkic adentro, así que Indiana puede anotar bien aunque Markkanen empareje el juego.",
-    "p": 0.704,
-    "c": 70,
-    "n": "Pacers más de 111.5 puntos"
    }
   },
   "401910190": {
@@ -6342,12 +6186,12 @@
    }
   },
   "401910220": {
-   "t": 1798630786247,
+   "t": 1798670338810,
    "n1": 1798630786247,
    "l": [
-    "Detroit sigue sin Cade Cunningham, el que más anota y arma el juego, y tampoco tiene a John Collins, así que los puntos se los tiene que repartir el resto. Ya lleva muchos juegos sin Cade y aun así gana más de lo que pierde, porque defiende bien y saca puntos de los balones que roba.",
-    "Jalen Duren podría volver: entrenó buena parte de la práctica, pero falta ver cómo amanece, y solo ha jugado 3 veces. Si no sale, Paul Reed sigue de centro. Ahí está la puerta de New Orleans, que rebotea fuerte y hace daño cerca del aro con Zion Williamson.",
-    "El problema de los Pelicans es que no anotan: perdieron los últimos cinco y solo en uno llegaron a 110. Además Saddiq Bey es duda por enfermedad, y sin él tendrían menos ayuda anotando por fuera. Lo veo peleado un rato, con Detroit despegándose al final, que es cuando New Orleans se cae."
+    "A New Orleans se le cayeron dos de sus anotadores: Michael Porter Jr. y Saddiq Bey no juegan por enfermedad. Porter es además el que más rebotea, así que pierden puntos por fuera y también ayuda bajo el aro. Le toca cargar a Zion Williamson, con Trey Murphy III y Jalen Green.",
+    "En Detroit la buena noticia es que Jalen Duren está disponible después de seis juegos fuera, aunque se espera que juegue pocos minutos. Sirve para tapar la pintura, que es justo por donde New Orleans hace daño. Siguen fuera Cade Cunningham y John Collins, pero el equipo ya lleva rato jugando sin Cade.",
+    "Los Pelicans perdieron los últimos cinco y solo en uno llegaron a 110. Con menos manos para anotar y contra una de las mejores defensas, los veo batallando otra vez. Si Zion domina cerca del aro lo pueden pelear un rato, pero en el último cuarto suelen caerse."
    ],
    "f": {
     "l": [
@@ -6365,7 +6209,7 @@
      ],
      [
       "Jalen Duren",
-      "en duda, muslo derecho"
+      "disponible"
      ],
      [
       "Tolu Smith",
@@ -6374,30 +6218,29 @@
     ],
     "v": [
      [
+      "Michael Porter Jr.",
+      "enfermedad"
+     ],
+     [
       "Saddiq Bey",
-      "en duda, enfermedad"
+      "enfermedad"
      ]
     ]
    },
    "n": [
     {
-     "t": "Cunningham, Collins y Prince no juegan; Duren, Tolu Smith y Saddiq Bey están en duda.",
-     "f": "NBA.com",
-     "u": "https://www.nba.com/pelicans/news/pelicans-vs-pistons-injury-report-game-preview-12-30-2026"
-    },
-    {
-     "t": "Duren hizo buena parte de la práctica del martes; Collins va a tardar un poco más.",
-     "f": "Detroit Free Press (Yahoo)",
-     "u": "https://sports.yahoo.com/nba/articles/jalen-duren-injury-pistons-c-015435838.html"
+     "t": "Duren está disponible hoy, con minutos limitados.",
+     "f": "RotoWire",
+     "u": "https://rotowire.com/basketball/headlines/jalen-duren-news-available-to-play-546354"
     }
    ],
    "p": {
-    "id": "PL",
-    "l": 1.5,
-    "t": "La defensa de Detroit, de las cinco mejores, recibe a unos Pelicans que perdieron cinco seguidos, casi siempre por debajo de 110, y se caen en el último cuarto.",
-    "p": 0.788,
-    "c": 79,
-    "n": "Pistons +1.5"
+    "id": "UV",
+    "l": 110.5,
+    "t": "A los Pelicans les faltan Porter y Bey, dos de sus anotadores, y enfrente está una de las cinco mejores defensas, que además recupera a Duren.",
+    "p": 0.746,
+    "c": 76,
+    "n": "Pelicans menos de 110.5 puntos"
    }
   },
   "401910221": {
@@ -6733,5 +6576,5 @@
    }
   }
  },
- "hecho": 1798659554484
+ "hecho": 1798670338810
 }
