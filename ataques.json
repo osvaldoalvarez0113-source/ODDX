@@ -357,51 +357,6 @@
     "cambia": "Si Isak o Szoboszlai se caen a última hora en el calentamiento, yo la pasaría sin pensarlo."
    }
   },
-  "401878734": {
-   "t": 1798293691447,
-   "n1": 1798293691447,
-   "j": {
-    "id": "V",
-    "l": null
-   },
-   "v": "opinion",
-   "c": "Brighton nunca ganó en liga Premier en la cancha de Fulham",
-   "m": "Los datos de OVA son ciertos, pero a Brighton le cuesta meter fuera y este rival se le atraviesa. El empate también la tumba.",
-   "d": [
-    [
-     "Historial",
-     "Brighton ganó solo uno de 12 partidos de Premier contra Fulham y ninguno en esa cancha."
-    ],
-    [
-     "Brighton fuera",
-     "Se quedó sin meter en cuatro de ocho de liga, y le crean más de lo que le meten."
-    ],
-    [
-     "Bajas de Fulham",
-     "Robinson y Charles están suspendidos, y Sessegnon lesionado. Eso ayuda a la jugada."
-    ],
-    [
-     "Alineaciones",
-     "Brighton sale con los que se esperaban, sin Dunk ni Mitoma. Fulham va con Muniz e Iwobi arriba."
-    ]
-   ],
-   "n": [
-    {
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/fulham-vs-brighton-lineups-team-news-robinson-charles-26-december.html"
-    },
-    {
-     "f": "101 Great Goals",
-     "u": "https://www.101greatgoals.com/football/premier-league/fulham-vs-brighton-live-team-news-line-ups-where-to-watch-tv-channel-online-stream/"
-    }
-   ],
-   "r": {
-    "duda": "El modelo confía en Brighton menos que el precio. ¿Está cobrando de más por ir 3.º?",
-    "pesa": "Fulham lleva ocho de liga sin ganar y le faltan Robinson y Charles, suspendidos. Eso explica el favorito, pero no quita el riesgo del empate.",
-    "ojo": "Brighton se queda sin meter en la mitad de sus salidas y ahí nunca ganó en Premier.",
-    "cambia": "Si Muniz se cae a última hora con Fulham, la vería mejor."
-   }
-  },
   "401878735": {
    "t": 1798394402616,
    "n1": 1798369249656,
@@ -729,96 +684,6 @@
      "u": "https://manutdnews.com/confirmed-man-united-xi-vs-forest-pochettino-makes-two-changes-dorgu-returns-dalot-dropped"
     }
    ]
-  },
-  "401879196": {
-   "t": 1798293691447,
-   "n1": 1798250423520,
-   "j": {
-    "id": "V",
-    "l": null
-   },
-   "v": "pasa",
-   "c": "Brentford sale con su ataque, pero con Balcombe en el arco",
-   "m": "Ya salieron las alineaciones. El portero es Balcombe y no Valdimarsson, pero arriba Brentford va con Thiago, Ouattara y Damsgaard.",
-   "d": [
-    [
-     "Portero de Brentford",
-     "Kelleher cumple suspensión y sale Balcombe; Valdimarsson, que era el esperado, va a la banca."
-    ],
-    [
-     "Ataque de Brentford",
-     "Thiago, Ouattara, Anthony y Damsgaard son titulares."
-    ],
-    [
-     "Ipswich",
-     "Dirige Sone Aluko, interino tras la salida de Gary O'Neil. Arriba salen Flemming, Clarke y Fatawu."
-    ],
-    [
-     "Lo que preocupa",
-     "Brentford viene de perder 4–1 en su casa con Newcastle."
-    ]
-   ],
-   "n": [
-    {
-     "f": "101 Great Goals",
-     "u": "https://www.101greatgoals.com/football/premier-league/ipswich-vs-brentford-live-team-news-line-ups-where-to-watch-tv-channel-online-stream/"
-    },
-    {
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/ipswich-town-vs-brentford-lineups-team-news-aluko-kelleher-26-december.html"
-    }
-   ],
-   "r": {
-    "duda": "El modelo ve a Brentford mejor que el precio, pero no cuenta las bajas. ¿Pesan tanto?",
-    "pesa": "Las bajas están atrás; el ataque sale con Thiago, Ouattara y Damsgaard, contra un Ipswich que perdió cuatro seguidos y recibe muchos goles.",
-    "ojo": "Estrena portero, Balcombe, con la defensa remendada, y fuera empata mucho.",
-    "cambia": "Si Thiago se cae a última hora, yo la pasaría."
-   }
-  },
-  "401879197": {
-   "t": 1798293691447,
-   "n1": 1798250423520,
-   "j": {
-    "id": "h05",
-    "l": null
-   },
-   "v": "opinion",
-   "c": "Isidor va a la banca y Sunderland sale con cinco defensas",
-   "m": "Ya salieron las alineaciones: Sunderland va con un solo delantero y mucha gente atrás. El primer tiempo puede salir cerrado.",
-   "d": [
-    [
-     "Alineación de Sunderland",
-     "Tuterov va solo arriba; Isidor empieza en la banca. Brobbey y Xhaka no están en la lista."
-    ],
-    [
-     "Defensas",
-     "Salen Hume, Mukiele, Danso, O'Nien y Reinildo, los cinco de corte defensivo."
-    ],
-    [
-     "Alineación de Everton",
-     "Barry arriba, con Grealish, Dibling y Dewsbury-Hall. Garner no está, por suspensión."
-    ],
-    [
-     "Sin confirmar",
-     "La alineación la vi en un solo sitio de prensa, no en la página de los equipos."
-    ]
-   ],
-   "n": [
-    {
-     "f": "101 Great Goals",
-     "u": "https://www.101greatgoals.com/football/premier-league/everton-vs-sunderland-live-team-news-line-ups-where-to-watch-tv-channel-online-stream/"
-    },
-    {
-     "f": "FotMob",
-     "u": "https://www.fotmob.com/matches/sunderland-vs-everton/2fgq72"
-    }
-   ],
-   "r": {
-    "duda": "Sunderland sale con muchos defensas. ¿Cae un gol antes del descanso?",
-    "pesa": "Everton mete más en su casa, sale con Grealish y Barry, y Sunderland recibe muchos goles fuera. Ayuda, pero casi todo depende de Everton.",
-    "ojo": "Sunderland deja a Isidor en la banca y no tiene a Brobbey ni a Xhaka: ataca con poco.",
-    "cambia": "Si Grealish o Barry se caen a última hora, yo la pasaría."
-   }
   },
   "401892994": {
    "t": 1798308148454,
@@ -1835,6 +1700,49 @@
     {
      "f": "NHL Oilers",
      "u": "https://www.nhl.com/oilers/news/preview-oilers-at-bruins-12-29-26"
+    }
+   ]
+  },
+  "401893034": {
+   "t": 1798639511191,
+   "n1": 1798639511191,
+   "j": {
+    "id": "L",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Toronto jugó ayer y hoy se espera a su segundo portero",
+   "m": "El cansancio de Toronto es cierto. Ojo: estrenó técnico anoche y cortó una racha de siete derrotas, pero un solo juego no alcanza para tumbarla.",
+   "d": [
+    [
+     "Portero de Toronto",
+     "Stolarz jugó anoche y paró 31 de 33. Para hoy se espera a Bobrovsky, aunque el equipo no lo ha anunciado."
+    ],
+    [
+     "Técnico nuevo",
+     "Gallant reemplazó a Hiller y debutó anoche ganando 5-2 en Anaheim. Es lo mejor que tiene Toronto a favor."
+    ],
+    [
+     "Portero de Kings",
+     "Se espera a Forsberg, sin confirmar. Kuemper sigue en la lista de lesionados y podría volver hoy."
+    ],
+    [
+     "Figuras",
+     "Kempe y Panarin salieron en la última alineación de Kings; Matthews y Nylander, en la de Toronto."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/toronto-maple-leafs-anaheim-ducks-game-recap-december-29-2026"
+    },
+    {
+     "f": "RotoWire",
+     "u": "https://www.rotowire.com/hockey/headlines/anthony-stolarz-news-ends-skid-tuesday-605349"
+    },
+    {
+     "f": "Edgehalla",
+     "u": "https://www.edgehalla.com/nhl/games/maple-leafs-at-kings-2026-12-30-2026020641"
     }
    ]
   },
@@ -3055,7 +2963,46 @@
      "u": "https://rotowire.com/betting/nba/game/utah-jazz-vs-new-york-knicks-odds-2026-12-30-3018868"
     }
    ]
+  },
+  "401910225": {
+   "t": 1798639511191,
+   "n1": 1798639511191,
+   "j": {
+    "id": "PV",
+    "l": 1.5
+   },
+   "v": "pasa",
+   "c": "Curry y Davis siguen fuera y Rockets llega casi completo",
+   "m": "Las bajas de Warriors son de este juego. Lo que más pesa en contra es que Rockets jugó anoche, pero no vi señal de que descanse a nadie.",
+   "d": [
+    [
+     "Bajas de Warriors",
+     "Curry, Davis, Butler y Melton salen fuera para hoy. Sin Curry y Davis les faltan sus dos mayores anotadores."
+    ],
+    [
+     "Rockets",
+     "Durant, Sengun, VanVleet y Thompson no salen en la lista de lesionados y se esperan de titulares. Solo Eason está en duda. Falta el reporte final."
+    ],
+    [
+     "Draymond Green",
+     "El martes salía en duda por descanso; en la lista de hoy ya no aparece. Nadie dice claro que juega."
+    ],
+    [
+     "Lo que va en contra",
+     "Rockets jugó anoche en Los Ángeles y Warriors, que en casa va 11-4, descansó."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Hoops Nightly",
+     "u": "https://hoopsnightly.com/games/2026-12-30-hou-at-gsw"
+    },
+    {
+     "f": "FanDuel Research",
+     "u": "https://fanduel.com/research/nba/player-news/injuries/draymond-green-dtd-december-30-2026-against-rockets-rest"
+    }
+   ]
   }
  },
- "hecho": 1798635535965
+ "hecho": 1798639511191
 }
