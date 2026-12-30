@@ -121,3 +121,6 @@
 {"e":"resultado","a":"2026-12-30T02:51:11Z","tipo":"p","key":"nba/401910212","ts":"2026-12-30T00:00:00Z","t":"Magic más de 94.5 puntos","lado":"GV","l":94.5,"res":0,"fin":"79–102","h":"f566c989c4af1e25"}
 {"e":"resultado","a":"2026-12-30T02:51:11Z","tipo":"p","key":"nba/401910212","ts":"2026-12-30T00:00:00Z","t":"Hornets más de 96.5 puntos","lado":"GL","l":96.5,"res":1,"fin":"79–102","h":"cbde2c835240298a"}
 {"e":"resultado","a":"2026-12-30T02:51:11Z","tipo":"p","key":"nba/401910213","ts":"2026-12-30T00:00:00Z","t":"Pacers gana por más de 1.5","lado":"ML","l":1.5,"res":1,"fin":"118–120","h":"e27d36539ce00754"}
+{"e":"cambia","a":"2026-12-30T03:21:10Z","tipo":"h","key":"nba/401910219","ts":"2026-12-30T03:30:00Z","dep":"nba","liga":"NBA","par":"Rockets – Lakers","t":"Gana Lakers","lado":"L","l":null,"p":0.48,"c":47,"kal":true,"dice":"hem","ver":"4a6b386bf7","h":"7ec1612803c053b8"}
+{"e":"resultado","a":"2026-12-30T03:21:10Z","tipo":"p","key":"nhl/401893022","ts":"2026-12-30T00:00:00Z","t":"Gana Rangers","lado":"L","l":null,"res":1,"fin":"4–5","h":"1de14d5c9f9e1b25"}
+{"e":"resultado","a":"2026-12-30T03:21:10Z","tipo":"h","key":"nhl/401893022","ts":"2026-12-30T00:00:00Z","t":"Gana Red Wings","lado":"V","l":null,"res":0,"fin":"4–5","h":"249c35236884872d"}
