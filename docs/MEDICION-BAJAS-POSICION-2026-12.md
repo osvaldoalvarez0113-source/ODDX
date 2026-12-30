@@ -120,3 +120,37 @@ NFL, esquinero: separar la baja de verdad de «jugó pero no salió en la lista�
   siguió fuera: 285 veces, gana -6.4 contra el precio (z -2.5), margen -1.20 (z -1.6)
   faltó el anterior y hoy también: 314 veces, gana -5.1 contra el precio (z -2.1), margen -1.64 (z -2.3)
 ```
+
+## Segunda parte: según la función del que falta (NBA, 5,810 juegos)
+
+Pregunta de Osvaldo: ¿no depende de su función? Sí. Guion: `scripts/medicion/bajas_funcion.py`. Mirado después de la primera parte: explica, no es prueba para cambiar un %.
+
+- Falta el que más **anota**: el equipo anota 2.4 menos y la defensa queda igual.
+- Falta el que más **rebotea**: anota igual y le anotan 1.5 más.
+- Falta el que más **reparte**: anota 1.0 menos y le anotan 0.8 menos: menos puntos de los dos lados.
+- El que entra juega 25 minutos en vez de 19 y produce unos 4 más de lo suyo, pero el que falta producía 24. Los demás titulares suben poco más de medio punto cada uno.
+- Encima de la línea casi no queda nada (|z| ≤ 2.4). Con suplente bueno o flojo, la diferencia (0.8) puede ser suerte.
+- No se midió por qué lado se ataca ni quién controla la pelota: el archivo no trae zonas ni posesiones por jugador.
+
+```
+5810 juegos
+
+CONTRA EL MODELO SIN BAJAS
+  falta el que más anota     anota -2.4 (z -7.5)   le anotan +0.1 (z +0.5)   margen -2.5 (z -6.7)   veces 2567
+  falta el que más reparte   anota -1.0 (z -3.2)   le anotan -0.8 (z -2.6)   margen -0.2 (z -0.4)   veces 2381
+  falta el que más rebotea   anota +0.0 (z +0.1)   le anotan +1.5 (z +5.1)   margen -1.5 (z -4.1)   veces 2318
+
+ENCIMA DE LA LÍNEA
+  falta el que más anota     anota -0.4 (z -1.4)   le anotan +0.3 (z +0.9)   margen -0.7 (z -1.9)   veces 2567
+  falta el que más reparte   anota +0.1 (z +0.4)   le anotan -0.6 (z -2.1)   margen +0.7 (z +2.0)   veces 2381
+  falta el que más rebotea   anota +0.2 (z +0.6)   le anotan +0.7 (z +2.4)   margen -0.5 (z -1.4)   veces 2318
+
+CUANDO FALTA UN SOLO TITULAR, según quién entra (margen contra el modelo)
+  suplente bueno: 1462 juegos, contra el modelo -0.2 ± 0.7, contra la línea +0.3 ± 0.7
+  suplente flojo: 1462 juegos, contra el modelo -1.0 ± 0.7, contra la línea -0.4 ± 0.7
+
+EL QUE ENTRA (promedio normal → esa noche) 4152 veces
+  minutos [19.3 25.1]  puntos [ 7.6 10.2]  producción [11.1 14.9] 
+  el que falta: puntos y minutos [17.6 31.4]  producción 24.3 
+  cada uno de los otros titulares, puntos [16.7 17.3]
+```
