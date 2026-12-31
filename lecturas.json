@@ -1861,218 +1861,6 @@
     "n": "Nottm Forest o empate"
    }
   },
-  "401893002": {
-   "t": 1798339202329,
-   "n1": 1798303504071,
-   "l": [
-    "Calgary llega con cinco derrotas seguidas, pero le toca el rival con peor récord posible para levantarse. Lo suyo es tirar bastante más que Vancouver y crear más de lo que mete: sus tiros valían más goles de los que tiene. Enfrente están los Canucks, a los que les anotan más de cuatro por juego.",
-    "Vancouver viene remendado. Elias Pettersson, el centro, está fuera, y tampoco están DeBrusk, Buium ni Chytil. Demko sigue lesionado y se espera a Merilainen en la portería, aunque un sitio de porteros ponía a Lankinen desde ayer. Bains vuelve a la alineación en la cuarta línea. Eso sí, antes de la pausa le ganaron 5-1 a Utah, así que no llegan muertos.",
-    "Lo que no cuadra es confiar mucho en Calgary: también recibe muchos goles. El club puso a Dustin Wolf como portero en su alineación probable, mientras que ese mismo sitio tenía a Cooley, así que no lo doy por seguro. Parekh no aparece en las parejas de defensa. Me lo imagino abierto y con errores, con los Flames llegando más. Les veo goles antes que un triunfo tranquilo."
-   ],
-   "f": {
-    "l": [
-     [
-      "Zayne Parekh",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Brennan Othmann",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Kevin Bahl",
-      "tendón de Aquiles, fuera toda la temporada"
-     ]
-    ],
-    "v": [
-     [
-      "Elias Pettersson",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Jake DeBrusk",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Zeev Buium",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Filip Chytil",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Thatcher Demko",
-      "cadera"
-     ],
-     [
-      "Guillaume Brisebois",
-      "lesión sin detallar"
-     ],
-     [
-      "Mackenzie MacEachern",
-      "lesión sin detallar"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "El club lista a Dustin Wolf en la portería y no incluye a Parekh en sus parejas de defensa.",
-     "f": "NHL.com / Flames",
-     "u": "https://www.nhl.com/flames/news/projected-lineup-flames-vs-canucks-26-12-26"
-    },
-    {
-     "t": "Se espera a Merilainen de titular; Bains entra en lugar de Reinhardt.",
-     "f": "The Hockey News",
-     "u": "https://thehockeynews.com/nhl/vancouver-canucks/game-day/lineup-notes-bains-draws-in-merilainen-starts-as-canucks-face-the-flames"
-    },
-    {
-     "t": "Bahl se operará del tendón de Aquiles y no vuelve esta temporada.",
-     "f": "ESPN",
-     "u": "https://www.espn.com/nhl/injuries"
-    }
-   ],
-   "p": {
-    "id": "GL",
-    "l": 2.5,
-    "t": "Calgary crea más de lo que mete y enfrente tiene a un equipo que recibe más de cuatro por juego y sigue sin Demko.",
-    "p": 0.719,
-    "c": 72,
-    "n": "Flames más de 2.5 goles"
-   }
-  },
-  "401893003": {
-   "t": 1798339202329,
-   "n1": 1798303504071,
-   "l": [
-    "Los Kings vienen de meterle nueve a Minnesota, con tres goles y dos pases de Kempe, y con Panarin y Laferriere también encendidos. Además vuelve Fiala, que faltó a ese juego por un asunto familiar; lo confirmó su técnico. Pero un juego así engaña: en su casa han perdido más de lo que ganan.",
-    "Su problema está en la portería. Kuemper sigue fuera y se espera a Forsberg, con el joven Carter George de suplente. Tampoco cuentan con Ceci en la defensa, por enfermedad. Por Utah se espera a Vejmelka, al que sacaron temprano en la derrota 5-1 en Vancouver, y Sergachev sí estaría, cosa que no pasó en el primer juego entre ellos. Ninguno de los dos porteros está confirmado.",
-    "Utah es más ordenado: permite pocos tiros y crea un poco más de lo que mete, con Cooley como su goleador. No cuadra que con tan pocos tiros en contra reciba tanto, y eso habla de sus porteros. Me imagino a Utah llevando el ritmo y a los Kings contestando con dos líneas peligrosas ahora que está Fiala. Los Kings ya le ganaron 4-1 esta temporada, así que no lo veo fácil para nadie."
-   ],
-   "f": {
-    "l": [
-     [
-      "Kevin Fiala",
-      "disponible"
-     ],
-     [
-      "Darcy Kuemper",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Cody Ceci",
-      "enfermedad"
-     ]
-    ],
-    "v": [
-     [
-      "Michael Carcone",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Maveric Lamoureux",
-      "hombro"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "El técnico Laviolette confirmó que Fiala juega; se espera a Forsberg en la portería y Ceci está enfermo.",
-     "f": "LA Kings Insider",
-     "u": "https://lakingsinsider.com/2026/12/26/12-26-preview-fiala-will-play-forsberg-expected-to-start-a-look-12-months-later-special-teamns-surging-odd-game-day/"
-    },
-    {
-     "t": "Utah podría repetir la alineación que perdió 5-1 en Vancouver.",
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/utah-mammoth-los-angeles-kings-game-preview-december-26-2026"
-    },
-    {
-     "t": "Los Kings ganaron 4-1 el otro juego entre ellos esta temporada.",
-     "f": "AP en Yahoo Sports",
-     "u": "https://sports.yahoo.com/nhl/articles/kings-host-mammoth-kempes-hat-091059134.html"
-    }
-   ],
-   "p": {
-    "id": "GV",
-    "l": 2.5,
-    "t": "Utah crea lo suficiente para tres, y los Kings siguen sin Kuemper en la portería y ahora sin Ceci atrás.",
-    "p": 0.648,
-    "c": 64,
-    "n": "Mammoth más de 2.5 goles"
-   }
-  },
-  "401893004": {
-   "t": 1798339202329,
-   "n1": 1798303504071,
-   "l": [
-    "San José está en su mejor momento: cinco triunfos seguidos, y ya le ganó a Vegas las dos veces que se vieron esta temporada, la última en penales el 16 de diciembre. Todo pasa por Celebrini, que hoy recupera a Stenberg a su lado en la primera línea. Vegas, en cambio, perdió cuatro de sus últimos cinco, casi todos por un gol.",
-    "Aun así, los números de fondo favorecen a Vegas: tira más, permite menos y no depende de la suerte. San José recibe muchos tiros y es de los peores de la liga cuando juega con uno menos, justo contra uno de los mejores ataques con uno más. Con Eichel y Marner, cada castigo le puede costar caro.",
-    "En las bajas, San José no tiene a Askarov ni a Misa, y Chernyshov tampoco vuelve hoy. A Vegas le faltan Andersson, que ni patinó en la mañana, Olofsson y Howden. Se espera a Nedeljkovic contra Hill, sin confirmar. Me imagino a Vegas empujando, pero sin su defensa Andersson y con San José tan enrachado lo veo apretado hasta el final."
-   ],
-   "f": {
-    "l": [
-     [
-      "Yaroslav Askarov",
-      "mano"
-     ],
-     [
-      "Michael Misa",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Igor Chernyshov",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Quentin Musty",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Ivar Stenberg",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Brett Howden",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Rasmus Andersson",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Victor Olofsson",
-      "lesión sin detallar"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Stenberg vuelve a la primera línea; Misa y Chernyshov no juegan.",
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/vegas-golden-knights-san-jose-sharks-game-preview-december-26-2026"
-    },
-    {
-     "t": "Andersson no patinó en la mañana y se pierde su segundo juego seguido.",
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/vegas-golden-knights-san-jose-sharks-game-preview-december-26-2026"
-    },
-    {
-     "t": "San José ganó los dos juegos contra Vegas esta temporada, 4-1 y 4-3 en penales.",
-     "f": "Squawka",
-     "u": "https://www.squawka.com/ca/news/nhl/sharks-vs-golden-knights-prediction-team-news-26-december/"
-    }
-   ],
-   "p": {
-    "id": "PL",
-    "l": 1.5,
-    "t": "San José ya le ganó dos veces y viene en racha, y a Vegas, que casi siempre juega apretado, le falta Andersson atrás.",
-    "p": 0.616,
-    "c": 62,
-    "n": "Sharks +1.5"
-   }
-  },
   "401893005": {
    "t": 1798400350596,
    "n1": 1798382354508,
@@ -3682,90 +3470,6 @@
     "id": "ninguna",
     "l": null,
     "t": "Los Kings están más descansados, pero en casa pierden más de lo que ganan, su precio bajó sin que se sepa por qué y el portero de Toronto no está confirmado."
-   }
-  },
-  "401910194": {
-   "t": 1798339202329,
-   "n1": 1798292447661,
-   "l": [
-    "Memphis viaja muy bien este año: 12 ganados y 3 perdidos fuera de casa. Viene de dos victorias claras, después de dos tropiezos. Va a querer defender fuerte y mandar abajo con Zach Edey, que se espera de titular otra vez junto a Coward, Wells, Spencer y Murray. Boozer saldría de la banca.",
-    "Los Clippers ganaron el último y cortaron una mala racha de cuatro derrotas, dos de ellas por más de veinte puntos. Siguen sin Garland ni Beal, así que les falta quien organice y quien meta puntos cuando la jugada se atora. La novedad es Keaton Wagler: ya salió del reporte de lesionados y podría hasta ser titular, aunque en su último juego metió uno solo de diecisiete tiros.",
-    "A Memphis también le falta gente, sobre todo Ty Jerome y GG Jackson, y eso le quita puntos desde la banca. Aun así me imagino un partido parejo un rato y a Memphis despegándose con su defensa. Los dos llegan con tres días de descanso, así que el cansancio no debería ser excusa."
-   ],
-   "f": {
-    "l": [
-     [
-      "Darius Garland",
-      "tobillo"
-     ],
-     [
-      "Bradley Beal",
-      "rodilla"
-     ],
-     [
-      "Isaiah Jackson",
-      "enfermedad"
-     ],
-     [
-      "Jordan Miller",
-      "hombro"
-     ],
-     [
-      "Keaton Wagler",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Ty Jerome",
-      "muslo"
-     ],
-     [
-      "GG Jackson",
-      "pie"
-     ],
-     [
-      "Quinten Post",
-      "tobillo"
-     ],
-     [
-      "Karim Lopez",
-      "muslo"
-     ],
-     [
-      "Richie Saunders",
-      "rodilla"
-     ],
-     [
-      "Lawson Lovering",
-      "en duda"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Wagler salió del reporte de lesionados y podría ser titular por la baja de Garland.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/clippers-vs-grizzlies-injury-report-204447327.html"
-    },
-    {
-     "t": "Wagler metió uno de diecisiete tiros en su último juego.",
-     "f": "Wire Report",
-     "u": "https://wire.report/article/grizzlies-at-clippers-boozers-lineup-status-waglers-shooting-2026-12-26"
-    },
-    {
-     "t": "El reporte de hoy deja fuera a Garland, Beal, Isaiah Jackson y Jordan Miller.",
-     "f": "iHeart Sports",
-     "u": "https://sportssd.iheart.com/content/2026-12-26-grizzlies-vs-clippers-injury-report-dec-26/"
-    }
-   ],
-   "p": {
-    "id": "V",
-    "l": null,
-    "t": "Memphis gana casi siempre fuera, y aunque vuelve Wagler, los Clippers no tienen a Garland ni a Beal para armar el ataque.",
-    "p": 0.766,
-    "c": 79,
-    "n": "Gana Grizzlies"
    }
   },
   "401910195": {
@@ -5917,7 +5621,271 @@
     "c": 74,
     "n": "Warriors menos de 114.5 puntos"
    }
+  },
+  "401910226": {
+   "t": 1798713601765,
+   "n1": 1798713601765,
+   "l": [
+    "San Antonio llega con el mejor ritmo del grupo y con Victor Wembanyama de vuelta: jugó el martes en Memphis y no aparece en el parte de lesionados. Una previa pide vigilar su tobillo izquierdo, así que conviene mirar la lista antes de empezar. Faltan De'Aaron Fox y Keldon Johnson, los dos por el muslo, y por eso Stephon Castle y Dylan Harper cargan con la pelota.",
+    "Charlotte no es el equipo de noviembre: lleva cinco triunfos seguidos y Brandon Miller está en su mejor momento. Lo que no cuadra es que en la temporada su ataque es el peor de la liga y hoy choca con una de las mejores defensas. Además falta Coby White, el que más reparte, y sin él les puede costar más encontrar tiros fáciles. Su camino son los rebotes en ataque y las segundas oportunidades.",
+    "Me lo imagino parejo un buen rato, porque Charlotte viene con confianza y en casa, pero con los Spurs más firmes al final: los Hornets suelen caerse en el último cuarto."
+   ],
+   "f": {
+    "l": [
+     [
+      "Coby White",
+      "ingle izquierda"
+     ],
+     [
+      "Kon Knueppel",
+      "muslo izquierdo"
+     ]
+    ],
+    "v": [
+     [
+      "De'Aaron Fox",
+      "muslo derecho"
+     ],
+     [
+      "Keldon Johnson",
+      "muslo derecho"
+     ],
+     [
+      "Jayden Quaintance",
+      "rodilla derecha"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Fox y Keldon Johnson están fuera en San Antonio; Coby White y Knueppel, en Charlotte.",
+     "f": "Parte oficial de la NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_30PM.pdf"
+    },
+    {
+     "t": "Wembanyama lleva 18 juegos seguidos con 25 puntos o más e iguala la marca del club, de George Gervin.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/victor-wembanyama-matches-george-gervin-180524822.html"
+    }
+   ],
+   "p": {
+    "id": "PV",
+    "l": 1.5,
+    "t": "Wembanyama volvió el martes y no está en el parte, y Charlotte, con el peor ataque de la temporada, juega sin Coby White, el que más reparte.",
+    "p": 0.785,
+    "c": 80,
+    "n": "Spurs +1.5"
+   }
+  },
+  "401910227": {
+   "t": 1798713601765,
+   "n1": 1798713601765,
+   "l": [
+    "Milwaukee llega muy corto: están fuera Kyle Kuzma, Jaime Jaquez Jr., Ryan Rollins y Myles Turner, cuatro que juegan más de 25 minutos por noche. Casi todo el ataque queda en manos de Tyler Herro. Sin Turner también pierden al grande que cuida el aro, y ya tenían la peor defensa de la liga.",
+    "Atlanta tampoco está completo. Sigue sin Jalen Johnson, que es quien más reparte y más rebotea, y sin Aaron Wiggins. Por eso viene irregular y perdió tres de sus últimos cinco. Aun así tiene a Nickeil Alexander-Walker para anotar, y a Dyson Daniels y Luguentz Dort para apretar arriba: roba muchos balones y corre con ellos.",
+    "Me imagino a los Hawks mandando, con los Bucks sufriendo para juntar puntos. Lo que lo complica: sin Johnson, a Atlanta le pueden anotar más de lo normal, y no siempre remata los juegos que tiene en la mano."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jalen Johnson",
+      "tobillo izquierdo"
+     ],
+     [
+      "Aaron Wiggins",
+      "tendón de Aquiles izquierdo"
+     ],
+     [
+      "Mouhamed Gueye",
+      "pie izquierdo"
+     ],
+     [
+      "Asa Newell",
+      "operado del dedo del pie"
+     ],
+     [
+      "Henri Veesaar",
+      "rodilla derecha"
+     ]
+    ],
+    "v": [
+     [
+      "Kyle Kuzma",
+      "músculo del costado"
+     ],
+     [
+      "Jaime Jaquez Jr.",
+      "tobillo izquierdo"
+     ],
+     [
+      "Ryan Rollins",
+      "espalda"
+     ],
+     [
+      "Myles Turner",
+      "rodilla derecha"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Milwaukee tiene fuera a Kuzma, Jaquez Jr., Rollins y Turner.",
+     "f": "Parte oficial de la NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_30PM.pdf"
+    },
+    {
+     "t": "Atlanta sigue sin Jalen Johnson y sin Aaron Wiggins.",
+     "f": "Parte oficial de la NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_30PM.pdf"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 115.5,
+    "t": "Kuzma, Jaquez Jr. y Rollins, tres de los que anotan en Milwaukee, están confirmados fuera en un ataque que ya era de los más flojos.",
+    "p": 0.715,
+    "c": 72,
+    "n": "Bucks menos de 115.5 puntos"
+   }
+  },
+  "401910228": {
+   "t": 1798713601765,
+   "n1": 1798713601765,
+   "l": [
+    "Lo primero es Darius Garland: está en duda por el tobillo izquierdo, se perdió los últimos tres juegos y sería su primera vez en Cleveland desde el cambio. Es el que más anota y más reparte en los Clippers. También está en duda Keaton Wagler, que ha sido titular en su lugar y metió 21 puntos el martes. Si faltan los dos, a Los Ángeles le costaría mucho armar jugadas.",
+    "Cleveland llega casi entero: solo le falta Jaylon Tyson de los que juegan seguido. Tiene a Donovan Mitchell y James Harden para crear, y a Evan Mobley y Jarrett Allen por dentro, justo donde los Clippers más sufren. Además lleva tres días de descanso.",
+    "Me lo imagino con los Cavaliers anotando con comodidad. Lo que lo complica es su propia defensa, que deja tirar bien de tres, y eso es lo que mejor hace este rival. Los Clippers perdieron por muy poco sus dos últimos juegos, aunque el martes dejaron ir una ventaja de 23 en Indiana."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jaylon Tyson",
+      "tobillo derecho"
+     ],
+     [
+      "Nae'Qwan Tomlin",
+      "espalda"
+     ]
+    ],
+    "v": [
+     [
+      "Darius Garland",
+      "en duda, tobillo izquierdo"
+     ],
+     [
+      "Keaton Wagler",
+      "en duda, hombro izquierdo"
+     ],
+     [
+      "Baba Miller",
+      "en duda, pie derecho"
+     ],
+     [
+      "Bradley Beal",
+      "rodilla derecha"
+     ],
+     [
+      "Jordan Miller",
+      "operado del hombro"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Garland, Wagler y Baba Miller están en duda en los Clippers.",
+     "f": "Parte oficial de la NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_30PM.pdf"
+    },
+    {
+     "t": "Garland se perdió los últimos tres juegos y Wagler ha sido titular en su lugar.",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-30/darius-garland-ankle-questionable-vs-cleveland"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 113.5,
+    "t": "Cleveland tiene disponibles a Mitchell, Harden, Mobley y Allen contra una defensa que sufre por dentro, y eso no depende de si juega Garland.",
+    "p": 0.732,
+    "c": 75,
+    "n": "Cavaliers más de 113.5 puntos"
+   }
+  },
+  "401910229": {
+   "t": 1798713601765,
+   "n1": 1798713601765,
+   "l": [
+    "Orlando viaja sin sus dos mejores anotadores: Franz Wagner y Paolo Banchero están fuera, los dos por el tobillo. Lo de Banchero no es nuevo, casi no ha jugado este año; lo de Wagner sí pesa, porque era el que más anotaba y más repartía. Sin ellos el ataque depende de Desmond Bane, que el martes metió solo 3 puntos.",
+    "Ese día el Magic perdió en Charlotte y acertó 4 de 32 triples. Una noche así no se repite siempre, y su defensa es de las mejores, así que tampoco va a regalar el juego. Pero le falta también Goga Bitadze, y por dentro queda con menos relevo ante Ivica Zubac y Pascal Siakam.",
+    "Indiana viene de remontar 23 puntos contra los Clippers, con 26 de Siakam. Lleva tiempo sin Tyrese Haliburton y ya aprendió a jugar así; T.J. McConnell está en duda. Me imagino un juego trabado y cerrado, con los Pacers algo mejor cuando toque anotar."
+   ],
+   "f": {
+    "l": [
+     [
+      "Tyrese Haliburton",
+      "muslo izquierdo"
+     ],
+     [
+      "Quenton Jackson",
+      "pie izquierdo"
+     ],
+     [
+      "Ben Sheppard",
+      "operado de la rodilla"
+     ],
+     [
+      "T.J. McConnell",
+      "en duda, muslo izquierdo"
+     ]
+    ],
+    "v": [
+     [
+      "Franz Wagner",
+      "tobillo izquierdo"
+     ],
+     [
+      "Paolo Banchero",
+      "tobillo derecho"
+     ],
+     [
+      "Goga Bitadze",
+      "músculo del pecho"
+     ],
+     [
+      "Jonathan Isaac",
+      "rodilla izquierda"
+     ],
+     [
+      "Noah Penda",
+      "muslo derecho"
+     ],
+     [
+      "Izaiyah Nelson",
+      "tobillo izquierdo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Wagner, Banchero, Bitadze e Isaac están fuera en Orlando; McConnell está en duda en Indiana.",
+     "f": "Parte oficial de la NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_30PM.pdf"
+    },
+    {
+     "t": "El Magic metió 4 de 32 triples el martes en Charlotte, y los Pacers remontaron 23 puntos ante los Clippers.",
+     "f": "Predictem",
+     "u": "https://www.predictem.com/nba/magic-at-pacers-nba-prediction-and-odds-for-december-31/"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 114.5,
+    "t": "Wagner y Banchero están confirmados fuera y Orlando ya tenía uno de los ataques más flojos de la liga.",
+    "p": 0.731,
+    "c": 73,
+    "n": "Magic menos de 114.5 puntos"
+   }
   }
  },
- "hecho": 1798681187525
+ "hecho": 1798713601765
 }
