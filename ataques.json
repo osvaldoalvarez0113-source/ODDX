@@ -2602,33 +2602,41 @@
    ]
   },
   "401910226": {
-   "t": 1798718431469,
+   "t": 1798736385975,
    "n1": 1798718431469,
    "j": {
     "id": "V",
     "l": null
    },
    "v": "pasa",
-   "c": "Wembanyama no sale en el reporte y Hornets sigue sin White",
-   "m": "Wembanyama no aparece como baja ni en duda. Fox y Keldon Johnson faltan, pero OVA ya lo sabía. A Hornets le falta Coby White.",
+   "c": "El reporte de esta mañana sigue igual: Wembanyama no sale",
+   "m": "El reporte de hoy repite las bajas que OVA ya contó y no trae a nadie nuevo. La alineación oficial todavía no estaba publicada.",
    "d": [
     [
      "Quién juega en Spurs",
-     "Fuera Fox, Keldon Johnson y Quaintance. Wembanyama está sin aviso de lesión."
+     "Fuera Fox, Keldon Johnson y Quaintance. Castle, Vassell, Harper y Champagnie no salen como baja ni en duda."
+    ],
+    [
+     "Wembanyama",
+     "Se lastimó el tobillo en Navidad y faltó el día 27, pero volvió el 29 con 25 puntos y 7 tapones. No vi aviso de minutos limitados."
     ],
     [
      "Quién juega en Hornets",
-     "White sigue fuera por la ingle. Knueppel ya practica, pero también está fuera."
+     "Fuera White y Knueppel. Miller, Reid, Diabate, Allen y Schroder no salen en el reporte."
     ],
     [
      "Lo que más preocupa",
-     "Hornets ganó sus últimos 5 y rebotea mejor. Sin Fox, Spurs tiene un creador menos si el final llega apretado."
+     "Hornets viene en racha y rebotea mejor. Un tobillo recién curado puede molestar, y sin Fox hay un creador menos."
     ]
    ],
    "n": [
     {
-     "f": "Dallas Sports Journal",
-     "u": "https://dallassportsjournal.com/spurs-victor-wembanyama-deaaron-fox-injury-report-hornets/"
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/spurs-vs-hornets-injury-report-153551521.html"
+    },
+    {
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/san-antonio-spurs/injury-report-vs-hornets-december-31/"
     }
    ]
   },
@@ -2820,5 +2828,5 @@
    ]
   }
  },
- "hecho": 1798733090677
+ "hecho": 1798736385975
 }
