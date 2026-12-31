@@ -1,169 +1,5 @@
 {
  "partidos": {
-  "401873152": {
-   "t": 1798403950608,
-   "n1": 1798371588801,
-   "l": [
-    "Es el último partido de los Raiders en su casa, y se juntan dos quarterbacks jóvenes que fueron primeros del draft: Cam Ward con Tennessee y Fernando Mendoza con Las Vegas. Mendoza ha sido el titular en las últimas semanas y todo apunta a que sigue, aunque no vi el anuncio oficial para este domingo.",
-    "Los Raiders recuperan entero a Brock Bowers, que entrenó completo, y eso compensa que falte Michael Mayer. Enfrente tienen una defensa que recibe muchos puntos y que pierde a John Franklin-Myers y Truman Jones. Viene de frenar a Indianápolis, pero antes casi todos le habían anotado bastante.",
-    "Tennessee llega mejor de lo que dice su récord: Ward está en su mejor racha y Tony Pollard corre muy bien. Lo que lo complica es que no están Carnell Tate ni Wan'Dale Robinson. Pero ya es oficial que Maxx Crosby no juega por el hombro, y tampoco Jeremy Chinn: Ward debería tener más tiempo para tirar contra una defensa que ya dejaba jugar. Lo imagino abierto y con puntos de los dos lados; veo más claro que los Raiders anoten que saber quién gana."
-   ],
-   "f": {
-    "l": [
-     [
-      "Maxx Crosby",
-      "hombro"
-     ],
-     [
-      "Michael Mayer",
-      "rodilla"
-     ],
-     [
-      "Jeremy Chinn",
-      "espalda"
-     ],
-     [
-      "Brock Bowers",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Carnell Tate",
-      "tobillo"
-     ],
-     [
-      "John Franklin-Myers",
-      "conmoción y espalda"
-     ],
-     [
-      "Truman Jones",
-      "muslo"
-     ],
-     [
-      "Wan'Dale Robinson",
-      "lista de lesionados"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Crosby quedó inactivo por el hombro; tampoco juegan Mayer ni Chinn.",
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/maxx-crosby-is-inactive-for-raiders-titans-in-week-16"
-    },
-    {
-     "t": "Tate, Franklin-Myers y Truman Jones están entre los inactivos de Tennessee.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nfl/articles/titans-vs-las-vegas-raiders-193752003.html"
-    },
-    {
-     "t": "Cam Ward llega en buena racha y Pollard firma su mejor temporada corriendo.",
-     "f": "TennesseeTitans.com",
-     "u": "https://www.tennesseetitans.com/news/game-preview-titans-visit-las-vegas-in-week-16-kickoff-sunday-at-3-05-pm-ct"
-    }
-   ],
-   "p": {
-    "id": "GL",
-    "l": 21.5,
-    "t": "Con Bowers disponible, enfrentan a una defensa que recibe mucho y llega sin Franklin-Myers ni Truman Jones en la línea.",
-    "p": 0.739,
-    "c": 75,
-    "n": "Raiders más de 21.5 puntos"
-   }
-  },
-  "401873153": {
-   "t": 1798403950608,
-   "n1": 1798371588801,
-   "l": [
-    "San Francisco tiene el mejor récord de los dos y se juega el primer lugar de su conferencia, pero visita a su bestia negra: Kyle Shanahan nunca le ha ganado a Kansas City con los 49ers. Llega con más descanso y con siete triunfos seguidos.",
-    "El problema es a quién le va a tirar Brock Purdy: quedó confirmado que no juegan Mike Evans ni Deebo Samuel, y en la línea falta Dominick Puni. Enfrente está una defensa de Kansas City que recibe pocos puntos, aunque por las yardas que permite debería haber recibido algo más. La buena noticia para San Francisco es que Fred Warner y Dre Greenlaw sí juegan; atrás falta Deommodore Lenoir.",
-    "Los Chiefs han perdido tres de los últimos cuatro, casi siempre por poco. Patrick Mahomes entrenó completo toda la semana y su centro, Creed Humphrey, sí juega. Lo raro es que dejaron fuera a su pateador, Harrison Butker, por decisión del técnico, y eso pesa si se define con un gol de campo. Lo veo trabado y cerrado hasta el final. Lo que no cuadra es esperar otra paliza de los 49ers con tantos receptores fuera."
-   ],
-   "f": {
-    "l": [
-     [
-      "Harrison Butker",
-      "decisión del técnico"
-     ],
-     [
-      "Fred Johnson",
-      "inactivo"
-     ],
-     [
-      "Felix Anudike-Uzomah",
-      "codo"
-     ],
-     [
-      "Omarr Norman-Lott",
-      "rodilla y enfermedad"
-     ],
-     [
-      "Creed Humphrey",
-      "disponible"
-     ],
-     [
-      "Patrick Mahomes",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Mike Evans",
-      "tendón de Aquiles"
-     ],
-     [
-      "Deebo Samuel Sr.",
-      "hombro"
-     ],
-     [
-      "Deommodore Lenoir",
-      "rodilla"
-     ],
-     [
-      "Dominick Puni",
-      "rodilla"
-     ],
-     [
-      "Isaac Guerendo",
-      "pectoral"
-     ],
-     [
-      "Dre Greenlaw",
-      "disponible"
-     ],
-     [
-      "Fred Warner",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Warner y Greenlaw juegan; Evans, Samuel, Puni y Lenoir quedaron inactivos.",
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/fantasy/football/player-news/2026-12-27/fred-warner-dre-greenlaw-active-vs-chiefs"
-    },
-    {
-     "t": "Creed Humphrey, que estaba en duda, sí juega con Kansas City.",
-     "f": "Arrowhead Pride",
-     "u": "https://www.arrowheadpride.com/kansas-city-chiefs-injuries/220521/chiefs-49ers-inactives-creed-humphrey-will-play"
-    },
-    {
-     "t": "Shanahan no le ha ganado a Kansas City como técnico de los 49ers.",
-     "f": "Fox Sports",
-     "u": "https://www.foxsports.com/articles/nfl/49ers-can-make-their-postseason-path-easier-by-finally-beating-their-nemesis-the-chiefs"
-    }
-   ],
-   "p": {
-    "id": "UV",
-    "l": 28.5,
-    "t": "Confirmado que San Francisco va sin Evans, Samuel ni Puni, y enfrente hay una defensa que recibe poco.",
-    "p": 0.672,
-    "c": 68,
-    "n": "49ers menos de 28.5 puntos"
-   }
-  },
   "401873154": {
    "t": 1798418398978,
    "n1": 1798375193734,
@@ -1234,12 +1070,12 @@
    }
   },
   "401891812": {
-   "t": 1798724406811,
+   "t": 1798753133810,
    "n1": 1798724406811,
    "l": [
-    "Es el Clásico de Invierno, al aire libre en el estadio Rice-Eccles de Salt Lake City, y es la primera vez que Utah juega así. El hielo de afuera puede ser distinto y hacer el juego más trabado; no encontré el pronóstico del clima.",
-    "Colorado recupera a Nathan MacKinnon, que sale en la primera línea con Lehkonen y Necas, y tiene a Makar atrás. Es de los ataques más fuertes y Utah es floja defendiendo su arco, aunque le tiran poco. La duda de Colorado es la portería: Blackwood sigue lesionado y se espera a Scott Wedgewood, el suplente.",
-    "Utah tiene con qué contestar: gana más saques, en casa casi no pierde y ya le ganó las dos veces a Colorado esta temporada. Keller y Cooley están en las líneas previstas y Vejmelka se perfila en la portería. Me lo imagino parejo al principio, con Colorado apretando más en el último periodo, que es donde Utah suele caerse."
+    "Es el Clásico de Invierno, al aire libre en el estadio Rice-Eccles de Salt Lake City, y es la primera vez que Utah juega así. El pronóstico de ayer hablaba de una tarde templada para hielo, unos 8 grados, con posibilidad de lluvia durante el juego. Si llueve, el disco corre menos y el partido se puede trabar.",
+    "Colorado recupera a Nathan MacKinnon, que sale en la primera línea con Lehkonen y Necas, y tiene a Makar atrás. Es de los ataques más fuertes y Utah es floja defendiendo su arco, aunque le tiran poco. En la portería ya está confirmado Scott Wedgewood, el suplente, porque Blackwood sigue lesionado; será su tercer juego seguido.",
+    "Utah tiene con qué contestar: gana más saques, en casa casi no pierde y ya le ganó las dos veces a Colorado esta temporada. Keller y Cooley están en las líneas previstas y Vejmelka está confirmado en la portería. Me lo imagino parejo al principio, con Colorado apretando más en el último periodo, que es donde Utah suele caerse."
    ],
    "f": {
     "l": [
@@ -1269,22 +1105,27 @@
    },
    "n": [
     {
-     "t": "MacKinnon vuelve para el Clásico de Invierno y sale en la primera línea; Blackwood sigue lesionado.",
+     "t": "Porteros confirmados: Wedgewood por Colorado y Vejmelka por Utah",
+     "f": "Colorado Hockey Now",
+     "u": "https://coloradohockeynow.com/avalanche-game-39-at-utah-mammoth-winter-classic-lines-notes-how-to-watch/"
+    },
+    {
+     "t": "MacKinnon vuelve y sale en la primera línea; Blackwood sigue lesionado",
      "f": "NHL.com",
      "u": "https://www.nhl.com/news/colorado-avalanche-utah-mammoth-winter-classic-game-preview-december-31-2026"
     },
     {
-     "t": "Se juega al aire libre en el Rice-Eccles Stadium, el primero así para Utah.",
-     "f": "Wikipedia",
-     "u": "https://en.wikipedia.org/wiki/2027_NHL_Winter_Classic"
+     "t": "Hay posibilidad de lluvia durante el juego, que es al aire libre",
+     "f": "USA Today",
+     "u": "https://www.centraloregondaily.com/sports/nhl-winter-classic-weather-forecast-for-avalanche-vs-mammoth-outdoors-in-utah/article_6dc71f4a-ca68-51ea-ba65-d0f5c7b5564c.html"
     }
    ],
    "p": {
     "id": "GV",
     "l": 2.5,
     "t": "MacKinnon vuelve a la primera línea con Lehkonen y Necas, y Makar está en la alineación prevista, contra una Utah que recibe bastantes goles.",
-    "p": 0.655,
-    "c": 66,
+    "p": 0.681,
+    "c": 67,
     "n": "Avalanche más de 2.5 goles"
    }
   },
@@ -5612,22 +5453,22 @@
    }
   },
   "401910231": {
-   "t": 1798717225364,
+   "t": 1798753133810,
    "n1": 1798717225364,
    "l": [
     "Se juntan dos equipos que van mal, pero no igual de mal. Sacramento ha ganado cuatro partidos en todo el año, solo dos en su casa, y viene de cinco derrotas seguidas. Brooklyn tampoco asusta a nadie, pero compite más y llega casi completo: su única baja conocida es Nolan Traore.",
-    "Lo que hay que mirar es quién sale por los Kings. Keegan Murray, por el tobillo, y De'Andre Hunter, por la cadera, están en duda. Una página de partidos da a Murray por fuera, pero el aviso más nuevo lo pone como dudoso. Son los dos aleros que más juegan: si no salen, Sacramento se queda sin quien defienda a los tiradores de Brooklyn, y ahí es donde los Nets sacan ventaja, desde el triple.",
-    "Los Kings tienen con qué dar pelea: Zach LaVine, Domantas Sabonis y Darius Acuff Jr. no aparecen con lesión, y por dentro a Brooklyn le anotan fácil. Me lo imagino parejo un buen rato, con Julius Randle y los triples de los Nets pesando más al final. Lo que no cuadra con confiarse: Brooklyn viene de recibir muchos puntos en su última derrota."
+    "Ya se aclararon las dudas de los Kings: Keegan Murray vuelve del tobillo después de seis juegos fuera y De'Andre Hunter no juega, por la cadera. Con Hunter pierden a un alero que está mucho en la cancha y anota; Murray tapa parte de ese hueco, aunque viene de estar parado. Tampoco está Leaky Black, así que quedan cortos de aleros para perseguir a los tiradores de Brooklyn, y desde el triple es donde los Nets sacan ventaja.",
+    "Los Kings tienen con qué dar pelea: Zach LaVine, Domantas Sabonis y Darius Acuff Jr. no aparecen con lesión, y por dentro a Brooklyn le anotan fácil. Me lo imagino parejo un buen rato, con Julius Randle y los triples de los Nets pesando más al final. Lo que no cuadra con confiarse: Murray hace mejor a Sacramento que en los últimos juegos, y Brooklyn viene de recibir muchos puntos en su última derrota."
    ],
    "f": {
     "l": [
      [
       "Keegan Murray",
-      "en duda, tobillo"
+      "disponible"
      ],
      [
       "De'Andre Hunter",
-      "en duda, cadera"
+      "cadera"
      ],
      [
       "Leaky Black",
@@ -5651,14 +5492,14 @@
    },
    "n": [
     {
-     "t": "Keegan Murray está en duda por el tobillo",
-     "f": "FantasyPros",
-     "u": "https://www.fantasypros.com/nba/news/630253/keegan-murray-ankle-listed-questionable-thursday.php"
+     "t": "Keegan Murray juega hoy; se perdió los últimos seis por el tobillo",
+     "f": "RotoWire",
+     "u": "https://www.rotowire.com/basketball/headlines/keegan-murray-news-suiting-up-thursday-546479"
     },
     {
-     "t": "De'Andre Hunter está en duda por la cadera",
-     "f": "FantasyPros",
-     "u": "https://www.fantasypros.com/nba/news/630254/deandre-hunter-hip-listed-questionable-thursday.php"
+     "t": "De'Andre Hunter queda fuera por la cadera y Murray puede entrar de titular",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-31/keegan-murray-ankle-good-to-go-thursday"
     },
     {
      "t": "Los Nets llegan casi completos a Sacramento",
@@ -5669,9 +5510,9 @@
    "p": {
     "id": "PV",
     "l": 2.5,
-    "t": "Brooklyn llega casi completo y Sacramento, con solo dos triunfos en casa, tiene en duda a Murray y a Hunter, sus dos aleros principales.",
-    "p": 0.708,
-    "c": 69,
+    "t": "Brooklyn llega casi completo y Sacramento, con solo dos triunfos en casa, juega sin Hunter ni Black, dos de sus aleros, aunque recupera a Murray.",
+    "p": 0.721,
+    "c": 70,
     "n": "Nets +2.5"
    }
   },
@@ -5845,5 +5686,5 @@
    }
   }
  },
- "hecho": 1798745986513
+ "hecho": 1798753133810
 }
