@@ -1,79 +1,5 @@
 {
  "partidos": {
-  "401873146": {
-   "t": 1798390887600,
-   "n1": 1798369249656,
-   "j": {
-    "id": "GV",
-    "l": 17.5
-   },
-   "v": "pasa",
-   "c": "Atlanta va sin dos defensas y Tampa conserva a sus receptores",
-   "m": "Tampa pierde a Irving, pero Tucker viene de una gran tarde. El 16-0 de octubre fue bajo mucha lluvia y hoy se juega bajo techo.",
-   "d": [
-    [
-     "Inactivos de Tampa",
-     "Lista oficial: Irving, Winfield, Keegan, Pyburn y Stick. Godwin y Egbuka no están en ella."
-    ],
-    [
-     "Inactivos de Atlanta",
-     "Faltan Bowman y Henderson atrás, y Bijan Robinson y London en ataque."
-    ],
-    [
-     "El riesgo",
-     "Sin Wirfs, a Mayfield lo pueden presionar más, y Tampa pasa poco por aire."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Buccaneers",
-     "u": "https://www.buccaneers.com/news/bucs-falcons-inactives-alex-anzalone-overcomes-ankle-injury-again"
-    },
-    {
-     "f": "Buccaneers, previa",
-     "u": "https://www.buccaneers.com/news/2026-game-preview-buccaneers-falcons-week-16"
-    }
-   ]
-  },
-  "401873149": {
-   "t": 1798390887600,
-   "n1": 1798369249656,
-   "j": {
-    "id": "PV",
-    "l": 9.5
-   },
-   "v": "pasa",
-   "c": "Baltimore no gana desde octubre y va sin Lamar",
-   "m": "Arranca Brissett, que no ha ganado con Baltimore. El riesgo es Sanders, que perdió tres balones la semana pasada, pero no alcanza para tumbarla.",
-   "d": [
-    [
-     "Quién lanza",
-     "Brissett por Baltimore, confirmado por su técnico; Shedeur Sanders por Cleveland."
-    ],
-    [
-     "Ya se vieron",
-     "Cleveland ganó 13-10 en octubre, también sin Lamar Jackson."
-    ],
-    [
-     "Récord",
-     "Cleveland 8-6; Baltimore 4-9 y un empate, 13-13 con Pittsburgh."
-    ],
-    [
-     "Sin confirmar",
-     "No vi la lista final de inactivos de este partido."
-    ]
-   ],
-   "n": [
-    {
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/fantasy/football/player-news/2026-12-22/minter-brissett-will-start-against-browns"
-    },
-    {
-     "f": "Baltimore Chronicle",
-     "u": "https://baltimorechronicle.com/sport/ravens-vs-browns-december-27-kickoff-tv-winless-streak/"
-    }
-   ]
-  },
   "401873153": {
    "t": 1798405233567,
    "n1": 1798372867598,
@@ -266,45 +192,6 @@
     {
      "f": "Flashscore",
      "u": "https://www.flashscore.com/match/football/brentford-xYe7DwID/coventry-GOvB22xg/"
-    }
-   ]
-  },
-  "401878735": {
-   "t": 1798394402616,
-   "n1": 1798369249656,
-   "j": {
-    "id": "h05",
-    "l": null
-   },
-   "v": "pasa",
-   "c": "Arsenal sale fuerte y Palace sigue recibiendo goles",
-   "m": "Lo mejor en contra: Arsenal mete poco fuera, vuelve Saliba atrás y Gyökeres y Eze empiezan en la banca. No alcanza para tumbarla.",
-   "d": [
-    [
-     "Once de Arsenal",
-     "Confirmado: arriba Havertz, Dowman y Tzolis, con Ødegaard detrás. Saliba y Calafiori vuelven a la defensa."
-    ],
-    [
-     "Once de Palace",
-     "Según NBC salen Nketiah, Pino y Osorio. Strand Larsen queda en la banca."
-    ],
-    [
-     "Defensa de Palace",
-     "NBC cuenta que le metieron dos o más goles en seis de los nueve partidos con Thomas Frank."
-    ],
-    [
-     "Lo que no pude ver",
-     "No encontré cuántos de sus partidos llegaron sin goles al descanso."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Just Arsenal",
-     "u": "https://www.justarsenal.com/confirmed-arsenal-team-v-crystal-palace-dowman-and-merino-start/428524"
-    },
-    {
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/soccer/live/crystal-palace-vs-arsenal-live-updates-score-goals-highlights-stats-2026-december-27"
     }
    ]
   },
@@ -1413,70 +1300,66 @@
    ]
   },
   "401893035": {
-   "t": 1798733090677,
+   "t": 1798740217344,
    "n1": 1798714868679,
    "j": {
     "id": "L",
     "l": null
    },
-   "v": "dato",
-   "c": "Sigue sin confirmarse si el portero es Ullmark o Ersson",
-   "m": "OVA cuenta con Ullmark, pero la alineación prevista de la NHL pone primero a Ersson. Otras previas ponen a Ullmark y nadie lo confirma. Espera a que lo anuncien.",
+   "v": "pasa",
+   "c": "Ya se aclaró el portero: Ullmark sale con Ottawa",
+   "m": "La duda era si salía Ersson. El técnico ya dijo que va Ullmark, y Stutzle está en la primera línea prevista.",
    "d": [
     [
-     "Portero de Senators",
-     "La NHL prevé a Ersson; dos previas de hoy nombran primero a Ullmark, sin decir quién sale."
+     "Portero de Ottawa",
+     "Hockey.com recoge que Travis Green anunció a Ullmark. Otras previas de hoy, quizá anteriores, aún no lo daban por seguro."
     ],
     [
-     "Portero de Penguins",
-     "Silovs sale primero en todas las previas, también sin confirmar."
+     "Portero de Pittsburgh",
+     "Hockey.com da a Silovs como titular; otras previas lo dejaban sin confirmar."
     ],
     [
-     "Bajas de Penguins",
-     "Ciertas: siguen fuera Girard, Rakell, Lizotte, Chinakhov y Graves."
+     "Bajas de Pittsburgh",
+     "Siguen fuera Rakell y Lizotte: menos gol en las alas y un centro menos."
     ],
     [
-     "Stutzle",
-     "Está previsto en la primera línea de Senators."
+     "Lo que puede complicarla",
+     "Pittsburgh recupera al defensa Girard, y Malkin está en la alineación prevista."
     ]
    ],
    "n": [
-    {
-     "f": "NHL",
-     "u": "https://www.nhl.com/news/pittsburgh-penguins-ottawa-senators-game-preview-december-31-2026"
-    },
     {
      "f": "Hockey.com",
      "u": "https://www.hockey.com/nhl/scores/2026020642"
     },
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nhl/articles/game-preview-pittsburgh-penguins-ottawa-120000689.html"
+     "f": "Pittsburgh Hockey Now",
+     "u": "https://pittsburghhockeynow.com/penguins-game-40-challenges-grow-lines-notes-how-to-watch-vs-senators/"
     }
    ]
   },
   "401893036": {
-   "t": 1798714868679,
+   "t": 1798740217344,
    "n1": 1798714868679,
    "j": {
     "id": "V",
     "l": null
    },
    "v": "pasa",
-   "c": "Carolina llega completa y Detroit sigue sin Arvidsson",
-   "m": "Los datos cuadran y no hay bajas en Carolina. El portero no está confirmado en ningún lado, pero no cambia lo principal.",
+   "c": "Carolina llega completo y Kochetkov apunta a salir",
+   "m": "No hay lesionados en Carolina y Aho está en la alineación prevista. No encontré nada serio para tumbarla.",
    "d": [
     [
-     "Quién juega",
-     "Carolina no reporta lesionados y Aho sale en la alineación prevista. En Detroit, Raymond sí está; Arvidsson, Montembeault y Appleton siguen fuera."
+     "Portero de Carolina",
+     "El equipo dice que lo probable es Kochetkov, porque Bussi jugó el martes. No es oficial todavía."
     ],
     [
-     "Porteros",
-     "En Carolina se espera a Kochetkov, porque Bussi jugó el martes. En Detroit está entre Postava y Tarasov."
+     "Portero de Detroit",
+     "Se espera a Postava, que viene saliendo casi todos los juegos. Es quien puede complicarla."
     ],
     [
-     "Descanso",
-     "Los dos jugaron el martes y descansaron el miércoles: nadie llega con ventaja."
+     "Bajas de Detroit",
+     "Falta Arvidsson, un ala importante: tienen una opción menos para meter goles. Raymond sí está previsto."
     ]
    ],
    "n": [
@@ -1530,45 +1413,37 @@
    ]
   },
   "401893041": {
-   "t": 1798721966997,
+   "t": 1798740217344,
    "n1": 1798721966997,
    "j": {
-    "id": "GL",
-    "l": 2.5
+    "id": "M",
+    "l": 5.5
    },
    "v": "opinion",
-   "c": "Stars sin sus dos mejores anotadores; desde entonces hace 2 por juego",
-   "m": "Faltan Robertson y Rantanen, y el promedio de goles de Stars se hizo casi todo con ellos. Sin los dos metió 2 en Montreal y 2 en Ottawa, todos de Wyatt Johnston.",
+   "c": "A Dallas le faltan Robertson y Rantanen, sus goleadores",
+   "m": "Los goles recientes de Dallas vienen casi todos de cuando estaban los dos. Sin ellos metió 2 en Montreal y 2 en Ottawa.",
    "d": [
     [
-     "Quién falta",
-     "Robertson y Rantanen, los dos con más puntos del equipo, siguen fuera por semanas. Contra Ottawa faltaron cinco delanteros en total."
+     "Bajas de Dallas",
+     "Robertson y Rantanen siguen fuera unas semanas, y tampoco está Seguin. Pierden a los que más meten y se nota también en la ventaja numérica."
     ],
     [
-     "Por dónde se nota",
-     "Sin ellos, la ventaja numérica no metió gol en cuatro intentos entre Montreal y Ottawa."
+     "Portero de Dallas",
+     "DeSmith figura fuera por un asunto personal y la previa pone a Oettinger, el titular. No está confirmado, pero sería peor para los goles."
     ],
     [
-     "A favor de la jugada",
-     "Johnston está encendido, Stars vuelve a casa y Rangers no tiene a Shesterkin. Se espera a Korpisalo, sin confirmar."
-    ],
-    [
-     "Los últimos 10",
-     "Que hayan salido muchos goles cuenta también los del rival, y casi todos esos partidos de Stars fueron con sus figuras."
+     "Lo que tiene a favor",
+     "Es cierto que casi todos los últimos juegos de los dos pasaron de 5.5, y a Rangers le falta Shesterkin."
     ]
    ],
    "n": [
     {
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/dallas-stars-jason-robertson-mikko-rantanen-injury-status-update-december-26-2026"
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-new-york-rangers-at-dallas-stars-with-line-combinations-12-31-2026/"
     },
     {
-     "f": "Yardbarker",
-     "u": "https://www.yardbarker.com/nhl/articles/stars_power_play_stalls_before_rangers_game_with_2_forwards_out/s1_17810_44780744"
-    },
-    {
-     "f": "NewsBreak",
-     "u": "https://www.newsbreak.com/dallas-sports-journal-325793972/5098478212229-dallas-stars-glen-gulutzan-feel-toll-of-5-injured-forwards"
+     "f": "Covers",
+     "u": "https://www.covers.com/sport/hockey/nhl/matchup/382925"
     }
    ]
   },
@@ -1834,41 +1709,6 @@
     {
      "f": "Yahoo Sports",
      "u": "https://sports.yahoo.com/nba/articles/warriors-vs-timberwolves-injury-report-184938059.html"
-    }
-   ]
-  },
-  "401910205": {
-   "t": 1798390887600,
-   "n1": 1798390887600,
-   "j": {
-    "id": "MV",
-    "l": 5.5
-   },
-   "v": "opinion",
-   "c": "Sin Embiid, a Philadelphia le cuesta ganar por varios puntos",
-   "m": "Tiene buen récord, pero en la temporada recibe más puntos de los que mete y perdió 6 de sus últimos 10. A favor: los Clippers juegan dos días seguidos.",
-   "d": [
-    [
-     "Embiid",
-     "Dos fuentes lo dan fuera y otra muy en duda, por el tobillo izquierdo."
-    ],
-    [
-     "Fuera de casa",
-     "Perdió por 32 en Orlando y por 11 en Charlotte antes de ganar por 22 a los Lakers."
-    ],
-    [
-     "Clippers",
-     "Garland, Beal y Miller salían como bajas ayer; su reporte de hoy no había salido."
-    ]
-   ],
-   "n": [
-    {
-     "f": "StatChasers",
-     "u": "https://statchasers.com/nba/la-clippers-vs-philadelphia-76ers/2026-12-27/"
-    },
-    {
-     "f": "Roundtable",
-     "u": "https://roundtable.io/sports/nba/76ers/game-day/76ers-vs-clippers-injury-report-joel-embiids-status-revealed"
     }
    ]
   },
@@ -2715,37 +2555,37 @@
    ]
   },
   "401910231": {
-   "t": 1798714868679,
+   "t": 1798740217344,
    "n1": 1798714868679,
    "j": {
-    "id": "PV",
-    "l": 2.5
+    "id": "V",
+    "l": null
    },
    "v": "pasa",
-   "c": "Brooklyn llega casi completo y Sacramento con dos en duda",
-   "m": "Solo falta Traore en Brooklyn. Hunter y Keegan Murray están en duda con Sacramento; si vuelven los dos, el juego se aprieta.",
+   "c": "Brooklyn solo pierde a Traore; las dudas son de Kings",
+   "m": "Randle, Porter y Murphy no salen como lesionados. Hunter y Keegan Murray siguen en duda con Sacramento, pero eso solo no alcanza para tumbarla.",
    "d": [
     [
-     "Quién juega en Brooklyn",
-     "Porter, Randle y Murphy no salen en la lista de lesionados."
+     "Brooklyn",
+     "En el reporte de esta mañana la única baja por lesión es Traore, que ya lleva tiempo fuera."
     ],
     [
-     "Dudas de Sacramento",
-     "Hunter tiene molestias en la cadera y Murray en el tobillo. Con ellos defiende mejor por fuera."
+     "Sacramento",
+     "Hunter (cadera) y Murray (tobillo) están en duda. Si vuelven los dos, Kings defiende mejor en las alas y se aprieta."
     ],
     [
-     "Racha",
-     "Sacramento perdió sus últimos cinco y solo tiene dos triunfos en casa."
+     "Los que sí están",
+     "Sabonis y LaVine no aparecen en el reporte, así que Kings tiene a sus dos veteranos."
     ]
    ],
    "n": [
     {
-     "f": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/games/2026-12-31-bkn-at-sac"
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/237501-nba-injury-report-fox-knueppel-listed-on-thursday-december-31"
     },
     {
-     "f": "StatChasers",
-     "u": "https://statchasers.com/nba/teams/sacramento-kings/injuries/"
+     "f": "HoopsNightly",
+     "u": "https://hoopsnightly.com/teams/kings/injuries"
     }
    ]
   },
@@ -2828,5 +2668,5 @@
    ]
   }
  },
- "hecho": 1798736385975
+ "hecho": 1798740217344
 }
