@@ -1455,46 +1455,73 @@
     }
    ]
   },
-  "401910194": {
-   "t": 1798340367878,
-   "n1": 1798300903605,
+  "401893035": {
+   "t": 1798714868679,
+   "n1": 1798714868679,
    "j": {
-    "id": "MV",
-    "l": 5.5
+    "id": "L",
+    "l": null
    },
-   "v": "pasa",
-   "c": "Las bajas son de hoy y Garland sigue fuera",
-   "m": "El reporte oficial de esta noche confirma las bajas de los dos. Lo único nuevo a favor de Clippers es que Keaton Wagler ya no sale como lesionado, y eso solo no la tumba.",
+   "v": "dato",
+   "c": "No está confirmado que Ullmark sea el portero de Ottawa",
+   "m": "OVA cuenta con Ullmark, pero la alineación prevista de la NHL pone primero a Ersson, que ha parado bastante menos este año. Espera a que lo confirmen.",
    "d": [
     [
-     "Bajas de Clippers",
-     "Garland, Beal, Isaiah Jackson y Jordan Miller están fuera en el reporte de la liga de las 8 p. m. del Este."
+     "Portero de Ottawa",
+     "La NHL nombra a Ersson antes que a Ullmark y otra página de porteros lo deja en duda entre los dos."
     ],
     [
-     "Bajas de Grizzlies",
-     "Jerome, GG Jackson, Post, Lopez y Saunders no juegan. Jerome falta desde el 5 de diciembre, así que el equipo ya viene jugando sin él. Lovering no sale en el reporte de la liga."
+     "Lo que cambia",
+     "Ersson para menos tiros que Ullmark esta temporada: con él, Ottawa pierde parte de su ventaja atrás."
     ],
     [
-     "Lo que va en contra",
-     "Wagler puede volver, quizás de titular por Garland, y Clippers viene de ganarle a Golden State."
-    ],
-    [
-     "Partido anterior",
-     "Ya jugaron el 25 de noviembre y Memphis ganó 115-97."
+     "A favor de la jugada",
+     "Pittsburgh sigue sin Rakell, Girard, Lizotte ni Chinakhov, y Stutzle sí está previsto con Ottawa."
     ]
    ],
    "n": [
     {
-     "f": "NBA, reporte de bajas",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_08_00PM.pdf"
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/pittsburgh-penguins-ottawa-senators-game-preview-december-31-2026"
     },
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/clippers-vs-grizzlies-injury-report-204447327.html"
+     "f": "Sports Betting in Ontario",
+     "u": "https://sportsbettinginontario.ca/sports/hockey/nhl-starting-goalies/"
+    }
+   ]
+  },
+  "401893036": {
+   "t": 1798714868679,
+   "n1": 1798714868679,
+   "j": {
+    "id": "V",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Carolina llega completa y Detroit sigue sin Arvidsson",
+   "m": "Los datos cuadran y no hay bajas en Carolina. El portero no está confirmado en ningún lado, pero no cambia lo principal.",
+   "d": [
+    [
+     "Quién juega",
+     "Carolina no reporta lesionados y Aho sale en la alineación prevista. En Detroit, Raymond sí está; Arvidsson, Montembeault y Appleton siguen fuera."
+    ],
+    [
+     "Porteros",
+     "En Carolina se espera a Kochetkov, porque Bussi jugó el martes. En Detroit está entre Postava y Tarasov."
+    ],
+    [
+     "Descanso",
+     "Los dos jugaron el martes y descansaron el miércoles: nadie llega con ventaja."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/carolina-hurricanes-detroit-red-wings-game-preview-december-31-2026"
     },
     {
-     "f": "ESPN",
-     "u": "https://www.espn.com/nba/game/_/gameId/401910194"
+     "f": "Hurricanes",
+     "u": "https://www.nhl.com/hurricanes/news/preview-december-31-at-detroit"
     }
    ]
   },
@@ -2596,7 +2623,116 @@
      "u": "https://sports.yahoo.com/nba/articles/warriors-announce-injury-report-vs-164347544.html"
     }
    ]
+  },
+  "401910227": {
+   "t": 1798714868679,
+   "n1": 1798714868679,
+   "j": {
+    "id": "UL",
+    "l": 126.5
+   },
+   "v": "pasa",
+   "c": "Atlanta sigue sin Jalen Johnson y viene anotando poco",
+   "m": "Las bajas de Atlanta son ciertas y le quitan anotación. El peligro es la defensa de Milwaukee, la peor de la liga.",
+   "d": [
+    [
+     "Bajas de Atlanta",
+     "Johnson y Wiggins están fuera: faltan el que más reparte y otro que anota."
+    ],
+    [
+     "Ritmo reciente",
+     "En sus últimos ocho juegos Atlanta promedia unos 110 puntos, lejos de los 127 que tumbarían la jugada."
+    ],
+    [
+     "Lo que la puede tumbar",
+     "Milwaukee es el equipo que más puntos permite y le faltan Turner y posiblemente otros tres: por ahí Atlanta podría anotar fácil."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Predictem",
+     "u": "https://www.predictem.com/nba/bucks-at-hawks-nba-prediction-and-best-bet-dec-31/"
+    },
+    {
+     "f": "iHeart",
+     "u": "https://foxsports1070.iheart.com/content/2026-12-31-bucks-vs-hawks-injury-report-dec-31/"
+    }
+   ]
+  },
+  "401910230": {
+   "t": 1798714868679,
+   "n1": 1798714868679,
+   "j": {
+    "id": "PV",
+    "l": 5.5
+   },
+   "v": "pasa",
+   "c": "A los dos les falta gente; Denver tiene a Jokic y margen",
+   "m": "Denver llega corto de aleros y perdió por 12 con Minnesota el lunes, pero a Minnesota le faltan seis, entre ellos Edwards y Kuminga.",
+   "d": [
+    [
+     "Aaron Gordon ya no está",
+     "Denver lo mandó a los Clippers a mediados de diciembre. Si OVA lo cuenta, ese dato está viejo."
+    ],
+    [
+     "Bajas de Denver",
+     "No juegan Hachimura, Derrick Jones Jr., Brazile ni Spencer Jones: queda con pocos aleros y puede sufrir en el rebote."
+    ],
+    [
+     "Bajas de Minnesota",
+     "Kuminga sí está fuera, como dice OVA, y también Edwards, Shannon, Hyland, Clark y Beringer."
+    ],
+    [
+     "El precio barato",
+     "Lo que encontré que lo puede explicar son las bajas de Denver y la derrota del lunes, no una noticia sobre Jokic o Murray."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Dallas Sports Journal",
+     "u": "https://dallassportsjournal.com/denver-nuggets-injury-report-gordon-trade-timberwolves-rematch/"
+    },
+    {
+     "f": "AP en Yahoo",
+     "u": "https://sports.yahoo.com/nba/articles/minnesota-hosts-denver-4-game-070329450.html"
+    }
+   ]
+  },
+  "401910231": {
+   "t": 1798714868679,
+   "n1": 1798714868679,
+   "j": {
+    "id": "PV",
+    "l": 2.5
+   },
+   "v": "pasa",
+   "c": "Brooklyn llega casi completo y Sacramento con dos en duda",
+   "m": "Solo falta Traore en Brooklyn. Hunter y Keegan Murray están en duda con Sacramento; si vuelven los dos, el juego se aprieta.",
+   "d": [
+    [
+     "Quién juega en Brooklyn",
+     "Porter, Randle y Murphy no salen en la lista de lesionados."
+    ],
+    [
+     "Dudas de Sacramento",
+     "Hunter tiene molestias en la cadera y Murray en el tobillo. Con ellos defiende mejor por fuera."
+    ],
+    [
+     "Racha",
+     "Sacramento perdió sus últimos cinco y solo tiene dos triunfos en casa."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Hoops Nightly",
+     "u": "https://hoopsnightly.com/games/2026-12-31-bkn-at-sac"
+    },
+    {
+     "f": "StatChasers",
+     "u": "https://statchasers.com/nba/teams/sacramento-kings/injuries/"
+    }
+   ]
   }
  },
- "hecho": 1798682396217
+ "hecho": 1798714868679
 }
