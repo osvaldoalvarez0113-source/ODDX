@@ -538,98 +538,6 @@
     "n": "Brentford o empate"
    }
   },
-  "401878735": {
-   "t": 1798396727689,
-   "n1": 1798375193734,
-   "l": [
-    "Ya salieron las alineaciones. Arsenal, el líder, cambia cuatro: Saliba vuelve con Gabriel atrás, Calafiori y Merino entran, y Max Dowman empieza por la derecha, su primera vez de titular en esta liga. Guimarães, Konsa y Madueke esperan en la banca, y Saka sigue fuera.",
-    "Palace es último y sale sin sus goleadores: Mateta se lastimó en Sunderland y Sarr tampoco está. Arriba va Nketiah, que salió de Arsenal, con Strand Larsen en la banca. Trae buena racha sin perder, pero ha metido mucho para lo poco que tira, y eso no dura siempre.",
-    "Lo que no cuadra es la defensa de Arsenal: en la temporada le llegan poco, pero lleva ocho partidos seguidos recibiendo gol, y fuera de casa mete mucho menos. Me lo imagino con Arsenal mandando y Palace buscando el contragolpe. Con Gyökeres, Eze y Madueke para entrar, Arsenal tiene con qué resolverlo tarde; el peligro es otro empate como los de Brentford y Tottenham."
-   ],
-   "f": {
-    "l": [
-     [
-      "Jean-Philippe Mateta",
-      "fuera: lesión muscular en la pierna"
-     ],
-     [
-      "Ismaila Sarr",
-      "fuera: ingle"
-     ],
-     [
-      "Quinten Timber",
-      "fuera: tobillo"
-     ],
-     [
-      "Honest Ahanor",
-      "fuera: lesión muscular"
-     ],
-     [
-      "Chadi Riad",
-      "fuera: rodilla"
-     ],
-     [
-      "Cheick Doucoure",
-      "fuera"
-     ],
-     [
-      "Ben Chilwell",
-      "fuera: no está entre los convocados"
-     ],
-     [
-      "Jorgen Strand Larsen",
-      "disponible"
-     ],
-     [
-      "Tyrick Mitchell",
-      "disponible"
-     ],
-     [
-      "Walter Benitez",
-      "disponible"
-     ],
-     [
-      "Jaydee Canvot",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Bukayo Saka",
-      "fuera: muslo"
-     ],
-     [
-      "Myles Lewis-Skelly",
-      "fuera: golpe"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Palace confirma su once: Nketiah entra por Mateta, lesionado, y Strand Larsen va a la banca",
-     "f": "Crystal Palace",
-     "u": "https://www.cpfc.co.uk/news/first-team/team-news-your-palace-xi-to-face-arsenal-december-2026/"
-    },
-    {
-     "t": "Arteta cambia cuatro: vuelve Saliba y Dowman es titular; Saka y Lewis-Skelly no están",
-     "f": "Football Talk",
-     "u": "https://football-talk.co.uk/241384/teams-crystal-palace-vs-arsenal-confirmed-line-ups-as-arteta-makes-4-changes"
-    },
-    {
-     "t": "Arsenal no deja su portería en cero desde hace ocho partidos",
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/crystal-palace-vs-arsenal-injury-suspension-list-predicted-xis_611817.html"
-    }
-   ],
-   "p": {
-    "id": "V",
-    "l": null,
-    "t": "Palace sale confirmado sin Mateta ni Sarr, y Arsenal recupera a Saliba con Gabriel atrás y tiene a Gyökeres y Eze en la banca.",
-    "p": 0.666,
-    "c": 70,
-    "n": "Gana Arsenal"
-   }
-  },
   "401879186": {
    "t": 1798569560582,
    "n1": 1798540832385,
@@ -3215,11 +3123,11 @@
    }
   },
   "401893039": {
-   "t": 1798724406811,
+   "t": 1798742708811,
    "n1": 1798724406811,
    "l": [
     "Vegas en casa es fuerte y tiene por dónde hacer daño: su ataque está entre los mejores y St. Louis deja tirar mucho. Eichel, Marner y Stone están en las líneas previstas y juntos en la ventaja numérica, que es de lo mejor que tiene el equipo.",
-    "Lo que lo complica son dos dudas. Victor Olofsson y Rasmus Andersson siguen día a día y no aparecen en las líneas. Sin Andersson falta un defensa de muchos minutos, y puede que les cueste más salir limpio desde atrás. Tampoco está claro el portero: los datos dicen Carter Hart, pero las dos páginas de líneas ponen primero a Adin Hill.",
+    "Lo que lo complica son dos dudas. Victor Olofsson y Rasmus Andersson siguen día a día y ninguno está confirmado; Olofsson parece más cerca, porque el miércoles ya entrenó normal. Sin Andersson falta un defensa de muchos minutos, y puede que les cueste más salir limpio desde atrás. Tampoco está claro el portero: los datos dicen Carter Hart, pero las líneas previstas ponen primero a Adin Hill.",
     "St. Louis llega con Robert Thomas y Jimmy Snuggerud juntos en la primera línea, y tira poco pero aprovecha bien. Joel Hofer se perfila en la portería y viene parando mucho, así que puede mantenerlos vivos. Veo a Vegas con más el disco y a los Blues contestando con algún gol."
    ],
    "f": {
@@ -3230,7 +3138,7 @@
      ],
      [
       "Victor Olofsson",
-      "en duda; no sale en las líneas previstas"
+      "en duda; cerca de volver"
      ],
      [
       "Brett Howden",
@@ -3250,21 +3158,21 @@
    },
    "n": [
     {
-     "t": "Thomas y Snuggerud van en la primera línea prevista de St. Louis; Andersson y Olofsson no salen en las de Vegas.",
+     "t": "Thomas y Snuggerud van en la primera línea prevista de St. Louis; en Vegas, Adin Hill sale antes que Carter Hart, sin titular confirmado.",
      "f": "Inside The Rink",
      "u": "https://insidetherink.com/nhl-game-preview-st-louis-blues-at-vegas-golden-knights-with-line-combinations-12-31-2026/"
     },
     {
-     "t": "Las líneas de Vegas ponen a Adin Hill primero y a Carter Hart segundo, sin confirmar titular.",
-     "f": "Daily Faceoff",
-     "u": "https://www.dailyfaceoff.com/teams/vegas-golden-knights/line-combinations"
+     "t": "Olofsson entrenó el miércoles con camiseta normal y está cerca de volver; Andersson sigue día a día.",
+     "f": "Covers",
+     "u": "https://www.covers.com/sport/hockey/nhl/matchup/382922"
     }
    ],
    "p": {
     "id": "GV",
     "l": 1.5,
     "t": "St. Louis tiene en la alineación prevista a su primera línea completa, con Thomas y Snuggerud, y Vegas no pone en la suya al defensa Andersson.",
-    "p": 0.805,
+    "p": 0.81,
     "c": 80,
     "n": "Blues más de 1.5 goles"
    }
@@ -5557,10 +5465,10 @@
    }
   },
   "401910227": {
-   "t": 1798713601765,
+   "t": 1798742708811,
    "n1": 1798713601765,
    "l": [
-    "Milwaukee llega muy corto: están fuera Kyle Kuzma, Jaime Jaquez Jr., Ryan Rollins y Myles Turner, cuatro que juegan más de 25 minutos por noche. Casi todo el ataque queda en manos de Tyler Herro. Sin Turner también pierden al grande que cuida el aro, y ya tenían la peor defensa de la liga.",
+    "Milwaukee llega muy corto: están fuera Kyle Kuzma, Jaime Jaquez Jr., Ryan Rollins y Myles Turner, cuatro que juegan más de 25 minutos por noche. Las cuatro bajas siguen igual hoy. Casi todo el ataque queda en manos de Tyler Herro, que sale en la alineación prevista. Sin Turner también pierden al grande que cuida el aro, y ya tenían la peor defensa de la liga.",
     "Atlanta tampoco está completo. Sigue sin Jalen Johnson, que es quien más reparte y más rebotea, y sin Aaron Wiggins. Por eso viene irregular y perdió tres de sus últimos cinco. Aun así tiene a Nickeil Alexander-Walker para anotar, y a Dyson Daniels y Luguentz Dort para apretar arriba: roba muchos balones y corre con ellos.",
     "Me imagino a los Hawks mandando, con los Bucks sufriendo para juntar puntos. Lo que lo complica: sin Johnson, a Atlanta le pueden anotar más de lo normal, y no siempre remata los juegos que tiene en la mano."
    ],
@@ -5613,25 +5521,25 @@
      "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_30PM.pdf"
     },
     {
-     "t": "Atlanta sigue sin Jalen Johnson y sin Aaron Wiggins.",
-     "f": "Parte oficial de la NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_30PM.pdf"
+     "t": "Las bajas de los dos equipos siguen igual hoy; Herro sale en el quinteto previsto de Milwaukee, todavía sin confirmar.",
+     "f": "RotoWire",
+     "u": "https://www.rotowire.com/basketball/nba-lineups.php"
     }
    ],
    "p": {
     "id": "UV",
     "l": 115.5,
     "t": "Kuzma, Jaquez Jr. y Rollins, tres de los que anotan en Milwaukee, están confirmados fuera en un ataque que ya era de los más flojos.",
-    "p": 0.715,
-    "c": 72,
+    "p": 0.703,
+    "c": 73,
     "n": "Bucks menos de 115.5 puntos"
    }
   },
   "401910228": {
-   "t": 1798713601765,
+   "t": 1798742708811,
    "n1": 1798713601765,
    "l": [
-    "Lo primero es Darius Garland: está en duda por el tobillo izquierdo, se perdió los últimos tres juegos y sería su primera vez en Cleveland desde el cambio. Es el que más anota y más reparte en los Clippers. También está en duda Keaton Wagler, que ha sido titular en su lugar y metió 21 puntos el martes. Si faltan los dos, a Los Ángeles le costaría mucho armar jugadas.",
+    "Lo primero es Darius Garland: sigue en duda por el tobillo izquierdo y sería su primera vez en Cleveland desde el cambio. La alineación prevista lo pone de titular, pero sin confirmar. Es el que más anota y más reparte en los Clippers. También sigue en duda Keaton Wagler, que ha sido titular en su lugar y metió 21 puntos el martes. Baba Miller ya quedó fuera. Si faltan Garland y Wagler, a Los Ángeles le costaría mucho armar jugadas.",
     "Cleveland llega casi entero: solo le falta Jaylon Tyson de los que juegan seguido. Tiene a Donovan Mitchell y James Harden para crear, y a Evan Mobley y Jarrett Allen por dentro, justo donde los Clippers más sufren. Además lleva tres días de descanso.",
     "Me lo imagino con los Cavaliers anotando con comodidad. Lo que lo complica es su propia defensa, que deja tirar bien de tres, y eso es lo que mejor hace este rival. Los Clippers perdieron por muy poco sus dos últimos juegos, aunque el martes dejaron ir una ventaja de 23 en Indiana."
    ],
@@ -5657,7 +5565,7 @@
      ],
      [
       "Baba Miller",
-      "en duda, pie derecho"
+      "pie derecho"
      ],
      [
       "Bradley Beal",
@@ -5671,9 +5579,9 @@
    },
    "n": [
     {
-     "t": "Garland, Wagler y Baba Miller están en duda en los Clippers.",
-     "f": "Parte oficial de la NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_30PM.pdf"
+     "t": "Garland y Wagler siguen en duda y Baba Miller está fuera; Garland sale en el quinteto previsto, sin confirmar.",
+     "f": "RotoWire",
+     "u": "https://www.rotowire.com/basketball/nba-lineups.php"
     },
     {
      "t": "Garland se perdió los últimos tres juegos y Wagler ha sido titular en su lugar.",
@@ -5686,17 +5594,17 @@
     "l": 113.5,
     "t": "Cleveland tiene disponibles a Mitchell, Harden, Mobley y Allen contra una defensa que sufre por dentro, y eso no depende de si juega Garland.",
     "p": 0.732,
-    "c": 75,
+    "c": 76,
     "n": "Cavaliers más de 113.5 puntos"
    }
   },
   "401910229": {
-   "t": 1798713601765,
+   "t": 1798742708811,
    "n1": 1798713601765,
    "l": [
     "Orlando viaja sin sus dos mejores anotadores: Franz Wagner y Paolo Banchero están fuera, los dos por el tobillo. Lo de Banchero no es nuevo, casi no ha jugado este año; lo de Wagner sí pesa, porque era el que más anotaba y más repartía. Sin ellos el ataque depende de Desmond Bane, que el martes metió solo 3 puntos.",
     "Ese día el Magic perdió en Charlotte y acertó 4 de 32 triples. Una noche así no se repite siempre, y su defensa es de las mejores, así que tampoco va a regalar el juego. Pero le falta también Goga Bitadze, y por dentro queda con menos relevo ante Ivica Zubac y Pascal Siakam.",
-    "Indiana viene de remontar 23 puntos contra los Clippers, con 26 de Siakam. Lleva tiempo sin Tyrese Haliburton y ya aprendió a jugar así; T.J. McConnell está en duda. Me imagino un juego trabado y cerrado, con los Pacers algo mejor cuando toque anotar."
+    "Indiana viene de remontar 23 puntos contra los Clippers, con 26 de Siakam. Lleva tiempo sin Tyrese Haliburton y ya aprendió a jugar así; T.J. McConnell sigue en duda. Me imagino un juego trabado y cerrado, con los Pacers algo mejor cuando toque anotar."
    ],
    "f": {
     "l": [
@@ -5746,9 +5654,9 @@
    },
    "n": [
     {
-     "t": "Wagner, Banchero, Bitadze e Isaac están fuera en Orlando; McConnell está en duda en Indiana.",
-     "f": "Parte oficial de la NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_30PM.pdf"
+     "t": "Wagner, Banchero, Bitadze e Isaac siguen fuera en Orlando; McConnell sigue en duda en Indiana.",
+     "f": "RotoWire",
+     "u": "https://www.rotowire.com/basketball/nba-lineups.php"
     },
     {
      "t": "El Magic metió 4 de 32 triples el martes en Charlotte, y los Pacers remontaron 23 puntos ante los Clippers.",
@@ -5760,8 +5668,8 @@
     "id": "UV",
     "l": 114.5,
     "t": "Wagner y Banchero están confirmados fuera y Orlando ya tenía uno de los ataques más flojos de la liga.",
-    "p": 0.731,
-    "c": 73,
+    "p": 0.726,
+    "c": 72,
     "n": "Magic menos de 114.5 puntos"
    }
   },
@@ -6074,5 +5982,5 @@
    }
   }
  },
- "hecho": 1798739094666
+ "hecho": 1798742708811
 }
