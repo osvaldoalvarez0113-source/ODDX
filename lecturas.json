@@ -1,318 +1,5 @@
 {
  "partidos": {
-  "401873146": {
-   "t": 1798393168246,
-   "n1": 1798368058063,
-   "l": [
-    "Atlanta estrena mariscal: Daniel Jones, que firmó el 1 de diciembre, entra por Andy Dalton aunque Dalton viene de lanzar tres anotaciones en el 22-21 a Washington. El equipo ya piensa en 2027 y quiere verlo. Le toca un estreno duro, porque tampoco están Bijan Robinson ni Drake London, los dos hombres que más peso le quitan a cualquier mariscal.",
-    "Tampa va a querer correr. En noviembre le ganó 16-0 a Atlanta con más de 300 yardas por tierra. Esta vez falta Bucky Irving, así que carga Sean Tucker, que viene de dos anotaciones. Lo que complica: Tampa también está eliminado, le metieron 32 y 32 en sus dos últimos juegos y sigue sin Antoine Winfield Jr. atrás. Al menos Alex Anzalone sí juega, después de estar en duda por el tobillo.",
-    "Lo que no cuadra es que los números de Atlanta dicen que debió anotar algo más de lo que anotó, pero casi todo eso fue con Robinson y London en la cancha. Me lo imagino cerrado y trabado, con Tampa mandando por tierra y Atlanta batallando para llegar lejos. El techo está cerrado, así que la lluvia no cuenta."
-   ],
-   "f": {
-    "l": [
-     [
-      "Bijan Robinson",
-      "rodilla"
-     ],
-     [
-      "Drake London",
-      "conmoción"
-     ],
-     [
-      "Billy Bowman Jr.",
-      "lesionado"
-     ],
-     [
-      "C.J. Henderson",
-      "tobillo"
-     ],
-     [
-      "Austin Hooper",
-      "inactivo"
-     ],
-     [
-      "Michael Penix Jr.",
-      "hombro, lista de lesionados"
-     ]
-    ],
-    "v": [
-     [
-      "Bucky Irving",
-      "tobillo y asunto personal"
-     ],
-     [
-      "Antoine Winfield Jr.",
-      "tobillo"
-     ],
-     [
-      "Trevor Keegan",
-      "inactivo"
-     ],
-     [
-      "Alex Anzalone",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Anzalone juega; Irving y Winfield Jr. están inactivos con Tampa. En Atlanta faltan Robinson, London, Bowman y Henderson.",
-     "f": "Buccaneers.com",
-     "u": "https://www.buccaneers.com/news/bucs-falcons-inactives-alex-anzalone-overcomes-ankle-injury-again"
-    },
-    {
-     "t": "Daniel Jones abre por primera vez este año con Atlanta.",
-     "f": "Falcons Wire / Yahoo",
-     "u": "https://sports.yahoo.com/nfl/articles/falcons-list-inactives-whos-whos-163029478.html"
-    }
-   ],
-   "p": {
-    "id": "UL",
-    "l": 21.5,
-    "t": "Atlanta estrena mariscal y juega sin su mejor corredor ni su mejor receptor, contra un equipo que ya lo dejó en cero este año.",
-    "p": 0.615,
-    "c": 64,
-    "n": "Falcons menos de 21.5 puntos"
-   }
-  },
-  "401873148": {
-   "t": 1798393168246,
-   "n1": 1798368058063,
-   "l": [
-    "Nueva Orleans confirmó que sigue sin Tyler Shough, pero Spencer Rattler lo ha hecho bien: en sus tres juegos como titular el equipo metió 20, 35 y 32. Tiene a Chris Olave encendido, con más de cien yardas y anotación en los dos últimos, y enfrente está la defensa que más puntos recibe en la liga.",
-    "Arizona cambia de mariscal: Kedon Slovis se lastimó el pecho y entra el novato Carson Beck, que apenas hará su segundo juego como titular y el primero desde mediados de noviembre. Le toca un estadio ruidoso y dos cazadores de mariscal muy activos, Carl Granderson y Chase Young. A su favor, vuelve Jeremiyah Love, aunque con las jugadas contadas, y Trey McBride siempre aparece.",
-    "Lo que no cuadra: por lo que le hacen, Arizona debió recibir bastante menos de lo que recibe, o sea que su defensa no es tan mala como dice el marcador. Y los Saints tampoco paran a nadie: recibieron 52 de Carolina, y hoy les faltan Nathan Shepherd y Anfernee Jennings al frente. Por eso me gusta más el ataque de Nueva Orleans que una victoria amplia."
-   ],
-   "f": {
-    "l": [
-     [
-      "Tyler Shough",
-      "hombro derecho"
-     ],
-     [
-      "Barion Brown",
-      "rodilla"
-     ],
-     [
-      "Bryce Lance",
-      "inactivo"
-     ],
-     [
-      "Anfernee Jennings",
-      "muslo"
-     ],
-     [
-      "Nathan Shepherd",
-      "inactivo"
-     ],
-     [
-      "Martin Emerson Jr.",
-      "espinilla"
-     ]
-    ],
-    "v": [
-     [
-      "Kedon Slovis",
-      "pecho"
-     ],
-     [
-      "Karson Sharar",
-      "conmoción"
-     ],
-     [
-      "Wydett Williams Jr.",
-      "rodilla"
-     ],
-     [
-      "Jeremiyah Love",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Shough, Brown, Lance, Jennings, Richards y Shepherd están inactivos con Nueva Orleans.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nfl/articles/orleans-saints-inactives-qb-tyler-165630434.html"
-    },
-    {
-     "t": "Slovis, Aguilar, Sharar y Wydett Williams Jr. están inactivos con Arizona; Love no aparece en la lista.",
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/fantasy/football/player-news/2026-12-27/aguilar-headlines-cardinals-inactives-vs-saints"
-    },
-    {
-     "t": "Rattler abre por Nueva Orleans y el novato Beck por Arizona, en su segundo juego como titular.",
-     "f": "FOX Sports",
-     "u": "https://www.foxsports.com/articles/nfl/saints-qb-rattler-looks-to-continue-his-recent-ascent-vs-the-cardinals-and-rookie-beck"
-    }
-   ],
-   "p": {
-    "id": "GL",
-    "l": 20.5,
-    "t": "Rattler y Olave llegan encendidos y enfrente está la defensa que más puntos recibe en la liga.",
-    "p": 0.718,
-    "c": 75,
-    "n": "Saints más de 20.5 puntos"
-   }
-  },
-  "401873150": {
-   "t": 1798393168246,
-   "n1": 1798368058063,
-   "l": [
-    "Dos equipos hundidos, pero no igual de hundidos. Desde que los Chargers echaron a Mike McDaniel y Shane Day canta las jugadas, el ataque despertó: 41 puntos en Las Vegas y 21 contra San Francisco, con Justin Herbert lanzando mejor. Además llegan con diez días de descanso.",
-    "Miami es el ataque que menos anota de la liga, lleva ocho derrotas seguidas y no ha ganado en su casa. Malik Willis volvió la semana pasada tras cinco juegos fuera y sumó poco por aire en el 28-7 de Green Bay, aunque con las piernas siempre puede inventar algo. Ollie Gordon II está disponible, pero al frente falta Jonah Savaiinaea y atrás JuJu Brents.",
-    "Lo que lo complica: los Chargers también reciben muchos puntos, entregan el balón casi dos veces por juego, no tienen a Tre' Harris ni a Daiyan Henley y cruzan el país para jugar temprano. Herbert sí recupera a David Njoku y a Kimani Vidal, que estaban en duda. No confiaría en una paliza. Me imagino a Herbert moviendo el balón con cierta comodidad y a Miami colgado de lo que corra Willis."
-   ],
-   "f": {
-    "l": [
-     [
-      "Jonah Savaiinaea",
-      "tobillo"
-     ],
-     [
-      "Zayne Anderson",
-      "cuello"
-     ],
-     [
-      "Jalen Reagor",
-      "ingle"
-     ],
-     [
-      "JuJu Brents",
-      "rodilla"
-     ],
-     [
-      "Ollie Gordon II",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Tre' Harris",
-      "espalda"
-     ],
-     [
-      "Daiyan Henley",
-      "rodilla"
-     ],
-     [
-      "RJ Mickens",
-      "espinilla"
-     ],
-     [
-      "Isaiah World",
-      "rodilla"
-     ],
-     [
-      "David Njoku",
-      "disponible"
-     ],
-     [
-      "Kimani Vidal",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Njoku y Vidal juegan; Harris, Henley y Mickens quedaron inactivos. Por Miami no están Brents, Savaiinaea, Anderson ni Reagor.",
-     "f": "Chargers.com",
-     "u": "https://www.chargers.com/news/dolphins-week-16-inactives"
-    },
-    {
-     "t": "Shane Day canta las jugadas de los Chargers desde que echaron a Mike McDaniel el 7 de diciembre.",
-     "f": "TheSpread",
-     "u": "https://www.thespread.com/nfl-articles/chargers-vs-dolphins-odds-preview-december-27-2026/"
-    }
-   ],
-   "p": {
-    "id": "GV",
-    "l": 17.5,
-    "t": "El ataque de los Chargers mejoró desde el cambio de quien canta las jugadas, llega descansado y Miami recibe muchos puntos.",
-    "p": 0.735,
-    "c": 75,
-    "n": "Chargers más de 17.5 puntos"
-   }
-  },
-  "401873151": {
-   "t": 1798393168246,
-   "n1": 1798368058063,
-   "l": [
-    "Nueva Inglaterra se juega el último boleto de playoffs, otra vez sin Drake Maye. Tommy DeVito lo ha cubierto bien, con tres triunfos en cuatro juegos, y viene de ganarle a Kansas City el lunes. Pero ahora llega tocado (la liga dice muñeca, la prensa de Boston dice pecho y otra nota habla de costillas). Ya es oficial: está activo y abre.",
-    "El problema es quién lo acompaña: TreVeyon Henderson no juega, Rhamondre Stevenson sí juega pero con la rodilla tocada, y a DeVito lo tumban mucho. Enfrente tiene a los Jets, que ganaron tres de los últimos cuatro, casi no dejan convertir terceras oportunidades y tienen al novato David Bailey entre los que más mariscales derriban. Bailey estaba en duda por el muslo y sí juega.",
-    "Los Jets ya están eliminados, pero Geno Smith cuida el balón y el equipo compite, aunque hoy le falta Dylan Parham en la línea y los Patriots sí tienen a Christian Gonzalez cubriendo. En octubre ganó Nueva Inglaterra 26-19. Me imagino un juego apretado, de goles de campo, con los Patriots sufriendo para armar series largas."
-   ],
-   "f": {
-    "l": [
-     [
-      "Dylan Parham",
-      "rodilla"
-     ],
-     [
-      "Anez Cooper",
-      "hombro"
-     ],
-     [
-      "Tyler Baron",
-      "rodilla"
-     ],
-     [
-      "David Bailey",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Drake Maye",
-      "peroné"
-     ],
-     [
-      "TreVeyon Henderson",
-      "enfermedad"
-     ],
-     [
-      "Reggie Gilliam",
-      "muñeca, lista de lesionados"
-     ],
-     [
-      "Karon Prunty",
-      "inactivo"
-     ],
-     [
-      "Tommy DeVito",
-      "disponible"
-     ],
-     [
-      "Rhamondre Stevenson",
-      "disponible"
-     ],
-     [
-      "Christian Gonzalez",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "DeVito, Stevenson y Gonzalez están activos; con los Jets juega Bailey y falta Parham.",
-     "f": "Patriots.com",
-     "u": "https://www.patriots.com/news/inactives-analysis-christian-gonzalez-rhamondre-stevenson-tommy-devito-active-for-patriots-vs-jets"
-    },
-    {
-     "t": "DeVito va por su quinto juego seguido como titular contra unos Jets que casi no dejan convertir terceras oportunidades.",
-     "f": "ABC7 / AP",
-     "u": "https://abc7ny.com/post/tommy-devito-patriots-will-try-keep-playoff-push-going-when-face-geno-smith-jets/20193897/"
-    }
-   ],
-   "p": {
-    "id": "UV",
-    "l": 24.5,
-    "t": "Con DeVito tocado y el juego terrestre mermado, a los Patriots les va a costar anotar mucho contra unos Jets que vienen defendiendo bien.",
-    "p": 0.685,
-    "c": 72,
-    "n": "Patriots menos de 24.5 puntos"
-   }
-  },
   "401873152": {
    "t": 1798403950608,
    "n1": 1798371588801,
@@ -3305,11 +2992,11 @@
    }
   },
   "401893035": {
-   "t": 1798720819126,
+   "t": 1798739094666,
    "n1": 1798720819126,
    "l": [
     "Ottawa es primero y en casa casi no pierde; Pittsburgh es último y viene de recibir siete goles de Carolina el martes. Los Senators tienen a Stutzle en la primera línea y sus bajas, Eklund y Foegele, casi no han jugado este año.",
-    "A los Penguins les falta gente. Rakell, Lizotte, Girard y Chinakhov no salen en la alineación probable. Girard y Chinakhov ya entrenaron completo el lunes, pero quedaron aparte de las líneas. Sin Girard pierden a un defensa de muchos minutos, y sin Rakell a uno de sus goleadores. En la portería apunta Silovs, que ha tenido un año flojo. En Ottawa los datos ponen a Ullmark, pero la previa de la liga nombra a Ersson y a Ullmark sin decir quién sale.",
+    "A los Penguins les falta gente. Rakell, Lizotte, Girard y Chinakhov siguen fuera y no se espera a ninguno hoy, aunque Chinakhov ya entrenó esta semana. Sin Girard pierden a un defensa de muchos minutos, y sin Rakell a uno de sus goleadores. En la portería se espera a Silovs, que ha tenido un año flojo, y en Ottawa apunta Ullmark. Cuando escribí esto ninguno de los dos estaba confirmado.",
     "Me imagino a Ottawa mandando desde el principio y a Pittsburgh sufriendo atrás, sobre todo en el tercer periodo, donde se cae. Lo que no cuadra es que Ottawa ha perdido tres de sus últimos cinco y en dos de ellos metió uno solo. También ha metido un poco más de lo que valen sus tiros."
    ],
    "f": {
@@ -3334,11 +3021,11 @@
      ],
      [
       "Samuel Girard",
-      "en duda"
+      "parte inferior del cuerpo"
      ],
      [
       "Egor Chinakhov",
-      "en duda"
+      "parte inferior del cuerpo"
      ],
      [
       "Ryan Graves",
@@ -3348,9 +3035,9 @@
    },
    "n": [
     {
-     "t": "Rakell, Lizotte, Girard y Chinakhov no están en la alineación probable de Pittsburgh; los dos últimos entrenaron completo el lunes.",
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/pittsburgh-penguins-ottawa-senators-game-preview-december-31-2026"
+     "t": "Se espera a Silovs en la portería de Pittsburgh, y ninguno de sus lesionados apunta a volver hoy.",
+     "f": "Pittsburgh Hockey Now",
+     "u": "https://pittsburghhockeynow.com/penguins-game-40-challenges-grow-lines-notes-how-to-watch-vs-senators/"
     }
    ],
    "p": {
@@ -3363,10 +3050,10 @@
    }
   },
   "401893036": {
-   "t": 1798720819126,
+   "t": 1798739094666,
    "n1": 1798720819126,
    "l": [
-    "Carolina es el mejor equipo de la liga y llega completo, con Aho en la primera línea. Tira muchísimo y casi no deja tirar. Lo que no está claro es su portero: los datos ponen a Kochetkov, pero dos previas nombran a él y a Bussi en distinto orden y ninguna lo confirma.",
+    "Carolina es el mejor equipo de la liga y llega sin lesionados, con Aho en la primera línea. Tira muchísimo y casi no deja tirar. En la portería lo más probable es Kochetkov, porque Bussi jugó el martes en Pittsburgh, aunque todavía no estaba confirmado.",
     "Detroit sigue sin Arvidsson, uno de los que más producen, y sin él pierde una amenaza en ataque, justo donde más le cuesta. Se espera que Postava, el suplente, salga otra vez en la portería: sería su quinto juego de los últimos seis y ha parado muy bien, aunque lleva pocos partidos. Montembeault todavía no vuelve.",
     "Me imagino a Carolina con el disco casi todo el partido y a Detroit esperando alguna contra de Raymond. Lo que no cuadra es que los Red Wings vienen metiendo goles: pasaron de tres en cuatro de los últimos cinco. También es verdad que tiran más de lo que se nota en el marcador. Pero contra la defensa que menos permite, repetir eso es otra cosa."
    ],
@@ -3389,6 +3076,11 @@
    },
    "n": [
     {
+     "t": "Carolina no reporta lesionados y lo probable es que salga Kochetkov, porque Bussi jugó el martes.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/hurricanes/news/preview-december-31-at-detroit"
+    },
+    {
      "t": "Se espera a Postava en la portería por quinta vez en seis juegos; Arvidsson sigue entre los lesionados.",
      "f": "NHL.com",
      "u": "https://www.nhl.com/news/carolina-hurricanes-detroit-red-wings-game-preview-december-31-2026"
@@ -3403,16 +3095,16 @@
     "id": "UL",
     "l": 3.5,
     "t": "Detroit, de los que menos meten, juega sin Arvidsson contra un Carolina completo que es el que menos tiros y goles permite.",
-    "p": 0.746,
+    "p": 0.753,
     "c": 76,
     "n": "Red Wings menos de 3.5 goles"
    }
   },
   "401893037": {
-   "t": 1798724406811,
+   "t": 1798739094666,
    "n1": 1798724406811,
    "l": [
-    "Tampa llega con lío grande: el miércoles el equipo suspendió a Nikita Kucherov y le va a buscar cambio, así que se queda sin su máximo anotador. Además, NHL.com pone a Jake Guentzel entre los lesionados, aunque ESPN todavía lo tiene como día a día. Si faltan los dos, pierden a los que más puntos les dan, y puede notarse sobre todo al armar jugadas y en la ventaja numérica. La buena es que Brandon Hagel aparece en la segunda línea.",
+    "Tampa llega con lío grande: el miércoles el equipo suspendió a Nikita Kucherov y le va a buscar cambio, así que se queda sin su máximo anotador. Con Jake Guentzel las fuentes no coinciden: NHL.com lo pone entre los lesionados, pero otra previa de hoy lo tiene en la primera línea y un medio que sigue al equipo solo dice que ojalá juegue. Brandon Hagel también está en duda, porque ese medio da a entender que todavía no vuelve. Si faltan, puede notarse sobre todo al armar jugadas y en la ventaja numérica.",
     "Montreal tampoco viene completo: Slafkovsky, Larkin y Demidov están fuera y Kaiden Guhle sigue en la lista de lesionados. Pero conserva a Caufield y a Lane Hutson, gana más saques y se perfila Jacob Fowler en la portería, que viene parando bien. Vasilevskiy sería el de Tampa.",
     "Me imagino un juego apretado. Tampa suele tirar más que el rival y cierra mejor los partidos, y ahí Montreal sufre. Lo que no veo claro es de dónde salen muchos goles de Tampa sin Kucherov, que ya venía perdiendo cinco seguidos."
    ],
@@ -3424,15 +3116,15 @@
      ],
      [
       "Jake Guentzel",
-      "en duda; NHL.com lo pone entre los lesionados"
+      "en duda; las fuentes no coinciden"
+     ],
+     [
+      "Brandon Hagel",
+      "en duda; parte baja del cuerpo"
      ],
      [
       "Charle-Edouard D'Astous",
       "en duda; NHL.com lo pone entre los lesionados"
-     ],
-     [
-      "Brandon Hagel",
-      "disponible"
      ]
     ],
     "v": [
@@ -3461,26 +3153,31 @@
      "u": "https://www.tsn.ca/nhl/article/lightning-suspend-kucherov-indefinitely-will-look-for-trade/"
     },
     {
-     "t": "Guentzel y D'Astous salen como lesionados en la alineación prevista; Hagel sí aparece.",
+     "t": "Guentzel y D'Astous salen como lesionados en la alineación prevista.",
      "f": "NHL.com",
      "u": "https://www.nhl.com/news/montreal-canadiens-tampa-bay-lightning-game-preview-december-31-2026"
+    },
+    {
+     "t": "La previa de hoy cuenta con Guentzel solo como esperanza y da a entender que Hagel aún no vuelve.",
+     "f": "Raw Charge",
+     "u": "https://www.rawcharge.com/montreal-canadiens-at-tampa-bay-lightning-preview-the-post-kucherov-era-starts-today-betting-odds-starting-goaltenders/"
     }
    ],
    "p": {
     "id": "UL",
     "l": 3.5,
-    "t": "Tampa juega sin Kucherov, su máximo anotador, suspendido el miércoles, y Guentzel sale entre los lesionados de la alineación prevista.",
+    "t": "Tampa juega sin Kucherov, su máximo anotador, suspendido el miércoles, y además Guentzel y Hagel están en duda.",
     "p": 0.694,
     "c": 66,
     "n": "Lightning menos de 3.5 goles"
    }
   },
   "401893038": {
-   "t": 1798724406811,
+   "t": 1798739094666,
    "n1": 1798724406811,
    "l": [
     "Washington jugó ayer por la tarde y les ganó 4-2 a los Islanders con Logan Thompson en la portería. Por eso hoy se espera a Charlie Lindgren, el suplente, que ha jugado poco y ha parado bastante menos. Es la parte que más le abre la puerta a Columbus.",
-    "Columbus no es de los que más meten, pero Kent Johnson y Zach Werenski están en la alineación prevista, y al mismo rival le hizo cuatro goles hace cuatro días. Su problema está atrás: permite muchos tiros y Washington tiene uno de los mejores ataques, con Strome y Tuch listos. En la portería de Columbus no hay acuerdo: los datos dicen Jet Greaves y NHL.com pone primero a Cam Talbot.",
+    "Columbus no es de los que más meten, pero Kent Johnson y Zach Werenski están en la alineación prevista, y al mismo rival le hizo cuatro goles hace cuatro días. Su problema está atrás: permite muchos tiros y Washington tiene uno de los mejores ataques, con Strome y Tuch listos. En la portería de Columbus los datos ahora ponen a Cam Talbot en vez de Jet Greaves, y NHL.com también lo nombra primero, pero nadie lo ha confirmado.",
     "Me lo imagino abierto, con ocasiones de los dos lados. Washington es mejor equipo, pero viene de jugar ayer y sin su portero principal, así que no lo veo cómodo."
    ],
    "f": {
@@ -3512,7 +3209,7 @@
     "id": "GL",
     "l": 2.5,
     "t": "Washington jugó ayer y se espera al suplente Lindgren en la portería, con Johnson y Werenski en la alineación prevista de Columbus.",
-    "p": 0.653,
+    "p": 0.661,
     "c": 65,
     "n": "Blue Jackets más de 2.5 goles"
    }
@@ -6377,5 +6074,5 @@
    }
   }
  },
- "hecho": 1798735112009
+ "hecho": 1798739094666
 }
