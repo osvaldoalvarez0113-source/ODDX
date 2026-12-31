@@ -308,49 +308,6 @@
     }
    ]
   },
-  "401878736": {
-   "t": 1798376497171,
-   "n1": 1798333242921,
-   "j": {
-    "id": "V",
-    "l": null
-   },
-   "v": "opinion",
-   "c": "Chelsea gana poco fuera y sale con la defensa remendada",
-   "m": "Ya hay alineaciones. Chelsea sale con todo arriba, pero sin Colwill, James ni Hato atrás, y solo ganó 2 de 7 de visita. Coventry ganó 4 de 8 en su casa.",
-   "d": [
-    [
-     "Alineación de Chelsea",
-     "Salen Palmer, Rogers, Neto y João Pedro. Atrás van Gusto, Acheampong, Lacroix y Chavarría."
-    ],
-    [
-     "Alineación de Coventry",
-     "Rudoni y Thomas-Asante empiezan en el banco; no están Awoniyi, Wright ni Eccles. Eso favorece a Chelsea."
-    ],
-    [
-     "Chelsea fuera",
-     "De visita recibe 2 goles por partido, y así cuesta cerrar una victoria."
-    ],
-    [
-     "Sin comprobar",
-     "Las alineaciones las vi en un solo medio, no en la página de los clubes."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Dave",
-     "u": "https://dave.sport/news/coventry-vs-chelsea-confirmed-line-ups/"
-    },
-    {
-     "f": "World Soccer Talk",
-     "u": "https://worldsoccertalk.com/news/coventry-city-vs-chelsea-lineups-for-the-2026-27-premier-league-match/"
-    },
-    {
-     "f": "Squawka",
-     "u": "https://www.squawka.com/us/news/premier-league/match-preview-coventry-city-vs-chelsea-27-12-26-premier-league/"
-    }
-   ]
-  },
   "401879186": {
    "t": 1798570836148,
    "n1": 1798542022116,
@@ -625,45 +582,6 @@
     {
      "f": "The False 9",
      "u": "https://thefalse9.com/2026/12/aston-villa-vs-liverpool-confirmed-lineups-30-december.html"
-    }
-   ]
-  },
-  "401879195": {
-   "t": 1798387221717,
-   "n1": 1798340367878,
-   "j": {
-    "id": "Vg1",
-    "l": null
-   },
-   "v": "pasa",
-   "c": "Confirmado: la defensa del United sigue sin tres centrales",
-   "m": "Lo mejor en contra es que Igor Jesus queda en la banca y Forest mete poco. No alcanza: ataca con Delap, Gibbs-White y Ndoye contra una zaga parchada.",
-   "d": [
-    [
-     "Alineaciones",
-     "Ya salieron y tres medios dan los mismos once."
-    ],
-    [
-     "Defensa del United",
-     "De Ligt, Martínez y Yoro no están. Shaw juega de central y Dorgu entra por la izquierda."
-    ],
-    [
-     "Portero",
-     "Lammens es titular y todavía no termina un partido de esta temporada sin recibir gol."
-    ],
-    [
-     "Ataque de Forest",
-     "Empiezan Delap, Gibbs-White y Ndoye."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/man-utd/news/no-cunha-dalot-dropped-man-utd-forest-team-news-confirmed_611897.html"
-    },
-    {
-     "f": "Man Utd News",
-     "u": "https://manutdnews.com/confirmed-man-united-xi-vs-forest-pochettino-makes-two-changes-dorgu-returns-dalot-dropped"
     }
    ]
   },
@@ -1495,37 +1413,45 @@
    ]
   },
   "401893035": {
-   "t": 1798714868679,
+   "t": 1798733090677,
    "n1": 1798714868679,
    "j": {
     "id": "L",
     "l": null
    },
    "v": "dato",
-   "c": "No está confirmado que Ullmark sea el portero de Ottawa",
-   "m": "OVA cuenta con Ullmark, pero la alineación prevista de la NHL pone primero a Ersson, que ha parado bastante menos este año. Espera a que lo confirmen.",
+   "c": "Sigue sin confirmarse si el portero es Ullmark o Ersson",
+   "m": "OVA cuenta con Ullmark, pero la alineación prevista de la NHL pone primero a Ersson. Otras previas ponen a Ullmark y nadie lo confirma. Espera a que lo anuncien.",
    "d": [
     [
-     "Portero de Ottawa",
-     "La NHL nombra a Ersson antes que a Ullmark y otra página de porteros lo deja en duda entre los dos."
+     "Portero de Senators",
+     "La NHL prevé a Ersson; dos previas de hoy nombran primero a Ullmark, sin decir quién sale."
     ],
     [
-     "Lo que cambia",
-     "Ersson para menos tiros que Ullmark esta temporada: con él, Ottawa pierde parte de su ventaja atrás."
+     "Portero de Penguins",
+     "Silovs sale primero en todas las previas, también sin confirmar."
     ],
     [
-     "A favor de la jugada",
-     "Pittsburgh sigue sin Rakell, Girard, Lizotte ni Chinakhov, y Stutzle sí está previsto con Ottawa."
+     "Bajas de Penguins",
+     "Ciertas: siguen fuera Girard, Rakell, Lizotte, Chinakhov y Graves."
+    ],
+    [
+     "Stutzle",
+     "Está previsto en la primera línea de Senators."
     ]
    ],
    "n": [
     {
-     "f": "NHL.com",
+     "f": "NHL",
      "u": "https://www.nhl.com/news/pittsburgh-penguins-ottawa-senators-game-preview-december-31-2026"
     },
     {
-     "f": "Sports Betting in Ontario",
-     "u": "https://sportsbettinginontario.ca/sports/hockey/nhl-starting-goalies/"
+     "f": "Hockey.com",
+     "u": "https://www.hockey.com/nhl/scores/2026020642"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nhl/articles/game-preview-pittsburgh-penguins-ottawa-120000689.html"
     }
    ]
   },
@@ -1795,41 +1721,6 @@
     {
      "f": "ClutchPoints en Yahoo",
      "u": "https://sports.yahoo.com/nba/articles/bucks-vs-magic-injury-report-200629581.html"
-    }
-   ]
-  },
-  "401910201": {
-   "t": 1798387221717,
-   "n1": 1798376497171,
-   "j": {
-    "id": "GL",
-    "l": 103.5
-   },
-   "v": "pasa",
-   "c": "A Detroit le faltan piezas, pero sigue pasando de 103",
-   "m": "Lo mejor en contra: sin Cunningham, Collins ni Prince, y los dos jugaron ayer. Aun así, Detroit pasó de 103 en cuatro de sus últimos cinco.",
-   "d": [
-    [
-     "Bajas de Detroit",
-     "Cunningham, Collins y Prince están fuera. Duren sigue en duda por el muslo."
-    ],
-    [
-     "Sus puntos",
-     "En sus últimos 10 partidos promedia 111, casi igual que en toda la temporada."
-    ],
-    [
-     "Defensa de Portland",
-     "En sus últimos 10 recibe 113 por partido y viene de tres derrotas seguidas."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Yahoo Sports (AP)",
-     "u": "https://sports.yahoo.com/nba/articles/portland-faces-detroit-3-game-070324944.html"
-    },
-    {
-     "f": "iHeart",
-     "u": "https://550thezone.iheart.com/content/2026-12-27-trail-blazers-vs-pistons-injury-report-dec-27/"
     }
    ]
   },
@@ -2851,37 +2742,45 @@
    ]
   },
   "401910232": {
-   "t": 1798718431469,
+   "t": 1798733090677,
    "n1": 1798718431469,
    "j": {
-    "id": "MV",
-    "l": 8.5
+    "id": "UV",
+    "l": 125.5
    },
    "v": "pasa",
-   "c": "Doncic está libre y Pelicans jugó anoche y perdió otra vez",
-   "m": "Doncic ya no sale en el reporte de Lakers. Pelicans perdió anoche por 18, su novena derrota seguida, y hoy repite.",
+   "c": "Doncic juega, pero Pelicans no viene dejando anotar tanto",
+   "m": "Lo mejor en contra: Doncic volvió con 40 puntos y Pelicans jugó anoche. Aun así, ninguno de sus últimos 5 rivales pasó de 115, y eso no alcanza para tumbarla.",
    "d": [
     [
-     "Quién juega en Lakers",
-     "Doncic volvió el martes de un golpe en el muslo y está libre. Reaves no sale como baja. Carr es probable."
+     "Doncic",
+     "No sale lesionado. Volvió el martes con 40 puntos, y Lakers hizo 131 ese día."
     ],
     [
-     "Quién juega en Pelicans",
-     "Anoche faltaron Porter Jr. y Bey por enfermedad. El reporte de hoy de Pelicans no lo encontré; Zion sí jugó anoche."
+     "Porter Jr. y Bey",
+     "Los dos siguen en duda por enfermedad. Sin Porter, el que más rebotea, a Pelicans le pueden anotar algo más."
     ],
     [
-     "Lo que más preocupa",
-     "Lakers le ganó dos veces este mes, pero por 8 y por 6: ninguna alcanzaba para esta jugada. Si vuelve Porter Jr., se aprieta más."
+     "Entre ellos",
+     "Lakers hizo 129 en esta cancha el 3 de diciembre y 111 en su casa el 15."
+    ],
+    [
+     "Cansancio",
+     "Pelicans perdió anoche en Detroit y repite hoy; Lakers no juega desde el martes."
     ]
    ],
    "n": [
     {
-     "f": "Lakers Daily",
-     "u": "https://lakersdaily.com/luka-doncic-off-lakers-injury-report-as-cameron-carr-upgraded-to-probable-vs-pelicans/"
+     "f": "FOX Sports / AP",
+     "u": "https://www.foxsports.com/articles/nba/new-orleans-hosts-los-angeles-after-doncics-40point-outing"
     },
     {
-     "f": "TSN",
-     "u": "https://www.tsn.ca/nba/article/pistons-hand-pelicans-their-9th-straight-loss/"
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/basketball/la-lakers/preview/new-orleans-pelicans-vs-los-angeles-lakers-player-props-injury-report-and-prediction--nba_612163.html"
+    },
+    {
+     "f": "Hoops Nightly",
+     "u": "https://hoopsnightly.com/injuries/4542-michael-porter-jr-day-to-day"
     }
    ]
   },
@@ -2921,5 +2820,5 @@
    ]
   }
  },
- "hecho": 1798721966997
+ "hecho": 1798733090677
 }
