@@ -2559,41 +2559,45 @@
    ]
   },
   "401910224": {
-   "t": 1798664463441,
+   "t": 1798679045347,
    "n1": 1798635535965,
    "j": {
-    "id": "V",
-    "l": null
+    "id": "PV",
+    "l": 2.5
    },
    "v": "pasa",
-   "c": "Knicks llega con sus titulares y a Jazz le falta Peterson",
-   "m": "El reporte oficial de esta mañana no trae a ningún titular de Knicks. Lo que pesa en contra es su mala racha y que Jazz ya le ganó hace una semana, pero eso ya se sabía.",
+   "c": "Los cinco de Knicks siguen previstos; Peterson, fuera",
+   "m": "El reporte de la tarde mantiene las bajas de Jazz y ningún titular de Knicks sale tocado. Falta que confirmen las alineaciones, y Jazz ya le ganó hace una semana.",
    "d": [
     [
      "Quién juega en Knicks",
-     "Brunson, Towns, Anunoby, Hart y Bridges no salen en el reporte de la liga. Faltan McBride y Diawara, que son suplentes; Shamet sale como probable."
+     "Brunson, Hart, Bridges, Anunoby y Towns salen como titulares previstos, todavía sin confirmar. Faltan McBride y Diawara, que son suplentes."
     ],
     [
      "Bajas de Jazz",
-     "Peterson, Nurkic y Green están fuera para este juego. Sin Nurkic le queda poca gente grande, y por ahí Towns podría sacar ventaja."
+     "Peterson, Nurkic y Green siguen fuera para este juego. Hayes, otro centro, está en duda por la rodilla: si falta, Jazz podría sufrir más en los rebotes."
     ],
     [
      "Lo que puede complicar",
-     "Markkanen, George, Bailey y Jackson Jr. no salen en el reporte de Jazz, así que en principio están disponibles."
+     "Markkanen y Jackson Jr. no salen en el reporte y George aparece como titular previsto: Jazz tiene quién anote."
     ],
     [
      "Por confirmar",
-     "ESPN pone en duda a Hayes, otro centro de Jazz, pero no salía en el reporte de la mañana. Si falta, ayuda a Knicks."
+     "Las fuentes no coinciden en el quinteto de Jazz: una pone a Bailey de titular y otra no. En Knicks, Shamet sale disponible en una y en duda en otra."
     ]
    ],
    "n": [
     {
-     "f": "NBA, reporte de lesiones",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_08_15AM.pdf"
+     "f": "TalkBasket, reporte de lesiones",
+     "u": "https://www.talkbasket.net/237285-nba-injury-report-curry-cunningham-listed-on-wednesday-december-30"
     },
     {
-     "f": "Yahoo Sports, previa",
-     "u": "https://sports.yahoo.com/nba/articles/game-preview-knicks-jazz-december-050000490.html"
+     "f": "FantasyTeamAdvice, alineaciones",
+     "u": "https://fantasyteamadvice.com/nba/starting-lineups"
+    },
+    {
+     "f": "FantasyData, alineaciones",
+     "u": "https://fantasydata.com/nba/starting-lineups"
     }
    ]
   },
@@ -2637,5 +2641,5 @@
    ]
   }
  },
- "hecho": 1798675146618
+ "hecho": 1798679045347
 }
