@@ -1603,6 +1603,49 @@
     }
    ]
   },
+  "401893041": {
+   "t": 1798721966997,
+   "n1": 1798721966997,
+   "j": {
+    "id": "GL",
+    "l": 2.5
+   },
+   "v": "opinion",
+   "c": "Stars sin sus dos mejores anotadores; desde entonces hace 2 por juego",
+   "m": "Faltan Robertson y Rantanen, y el promedio de goles de Stars se hizo casi todo con ellos. Sin los dos metió 2 en Montreal y 2 en Ottawa, todos de Wyatt Johnston.",
+   "d": [
+    [
+     "Quién falta",
+     "Robertson y Rantanen, los dos con más puntos del equipo, siguen fuera por semanas. Contra Ottawa faltaron cinco delanteros en total."
+    ],
+    [
+     "Por dónde se nota",
+     "Sin ellos, la ventaja numérica no metió gol en cuatro intentos entre Montreal y Ottawa."
+    ],
+    [
+     "A favor de la jugada",
+     "Johnston está encendido, Stars vuelve a casa y Rangers no tiene a Shesterkin. Se espera a Korpisalo, sin confirmar."
+    ],
+    [
+     "Los últimos 10",
+     "Que hayan salido muchos goles cuenta también los del rival, y casi todos esos partidos de Stars fueron con sus figuras."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/dallas-stars-jason-robertson-mikko-rantanen-injury-status-update-december-26-2026"
+    },
+    {
+     "f": "Yardbarker",
+     "u": "https://www.yardbarker.com/nhl/articles/stars_power_play_stalls_before_rangers_game_with_2_forwards_out/s1_17810_44780744"
+    },
+    {
+     "f": "NewsBreak",
+     "u": "https://www.newsbreak.com/dallas-sports-journal-325793972/5098478212229-dallas-stars-glen-gulutzan-feel-toll-of-5-injured-forwards"
+    }
+   ]
+  },
   "401910195": {
    "t": 1798401560805,
    "n1": 1798372867598,
@@ -1752,41 +1795,6 @@
     {
      "f": "ClutchPoints en Yahoo",
      "u": "https://sports.yahoo.com/nba/articles/bucks-vs-magic-injury-report-200629581.html"
-    }
-   ]
-  },
-  "401910200": {
-   "t": 1798372867598,
-   "n1": 1798372867598,
-   "j": {
-    "id": "PL",
-    "l": 10.5
-   },
-   "v": "pasa",
-   "c": "Jazz jugó anoche, perdió y sigue sin Peterson",
-   "m": "Los datos de OVA son ciertos. El peligro es que Kings es muy flojo en casa y sigue sin Keegan Murray, pero Jazz tendría que ganar por 11 o más de visita.",
-   "d": [
-    [
-     "Cansancio",
-     "Jazz perdió anoche 114-118 con Indiana y Markkanen jugó 37 minutos. Kings no juega desde el 23."
-    ],
-    [
-     "Bajas de Jazz",
-     "Fuera Peterson y Josh Green. A Nurkic el reporte de hoy también lo da fuera."
-    ],
-    [
-     "En contra",
-     "Kings lleva 2-14 en casa y no tiene a Murray. Una fuente vieja tenía a Sabonis con molestias; la de hoy no lo nombra."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Fox Sports 1280",
-     "u": "https://foxsportsam1280.iheart.com/content/2026-12-27-jazz-vs-kings-injury-report-dec-27/"
-    },
-    {
-     "f": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/games/2026-12-26-ind-at-uta"
     }
    ]
   },
@@ -2913,5 +2921,5 @@
    ]
   }
  },
- "hecho": 1798718431469
+ "hecho": 1798721966997
 }
