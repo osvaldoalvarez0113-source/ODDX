@@ -1129,78 +1129,6 @@
     "n": "Avalanche más de 2.5 goles"
    }
   },
-  "401893007": {
-   "t": 1798407538586,
-   "n1": 1798389577062,
-   "l": [
-    "Los Blues llegan bien: ganaron cuatro de los últimos cinco y en casa son un equipo serio. Buchnevich se llevó un golpe en la barbilla en la práctica del sábado, pero su técnico dijo que juega, y Robert Thomas y Snuggerud salen en la alineación proyectada, así que el ataque está casi completo. En la portería ya está confirmado Joel Hofer, el que más ha jugado este año.",
-    "En los Rangers ya se sabe quién ataja: Joonas Korpisalo, confirmado. Es el suplente que cubre la baja larga de Shesterkin, y este año le han metido más de tres goles por juego. También faltan Tolvanen, Bjorkstrand, Veleno y Smits, pero el equipo ya lleva tiempo sin varios de ellos. Lafreniere y Fox sí salen en la alineación proyectada. Fuera de casa, Nueva York pierde más de lo que gana.",
-    "Lo que no cuadra del todo: a los Blues les tiran mucho y deberían recibir más goles de los que reciben, así que los Rangers van a tener sus ratos. Los dos descansaron cinco días y el arranque puede salir trabado. Aun así, me imagino a los Blues encontrando goles contra Korpisalo, en un juego más parejo de lo que dicen las rachas."
-   ],
-   "f": {
-    "l": [
-     [
-      "Dillon Dube",
-      "cuello"
-     ],
-     [
-      "Torey Krug",
-      "tobillo, lista de lesionados"
-     ]
-    ],
-    "v": [
-     [
-      "Igor Shesterkin",
-      "rodilla derecha, fuera toda la temporada"
-     ],
-     [
-      "Eeli Tolvanen",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Oliver Bjorkstrand",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Joe Veleno",
-      "parte baja del cuerpo; practicó el sábado pero no juega"
-     ],
-     [
-      "Alberts Smits",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Aidan Thompson",
-      "lista de lesionados"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Joonas Korpisalo está confirmado en la portería de los Rangers.",
-     "f": "Daily Faceoff",
-     "u": "https://www.dailyfaceoff.com/starting-goalies"
-    },
-    {
-     "t": "Joel Hofer está confirmado en la portería de los Blues.",
-     "f": "Daily Faceoff",
-     "u": "https://www.dailyfaceoff.com/starting-goalies"
-    },
-    {
-     "t": "Buchnevich juega con los Blues pese al golpe en la barbilla del sábado, según el técnico Jim Montgomery.",
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/new-york-rangers-st-louis-blues-game-preview-december-27-2026"
-    }
-   ],
-   "p": {
-    "id": "GL",
-    "l": 2.5,
-    "t": "Está confirmado que ataja Korpisalo, el suplente de Shesterkin, que recibe más de tres goles por juego, y los Blues salen con su ataque casi completo.",
-    "p": 0.677,
-    "c": 67,
-    "n": "Blues más de 2.5 goles"
-   }
-  },
   "401893012": {
    "t": 1798483141214,
    "n1": 1798454419171,
@@ -2952,24 +2880,28 @@
    }
   },
   "401893040": {
-   "t": 1798727971741,
+   "t": 1798760369552,
    "n1": 1798727971741,
    "l": [
     "Winnipeg llega con ganas de borrar el 0-5 del lunes contra San José, y Calgary viene de ganarle 5-1 a ese mismo equipo el martes. No te dejes llevar solo por eso: Calgary tiene uno de los ataques que menos mete en la liga. Tira bastante y crea más de lo que anota, pero le falta puntería.",
-    "A los Jets les falta Gabriel Vilardi, su centro que más pesa después de la primera línea; ya patina, pero no se le espera hasta después del fin de semana. Sin él, casi todo el gol queda en Kyle Connor y Mark Scheifele, que salen juntos arriba en las líneas previstas. Además hubo un virus en el vestuario y puede haber cambios en las líneas. Calgary sigue sin Kevin Bahl, un defensa de muchos minutos que ya no vuelve esta temporada, y ahí es donde Winnipeg puede hacerle daño.",
-    "Me imagino un juego parejo, con los Jets un poco mejor al final, porque Calgary suele aflojar en el tercer periodo. No espero una goleada de Winnipeg. Lo que falta por saber es quién sale de portero: se esperan Dustin Wolf y Stuart Skinner, pero ninguno estaba confirmado cuando escribí esto."
+    "A los Jets les falta Gabriel Vilardi, su centro que más pesa después de la primera línea; ya patina, pero no se le espera hasta después del fin de semana. Sin él, casi todo el gol queda en Kyle Connor y Mark Scheifele, que salen juntos arriba en las líneas previstas. Cole Koepke, que venía del virus del vestuario, ya sale en la cuarta línea prevista. Calgary sigue sin Kevin Bahl, un defensa de muchos minutos que ya no vuelve esta temporada, y ahí es donde Winnipeg puede hacerle daño.",
+    "En la portería, Daily Faceoff ya da por confirmado a Dustin Wolf con Calgary. Por Winnipeg se espera a Stuart Skinner, pero no lo encontré confirmado. Devin Cooley, el otro portero de Calgary, está enfermo, así que si Wolf tiene mala noche detrás solo hay un muchacho subido de la liga menor. Me imagino un juego parejo, con los Jets un poco mejor al final, porque Calgary suele aflojar en el tercer periodo. No espero una goleada de Winnipeg."
    ],
    "f": {
     "l": [
      [
       "Kevin Bahl",
       "tendón de Aquiles, fuera toda la temporada"
+     ],
+     [
+      "Devin Cooley",
+      "portero suplente, enfermedad"
      ]
     ],
     "v": [
      [
       "Gabriel Vilardi",
-      "lesionado; vuelve después del fin de semana"
+      "lesionado, no juega"
      ],
      [
       "Nick Bjugstad",
@@ -2979,27 +2911,27 @@
    },
    "n": [
     {
+     "t": "Dustin Wolf aparece confirmado en la portería de Calgary; Skinner sale solo como probable",
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies"
+    },
+    {
+     "t": "Cooley está enfermo y Calgary subió a Kirill Zarubin de emergencia",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/winnipeg-jets-calgary-flames-game-preview-december-31-2026"
+    },
+    {
      "t": "Vilardi ya volvió a patinar, pero no se le espera con el grupo hasta después del fin de semana.",
      "f": "Illegal Curve",
      "u": "https://illegalcurve.com/winnipeg-jets-morning-papers-todays-hockey-headlines-december-31-2026/"
-    },
-    {
-     "t": "Cole Koepke hizo el miércoles su primera práctica completa tras el virus que pasó por el vestuario de los Jets; podría cambiar la cuarta línea.",
-     "f": "Illegal Curve",
-     "u": "https://illegalcurve.com/game-42-winnipeg-jets-vs-calgary-flames-pre-game-report"
-    },
-    {
-     "t": "Los Jets perdieron 5-0 con San José el lunes y Calgary le ganó 5-1 a ese equipo el martes.",
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-winnipeg-jets-at-calgary-flames-with-line-combinations-12-31-2026/"
     }
    ],
    "p": {
     "id": "UV",
     "l": 4.5,
-    "t": "Sin Vilardi, el gol de Winnipeg depende casi todo de la línea de Connor y Scheifele, y su ataque ya era de la mitad de abajo de la liga.",
+    "t": "Sin Vilardi, el gol de Winnipeg depende casi todo de Connor y Scheifele, y Calgary sale con Wolf, su portero titular.",
     "p": 0.744,
-    "c": 77,
+    "c": 75,
     "n": "Jets menos de 4.5 goles"
    }
   },
@@ -3085,410 +3017,6 @@
     "p": 0.78,
     "c": 77,
     "n": "Stars menos de 4.5 goles"
-   }
-  },
-  "401910196": {
-   "t": 1798411169624,
-   "n1": 1798375193734,
-   "l": [
-    "Cleveland llega con cuatro días de descanso y ganó cuatro de los últimos cinco. Con Mitchell y Harden va a atacar a una defensa de Washington que sufre, y ya le ganó los dos cruces de este año, el último 125-112 en Nochebuena.",
-    "Lo nuevo: Anthony Davis salió de la lista de lesionados y vuelve después de perderse dos juegos por la espalda. Eso le da a Washington tamaño contra Mobley y Allen. En cambio Kyshawn George, su otro gran anotador, quedó fuera por la ingle, y Will Riley es duda por migraña. Además jugaron anoche.",
-    "Me lo imagino más apretado que antes de saber lo de Davis. Cleveland tiene más piernas y más quién anote, pero tampoco defiende bien y en casa ha sido irregular. Lo veo ganando, sin contar con que se escape."
-   ],
-   "f": {
-    "l": [
-     [
-      "Jaylon Tyson",
-      "fuera: tobillo"
-     ],
-     [
-      "Nae'Qwan Tomlin",
-      "fuera: espalda"
-     ]
-    ],
-    "v": [
-     [
-      "Anthony Davis",
-      "disponible"
-     ],
-     [
-      "Kyshawn George",
-      "fuera: ingle"
-     ],
-     [
-      "Will Riley",
-      "en duda: migraña"
-     ],
-     [
-      "Tristan Vukcevic",
-      "fuera: cadera"
-     ],
-     [
-      "Justin Champagnie",
-      "fuera: pie"
-     ],
-     [
-      "Jamir Watkins",
-      "fuera: rodilla"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Davis ya no aparece entre los lesionados y vuelve tras perderse dos juegos por la espalda.",
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-27/anthony-davis-back-off-injury-report-sunday"
-    },
-    {
-     "t": "George queda fuera por la ingle y Will Riley es duda por migraña.",
-     "f": "Reporte oficial de la NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_15PM.pdf"
-    }
-   ],
-   "p": {
-    "id": "L",
-    "l": null,
-    "t": "Cleveland descansó cuatro días y Washington jugó anoche y no tiene a George; como Davis sí vuelve, me quedo con que gane, sin pedirle ventaja.",
-    "p": 0.767,
-    "c": 78,
-    "n": "Gana Cavaliers"
-   }
-  },
-  "401910197": {
-   "t": 1798411169624,
-   "n1": 1798378790647,
-   "l": [
-    "Miami va a querer correr, con Giannis y Adebayo atacando el aro. Charlotte prefiere un juego lento, pero hoy le quitan media receta: Naz Reid, que es de sus mejores anotadores, no juega por la rodilla.",
-    "También quedaron fuera Diabate, Coby White y Knueppel, aunque este último casi no ha jugado este año. Sin Reid ni Diabate les falta gente grande justo contra Giannis y Adebayo. Grayson Allen no sale en el reporte de bajas, así que apunta a jugar, y mucho va a caer sobre Brandon Miller. Y vienen de jugar anoche en Atlanta.",
-    "Lo que no cuadra es Miami: viene de perder por 46 con Boston y de recibir 143 de Chicago. Aun así descansó dos días y en su casa casi no pierde. Me lo imagino ganando por dentro, con Charlotte quedándose sin piernas en la segunda mitad."
-   ],
-   "f": {
-    "l": [],
-    "v": [
-     [
-      "Naz Reid",
-      "fuera: rodilla"
-     ],
-     [
-      "Moussa Diabate",
-      "fuera: síntomas de conmoción"
-     ],
-     [
-      "Coby White",
-      "fuera: ingle"
-     ],
-     [
-      "Kon Knueppel",
-      "fuera: muslo"
-     ],
-     [
-      "Grayson Allen",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Reid, Diabate, White y Knueppel están fuera; Allen no aparece en la lista de Charlotte.",
-     "f": "Reporte oficial de la NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_15PM.pdf"
-    }
-   ],
-   "p": {
-    "id": "L",
-    "l": null,
-    "t": "Charlotte jugó anoche y no tiene a Reid ni a Diabate, sus hombres grandes, contra Giannis y Adebayo en una cancha donde Miami casi no pierde.",
-    "p": 0.772,
-    "c": 79,
-    "n": "Gana Heat"
-   }
-  },
-  "401910198": {
-   "t": 1798411169624,
-   "n1": 1798378790647,
-   "l": [
-    "Los Knicks necesitan ganar ya: llevan cuatro derrotas seguidas, la última por dos puntos con San Antonio en Navidad. Van a poner el juego en manos de Brunson, contra unos Nets que defienden mal. Brooklyn responde con Randle y Trey Murphy, que anoche cargaron con el triunfo sobre Nueva Orleans.",
-    "Lo que no cuadra es verlos como gran favorito cuando les cuesta tanto anotar: en dos de sus últimas tres derrotas no pasaron de 100. McBride y Diawara están fuera, y Shamet, buen tirador, seguía en duda por la pantorrilla en el reporte de esta tarde. A los Nets solo les falta Traore entre los de la rotación, pero jugaron anoche.",
-    "Me imagino un juego lento, de media cancha. Los Knicks tienen más equipo y más descanso, y ya le ganaron 103-90 a Brooklyn en noviembre, pero no los veo anotando a montones. Si los Nets aguantan cerca hasta el último cuarto, la presión es toda de los de casa."
-   ],
-   "f": {
-    "l": [
-     [
-      "Miles McBride",
-      "fuera: ingle"
-     ],
-     [
-      "Mohamed Diawara",
-      "fuera: pantorrilla"
-     ],
-     [
-      "Landry Shamet",
-      "en duda: pantorrilla"
-     ]
-    ],
-    "v": [
-     [
-      "Nolan Traore",
-      "fuera: muslo"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "McBride y Diawara están fuera, y Shamet sigue en duda por la pantorrilla derecha.",
-     "f": "Reporte oficial de la NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_15PM.pdf"
-    },
-    {
-     "t": "Randle metió 33 y Murphy 27 anoche contra Nueva Orleans.",
-     "f": "Predictem",
-     "u": "https://www.predictem.com/nba/nets-at-knicks-nba-prediction-odds-pick-for-dec-27/"
-    }
-   ],
-   "p": {
-    "id": "UL",
-    "l": 115.5,
-    "t": "Los dos juegan lento, a los Knicks les falta McBride y no llegaron a 115 en ninguno de sus últimos cinco; se quedaron en 103 en el primer cruce.",
-    "p": 0.646,
-    "c": 63,
-    "n": "Knicks menos de 115.5 puntos"
-   }
-  },
-  "401910199": {
-   "t": 1798411169624,
-   "n1": 1798378790647,
-   "l": [
-    "Orlando va a ganar o perder con su defensa, porque arriba le faltan Banchero y Wagner, los dos por el tobillo. El ataque queda para Bane y Suggs. Milwaukee tiene un récord malísimo: cinco triunfos, uno solo fuera de casa, y casi siempre recibiendo muchos puntos.",
-    "Lo nuevo es que los Bucks recuperan gente: Herro no sale en el reporte y se espera que juegue tras perderse cuatro por la espalda, y Ware y LeVert están disponibles. Eso les da más ataque del que traían. Siguen sin Turner, Kuzma ni Jaquez. En Orlando también queda fuera Jase Richardson, y Kevin Porter Jr. es duda por la cadera.",
-    "Me lo imagino trabado y más parejo que antes de esas noticias. Orlando jugó anoche y en su casa ha perdido más de lo que ha ganado, mientras Milwaukee descansó cuatro días. Aun así el Magic defiende de verdad y ya le ganó 107-99 en noviembre, así que lo veo un poco mejor, sin escaparse."
-   ],
-   "f": {
-    "l": [
-     [
-      "Paolo Banchero",
-      "fuera: tobillo"
-     ],
-     [
-      "Franz Wagner",
-      "fuera: tobillo"
-     ],
-     [
-      "Goga Bitadze",
-      "fuera por la temporada"
-     ],
-     [
-      "Noah Penda",
-      "fuera: muslo"
-     ],
-     [
-      "Jonathan Isaac",
-      "fuera: rodilla"
-     ],
-     [
-      "Izaiyah Nelson",
-      "fuera: tobillo"
-     ],
-     [
-      "Jase Richardson",
-      "fuera: conmoción"
-     ],
-     [
-      "Kevin Porter Jr.",
-      "en duda: cadera"
-     ]
-    ],
-    "v": [
-     [
-      "Myles Turner",
-      "fuera: rodilla"
-     ],
-     [
-      "Kyle Kuzma",
-      "fuera: abdomen"
-     ],
-     [
-      "Jaime Jaquez Jr.",
-      "fuera: tobillo"
-     ],
-     [
-      "Ousmane Dieng",
-      "fuera: dedo"
-     ],
-     [
-      "Tyler Herro",
-      "disponible"
-     ],
-     [
-      "Kel'el Ware",
-      "disponible"
-     ],
-     [
-      "Caris LeVert",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Herro no está entre los lesionados y se espera que juegue, después de perderse cuatro partidos por la espalda.",
-     "f": "ClutchPoints / Yahoo",
-     "u": "https://sports.yahoo.com/nba/articles/bucks-vs-magic-injury-report-200629581.html"
-    },
-    {
-     "t": "Ware y LeVert están disponibles; Jaquez, Kuzma, Turner y Dieng no juegan.",
-     "f": "Reporte oficial de la NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_15PM.pdf"
-    }
-   ],
-   "p": {
-    "id": "PL",
-    "l": 1.5,
-    "t": "Milwaukee sigue sin Turner, Kuzma ni Jaquez y ha ganado un solo juego fuera; aunque vuelva Herro, le toca una defensa que sí aprieta.",
-    "p": 0.78,
-    "c": 77,
-    "n": "Magic +1.5"
-   }
-  },
-  "401910201": {
-   "t": 1798414712461,
-   "n1": 1798382354508,
-   "l": [
-    "Ya se aclararon las dudas de Detroit, y para mal: Duren (muslo) y John Collins (tobillo) no juegan. Collins se lastimó ayer apenas empezando el partido. Con Cade Cunningham también fuera, le toca a Paul Reed cubrir el centro y a Jenkins, Robinson y Joe poner los puntos. La baja nueva que pesa es la de Collins; sin Cunningham y sin Duren ya llevan tiempo jugando.",
-    "Portland tiene a Avdija, Morant y Clingan en el cinco que se espera; Morant viene de meter 35 anoche. Le falta Lillard, y Robert Williams descansa, así que atrás de Clingan queda poco hombre grande. Llega gastado: tres derrotas seguidas y una gira larga. Los dos jugaron ayer.",
-    "Detroit está en su casa, pero ahí gana tanto como pierde, y con tan poca gente alta Clingan puede hacerle daño en los rebotes. Me imagino un partido trabado, de defensa, que cualquiera de los dos puede ganar y sin una ventaja grande."
-   ],
-   "f": {
-    "l": [
-     [
-      "Cade Cunningham",
-      "rodilla"
-     ],
-     [
-      "John Collins",
-      "tobillo"
-     ],
-     [
-      "Jalen Duren",
-      "muslo"
-     ],
-     [
-      "Taurean Prince",
-      "rodilla"
-     ],
-     [
-      "Tolu Smith",
-      "rodilla"
-     ]
-    ],
-    "v": [
-     [
-      "Damian Lillard",
-      "pantorrilla"
-     ],
-     [
-      "Robert Williams III",
-      "descanso"
-     ],
-     [
-      "Shaedon Sharpe",
-      "rodilla"
-     ],
-     [
-      "Vit Krejci",
-      "tobillo"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Collins salió lesionado del tobillo en el juego de anoche; para hoy se espera a Paul Reed de centro.",
-     "f": "Detroit Bad Boys",
-     "u": "https://www.detroitbadboys.com/detroit-pistons-game-day/51831/pistons-vs-trail-blazers-preview-detroits-depth-will-be-tested-again"
-    },
-    {
-     "t": "Morant metió 35 y Clingan sumó 22 puntos y 14 rebotes en la derrota de ayer contra Washington.",
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/portland-trail-blazers-at-detroit-pistons-nba-prediction-picks-odds-dec27-2026"
-    }
-   ],
-   "p": {
-    "id": "PV",
-    "l": 8.5,
-    "t": "Detroit juega sin Cunningham, Collins ni Duren, y Portland tiene a Morant, Avdija y Clingan: es difícil que los Pistons se escapen.",
-    "p": 0.715,
-    "c": 72,
-    "n": "Trail Blazers +8.5"
-   }
-  },
-  "401910202": {
-   "t": 1798414712461,
-   "n1": 1798382354508,
-   "l": [
-    "Ya es oficial: Wembanyama no juega. Se torció el tobillo izquierdo en Navidad contra los Knicks y el equipo prefirió cuidarlo. Kornet es el que más suena para entrar de centro. Tampoco están Fox ni Keldon Johnson, así que Castle, Vassell y Harper tienen que cargar con los puntos.",
-    "Atlanta no llega mejor: sin Jalen Johnson, McCollum ni Wiggins, y hoy también falta Kispert por un asunto personal. Además jugó y perdió ayer, con muy mala puntería de tres. Los Spurs descansaron y están en su casa.",
-    "Lo que no cuadra es que San Antonio pierde también a quien le cuida el aro, así que a Atlanta se le puede hacer más fácil entrar. Aun así, a los dos les falta quien anote. Me imagino un juego cerrado y de pocos puntos, con los Spurs un poco arriba por el descanso y la casa."
-   ],
-   "f": {
-    "l": [
-     [
-      "Victor Wembanyama",
-      "tobillo izquierdo"
-     ],
-     [
-      "De'Aaron Fox",
-      "muslo derecho"
-     ],
-     [
-      "Keldon Johnson",
-      "muslo derecho"
-     ],
-     [
-      "Jordan McLaughlin",
-      "enfermo"
-     ],
-     [
-      "Jayden Quaintance",
-      "rodilla"
-     ]
-    ],
-    "v": [
-     [
-      "Jalen Johnson",
-      "tobillo izquierdo"
-     ],
-     [
-      "CJ McCollum",
-      "pantorrilla izquierda"
-     ],
-     [
-      "Aaron Wiggins",
-      "tendón de Aquiles"
-     ],
-     [
-      "Corey Kispert",
-      "asunto personal"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Los Spurs confirmaron hoy que Wembanyama no juega; Kornet es el candidato a entrar de titular.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/breaking-news/article/spurs-victor-wembanyama-ruled-out-vs-hawks-with-left-ankle-sprain-after-christmas-performance-181714616.html"
-    },
-    {
-     "t": "Atlanta metió solo 10 de 37 triples en la derrota de ayer, sin Jalen Johnson, McCollum ni Wiggins.",
-     "f": "NBA.com",
-     "u": "https://www.nba.com/game/atl-vs-sas-0022600453"
-    }
-   ],
-   "p": {
-    "id": "UL",
-    "l": 117.5,
-    "t": "Wembanyama quedó fuera hoy y tampoco están Fox ni Keldon Johnson: a los Spurs les falta su mejor anotador y buena parte del ataque.",
-    "p": 0.714,
-    "c": 71,
-    "n": "Spurs menos de 117.5 puntos"
    }
   },
   "401910203": {
@@ -5517,15 +5045,19 @@
    }
   },
   "401910232": {
-   "t": 1798717225364,
+   "t": 1798760369552,
    "n1": 1798717225364,
    "l": [
-    "Los Lakers llegan con Luka Doncic de vuelta: regresó el martes después de perderse dos partidos por un golpe en la pierna y metió 40 puntos. Hoy ni aparece en la lista de lesionados. Con él y Austin Reaves van a atacar a una defensa de las más flojas de la liga, y fuera de casa casi no pierden.",
-    "Nueva Orleans jugó anoche contra Detroit y perdió, así que llega con menos descanso y cinco derrotas seguidas. Además hay una enfermedad en el equipo: Michael Porter Jr. y Saddiq Bey no jugaron ayer y siguen en duda. Porter es de los que más anotan y el que más rebotea, así que sin él los Lakers pueden tener segundas oportunidades. En esos cinco partidos los Pelicans no han pasado de 110 puntos.",
-    "Lo que lo complica: Zion Williamson hace daño por dentro, que es lo único donde Nueva Orleans sale mejor, y las dos veces que se vieron este mes los Lakers ganaron, pero por poco. En una de ellas los Pelicans metieron 123. Me imagino a los Lakers mandando desde el principio y a los Pelicans cansándose en el último cuarto, que es donde más se caen."
+    "La noticia de última hora es que Zion Williamson no juega, por dolor en la espalda baja. Es el que más puntos mete en Nueva Orleans y el que hace daño por dentro, que era lo único donde los Pelicans salían mejor. Además Michael Porter Jr. y Saddiq Bey siguen en duda por enfermedad y Herbert Jones por el tobillo. Con todo eso, y habiendo jugado anoche, les va a costar anotar. Llevan cinco derrotas seguidas sin pasar de 110 puntos.",
+    "Los Lakers sí tienen a Luka Doncic y a Austin Reaves, contra una defensa de las más flojas de la liga. Su problema es Walker Kessler, el centro que más rebotea: por la tarde estaba en duda por enfermedad y el reporte más nuevo de ESPN ya lo da fuera. Sin él, los Pelicans pueden tener más canastas fáciles cerca del aro.",
+    "Me imagino a los Lakers mandando desde el principio y a los Pelicans cansándose en el último cuarto, que es donde más se caen. Lo que lo puede complicar: que Porter y Bey sí jueguen y aprovechen que falta Kessler. Este mes ya se vieron dos veces, los Lakers ganaron las dos por poco, y en una los Pelicans metieron 123."
    ],
    "f": {
     "l": [
+     [
+      "Zion Williamson",
+      "espalda baja, no juega"
+     ],
      [
       "Michael Porter Jr.",
       "en duda, enfermedad"
@@ -5533,51 +5065,54 @@
      [
       "Saddiq Bey",
       "en duda, enfermedad"
+     ],
+     [
+      "Herbert Jones",
+      "en duda, tobillo derecho"
      ]
     ],
     "v": [
      [
+      "Walker Kessler",
+      "enfermedad; ESPN ya lo da fuera"
+     ],
+     [
       "Luka Doncic",
-      "disponible, ya volvió el martes"
+      "disponible"
      ],
      [
       "Cameron Carr",
-      "en duda, cadera, pero lo dan como probable"
+      "disponible, golpe en la cadera"
      ]
     ]
    },
    "n": [
     {
-     "t": "Doncic no está en la lista de lesionados y Carr sale como probable",
-     "f": "Lakers Wire",
-     "u": "https://sports.yahoo.com/nba/articles/lakers-release-injury-report-thursdays-045834613.html"
+     "t": "Zion Williamson queda fuera por la espalda; Porter, Bey y Jones siguen en duda",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/lakers-announce-hopeful-injury-report-205355727.html"
     },
     {
-     "t": "Porter y Bey siguen en duda por enfermedad",
-     "f": "AP / Fox Sports",
-     "u": "https://www.foxsports.com/articles/nba/new-orleans-hosts-los-angeles-after-doncics-40point-outing"
-    },
-    {
-     "t": "Porter no jugó ayer contra Detroit por enfermedad",
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-30/michael-porter-jr-illness-downgraded-to-out"
+     "t": "Doncic y Reaves están listos para jugar",
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/los-angeles-lakers/lakers-four-player-status-changes-pelicans/"
     }
    ],
    "p": {
     "id": "UL",
     "l": 113.5,
-    "t": "Los Pelicans jugaron anoche, tienen enfermos a Porter y a Bey, dos de sus anotadores, y no han pasado de 110 en sus últimos cinco.",
-    "p": 0.719,
-    "c": 73,
+    "t": "No juega Zion, su máximo anotador, Porter y Bey siguen en duda por enfermedad, y los Pelicans jugaron anoche.",
+    "p": 0.693,
+    "c": 72,
     "n": "Pelicans menos de 113.5 puntos"
    }
   },
   "401910233": {
-   "t": 1798720819126,
+   "t": 1798760369552,
    "n1": 1798720819126,
    "l": [
-    "Lo grande del Thunder es que ya tiene a Shai Gilgeous-Alexander: volvió el martes del tobillo, metió 40 contra Milwaukee y no sale en el reporte del miércoles. Hartenstein, que tampoco jugó en Houston, también quedó fuera de esa lista. Siguen sin Holmgren, Jalen Williams, Wallace y Sorber, pero con ellos casi no han contado en todo el año. La baja que sí duele es Ajay Mitchell, que ya no vuelve esta temporada: era de los que más puntos metían.",
-    "El Heat llega con cuatro derrotas en cinco juegos y recibiendo muchísimos puntos. En su reporte solo aparecen dos muchachos que están en la liga de desarrollo, así que Giannis y Adebayo apuntan a jugar. Su ataque es de los mejores y del triple puede hacer daño, porque al Thunder le tiran bien de ahí. Además, ya le ganó en noviembre en Miami.",
+    "Nada cambió en lo importante: Shai Gilgeous-Alexander e Isaiah Hartenstein no salen en la lista de lesionados y se les espera de titulares. Siguen sin Holmgren, Jalen Williams, Wallace y Sorber, pero con ellos casi no han contado en todo el año. La baja que sí duele es Ajay Mitchell, que ya no vuelve esta temporada: era de los que más puntos metían.",
+    "En Miami la novedad es Tim Hardaway Jr., enfermo. Las noticias de la tarde lo ponían en duda y ESPN lo tiene fuera. Es un tirador de la banca, así que no cambia mucho el partido. Giannis y Adebayo no aparecen con ninguna lesión. El Heat llega con cuatro derrotas en cinco juegos y recibiendo muchísimos puntos, aunque su ataque es de los mejores y ya le ganó al Thunder en noviembre en Miami.",
     "Me imagino al Thunder viviendo de la pintura y de los rebotes en ataque, contra una defensa que deja mucho. Para que Miami se despegue tendría que tener una gran noche de tres y aguantar el último cuarto, que es donde se cae. Lo veo peleado, con el Thunder cerca o arriba al final."
    ],
    "f": {
@@ -5603,25 +5138,30 @@
       "operado de la rodilla derecha"
      ]
     ],
-    "v": []
+    "v": [
+     [
+      "Tim Hardaway Jr.",
+      "en duda, enfermedad; ESPN lo tiene fuera"
+     ]
+    ]
    },
    "n": [
+    {
+     "t": "Hardaway entró tarde a la lista del Heat por enfermedad; el Thunder sigue con cinco bajas",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/miami-heat-addition-injury-report-195741457.html"
+    },
     {
      "t": "Shai Gilgeous-Alexander no aparece en el reporte de lesionados del miércoles, tras volver el martes con 40 puntos.",
      "f": "Dallas Sports Journal",
      "u": "https://dallassportsjournal.com/thunder-injury-report-shai-gilgeous-alexander-heat/"
-    },
-    {
-     "t": "El Thunder descarta a cinco jugadores para recibir al Heat.",
-     "f": "Yardbarker",
-     "u": "https://yardbarker.com/nba/articles/thunder_rule_out_five_players_before_thursdays_heat_game/s1_17810_44780079"
     }
    ],
    "p": {
     "id": "PL",
     "l": 5.5,
-    "t": "Shai ya volvió y no sale en el reporte, el Thunder juega en casa y el Heat suele aflojar al final: cuesta verlo ganar por seis o más.",
-    "p": 0.723,
+    "t": "Shai y Hartenstein apuntan a jugar, el Thunder está en casa y manda en la pintura y los rebotes: cuesta ver al Heat ganar por seis o más.",
+    "p": 0.72,
     "c": 69,
     "n": "Thunder +5.5"
    }
@@ -5686,5 +5226,5 @@
    }
   }
  },
- "hecho": 1798753133810
+ "hecho": 1798760369552
 }
