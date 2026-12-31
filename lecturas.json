@@ -134,73 +134,6 @@
     "n": "Falcons menos de 21.5 puntos"
    }
   },
-  "401873147": {
-   "t": 1798331976159,
-   "n1": 1798285202226,
-   "l": [
-    "Minnesota gana con la defensa: permite pocas yardas y pocos puntos, y con un triunfo se mete a los playoffs. Su ataque es más corto. Kirk Cousins es el titular, pero ha perdido el balón seguido, y Washington vive de eso: cuida el suyo y se lo quita al rival. Atrás se confirmó que no juegan Van Noy ni James Pierre, así que hay menos presión y un esquinero menos.",
-    "Washington llega casi obligado a ganar. Jayden Daniels y Luvu no aparecen entre los inactivos, así que los dos están para jugar. Lo más peligroso de Daniels es escaparse corriendo cuando se le cae la jugada, aunque Minnesota casi no ha regalado yardas de esa forma. Le faltan Burks en el ataque, y Quan Martin y Omenihu en una defensa que ya permitía bastante.",
-    "Me imagino a los Vikings mandando sin despegarse mucho. Lo que no cuadra para una paliza es que su ataque anota poco y su defensa ha sufrido menos puntos de los que valían las yardas que dio. Los veo ganando, pero con Washington cerca si Cousins vuelve a regalar balones."
-   ],
-   "f": {
-    "l": [
-     [
-      "Kyle Van Noy",
-      "muslo"
-     ],
-     [
-      "James Pierre",
-      "fuera, inactivo hoy"
-     ],
-     [
-      "Josh Oliver",
-      "bíceps"
-     ],
-     [
-      "Andrew Van Ginkel",
-      "hombro, fuera toda la temporada"
-     ]
-    ],
-    "v": [
-     [
-      "Treylon Burks",
-      "cuádriceps"
-     ],
-     [
-      "Quan Martin",
-      "ingle"
-     ],
-     [
-      "Charles Omenihu",
-      "pantorrilla"
-     ],
-     [
-      "Frankie Luvu",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Pierre y Van Noy están inactivos por Minnesota; Burks, Quan Martin y Omenihu, por Washington. Cousins es el titular.",
-     "f": "Vikings.com",
-     "u": "https://www.vikings.com/news/inactives-commanders-week-16-2026"
-    },
-    {
-     "t": "Minnesota entra a los playoffs si gana",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nfl/article/nfl-saturday-week-16-preview-vikings-can-clinch-playoff-berth-vs-desperate-commanders-031540178.html"
-    }
-   ],
-   "p": {
-    "id": "PV",
-    "l": 13.5,
-    "t": "Minnesota anota poco, Cousins regala balones y atrás faltan Van Noy y Pierre, así que cuesta verlo ganar por paliza.",
-    "p": 0.71,
-    "c": 68,
-    "n": "Commanders +13.5"
-   }
-  },
   "401873148": {
    "t": 1798393168246,
    "n1": 1798368058063,
@@ -1928,65 +1861,6 @@
     "n": "Nottm Forest o empate"
    }
   },
-  "401892998": {
-   "t": 1798331976159,
-   "n1": 1798299633390,
-   "l": [
-    "Washington llega descansado y apretando atrás: en sus últimos diez juegos ha recibido muy poco. Pero hoy tiene menos ataque: Jordan Kyrou no juega, y siguen fuera Jenner y Chychrun, un defensa que también ayuda arriba.",
-    "Columbus trae cuatro victorias seguidas, todas por un solo gol y todas recibiendo tres o más. Gana, pero concede mucho. Y se quedó corto de gol: la NHL pone fuera a Fantilli por enfermedad y a Voronkov por un golpe abajo. Un sitio de los Capitals todavía contaba a Voronkov, así que ahí no coinciden.",
-    "Me lo imagino con Washington llegando más y Columbus colgándose del juego como lo ha hecho toda la racha, pero con menos con qué pegar. En la portería se esperan Logan Thompson y Jet Greaves; ninguno estaba confirmado cuando lo revisé."
-   ],
-   "f": {
-    "l": [
-     [
-      "Jordan Kyrou",
-      "fuera, parte de arriba del cuerpo"
-     ],
-     [
-      "Jakob Chychrun",
-      "fuera, parte de arriba del cuerpo"
-     ],
-     [
-      "Boone Jenner",
-      "fuera, parte de arriba del cuerpo"
-     ]
-    ],
-    "v": [
-     [
-      "Adam Fantilli",
-      "fuera, enfermedad"
-     ],
-     [
-      "Dmitri Voronkov",
-      "fuera, parte de abajo del cuerpo"
-     ],
-     [
-      "Mathieu Olivier",
-      "fuera, parte de arriba del cuerpo"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "La NHL pone fuera a Fantilli, Voronkov y Olivier, y espera a Thompson contra Greaves en la portería.",
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season"
-    },
-    {
-     "t": "Kyrou no juega hoy y Chychrun está más cerca de volver, pero tampoco está.",
-     "f": "RMNB",
-     "u": "https://russianmachineneverbreaks.com/2026/12/26/capitals-morning-skate-jordan-kyrou-injury-jakob-chychrun-out-washington-road-success-home-blue-jackets/"
-    }
-   ],
-   "p": {
-    "id": "UV",
-    "l": 3.5,
-    "t": "Columbus pierde a Fantilli y a Voronkov, y Washington viene permitiendo pocos tiros y pocos goles.",
-    "p": 0.693,
-    "c": 71,
-    "n": "Blue Jackets menos de 3.5 goles"
-   }
-  },
   "401893002": {
    "t": 1798339202329,
    "n1": 1798303504071,
@@ -3693,12 +3567,12 @@
    }
   },
   "401893033": {
-   "t": 1798641558550,
+   "t": 1798681187525,
    "n1": 1798641558550,
    "l": [
-    "Seattle llega de ganarle 3-1 a Philadelphia anoche en su casa, y hoy le toca jugar otra vez, ahora en Vancouver. Es mejor equipo y ataca bastante mejor, pero viene de cuatro derrotas antes de esa victoria y con las piernas menos frescas. Recuperó a Mackie Samoskevich, que ya jugó anoche; sigue sin Ryker Evans, un defensa de muchos minutos.",
-    "Vancouver es el que peor anda: ataque flojo y la defensa que más goles recibe. Le faltan Elias Pettersson, Jake DeBrusk y Zeev Buium, o sea su centro principal, un ala de gol y un defensa que ayuda a sacar el disco. Sin ellos le puede costar todavía más crear peligro. Brock Boeser y Jonathan Lekkerimaki salen en las líneas que se esperan. Lo que no cuadra con su temporada es que últimamente casi todo lo pierde por poco: tres de sus últimas cuatro derrotas fueron por un gol.",
-    "Me lo imagino con Seattle mandando y Vancouver aguantando cerca, en un juego de no muchos goles. El peligro es que Vancouver en casa ha perdido varias veces por paliza. Los porteros no están confirmados: se espera a Joey Daccord por Seattle, porque anoche jugó Philipp Grubauer, y a Leevi Merilainen por Vancouver."
+    "Seattle le ganó 3-1 a Philadelphia anoche en su casa y hoy repite, ahora en Vancouver. Es mejor equipo y ataca mejor, pero venía de cuatro derrotas y llega con las piernas menos frescas. Jordan Eberle anda fino: lleva seis goles en sus últimos seis juegos. Sigue sin Ryker Evans, un defensa de muchos minutos.",
+    "Vancouver tiene el peor ataque de la liga y sale con los mismos jugadores que perdieron 3-2 con los Kings. Le faltan Elias Pettersson, su centro principal, Jake DeBrusk, un ala de gol, y Zeev Buium, un defensa que ayuda a sacar el disco: por ahí le cuesta más crear peligro. DeBrusk ya patina, pero todavía sin contacto. Brock Boeser y Jonathan Lekkerimaki sí están en las líneas. El único cambio es el portero: vuelve Leevi Merilainen.",
+    "Me lo imagino con Seattle mandando y Vancouver aguantando cerca, porque últimamente casi todo lo pierde por poco. El peligro es que la defensa de Vancouver es la que más goles recibe y en casa ya le han dado palizas. Por Seattle se espera a Joey Daccord, ya que anoche jugó Philipp Grubauer, pero no lo vi confirmado."
    ],
    "f": {
     "l": [
@@ -3708,7 +3582,7 @@
      ],
      [
       "Jake DeBrusk",
-      "lesionado, semana a semana"
+      "lesión en la parte de arriba del cuerpo, patina sin contacto"
      ],
      [
       "Zeev Buium",
@@ -3721,18 +3595,6 @@
      [
       "Thatcher Demko",
       "cadera"
-     ],
-     [
-      "Cole Reinhardt",
-      "operado del apéndice"
-     ],
-     [
-      "Guillaume Brisebois",
-      "lesionado"
-     ],
-     [
-      "Arshdeep Bains",
-      "en duda, día a día"
      ]
     ],
     "v": [
@@ -3748,48 +3610,43 @@
    },
    "n": [
     {
-     "t": "Seattle le ganó 3-1 a Philadelphia anoche, con Grubauer en la portería, y juega dos días seguidos.",
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-seattle-kraken-at-vancouver-canucks-with-line-combinations-12-30-2026/"
-    },
-    {
-     "t": "Ninguno de los dos equipos ha confirmado a su portero.",
-     "f": "Hockey.com",
-     "u": "https://www.hockey.com/nhl/scores/2026020640"
+     "t": "Vancouver repite a sus jugadores y solo cambia de portero: vuelve Leevi Merilainen. Por Seattle se espera a Joey Daccord.",
+     "f": "CanucksArmy",
+     "u": "https://canucksarmy.com/news/scenes-morning-skate-merilainen-start-vancouver-canucks-seattle-kraken-close-2026"
     }
    ],
    "p": {
-    "id": "PL",
-    "l": 1.5,
-    "t": "Seattle jugó anoche en casa y hoy viaja a Vancouver, y tres de las últimas cuatro derrotas de los Canucks fueron por un solo gol.",
-    "p": 0.705,
-    "c": 71,
-    "n": "Canucks +1.5"
+    "id": "UL",
+    "l": 4.5,
+    "t": "Vancouver tiene el peor ataque de la liga y sale sin Pettersson ni DeBrusk, dos de los que más peligro crean, con las mismas líneas que metieron dos goles el lunes.",
+    "p": 0.76,
+    "c": 78,
+    "n": "Canucks menos de 4.5 goles"
    }
   },
   "401893034": {
-   "t": 1798641558550,
+   "t": 1798681187525,
    "n1": 1798641558550,
    "l": [
-    "Toronto cambió de técnico hace unos días: echó a Jim Hiller y puso a Gerard Gallant de interino. Anoche fue su primer juego y ganaron 5-2 en Anaheim, después de cuatro derrotas seguidas. Hoy repiten en Los Angeles, segunda noche seguida. Auston Matthews es el que carga el ataque y no aparece como baja.",
-    "Los Kings descansaron ayer y llevan tres victorias seguidas, la última 3-2 en Vancouver. Artemi Panarin reparte el juego y Adrian Kempe mete los goles, y a ninguno lo dan por fuera. Les falta Mikey Anderson, un defensa de muchos minutos, y sin él pueden sufrir más atrás. También hay que decir que en casa no han sido buenos: ahí han perdido más de lo que han ganado.",
-    "Por donde lo veo es en los tiros: Toronto deja que le tiren mucho y le meten bastante, y los Kings suelen tirar más que el rival. Me imagino a Los Angeles con más llegadas y a Toronto vivo mientras Matthews tenga espacio, con la duda de cuánto cambia el equipo con Gallant. Los porteros no están confirmados: se espera a Sergei Bobrovsky, porque anoche jugó Anthony Stolarz, y a Anton Forsberg. Darcy Kuemper ya patinó, pero no se sabe si vuelve hoy."
+    "Toronto cambió de técnico hace unos días: salió Jim Hiller y entró Gerard Gallant. Anoche ganaron 5-2 en Anaheim en su primer juego con él y hoy repiten en Los Angeles, segunda noche seguida. No patinaron en la mañana, así que se esperan las mismas líneas de ayer, con Auston Matthews al frente.",
+    "Los Kings descansaron ayer y llevan tres victorias seguidas. Artemi Panarin y Adrian Kempe salen juntos en la primera línea, o sea que el que reparte y el que mete los goles están. Les falta Mikey Anderson, un defensa de muchos minutos, y por ahí pueden sufrir más atrás. En el arco ya está confirmado Anton Forsberg; Darcy Kuemper volvió a entrenar, pero hoy no juega.",
+    "Donde los Kings sacan ventaja es en los tiros: tiran más o menos lo que les tiran, y a Toronto le tiran bastante más de lo que tira. Pero en casa han perdido más de lo que han ganado y se caen en el tercer periodo, así que no los veo cómodos. Me imagino a Los Angeles con más llegadas y el juego abierto hasta el final. Por Toronto se espera a Sergei Bobrovsky, sin confirmar. El precio de los Kings bajó y no encontré una noticia que lo explique."
    ],
    "f": {
     "l": [
      [
       "Mikey Anderson",
-      "lesión en la parte de abajo del cuerpo, semana a semana"
+      "lesión en la parte de abajo del cuerpo"
      ],
      [
       "Darcy Kuemper",
-      "en duda, ya patinó pero no está confirmado"
+      "lesionado, ya entrena pero hoy no juega"
      ]
     ],
     "v": [
      [
-      "Marshall Rifai",
-      "lesión en la parte de abajo del cuerpo"
+      "Miles Wood",
+      "lesionado de largo plazo"
      ],
      [
       "Max Domi",
@@ -3800,173 +3657,31 @@
       "hombro"
      ],
      [
-      "Miles Wood",
-      "lesionado"
-     ],
-     [
       "William Villeneuve",
       "lesionado"
+     ],
+     [
+      "Marshall Rifai",
+      "lesionado"
      ]
     ]
    },
    "n": [
     {
-     "t": "Toronto despidió a Jim Hiller y puso a Gerard Gallant como técnico interino.",
-     "f": "TSN",
-     "u": "https://tsn.ca/nhl/article/maple-leafs-fire-hiller-name-gallant-interim-head-coach/"
+     "t": "Anton Forsberg está confirmado en el arco de los Kings; Sergei Bobrovsky es el que se espera por Toronto, sin confirmar.",
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/starting-goalies"
     },
     {
-     "t": "Toronto ganó 5-2 en Anaheim anoche con Stolarz en la portería; Kuemper ya patinó con los Kings, sin fecha confirmada.",
-     "f": "Hockey.com",
-     "u": "https://www.hockey.com/nhl/scores/2026020641"
-    }
-   ],
-   "p": {
-    "id": "GL",
-    "l": 2.5,
-    "t": "Toronto jugó anoche en Anaheim y es de los que más tiros y goles permiten, y los Kings llegan descansados con Panarin y Kempe, que no aparecen como baja.",
-    "p": 0.689,
-    "c": 69,
-    "n": "Kings más de 2.5 goles"
-   }
-  },
-  "401910192": {
-   "t": 1798331976159,
-   "n1": 1798288819861,
-   "l": [
-    "Detroit juega sin Cade Cunningham ni Jalen Duren, el que arma el juego y el que manda en la pintura. Tampoco está Prince. Aun así, los Pistons defienden bien y fuera de casa tienen buen récord.",
-    "Chicago viene de meterle 143 a Miami y va a querer correr. Caleb Wilson y Essengue ya quedaron disponibles; Wilson no juega desde hace unos 20 partidos, así que puede salir fuera de ritmo. No están Patrick Williams ni Jalen Smith, y ahí les falta tamaño. Atrás siguen recibiendo mucho.",
-    "Me lo imagino parejo hasta el final. Detroit tiene mejor equipo en los números de la temporada, pero buena parte de eso se hizo con Cunningham. Chicago recupera gente y Detroit no, así que no me fío de darle la victoria a los Pistons."
-   ],
-   "f": {
-    "l": [
-     [
-      "Jalen Smith",
-      "pantorrilla"
-     ],
-     [
-      "Patrick Williams",
-      "muslo"
-     ],
-     [
-      "Caleb Wilson",
-      "disponible"
-     ],
-     [
-      "Noa Essengue",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Cade Cunningham",
-      "rodilla"
-     ],
-     [
-      "Jalen Duren",
-      "muslo"
-     ],
-     [
-      "Taurean Prince",
-      "rodilla"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Caleb Wilson y Essengue quedaron disponibles; Wilson no había jugado en los últimos 20 partidos de Chicago.",
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/chicago-bulls/detroit-pistons-vs-chicago-bulls-injury-report-december-26-2026"
-    },
-    {
-     "t": "El reporte de la liga da fuera a Cunningham, Duren y Prince, y a Patrick Williams y Jalen Smith por Chicago.",
-     "f": "NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_03_45PM.pdf"
+     "t": "Toronto no patinó en la mañana y no hay noticia de cambios en sus líneas.",
+     "f": "Pension Plan Puppets",
+     "u": "https://www.pensionplanpuppets.com/preview-gdt-leafs-kings/"
     }
    ],
    "p": {
     "id": "ninguna",
     "l": null,
-    "t": "La única que hay es que gane Detroit, y sin Cunningham ni Duren, con Chicago recuperando a Wilson, no la veo clara."
-   }
-  },
-  "401910193": {
-   "t": 1798331976159,
-   "n1": 1798288819861,
-   "l": [
-    "Dallas llega encendido: tres victorias seguidas, y en la última Cooper Flagg hizo 39 puntos y 15 asistencias contra Sacramento. Siguen fuera Kyrie Irving, P.J. Washington y Lively, pero Naji Marshall ya quedó disponible, y eso le quita carga a Flagg en las alas.",
-    "Phoenix había ganado cinco seguidos hasta que Indiana lo dejó en 82 puntos. Booker jugó poco esa noche, así que llega más fresco. Le faltan Dillon Brooks, que es quien normalmente se pegaría a Flagg, y Mark Williams abajo. Gillespie seguía en duda en el último reporte que pude leer.",
-    "Me imagino a Dallas atacando el aro una y otra vez, porque ahí es donde Phoenix está más corto. Lo que lo complica es que Flagg viene jugando muchísimos minutos y que Phoenix gana bastante fuera de casa. Con Marshall de vuelta y tres días de descanso, veo a Dallas un paso adelante, sin paliza."
-   ],
-   "f": {
-    "l": [
-     [
-      "Kyrie Irving",
-      "rodilla"
-     ],
-     [
-      "P.J. Washington",
-      "dedo"
-     ],
-     [
-      "Dereck Lively II",
-      "pie"
-     ],
-     [
-      "Jett Howard",
-      "rodilla"
-     ],
-     [
-      "Tobi Lawal",
-      "en duda, tobillo, difícil que juegue"
-     ],
-     [
-      "Tarik Biberovic",
-      "en duda, talón, probable que juegue"
-     ],
-     [
-      "Naji Marshall",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Dillon Brooks",
-      "rodilla"
-     ],
-     [
-      "Mark Williams",
-      "hombro"
-     ],
-     [
-      "Koa Peat",
-      "tobillo"
-     ],
-     [
-      "Collin Gillespie",
-      "en duda, tobillo"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Naji Marshall quedó disponible para hoy tras el golpe en el hombro derecho.",
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/dallas-mavericks/naji-marshall-injury-status-mavericks-suns-december-26-2026"
-    },
-    {
-     "t": "Brooks, Mark Williams y Peat están fuera por Phoenix; Gillespie, en duda.",
-     "f": "NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_03_45PM.pdf"
-    }
-   ],
-   "p": {
-    "id": "L",
-    "l": null,
-    "t": "Dallas recupera a Marshall en casa y Phoenix no tiene a Brooks para Flagg ni a Mark Williams para cuidar el aro.",
-    "p": 0.57,
-    "c": 57,
-    "n": "Gana Mavericks"
+    "t": "Los Kings están más descansados, pero en casa pierden más de lo que ganan, su precio bajó sin que se sepa por qué y el portero de Toronto no está confirmado."
    }
   },
   "401910194": {
@@ -6117,18 +5832,30 @@
    }
   },
   "401910225": {
-   "t": 1798638307746,
+   "t": 1798681187525,
    "n1": 1798638307746,
    "l": [
-    "Los Warriors llegan partidos a la mitad por el cambio grande: se van Draymond Green, Kristaps Porzingis y Moses Moody a Washington por Anthony Davis, pero el trato no está cerrado y Davis no juega hoy. Curry tampoco, por la rodilla, y Melton sigue fuera. Queda un grupo de Podziemski, Lendeborg, Gui Santos y Bassey, sin el que más anota y sin el que ordenaba la defensa.",
-    "Houston trae el mejor ataque de la liga y domina la pintura y los rebotes, justo donde Golden State queda más corto. Lo que lo complica es el cansancio: anoche perdió con los Lakers por 18, Durant jugó 33 minutos y no metió ni un triple. No encontré que vayan a descansar a alguien, pero su presencia hoy tampoco la vi confirmada. Eason, que anoche no jugó, está en duda.",
-    "Me lo imagino con Houston mandando desde temprano y los Warriors sufriendo para anotar. Su esperanza es el triple, su casa y el último cuarto, donde Houston suele aflojar. Si Durant descansa, el juego se aprieta."
+    "Cambió lo principal: Kevin Durant no juega, Houston lo descansa después de perder anoche con los Lakers. Tampoco está Fred VanVleet. Y Alperen Sengun, el que más anota, rebotea y reparte en el equipo, está en duda por la mano derecha; Tari Eason, en duda por la pierna izquierda. Al cierre de esto no encontré si alguno de los dos sale.",
+    "Golden State está igual de corto. No tiene a Stephen Curry, por la rodilla, ni a Melton, Payton ni Butler. Draymond Green, Kristaps Porzingis y Moses Moody ya no están con el equipo por el cambio a Washington, y Anthony Davis todavía no juega. Will Richard está en duda por la espalda. Quedan Podziemski, Lendeborg, Gui Santos y Bassey: sin Curry pierden al que más anota y al que abre la cancha para los demás.",
+    "Me lo imagino trabado, con los dos buscando quién meta puntos. Houston todavía tiene con qué mandar en la pintura y en los rebotes con Amen Thompson y Jabari Smith Jr., sobre todo si Sengun juega; si no juega, el partido queda muy parejo. A los Warriors los ayudan su casa, dos días de descanso y el último cuarto, donde Houston suele aflojar."
    ],
    "f": {
     "l": [
      [
       "Stephen Curry",
-      "rodilla"
+      "rodilla derecha"
+     ],
+     [
+      "De'Anthony Melton",
+      "rodilla izquierda"
+     ],
+     [
+      "Gary Payton II",
+      "rodilla izquierda"
+     ],
+     [
+      "Jimmy Butler III",
+      "rodilla derecha"
      ],
      [
       "Anthony Davis",
@@ -6136,23 +5863,15 @@
      ],
      [
       "Draymond Green",
-      "cambiado a Washington"
+      "ya no está con el equipo, por el cambio"
      ],
      [
       "Kristaps Porzingis",
-      "cambiado a Washington"
+      "ya no está con el equipo, por el cambio"
      ],
      [
       "Moses Moody",
-      "cambiado a Washington"
-     ],
-     [
-      "De'Anthony Melton",
-      "rodilla"
-     ],
-     [
-      "Jimmy Butler III",
-      "rodilla"
+      "ya no está con el equipo, por el cambio"
      ],
      [
       "Will Richard",
@@ -6161,32 +5880,44 @@
     ],
     "v": [
      [
+      "Kevin Durant",
+      "descanso"
+     ],
+     [
+      "Fred VanVleet",
+      "rodilla derecha"
+     ],
+     [
+      "Alperen Sengun",
+      "en duda, mano derecha"
+     ],
+     [
       "Tari Eason",
-      "en duda, muslo"
+      "en duda, pierna izquierda"
      ]
     ]
    },
    "n": [
     {
-     "t": "Green, Porzingis y Moody salen hacia Washington por Davis, que todavía no puede jugar hoy.",
-     "f": "KMJ",
-     "u": "https://www.kmjnow.com/2026/12/30/rockets-visit-warriors-in-aftermath-of-golden-states-huge-trade/"
+     "t": "Houston deja fuera a Kevin Durant por descanso y a Fred VanVleet por la rodilla.",
+     "f": "ESPN",
+     "u": "https://www.espn.com.au/nba/game/_/gameId/401910225/rockets-warriors"
     },
     {
-     "t": "Golden State ganó solo 4 de los 14 juegos sin Curry; Eason y Will Richard están en duda.",
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/basketball/golden-state-warriors/preview/golden-state-warriors-vs-houston-rockets-player-props-injury-report-and-prediction--nba_612075.html"
+     "t": "Reporte oficial de la tarde: Sengun y Eason en duda; Curry, Green, Porzingis y Moody fuera.",
+     "f": "NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_45PM.pdf"
     }
    ],
    "p": {
     "id": "UL",
     "l": 114.5,
-    "t": "Sin Curry, con Davis sin poder debutar y con Green y Porzingis ya cambiados, a Golden State le quedan pocos que anoten.",
-    "p": 0.746,
-    "c": 76,
+    "t": "Los Warriors salen sin Curry, el que más anota, y ya sin Porzingis ni Moody, contra una de las mejores defensas de la liga.",
+    "p": 0.731,
+    "c": 74,
     "n": "Warriors menos de 114.5 puntos"
    }
   }
  },
- "hecho": 1798677527377
+ "hecho": 1798681187525
 }
