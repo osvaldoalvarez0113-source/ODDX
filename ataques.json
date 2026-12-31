@@ -472,49 +472,6 @@
     }
    ]
   },
-  "401893005": {
-   "t": 1798397980385,
-   "n1": 1798369249656,
-   "j": {
-    "id": "V",
-    "l": null
-   },
-   "v": "pasa",
-   "c": "Vuelven Kane y Knight con Chicago, pero no alcanza",
-   "m": "Kane y el portero Knight apuntan a volver, y eso ayuda a Chicago. Pero sigue sin Bedard ni Byram, y Flyers también espera recuperar a Michkov.",
-   "d": [
-    [
-     "Porteros",
-     "Se espera a Woll por Flyers y a Knight por Chicago, que viene de estar enfermo. Ninguno está confirmado."
-    ],
-    [
-     "Chicago",
-     "Kane volvería tras perderse 11 juegos. Bedard y Byram siguen fuera."
-    ],
-    [
-     "Flyers",
-     "Michkov y Drysdale salen en la alineación prevista. Falta Tippett."
-    ],
-    [
-     "Lo que preocupa",
-     "Flyers ha perdido más de lo que ha ganado fuera de casa."
-    ]
-   ],
-   "n": [
-    {
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/philadelphia-flyers-chicago-blackhawks-game-preview-december-27-2026"
-    },
-    {
-     "f": "Daily Faceoff",
-     "u": "https://www.dailyfaceoff.com/starting-goalies"
-    },
-    {
-     "f": "The Hockey News",
-     "u": "https://sports.yahoo.com/nhl/articles/blackhawks-vs-flyers-projected-lineup-130039217.html"
-    }
-   ]
-  },
   "401893006": {
    "t": 1798408897040,
    "n1": 1798376497171,
@@ -1440,49 +1397,6 @@
     {
      "f": "Covers",
      "u": "https://www.covers.com/sport/hockey/nhl/matchup/382925"
-    }
-   ]
-  },
-  "401910195": {
-   "t": 1798401560805,
-   "n1": 1798372867598,
-   "j": {
-    "id": "GV",
-    "l": 93.5
-   },
-   "v": "opinion",
-   "c": "Los puntos de Thunder los hacían los que hoy faltan",
-   "m": "El promedio y la racha de Thunder salen de juegos con Shai Gilgeous-Alexander. Hoy faltan él y ocho más, y quedan nueve jugadores contra unos Rockets casi completos.",
-   "d": [
-    [
-     "Bajas de Thunder",
-     "Varias fuentes de hoy repiten las nueve bajas para este juego, con Shai, Caruso y Hartenstein incluidos."
-    ],
-    [
-     "Quién anota",
-     "Jared McCain queda como la opción principal. Shai solo había faltado a un juego este año, así que casi no hay muestra de este equipo sin él."
-    ],
-    [
-     "Rockets",
-     "Jabari Smith Jr. sale como probable. Sengun y VanVleet no están en el reporte de lesionados."
-    ],
-    [
-     "A favor",
-     "En el juego anterior en Houston, Thunder pasó de esa línea por poco: hizo 98."
-    ]
-   ],
-   "n": [
-    {
-     "f": "ClutchPoints",
-     "u": "https://clutchpoints.com/nba/oklahoma-city-thunder/thunder-news-shai-gilgeous-alexander-alex-caruso-isaiah-hartenstein-out-vs-rockets"
-    },
-    {
-     "f": "TalkBasket",
-     "u": "https://www.talkbasket.net/236580-nba-injury-report-wembanyama-sga-listed-on-sunday-december-27"
-    },
-    {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/thunder-rule-shai-gilgeous-alexander-180950429.html"
     }
    ]
   },
@@ -2586,37 +2500,41 @@
    ]
   },
   "401910232": {
-   "t": 1798743571101,
+   "t": 1798747285684,
    "n1": 1798718431469,
    "j": {
-    "id": "MV",
-    "l": 6.5
+    "id": "UV",
+    "l": 125.5
    },
    "v": "pasa",
-   "c": "Doncic está disponible y Pelicans jugó anoche",
-   "m": "Lo mejor en contra: los dos juegos de este mes entre ellos acabaron por 6 y por 8, y Porter y Bey podrían volver. No alcanza para tumbarla.",
+   "c": "Lakers ya les hizo 129 allí, pero necesita otra noche muy grande",
+   "m": "Lo mejor en contra: Doncic está de vuelta y la defensa de Pelicans es de las peores. No alcanza: Lakers solo pasó de 125 una vez en sus últimos cinco.",
    "d": [
     [
-     "Lakers",
-     "Doncic no sale en el reporte de lesionados de hoy y se espera que juegue. Carr está probable, pero juega poco."
+     "Doncic juega",
+     "No sale en el reporte de bajas. Volvió el martes con 40 puntos y Lakers hizo 131 contra Houston."
     ],
     [
-     "Pelicans",
-     "Porter y Bey no jugaron anoche en Detroit por enfermedad y hoy están en duda. Si vuelven, Pelicans gana anotación y rebote."
+     "Kessler en duda",
+     "Lo agregaron hoy por enfermedad. Es el que más rebotea: sin él, lo normal es que el rival anote más, no que Lakers anote más."
     ],
     [
-     "Cansancio",
-     "Pelicans perdió anoche 97-115 en Detroit y hoy repite en casa; Lakers no jugó ayer."
+     "Pelicans, con bajas",
+     "Zion está fuera; Porter y Bey siguen en duda por enfermedad y ayer no jugaron en Detroit."
     ],
     [
-     "Entre ellos",
-     "Lakers ganó 129-123 con Doncic y 111-103 sin él: los dos cerca de la línea."
+     "La defensa de Pelicans",
+     "En sus últimos cinco permitió 109 por juego, pero en la temporada va por 118. El número reciente se ve mejor de lo que suele ser."
     ]
    ],
    "n": [
     {
-     "f": "ClutchPoints",
-     "u": "https://clutchpoints.com/nba/lakers-news-luka-doncic-playing-tonight-pelicans-injury-report"
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/los-angeles-lakers/lakers-walker-kessler-injury-update-pelicans/"
+    },
+    {
+     "f": "Reporte de la NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_06_30PM.pdf"
     },
     {
      "f": "Sports Mole",
@@ -2660,5 +2578,5 @@
    ]
   }
  },
- "hecho": 1798743571101
+ "hecho": 1798747285684
 }
