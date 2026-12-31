@@ -943,90 +943,6 @@
     "n": "Gana Arsenal"
    }
   },
-  "401878736": {
-   "t": 1798378790647,
-   "n1": 1798335569752,
-   "l": [
-    "Ya están los onces. Chelsea sale con todo adelante: Palmer vuelve al equipo, Rogers y Neto por las bandas y João Pedro de nueve. Enfrente está un Coventry al que le meten más de dos por partido, que perdió 6-0 en casa con Aston Villa y luego empató 1-1 en Bournemouth.",
-    "Lo que complica a Chelsea es su defensa. Colwill está suspendido y Lacroix entra de central junto a Acheampong; Reece James y Hato tampoco están. Fuera de casa recibe dos por partido, y le crean lo suficiente para que no sea mala suerte. Además mete más de lo que crea, así que tampoco lo veo paseándose.",
-    "Coventry se arma con tres atrás y deja en la banca a Rudoni y Thomas-Asante; Wright y Awoniyi ni entraron en la lista. Arriba le toca a Cherif, con Sakamoto y Gboho cerca. En su cancha es de todo o nada: la mitad de las veces se queda sin meter. Me lo imagino abierto si Chelsea pega primero; el riesgo es que Coventry no aparezca y todo dependa de un solo lado."
-   ],
-   "f": {
-    "l": [
-     [
-      "Haji Wright",
-      "fuera de la lista del partido"
-     ],
-     [
-      "Taiwo Awoniyi",
-      "fuera de la lista del partido"
-     ],
-     [
-      "Josh Eccles",
-      "fuera de la lista del partido"
-     ],
-     [
-      "Luke Woolfenden",
-      "rodilla"
-     ],
-     [
-      "Jack Rudoni",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Levi Colwill",
-      "suspendido por quinta amarilla"
-     ],
-     [
-      "Reece James",
-      "rodilla"
-     ],
-     [
-      "Jorrel Hato",
-      "espalda"
-     ],
-     [
-      "Emmanuel Emegha",
-      "lesión muscular en la pierna"
-     ],
-     [
-      "Aaron Anselmino",
-      "muslo"
-     ],
-     [
-      "Jamie Gittens",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Palmer regresa al once en lugar de Estêvão, y João Pedro vuelve a ser el nueve titular después de dos meses.",
-     "f": "bet365 News",
-     "u": "https://news.bet365.com/en-gb/article/coventry-city-v-chelsea-confirmed-lineups-and-team-news/2026122712494744253"
-    },
-    {
-     "t": "Coventry sale con línea de tres y Cherif arriba; Rudoni y Thomas-Asante esperan en la banca.",
-     "f": "WhoScored",
-     "u": "https://www.whoscored.com/news/0BrrAt4S0UiUOL_v0SJ_9g/show/cng112-20261227-coventry-vs-chelsea-confirmed-lineup-1798376176"
-    },
-    {
-     "t": "Colwill vio su quinta amarilla contra Aston Villa y se pierde este partido; James y Hato tampoco llegan.",
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/chelsea/injury-news/injuries-and-suspensions/james-chances-colwill-latest-chelsea-injury-suspension-list-vs-coventry_611785.html"
-    }
-   ],
-   "p": {
-    "id": "o25",
-    "l": null,
-    "t": "Chelsea sale con Palmer, Rogers y João Pedro contra una defensa que recibe más de dos por partido, y atrás llega remendado.",
-    "p": 0.577,
-    "c": 60,
-    "n": "Más de 2.5"
-   }
-  },
   "401879186": {
    "t": 1798569560582,
    "n1": 1798540832385,
@@ -1812,6 +1728,61 @@
     "p": 0.52,
     "c": 54,
     "n": "Nottm Forest o empate"
+   }
+  },
+  "401891812": {
+   "t": 1798724406811,
+   "n1": 1798724406811,
+   "l": [
+    "Es el Clásico de Invierno, al aire libre en el estadio Rice-Eccles de Salt Lake City, y es la primera vez que Utah juega así. El hielo de afuera puede ser distinto y hacer el juego más trabado; no encontré el pronóstico del clima.",
+    "Colorado recupera a Nathan MacKinnon, que sale en la primera línea con Lehkonen y Necas, y tiene a Makar atrás. Es de los ataques más fuertes y Utah es floja defendiendo su arco, aunque le tiran poco. La duda de Colorado es la portería: Blackwood sigue lesionado y se espera a Scott Wedgewood, el suplente.",
+    "Utah tiene con qué contestar: gana más saques, en casa casi no pierde y ya le ganó las dos veces a Colorado esta temporada. Keller y Cooley están en las líneas previstas y Vejmelka se perfila en la portería. Me lo imagino parejo al principio, con Colorado apretando más en el último periodo, que es donde Utah suele caerse."
+   ],
+   "f": {
+    "l": [
+     [
+      "Michael Carcone",
+      "lesión en la parte alta del cuerpo"
+     ],
+     [
+      "Maveric Lamoureux",
+      "lesión en el hombro"
+     ]
+    ],
+    "v": [
+     [
+      "Mackenzie Blackwood",
+      "lesión en el tobillo"
+     ],
+     [
+      "Gavin Brindley",
+      "lesión en la parte alta del cuerpo"
+     ],
+     [
+      "Nathan MacKinnon",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "MacKinnon vuelve para el Clásico de Invierno y sale en la primera línea; Blackwood sigue lesionado.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/colorado-avalanche-utah-mammoth-winter-classic-game-preview-december-31-2026"
+    },
+    {
+     "t": "Se juega al aire libre en el Rice-Eccles Stadium, el primero así para Utah.",
+     "f": "Wikipedia",
+     "u": "https://en.wikipedia.org/wiki/2027_NHL_Winter_Classic"
+    }
+   ],
+   "p": {
+    "id": "GV",
+    "l": 2.5,
+    "t": "MacKinnon vuelve a la primera línea con Lehkonen y Necas, y Makar está en la alineación prevista, contra una Utah que recibe bastantes goles.",
+    "p": 0.655,
+    "c": 66,
+    "n": "Avalanche más de 2.5 goles"
    }
   },
   "401893005": {
@@ -3527,6 +3498,170 @@
     "p": 0.746,
     "c": 76,
     "n": "Red Wings menos de 3.5 goles"
+   }
+  },
+  "401893037": {
+   "t": 1798724406811,
+   "n1": 1798724406811,
+   "l": [
+    "Tampa llega con lío grande: el miércoles el equipo suspendió a Nikita Kucherov y le va a buscar cambio, así que se queda sin su máximo anotador. Además, NHL.com pone a Jake Guentzel entre los lesionados, aunque ESPN todavía lo tiene como día a día. Si faltan los dos, pierden a los que más puntos les dan, y puede notarse sobre todo al armar jugadas y en la ventaja numérica. La buena es que Brandon Hagel aparece en la segunda línea.",
+    "Montreal tampoco viene completo: Slafkovsky, Larkin y Demidov están fuera y Kaiden Guhle sigue en la lista de lesionados. Pero conserva a Caufield y a Lane Hutson, gana más saques y se perfila Jacob Fowler en la portería, que viene parando bien. Vasilevskiy sería el de Tampa.",
+    "Me imagino un juego apretado. Tampa suele tirar más que el rival y cierra mejor los partidos, y ahí Montreal sufre. Lo que no veo claro es de dónde salen muchos goles de Tampa sin Kucherov, que ya venía perdiendo cinco seguidos."
+   ],
+   "f": {
+    "l": [
+     [
+      "Nikita Kucherov",
+      "suspendido por el equipo, que le busca cambio"
+     ],
+     [
+      "Jake Guentzel",
+      "en duda; NHL.com lo pone entre los lesionados"
+     ],
+     [
+      "Charle-Edouard D'Astous",
+      "en duda; NHL.com lo pone entre los lesionados"
+     ],
+     [
+      "Brandon Hagel",
+      "disponible"
+     ]
+    ],
+    "v": [
+     [
+      "Kaiden Guhle",
+      "parte alta del cuerpo; sigue entre los lesionados"
+     ],
+     [
+      "Juraj Slafkovsky",
+      "lesión en la parte baja del cuerpo"
+     ],
+     [
+      "Dylan Larkin",
+      "lesión en la parte baja del cuerpo"
+     ],
+     [
+      "Ivan Demidov",
+      "operado del tobillo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Tampa Bay suspendió sin sueldo a Kucherov el 30 de diciembre y busca cambiarlo.",
+     "f": "TSN",
+     "u": "https://www.tsn.ca/nhl/article/lightning-suspend-kucherov-indefinitely-will-look-for-trade/"
+    },
+    {
+     "t": "Guentzel y D'Astous salen como lesionados en la alineación prevista; Hagel sí aparece.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/montreal-canadiens-tampa-bay-lightning-game-preview-december-31-2026"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 3.5,
+    "t": "Tampa juega sin Kucherov, su máximo anotador, suspendido el miércoles, y Guentzel sale entre los lesionados de la alineación prevista.",
+    "p": 0.694,
+    "c": 66,
+    "n": "Lightning menos de 3.5 goles"
+   }
+  },
+  "401893038": {
+   "t": 1798724406811,
+   "n1": 1798724406811,
+   "l": [
+    "Washington jugó ayer por la tarde y les ganó 4-2 a los Islanders con Logan Thompson en la portería. Por eso hoy se espera a Charlie Lindgren, el suplente, que ha jugado poco y ha parado bastante menos. Es la parte que más le abre la puerta a Columbus.",
+    "Columbus no es de los que más meten, pero Kent Johnson y Zach Werenski están en la alineación prevista, y al mismo rival le hizo cuatro goles hace cuatro días. Su problema está atrás: permite muchos tiros y Washington tiene uno de los mejores ataques, con Strome y Tuch listos. En la portería de Columbus no hay acuerdo: los datos dicen Jet Greaves y NHL.com pone primero a Cam Talbot.",
+    "Me lo imagino abierto, con ocasiones de los dos lados. Washington es mejor equipo, pero viene de jugar ayer y sin su portero principal, así que no lo veo cómodo."
+   ],
+   "f": {
+    "l": [
+     [
+      "Dmitri Voronkov",
+      "lesión en la parte baja del cuerpo"
+     ],
+     [
+      "Mathieu Olivier",
+      "lesión en la parte alta del cuerpo; cerca de volver"
+     ]
+    ],
+    "v": [
+     [
+      "Boone Jenner",
+      "lesión en la parte alta del cuerpo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Se espera a Lindgren en la portería porque Thompson jugó el miércoles en el 4-2 a los Islanders.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/washington-capitals-columbus-blue-jackets-game-preview-december-31-2026"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 2.5,
+    "t": "Washington jugó ayer y se espera al suplente Lindgren en la portería, con Johnson y Werenski en la alineación prevista de Columbus.",
+    "p": 0.653,
+    "c": 65,
+    "n": "Blue Jackets más de 2.5 goles"
+   }
+  },
+  "401893039": {
+   "t": 1798724406811,
+   "n1": 1798724406811,
+   "l": [
+    "Vegas en casa es fuerte y tiene por dónde hacer daño: su ataque está entre los mejores y St. Louis deja tirar mucho. Eichel, Marner y Stone están en las líneas previstas y juntos en la ventaja numérica, que es de lo mejor que tiene el equipo.",
+    "Lo que lo complica son dos dudas. Victor Olofsson y Rasmus Andersson siguen día a día y no aparecen en las líneas. Sin Andersson falta un defensa de muchos minutos, y puede que les cueste más salir limpio desde atrás. Tampoco está claro el portero: los datos dicen Carter Hart, pero las dos páginas de líneas ponen primero a Adin Hill.",
+    "St. Louis llega con Robert Thomas y Jimmy Snuggerud juntos en la primera línea, y tira poco pero aprovecha bien. Joel Hofer se perfila en la portería y viene parando mucho, así que puede mantenerlos vivos. Veo a Vegas con más el disco y a los Blues contestando con algún gol."
+   ],
+   "f": {
+    "l": [
+     [
+      "Rasmus Andersson",
+      "en duda; no sale en las líneas previstas"
+     ],
+     [
+      "Victor Olofsson",
+      "en duda; no sale en las líneas previstas"
+     ],
+     [
+      "Brett Howden",
+      "lesión en el brazo"
+     ]
+    ],
+    "v": [
+     [
+      "Dillon Dube",
+      "lesión en el cuello"
+     ],
+     [
+      "Torey Krug",
+      "lesión en el tobillo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Thomas y Snuggerud van en la primera línea prevista de St. Louis; Andersson y Olofsson no salen en las de Vegas.",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-st-louis-blues-at-vegas-golden-knights-with-line-combinations-12-31-2026/"
+    },
+    {
+     "t": "Las líneas de Vegas ponen a Adin Hill primero y a Carter Hart segundo, sin confirmar titular.",
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/teams/vegas-golden-knights/line-combinations"
+    }
+   ],
+   "p": {
+    "id": "GV",
+    "l": 1.5,
+    "t": "St. Louis tiene en la alineación prevista a su primera línea completa, con Thomas y Snuggerud, y Vegas no pone en la suya al defensa Andersson.",
+    "p": 0.805,
+    "c": 80,
+    "n": "Blues más de 1.5 goles"
    }
   },
   "401910195": {
@@ -6252,5 +6387,5 @@
    }
   }
  },
- "hecho": 1798720819126
+ "hecho": 1798724406811
 }
