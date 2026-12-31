@@ -1638,98 +1638,6 @@
     "n": "Aston Villa o empate"
    }
   },
-  "401879195": {
-   "t": 1798386005733,
-   "n1": 1798342725454,
-   "l": [
-    "El United llega último de la tabla y con el agua al cuello: Pochettino perdió cinco de sus primeros seis partidos de liga y viene de caer 3-2 con Arsenal. En casa sí ataca y sale a proponer, pero atrás se le abre todo: le meten más de dos por partido en Old Trafford. Ya salió la alineación y la defensa va remendada: no están De Ligt, Lisandro Martínez ni Yoro, así que los centrales son Maguire y Shaw, con Mazraoui y Dorgu por fuera.",
-    "Forest viene más tranquilo: no ha perdido en sus últimos cinco y le acaba de ganar 2-1 a Everton. Glasner sale con tres centrales, con Murillo de vuelta, y arriba Gibbs-White, Ndoye y Delap. Lo que no cuadra es que fuera de casa casi no gana: lo suyo ahí es empatar.",
-    "Cunha, que se esperaba de vuelta, ni siquiera entró en la lista. Mbeumo sí juega y Rashford va de delantero centro. Me imagino al United empujando con Bruno Fernandes, pero con menos gol del que esperaba, y dejando espacios que Forest puede aprovechar a la contra."
-   ],
-   "f": {
-    "l": [
-     [
-      "Manuel Ugarte",
-      "rodilla"
-     ],
-     [
-      "Benjamin Sesko",
-      "espinilla"
-     ],
-     [
-      "Carlos Baleba",
-      "muslo"
-     ],
-     [
-      "Leny Yoro",
-      "muslo"
-     ],
-     [
-      "Lisandro Martínez",
-      "lesionado"
-     ],
-     [
-      "Matthijs de Ligt",
-      "lesionado"
-     ],
-     [
-      "Matheus Cunha",
-      "fuera de la lista"
-     ],
-     [
-      "Bryan Mbeumo",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Nicolo Savona",
-      "rodilla"
-     ],
-     [
-      "Chris Wood",
-      "muslo"
-     ],
-     [
-      "Nicolas Dominguez",
-      "fuera de la lista"
-     ],
-     [
-      "James McAtee",
-      "disponible"
-     ],
-     [
-      "Murillo",
-      "disponible"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Alineación del United: Lammens; Mazraoui, Maguire, Shaw, Dorgu; Tielemans, Mainoo; Mount, Fernandes, Mbeumo; Rashford.",
-     "f": "WhoScored",
-     "u": "https://www.whoscored.com/news/1OlQRmx_xkO6jKaLgyWkVw/show/manchester-united-vs-nottingham-forest-confirmed-lineups"
-    },
-    {
-     "t": "Cunha no está en la lista del United, y De Ligt, Yoro y Lisandro Martínez siguen lesionados.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/soccer/articles/confirmed-man-united-xi-vs-151300094.html"
-    },
-    {
-     "t": "Forest sale con tres centrales: Murillo, Jair Cunha y Diomande; Delap es el delantero.",
-     "f": "WhoScored",
-     "u": "https://www.whoscored.com/news/1OlQRmx_xkO6jKaLgyWkVw/show/manchester-united-vs-nottingham-forest-confirmed-lineups"
-    }
-   ],
-   "p": {
-    "id": "XV",
-    "l": null,
-    "t": "El United pierde casi siempre con Pochettino, sale sin Cunha y con la defensa remendada, y Forest lleva cinco sin perder y fuera saca muchos empates.",
-    "p": 0.52,
-    "c": 54,
-    "n": "Nottm Forest o empate"
-   }
-  },
   "401891812": {
    "t": 1798724406811,
    "n1": 1798724406811,
@@ -5897,10 +5805,10 @@
    }
   },
   "401910226": {
-   "t": 1798713601765,
+   "t": 1798735112009,
    "n1": 1798713601765,
    "l": [
-    "San Antonio llega con el mejor ritmo del grupo y con Victor Wembanyama de vuelta: jugó el martes en Memphis y no aparece en el parte de lesionados. Una previa pide vigilar su tobillo izquierdo, así que conviene mirar la lista antes de empezar. Faltan De'Aaron Fox y Keldon Johnson, los dos por el muslo, y por eso Stephon Castle y Dylan Harper cargan con la pelota.",
+    "San Antonio llega con el mejor ritmo del grupo y con Victor Wembanyama de vuelta: jugó el martes contra Memphis y el parte de esta mañana ya no lo trae. Los quintetos todavía no estaban confirmados cuando escribí esto. Faltan De'Aaron Fox y Keldon Johnson, los dos por el muslo, y por eso Stephon Castle y Dylan Harper cargan con la pelota.",
     "Charlotte no es el equipo de noviembre: lleva cinco triunfos seguidos y Brandon Miller está en su mejor momento. Lo que no cuadra es que en la temporada su ataque es el peor de la liga y hoy choca con una de las mejores defensas. Además falta Coby White, el que más reparte, y sin él les puede costar más encontrar tiros fáciles. Su camino son los rebotes en ataque y las segundas oportunidades.",
     "Me lo imagino parejo un buen rato, porque Charlotte viene con confianza y en casa, pero con los Spurs más firmes al final: los Hornets suelen caerse en el último cuarto."
    ],
@@ -5932,21 +5840,21 @@
    },
    "n": [
     {
-     "t": "Fox y Keldon Johnson están fuera en San Antonio; Coby White y Knueppel, en Charlotte.",
-     "f": "Parte oficial de la NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_30PM.pdf"
+     "t": "Wembanyama no aparece en el parte de esta mañana y se espera que juegue.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/spurs-vs-hornets-injury-report-153551521.html"
     },
     {
-     "t": "Wembanyama lleva 18 juegos seguidos con 25 puntos o más e iguala la marca del club, de George Gervin.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/victor-wembanyama-matches-george-gervin-180524822.html"
+     "t": "Fox, Keldon Johnson y Quaintance siguen fuera en San Antonio; Coby White y Knueppel, en Charlotte.",
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/san-antonio-spurs/injury-report-vs-hornets-december-31/"
     }
    ],
    "p": {
     "id": "PV",
     "l": 1.5,
-    "t": "Wembanyama volvió el martes y no está en el parte, y Charlotte, con el peor ataque de la temporada, juega sin Coby White, el que más reparte.",
-    "p": 0.785,
+    "t": "Wembanyama jugó el martes y no está en el parte de hoy, y Charlotte, con el peor ataque de la temporada, juega sin Coby White, el que más reparte.",
+    "p": 0.799,
     "c": 80,
     "n": "Spurs +1.5"
    }
@@ -6469,5 +6377,5 @@
    }
   }
  },
- "hecho": 1798727971741
+ "hecho": 1798735112009
 }
