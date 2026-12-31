@@ -1928,233 +1928,6 @@
     "n": "Nottm Forest o empate"
    }
   },
-  "401892995": {
-   "t": 1798328380088,
-   "n1": 1798292447661,
-   "l": [
-    "Boston llega mal: cuatro derrotas seguidas, y en ellas metió dos, uno, dos y tres goles. Le faltan Elias Lindholm en el centro y Hampus Lindholm y Zadorov atrás, así que le cuesta sacar el disco limpio. Will Borgen sigue sin confirmarse.",
-    "Los Islanders vienen de tres victorias seguidas y son buenos fuera de casa. La portería sigue siendo la duda: Sorokin está día a día por la parte baja del cuerpo. Una previa de hoy pone primero a Varlamov, que ha estado más flojo, y otra página todavía da a Sorokin como el más probable. Adelante faltan Horvat, Palmieri y Duclair, y la alineación de esta tarde deja a Engvall sentado y sube al defensa DeAngelo a la cuarta línea.",
-    "A los Islanders les meten menos de lo que valen los tiros que permiten, y sin Sorokin eso puede cambiar. Por Boston tampoco hay portero confirmado entre Swayman y DiPietro. Me lo imagino cerrado, con Boston empujando en casa pero sin una noche de muchos goles."
-   ],
-   "f": {
-    "l": [
-     [
-      "Elias Lindholm",
-      "muñeca"
-     ],
-     [
-      "Hampus Lindholm",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Nikita Zadorov",
-      "antebrazo"
-     ],
-     [
-      "Will Borgen",
-      "en duda"
-     ]
-    ],
-    "v": [
-     [
-      "Ilya Sorokin",
-      "en duda, parte baja del cuerpo"
-     ],
-     [
-      "Bo Horvat",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Kyle Palmieri",
-      "rodilla"
-     ],
-     [
-      "Anthony Duclair",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Ryan Pulock",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Alexander Romanov",
-      "rodilla"
-     ],
-     [
-      "Mitchell Chaffee",
-      "parte baja del cuerpo"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Se espera un duelo de DiPietro contra Varlamov en las porterías, sin confirmar; Sorokin sigue día a día.",
-     "f": "Boston Hockey Now",
-     "u": "https://bostonhockeynow.com/2026-12-26-bruins-game-38-notes-lines-watch-islanders/"
-    },
-    {
-     "t": "Engvall queda fuera por decisión del técnico y DeAngelo, que es defensa, entra en la cuarta línea de los Islanders.",
-     "f": "ByteWire News",
-     "u": "https://bytewire.news/islanders-bruins-projected-lineups/"
-    },
-    {
-     "t": "La previa pone a Varlamov en la portería de los Islanders y a Sorokin día a día, sin nombrar titulares.",
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-new-york-islanders-at-boston-bruins-with-line-combinations-12-26-2026/"
-    }
-   ],
-   "p": {
-    "id": "UL",
-    "l": 4.5,
-    "t": "Boston no ha pasado de tres goles en sus últimas cuatro derrotas y sigue sin Elias Lindholm en el centro.",
-    "p": 0.741,
-    "c": 75,
-    "n": "Bruins menos de 4.5 goles"
-   }
-  },
-  "401892996": {
-   "t": 1798328380088,
-   "n1": 1798292447661,
-   "l": [
-    "Buffalo lleva cinco victorias seguidas, pero cuatro fueron por un solo gol. Está ganando los finales apretados, y eso no dura siempre. Además llega golpeado: sin Zucker adelante y sin Samuelsson atrás.",
-    "En la portería ya hay dos previas que esperan a Colten Ellis, sin confirmar. Luukkonen, lastimado el domingo, sale como fuera en una y día a día en la otra. Ellis ganó el martes en Pittsburgh.",
-    "New Jersey es de los que más tiran y más generan, y permite poco. Se espera a Hellebuyck, también sin confirmar. Le faltan Pesce y Kovacevic en la defensa. Con Cody Glass no cuadran las fuentes: el reporte de bajas lo da por fuera y una previa lo pone en la cuarta línea. Me imagino a los Devils con más disco y más tiros, y a Buffalo buscando el contragolpe. En sus tres derrotas recientes New Jersey se quedó en dos goles, así que la puntería es lo que lo puede complicar."
-   ],
-   "f": {
-    "l": [
-     [
-      "Ukko-Pekka Luukkonen",
-      "en duda, parte baja del cuerpo"
-     ],
-     [
-      "Jiri Kulich",
-      "en duda, parte baja del cuerpo"
-     ],
-     [
-      "Jason Zucker",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Mattias Samuelsson",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Noah Ostlund",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Matt Grzelcyk",
-      "parte baja del cuerpo"
-     ]
-    ],
-    "v": [
-     [
-      "Brett Pesce",
-      "cuello"
-     ],
-     [
-      "Johnathan Kovacevic",
-      "tobillo"
-     ],
-     [
-      "Cody Glass",
-      "en duda, las fuentes no coinciden"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Ningún equipo ha nombrado portero; se espera a Hellebuyck contra Ellis, y Glass aparece en la cuarta línea.",
-     "f": "New Jersey Hockey Now",
-     "u": "https://newjerseyhockeynow.com/devils-game-39-projected-lines-how-to-watch-vs-sabres/"
-    },
-    {
-     "t": "Otra previa también pone a Ellis en la portería de Buffalo y deja a Luukkonen día a día.",
-     "f": "The Hockey News (Yahoo)",
-     "u": "https://sports.yahoo.com/nhl/articles/buffalo-sabres-vs-jersey-devils-190049212.html"
-    }
-   ],
-   "p": {
-    "id": "GV",
-    "l": 2.5,
-    "t": "New Jersey genera mucho y Buffalo está sin Samuelsson atrás y seguramente sin su portero Luukkonen.",
-    "p": 0.703,
-    "c": 69,
-    "n": "Devils más de 2.5 goles"
-   }
-  },
-  "401892997": {
-   "t": 1798328380088,
-   "n1": 1798292447661,
-   "l": [
-    "Toronto está en su peor momento: cinco derrotas seguidas, y en cuatro de ellas metió dos goles o menos. Lo nuevo es que se arma mejor atrás: Stolarz apunta a la portería y se espera que Chris Tanev vuelva a la defensa, aunque un medio lo dejaba para decidir a última hora. El novato Danford se queda sentado.",
-    "Montreal está mejor, aunque en casa no ha sido fuerte: siete ganados y ocho perdidos. Demidov, uno de sus hombres con más talento, sigue entre los lesionados, igual que Guhle. En la portería la alineación más reciente pone a Dobes, cuando otra previa esperaba a Fowler; no hay confirmación del club.",
-    "Es un clásico y viene tras cuatro días de descanso, así que Toronto debería salir con otra energía. Pero la energía no arregla sola la puntería, y le faltan Domi y Wood. Ojo, sus tiros valían algo más de lo que ha metido, así que puede mejorar un poco. Con Tanev de vuelta y Demidov fuera, me lo imagino más parejo y más cerrado, con Montreal apenas un paso adelante."
-   ],
-   "f": {
-    "l": [
-     [
-      "Ivan Demidov",
-      "tobillo"
-     ],
-     [
-      "Kaiden Guhle",
-      "parte alta del cuerpo"
-     ]
-    ],
-    "v": [
-     [
-      "Chris Tanev",
-      "en duda, se espera que vuelva hoy"
-     ],
-     [
-      "Max Domi",
-      "espalda"
-     ],
-     [
-      "Miles Wood",
-      "lesión sin detallar"
-     ],
-     [
-      "Elvis Merzlikins",
-      "hombro"
-     ],
-     [
-      "Marshall Rifai",
-      "parte baja del cuerpo"
-     ],
-     [
-      "William Villeneuve",
-      "rodilla"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Se espera que Tanev regrese de la lista de lesionados y que Stolarz sea el portero de Toronto.",
-     "f": "News Minimalist, citando a Sportsnet",
-     "u": "https://www.newsminimalist.com/articles/maple-leafs-tanev-returns-from-injury-stolarz-starts-against-canadiens-da5ff303"
-    },
-    {
-     "t": "La alineación prevista de Montreal pone a Dobes de titular y a Demidov y Guhle entre los lesionados.",
-     "f": "Habs Eyes on the Prize",
-     "u": "https://www.habseyesontheprize.com/canadiens-maple-leafs-2026-12-26-game-thread-lines-and-how-to-watch-tv-listings-online-stream/"
-    },
-    {
-     "t": "Tanev no juega desde el 27 de noviembre y su regreso se decidía a última hora.",
-     "f": "The Leafs Nation",
-     "u": "https://theleafsnation.com/news/toronto-maple-leafs-lineup-news-anthony-stolarz-projected-start-montreal-canadiens-ben-danford-skates-extra"
-    }
-   ],
-   "p": {
-    "id": "UV",
-    "l": 3.5,
-    "t": "Toronto no ha pasado de tres goles en sus cinco derrotas seguidas y sigue sin Domi ni Wood adelante.",
-    "p": 0.649,
-    "c": 66,
-    "n": "Maple Leafs menos de 3.5 goles"
-   }
-  },
   "401892998": {
    "t": 1798331976159,
    "n1": 1798299633390,
@@ -2212,72 +1985,6 @@
     "p": 0.693,
     "c": 71,
     "n": "Blue Jackets menos de 3.5 goles"
-   }
-  },
-  "401892999": {
-   "t": 1798328380088,
-   "n1": 1798299633390,
-   "l": [
-    "Carolina llega con cinco días de descanso y dos derrotas en sus últimos tres juegos, la última 4 a 1 en Las Vegas. Aun así es de lo mejor de la liga: en casa casi no pierde, tira mucho y deja tirar muy poco. No reporta lesionados y se espera a Kochetkov en la portería, sin confirmar.",
-    "Lo nuevo es malo para Pittsburgh: Malkin ya quedó fuera, ni siquiera viajó. Se suma a Rakell, Chinakhov y Lizotte, así que falta media ofensiva, y atrás también hay varias bajas. En la portería va Arturs Silovs, que descansó el martes.",
-    "Me lo imagino con Carolina mandando y Pittsburgh viviendo de pocas llegadas. Lo que no cuadra: los Hurricanes reciben menos goles de los que valían los tiros que les hacen, así que su defensa es buena, pero no tanto como parece. Si Silovs tiene una gran noche, se puede apretar."
-   ],
-   "f": {
-    "l": [],
-    "v": [
-     [
-      "Evgeni Malkin",
-      "fuera, no viajó con el equipo"
-     ],
-     [
-      "Rickard Rakell",
-      "fuera, parte de arriba del cuerpo"
-     ],
-     [
-      "Egor Chinakhov",
-      "fuera, parte de abajo del cuerpo"
-     ],
-     [
-      "Blake Lizotte",
-      "fuera, parte de abajo del cuerpo"
-     ],
-     [
-      "Samuel Girard",
-      "fuera, parte de abajo del cuerpo"
-     ],
-     [
-      "Owen Pickering",
-      "fuera, hombro"
-     ],
-     [
-      "Trevor van Riemsdyk",
-      "fuera, parte de arriba del cuerpo"
-     ],
-     [
-      "Ryan Graves",
-      "fuera, rodilla"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Silovs será el portero de Pittsburgh y Malkin se pierde su tercer juego seguido porque no viajó.",
-     "f": "The Hockey News (Yahoo)",
-     "u": "https://sports.yahoo.com/nhl/articles/lineup-notes-silovs-starts-malkin-184709550.html"
-    },
-    {
-     "t": "La alineación prevista de Carolina pone a Kochetkov en la portería y no trae lesionados.",
-     "f": "Raw Chili",
-     "u": "https://www.rawchili.com/5183558/"
-    }
-   ],
-   "p": {
-    "id": "L",
-    "l": null,
-    "t": "Carolina llega completa, casi no pierde en casa y a Pittsburgh se le cayó también Malkin.",
-    "p": 0.757,
-    "c": 78,
-    "n": "Gana Hurricanes"
    }
   },
   "401893002": {
@@ -6275,12 +5982,12 @@
    }
   },
   "401910223": {
-   "t": 1798634395574,
+   "t": 1798677527377,
    "n1": 1798634395574,
    "l": [
-    "Todo depende de quién se vista por Philadelphia. Anoche jugó en Sacramento y ganó fácil, y hoy repite en otra ciudad. Jaylen Brown no jugó anoche por un problema en el muslo y sigue en duda. LeBron James, que cuida la espalda, y Joel Embiid, que cuida el tobillo, sí jugaron ayer, pero nadie ha confirmado que jueguen dos noches seguidas.",
-    "A favor de ellos, la paliza de anoche dejó descansar a LeBron, que jugó solo 23 minutos. Si faltan los veteranos, la pelota queda en manos de Tyrese Maxey y VJ Edgecombe, con más minutos para Dominick Barlow y Anfernee Simons.",
-    "Phoenix descansó dos días, pero tampoco está entero: sigue sin Dillon Brooks, uno de sus mejores anotadores y defensores. Con Devin Booker fresco y un rival cansado tiene la mesa puesta. Lo que no cuadra es que en su casa no ha sido fuerte y Philadelphia viaja muy bien. Si juegan los tres veteranos, es un partido muy distinto."
+    "Ya se aclaró lo más importante: LeBron James y Joel Embiid no juegan. Philadelphia ganó fácil anoche en Sacramento y los descansa en la segunda noche seguida. La buena para ellos es que Jaylen Brown, que faltó ayer por el muslo, ya salió del reporte de lesionados.",
+    "Sin LeBron pierden al que más reparte, y sin Embiid al que más rebotea, así que por dentro les pueden anotar más. La pelota queda en manos de Tyrese Maxey, con Brown y VJ Edgecombe a su lado. Ojo, que Brown no viene fino con el tiro desde que volvió de la lesión.",
+    "Phoenix descansó dos días y tiene a Devin Booker encendido, con Dejounte Murray y Miles Bridges ayudándole en el último triunfo. Le sigue faltando Dillon Brooks, uno de sus mejores anotadores y defensores. Me lo imagino con Phoenix arriba buena parte de la noche, pero sin escaparse mucho: en su casa no ha sido fuerte, el lunes casi se le va una ventaja grande y Philadelphia viaja muy bien."
    ],
    "f": {
     "l": [
@@ -6298,53 +6005,61 @@
      ],
      [
       "Collin Gillespie",
-      "en duda, tobillo derecho"
+      "disponible"
      ]
     ],
     "v": [
      [
-      "Jaylen Brown",
-      "en duda, muslo izquierdo"
+      "LeBron James",
+      "espalda, descansa"
      ],
      [
       "Joel Embiid",
-      "en duda, tobillo y segunda noche seguida"
-     ],
-     [
-      "LeBron James",
-      "en duda, espalda y segunda noche seguida"
+      "tobillo, descansa"
      ],
      [
       "Ariel Hukporti",
       "tendón de Aquiles"
+     ],
+     [
+      "Jaylen Brown",
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Embiid y LeBron siguen sin confirmar por jugar dos noches seguidas; Brown está en duda.",
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/basketball/phoenix-suns/preview/philadelphia-76ers-vs-phoenix-suns-player-props-injury-report-and-prediction--nba_612081.html"
+     "t": "Philadelphia descartó a LeBron y a Embiid; Brown ya no está en la lista de lesionados.",
+     "f": "TSN",
+     "u": "https://tsn.ca/nba/article/76ers-rule-out-lebron-embiid-vs-suns-brown-no-longer-on-injury-report-n1-50922635"
     },
     {
-     "t": "Brown no jugó anoche en Sacramento por el muslo.",
-     "f": "NBC10 Philadelphia",
-     "u": "https://www.nbcphiladelphia.com/news/local/sixers-kings-lebron-james-tyrese-maxey-jaylen-brown-joel-embiid-live-updates/4518402/"
+     "t": "El reporte oficial de la NBA confirma fuera a LeBron, Embiid, Brooks, Peat y Williams.",
+     "f": "NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_07_30PM.pdf"
+    },
+    {
+     "t": "Phoenix dejó que una ventaja de 23 se le redujera a 3 el lunes contra Golden State.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/game-preview-suns-catch-76ers-220235817.html"
     }
    ],
    "p": {
-    "id": "ninguna",
-    "l": null,
-    "t": "Embiid, LeBron y Brown están sin confirmar, y cualquiera de los tres cambia el partido."
+    "id": "PL",
+    "l": 3.5,
+    "t": "Philadelphia juega su segunda noche seguida sin LeBron ni Embiid, ya confirmados fuera, y Phoenix llega descansado y con Booker.",
+    "p": 0.705,
+    "c": 68,
+    "n": "Suns +3.5"
    }
   },
   "401910224": {
-   "t": 1798634395574,
+   "t": 1798677527377,
    "n1": 1798634395574,
    "l": [
-    "New York viene mal, con una victoria en sus últimos cinco juegos, y una de las derrotas fue contra este mismo Utah en casa. Hoy va a querer cobrársela con lo que mejor hace: defender, cuidar el rebote y dejarle el final a Jalen Brunson, que no sale en la lista de lesionados.",
-    "Utah anota bastante con Keyonte George y Lauri Markkanen, pero también deja anotar a cualquiera, y en su casa casi no gana. Le faltan Darryn Peterson, que es clave para crear jugadas, y el centro Jusuf Nurkic. Sin ellos hay menos tiro y menos cuerpo para el rebote contra Karl-Anthony Towns.",
-    "Me imagino a New York mandando a ratos y a Utah colgado del partido con sus rachas. Landry Shamet, que no estuvo en el juego anterior entre los dos, hoy es probable y le da otro tirador. El peligro es que New York ha anotado poco últimamente; si vuelve a fallar tiros, Utah tiene cómo ganarle otra vez."
+    "New York viene mal, con una victoria en sus últimos cinco juegos, y una de las derrotas fue contra este mismo Utah en casa. Hoy va a querer cobrársela con lo que mejor hace: defender, cuidar el rebote y dejarle el final a Jalen Brunson, que no sale en el reporte oficial de lesionados. Landry Shamet ya está confirmado como disponible y le da otro tirador que no tuvo en aquel juego.",
+    "Utah anota bastante con Keyonte George y Lauri Markkanen, pero deja anotar a cualquiera, y en su casa casi no gana. Siguen fuera Darryn Peterson, Josh Green y el centro Jusuf Nurkic, y el otro centro, Jaxson Hayes, está en duda por la rodilla. Si Hayes tampoco juega, queda muy poco cuerpo adentro contra Karl-Anthony Towns, y por ahí New York puede sacar canastas y segundas oportunidades.",
+    "Me imagino a New York mandando a ratos y a Utah colgado del partido con sus rachas, porque le gusta correr. El peligro es que New York ha anotado poco últimamente; si vuelve a fallar tiros o a regalar balones como la semana pasada, Utah tiene cómo ganarle otra vez."
    ],
    "f": {
     "l": [
@@ -6359,6 +6074,10 @@
      [
       "Josh Green",
       "tobillo"
+     ],
+     [
+      "Jaxson Hayes",
+      "en duda, rodilla izquierda"
      ]
     ],
     "v": [
@@ -6372,33 +6091,29 @@
      ],
      [
       "Landry Shamet",
-      "en duda, pantorrilla, pero probable"
-     ],
-     [
-      "Tyler Nickel",
-      "en duda, muslo"
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Utah juega sin Peterson, Nurkic ni Green; Brunson no aparece entre los lesionados de New York.",
-     "f": "ESPN",
-     "u": "https://www.espn.com/nba/game/_/gameId/401910224/knicks-jazz"
+     "t": "El reporte oficial da a Shamet como disponible, a Hayes en duda y a Nurkic, Peterson y Green fuera.",
+     "f": "NBA",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_07_30PM.pdf"
     },
     {
-     "t": "En el juego de la semana pasada entre los dos, Shamet estaba fuera.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/jazz-vs-knicks-injury-report-131256381.html"
+     "t": "Los 15 balones perdidos de New York pesaron en la derrota de la semana pasada contra Utah.",
+     "f": "The Spread",
+     "u": "https://thespread.com/nba-articles/knicks-vs-jazz-prediction-picks-12-30-2026"
     }
    ],
    "p": {
-    "id": "PV",
-    "l": 2.5,
-    "t": "Utah juega sin Peterson ni Nurkic, y New York tiene a Brunson fuera de la lista de lesionados y apunta a recuperar a Shamet.",
-    "p": 0.731,
-    "c": 72,
-    "n": "Knicks +2.5"
+    "id": "GV",
+    "l": 108.5,
+    "t": "Utah defiende de lo peor de la liga y sigue sin su centro Nurkic, con Hayes en duda; New York recupera a Shamet y le hizo 114 la semana pasada sin él.",
+    "p": 0.716,
+    "c": 74,
+    "n": "Knicks más de 108.5 puntos"
    }
   },
   "401910225": {
@@ -6473,5 +6188,5 @@
    }
   }
  },
- "hecho": 1798673977742
+ "hecho": 1798677527377
 }
