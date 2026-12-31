@@ -3425,6 +3425,110 @@
     "t": "Los Kings están más descansados, pero en casa pierden más de lo que ganan, su precio bajó sin que se sepa por qué y el portero de Toronto no está confirmado."
    }
   },
+  "401893035": {
+   "t": 1798720819126,
+   "n1": 1798720819126,
+   "l": [
+    "Ottawa es primero y en casa casi no pierde; Pittsburgh es último y viene de recibir siete goles de Carolina el martes. Los Senators tienen a Stutzle en la primera línea y sus bajas, Eklund y Foegele, casi no han jugado este año.",
+    "A los Penguins les falta gente. Rakell, Lizotte, Girard y Chinakhov no salen en la alineación probable. Girard y Chinakhov ya entrenaron completo el lunes, pero quedaron aparte de las líneas. Sin Girard pierden a un defensa de muchos minutos, y sin Rakell a uno de sus goleadores. En la portería apunta Silovs, que ha tenido un año flojo. En Ottawa los datos ponen a Ullmark, pero la previa de la liga nombra a Ersson y a Ullmark sin decir quién sale.",
+    "Me imagino a Ottawa mandando desde el principio y a Pittsburgh sufriendo atrás, sobre todo en el tercer periodo, donde se cae. Lo que no cuadra es que Ottawa ha perdido tres de sus últimos cinco y en dos de ellos metió uno solo. También ha metido un poco más de lo que valen sus tiros."
+   ],
+   "f": {
+    "l": [
+     [
+      "William Eklund",
+      "tobillo"
+     ],
+     [
+      "Warren Foegele",
+      "fractura de mandíbula"
+     ]
+    ],
+    "v": [
+     [
+      "Rickard Rakell",
+      "parte superior del cuerpo"
+     ],
+     [
+      "Blake Lizotte",
+      "parte inferior del cuerpo"
+     ],
+     [
+      "Samuel Girard",
+      "en duda"
+     ],
+     [
+      "Egor Chinakhov",
+      "en duda"
+     ],
+     [
+      "Ryan Graves",
+      "rodilla"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Rakell, Lizotte, Girard y Chinakhov no están en la alineación probable de Pittsburgh; los dos últimos entrenaron completo el lunes.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/pittsburgh-penguins-ottawa-senators-game-preview-december-31-2026"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 2.5,
+    "t": "Ottawa ataca en casa a una de las peores defensas, que apunta a jugar sin Girard y con Silovs, un portero que ha parado poco este año.",
+    "p": 0.716,
+    "c": 72,
+    "n": "Senators más de 2.5 goles"
+   }
+  },
+  "401893036": {
+   "t": 1798720819126,
+   "n1": 1798720819126,
+   "l": [
+    "Carolina es el mejor equipo de la liga y llega completo, con Aho en la primera línea. Tira muchísimo y casi no deja tirar. Lo que no está claro es su portero: los datos ponen a Kochetkov, pero dos previas nombran a él y a Bussi en distinto orden y ninguna lo confirma.",
+    "Detroit sigue sin Arvidsson, uno de los que más producen, y sin él pierde una amenaza en ataque, justo donde más le cuesta. Se espera que Postava, el suplente, salga otra vez en la portería: sería su quinto juego de los últimos seis y ha parado muy bien, aunque lleva pocos partidos. Montembeault todavía no vuelve.",
+    "Me imagino a Carolina con el disco casi todo el partido y a Detroit esperando alguna contra de Raymond. Lo que no cuadra es que los Red Wings vienen metiendo goles: pasaron de tres en cuatro de los últimos cinco. También es verdad que tiran más de lo que se nota en el marcador. Pero contra la defensa que menos permite, repetir eso es otra cosa."
+   ],
+   "f": {
+    "l": [
+     [
+      "Viktor Arvidsson",
+      "parte superior del cuerpo"
+     ],
+     [
+      "Sam Montembeault",
+      "parte inferior del cuerpo"
+     ],
+     [
+      "Mason Appleton",
+      "lesión sin detallar"
+     ]
+    ],
+    "v": []
+   },
+   "n": [
+    {
+     "t": "Se espera a Postava en la portería por quinta vez en seis juegos; Arvidsson sigue entre los lesionados.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/carolina-hurricanes-detroit-red-wings-game-preview-december-31-2026"
+    },
+    {
+     "t": "Appleton apunta a volver el 7 de enero y Montembeault está cerca, sin fecha.",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-carolina-hurricanes-at-detroit-red-wings-with-line-combinations-12-31-2026/"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 3.5,
+    "t": "Detroit, de los que menos meten, juega sin Arvidsson contra un Carolina completo que es el que menos tiros y goles permite.",
+    "p": 0.746,
+    "c": 76,
+    "n": "Red Wings menos de 3.5 goles"
+   }
+  },
   "401910195": {
    "t": 1798400350596,
    "n1": 1798375193734,
@@ -6033,7 +6137,120 @@
     "c": 73,
     "n": "Pelicans menos de 113.5 puntos"
    }
+  },
+  "401910233": {
+   "t": 1798720819126,
+   "n1": 1798720819126,
+   "l": [
+    "Lo grande del Thunder es que ya tiene a Shai Gilgeous-Alexander: volvió el martes del tobillo, metió 40 contra Milwaukee y no sale en el reporte del miércoles. Hartenstein, que tampoco jugó en Houston, también quedó fuera de esa lista. Siguen sin Holmgren, Jalen Williams, Wallace y Sorber, pero con ellos casi no han contado en todo el año. La baja que sí duele es Ajay Mitchell, que ya no vuelve esta temporada: era de los que más puntos metían.",
+    "El Heat llega con cuatro derrotas en cinco juegos y recibiendo muchísimos puntos. En su reporte solo aparecen dos muchachos que están en la liga de desarrollo, así que Giannis y Adebayo apuntan a jugar. Su ataque es de los mejores y del triple puede hacer daño, porque al Thunder le tiran bien de ahí. Además, ya le ganó en noviembre en Miami.",
+    "Me imagino al Thunder viviendo de la pintura y de los rebotes en ataque, contra una defensa que deja mucho. Para que Miami se despegue tendría que tener una gran noche de tres y aguantar el último cuarto, que es donde se cae. Lo veo peleado, con el Thunder cerca o arriba al final."
+   ],
+   "f": {
+    "l": [
+     [
+      "Chet Holmgren",
+      "rodilla derecha"
+     ],
+     [
+      "Jalen Williams",
+      "operado del tobillo izquierdo"
+     ],
+     [
+      "Ajay Mitchell",
+      "ligamentos de la rodilla izquierda, fuera toda la temporada"
+     ],
+     [
+      "Cason Wallace",
+      "operado del hombro izquierdo"
+     ],
+     [
+      "Thomas Sorber",
+      "operado de la rodilla derecha"
+     ]
+    ],
+    "v": []
+   },
+   "n": [
+    {
+     "t": "Shai Gilgeous-Alexander no aparece en el reporte de lesionados del miércoles, tras volver el martes con 40 puntos.",
+     "f": "Dallas Sports Journal",
+     "u": "https://dallassportsjournal.com/thunder-injury-report-shai-gilgeous-alexander-heat/"
+    },
+    {
+     "t": "El Thunder descarta a cinco jugadores para recibir al Heat.",
+     "f": "Yardbarker",
+     "u": "https://yardbarker.com/nba/articles/thunder_rule_out_five_players_before_thursdays_heat_game/s1_17810_44780079"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 5.5,
+    "t": "Shai ya volvió y no sale en el reporte, el Thunder juega en casa y el Heat suele aflojar al final: cuesta verlo ganar por seis o más.",
+    "p": 0.723,
+    "c": 69,
+    "n": "Thunder +5.5"
+   }
+  },
+  "401910234": {
+   "t": 1798720819126,
+   "n1": 1798720819126,
+   "l": [
+    "Los dos jugaron anoche, así que el cansancio es parejo. Los Suns le ganaron a Philadelphia con 36 de Booker y los Knicks sacaron un juego apretado en Utah. A Phoenix le falta Dillon Brooks por la rodilla: es de los que más anotan y también defiende, así que podrían notarlo por los dos lados. Tampoco está Mark Williams, pero él no ha jugado en todo el año.",
+    "Nueva York viene con sus cinco de siempre: Brunson, Hart, Bridges, Anunoby y Towns no salen entre los lesionados. Les falta McBride, que se quedó fuera de la gira, y eso le quita un tirador a la banca. Su ataque no es gran cosa, pero defiende de lo mejor de la liga, cuida el rebote y suele cerrar bien los partidos.",
+    "Los Suns viven de robar balones y correr. Si los Knicks cuidan la bola, a Phoenix le tocará anotar en media cancha contra esa defensa, con mucho peso sobre Booker. Me imagino un juego trabado y cerrado hasta el final. Lo que lo rompería es otra noche enorme de Booker con las piernas de los Knicks pesadas por el viaje."
+   ],
+   "f": {
+    "l": [
+     [
+      "Dillon Brooks",
+      "rodilla izquierda"
+     ],
+     [
+      "Koa Peat",
+      "tobillo"
+     ],
+     [
+      "Mark Williams",
+      "operado del hombro izquierdo"
+     ]
+    ],
+    "v": [
+     [
+      "Miles McBride",
+      "ingle"
+     ],
+     [
+      "Mohamed Diawara",
+      "pantorrilla"
+     ],
+     [
+      "Tyler Nickel",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Dillon Brooks sigue fuera por la rodilla; en los Knicks faltan McBride y Diawara, y Nickel está en duda.",
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401910234"
+    },
+    {
+     "t": "Los dos equipos jugaron el miércoles y se espera a los cinco titulares habituales de los Knicks.",
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/basketball/new-york-knicks/preview/new-york-knicks-vs-phoenix-suns-player-props-injury-report-and-prediction--nba_612175.html"
+    }
+   ],
+   "p": {
+    "id": "PV",
+    "l": 5.5,
+    "t": "Los Knicks llegan con sus cinco titulares y una defensa de las mejores, y a los Suns les falta Brooks: es difícil que Phoenix gane por seis o más.",
+    "p": 0.72,
+    "c": 68,
+    "n": "Knicks +5.5"
+   }
   }
  },
- "hecho": 1798717225364
+ "hecho": 1798720819126
 }
