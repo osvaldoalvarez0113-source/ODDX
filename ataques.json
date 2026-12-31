@@ -628,49 +628,6 @@
     }
    ]
   },
-  "401893002": {
-   "t": 1798336780653,
-   "n1": 1798293691447,
-   "j": {
-    "id": "L",
-    "l": null
-   },
-   "v": "pasa",
-   "c": "Calgary casi completo; Vancouver con más bajas.",
-   "m": "Los récords y las bajas principales cuadran con la NHL. Calgary no gana hace rato, pero no salió ninguna baja nueva que cambie el partido.",
-   "d": [
-    [
-     "Porteros",
-     "Se espera a Wolf por Calgary y a Meriläinen por Vancouver. Ninguno de los dos está confirmado en lo que leí."
-    ],
-    [
-     "Bajas de Vancouver",
-     "Siguen fuera DeBrusk, Buium, Chytil, Demko y Brisebois. Un Elias Pettersson sale lesionado; el defensa del mismo nombre está en la alineación."
-    ],
-    [
-     "Bajas de Calgary",
-     "Fuera Bahl, Parekh y Othmann. Los dos últimos están cerca de volver."
-    ],
-    [
-     "Lo mejor en contra",
-     "Vancouver viene de ganarle 5-1 a Utah con Meriläinen en gran noche, y repite casi la misma alineación."
-    ]
-   ],
-   "n": [
-    {
-     "f": "NHL",
-     "u": "https://www.nhl.com/news/vancouver-canucks-calgary-flames-game-preview-december-26-2026"
-    },
-    {
-     "f": "Calgary Flames",
-     "u": "https://www.nhl.com/flames/news/projected-lineup-flames-vs-canucks-26-12-26"
-    },
-    {
-     "f": "The Hockey News",
-     "u": "https://sports.yahoo.com/nhl/articles/lineup-notes-bains-draws-meril-183922187.html"
-    }
-   ]
-  },
   "401893005": {
    "t": 1798397980385,
    "n1": 1798369249656,
@@ -1456,45 +1413,45 @@
    ]
   },
   "401893034": {
-   "t": 1798639511191,
+   "t": 1798682396217,
    "n1": 1798639511191,
    "j": {
     "id": "L",
     "l": null
    },
    "v": "pasa",
-   "c": "Toronto jugó ayer y hoy se espera a su segundo portero",
-   "m": "El cansancio de Toronto es cierto. Ojo: estrenó técnico anoche y cortó una racha de siete derrotas, pero un solo juego no alcanza para tumbarla.",
+   "c": "Kings sale con Forsberg y su primera línea completa",
+   "m": "Toronto jugó anoche y Kings descansó. El portero que falta ya tiene reemplazo en racha, y no encontré nada nuevo que tumbe la jugada.",
    "d": [
     [
-     "Portero de Toronto",
-     "Stolarz jugó anoche y paró 31 de 33. Para hoy se espera a Bobrovsky, aunque el equipo no lo ha anunciado."
-    ],
-    [
-     "Técnico nuevo",
-     "Gallant reemplazó a Hiller y debutó anoche ganando 5-2 en Anaheim. Es lo mejor que tiene Toronto a favor."
-    ],
-    [
      "Portero de Kings",
-     "Se espera a Forsberg, sin confirmar. Kuemper sigue en la lista de lesionados y podría volver hoy."
+     "Anton Forsberg está confirmado; ganó sus últimos tres juegos. Kuemper sigue lesionado, eso ya se sabía."
     ],
     [
-     "Figuras",
-     "Kempe y Panarin salieron en la última alineación de Kings; Matthews y Nylander, en la de Toronto."
+     "Quién juega",
+     "Panarin y Kempe salen juntos en la primera línea. Byfield no patinó en la mañana por descanso, pero lo esperan. Falta el defensa Mikey Anderson."
+    ],
+    [
+     "Toronto",
+     "Viene de ganar 5-2 en Anaheim en el primer juego de su técnico nuevo. Se espera a Bobrovsky, que anoche no jugó; Matthews y Nylander están."
+    ],
+    [
+     "El precio",
+     "Bajó contra Kings desde que abrió y no encontré una baja nueva que lo explique; puede ser por el técnico nuevo de Toronto."
     ]
    ],
    "n": [
     {
      "f": "NHL.com",
-     "u": "https://www.nhl.com/news/toronto-maple-leafs-anaheim-ducks-game-recap-december-29-2026"
+     "u": "https://www.nhl.com/news/toronto-maple-leafs-los-angeles-kings-game-preview-december-30-2026"
     },
     {
-     "f": "RotoWire",
-     "u": "https://www.rotowire.com/hockey/headlines/anthony-stolarz-news-ends-skid-tuesday-605349"
+     "f": "LA Kings Insider",
+     "u": "https://lakingsinsider.com/2026/12/30/12-30-preview-important-homestand-ahead-gustafssons-streak-faceoff-impact-focus-on-kings-not-leafs/"
     },
     {
-     "f": "Edgehalla",
-     "u": "https://www.edgehalla.com/nhl/games/maple-leafs-at-kings-2026-12-30-2026020641"
+     "f": "Pension Plan Puppets",
+     "u": "https://www.pensionplanpuppets.com/preview-gdt-leafs-kings/"
     }
    ]
   },
@@ -2641,5 +2598,5 @@
    ]
   }
  },
- "hecho": 1798679045347
+ "hecho": 1798682396217
 }
