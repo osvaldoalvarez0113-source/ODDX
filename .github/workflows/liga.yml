@@ -111,10 +111,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           DESDE=$(node scripts/disparo-otros.js desde)
-          for W in lesiones resumen; do
+          for W in lesiones resumen kalshi; do
             gh api -X GET "repos/${{ github.repository }}/actions/workflows/$W.yml/runs" -f created=">=$DESDE" -f per_page=60 --jq '[.workflow_runs[].created_at]' > "/tmp/corridas-$W.json" || echo "[]" > "/tmp/corridas-$W.json"
           done
-          node scripts/disparo-otros.js /tmp/corridas-lesiones.json /tmp/corridas-resumen.json | while read -r WF; do
+          node scripts/disparo-otros.js /tmp/corridas-lesiones.json /tmp/corridas-resumen.json /tmp/corridas-kalshi.json | while read -r WF; do
             [ -n "$WF" ] || continue
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/$WF/dispatches" -f ref=main && echo "Disparado $WF"
           done

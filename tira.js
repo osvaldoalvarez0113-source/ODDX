@@ -41,7 +41,7 @@
     H + ' .bjB>svg{display:none}' + H + ' .bjB::before{content:attr(data-ag);flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:300;color:#FFE4E0;background:radial-gradient(circle at 35% 30%,rgba(255,138,128,.5),rgba(255,138,128,.14) 72%);box-shadow:inset 0 0 0 1.5px rgba(255,138,128,.66)}' + H + ' .bjB:not([data-ag])::before,' + H + ' .bjB[data-ag=""]::before{content:"+"}',
     H + ' .bjB em{color:#FF9F96!important}',
     /* con un solo día escogido, el «HOY» de la lista repetía el título */
-    H + '[data-ag-uno] #juegos>.diaHead:first-child{display:none!important}' + H + '[data-ag-uno] #juegos{padding-top:8px}',
+    /* en tenis esa línea es el torneo y la cancha: se queda */ H + '[data-ag-uno]:not([data-app="tenis"]) #juegos>.diaHead:first-child{display:none!important}' + H + '[data-ag-uno] #juegos{padding-top:8px}',
     '@media(prefers-reduced-motion:reduce){.agD svg circle{animation:none!important}}'
   ].join('\n');
   doc.head.appendChild(st);

@@ -14,7 +14,9 @@ Tiene: modelo propio con base larga, Kalshi (ganador), Veredicto en 4 pasos, for
 - [x] Pantalla del partido con Decidir · Jugadas · Números · Jugadores (24-dic-2026, `partidotenis.js`). Comprobarla con partidos en directo desde el 3-ene
 - [x] La jugada de OVA (solo ganador, `decide` en `partidotenis.js`). `calculadora.js` y Hoy siguen sin tenis
 - [x] Precio de Kalshi en los WTA 125 (`KXWTACHALLENGERMATCH`) y nombres volteados («Zhang Shuai»)
-- [ ] El «#» junto al nombre es a veces el puesto en el torneo (cabeza de serie) y no el ranking: `curatedRank` de ESPN. Con jugadores sin partidos en la base entra en `T.prior(rk)` y puede inflar su %. Comprobar y medir antes de tocarlo
+- [x] El «#» junto al nombre era el cabeza de serie, no el ranking (`curatedRank` de ESPN; el máximo en toda la base es 33). Quitado de la pantalla el 31-dic-2026
+- [ ] Ese mismo número entra en `T.prior(rk)` cuando un jugador no está en la base. Medir antes de tocarlo
+- [ ] La conclusión primero y «Buen pick, pero caro» en Decidir: están en las otras apps y en tenis no
 - [ ] Precio de sets y games: Kalshi vende `KXATPSETWINNER`, `KXATPGTOTAL` y `KXATPGSPREAD` (vistos en nov y dic de 2026; en la WTA no salió ninguno). Leerlos y medir si el % cumple
 - [x] La lectura contada (`lectura` en `partidotenis.js`)
 - [ ] Los 3 filtros: los agentes 1 y 2 no miran tenis (`scripts/agente.js`)

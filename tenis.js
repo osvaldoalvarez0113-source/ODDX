@@ -34,7 +34,9 @@
   const MER_BANDAS = [[.5, .55, 920, .501], [.55, .6, 1262, .571], [.6, .65, 1197, .642], [.65, .7, 1033, .686], [.7, .75, 908, .709], [.75, .8, 742, .782], [.8, .85, 586, .84], [.85, .9, 421, .898], [.9, 1.01, 437, .961]];
   // Kalshi del partido: mismo día (±1) y los dos apellidos. Devuelve {cA, cB} en centavos de compra y el % sin margen para A
   /* el mismo jugador aunque ESPN y Kalshi volteen el nombre («Zhang Shuai» y «Shuai Zhang») */
-  const mismoJ = (n1, n2) => { const a = T.normNombre(n1), b = T.normNombre(n2); return !!a && (apellido(a) === apellido(b) || a.split(' ').sort().join(' ') === b.split(' ').sort().join(' ')); };
+  const mismoJ = (n1, n2) => { const a = T.normNombre(n1), b = T.normNombre(n2); return !!a && (apellido(a) === apellido(b) || a.split(' ').sort().join(' ') === b.split(' ').sort().join(' ') || dentro(a, b) || dentro(b, a)); };
+  /* apellido de casada: ESPN «Irina-Camelia Begu-Crivoi» y Kalshi «Irina-Camelia Begu» (31-dic-2026). Nombre y apellido enteros dentro del otro */
+  const dentro = (x, y) => { const s = x.split(' '), l = y.split(' '); return s.length >= 2 && s.length < l.length && s[0] === l[0] && s.every(z => l.includes(z)); };
   function kalshiDe(m) {
     const a = apellido(m.a.nombre), b = apellido(m.b.nombre); if (!a || !b || a === b) return null;
     const d0 = Date.parse(new Date(m.ts).toISOString().slice(0, 10));
@@ -202,9 +204,10 @@
     if (m.estado === 'post') return `<div class="hora">${/WALKOVER/i.test(m.nombreEst) ? 'W.O.' : (/RETIRED/i.test(m.nombreEst) ? 'Retiro' : 'Final')}<br><small>${esc(marcadorTxt(m))}</small></div>`;
     return `<div class="hora">${esc(horaTxt(m))}</div>`;
   }
+  /* sin «#»: ESPN manda ahí el cabeza de serie del torneo (nunca pasa de 33), no el ranking mundial */
   function filaJug(j, p, fav, gano) {
     const img = j.pais ? `<img src="${flagUrl(j.pais)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="sinBand"></span>';
-    return `<div class="eq${gano ? ' gano' : ''}">${img}<span class="n">${esc(j.nombre)}</span>${j.rk ? `<span class="tag">#${j.rk}</span>` : ''}<span class="pj${fav ? ' fav' : ''}">${pct(p)}</span></div>`;
+    return `<div class="eq${gano ? ' gano' : ''}">${img}<span class="n">${esc(j.nombre)}</span><span class="pj${fav ? ' fav' : ''}">${pct(p)}</span></div>`;
   }
   function pintarJuegos() {
     const box = $('juegos'), L = filtrados();
@@ -212,9 +215,9 @@
     const grupos = {}; L.forEach(m => { const k = m.ev.n + '|' + m.tour; (grupos[k] = grupos[k] || []).push(m); });
     box.innerHTML = Object.keys(grupos).map(k => {
       const ms = grupos[k], m0 = ms[0];
-      return `<div class="diaHead">${m0.tour === 'a' ? 'ATP' : 'WTA'} · ${esc(m0.ev.n)} <span class="supTag s${supDe(m0)}">${T.SUP_TXT[supDe(m0)]}</span></div>` + ms.map(m => {
+      return `<div class="diaHead">${m0.tour === 'a' ? 'ATP' : 'WTA'} · ${esc(torneoTxt(m0.ev.n))} <span class="supTag s${supDe(m0)}">${T.SUP_TXT[supDe(m0)]}</span></div>` + ms.map(m => {
         const an = analisis(m);
-        return `<div class="game" data-id="${m.id}"><div class="head"><div class="crestpair">${filaJug(m.a.nombre ? Object.assign({}, an.A, { nombre: m.a.nombre, pais: m.a.pais || an.A.pais }) : an.A, an.pGana, an.favA, m.a.gano)}${filaJug(Object.assign({}, an.B, { nombre: m.b.nombre, pais: m.b.pais || an.B.pais }), 1 - an.pGana, !an.favA, m.b.gano)}<div class="ronda">${esc(m.ronda)}${an.bestOf === 5 ? ' · a 5 sets' : ''}</div><span class="match" style="display:none"><small>${esc(m.ronda)}${an.bestOf === 5 ? ' · a 5 sets' : ''}</small></span></div>${chipHora(m)}<div class="chev">⌄</div></div><div class="body">${kpiOculto(an)}</div></div>`;
+        return `<div class="game" data-id="${m.id}"><div class="head"><div class="crestpair">${filaJug(m.a.nombre ? Object.assign({}, an.A, { nombre: m.a.nombre, pais: m.a.pais || an.A.pais }) : an.A, an.pGana, an.favA, m.a.gano)}${filaJug(Object.assign({}, an.B, { nombre: m.b.nombre, pais: m.b.pais || an.B.pais }), 1 - an.pGana, !an.favA, m.b.gano)}<div class="ronda">${esc(rondaTxt(m.ronda))}${an.bestOf === 5 ? ' · a 5 sets' : ''}</div><span class="match" style="display:none"><small>${esc(rondaTxt(m.ronda))}${an.bestOf === 5 ? ' · a 5 sets' : ''}</small></span></div>${chipHora(m)}<div class="chev">⌄</div></div><div class="body">${kpiOculto(an)}</div></div>`;
       }).join('');
     }).join('');
     // lo mismo que dejan las otras apps en cada tarjeta: los diseños de adentro (Boleto, Duelo, Bento…) leen esto
@@ -238,7 +241,8 @@
     } catch (e) { return '<div class="nota">No se pudo armar el paso a paso de este partido.</div>'; }
   }
   const RONDA = { 'Final': 'Final', 'Semifinal': 'Semifinal', 'Quarterfinal': 'Cuartos de final', 'Round 1': '1.ª ronda', 'Round 2': '2.ª ronda', 'Round 3': '3.ª ronda', 'Round 4': '4.ª ronda', 'Round of 16': 'Octavos de final', 'Round Robin': 'Fase de grupos', 'Qualifying Final': 'Final de la clasificación' };
-  const rondaTxt = r => RONDA[r] || String(r || '').replace(/^Qualifying.*/i, 'Clasificación');
+  const rondaTxt = r => RONDA[r] || String(r || '').replace(/^Qualifying\s*(\d)?.*/i, (x, n) => 'Clasificación' + (n ? ', ' + n + '.ª ronda' : ''));
+  const torneoTxt = n => String(n || '').replace(/\s+(presented|powered) by .*$/i, '');
   function enlazarSup(el, m, tab) { const sel = el.querySelector('.supSel'); if (sel) sel.onchange = () => { const o = LS.get(K.sup) || {}; o[m.ev.id] = sel.value; LS.set(K.sup, o); PART.forEach(x => { if (x.ev.id === m.ev.id) x._an = null; }); pintarJuegos(); const g = document.querySelector('#juegos .game[data-id="' + m.id + '"]'); if (g) { g.classList.add('open'); pintarCuerpo(g.querySelector('.body'), m, tab); } }; }
   function pintarCuerpo(bd, m, tab) {
     const an = analisis(m);
@@ -381,7 +385,7 @@
   function htmlJugadores(m, an) {
     const fila = (j, mj) => {
       const f = (j.forma || '').split('').map(x => `<span class="${x}">${x}</span>`).join('');
-      return `<div class="observ"><b>${esc(mj.nombre)}</b>${j.rk ? ' · #' + j.rk : ''}<div class="kpi"><div><b>${Math.round(j.all)}</b><small>Elo general</small></div><div><b>${Math.round(j.sup[an.sup] == null ? j.all : j.sup[an.sup])}</b><small>Elo ${T.SUP_TXT[an.sup].toLowerCase()}</small></div><div><b>${j.n}</b><small>partidos (${j.nS[an.sup] || 0} en ${T.SUP_TXT[an.sup].toLowerCase()})</small></div><div><b>${Math.round(j.pico || j.all)}</b><small>su mejor Elo</small></div></div>${f ? `<div class="nota" style="margin:0 0 4px">Últimos ${j.forma.length} (más reciente a la derecha)</div><div class="forma">${f}</div>` : '<div class="nota">Sin partidos en la base: rating sacado del ranking.</div>'}</div>`;
+      return `<div class="observ"><b>${esc(mj.nombre)}</b><div class="kpi"><div><b>${Math.round(j.all)}</b><small>Elo general</small></div><div><b>${Math.round(j.sup[an.sup] == null ? j.all : j.sup[an.sup])}</b><small>Elo ${T.SUP_TXT[an.sup].toLowerCase()}</small></div><div><b>${j.n}</b><small>partidos (${j.nS[an.sup] || 0} en ${T.SUP_TXT[an.sup].toLowerCase()})</small></div><div><b>${Math.round(j.pico || j.all)}</b><small>su mejor Elo</small></div></div>${f ? `<div class="nota" style="margin:0 0 4px">Últimos ${j.forma.length} (más reciente a la derecha)</div><div class="forma">${f}</div>` : '<div class="nota">Sin partidos en la base: rating sacado del ranking.</div>'}</div>`;
     };
     return fila(an.A, m.a) + fila(an.B, m.b) + `<div class="nota">Elo: 1500 es un jugador promedio de la base; +100 puntos ≈ 64% de ganar. La forma es V (ganó) / D (perdió).</div>`;
   }
