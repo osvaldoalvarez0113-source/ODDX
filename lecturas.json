@@ -3664,6 +3664,142 @@
     "n": "Blues más de 1.5 goles"
    }
   },
+  "401893040": {
+   "t": 1798727971741,
+   "n1": 1798727971741,
+   "l": [
+    "Winnipeg llega con ganas de borrar el 0-5 del lunes contra San José, y Calgary viene de ganarle 5-1 a ese mismo equipo el martes. No te dejes llevar solo por eso: Calgary tiene uno de los ataques que menos mete en la liga. Tira bastante y crea más de lo que anota, pero le falta puntería.",
+    "A los Jets les falta Gabriel Vilardi, su centro que más pesa después de la primera línea; ya patina, pero no se le espera hasta después del fin de semana. Sin él, casi todo el gol queda en Kyle Connor y Mark Scheifele, que salen juntos arriba en las líneas previstas. Además hubo un virus en el vestuario y puede haber cambios en las líneas. Calgary sigue sin Kevin Bahl, un defensa de muchos minutos que ya no vuelve esta temporada, y ahí es donde Winnipeg puede hacerle daño.",
+    "Me imagino un juego parejo, con los Jets un poco mejor al final, porque Calgary suele aflojar en el tercer periodo. No espero una goleada de Winnipeg. Lo que falta por saber es quién sale de portero: se esperan Dustin Wolf y Stuart Skinner, pero ninguno estaba confirmado cuando escribí esto."
+   ],
+   "f": {
+    "l": [
+     [
+      "Kevin Bahl",
+      "tendón de Aquiles, fuera toda la temporada"
+     ]
+    ],
+    "v": [
+     [
+      "Gabriel Vilardi",
+      "lesionado; vuelve después del fin de semana"
+     ],
+     [
+      "Nick Bjugstad",
+      "lesión en el pectoral"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Vilardi ya volvió a patinar, pero no se le espera con el grupo hasta después del fin de semana.",
+     "f": "Illegal Curve",
+     "u": "https://illegalcurve.com/winnipeg-jets-morning-papers-todays-hockey-headlines-december-31-2026/"
+    },
+    {
+     "t": "Cole Koepke hizo el miércoles su primera práctica completa tras el virus que pasó por el vestuario de los Jets; podría cambiar la cuarta línea.",
+     "f": "Illegal Curve",
+     "u": "https://illegalcurve.com/game-42-winnipeg-jets-vs-calgary-flames-pre-game-report"
+    },
+    {
+     "t": "Los Jets perdieron 5-0 con San José el lunes y Calgary le ganó 5-1 a ese equipo el martes.",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-winnipeg-jets-at-calgary-flames-with-line-combinations-12-31-2026/"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 4.5,
+    "t": "Sin Vilardi, el gol de Winnipeg depende casi todo de la línea de Connor y Scheifele, y su ataque ya era de la mitad de abajo de la liga.",
+    "p": 0.744,
+    "c": 77,
+    "n": "Jets menos de 4.5 goles"
+   }
+  },
+  "401893041": {
+   "t": 1798727971741,
+   "n1": 1798727971741,
+   "l": [
+    "Dallas juega en casa, donde le va bien, pero muy golpeado: no están Jason Robertson ni Mikko Rantanen, los dos que cargan el ataque, y tampoco Tyler Seguin, Matt Duchene ni Radek Faksa. Sin ellos le cuesta más armar jugadas y el gol recae en Wyatt Johnston, que metió los dos en la derrota 2-5 del martes en Ottawa. Su técnico, Glen Gulutzan, dijo que el equipo entero no salió listo ese día.",
+    "Lo que sostiene a Dallas es la defensa: es de los equipos que menos tiros permite, y los Rangers tiran poco y sufren fuera de casa. Nueva York llega con tres victorias seguidas, y Alexis Lafreniere y Adam Fox salen en las líneas previstas. No tiene a Igor Shesterkin, fuera toda la temporada, así que su portería es el punto débil.",
+    "Me imagino a Dallas cuidándose y ganando por poco, más por orden que por goles. Lo que lo complica es que los últimos juegos de los dos han tenido bastantes goles. Se esperan Jake Oettinger y Joonas Korpisalo en la portería, pero ninguno estaba confirmado cuando escribí esto; Korpisalo se reparte los juegos con Dylan Garand."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jason Robertson",
+      "lesión en la parte baja del cuerpo, unas semanas fuera"
+     ],
+     [
+      "Mikko Rantanen",
+      "operado de la mano, varias semanas fuera"
+     ],
+     [
+      "Tyler Seguin",
+      "lesión en la parte baja del cuerpo"
+     ],
+     [
+      "Matt Duchene",
+      "lesión en el abdomen"
+     ],
+     [
+      "Radek Faksa",
+      "lesión en la parte baja del cuerpo"
+     ],
+     [
+      "Casey DeSmith",
+      "en duda, asunto personal"
+     ]
+    ],
+    "v": [
+     [
+      "Igor Shesterkin",
+      "rodilla, fuera toda la temporada"
+     ],
+     [
+      "Oliver Bjorkstrand",
+      "lesión en la parte alta del cuerpo"
+     ],
+     [
+      "Eeli Tolvanen",
+      "lesión en la parte baja del cuerpo"
+     ],
+     [
+      "Alberts Smits",
+      "lesión en la parte alta del cuerpo"
+     ],
+     [
+      "Joe Veleno",
+      "lesión en la parte baja del cuerpo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Gulutzan dijo que Robertson estará unas semanas fuera y que no necesita operación.",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-new-york-rangers-at-dallas-stars-with-line-combinations-12-31-2026/"
+    },
+    {
+     "t": "Casey DeSmith, el segundo portero de Dallas, está en duda por un asunto personal y no estuvo el martes.",
+     "f": "Covers",
+     "u": "https://www.covers.com/sport/hockey/nhl/matchup/382925"
+    },
+    {
+     "t": "Los Rangers vienen de ganarle 5-4 a Detroit el martes.",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-new-york-rangers-at-dallas-stars-with-line-combinations-12-31-2026/"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 4.5,
+    "t": "Dallas juega sin Robertson ni Rantanen, sus dos mayores fuentes de gol, y sin tres centros; llegar a cinco goles así es difícil.",
+    "p": 0.78,
+    "c": 77,
+    "n": "Stars menos de 4.5 goles"
+   }
+  },
   "401910195": {
    "t": 1798400350596,
    "n1": 1798375193734,
@@ -3999,60 +4135,6 @@
     "p": 0.78,
     "c": 77,
     "n": "Magic +1.5"
-   }
-  },
-  "401910200": {
-   "t": 1798382354508,
-   "n1": 1798382354508,
-   "l": [
-    "Son dos de los equipos que peor defienden, así que puede haber puntos. Utah anota más y Keyonte George es quien más lleva el ataque. Sacramento se apoya en el novato Darius Acuff Jr. y en Sabonis por dentro.",
-    "Lo que complica a Utah es el cansancio: jugó ayer y perdió por poco, mientras los Kings llevan días parados. Además le faltan Nurkic, Peterson y Green, y sin Nurkic Sabonis puede mandar en los rebotes. A los Kings les faltan Keegan Murray y Simmons.",
-    "Aun así, Sacramento solo ha ganado dos veces en su casa y casi siempre pierde por bastante. Me imagino un juego parejo, donde los Kings pueden competir por el descanso, pero me cuesta verlos despegarse."
-   ],
-   "f": {
-    "l": [
-     [
-      "Keegan Murray",
-      "tobillo"
-     ],
-     [
-      "Ben Simmons",
-      "Aquiles, fuera toda la temporada"
-     ],
-     [
-      "Leaky Black",
-      "tobillo"
-     ]
-    ],
-    "v": [
-     [
-      "Jusuf Nurkic",
-      "pie"
-     ],
-     [
-      "Darryn Peterson",
-      "ingle"
-     ],
-     [
-      "Josh Green",
-      "tobillo"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Nurkic, Peterson y Green aparecen fuera con Utah; Murray, Black y Simmons con Sacramento.",
-     "f": "Fox Sports AM 1280",
-     "u": "https://foxsportsam1280.iheart.com/content/2026-12-27-jazz-vs-kings-injury-report-dec-27/"
-    }
-   ],
-   "p": {
-    "id": "PV",
-    "l": 5.5,
-    "t": "Los Kings casi no ganan ni en su casa, y para fallar tendrían que ganar con holgura.",
-    "p": 0.723,
-    "c": 68,
-    "n": "Jazz +5.5"
    }
   },
   "401910201": {
@@ -6387,5 +6469,5 @@
    }
   }
  },
- "hecho": 1798724406811
+ "hecho": 1798727971741
 }
