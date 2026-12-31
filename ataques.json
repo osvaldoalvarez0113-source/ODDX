@@ -1,44 +1,5 @@
 {
  "partidos": {
-  "401873153": {
-   "t": 1798405233567,
-   "n1": 1798372867598,
-   "j": {
-    "id": "PV",
-    "l": 5.5
-   },
-   "v": "pasa",
-   "c": "Mahomes juega y a 49ers le faltan Evans, Samuel y Lenoir",
-   "m": "Es lo mejor en contra, pero las bajas ya eran conocidas y Purdy, McCaffrey y Kittle no salen en la lista de inactivos. No alcanza para tumbarla.",
-   "d": [
-    [
-     "Bajas de 49ers",
-     "Confirmadas para hoy: Evans, Samuel, Lenoir, Puni y Kareem. Entran Hobbs y Pleasants, y Cooks está activo."
-    ],
-    [
-     "Los que mueven a 49ers",
-     "Purdy, McCaffrey y Kittle no están entre los inactivos. Warner y Greenlaw juegan."
-    ],
-    [
-     "Chiefs",
-     "Mahomes, Kelce, Walker y Karlaftis no están entre los inactivos. Butker, el pateador, sí; no encontré el motivo."
-    ],
-    [
-     "Precio de Chiefs",
-     "Bajó mucho desde que abrió y no encontré una noticia que lo explique. Ese movimiento no va en contra de la jugada."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Chiefs",
-     "u": "https://www.chiefs.com/news/week-16-inactive-players-49ers-vs-chiefs"
-    },
-    {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nfl/articles/49ers-inactives-niners-depth-tested-200621865.html"
-    }
-   ]
-  },
   "401873154": {
    "t": 1798419586762,
    "n1": 1798387221717,
@@ -504,49 +465,6 @@
     {
      "f": "Oilers",
      "u": "https://www.nhl.com/oilers/news/projected-lineup-oilers-at-blue-jackets"
-    }
-   ]
-  },
-  "401893007": {
-   "t": 1798405233567,
-   "n1": 1798383635303,
-   "j": {
-    "id": "L",
-    "l": null
-   },
-   "v": "pasa",
-   "c": "El portero de Rangers no está claro y Garand ya le ganó a Blues",
-   "m": "Unos esperan a Korpisalo y otros a Garand, que paró casi todo en el 3-1 de noviembre. No basta: Blues llega casi completo y con Hofer previsto.",
-   "d": [
-    [
-     "Portero de Rangers",
-     "Sin confirmar en lo que leí. Se han turnado este mes: Korpisalo ganó el último juego y Garand ganó a Blues en noviembre."
-    ],
-    [
-     "Portero de Blues",
-     "Se espera a Hofer, que le quitó el puesto a Binnington. Tampoco lo vi confirmado."
-    ],
-    [
-     "Quién juega en Blues",
-     "Thomas y Snuggerud salen en la primera línea prevista. Buchnevich juega pese a un corte en la barbilla. Falta Dube."
-    ],
-    [
-     "Rangers",
-     "Lafreniere y Fox están en la alineación prevista. Lafreniere suma puntos en siete juegos seguidos."
-    ]
-   ],
-   "n": [
-    {
-     "f": "NHL",
-     "u": "https://www.nhl.com/news/new-york-rangers-st-louis-blues-game-preview-december-27-2026"
-    },
-    {
-     "f": "Forever Blueshirts",
-     "u": "https://www.foreverblueshirts.com/new-york-rangers-news/preview-lines-notes-how-to-watch-first-game-after-holiday-break-vs-blues"
-    },
-    {
-     "f": "The Spread",
-     "u": "https://www.thespread.com/nhl-articles/rangers-vs-blues-prediction-picks-12-27-2026/"
     }
    ]
   },
@@ -2465,37 +2383,45 @@
    ]
   },
   "401910231": {
-   "t": 1798740217344,
+   "t": 1798754396468,
    "n1": 1798714868679,
    "j": {
-    "id": "V",
-    "l": null
+    "id": "PV",
+    "l": 2.5
    },
    "v": "pasa",
-   "c": "Brooklyn solo pierde a Traore; las dudas son de Kings",
-   "m": "Randle, Porter y Murphy no salen como lesionados. Hunter y Keegan Murray siguen en duda con Sacramento, pero eso solo no alcanza para tumbarla.",
+   "c": "Vuelve Keegan Murray con Kings, pero Hunter queda fuera",
+   "m": "Sacramento recupera a un titular y pierde a otro, y Brooklyn llega casi completo. No encontré una baja nueva que tumbe la jugada.",
    "d": [
     [
-     "Brooklyn",
-     "En el reporte de esta mañana la única baja por lesión es Traore, que ya lleva tiempo fuera."
+     "Keegan Murray",
+     "Ya aparece disponible después de perderse seis juegos por el tobillo izquierdo. Ayuda a Kings, aunque viene de estar parado."
     ],
     [
-     "Sacramento",
-     "Hunter (cadera) y Murray (tobillo) están en duda. Si vuelven los dos, Kings defiende mejor en las alas y se aprieta."
+     "De'Andre Hunter",
+     "Fuera por la cadera derecha. También faltan Black, Vincent y Simmons."
     ],
     [
-     "Los que sí están",
-     "Sabonis y LaVine no aparecen en el reporte, así que Kings tiene a sus dos veteranos."
+     "Nets",
+     "La baja que pesa es Traore, por el muslo. Powell y Saraf están en la liga de desarrollo. Randle, Porter y Murphy no salen en la lista de bajas que publicó Sports Illustrated."
+    ],
+    [
+     "Lo que puede salir mal",
+     "El técnico Mike Woodson criticó fuerte a sus titulares tras la paliza ante Philadelphia. Podrían salir con más ganas, pero eso es solo una posibilidad."
     ]
    ],
    "n": [
     {
-     "f": "TalkBasket",
-     "u": "https://www.talkbasket.net/237501-nba-injury-report-fox-knueppel-listed-on-thursday-december-31"
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/nba/kings/onsi/kings-injury-report-upgrades-one-starter-downgrades-another-vs-nets"
     },
     {
-     "f": "HoopsNightly",
-     "u": "https://hoopsnightly.com/teams/kings/injuries"
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-31/keegan-murray-ankle-good-to-go-thursday"
+    },
+    {
+     "f": "IBTimes",
+     "u": "https://www.ibtimes.com.au/kings-nets-preview-sacramento-43-point-loss-1882552"
     }
    ]
   },
@@ -2625,5 +2551,5 @@
    ]
   }
  },
- "hecho": 1798750708119
+ "hecho": 1798754396468
 }
