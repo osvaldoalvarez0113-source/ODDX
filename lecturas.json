@@ -1,64 +1,5 @@
 {
  "partidos": {
-  "401873144": {
-   "t": 1798371588801,
-   "n1": 1798371588801,
-   "l": [
-    "Pittsburgh pone a Will Howard, que nunca ha sido titular en la NFL, porque Mason Rudolph se lastimó el muslo y no vuelve en la temporada regular. Lo lógico es que los Steelers corran, tiren pases cortos y dejen que su defensa, de las mejores de la liga, mantenga el partido bajo.",
-    "Carolina llega en su mejor momento: ya ganó su división y viene de dos partidos anotando muchísimo con Bryce Young. Pero casi cien puntos en dos juegos no es lo normal, y esta defensa es otra cosa. Además, Darren Waller está casi descartado y Jalen Coker sigue en duda, así que Young puede tener menos a quién tirarle.",
-    "Los Steelers dependen de sí mismos para entrar a los playoffs y juegan en casa, pero su ataque lleva semanas atorado: solo una vez en los últimos cinco pasaron de veinte. Lo imagino parejo un buen rato, con Pittsburgh sufriendo para anotar. Lo que no cuadra es que la defensa de Carolina recibe bastante; por ahí puede respirar el novato en el puesto."
-   ],
-   "f": {
-    "l": [
-     [
-      "Mason Rudolph",
-      "muslo, fuera el resto de la temporada regular"
-     ]
-    ],
-    "v": [
-     [
-      "Patrick Jones II",
-      "tobillo"
-     ],
-     [
-      "Darren Waller",
-      "rodilla, en duda (casi descartado)"
-     ],
-     [
-      "Jalen Coker",
-      "cuádriceps, en duda"
-     ],
-     [
-      "Ikem Ekwonu",
-      "rodilla, en duda; falta que lo activen"
-     ],
-     [
-      "Jaycee Horn",
-      "cuádriceps, en duda; falta que lo activen"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Will Howard hace su primer partido como titular con los Steelers.",
-     "f": "Fox Sports",
-     "u": "https://www.foxsports.com/articles/nfl/steelers-turn-to-rookie-qb-will-howard-as-the-surging-panthers-visit-pittsburgh"
-    },
-    {
-     "t": "Patrick Jones II no juega; Waller está casi descartado y Coker en duda.",
-     "f": "Panthers.com",
-     "u": "https://www.panthers.com/news/week-16-friday-injury-report-pat-jones-out-jalen-coker-questionable"
-    }
-   ],
-   "p": {
-    "id": "UL",
-    "l": 24.5,
-    "t": "Un quarterback que debuta como titular, en un ataque que ya venía atorado, difícilmente llega a tantos puntos.",
-    "p": 0.677,
-    "c": 72,
-    "n": "Steelers menos de 24.5 puntos"
-   }
-  },
   "401873146": {
    "t": 1798393168246,
    "n1": 1798368058063,
@@ -212,93 +153,6 @@
     "p": 0.718,
     "c": 75,
     "n": "Saints más de 20.5 puntos"
-   }
-  },
-  "401873149": {
-   "t": 1798371588801,
-   "n1": 1798371588801,
-   "l": [
-    "Los papeles están cambiados: Cleveland pelea por entrar a los playoffs y Baltimore ya está eliminado. Los Ravens siguen sin Lamar Jackson, lastimado del pulgar. Lo más probable es que juegue Jacoby Brissett, aunque no encontré una fuente que lo diga con todas sus letras. Van a apoyarse en Derrick Henry, que busca quedarse solo con el récord de touchdowns por tierra del equipo.",
-    "Cleveland va con Shedeur Sanders, que entró por la lesión de Deshaun Watson, ha ganado dos de tres y hace daño corriendo. Su defensa es lo más confiable del partido, aunque le faltan Tyson Campbell y Mike Hall. Atrás Baltimore también está golpeado: no juega Nate Wiggins y están en duda Kyle Hamilton y Marlon Humphrey.",
-    "Baltimore no gana desde octubre, pero casi todas sus derrotas recientes fueron por muy poco, así que no es un equipo entregado. En octubre Cleveland ganó un partido cerrado y de pocos puntos, y me imagino algo parecido: mucha carrera y un final apretado. Lo que no cuadra es ver a Baltimore como favorito con todo lo que le falta; por eso no me fío de ninguno para ganar."
-   ],
-   "f": {
-    "l": [
-     [
-      "Lamar Jackson",
-      "pulgar"
-     ],
-     [
-      "Nate Wiggins",
-      "conmoción"
-     ],
-     [
-      "Mike Green",
-      "pie"
-     ],
-     [
-      "Jaylinn Hawkins",
-      "espalda; sale como baja aunque entrenó completo, en duda"
-     ],
-     [
-      "Kyle Hamilton",
-      "ingle, en duda"
-     ],
-     [
-      "Marlon Humphrey",
-      "conmoción, en duda"
-     ],
-     [
-      "Keondre Jackson",
-      "pie, en duda"
-     ],
-     [
-      "Keyon Martin",
-      "conmoción, en duda"
-     ]
-    ],
-    "v": [
-     [
-      "Deshaun Watson",
-      "pierna y rodilla, fuera por la temporada"
-     ],
-     [
-      "Tyson Campbell",
-      "rodilla"
-     ],
-     [
-      "Mike Hall Jr.",
-      "conmoción"
-     ],
-     [
-      "Tytus Howard",
-      "rodilla, en duda"
-     ],
-     [
-      "Quincy Williams",
-      "conmoción, en duda"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Baltimore sigue sin Lamar Jackson por el pulgar; Cleveland va con Shedeur Sanders.",
-     "f": "Fox Sports",
-     "u": "https://www.foxsports.com/articles/nfl/roles-are-reversed-as-the-playoffchasing-browns-try-to-complete-a-sweep-of-the-eliminated-ravens"
-    },
-    {
-     "t": "Wiggins, Campbell y Hall no juegan; Hamilton y Humphrey están en duda.",
-     "f": "TeamRankings",
-     "u": "https://www.teamrankings.com/nfl/matchup/browns-ravens-week-16-2026/injuries"
-    }
-   ],
-   "p": {
-    "id": "UL",
-    "l": 24.5,
-    "t": "Sin Lamar Jackson y contra una buena defensa que ya los frenó en octubre, a Baltimore le va a costar anotar mucho.",
-    "p": 0.591,
-    "c": 63,
-    "n": "Ravens menos de 24.5 puntos"
    }
   },
   "401873150": {
@@ -825,6 +679,105 @@
     "p": 0.775,
     "c": 77,
     "n": "Lions +1.5"
+   }
+  },
+  "401873156": {
+   "t": 1798717225364,
+   "n1": 1798717225364,
+   "l": [
+    "Cincinnati sale a cerrar su división: si gana hoy, es campeón de la AFC Norte. Tiene a Joe Burrow sin problemas y recupera a Chase Brown, que no jugó el último partido por el tobillo. Baltimore ya no pelea por nada y juega con Jacoby Brissett, porque Lamar Jackson terminó su temporada por el pulgar.",
+    "Donde más se puede notar es por aire. A los Ravens les faltan Kyle Hamilton, Marlon Humphrey, Chidobe Awuzie y Jaylinn Hawkins, casi toda la gente que cuida los pases largos, y enfrente está uno de los mejores ataques de la liga, que además sabe terminar cuando llega cerca. Nate Wiggins sí vuelve de su golpe en la cabeza y algo ayuda. Sin Ronnie Stanley, a Brissett también lo pueden apurar más por su lado.",
+    "Lo que lo complica es Derrick Henry: Baltimore corre bien y a Cincinnati le corren mucho, así que puede comerse el reloj. Tampoco hay que olvidar que los Ravens vienen perdiendo por muy poco, y que a los Bengals les faltan Dax Hill atrás y Dalton Risner en la línea. En octubre Baltimore se fue arriba al descanso y Cincinnati lo volteó en la segunda mitad. Me lo imagino parecido: peleado un rato y los Bengals despegándose al final, que es cuando los Ravens se caen."
+   ],
+   "f": {
+    "l": [
+     [
+      "Dax Hill",
+      "conmoción y hombro"
+     ],
+     [
+      "Dalton Risner",
+      "infección en la rodilla"
+     ],
+     [
+      "Shemar Stewart",
+      "rodilla"
+     ],
+     [
+      "Cedric Johnson",
+      "hombro"
+     ],
+     [
+      "Swayze Bozeman",
+      "cuello"
+     ],
+     [
+      "Cashius Howell",
+      "muñeca"
+     ],
+     [
+      "Chase Brown",
+      "disponible, vuelve del tobillo"
+     ]
+    ],
+    "v": [
+     [
+      "Lamar Jackson",
+      "pulgar, fuera el resto de la temporada"
+     ],
+     [
+      "Kyle Hamilton",
+      "ingle"
+     ],
+     [
+      "Marlon Humphrey",
+      "cuello"
+     ],
+     [
+      "Chidobe Awuzie",
+      "cuello"
+     ],
+     [
+      "Ronnie Stanley",
+      "tobillo"
+     ],
+     [
+      "Jaylinn Hawkins",
+      "espalda"
+     ],
+     [
+      "Mike Green",
+      "pie"
+     ],
+     [
+      "John Jenkins",
+      "lista de lesionados"
+     ],
+     [
+      "Nate Wiggins",
+      "disponible, vuelve de una conmoción"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Chase Brown vuelve con los Bengals, que ganan su división si vencen hoy",
+     "f": "ESPN",
+     "u": "https://www.espn.com/nfl/story/_/id/50922126/bengals-rb-chase-brown-set-return-vs-ravens"
+    },
+    {
+     "t": "Brissett es el mariscal de Baltimore y Burrow llega sin aviso de lesión",
+     "f": "TheSpread",
+     "u": "https://www.thespread.com/nfl-articles/ravens-vs-bengals-odds-preview-december-31-2026/"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 24.5,
+    "t": "Burrow juega con Chase Brown de vuelta y a Baltimore le faltan Hamilton, Humphrey, Awuzie y Hawkins para cuidar el pase.",
+    "p": 0.773,
+    "c": 79,
+    "n": "Bengals más de 24.5 puntos"
    }
   },
   "401878730": {
@@ -5885,7 +5838,202 @@
     "c": 73,
     "n": "Magic menos de 114.5 puntos"
    }
+  },
+  "401910230": {
+   "t": 1798717225364,
+   "n1": 1798717225364,
+   "l": [
+    "Es la revancha rápida: el lunes Minnesota fue a Denver y ganó 113-101, aun sin Anthony Edwards ni Jonathan Kuminga. Lo hizo desde adentro: Rudy Gobert agarró 20 rebotes, Jaden McDaniels metió 25 puntos y se fueron muy arriba antes del descanso. Denver apretó al final, pero ya era tarde.",
+    "Hoy los Wolves van a buscar lo mismo: ganar los rebotes, defender la pintura y que LaMelo Ball reparta. Les falta mucha gente que anota: Edwards, Kuminga y también Bones Hyland, así que si el partido se vuelve de muchos puntos les cuesta seguir el paso. En casa tampoco han sido tan firmes como fuera.",
+    "Denver tiene a Nikola Jokic y a Jamal Murray, y Jokic hizo 32 puntos el lunes aun perdiendo. Pero no están Rui Hachimura, enfermo, ni Derrick Jones Jr.: son dos aleros de muchos minutos, y sin ellos la banca queda corta y puede costar más frenar a los jugadores altos del perímetro. Lo veo cerrado hasta el último cuarto, con Denver más preparado que el lunes pero sin pasearse."
+   ],
+   "f": {
+    "l": [
+     [
+      "Anthony Edwards",
+      "rodilla"
+     ],
+     [
+      "Jonathan Kuminga",
+      "hombro"
+     ],
+     [
+      "Bones Hyland",
+      "tobillo"
+     ],
+     [
+      "Jaylen Clark",
+      "muslo"
+     ],
+     [
+      "Joan Beringer",
+      "rodilla"
+     ],
+     [
+      "Terrence Shannon Jr.",
+      "en duda, muñeca"
+     ]
+    ],
+    "v": [
+     [
+      "Rui Hachimura",
+      "enfermedad"
+     ],
+     [
+      "Derrick Jones Jr.",
+      "aductor"
+     ],
+     [
+      "Trevon Brazile",
+      "pulgar"
+     ],
+     [
+      "Spencer Jones",
+      "pulgar"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Minnesota ganó el lunes en Denver con 20 rebotes de Gobert",
+     "f": "Last Word on Sports",
+     "u": "https://lastwordonsports.com/basketball/2026/12/29/timberwolves-solo-test"
+    },
+    {
+     "t": "Edwards, Kuminga y Beringer siguen fuera; en Denver, Brazile y Spencer Jones",
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/basketball/denver-nuggets/preview/denver-nuggets-vs-minnesota-timberwolves-player-props-injury-report-and-prediction--nba_612018.html"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 9.5,
+    "t": "Minnesota ya le ganó el lunes en Denver sin Edwards ni Kuminga, dominando los rebotes, y a los Nuggets les faltan Hachimura y Derrick Jones Jr.",
+    "p": 0.724,
+    "c": 73,
+    "n": "Timberwolves +9.5"
+   }
+  },
+  "401910231": {
+   "t": 1798717225364,
+   "n1": 1798717225364,
+   "l": [
+    "Se juntan dos equipos que van mal, pero no igual de mal. Sacramento ha ganado cuatro partidos en todo el año, solo dos en su casa, y viene de cinco derrotas seguidas. Brooklyn tampoco asusta a nadie, pero compite más y llega casi completo: su única baja conocida es Nolan Traore.",
+    "Lo que hay que mirar es quién sale por los Kings. Keegan Murray, por el tobillo, y De'Andre Hunter, por la cadera, están en duda. Una página de partidos da a Murray por fuera, pero el aviso más nuevo lo pone como dudoso. Son los dos aleros que más juegan: si no salen, Sacramento se queda sin quien defienda a los tiradores de Brooklyn, y ahí es donde los Nets sacan ventaja, desde el triple.",
+    "Los Kings tienen con qué dar pelea: Zach LaVine, Domantas Sabonis y Darius Acuff Jr. no aparecen con lesión, y por dentro a Brooklyn le anotan fácil. Me lo imagino parejo un buen rato, con Julius Randle y los triples de los Nets pesando más al final. Lo que no cuadra con confiarse: Brooklyn viene de recibir muchos puntos en su última derrota."
+   ],
+   "f": {
+    "l": [
+     [
+      "Keegan Murray",
+      "en duda, tobillo"
+     ],
+     [
+      "De'Andre Hunter",
+      "en duda, cadera"
+     ],
+     [
+      "Leaky Black",
+      "pie"
+     ],
+     [
+      "Gabe Vincent",
+      "rodilla"
+     ],
+     [
+      "Ben Simmons",
+      "tendón de Aquiles"
+     ]
+    ],
+    "v": [
+     [
+      "Nolan Traore",
+      "muslo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Keegan Murray está en duda por el tobillo",
+     "f": "FantasyPros",
+     "u": "https://www.fantasypros.com/nba/news/630253/keegan-murray-ankle-listed-questionable-thursday.php"
+    },
+    {
+     "t": "De'Andre Hunter está en duda por la cadera",
+     "f": "FantasyPros",
+     "u": "https://www.fantasypros.com/nba/news/630254/deandre-hunter-hip-listed-questionable-thursday.php"
+    },
+    {
+     "t": "Los Nets llegan casi completos a Sacramento",
+     "f": "Nets Wire",
+     "u": "https://sports.yahoo.com/nba/articles/full-nets-injury-report-thursdays-044432632.html"
+    }
+   ],
+   "p": {
+    "id": "PV",
+    "l": 2.5,
+    "t": "Brooklyn llega casi completo y Sacramento, con solo dos triunfos en casa, tiene en duda a Murray y a Hunter, sus dos aleros principales.",
+    "p": 0.708,
+    "c": 69,
+    "n": "Nets +2.5"
+   }
+  },
+  "401910232": {
+   "t": 1798717225364,
+   "n1": 1798717225364,
+   "l": [
+    "Los Lakers llegan con Luka Doncic de vuelta: regresó el martes después de perderse dos partidos por un golpe en la pierna y metió 40 puntos. Hoy ni aparece en la lista de lesionados. Con él y Austin Reaves van a atacar a una defensa de las más flojas de la liga, y fuera de casa casi no pierden.",
+    "Nueva Orleans jugó anoche contra Detroit y perdió, así que llega con menos descanso y cinco derrotas seguidas. Además hay una enfermedad en el equipo: Michael Porter Jr. y Saddiq Bey no jugaron ayer y siguen en duda. Porter es de los que más anotan y el que más rebotea, así que sin él los Lakers pueden tener segundas oportunidades. En esos cinco partidos los Pelicans no han pasado de 110 puntos.",
+    "Lo que lo complica: Zion Williamson hace daño por dentro, que es lo único donde Nueva Orleans sale mejor, y las dos veces que se vieron este mes los Lakers ganaron, pero por poco. En una de ellas los Pelicans metieron 123. Me imagino a los Lakers mandando desde el principio y a los Pelicans cansándose en el último cuarto, que es donde más se caen."
+   ],
+   "f": {
+    "l": [
+     [
+      "Michael Porter Jr.",
+      "en duda, enfermedad"
+     ],
+     [
+      "Saddiq Bey",
+      "en duda, enfermedad"
+     ]
+    ],
+    "v": [
+     [
+      "Luka Doncic",
+      "disponible, ya volvió el martes"
+     ],
+     [
+      "Cameron Carr",
+      "en duda, cadera, pero lo dan como probable"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Doncic no está en la lista de lesionados y Carr sale como probable",
+     "f": "Lakers Wire",
+     "u": "https://sports.yahoo.com/nba/articles/lakers-release-injury-report-thursdays-045834613.html"
+    },
+    {
+     "t": "Porter y Bey siguen en duda por enfermedad",
+     "f": "AP / Fox Sports",
+     "u": "https://www.foxsports.com/articles/nba/new-orleans-hosts-los-angeles-after-doncics-40point-outing"
+    },
+    {
+     "t": "Porter no jugó ayer contra Detroit por enfermedad",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-30/michael-porter-jr-illness-downgraded-to-out"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 113.5,
+    "t": "Los Pelicans jugaron anoche, tienen enfermos a Porter y a Bey, dos de sus anotadores, y no han pasado de 110 en sus últimos cinco.",
+    "p": 0.719,
+    "c": 73,
+    "n": "Pelicans menos de 113.5 puntos"
+   }
   }
  },
- "hecho": 1798713601765
+ "hecho": 1798717225364
 }
