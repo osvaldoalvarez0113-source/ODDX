@@ -64,3 +64,5 @@
 {"e":"retira","a":"2026-12-31T22:21:54Z","tipo":"h","key":"nhl/401893040","ts":"2027-01-01T01:00:00Z","t":"Gana Flames","lado":"L","l":null,"por":"si","ver":"9995ebd8a6","h":"66c54496396a9be1"}
 {"e":"resultado","a":"2026-12-31T22:21:54Z","tipo":"p","key":"nba/401910227","ts":"2026-12-31T20:00:00Z","t":"Hawks menos de 126.5 puntos","lado":"UL","l":126.5,"res":0,"fin":"111–128","h":"e5e64e5f5ec16b6a"}
 {"e":"resultado","a":"2026-12-31T22:21:54Z","tipo":"p","key":"nba/401910227","ts":"2026-12-31T20:00:00Z","t":"Bucks menos de 115.5 puntos","lado":"UV","l":115.5,"res":1,"fin":"111–128","h":"943430e63f920e68"}
+{"e":"resultado","a":"2026-12-31T22:51:14Z","tipo":"h","key":"nhl/401893039","ts":"2026-12-31T20:00:00Z","t":"Gana Blues","lado":"V","l":null,"res":1,"fin":"4–2","h":"cb24b3b443061464"}
+{"e":"resultado","a":"2026-12-31T22:51:14Z","tipo":"p","key":"nba/401910228","ts":"2026-12-31T20:00:00Z","t":"Cavaliers gana por más de 6.5","lado":"ML","l":6.5,"res":1,"fin":"123–135","h":"5b1a2ff511f728ef"}
