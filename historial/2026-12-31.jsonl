@@ -61,3 +61,6 @@
 {"e":"resultado","a":"2026-12-31T21:49:21Z","tipo":"p","key":"nhl/401893036","ts":"2026-12-31T19:00:00Z","t":"Gana Hurricanes","lado":"V","l":null,"res":1,"fin":"5–3","h":"f1744a9bd6766959"}
 {"e":"resultado","a":"2026-12-31T21:49:21Z","tipo":"h","key":"nhl/401893037","ts":"2026-12-31T19:00:00Z","t":"Gana Lightning","lado":"L","l":null,"res":0,"fin":"4–1","h":"811ee0e4b7e2f399"}
 {"e":"resultado","a":"2026-12-31T21:49:21Z","tipo":"h","key":"nhl/401893038","ts":"2026-12-31T19:00:00Z","t":"Gana Blue Jackets","lado":"L","l":null,"res":0,"fin":"8–3","h":"97fb8f4c92dd09b6"}
+{"e":"retira","a":"2026-12-31T22:21:54Z","tipo":"h","key":"nhl/401893040","ts":"2027-01-01T01:00:00Z","t":"Gana Flames","lado":"L","l":null,"por":"si","ver":"9995ebd8a6","h":"66c54496396a9be1"}
+{"e":"resultado","a":"2026-12-31T22:21:54Z","tipo":"p","key":"nba/401910227","ts":"2026-12-31T20:00:00Z","t":"Hawks menos de 126.5 puntos","lado":"UL","l":126.5,"res":0,"fin":"111–128","h":"e5e64e5f5ec16b6a"}
+{"e":"resultado","a":"2026-12-31T22:21:54Z","tipo":"p","key":"nba/401910227","ts":"2026-12-31T20:00:00Z","t":"Bucks menos de 115.5 puntos","lado":"UV","l":115.5,"res":1,"fin":"111–128","h":"943430e63f920e68"}
