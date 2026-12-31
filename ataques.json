@@ -191,6 +191,45 @@
     }
    ]
   },
+  "401873156": {
+   "t": 1798718431469,
+   "n1": 1798718431469,
+   "j": {
+    "id": "ML",
+    "l": 4.5
+   },
+   "v": "pasa",
+   "c": "Burrow juega y a Ravens le falta media defensa de atrás",
+   "m": "Burrow y Chase Brown practicaron completo. Ravens va con Brissett y sin Hamilton ni Humphrey, y Bengals gana la división si gana hoy.",
+   "d": [
+    [
+     "Quién juega en Bengals",
+     "Burrow y Brown están sin restricción. Chase y Higgins no salen en el reporte. Faltan el esquinero Hill y el guardia Risner."
+    ],
+    [
+     "Qué pierde Ravens",
+     "Sin Hamilton, Humphrey y Awuzie quedan flojos contra el pase, lo mejor de Bengals. También falta Stanley, que cuida al mariscal. Sobre Wiggins las fuentes no coinciden."
+    ],
+    [
+     "Por qué subió Bengals",
+     "Lo que encontré que lo explica: Lamar Jackson no juega más este año y Ravens perdió a varios de la defensa."
+    ],
+    [
+     "Lo que más preocupa",
+     "Ravens corre muy bien con Henry y a Bengals le corren mucho. Casi todas sus derrotas recientes fueron por 3 o menos."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Bengals",
+     "u": "https://www.bengals.com/news/week-17-2026-injury-report-ravens-bengals"
+    },
+    {
+     "f": "Athlon",
+     "u": "https://athlonsports.com/nfl/predicting-ravens-starting-lineup-and-depth-chart-vs-bengals-for-nfl-week-17"
+    }
+   ]
+  },
   "401878730": {
    "t": 1798657284866,
    "n1": 1798628481538,
@@ -1525,6 +1564,45 @@
     }
    ]
   },
+  "401893040": {
+   "t": 1798718431469,
+   "n1": 1798718431469,
+   "j": {
+    "id": "UL",
+    "l": 3.5
+   },
+   "v": "pasa",
+   "c": "Flames anota poco y no apareció una baja que lo cambie",
+   "m": "Jets saldría con Skinner y su defensa casi completa. Flames viene de hacer 5, pero es de los que menos anota.",
+   "d": [
+    [
+     "Portero de Jets",
+     "Skinner sale como titular en la alineación proyectada, pero todavía no está confirmado."
+    ],
+    [
+     "Defensa de Jets",
+     "Una fuente reciente pone a DeMelo de vuelta; otra lo tiene todavía lesionado. Vilardi, que es delantero, no volvería hoy."
+    ],
+    [
+     "Lo que más preocupa",
+     "Flames crea más peligro del que mete y le hizo 5 a San José en su último juego. Jets viene de recibir 5."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sportsnaut",
+     "u": "https://sportsnaut.com/nhl/winnipeg-jets/lines"
+    },
+    {
+     "f": "Global News",
+     "u": "https://globalnews.ca/news/12209813/flames-play-the-jets-following-coronatos-2-goal-performance/"
+    },
+    {
+     "f": "Illegal Curve",
+     "u": "https://illegalcurve.com/winnipeg-jets-morning-papers-todays-hockey-headlines-december-31-2026"
+    }
+   ]
+  },
   "401910195": {
    "t": 1798401560805,
    "n1": 1798372867598,
@@ -2624,6 +2702,37 @@
     }
    ]
   },
+  "401910226": {
+   "t": 1798718431469,
+   "n1": 1798718431469,
+   "j": {
+    "id": "V",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Wembanyama no sale en el reporte y Hornets sigue sin White",
+   "m": "Wembanyama no aparece como baja ni en duda. Fox y Keldon Johnson faltan, pero OVA ya lo sabía. A Hornets le falta Coby White.",
+   "d": [
+    [
+     "Quién juega en Spurs",
+     "Fuera Fox, Keldon Johnson y Quaintance. Wembanyama está sin aviso de lesión."
+    ],
+    [
+     "Quién juega en Hornets",
+     "White sigue fuera por la ingle. Knueppel ya practica, pero también está fuera."
+    ],
+    [
+     "Lo que más preocupa",
+     "Hornets ganó sus últimos 5 y rebotea mejor. Sin Fox, Spurs tiene un creador menos si el final llega apretado."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Dallas Sports Journal",
+     "u": "https://dallassportsjournal.com/spurs-victor-wembanyama-deaaron-fox-injury-report-hornets/"
+    }
+   ]
+  },
   "401910227": {
    "t": 1798714868679,
    "n1": 1798714868679,
@@ -2732,7 +2841,77 @@
      "u": "https://statchasers.com/nba/teams/sacramento-kings/injuries/"
     }
    ]
+  },
+  "401910232": {
+   "t": 1798718431469,
+   "n1": 1798718431469,
+   "j": {
+    "id": "MV",
+    "l": 8.5
+   },
+   "v": "pasa",
+   "c": "Doncic está libre y Pelicans jugó anoche y perdió otra vez",
+   "m": "Doncic ya no sale en el reporte de Lakers. Pelicans perdió anoche por 18, su novena derrota seguida, y hoy repite.",
+   "d": [
+    [
+     "Quién juega en Lakers",
+     "Doncic volvió el martes de un golpe en el muslo y está libre. Reaves no sale como baja. Carr es probable."
+    ],
+    [
+     "Quién juega en Pelicans",
+     "Anoche faltaron Porter Jr. y Bey por enfermedad. El reporte de hoy de Pelicans no lo encontré; Zion sí jugó anoche."
+    ],
+    [
+     "Lo que más preocupa",
+     "Lakers le ganó dos veces este mes, pero por 8 y por 6: ninguna alcanzaba para esta jugada. Si vuelve Porter Jr., se aprieta más."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Lakers Daily",
+     "u": "https://lakersdaily.com/luka-doncic-off-lakers-injury-report-as-cameron-carr-upgraded-to-probable-vs-pelicans/"
+    },
+    {
+     "f": "TSN",
+     "u": "https://www.tsn.ca/nba/article/pistons-hand-pelicans-their-9th-straight-loss/"
+    }
+   ]
+  },
+  "401910233": {
+   "t": 1798718431469,
+   "n1": 1798718431469,
+   "j": {
+    "id": "PL",
+    "l": 5.5
+   },
+   "v": "pasa",
+   "c": "Shai ya volvió y las bajas de Thunder son viejas",
+   "m": "Shai regresó el martes de un esguince de tobillo y no sale en el reporte. Las cinco bajas de Thunder son las que OVA ya contó.",
+   "d": [
+    [
+     "Quién juega en Thunder",
+     "Fuera Holmgren, Mitchell, Jalen Williams, Wallace y Sorber. Shai no aparece como baja ni en duda."
+    ],
+    [
+     "Quién juega en Heat",
+     "Giannis y Adebayo no salen en el reporte. Solo faltan dos jugadores de contrato doble."
+    ],
+    [
+     "Lo que más preocupa",
+     "Heat tiene uno de los mejores ataques y ya le ganó a Thunder por 10 en noviembre, en Miami. Sin Holmgren, Thunder tiene menos altura para frenar a Giannis."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Dallas Sports Journal",
+     "u": "https://dallassportsjournal.com/thunder-injury-report-shai-gilgeous-alexander-heat/"
+    },
+    {
+     "f": "Yardbarker",
+     "u": "https://www.yardbarker.com/nba/articles/thunder_rule_out_five_players_before_thursdays_heat_game/s1_17810_44780079"
+    }
+   ]
   }
  },
- "hecho": 1798714868679
+ "hecho": 1798718431469
 }
