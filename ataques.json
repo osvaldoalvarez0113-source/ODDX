@@ -2576,7 +2576,54 @@
      "u": "https://www.yardbarker.com/nba/articles/thunder_rule_out_five_players_before_thursdays_heat_game/s1_17810_44780079"
     }
    ]
+  },
+  "401910234": {
+   "t": 1798750708119,
+   "n1": 1798750708119,
+   "j": {
+    "id": "GV",
+    "l": 98.5
+   },
+   "v": "dato",
+   "c": "Brunson, el que más anota en los Knicks, está en duda por el cuello",
+   "m": "La jugada pide puntos de los Knicks y no se sabe si juega Brunson. Anunoby ya está descartado: podrían faltar dos de sus tres mejores anotadores.",
+   "d": [
+    [
+     "Brunson",
+     "Salió en duda en el reporte de hoy por una compresión en el cuello. Es el que más anota y el que más reparte; sin él, lo normal es que los Knicks anoten menos."
+    ],
+    [
+     "Anunoby",
+     "Confirmado fuera por el dedo del pie izquierdo. Anoche fue el mejor anotador del equipo en Utah."
+    ],
+    [
+     "Banca corta",
+     "Tampoco están Shamet ni McBride, y varias listas dan fuera a Clarkson. Si falta Brunson, Alvarado cargaría con el balón."
+    ],
+    [
+     "A favor",
+     "Los Suns tampoco tienen a Brooks, y a Gillespie lo dan fuera por el tobillo. Los dos equipos jugaron anoche."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sports Illustrated",
+     "u": "https://si.com/nba/suns/onsi/jalen-brunson-dillon-brooks-headlines-official-phoenox-suns-new-york-knicks-injury-report"
+    },
+    {
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/new-york-knicks/knicks-jalen-brunson-og-anunoby-injury-suns"
+    },
+    {
+     "f": "RotoWire",
+     "u": "https://rotowire.com/basketball/headlines/jalen-brunson-injury-questionable-thursday-546508"
+    },
+    {
+     "f": "Covers",
+     "u": "https://covers.com/nba/knicks-vs-suns-prediction-picks-dec-31-2026"
+    }
+   ]
   }
  },
- "hecho": 1798747285684
+ "hecho": 1798750708119
 }
