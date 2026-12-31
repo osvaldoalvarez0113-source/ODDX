@@ -1374,27 +1374,27 @@
    ]
   },
   "401893040": {
-   "t": 1798718431469,
+   "t": 1798743571101,
    "n1": 1798718431469,
    "j": {
-    "id": "UL",
-    "l": 3.5
+    "id": "UV",
+    "l": 4.5
    },
    "v": "pasa",
-   "c": "Flames anota poco y no apareció una baja que lo cambie",
-   "m": "Jets saldría con Skinner y su defensa casi completa. Flames viene de hacer 5, pero es de los que menos anota.",
+   "c": "Jets sigue sin Vilardi y Calgary saldría con Wolf",
+   "m": "Lo mejor en contra: a Calgary le han metido unos 4 goles por juego en sus últimos 10. Aun así, Jets necesita 5 y viene de quedarse en cero.",
    "d": [
     [
-     "Portero de Jets",
-     "Skinner sale como titular en la alineación proyectada, pero todavía no está confirmado."
+     "Porteros",
+     "Wolf por Calgary y Skinner por Winnipeg son los que se esperan; no vi confirmado a ninguno."
     ],
     [
-     "Defensa de Jets",
-     "Una fuente reciente pone a DeMelo de vuelta; otra lo tiene todavía lesionado. Vilardi, que es delantero, no volvería hoy."
+     "Ataque de Jets",
+     "Vilardi sigue lesionado, así que falta un centro importante. Connor y Scheifele sí aparecen en la primera línea."
     ],
     [
-     "Lo que más preocupa",
-     "Flames crea más peligro del que mete y le hizo 5 a San José en su último juego. Jets viene de recibir 5."
+     "Defensa de Calgary",
+     "Bahl no vuelve este año. Lleva fuera desde noviembre, así que no es una baja nueva."
     ]
    ],
    "n": [
@@ -1403,12 +1403,8 @@
      "u": "https://sportsnaut.com/nhl/winnipeg-jets/lines"
     },
     {
-     "f": "Global News",
-     "u": "https://globalnews.ca/news/12209813/flames-play-the-jets-following-coronatos-2-goal-performance/"
-    },
-    {
-     "f": "Illegal Curve",
-     "u": "https://illegalcurve.com/winnipeg-jets-morning-papers-todays-hockey-headlines-december-31-2026"
+     "f": "Covers",
+     "u": "https://www.covers.com/sport/hockey/nhl/matchup/382924"
     }
    ]
   },
@@ -2481,36 +2477,36 @@
    ]
   },
   "401910227": {
-   "t": 1798714868679,
+   "t": 1798743571101,
    "n1": 1798714868679,
    "j": {
     "id": "UL",
     "l": 126.5
    },
    "v": "pasa",
-   "c": "Atlanta sigue sin Jalen Johnson y viene anotando poco",
-   "m": "Las bajas de Atlanta son ciertas y le quitan anotación. El peligro es la defensa de Milwaukee, la peor de la liga.",
+   "c": "Falta Johnson, el que más anota y reparte en Atlanta",
+   "m": "La prensa de hoy confirma fuera a Johnson. El peligro sigue siendo la defensa de Milwaukee, la que más puntos permite, y hoy llega muy corta.",
    "d": [
     [
-     "Bajas de Atlanta",
-     "Johnson y Wiggins están fuera: faltan el que más reparte y otro que anota."
+     "Atlanta",
+     "Johnson sigue fuera por el tobillo y Wiggins aparece fuera por el tendón de Aquiles. Alexander-Walker, Okongwu, Daniels y Flemings no salen en la lista de lesionados."
     ],
     [
-     "Ritmo reciente",
-     "En sus últimos ocho juegos Atlanta promedia unos 110 puntos, lejos de los 127 que tumbarían la jugada."
+     "Milwaukee",
+     "Fuera Turner, Jaquez, Rollins y Kuzma. Sin Turner, por dentro podrían anotarles más: es lo mejor que hay en contra."
     ],
     [
-     "Lo que la puede tumbar",
-     "Milwaukee es el equipo que más puntos permite y le faltan Turner y posiblemente otros tres: por ahí Atlanta podría anotar fácil."
+     "Quinteto probable",
+     "Milwaukee saldría con Herro, Burries, Green, Ament y Ware. El de Atlanta no lo vi confirmado."
     ]
    ],
    "n": [
     {
-     "f": "Predictem",
-     "u": "https://www.predictem.com/nba/bucks-at-hawks-nba-prediction-and-best-bet-dec-31/"
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/bucks-vs-hawks-milwaukee-hopes-181819088.html"
     },
     {
-     "f": "iHeart",
+     "f": "Fox Sports 1070",
      "u": "https://foxsports1070.iheart.com/content/2026-12-31-bucks-vs-hawks-injury-report-dec-31/"
     }
    ]
@@ -2590,45 +2586,41 @@
    ]
   },
   "401910232": {
-   "t": 1798733090677,
+   "t": 1798743571101,
    "n1": 1798718431469,
    "j": {
-    "id": "UV",
-    "l": 125.5
+    "id": "MV",
+    "l": 6.5
    },
    "v": "pasa",
-   "c": "Doncic juega, pero Pelicans no viene dejando anotar tanto",
-   "m": "Lo mejor en contra: Doncic volvió con 40 puntos y Pelicans jugó anoche. Aun así, ninguno de sus últimos 5 rivales pasó de 115, y eso no alcanza para tumbarla.",
+   "c": "Doncic está disponible y Pelicans jugó anoche",
+   "m": "Lo mejor en contra: los dos juegos de este mes entre ellos acabaron por 6 y por 8, y Porter y Bey podrían volver. No alcanza para tumbarla.",
    "d": [
     [
-     "Doncic",
-     "No sale lesionado. Volvió el martes con 40 puntos, y Lakers hizo 131 ese día."
+     "Lakers",
+     "Doncic no sale en el reporte de lesionados de hoy y se espera que juegue. Carr está probable, pero juega poco."
     ],
     [
-     "Porter Jr. y Bey",
-     "Los dos siguen en duda por enfermedad. Sin Porter, el que más rebotea, a Pelicans le pueden anotar algo más."
-    ],
-    [
-     "Entre ellos",
-     "Lakers hizo 129 en esta cancha el 3 de diciembre y 111 en su casa el 15."
+     "Pelicans",
+     "Porter y Bey no jugaron anoche en Detroit por enfermedad y hoy están en duda. Si vuelven, Pelicans gana anotación y rebote."
     ],
     [
      "Cansancio",
-     "Pelicans perdió anoche en Detroit y repite hoy; Lakers no juega desde el martes."
+     "Pelicans perdió anoche 97-115 en Detroit y hoy repite en casa; Lakers no jugó ayer."
+    ],
+    [
+     "Entre ellos",
+     "Lakers ganó 129-123 con Doncic y 111-103 sin él: los dos cerca de la línea."
     ]
    ],
    "n": [
     {
-     "f": "FOX Sports / AP",
-     "u": "https://www.foxsports.com/articles/nba/new-orleans-hosts-los-angeles-after-doncics-40point-outing"
+     "f": "ClutchPoints",
+     "u": "https://clutchpoints.com/nba/lakers-news-luka-doncic-playing-tonight-pelicans-injury-report"
     },
     {
      "f": "Sports Mole",
      "u": "https://www.sportsmole.co.uk/basketball/la-lakers/preview/new-orleans-pelicans-vs-los-angeles-lakers-player-props-injury-report-and-prediction--nba_612163.html"
-    },
-    {
-     "f": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/injuries/4542-michael-porter-jr-day-to-day"
     }
    ]
   },
@@ -2668,5 +2660,5 @@
    ]
   }
  },
- "hecho": 1798740217344
+ "hecho": 1798743571101
 }
