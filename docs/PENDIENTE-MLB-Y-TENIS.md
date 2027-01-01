@@ -24,7 +24,8 @@ Tiene: modelo propio con base larga, Kalshi (ganador), Veredicto en 4 pasos, for
 - [ ] Bajas de hoy: retirados y tocados
 - [x] Diseño Noche color dentro del partido
 - [ ] Tarjeta con marcador nuevo (`marcador.js`)
-- [ ] En Hoy sale solo el % del modelo; no entra en su récord (`uno_registro.js`) ni en `tuspicks.js`
+- [x] Su récord y su tarjeta en la portada, aparte del total (1-ene-2027, `scripts/tenis_registro.js`)
+- [ ] En Hoy sale solo el % del modelo; tampoco está en `tuspicks.js`
 - [ ] Reloj en vivo: no existe para tenis
 
 ## MLB

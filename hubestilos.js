@@ -557,6 +557,14 @@ html[data-hub="luz"],html[data-hub="luz"] body{background:#0A0908}
 .L-luz .lz-c>b{font-size:31px;font-weight:300;letter-spacing:-.03em;line-height:1.12}
 .L-luz .lz-c>b i{font-style:normal;font-size:15px;color:#B8AD95;letter-spacing:0}
 .L-luz .lz-c>span{font-size:12px;color:#B8AD95;margin-left:8px;white-space:nowrap}
+.L-luz .lz-d.n5,.L-luz .lz-d.n6{grid-template-columns:repeat(6,1fr)}
+.L-luz .lz-d.n5 .lz-c{grid-column:span 2}
+.L-luz .lz-d.n6 .lz-c{grid-column:span 2}
+.L-luz .lz-d.n5 .lz-c:nth-child(-n+2){grid-column:span 3}
+.L-luz .lz-d.n5 .lz-c:nth-child(n+3),.L-luz .lz-d.n6 .lz-c{padding:11px 12px 13px}
+.L-luz .lz-d.n5 .lz-c:nth-child(n+3)>em,.L-luz .lz-d.n6 .lz-c>em{font-size:18px;right:10px;top:21px}
+.L-luz .lz-d.n5 .lz-c:nth-child(n+3)>b,.L-luz .lz-d.n6 .lz-c>b{font-size:27px}
+.L-luz .lz-d.n5 .lz-c:nth-child(n+3)>span,.L-luz .lz-d.n6 .lz-c>span{margin-left:5px}
 .L-luz .lz-c>s{position:absolute;left:0;bottom:0;height:3px;width:var(--p);background:var(--c);border-radius:0 3px 3px 0;transform-origin:0 50%}
 .L-luz .lz-m{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;padding:0 17px;min-height:46px}
 .L-luz .lz-m div{display:flex;gap:4px}
@@ -1100,8 +1108,13 @@ function ncSiete(){
   var z=ncSieteDe(); if(!z) return '';
   return '<section class="nc-x"><div class="nc-xt"><span>LOS ÚLTIMOS 7 DÍAS</span><span>'+z.n+' jugadas · <i class="nc-ld"></i> decía '+z.lin+'%</span></div>'+z.html+'</section>';
 }
+/* los de la semana por deporte + tenis, que lleva su récord aparte (uno.json → ten.sem, 1-ene-2027): sale en su tarjeta y no suma en el total de 7 días */
+function ncSemDep(){
+  var r=ncRec(), s=r&&r.semdep, t=r&&r.ten&&r.ten.sem, o={}; if(!s&&!t) return null;
+  Object.keys(s||{}).forEach(function(k){ o[k]=s[k]; }); if(t&&t.n) o.ten=t; return o;
+}
 function ncDeps(){
-  var r=ncRec(), s=r&&r.semdep; if(!s) return '';
+  var s=ncSemDep(); if(!s) return '';
   var ks=NC_ORDEN.filter(function(k){ return s[k]&&s[k].n; }); if(!ks.length) return '';
   return '<section class="nc-x"><div class="nc-xt"><span>POR DEPORTE · ESTA SEMANA</span><span></span></div><div class="nc-dg">'+ks.map(function(k){ var o=s[k], p=Math.round(100*o.si/o.n);
     return '<div class="nc-df"><div><span>'+NC_EMO[k]+' '+rvEsc(APPN[k]||'')+'</span><b>'+p+'%</b></div><i><em style="width:'+p+'%;background:'+NC_COL[k]+'"></em></i><small>'+o.si+' de '+o.n+(o.n<10?' · pocas':'')+'</small></div>'; }).join('')+'</div></section>';
@@ -1201,9 +1214,9 @@ function lzSemana(){
   return '<section class="lz-k nc-x7"><div class="lz-h">Últimos 7 días '+Math.round(100*z.si/z.n)+'%<span>'+z.si+' de '+z.n+' · <i>decía '+z.lin+'%</i></span></div>'+z.html+'</section>';
 }
 function lzDeps(){
-  var r=ncRec(), s=r&&r.semdep; if(!s) return '';
+  var s=ncSemDep(); if(!s) return '';
   var ks=NC_ORDEN.filter(function(k){ return s[k]&&s[k].n; }).sort(function(a,b){ return s[b].n-s[a].n; }); if(!ks.length) return '';
-  return '<div class="lz-d">'+ks.map(function(k){ var o=s[k], p=Math.round(100*o.si/o.n);
+  return '<div class="lz-d'+(ks.length>4?' n'+ks.length:'')+'">'+ks.map(function(k){ var o=s[k], p=Math.round(100*o.si/o.n);
     return '<a class="lz-c" href="'+NC_HREF[k]+'" style="--c:'+NC_COL[k]+';--p:'+p+'%"><em>'+NC_EMO[k]+'</em><small>'+rvEsc(APPN[k]||'')+(o.n<10?' · pocas':'')+'</small><b>'+p+'<i>%</i></b><span>'+o.si+' de '+o.n+'</span><s></s></a>'; }).join('')+'</div>';
 }
 function lzManana(ahora){

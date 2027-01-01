@@ -14,12 +14,13 @@
    Los agentes (24-dic-2026, rama lecturas): a cada jugada de OVA se le anota qué decían antes del juego (fi: 'si' los tres de acuerdo, 'div' dividido, 'es' la paran por un dato) con la misma
       función de la app (lector.js → filtros), y en «ag» va el pick propio del agente 1. No cambian qué jugada se guarda: con unas 200 se verá si las que paran fallan más.
    Las top (30-dic-2026): de esas mismas, las 5 al día que enseña Hoy (top.js → elige), con la marca tp en la fila. No son jugadas nuevas.
+   Tenis (1-ene-2027) va aparte, en «ten» (tenis_registro.js): su tarjeta en la portada lee uno.json → ten.sem. No cuenta en «todo».
    5. Aparte, el historial fijo (historial_fijo.js, 21-dic-2026): anota sin borrar nunca cada jugada que sale, cambia o se retira. Si falla, el récord sigue igual.
    Uso: node scripts/uno_registro.js carpeta   (escribe uno-registro.json, todo, y uno.json, lo que lee la app, en la rama «uno») */
 const fs = require('fs'), path = require('path'), f0 = global.fetch;
 /* en el teléfono valores-nba.json se pide al mismo sitio; aquí se lee del repo */
 global.fetch = (u, o) => /^valores-nba\.json/.test(String(u)) ? Promise.resolve(new Response(fs.readFileSync(path.join(__dirname, '../valores-nba.json')))) : f0(u, o);
-const C = require('../calculadora.js'), T = require('../tiempo.js'), U = require('../uno.js'), HF = require('./historial_fijo.js'), LX = require('../lector.js'), TP = require('../top.js');
+const C = require('../calculadora.js'), T = require('../tiempo.js'), U = require('../uno.js'), HF = require('./historial_fijo.js'), LX = require('../lector.js'), TP = require('../top.js'), TN = require('./tenis_registro.js');
 const RAMA = 'https://raw.githubusercontent.com/osvaldoalvarez0113-source/ODDX/lecturas/', idE = k => k.slice(k.lastIndexOf('/') + 1), leeA = async n => { const j = await C.callado(C.pedir(RAMA + n + '?v=' + Date.now())); return (j && j.partidos) || {}; };
 const DIR = process.argv[2] || '.', REG = path.join(DIR, 'uno-registro.json'), VENTANA = 6 * 36e5, DIA = ts => new Date(ts - 6 * 36e5).toISOString().slice(0, 10);   /* día de Houston */
 /* el lado de una fila guardada (uno.js → ladoDe) en los lados de lector.js → ladoJ */
@@ -50,7 +51,7 @@ function resumen(R, ahora) {
   Object.keys(dias).sort().forEach(d => { const x = dias[d]; if (x.some(p => p.res == null) || d >= DIA(ahora)) return; const e = C.escoger(x.filter(p => p.res !== 'x').map(p => ({ g: { key: p.key }, j: p })), true); if (e) mejor.push(e.mejor.j); });
   const fin = l.filter(p => p.res === 0 || p.res === 1).sort((a, b) => b.ts - a.ts);
   return { hecho: ahora, desde: R.desde, todo: suma(l), dep, tipo, tramo, mejor: suma(mejor), verde: suma(l.filter(p => p.dice === 'si')), hembra: Object.assign(suma(hem), { abiertos: hem.filter(p => p.res == null).length }), equi: Object.assign(suma(eq), { abiertos: eq.filter(p => p.res == null).length }), mas: Object.assign(suma(mas), { abiertos: mas.filter(p => p.res == null).length }), caro: Object.assign(suma(car), { abiertos: car.filter(p => p.res == null).length, fil: { si: FI('si', car), div: FI('div', car), es: FI('es', car), med: FI('med', car) } }), fil: { si: FI('si'), div: FI('div'), es: FI('es'), med: FI('med') }, agente: Object.assign(suma(ag), { abiertos: ag.filter(p => p.res == null).length }), muse: museDe(R), top: TP.resumen(l, ahora), abiertos: l.filter(p => p.res == null).length,
-    ayer: ayerDe(l, ahora), siete: sieteDe(l, ahora), semdep: semDep(l, ahora), semana: suma(l.filter(p => p.ts > ahora - 7 * 864e5 && p.ts <= ahora)),
+    ayer: ayerDe(l, ahora), siete: sieteDe(l, ahora), semdep: semDep(l, ahora), ten: TN.resumen(R, ahora, suma, DIA), semana: suma(l.filter(p => p.ts > ahora - 7 * 864e5 && p.ts <= ahora)),
     ult: fin.slice(0, 15).map(p => ({ t: p.t, par: p.par, dep: p.dep, ts: p.ts, p: p.p, c: p.c, res: p.res, fin: p.fin })), prox: l.filter(p => p.res == null).sort((a, b) => a.ts - b.ts).slice(0, 10).map(p => ({ t: p.t, par: p.par, dep: p.dep, ts: p.ts, p: p.p, c: p.c, dice: p.dice })) };
 }
 /* Muse (rama muse): su jugada, su % y su precio de antes del juego. con/dis = cuando fue con la ★ de OVA y cuando no, en los mismos juegos */
@@ -116,6 +117,8 @@ async function correr(ahora) {
   const MJ = await C.callado(C.pedir(RAMA.replace('/lecturas/', '/muse/') + 'muse.json?v=' + Date.now()));
   [['mu', 'j'], ['ms', 's']].forEach(([D, k]) => Object.values((MJ && MJ.juegos) || {}).forEach(z => { const v = R[D][z.key], f = z.t < z.ts ? filaMuse(z, k) : null; if (v && (v.res != null || v.ts <= ahora)) return; if (!f) { if (z.ts > ahora) delete R[D][z.key]; return; } R[D][z.key] = f; }));   /* ms = la que escogió sola, antes de ver a nadie */
   Object.values(R.mu).forEach(f => { if (f.res != null || f.ts <= ahora && f.o) return; const v = R.picks[f.key]; f.o = v ? (v.lado === f.lado && v.l === f.l || LX.ladoJ(f.id) === ladoUno(v.lado) && !LX.cubre(f.id, v.lado) ? 'si' : 'no') : 'nada'; });
+  /* tenis: si algo falla, el récord de los demás sigue igual */
+  try { const t = await TN.correr(R, ahora, u => C.pedir(u)), s = TN.resumen(R, ahora, suma, DIA); console.log('Tenis (aparte): guardé ' + t.puso + ' · quité ' + t.quito + ' · califiqué ' + t.cal + ' · ' + s.todo.si + ' de ' + s.todo.n + ', abiertas ' + s.abiertos); } catch (e) { console.log('::warning::Tenis, récord: falló ' + e.message); }
   const cal = await calificar(R, ahora), res = resumen(R, ahora);
   fs.writeFileSync(REG, JSON.stringify(R)); fs.writeFileSync(path.join(DIR, 'uno.json'), JSON.stringify(res));
   console.log('OVA Uno récord: miré ' + x.juegos + ' juegos que empiezan en 6 horas (a ' + Object.keys(x.corta || {}).length + ' les faltó algo de Kalshi) · guardé ' + puso + ' · quité ' + quito + ' · califiqué ' + cal + ' · total ' + res.todo.si + ' de ' + res.todo.n + ' (esperaba ' + res.todo.esp + ') · abiertos ' + res.abiertos + ' · equilibrada ' + res.equi.si + ' de ' + res.equi.n + ', abiertas ' + res.equi.abiertos + ' · la que más sale ' + res.mas.si + ' de ' + res.mas.n + ', abiertas ' + res.mas.abiertos + ' · tres de acuerdo ' + res.fil.si.si + ' de ' + res.fil.si.n + ', dividido ' + res.fil.div.si + ' de ' + res.fil.div.n + ', la paran ' + res.fil.es.si + ' de ' + res.fil.es.n + ' · buenas pero caras ' + res.caro.si + ' de ' + res.caro.n + ', abiertas ' + res.caro.abiertos + ' · agente ' + res.agente.si + ' de ' + res.agente.n + ', abiertas ' + res.agente.abiertos);
