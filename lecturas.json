@@ -205,12 +205,12 @@
    }
   },
   "401873156": {
-   "t": 1798717225364,
+   "t": 1798763991930,
    "n1": 1798717225364,
    "l": [
-    "Cincinnati sale a cerrar su división: si gana hoy, es campeón de la AFC Norte. Tiene a Joe Burrow sin problemas y recupera a Chase Brown, que no jugó el último partido por el tobillo. Baltimore ya no pelea por nada y juega con Jacoby Brissett, porque Lamar Jackson terminó su temporada por el pulgar.",
-    "Donde más se puede notar es por aire. A los Ravens les faltan Kyle Hamilton, Marlon Humphrey, Chidobe Awuzie y Jaylinn Hawkins, casi toda la gente que cuida los pases largos, y enfrente está uno de los mejores ataques de la liga, que además sabe terminar cuando llega cerca. Nate Wiggins sí vuelve de su golpe en la cabeza y algo ayuda. Sin Ronnie Stanley, a Brissett también lo pueden apurar más por su lado.",
-    "Lo que lo complica es Derrick Henry: Baltimore corre bien y a Cincinnati le corren mucho, así que puede comerse el reloj. Tampoco hay que olvidar que los Ravens vienen perdiendo por muy poco, y que a los Bengals les faltan Dax Hill atrás y Dalton Risner en la línea. En octubre Baltimore se fue arriba al descanso y Cincinnati lo volteó en la segunda mitad. Me lo imagino parecido: peleado un rato y los Bengals despegándose al final, que es cuando los Ravens se caen."
+    "Cincinnati sale a cerrar su división: si gana hoy, es campeón de la AFC Norte. Ya salió su lista de los que no juegan y no trae sorpresas: Joe Burrow, Ja'Marr Chase, Tee Higgins y Chase Brown, que vuelve del tobillo, están para jugar. Baltimore ya no pelea por nada y va con Jacoby Brissett, porque Lamar Jackson terminó su temporada por el pulgar.",
+    "Donde más se puede notar es por aire. Quedaron confirmados fuera Kyle Hamilton, Marlon Humphrey y Chidobe Awuzie, y tampoco está Jaylinn Hawkins: es casi toda la gente que cuida los pases largos de los Ravens. Enfrente está uno de los mejores ataques de la liga, que además sabe terminar cuando llega cerca. Sin Ronnie Stanley, a Brissett también lo pueden apurar más por su lado.",
+    "Lo que lo complica es Derrick Henry: Baltimore corre bien y a Cincinnati le corren mucho, así que puede comerse el reloj. A los Bengals les faltan Dax Hill atrás, Dalton Risner en la línea y dos que apuran al mariscal, Shemar Stewart y Cedric Johnson; subieron a Bud Dupree e Isaiah Foskey para cubrirlos. Me lo imagino peleado un rato y los Bengals despegándose al final, que es cuando los Ravens se caen."
    ],
    "f": {
     "l": [
@@ -284,22 +284,27 @@
    },
    "n": [
     {
+     "t": "Hamilton, Humphrey y Awuzie encabezan la lista de los que no juegan con Baltimore",
+     "f": "WLWT",
+     "u": "https://www.wlwt.com/article/bengals-ravens-inactives-new-years-eve-game-week-17/74819256"
+    },
+    {
+     "t": "Cincinnati no tiene a Hill, Risner, Stewart, Johnson ni Bozeman; subió a Dupree y Foskey",
+     "f": "A to Z Sports",
+     "u": "https://atozsports.com/nfl/cincinnati-bengals-news/bengals-practice-squad-elevations-inactives-new-years-eve-game-against-raven/"
+    },
+    {
      "t": "Chase Brown vuelve con los Bengals, que ganan su división si vencen hoy",
      "f": "ESPN",
      "u": "https://www.espn.com/nfl/story/_/id/50922126/bengals-rb-chase-brown-set-return-vs-ravens"
-    },
-    {
-     "t": "Brissett es el mariscal de Baltimore y Burrow llega sin aviso de lesión",
-     "f": "TheSpread",
-     "u": "https://www.thespread.com/nfl-articles/ravens-vs-bengals-odds-preview-december-31-2026/"
     }
    ],
    "p": {
     "id": "GL",
     "l": 24.5,
-    "t": "Burrow juega con Chase Brown de vuelta y a Baltimore le faltan Hamilton, Humphrey, Awuzie y Hawkins para cuidar el pase.",
-    "p": 0.773,
-    "c": 79,
+    "t": "Burrow tiene a todos sus receptores y a Chase Brown, y ya es oficial que Baltimore juega sin Hamilton, Humphrey ni Awuzie para cuidar el pase.",
+    "p": 0.766,
+    "c": 78,
     "n": "Bengals más de 24.5 puntos"
    }
   },
@@ -2936,12 +2941,12 @@
    }
   },
   "401893041": {
-   "t": 1798727971741,
+   "t": 1798763991930,
    "n1": 1798727971741,
    "l": [
-    "Dallas juega en casa, donde le va bien, pero muy golpeado: no están Jason Robertson ni Mikko Rantanen, los dos que cargan el ataque, y tampoco Tyler Seguin, Matt Duchene ni Radek Faksa. Sin ellos le cuesta más armar jugadas y el gol recae en Wyatt Johnston, que metió los dos en la derrota 2-5 del martes en Ottawa. Su técnico, Glen Gulutzan, dijo que el equipo entero no salió listo ese día.",
-    "Lo que sostiene a Dallas es la defensa: es de los equipos que menos tiros permite, y los Rangers tiran poco y sufren fuera de casa. Nueva York llega con tres victorias seguidas, y Alexis Lafreniere y Adam Fox salen en las líneas previstas. No tiene a Igor Shesterkin, fuera toda la temporada, así que su portería es el punto débil.",
-    "Me imagino a Dallas cuidándose y ganando por poco, más por orden que por goles. Lo que lo complica es que los últimos juegos de los dos han tenido bastantes goles. Se esperan Jake Oettinger y Joonas Korpisalo en la portería, pero ninguno estaba confirmado cuando escribí esto; Korpisalo se reparte los juegos con Dylan Garand."
+    "Dallas juega en casa, donde le va bien, pero golpeado: no están Jason Robertson ni Mikko Rantanen, los dos que cargan el ataque, y tampoco Matt Duchene ni Radek Faksa. La buena es que vuelve Tyler Seguin después de cinco juegos fuera. Arttu Hyry se decide a última hora. Aun así, el gol recae mucho en Wyatt Johnston.",
+    "Lo que sostiene a Dallas es la defensa: es de los equipos que menos tiros permite, y los Rangers tiran poco y sufren fuera de casa. Nueva York llega con tres victorias seguidas, con Alexis Lafreniere y Adam Fox en las líneas previstas, y recupera a Joe Veleno, que no jugaba desde octubre. No tiene a Igor Shesterkin, fuera toda la temporada.",
+    "En la portería se espera a Jake Oettinger con Dallas, sin confirmar. En los Rangers las fuentes no coinciden: unas ponen a Joonas Korpisalo y otra a Dylan Garand. Me imagino a Dallas cuidándose y ganando por poco, más por orden que por goles. Lo que lo complica es que los últimos juegos de los dos han tenido bastantes goles."
    ],
    "f": {
     "l": [
@@ -2954,10 +2959,6 @@
       "operado de la mano, varias semanas fuera"
      ],
      [
-      "Tyler Seguin",
-      "lesión en la parte baja del cuerpo"
-     ],
-     [
       "Matt Duchene",
       "lesión en el abdomen"
      ],
@@ -2968,6 +2969,14 @@
      [
       "Casey DeSmith",
       "en duda, asunto personal"
+     ],
+     [
+      "Tyler Seguin",
+      "disponible, vuelve tras cinco juegos fuera"
+     ],
+     [
+      "Arttu Hyry",
+      "en duda, se decide a última hora"
      ]
     ],
     "v": [
@@ -2989,32 +2998,32 @@
      ],
      [
       "Joe Veleno",
-      "lesión en la parte baja del cuerpo"
+      "disponible, se espera que vuelva"
      ]
     ]
    },
    "n": [
     {
-     "t": "Gulutzan dijo que Robertson estará unas semanas fuera y que no necesita operación.",
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-new-york-rangers-at-dallas-stars-with-line-combinations-12-31-2026/"
+     "t": "Seguin vuelve con Dallas y Hyry se decide a última hora",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/new-york-rangers-dallas-stars-game-preview-december-31-2026"
     },
     {
-     "t": "Casey DeSmith, el segundo portero de Dallas, está en duda por un asunto personal y no estuvo el martes.",
-     "f": "Covers",
-     "u": "https://www.covers.com/sport/hockey/nhl/matchup/382925"
+     "t": "Korpisalo aparece como portero previsto de los Rangers, sin confirmar",
+     "f": "Forever Blueshirts",
+     "u": "https://www.foreverblueshirts.com/rangers-lines"
     },
     {
-     "t": "Los Rangers vienen de ganarle 5-4 a Detroit el martes.",
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/nhl-game-preview-new-york-rangers-at-dallas-stars-with-line-combinations-12-31-2026/"
+     "t": "Otra página espera a Garand en la portería de los Rangers",
+     "f": "Squawka",
+     "u": "https://www.squawka.com/ca/nhl/starting-goalies/"
     }
    ],
    "p": {
     "id": "UL",
     "l": 4.5,
-    "t": "Dallas juega sin Robertson ni Rantanen, sus dos mayores fuentes de gol, y sin tres centros; llegar a cinco goles así es difícil.",
-    "p": 0.78,
+    "t": "Aunque vuelve Seguin, Dallas sigue sin Robertson ni Rantanen, sus dos mayores fuentes de gol; llegar a cinco así es difícil.",
+    "p": 0.756,
     "c": 77,
     "n": "Stars menos de 4.5 goles"
    }
@@ -5167,12 +5176,12 @@
    }
   },
   "401910234": {
-   "t": 1798720819126,
+   "t": 1798763991930,
    "n1": 1798720819126,
    "l": [
-    "Los dos jugaron anoche, así que el cansancio es parejo. Los Suns le ganaron a Philadelphia con 36 de Booker y los Knicks sacaron un juego apretado en Utah. A Phoenix le falta Dillon Brooks por la rodilla: es de los que más anotan y también defiende, así que podrían notarlo por los dos lados. Tampoco está Mark Williams, pero él no ha jugado en todo el año.",
-    "Nueva York viene con sus cinco de siempre: Brunson, Hart, Bridges, Anunoby y Towns no salen entre los lesionados. Les falta McBride, que se quedó fuera de la gira, y eso le quita un tirador a la banca. Su ataque no es gran cosa, pero defiende de lo mejor de la liga, cuida el rebote y suele cerrar bien los partidos.",
-    "Los Suns viven de robar balones y correr. Si los Knicks cuidan la bola, a Phoenix le tocará anotar en media cancha contra esa defensa, con mucho peso sobre Booker. Me imagino un juego trabado y cerrado hasta el final. Lo que lo rompería es otra noche enorme de Booker con las piernas de los Knicks pesadas por el viaje."
+    "Cambió algo importante: los Knicks juegan sin OG Anunoby, por un dedo del pie. Anoche metió 25 en Utah y es de sus mejores defensores, así que se puede notar en los dos lados. Tampoco están Landry Shamet, Miles McBride ni Mohamed Diawara. Jalen Brunson estuvo en duda toda la tarde por el cuello, pero ya lo dieron por disponible.",
+    "Nueva York ya de por sí no anota mucho, y hoy le faltan un titular y dos tiradores de la banca. El peso cae en Brunson, que jugó casi 40 minutos anoche, y en Karl-Anthony Towns. Lo que no cambia es que agarra muchos rebotes y suele cerrar bien los partidos. Sin Anunoby, a Mikal Bridges y a Josh Hart les puede tocar más trabajo para frenar a Devin Booker.",
+    "Los Suns tampoco están completos: falta Dillon Brooks, que anota y defiende, además de Koa Peat y Mark Williams. Booker viene encendido, con 36 ayer, y Phoenix vive de robar balones y correr. Los dos jugaron anoche. Me imagino un juego lento y cerrado. Lo que lo rompería es que los Knicks pierdan muchos balones o que Phoenix, que defiende regular, los deje tirar cómodos."
    ],
    "f": {
     "l": [
@@ -5191,12 +5200,24 @@
     ],
     "v": [
      [
+      "OG Anunoby",
+      "dedo del pie izquierdo"
+     ],
+     [
+      "Landry Shamet",
+      "pantorrilla"
+     ],
+     [
       "Miles McBride",
       "ingle"
      ],
      [
       "Mohamed Diawara",
       "pantorrilla"
+     ],
+     [
+      "Jalen Brunson",
+      "disponible, estaba en duda por el cuello"
      ],
      [
       "Tyler Nickel",
@@ -5206,25 +5227,30 @@
    },
    "n": [
     {
-     "t": "Dillon Brooks sigue fuera por la rodilla; en los Knicks faltan McBride y Diawara, y Nickel está en duda.",
-     "f": "ESPN",
-     "u": "https://www.espn.com/nba/game/_/gameId/401910234"
+     "t": "Brunson pasó de duda a disponible para hoy",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-31/jalen-brunson-neck-upgraded-to-available-vs-phx"
     },
     {
-     "t": "Los dos equipos jugaron el miércoles y se espera a los cinco titulares habituales de los Knicks.",
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/basketball/new-york-knicks/preview/new-york-knicks-vs-phoenix-suns-player-props-injury-report-and-prediction--nba_612175.html"
+     "t": "Anunoby y Shamet no juegan; Anunoby venía de meter 25 en Utah",
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/new-york-knicks/knicks-jalen-brunson-og-anunoby-injury-suns/"
+    },
+    {
+     "t": "Brooks, Peat y Williams siguen fuera con Phoenix",
+     "f": "Roundtable",
+     "u": "https://roundtable.io/sports/nba/knicks/news/knicks-vs-suns-injury-report-knicks-without-two-key-players"
     }
    ],
    "p": {
-    "id": "PV",
-    "l": 5.5,
-    "t": "Los Knicks llegan con sus cinco titulares y una defensa de las mejores, y a los Suns les falta Brooks: es difícil que Phoenix gane por seis o más.",
-    "p": 0.72,
-    "c": 68,
-    "n": "Knicks +5.5"
+    "id": "UV",
+    "l": 114.5,
+    "t": "Los Knicks, que ya anotan poco, juegan sin Anunoby, Shamet ni McBride, y Brunson llega tocado del cuello en la segunda noche seguida.",
+    "p": 0.725,
+    "c": 74,
+    "n": "Knicks menos de 114.5 puntos"
    }
   }
  },
- "hecho": 1798760369552
+ "hecho": 1798763991930
 }
