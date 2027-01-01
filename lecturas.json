@@ -1,125 +1,5 @@
 {
  "partidos": {
-  "401873154": {
-   "t": 1798418398978,
-   "n1": 1798375193734,
-   "l": [
-    "Jacksonville recupera a Trevor Lawrence: pasó el protocolo de conmoción y va de titular, después de que Quinn Ewers sacara el 16-10 contra Houston. Le toca una defensa de Dallas que casi no frena a nadie, sobre todo por tierra, así que lo lógico es que corran mucho y le quiten la presión a Lawrence en su regreso.",
-    "Ya salieron los inactivos y hay una baja grande de cada lado. Travis Hunter no juega por el pulgar, y eso le quita a Jacksonville un esquinero y un receptor: CeeDee Lamb respira. Dallas perdió a Malik Hooker, su profundo, por espasmos en la espalda, y sigue sin Jake Ferguson ni DaRon Bland. Shavon Revel sí juega, a pocos días de operarse un dedo.",
-    "Me lo imagino con puntos de los dos lados y Jacksonville un paso adelante, porque es el único que también defiende y además quita más balones. Lo que no cuadra del todo: los Jaguars vienen anotando más de lo que valían sus yardas, y sin Hunter su defensa baja. Aun así, a Dallas le metieron 30 o más en sus últimos cinco partidos, y ahora le falta otro defensor atrás."
-   ],
-   "f": {
-    "l": [
-     [
-      "Malik Hooker",
-      "fuera: espalda"
-     ],
-     [
-      "Otito Ogbonnia",
-      "fuera: tobillo"
-     ],
-     [
-      "Zacch Pickens",
-      "fuera: inactivo"
-     ],
-     [
-      "Elijah Klein",
-      "fuera: inactivo"
-     ],
-     [
-      "Justin Barron",
-      "fuera: inactivo"
-     ],
-     [
-      "Camden Brown",
-      "fuera: clavícula"
-     ],
-     [
-      "Jake Ferguson",
-      "fuera: lista de lesionados"
-     ],
-     [
-      "DaRon Bland",
-      "fuera: lista de lesionados"
-     ],
-     [
-      "T.J. Bass",
-      "fuera: lista de lesionados"
-     ],
-     [
-      "Tyler Goodson",
-      "disponible: volvió de la lista de lesionados"
-     ]
-    ],
-    "v": [
-     [
-      "Trevor Lawrence",
-      "disponible: pasó el protocolo de conmoción"
-     ],
-     [
-      "Travis Hunter",
-      "fuera: pulgar"
-     ],
-     [
-      "LeQuint Allen Jr.",
-      "fuera: hombro"
-     ],
-     [
-      "Daniel Faalele",
-      "fuera: tobillo"
-     ],
-     [
-      "Bryan Thomas Jr.",
-      "fuera: inactivo"
-     ],
-     [
-      "Albert Regis",
-      "fuera: inactivo"
-     ],
-     [
-      "Kaevon Merriweather",
-      "fuera: inactivo"
-     ],
-     [
-      "Jalen Huskey",
-      "fuera: inactivo"
-     ],
-     [
-      "Zach Durfee",
-      "fuera: oblicuo"
-     ],
-     [
-      "Cole Van Lanen",
-      "fuera: tobillo"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Travis Hunter está inactivo por el pulgar",
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/sunday-night-football-jaguars-cb-travis-hunter-cowboys-s-malik-hooker-are-inactive"
-    },
-    {
-     "t": "Malik Hooker no juega: le dieron espasmos en la espalda",
-     "f": "Dallas Sports Journal",
-     "u": "https://dallassportsjournal.com/cowboys-jaguars-inactives-week-16/"
-    },
-    {
-     "t": "Trevor Lawrence salió del protocolo de conmoción y será titular en Dallas",
-     "f": "NFL.com",
-     "u": "https://nfl.com/news/jaguars-qb-trevor-lawrence-clears-concussion-protocol-will-start-vs-cowboys"
-    }
-   ],
-   "p": {
-    "id": "GV",
-    "l": 24.5,
-    "t": "Vuelve Lawrence contra una defensa que recibió 30 o más en sus últimos cinco juegos y que hoy también pierde a Malik Hooker atrás.",
-    "p": 0.719,
-    "c": 73,
-    "n": "Jaguars más de 24.5 puntos"
-   }
-  },
   "401873155": {
    "t": 1798504738097,
    "n1": 1798458015819,
@@ -377,6 +257,77 @@
     "p": 0.782,
     "c": 80,
     "n": "Brentford o empate"
+   }
+  },
+  "401879182": {
+   "t": 1798799982333,
+   "n1": 1798799982333,
+   "l": [
+    "Leeds en su estadio es otro equipo: todavía no pierde ahí y es donde más ocasiones fabrica. Everton llega con ocho partidos de liga sin ganar y fuera de casa solo ha ganado una vez. Lo que espero es a Leeds empujando y buscando a Calvert-Lewin, que ya lleva 10 goles, y a Everton cuidando el cero y saliendo cuando pueda.",
+    "Lo que lo complica: los dos jugaron hace tres días. En Leeds no está Aaronson, lastimado del pie, y hay varios por decidir a última hora: Stach por las costillas, Okafor, Gudmundsson, Rodon y Longstaff. Si Gudmundsson no sale, es posible que Leeds ataque menos por su lado. Everton pierde a Nørgaard, pero recupera a Grealish, que no podía jugar contra el City, y Armstrong está bien después de unos calambres.",
+    "Ojo con los goles de Leeds: la mitad de los últimos diez cayeron en una sola goleada. No lo veo paseándose, y Everton viene de sacarle un cero a cero al City. Me imagino un partido apretado, con Leeds más cerca de ganarlo y Everton conforme con el empate."
+   ],
+   "f": {
+    "l": [
+     [
+      "Brenden Aaronson",
+      "lesión en el pie"
+     ],
+     [
+      "Anton Stach",
+      "en duda, costillas"
+     ],
+     [
+      "Noah Okafor",
+      "en duda, vuelve de lesión"
+     ],
+     [
+      "Gabriel Gudmundsson",
+      "en duda, lo están cuidando"
+     ],
+     [
+      "Joe Rodon",
+      "en duda"
+     ],
+     [
+      "Sean Longstaff",
+      "en duda, carga de minutos"
+     ]
+    ],
+    "v": [
+     [
+      "Christian Nørgaard",
+      "operado del tendón de Aquiles"
+     ],
+     [
+      "Jack Grealish",
+      "disponible"
+     ],
+     [
+      "Harrison Armstrong",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Grealish vuelve a estar disponible y Armstrong está bien tras los calambres; Nørgaard sigue fuera.",
+     "f": "Premier League",
+     "u": "https://www.premierleague.com/en/news/4814880/everton-team-news-for-2027-opener-at-leeds"
+    },
+    {
+     "t": "Leeds decide a última hora con Stach, Okafor, Rodon, Gudmundsson y Longstaff.",
+     "f": "The Leeds Press",
+     "u": "https://www.theleedspress.com/leeds-united-vs-everton-team-news-as-3-out-5-face-late-calls-55143"
+    }
+   ],
+   "p": {
+    "id": "LX",
+    "l": null,
+    "t": "Leeds no ha perdido en su casa y Everton solo ganó 1 de 9 fuera; con el empate también me sirve.",
+    "p": 0.791,
+    "c": 80,
+    "n": "Leeds o empate"
    }
   },
   "401879186": {
@@ -3028,331 +2979,6 @@
     "n": "Stars menos de 4.5 goles"
    }
   },
-  "401910203": {
-   "t": 1798418398978,
-   "n1": 1798386005733,
-   "l": [
-    "Denver viene en buena racha: tres ganados seguidos, el último en la cancha de Golden State en Navidad, con triple-doble de Jokic y 27 puntos de Murray. Va a querer lo de siempre: que todo pase por Jokic y que Murray remate. Le faltan piezas alrededor: Hachimura ya aparece fuera por enfermedad, y tampoco están DeRozan, Brazile ni Spencer Jones. Derrick Jones Jr. apunta a entrar de titular.",
-    "Indiana cambió mucho desde esta tarde. Siakam no juega por motivos personales y Nesmith tampoco, por el tobillo, y ya estaban sin Haliburton. Encima jugó anoche en Utah y le toca viaje y altura. Quedan Nembhard, Oubre y Zubac para cargar con todo, con suplentes en los puestos de alero.",
-    "Me imagino a Denver mandando y a los Pacers batallando para anotar, más todavía al final, cuando pesen las piernas. Lo que no cuadra es que Denver en casa ha perdido más de lo que ha ganado y también tiene la banca corta. Si el juego se rompe temprano, los suplentes pueden meter puntos fáciles."
-   ],
-   "f": {
-    "l": [
-     [
-      "Rui Hachimura",
-      "fuera, enfermo"
-     ],
-     [
-      "DeMar DeRozan",
-      "fuera, motivos personales"
-     ],
-     [
-      "Trevon Brazile",
-      "fuera, pulgar"
-     ],
-     [
-      "Spencer Jones",
-      "fuera, pulgar"
-     ]
-    ],
-    "v": [
-     [
-      "Pascal Siakam",
-      "fuera, motivos personales"
-     ],
-     [
-      "Aaron Nesmith",
-      "fuera, tobillo"
-     ],
-     [
-      "Johnny Furphy",
-      "fuera, rodilla"
-     ],
-     [
-      "Tyrese Haliburton",
-      "fuera, muslo"
-     ],
-     [
-      "Quenton Jackson",
-      "fuera, pie"
-     ],
-     [
-      "Ben Sheppard",
-      "fuera, rodilla"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Siakam no juega en Denver, por motivos personales",
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-27/pascal-siakam-personal-out-sunday-vs-nuggets"
-    },
-    {
-     "t": "Nesmith tampoco juega; Hachimura y Furphy ya salen como bajas, aunque horas antes otras listas los tenían en duda",
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/nba/pacers/onsi/pacers-to-rest-some-starters-at-nuggets-preview-injuries-lineups-how-to-watch-01mawztv42g2"
-    },
-    {
-     "t": "Indiana ganó anoche en Utah y lleva 2 ganados y 5 perdidos en el segundo juego de noches seguidas.",
-     "f": "NBA.com",
-     "u": "https://www.nba.com/pacers/news/preview-pacers-nuggets-261227"
-    }
-   ],
-   "p": {
-    "id": "UV",
-    "l": 115.5,
-    "t": "Indiana juega sin Siakam, Nesmith ni Haliburton, y anoche jugó en Utah: le quedan pocos que anoten.",
-    "p": 0.693,
-    "c": 71,
-    "n": "Pacers menos de 115.5 puntos"
-   }
-  },
-  "401910204": {
-   "t": 1798418398978,
-   "n1": 1798386005733,
-   "l": [
-    "Curry sigue como probable por el codo derecho, después de perderse dos partidos; no encontré todavía la confirmación de que sale de titular. Con él, Golden State va a mover la pelota y a tirar de tres todo lo que pueda. Draymond Green ya no está en la lista de lesionados. Lo necesitan, porque han perdido seis de sus últimos siete y siguen fuera Butler, Moody, Melton y Porzingis. Lo bueno es que en casa es otro equipo y casi siempre gana.",
-    "Minnesota tiene mejor récord y una de las defensas más duras, pero llega muy golpeada. No está Edwards, y tampoco DiVincenzo ni Jaylen Clark, que son de los que mejor podían perseguir a Curry. Kuminga, que volvería a la cancha de su antiguo equipo, está en duda. Le toca a LaMelo Ball cargar con el ataque. Ojo: sin Edwards han ganado más de lo que han perdido, y fuera de casa les va muy bien.",
-    "Me imagino un juego cerrado que se decide al final. Lo que no cuadra es la defensa de Minnesota: en toda la temporada recibe poco, pero en cuatro de sus últimos cinco le metieron 114 o más. Con Curry en la cancha, veo a los Warriors anotando bien aunque no me fío de quién gana. Si a última hora Curry no juega, esto cambia."
-   ],
-   "f": {
-    "l": [
-     [
-      "Stephen Curry",
-      "en duda, codo (probable)"
-     ],
-     [
-      "Jimmy Butler III",
-      "rodilla"
-     ],
-     [
-      "Moses Moody",
-      "rodilla"
-     ],
-     [
-      "De'Anthony Melton",
-      "rodilla"
-     ],
-     [
-      "Kristaps Porzingis",
-      "fuera del equipo, esperando cambio"
-     ],
-     [
-      "Draymond Green",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Anthony Edwards",
-      "rodilla"
-     ],
-     [
-      "Donte DiVincenzo",
-      "tendón de Aquiles"
-     ],
-     [
-      "Jaylen Clark",
-      "muslo"
-     ],
-     [
-      "Bones Hyland",
-      "tobillo"
-     ],
-     [
-      "Joan Beringer",
-      "rodilla"
-     ],
-     [
-      "Terrence Shannon Jr.",
-      "muñeca"
-     ],
-     [
-      "Jonathan Kuminga",
-      "en duda, pie"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Los Warriors tienen a Curry como probable y Draymond Green salió de la lista de lesionados",
-     "f": "TalkBasket",
-     "u": "https://www.talkbasket.net/236662-steph-curry-injury-update-ahead-of-timberwolves"
-    },
-    {
-     "t": "Kuminga está en duda; no jugó en la derrota de Navidad contra Oklahoma City.",
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/minnesota-timberwolves/dec-kuminga-announcement-before-warriors-game"
-    },
-    {
-     "t": "Minnesota no tiene a Edwards, DiVincenzo ni Clark; en octubre los Warriors le ganaron 119-114 con 44 de Curry.",
-     "f": "Squawka",
-     "u": "https://www.squawka.com/ca/news/nba/timberwolves-vs-warriors-prediction-team-news/"
-    }
-   ],
-   "p": {
-    "id": "ninguna",
-    "l": null,
-    "t": "Solo queda escoger ganador, y eso depende de Curry, que todavía no está confirmado."
-   }
-  },
-  "401910205": {
-   "t": 1798421989400,
-   "n1": 1798386005733,
-   "l": [
-    "Cambió bastante desde la primera lectura: LeBron James no juega, le están cuidando la espalda. Y Embiid, que parecía fuera, subió a duda por el tobillo; a esta hora no está confirmado. Si no sale, lo normal es que empiece Adem Bona. La pelota va a ser de Maxey, Edgecombe y Jaylen Brown.",
-    "Los Clippers están peor: anoche perdieron por 22 contra Memphis y hoy vuelven a jugar sin Garland, Ingram, Beal, Isaiah Jackson, Jordan Miller ni Baba Miller. Al novato Keaton Wagler le toca llevar el ataque casi sin ayuda, y ya venían siendo un equipo al que le cuesta anotar.",
-    "Me imagino a Philadelphia mandando, pero sin LeBron ya no lo veo tan cómodo, y viene muy irregular. Lo que sí veo claro es que a los Clippers les va a costar hacer puntos. Lo que podría dañarlo es una noche encendida de triples de Strus y compañía, o que la defensa de los 76ers se relaje como en Charlotte y Houston."
-   ],
-   "f": {
-    "l": [
-     [
-      "Darius Garland",
-      "tobillo"
-     ],
-     [
-      "Brandon Ingram",
-      "talón"
-     ],
-     [
-      "Isaiah Jackson",
-      "enfermo"
-     ],
-     [
-      "Bradley Beal",
-      "rodilla"
-     ],
-     [
-      "Jordan Miller",
-      "hombro"
-     ],
-     [
-      "Baba Miller",
-      "pie"
-     ]
-    ],
-    "v": [
-     [
-      "LeBron James",
-      "espalda"
-     ],
-     [
-      "Joel Embiid",
-      "en duda, tobillo"
-     ],
-     [
-      "Ariel Hukporti",
-      "tendón de Aquiles"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "LeBron James no juega hoy: le cuidan la espalda baja y la ciática.",
-     "f": "Philadelphia Inquirer",
-     "u": "https://www.inquirer.com/sixers/lebron-james-nba-los-angeles-clippers-lakers-christmas-joel-embiid-20261227.html"
-    },
-    {
-     "t": "Embiid mejoró a duda por el tobillo izquierdo; faltó a los últimos tres juegos.",
-     "f": "RotoWire",
-     "u": "https://www.rotowire.com/basketball/headlines/joel-embiid-injury-upgraded-to-questionable-sunday-545805"
-    },
-    {
-     "t": "Los Clippers salen con Wagler, Sanders, Strus, Gordon y Lopez, sin Garland ni Ingram.",
-     "f": "RotoWire",
-     "u": "https://www.rotowire.com/basketball/nba-lineups.php"
-    }
-   ],
-   "p": {
-    "id": "UL",
-    "l": 111.5,
-    "t": "A los Clippers les faltan Garland, Ingram y Beal, jugaron anoche y el ataque queda en manos del novato Wagler.",
-    "p": 0.714,
-    "c": 73,
-    "n": "Clippers menos de 111.5 puntos"
-   }
-  },
-  "401910206": {
-   "t": 1798421989400,
-   "n1": 1798389577062,
-   "l": [
-    "Ya es seguro: Doncic no juega, por segundo partido seguido, por el muslo derecho. Austin Reaves estaba en duda por enfermedad, pero va a jugar, y le toca cargar con el ataque sin estar al cien. Tampoco está Carr. Los Lakers vienen de sus primeras dos derrotas seguidas.",
-    "Memphis llega con tres victorias seguidas, defiende muy bien y es de los mejores fuera de casa. Cuenta con Cameron Boozer y con Zach Edey, que estorba mucho cerca del aro. Lo que lo complica son las piernas, porque jugó anoche, y una banca más corta: faltan Post, Kris Murray, Jerome, Jackson y Lopez.",
-    "Me imagino un partido trabado y parejo, con los Lakers sufriendo para anotar. En noviembre ganaron en Memphis en un juego de pocos puntos, y eso que Doncic tuvo una noche enorme. Lo que podría cambiarlo es que a Memphis se le acaben las piernas en el último cuarto y los Lakers corran."
-   ],
-   "f": {
-    "l": [
-     [
-      "Luka Doncic",
-      "golpe en el muslo derecho"
-     ],
-     [
-      "Cameron Carr",
-      "cadera derecha"
-     ],
-     [
-      "Austin Reaves",
-      "disponible"
-     ]
-    ],
-    "v": [
-     [
-      "Ty Jerome",
-      "muslo (isquiotibial)"
-     ],
-     [
-      "GG Jackson",
-      "pie"
-     ],
-     [
-      "Karim Lopez",
-      "muslo (isquiotibial)"
-     ],
-     [
-      "Richie Saunders",
-      "rodilla"
-     ],
-     [
-      "Quinten Post",
-      "tobillo"
-     ],
-     [
-      "Kris Murray",
-      "espalda"
-     ],
-     [
-      "Lawson Lovering",
-      "en duda, dedo del pie"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Doncic queda fuera por segundo juego seguido por el muslo derecho.",
-     "f": "RotoWire",
-     "u": "https://www.rotowire.com/basketball/headlines/luka-doncic-injury-sidelined-again-sunday-545795"
-    },
-    {
-     "t": "Reaves estaba en duda por enfermedad, pero va a jugar.",
-     "f": "RotoWire",
-     "u": "https://www.rotowire.com/basketball/headlines/austin-reaves-news-will-play-sunday-545813"
-    },
-    {
-     "t": "Memphis tiene disponibles a Zach Edey y a Cameron Boozer.",
-     "f": "Wire Report",
-     "u": "https://wire.report/article/grizzlies-bring-zach-edey-and-cameron-boozer-into-sunday-mat-2026-12-27"
-    }
-   ],
-   "p": {
-    "id": "UL",
-    "l": 118.5,
-    "t": "Doncic está fuera confirmado, Reaves juega enfermo y enfrente está la defensa de Memphis, con Edey cuidando el aro.",
-    "p": 0.708,
-    "c": 71,
-    "n": "Lakers menos de 118.5 puntos"
-   }
-  },
   "401910207": {
    "t": 1798501156261,
    "n1": 1798454419171,
@@ -5250,7 +4876,228 @@
     "c": 74,
     "n": "Knicks menos de 114.5 puntos"
    }
+  },
+  "401910235": {
+   "t": 1798799982333,
+   "n1": 1798799982333,
+   "l": [
+    "Son el mejor y uno de los peores. San Antonio defiende como casi nadie y Washington es de los que más batalla para anotar, así que ahí está el partido: cada canasta de los Wizards les va a costar. Trae Young y el novato Dybantsa tendrán que inventar casi todo.",
+    "Y les falta ayuda. No está Kyshawn George, el que les daba 18 puntos por juego, y Sarr está en duda por el pulgar; si no juega, es posible que Wembanyama tenga todavía más libre la pintura. Riley también está en duda por migraña. Ojo: una previa dice que Anthony Davis ya fue cambiado a Golden State, aunque en los números del equipo todavía aparece.",
+    "Lo que puede aflojar a los Spurs es el cansancio: jugaron anoche en Charlotte, con 31 puntos de Wembanyama, y es su tercer juego en cuatro noches. No encontré que vayan a descansar a alguien, pero conviene revisarlo antes. Siguen sin Fox ni Keldon Johnson. Me imagino a San Antonio mandando desde temprano y a Washington con ratos largos sin anotar."
+   ],
+   "f": {
+    "l": [
+     [
+      "Kyshawn George",
+      "ingle"
+     ],
+     [
+      "Draymond Green",
+      "fuera del equipo mientras buscan cambio"
+     ],
+     [
+      "Justin Champagnie",
+      "pie"
+     ],
+     [
+      "Kristaps Porzingis",
+      "fuera"
+     ],
+     [
+      "Moses Moody",
+      "rodilla"
+     ],
+     [
+      "Jamir Watkins",
+      "rodilla"
+     ],
+     [
+      "Alex Sarr",
+      "en duda, pulgar"
+     ],
+     [
+      "Will Riley",
+      "en duda, migraña"
+     ]
+    ],
+    "v": [
+     [
+      "De'Aaron Fox",
+      "muslo"
+     ],
+     [
+      "Keldon Johnson",
+      "muslo"
+     ],
+     [
+      "Jayden Quaintance",
+      "rodilla"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Los Spurs juegan su tercer partido en cuatro noches; Wembanyama jugó anoche y metió 31.",
+     "f": "IBTimes",
+     "u": "https://www.ibtimes.com.au/wembanyama-spurs-wizards-new-years-day-preview-1882625"
+    },
+    {
+     "t": "George sigue fuera y Sarr y Riley están en duda.",
+     "f": "iHeartSports",
+     "u": "https://www.newsbreak.com/iheartsports-399562707/5101999776563-spurs-vs-wizards-injury-report-jan-1"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 108.5,
+    "t": "Washington juega sin George, uno de sus mejores anotadores, y enfrente tiene a la segunda mejor defensa de la liga.",
+    "p": 0.708,
+    "c": 72,
+    "n": "Wizards menos de 108.5 puntos"
+   }
+  },
+  "401910236": {
+   "t": 1798799982333,
+   "n1": 1798799982333,
+   "l": [
+    "Este pinta para partido de defensas. Las dos están entre las mejores cinco y los dos ataques están en la parte baja. Además a los dos les falta su estrella: Detroit no tiene a Cade Cunningham y Orlando no tiene a Franz Wagner ni a Paolo Banchero.",
+    "La diferencia es que Detroit ya jugó más de la mitad de sus partidos sin Cunningham, y ha ganado cuatro de los últimos cinco. A Orlando le duele más lo de Wagner: era el que más anotaba y el que más repartía, así que Bane y Suggs cargan con todo. Detroit roba muchos balones y corre con eso, justo lo que más le puede doler a un equipo sin su organizador.",
+    "Lo que no cuadra es que el Magic fuera de casa ha sido muy bueno, ya ganó en Detroit en noviembre y anoche le metió 135 a Indiana sin sus figuras. Pero jugó anoche y los Pistons tienen dos días de descanso. Orlando agarra mejor los rebotes y cierra bien, así que lo veo peleado hasta el final, con Detroit un poco arriba."
+   ],
+   "f": {
+    "l": [
+     [
+      "Cade Cunningham",
+      "rodilla"
+     ],
+     [
+      "John Collins",
+      "tobillo"
+     ],
+     [
+      "Taurean Prince",
+      "rodilla"
+     ]
+    ],
+    "v": [
+     [
+      "Franz Wagner",
+      "tobillo"
+     ],
+     [
+      "Paolo Banchero",
+      "tobillo"
+     ],
+     [
+      "Goga Bitadze",
+      "fuera toda la temporada, pectoral"
+     ],
+     [
+      "Jonathan Isaac",
+      "rodilla"
+     ],
+     [
+      "Noah Penda",
+      "muslo"
+     ],
+     [
+      "Izaiyah Nelson",
+      "tobillo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Wagner y Banchero no juegan; tampoco Cunningham ni Collins por Detroit.",
+     "f": "Roundtable",
+     "u": "https://roundtable.io/sports/nba/magic/news/magic-vs-pistons-preview-tv-info-injury-reports-and-more"
+    },
+    {
+     "t": "Orlando jugó anoche y le ganó 135-110 a Indiana.",
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401910236/magic-pistons"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 1.5,
+    "t": "Orlando viene de jugar anoche y no tiene a Wagner ni a Banchero, contra un Detroit descansado y en su casa.",
+    "p": 0.742,
+    "c": 71,
+    "n": "Pistons +1.5"
+   }
+  },
+  "401910237": {
+   "t": 1798799982333,
+   "n1": 1798799982333,
+   "l": [
+    "Los Clippers han ganado un solo juego fuera en toda la temporada y llegan a Toronto después de perder anoche en Cleveland. Su problema está debajo del aro: ahí les hacen mucho daño, y es justo por donde Toronto lastima, además de los balones que roba. Y en el último cuarto los Clippers se suelen caer.",
+    "Toronto tampoco está entero. Sigue sin Scottie Barnes, su mejor anotador, y están en duda Quickley por un dedo y Poeltl por las costillas. Sin Quickley, Shead tendría que llevar el juego; sin Poeltl, los rebotes ya no serían tan claros y a los Clippers les caerían más puntos fáciles. Lo bueno es que RJ Barrett metió 35 en el último, una victoria sobre Washington.",
+    "Del otro lado, Garland volvió anoche, metió 23 y no empezó la segunda mitad; una fuente dice que le molestaba el tobillo, aunque ESPN no lo pone como lesionado. Tampoco está seguro que Ingram juegue dos noches seguidas. Si los Clippers andan bien de tres pueden pelearlo, porque a Toronto le tiran bien de ahí. Aun así, veo a Toronto sacándolo en la segunda mitad."
+   ],
+   "f": {
+    "l": [
+     [
+      "Scottie Barnes",
+      "rodilla"
+     ],
+     [
+      "Kawhi Leonard",
+      "operado de la rodilla"
+     ],
+     [
+      "Trayce Jackson-Davis",
+      "tobillo"
+     ],
+     [
+      "Immanuel Quickley",
+      "en duda, dedo"
+     ],
+     [
+      "Jakob Poeltl",
+      "en duda, costillas"
+     ]
+    ],
+    "v": [
+     [
+      "Bradley Beal",
+      "rodilla"
+     ],
+     [
+      "Jordan Miller",
+      "hombro"
+     ],
+     [
+      "Darius Garland",
+      "en duda, tobillo"
+     ],
+     [
+      "Baba Miller",
+      "en duda, pie"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Garland jugó anoche con el tobillo tocado y no se sabe si repite; Quickley y Poeltl están en duda.",
+     "f": "IBTimes",
+     "u": "https://www.ibtimes.com.au/raptors-clippers-first-three-game-winning-streak-1882623"
+    },
+    {
+     "t": "Los Clippers perdieron 135-123 anoche en Cleveland.",
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game?gameId=401910237"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 1.5,
+    "t": "Los Clippers ganaron 1 de 17 fuera y jugaron anoche en Cleveland; Toronto llega con dos días de descanso.",
+    "p": 0.778,
+    "c": 77,
+    "n": "Raptors +1.5"
+   }
   }
  },
- "hecho": 1798763991930
+ "hecho": 1798799982333
 }
