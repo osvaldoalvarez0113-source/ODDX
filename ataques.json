@@ -1,44 +1,5 @@
 {
  "partidos": {
-  "401873154": {
-   "t": 1798419586762,
-   "n1": 1798387221717,
-   "j": {
-    "id": "PV",
-    "l": 1.5
-   },
-   "v": "pasa",
-   "c": "Lawrence está activo y a Dallas le falta Hooker atrás",
-   "m": "Lo mejor en contra es que Jacksonville sale sin Travis Hunter y sin su tackle derecho. No alcanza: su mariscal juega y Dallas también tiene bajas en defensa.",
-   "d": [
-    [
-     "Mariscal",
-     "Confirmado: Lawrence está activo tras perderse el juego anterior por conmoción."
-    ],
-    [
-     "Bajas de Jacksonville",
-     "Hunter, por el pulgar, y Faalele, el tackle derecho, no juegan. Es lo que más pesa en contra."
-    ],
-    [
-     "Bajas de Dallas",
-     "Hooker, por la espalda, y dos hombres de la línea defensiva, Ogbonnia y Pickens, están fuera."
-    ],
-    [
-     "Ojo con el nombre",
-     "El Bryan Thomas Jr. que no juega es un ala defensiva, no el receptor Brian Thomas Jr."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Jaguars.com",
-     "u": "https://www.jaguars.com/news/in-and-out-2026-week-16-lawrence-active-hunter-and-faalele-inactive-for-jaguars-vs-cowboys"
-    },
-    {
-     "f": "Dallas Sports Journal",
-     "u": "https://dallassportsjournal.com/cowboys-jaguars-inactives-week-16/"
-    }
-   ]
-  },
   "401873155": {
    "t": 1798502414256,
    "n1": 1798459170808,
@@ -1162,81 +1123,100 @@
     }
    ]
   },
-  "401910204": {
-   "t": 1798419586762,
-   "n1": 1798387221717,
+  "401893044": {
+   "t": 1798801176672,
+   "n1": 1798801176672,
    "j": {
-    "id": "PV",
-    "l": 7.5
+    "id": "UV",
+    "l": 4.5
    },
    "v": "pasa",
-   "c": "A Minnesota le faltan seis, pero siguen sus titulares grandes",
-   "m": "Lo mejor en contra es que Minnesota viene muy corto de escoltas y Curry apunta a jugar. No alcanza para darle una paliza: Warriors tampoco está completo.",
+   "c": "Devils viene sin gol; ojo con el portero de Ducks",
+   "m": "Devils no llegó a cinco goles en sus últimos cinco juegos. El riesgo es que Ducks permite mucho y pondría a un portero recién subido.",
    "d": [
     [
-     "Bajas de Minnesota",
-     "Fuera Edwards, DiVincenzo, Shannon, Hyland, Clark y Beringer. Kuminga está en duda."
+     "Portero de Ducks",
+     "La NHL dice que empieza Brossoit, subido el lunes por la lesión de Husso. Otro medio pone a Dostal: confírmalo."
     ],
     [
-     "Quién le queda",
-     "Ball, Dosunmu, McDaniels y Gobert no salen en el reporte de bajas."
+     "Luke Hughes",
+     "Practicó el jueves y se espera que vuelva. Eso ayuda al ataque de Devils, en contra de esta jugada."
     ],
     [
-     "Warriors",
-     "Curry sale como probable por el codo. Butler, Moody, Melton y Porzingis no juegan."
-    ],
-    [
-     "El precio",
-     "Se movió hacia Warriors. Puede ser por tantas bajas de Minnesota, pero no vi una noticia que lo confirme."
+     "Defensa de Devils",
+     "Siguen fuera Pesce y Silaev, pero eso toca más lo que le anotan que lo que anota."
     ]
    ],
    "n": [
     {
-     "f": "Reporte oficial NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_06_45PM.pdf"
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/new-jersey-devils-anaheim-ducks-game-preview-january-1-2027"
     },
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/warriors-vs-timberwolves-injury-report-184938059.html"
+     "f": "NJ Hockey Now",
+     "u": "https://newjerseyhockeynow.com/devils-game-42-projected-lines-how-to-watch-vs-ducks/"
     }
    ]
   },
-  "401910206": {
-   "t": 1798419586762,
-   "n1": 1798387221717,
+  "401893045": {
+   "t": 1798801176672,
+   "n1": 1798801176672,
    "j": {
     "id": "PL",
-    "l": 9.5
+    "l": 1.5
    },
-   "v": "opinion",
-   "c": "Doncic no juega y ahora Reaves está en duda por enfermo",
-   "m": "Lo de OVA es cierto, pero Lakers puede quedarse sin sus dos que crean juego. Sin Doncic en Navidad perdió por 22, y ese día Reaves sí jugó.",
+   "v": "pasa",
+   "c": "Juegan Celebrini y Smith; nada la tumba",
+   "m": "Sharks llega casi completo y Flyers sigue sin Tippett. El portero de casa es la única duda, y no alcanza para pararla.",
    "d": [
     [
-     "Doncic",
-     "Ya está descartado por el golpe en el muslo derecho."
+     "Celebrini",
+     "Faltó a la práctica solo por descanso y se espera que juegue."
     ],
     [
-     "Reaves",
-     "Es lo nuevo: pasó a dudoso por enfermedad. El técnico dijo que va a tratar de jugar."
+     "Portero de Sharks",
+     "Sale en la lista Nedeljkovic. Askarov ya practicó completo, pero sigue día a día con la mano."
     ],
     [
-     "Memphis",
-     "Cierto: Jerome está fuera y el equipo jugó ayer. Pippen Jr. y Murray están en duda por la espalda."
-    ],
-    [
-     "A favor de OVA",
-     "Si Reaves juega y Pippen Jr. no, esta razón pierde fuerza. No vi las alineaciones confirmadas."
+     "Misa",
+     "Practicó completo y podría volver tras perderse tres juegos."
     ]
    ],
    "n": [
     {
-     "f": "Heavy: Reaves y Doncic",
-     "u": "https://heavy.com/sports/nba/los-angeles-lakers/lakers-austin-reaves-illness-luka-doncic-out/"
-    },
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/philadelphia-flyers-san-jose-sharks-game-preview-january-1-2027"
+    }
+   ]
+  },
+  "401893046": {
+   "t": 1798801176672,
+   "n1": 1798801176672,
+   "j": {
+    "id": "GV",
+    "l": 2.5
+   },
+   "v": "pasa",
+   "c": "Kaprizov juega y Penguins jugó anoche",
+   "m": "La estrella de Wild está lista y Penguins llega de recibir seis goles ayer en Ottawa. No encontré una razón seria en contra.",
+   "d": [
+    [
+     "Kaprizov",
+     "No practicó el miércoles, pero el jueves entrenó completo y va a jugar."
+    ],
+    [
+     "Portero de Penguins",
+     "Lo probable es Murashov, porque Silovs jugó anoche. Llega más fresco que el equipo."
+    ],
+    [
+     "Bajas de Wild",
+     "Faltan Trenin y Bogosian, que no son los que cargan el ataque."
+    ]
+   ],
+   "n": [
     {
-     "f": "Reporte oficial NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_06_45PM.pdf"
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/minnesota-wild-pittsburgh-penguins-game-preview-january-1-2027"
     }
    ]
   },
@@ -2206,7 +2186,77 @@
      "u": "https://clutchpoints.com/nba/new-york-knicks/is-jalen-brunson-playing-tonight-knicks-suns-injury-report"
     }
    ]
+  },
+  "401910236": {
+   "t": 1798801176672,
+   "n1": 1798801176672,
+   "j": {
+    "id": "PL",
+    "l": 1.5
+   },
+   "v": "pasa",
+   "c": "Wagner y Banchero siguen fuera; Magic jugó ayer",
+   "m": "Las bajas de Magic se confirman y llega con juego de anoche. Pistons tampoco tiene a Cunningham, pero lleva tiempo jugando sin él.",
+   "d": [
+    [
+     "Bajas de Magic",
+     "Wagner y Banchero están fuera por el tobillo: faltan sus dos mejores anotadores."
+    ],
+    [
+     "Cansancio",
+     "Magic ganó ayer en Indiana y hoy juega otra vez; Pistons no juega desde el miércoles."
+    ],
+    [
+     "Lo que va en contra",
+     "A Pistons le faltan Cunningham y Collins, y Magic ya le ganó en Detroit en noviembre."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Roundtable",
+     "u": "https://roundtable.io/sports/nba/magic/news/magic-vs-pistons-preview-tv-info-injury-reports-and-more"
+    },
+    {
+     "f": "96.9 The Game",
+     "u": "https://969thegame.iheart.com/content/2027-01-01-magic-vs-pistons-injury-report-jan-1/"
+    }
+   ]
+  },
+  "401910237": {
+   "t": 1798801176672,
+   "n1": 1798801176672,
+   "j": {
+    "id": "ML",
+    "l": 1.5
+   },
+   "v": "dato",
+   "c": "Quickley y Poeltl siguen en duda",
+   "m": "Raptors ya no tiene a Barnes ni a Leonard. Si tampoco juegan Quickley y Poeltl, cambia mucho el equipo que tiene que ganar.",
+   "d": [
+    [
+     "Quickley",
+     "En duda por un dedo. Es el que más reparte: sin él podría costarles más armar el ataque."
+    ],
+    [
+     "Poeltl",
+     "En duda por las costillas. Es el que más rebotea: sin él, el rival puede anotar más cerca del aro."
+    ],
+    [
+     "A favor",
+     "Clippers perdió anoche en Cleveland y repite hoy; Raptors descansó."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Hoops Nightly",
+     "u": "https://hoopsnightly.com/games/2027-01-01-lac-at-tor"
+    },
+    {
+     "f": "iHeartSports",
+     "u": "https://www.newsbreak.com/iheartsports-399562707/5101999772136-clippers-vs-raptors-injury-report-jan-1"
+    }
+   ]
   }
  },
- "hecho": 1798765147505
+ "hecho": 1798801176672
 }
