@@ -117,6 +117,49 @@
     }
    ]
   },
+  "401879182": {
+   "t": 1798804755829,
+   "n1": 1798804755829,
+   "j": {
+    "id": "LX",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Leeds no tiene lesionados nuevos y sigue sin perder en casa",
+   "m": "Everton recupera a Grealish y llega casi completo, pero no gana hace ocho de liga. A Leeds no le falta ninguno de sus hombres clave.",
+   "d": [
+    [
+     "Leeds",
+     "Farke no reportó lesiones nuevas. Aaronson y Joseph siguen fuera. Trafford y Calvert-Lewin salen en las alineaciones probables."
+    ],
+    [
+     "Dudas en Leeds",
+     "Okafor, Rodon, Stach y Gudmundsson vienen de molestias o de poco ritmo y se deciden tarde. Puede haber cambios en defensa."
+    ],
+    [
+     "Everton",
+     "Solo falta Nørgaard. Vuelve Grealish, que no podía jugar contra el City, y Armstrong está bien tras sus calambres."
+    ],
+    [
+     "Cómo llegan",
+     "Leeds ganó 5-0 en Hull y Everton empató 0-0 con el City, los dos el martes: el descanso es igual."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Premier League",
+     "u": "https://www.premierleague.com/en/news/4814880/everton-team-news-for-2027-opener-at-leeds"
+    },
+    {
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/leeds-vs-everton-lineups-team-news-okafor-grealish-1-january.html"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/soccer/articles/leeds-united-predicted-xi-vs-073700381.html"
+    }
+   ]
+  },
   "401879186": {
    "t": 1798570836148,
    "n1": 1798542022116,
@@ -391,45 +434,6 @@
     {
      "f": "The False 9",
      "u": "https://thefalse9.com/2026/12/aston-villa-vs-liverpool-confirmed-lineups-30-december.html"
-    }
-   ]
-  },
-  "401893013": {
-   "t": 1798455668186,
-   "n1": 1798455668186,
-   "j": {
-    "id": "L",
-    "l": null
-   },
-   "v": "opinion",
-   "c": "Sabres sin Norris, Samuelsson ni Ostlund, y con portero sin definir",
-   "m": "La racha es real, pero tres de sus últimas cinco fueron por un gol. Le faltan piezas y Red Wings crea más peligro de lo que dicen sus goles.",
-   "d": [
-    [
-     "Portero de Sabres",
-     "Luukkonen, el que aparece para hoy, probablemente no juega. El equipo no ha dicho si va Ellis o Lyon."
-    ],
-    [
-     "Bajas nuevas",
-     "Norris se lastimó el sábado y estará fuera un tiempo. Samuelsson y Ostlund todavía no entrenan con el grupo; Kulich se decide hoy."
-    ],
-    [
-     "Ocasiones",
-     "Red Wings genera más de lo que anota y concede menos que Sabres. Buffalo mete más de lo que crea."
-    ],
-    [
-     "A favor de Sabres",
-     "Lleva siete victorias seguidas, la última con Ellis en el arco, y Thompson no aparece lesionado."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Buffalo Sabres",
-     "u": "https://www.nhl.com/sabres/news/buffalo-sabres-practice-braden-schneider-norris-upl"
-    },
-    {
-     "f": "The Hockey News / Yahoo",
-     "u": "https://sports.yahoo.com/nhl/articles/sabres-streak-reaches-seven-lose-234754133.html"
     }
    ]
   },
@@ -2256,7 +2260,89 @@
      "u": "https://www.newsbreak.com/iheartsports-399562707/5101999772136-clippers-vs-raptors-injury-report-jan-1"
     }
    ]
+  },
+  "401910238": {
+   "t": 1798804755829,
+   "n1": 1798804755829,
+   "j": {
+    "id": "MV",
+    "l": 7.5
+   },
+   "v": "pasa",
+   "c": "LeBron y Embiid salieron del reporte de lesionados",
+   "m": "Los dos faltaron el miércoles por descanso y ya no aparecen en la lista para hoy. Bucks sí jugó anoche y perdió. No encontré cómo tumbarla.",
+   "d": [
+    [
+     "Las figuras de 76ers",
+     "LeBron y Embiid no salen en el reporte de hoy, aunque eso no garantiza que jueguen. Maxey y Brown tampoco tienen lesión anotada."
+    ],
+    [
+     "Lo que sigue en duda",
+     "Edgecombe (espalda) y Caldwell-Pope (dedo del pie) están en duda en 76ers."
+    ],
+    [
+     "Bajas de Bucks",
+     "Jaquez y Turner siguen fuera. Con Kuzma y Rollins las fuentes no coinciden: podrían volver, y eso haría más difícil ganar por mucho."
+    ],
+    [
+     "Cansancio",
+     "Bucks perdió anoche en Atlanta por 17 y repite hoy. 76ers descansó ayer, pero cierra una gira de cinco juegos."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Yardbarker",
+     "u": "https://www.yardbarker.com/nba/articles/76ers_get_lebron_james_joel_embiid_news_for_road_trip_finale/s1_17810_44785411"
+    },
+    {
+     "f": "IBTimes",
+     "u": "https://www.ibtimes.com.au/76ers-bucks-preview-odds-injuries-january-1-1882619"
+    },
+    {
+     "f": "iHeart",
+     "u": "https://www.newsbreak.com/iheartsports-399562707/5101999765636-76ers-vs-bucks-injury-report-jan-1"
+    }
+   ]
+  },
+  "401910239": {
+   "t": 1798804755829,
+   "n1": 1798804755829,
+   "j": {
+    "id": "PV",
+    "l": 21.5
+   },
+   "v": "dato",
+   "c": "Flagg casi seguro no juega, y la racha de Dallas fue con él",
+   "m": "OVA se apoya en cinco triunfos seguidos de Mavericks, pero Flagg los encabezó y hoy es muy dudoso por el brazo. Conviene esperar a saber si juega.",
+   "d": [
+    [
+     "Cooper Flagg",
+     "Se golpeó el brazo derecho el martes, en un juego de 39 puntos. Hizo práctica limitada el jueves y sigue muy dudoso; no es definitivo."
+    ],
+    [
+     "No falta solo él",
+     "Irving, Washington y Lively están fuera; Gafford y Martin son muy dudosos. Sin ellos hay pocos que anoten y poca gente para aguantar."
+    ],
+    [
+     "Rockets llega casi completo",
+     "Solo Eason está en duda. Durant descansó el miércoles y no aparece en la lista de hoy."
+    ],
+    [
+     "A favor de la jugada",
+     "Hace falta una paliza de 22 o más para perderla, y si Flagg juega queda mucho mejor."
+    ]
+   ],
+   "n": [
+    {
+     "f": "IBTimes",
+     "u": "https://www.ibtimes.com.au/cooper-flagg-doubtful-mavericks-rockets-injury-1882617"
+    },
+    {
+     "f": "iHeart",
+     "u": "https://am1300thezone.iheart.com/content/2027-01-01-mavericks-vs-rockets-injury-report-jan-1/"
+    }
+   ]
   }
  },
- "hecho": 1798801176672
+ "hecho": 1798804755829
 }
