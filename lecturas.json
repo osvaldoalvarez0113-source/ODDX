@@ -188,6 +188,86 @@
     "n": "Bengals más de 24.5 puntos"
    }
   },
+  "401875057": {
+   "t": 1798839839528,
+   "n1": 1798839839528,
+   "l": [
+    "Se juntan dos equipos en mala racha y con los mismos puntos. El Cagliari de Fabio Pisacane casi no mete y lleva cinco partidos de liga sin ganar, pero en casa pierde por poco. Recupera a Paul Mendy, que ya cumplió su sanción y apunta a ser el delantero. Yerry Mina y M'Bala Nzola no están convocados, y por eso se espera que Alessandro Deiola baje del medio a la defensa.",
+    "El Genoa de Daniele De Rossi sufre mucho fuera: crea poco y le marcan seguido. Tampoco tendría a Junior Messias; De Rossi habló de varias semanas, aunque otro medio todavía lo daba por evaluar. Sin él pierde a uno de los pocos que le dan gol, y queda más cargado en Milutin Osmajic. Tampoco está Lorenzo Colombo. La cara nueva es Lorenzo Lucca, recién llegado del Napoli, que podría estrenarse.",
+    "Me lo imagino trabado, con pocas ocasiones y mucho miedo a perder. Cagliari buscará a Mendy con Daniel Maldini cerca, y Genoa esperará una contra o una pelota parada. Lo que no cuadra es que Cagliari no le ganó en los últimos cinco entre ellos, y con una defensa retocada un solo error lo puede decidir."
+   ],
+   "f": {
+    "l": [
+     [
+      "Yerry Mina",
+      "no convocado"
+     ],
+     [
+      "M'Bala Nzola",
+      "no convocado"
+     ],
+     [
+      "Kevin Carlos",
+      "no convocado"
+     ],
+     [
+      "Raphael Kofler",
+      "lesión"
+     ],
+     [
+      "Mattia Felici",
+      "lesión"
+     ],
+     [
+      "Joseph Liteta",
+      "lesión"
+     ],
+     [
+      "Paul Mendy",
+      "disponible"
+     ]
+    ],
+    "v": [
+     [
+      "Junior Messias",
+      "lesión"
+     ],
+     [
+      "Lorenzo Colombo",
+      "lesión"
+     ],
+     [
+      "Nuredini",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Mina, Nzola y Kevin Carlos se quedaron fuera de la lista de Cagliari; Mendy vuelve tras su sanción.",
+     "f": "Calcio Casteddu",
+     "u": "https://www.calciocasteddu.it/2027/01/01/cagliari-genoa-i-convocati-di-pisacane/"
+    },
+    {
+     "t": "Deiola apunta a jugar de defensa y Mendy de delantero.",
+     "f": "TuttoCagliari",
+     "u": "https://www.tuttocagliari.net/rassegna-stampa/cagliari-genoa-pisacane-ritrova-mendy-arretra-deiola-probabili-formazioni-192176"
+    },
+    {
+     "t": "Lucca ya está a disposición de Genoa, pero Osmajic sería el delantero titular.",
+     "f": "Calciomercato.it",
+     "u": "https://www.calciomercato.it/2027/01/01/cagliari-genoa-pisacane-aspetta-vitinha-ma-pensa-a-fermare-la-crisi/"
+    }
+   ],
+   "p": {
+    "id": "LX",
+    "l": null,
+    "t": "Genoa solo ganó dos de siete fuera y llega sin Colombo y, según De Rossi, sin Messias, mientras Cagliari recupera a Mendy.",
+    "p": 0.667,
+    "c": 67,
+    "n": "Cagliari o empate"
+   }
+  },
   "401878730": {
    "t": 1798656069319,
    "n1": 1798627205999,
@@ -3028,15 +3108,19 @@
    }
   },
   "401893046": {
-   "t": 1798807224274,
+   "t": 1798839839528,
    "n1": 1798807224274,
    "l": [
-    "Pittsburgh juega su segundo partido en dos días: el jueves perdió 6-3 en Ottawa, y Minnesota llega con cuatro días de descanso. Además, los Penguins vienen recibiendo muchísimos goles. Como Arturs Silovs jugó en Ottawa, lo más probable es que hoy salga Sergei Murashov, aunque no lo han confirmado.",
-    "Minnesota tiene a Kirill Kaprizov: faltó a la práctica del miércoles, pero entrenó completo el jueves y va a jugar. Con él, el Wild es de los buenos ataques de la liga y choca con una de las peores defensas. En la portería se espera a Jesper Wallstedt. Le falta Yakov Trenin, un centro de rotación, que no cambia mucho el plan.",
-    "A los Penguins les falta Rickard Rakell, que juega muchos minutos, y eso les puede quitar algo de gol al lado de sus figuras; Blake Lizotte sigue en la lista de lesionados. Aun así, Sidney Crosby y Evgeni Malkin aparecen en la alineación y el equipo ha seguido anotando. Me imagino al Wild tirando más y llevando el juego. Lo que no cuadra es que Minnesota también viene flojo atrás y perdió tres de sus últimos cinco."
+    "Novedad de última hora: Evgeni Malkin no juega. Faltó a una reunión del equipo esta mañana y los Penguins lo dejaron fuera por regla interna; su técnico, Dan Muse, contó que pidió disculpas. Algún titular habla de suspensión, pero el equipo solo dijo que hoy no se viste. Sin él pierden a un centro que reparte mucho juego, y se pueden quedar cortos detrás de la línea de Sidney Crosby.",
+    "Además, Pittsburgh jugó ayer y perdió 6-3 en Ottawa, mientras que Minnesota lleva cuatro días sin jugar. En la portería de los Penguins se espera a Sergei Murashov y en la del Wild a Jesper Wallstedt, aunque ninguno de los dos aparece confirmado por su equipo.",
+    "Minnesota espera contar con Kirill Kaprizov y es un buen ataque contra una de las peores defensas de la liga. A Pittsburgh también le faltan Rickard Rakell y Blake Lizotte. Me imagino al Wild tirando más y llevando el juego. Lo que no cuadra es que Minnesota viene flojo atrás y perdió tres de sus últimos cinco, así que Crosby y Erik Karlsson todavía pueden hacerle daño."
    ],
    "f": {
     "l": [
+     [
+      "Evgeni Malkin",
+      "faltó a una reunión del equipo"
+     ],
      [
       "Rickard Rakell",
       "parte alta del cuerpo"
@@ -3075,22 +3159,27 @@
    },
    "n": [
     {
-     "t": "Kaprizov va a jugar; faltó el miércoles a la práctica, pero el jueves la hizo completa.",
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/minnesota-wild-pittsburgh-penguins-game-preview-january-1-2027"
+     "t": "Malkin no juega hoy: faltó a una reunión y el equipo aplicó su regla interna.",
+     "f": "Daily Faceoff",
+     "u": "https://dailyfaceoff.com/news/evgeni-malkin-pittsburgh-penguins-scratched-nhl-news-minnesota-wild"
     },
     {
-     "t": "Murashov es el probable portero de Pittsburgh, porque Silovs jugó el jueves en la derrota 6-3 en Ottawa.",
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/minnesota-wild-pittsburgh-penguins-game-preview-january-1-2027"
+     "t": "Muse dijo que Malkin pidió disculpas; Atley Calvert apunta a volver a la alineación.",
+     "f": "Pittsburgh Hockey Now",
+     "u": "https://pittsburghhockeynow.com/pittsburgh-penguins-scratch-evgeni-malkin-star-misses-team-meeting/"
+    },
+    {
+     "t": "Se espera que Wallstedt sea el portero del Wild y que Kaprizov juegue.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nhl/articles/game-preview-minnesota-wild-pittsburgh-120000025.html"
     }
    ],
    "p": {
     "id": "GV",
     "l": 2.5,
-    "t": "Kaprizov está confirmado y el Wild llega descansado contra una de las peores defensas de la liga, que jugó ayer y recibió seis goles.",
-    "p": 0.737,
-    "c": 75,
+    "t": "El Wild llega descansado y espera a Kaprizov, contra una de las peores defensas de la liga, que jugó ayer y recibió seis goles.",
+    "p": 0.746,
+    "c": 74,
     "n": "Wild más de 2.5 goles"
    }
   },
@@ -5436,5 +5525,5 @@
    }
   }
  },
- "hecho": 1798835977459
+ "hecho": 1798839839528
 }
