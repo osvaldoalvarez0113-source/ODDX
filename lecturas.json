@@ -4993,12 +4993,12 @@
    }
   },
   "401910235": {
-   "t": 1798799982333,
+   "t": 1798835977459,
    "n1": 1798799982333,
    "l": [
-    "Son el mejor y uno de los peores. San Antonio defiende como casi nadie y Washington es de los que más batalla para anotar, así que ahí está el partido: cada canasta de los Wizards les va a costar. Trae Young y el novato Dybantsa tendrán que inventar casi todo.",
-    "Y les falta ayuda. No está Kyshawn George, el que les daba 18 puntos por juego, y Sarr está en duda por el pulgar; si no juega, es posible que Wembanyama tenga todavía más libre la pintura. Riley también está en duda por migraña. Ojo: una previa dice que Anthony Davis ya fue cambiado a Golden State, aunque en los números del equipo todavía aparece.",
-    "Lo que puede aflojar a los Spurs es el cansancio: jugaron anoche en Charlotte, con 31 puntos de Wembanyama, y es su tercer juego en cuatro noches. No encontré que vayan a descansar a alguien, pero conviene revisarlo antes. Siguen sin Fox ni Keldon Johnson. Me imagino a San Antonio mandando desde temprano y a Washington con ratos largos sin anotar."
+    "Son el mejor y uno de los peores, pero San Antonio llega recortado. A última hora le dio descanso a Stephon Castle y a Julian Champagnie, y ya no tenía a Fox ni a Keldon Johnson. Son cuatro de los que más ayudan a anotar. Castle es además el que más reparte, así que el balón lo van a llevar Dylan Harper y Jordan McLaughlin, y es posible que el ataque salga menos fluido.",
+    "Wembanyama no aparece en el reporte de bajas, aunque jugó anoche en Charlotte y es su tercer juego en cuatro noches. Con él en la pintura, a Washington igual le va a costar cada canasta, porque es de los que más batallan para anotar y no tiene a Kyshawn George, que les daba 18 puntos por juego. Sarr, por el pulgar, y Riley, por migraña, siguen en duda. Varias notas dan por hecho el cambio de Anthony Davis a Golden State, aunque todavía aparece en los números de los Wizards; no cuentes con él.",
+    "Me sigo imaginando a San Antonio arriba, porque su defensa viaja con quien sea. Pero con tantos descansos lo veo ganando más por lo que no deja hacer que por meter una lluvia de puntos. Lo que lo cambiaría: que los Wizards, que reciben mucho, lo dejen correr y tirar cómodo desde temprano."
    ],
    "f": {
     "l": [
@@ -5011,6 +5011,10 @@
       "fuera del equipo mientras buscan cambio"
      ],
      [
+      "Anthony Davis",
+      "cambiado a Golden State, según varias notas"
+     ],
+     [
       "Justin Champagnie",
       "pie"
      ],
@@ -5021,6 +5025,10 @@
      [
       "Moses Moody",
       "rodilla"
+     ],
+     [
+      "Tristan Vukcevic",
+      "cadera"
      ],
      [
       "Jamir Watkins",
@@ -5037,6 +5045,14 @@
     ],
     "v": [
      [
+      "Stephon Castle",
+      "descanso"
+     ],
+     [
+      "Julian Champagnie",
+      "descanso"
+     ],
+     [
       "De'Aaron Fox",
       "muslo"
      ],
@@ -5052,23 +5068,28 @@
    },
    "n": [
     {
-     "t": "Los Spurs juegan su tercer partido en cuatro noches; Wembanyama jugó anoche y metió 31.",
-     "f": "IBTimes",
-     "u": "https://www.ibtimes.com.au/wembanyama-spurs-wizards-new-years-day-preview-1882625"
+     "t": "Castle no juega hoy: los Spurs le dan descanso.",
+     "f": "RotoWire",
+     "u": "https://rotowire.com/basketball/headlines/stephon-castle-news-not-playing-due-to-rest-546609"
     },
     {
-     "t": "George sigue fuera y Sarr y Riley están en duda.",
-     "f": "iHeartSports",
-     "u": "https://www.newsbreak.com/iheartsports-399562707/5101999776563-spurs-vs-wizards-injury-report-jan-1"
+     "t": "Julian Champagnie también descansa.",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2027-01-01/julian-champagnie-rest-out-friday-vs-wizards"
+    },
+    {
+     "t": "George está fuera; Sarr y Riley siguen en duda.",
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/237701-nba-injury-report-flagg-tatum-listed-on-friday-january-1"
     }
    ],
    "p": {
-    "id": "UL",
-    "l": 108.5,
-    "t": "Washington juega sin George, uno de sus mejores anotadores, y enfrente tiene a la segunda mejor defensa de la liga.",
-    "p": 0.708,
-    "c": 72,
-    "n": "Wizards menos de 108.5 puntos"
+    "id": "UV",
+    "l": 121.5,
+    "t": "San Antonio juega sin Castle, Champagnie, Fox ni Keldon Johnson, cuatro de sus anotadores, y es su segunda noche seguida.",
+    "p": 0.744,
+    "c": 74,
+    "n": "Spurs menos de 121.5 puntos"
    }
   },
   "401910236": {
@@ -5415,5 +5436,5 @@
    }
   }
  },
- "hecho": 1798832360590
+ "hecho": 1798835977459
 }
