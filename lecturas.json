@@ -1342,129 +1342,6 @@
     "n": "Oilers más de 1.5 goles"
    }
   },
-  "401893016": {
-   "t": 1798458015819,
-   "n1": 1798458015819,
-   "l": [
-    "Carolina es el que más goles mete en la liga y en su casa casi no pierde; viene de hacerle ocho a Pittsburgh. Tampa llega al revés: en diciembre le cuesta mucho anotar y el sábado perdió en Florida.",
-    "El estilo de Carolina complica todavía más a Tampa: tiene el disco casi todo el tiempo y deja tirar muy poco. En noviembre ya le ganó 3-1, aunque esa noche Tampa sí tiró bastante y lo frenó Bussi. El portero de hoy no está confirmado: Kochetkov practicó donde suele ponerse el que va a empezar, pero si siguen turnándose le tocaría a Bussi. No encontré una noticia única que explique por qué el mercado se movió hacia Carolina; lo que hay es que está completa y que Tampa anota poco.",
-    "Me imagino a Carolina empujando desde el principio y a Tampa esperando un contragolpe o un castigo para que Kucherov y Guentzel hagan lo suyo. Si Vasilevskiy tiene una gran noche se queda apretado, pero no veo a Tampa metiendo muchos."
-   ],
-   "f": {
-    "l": [],
-    "v": [
-     [
-      "Yanni Gourde",
-      "fuera, semana a semana"
-     ],
-     [
-      "Brandon Hagel",
-      "en duda, sin confirmar si juega"
-     ],
-     [
-      "Pontus Holmberg",
-      "fuera"
-     ],
-     [
-      "Conor Geekie",
-      "fuera, operado del hombro"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Carolina no reporta lesionados y Tampa apenas pasa de dos goles por juego en diciembre, de lo más bajo de la liga.",
-     "f": "NHL.com (Hurricanes)",
-     "u": "https://www.nhl.com/hurricanes/news/preview-december-28-vs-tampa-bay"
-    },
-    {
-     "t": "Kochetkov practicó el domingo en la portería del que suele empezar, pero por turno le tocaría a Bussi.",
-     "f": "NHL.com (Hurricanes)",
-     "u": "https://www.nhl.com/hurricanes/news/preview-december-28-vs-tampa-bay"
-    },
-    {
-     "t": "Tampa perdió 4-1 en Florida el sábado, y mañana los dos equipos vuelven a jugar.",
-     "f": "NHL.com (Lightning)",
-     "u": "https://www.nhl.com/lightning/news/nuts-bolts-back-to-back-opens-in-raleigh"
-    }
-   ],
-   "p": {
-    "id": "UV",
-    "l": 3.5,
-    "t": "Carolina está completa y deja tirar muy poco, y Tampa apenas pasa de dos goles por juego en diciembre; vale con cualquiera de los dos porteros.",
-    "p": 0.719,
-    "c": 73,
-    "n": "Lightning menos de 3.5 goles"
-   }
-  },
-  "401893017": {
-   "t": 1798461591297,
-   "n1": 1798461591297,
-   "l": [
-    "Se cruzan dos equipos que vienen bien. San José lleva seis triunfos seguidos y Celebrini ha sumado puntos en 14 juegos al hilo; el sábado ganó en Las Vegas en penales. Winnipeg ganó cuatro de sus últimos cinco, el último en Minnesota con Skinner parando 30 tiros.",
-    "La racha de los Sharks tapa un problema: es de los equipos que más goles reciben y de los peores cuando juega con uno menos. Encima sigue sin Askarov, su portero principal, y lo esperado es que tape Nedeljkovic, el suplente. Por ahí van a entrar Connor y Scheifele.",
-    "Lo que complica a los Jets es que no está Vilardi y siguen moviendo las líneas; tampoco está DeMelo atrás, y eso le abre espacio a Celebrini. Me imagino un partido parejo, con ocasiones de los dos lados y Winnipeg encontrando sus goles. Ninguno de los dos porteros estaba confirmado al escribir esto."
-   ],
-   "f": {
-    "l": [
-     [
-      "Gabriel Vilardi",
-      "en la lista de lesionados, sin fecha de vuelta"
-     ],
-     [
-      "Dylan DeMelo",
-      "lesión de la parte baja, el técnico dice que le falta"
-     ],
-     [
-      "Nico Daws",
-      "portero, en la lista de lesionados"
-     ]
-    ],
-    "v": [
-     [
-      "Yaroslav Askarov",
-      "portero, mano, semana a semana"
-     ],
-     [
-      "Michael Misa",
-      "en duda, parte alta del cuerpo"
-     ],
-     [
-      "Igor Chernyshov",
-      "en duda, viaja con el equipo"
-     ],
-     [
-      "Quentin Musty",
-      "parte alta del cuerpo"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Se espera a Skinner y a Nedeljkovic en las porterías; Vilardi y DeMelo no están con los Jets.",
-     "f": "JetsNation",
-     "u": "https://jetsnation.ca/news/final-home-game-2026-san-jose-sharks-winnipeg-jets-game-day"
-    },
-    {
-     "t": "San José es de los peores de la liga defendiendo con uno menos y en goles recibidos.",
-     "f": "Hockey.com",
-     "u": "https://www.hockey.com/nhl/scores/2026020624"
-    },
-    {
-     "t": "Celebrini suma puntos en 14 juegos seguidos e igualó el récord del club.",
-     "f": "Hockey.com",
-     "u": "https://www.hockey.com/nhl/scores/2026020624"
-    }
-   ],
-   "p": {
-    "id": "GL",
-    "l": 2.5,
-    "t": "Los Sharks no tienen a Askarov, su portero principal, y son de los que más goles reciben y peor defienden con uno menos.",
-    "p": 0.69,
-    "c": 68,
-    "n": "Jets más de 2.5 goles"
-   }
-  },
   "401893018": {
    "t": 1798508353569,
    "n1": 1798461591297,
@@ -3077,6 +2954,186 @@
     "p": 0.795,
     "c": 79,
     "n": "Blackhawks más de 1.5 goles"
+   }
+  },
+  "401893044": {
+   "t": 1798807224274,
+   "n1": 1798807224274,
+   "l": [
+    "New Jersey lleva cinco derrotas seguidas y en ninguna pasó de dos goles, algo raro en un equipo que en la temporada es de los que más anotan. La buena noticia es que se espera de vuelta a Luke Hughes: se perdió el último juego por una molestia en la parte baja del cuerpo, pero practicó el jueves con la primera pareja y con el primer grupo de ventaja numérica. El técnico Sheldon Keefe se mostró optimista, aunque lo iban a revisar el viernes en la mañana.",
+    "Anaheim tiene un lío en la portería. Ville Husso se lesionó y estará fuera más de un mes, así que subieron a Laurent Brossoit de las menores. NHL.com dice que él empieza; otros sitios todavía ponen a Lukas Dostal, así que no está cerrado. Por el otro lado se espera a Connor Hellebuyck, sin anuncio del equipo.",
+    "Los Ducks meten muchos goles y su ventaja numérica es peligrosa, pero atrás son de los que más reciben. Me imagino un juego abierto, con New Jersey tirando más. Lo que lo complica es que a los Devils les falta Brett Pesce en la defensa y que Jack Hughes no marca desde el 22 de diciembre."
+   ],
+   "f": {
+    "l": [
+     [
+      "Ville Husso",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Troy Terry",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Tim Washe",
+      "muslo"
+     ],
+     [
+      "Jeff Malott",
+      "parte baja del cuerpo"
+     ]
+    ],
+    "v": [
+     [
+      "Luke Hughes",
+      "en duda, parte baja del cuerpo; se espera que vuelva"
+     ],
+     [
+      "Brett Pesce",
+      "operado de la garganta"
+     ],
+     [
+      "Anton Silaev",
+      "conmoción"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Se espera que Luke Hughes vuelva y que Brossoit empiece en la portería de Anaheim, tras la lesión de Husso.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/new-jersey-devils-anaheim-ducks-game-preview-january-1-2027"
+    },
+    {
+     "t": "Keefe es optimista con Luke Hughes, pero lo revisaban el viernes; las fuentes no coinciden en el portero de los Ducks.",
+     "f": "New Jersey Hockey Now",
+     "u": "https://newjerseyhockeynow.com/devils-game-42-projected-lines-how-to-watch-vs-ducks/"
+    }
+   ],
+   "p": {
+    "id": "GV",
+    "l": 2.5,
+    "t": "Anaheim es de las defensas que más goles recibe y los Devils esperan de vuelta a Luke Hughes; en contra, llevan cinco juegos sin pasar de dos goles.",
+    "p": 0.718,
+    "c": 71,
+    "n": "Devils más de 2.5 goles"
+   }
+  },
+  "401893045": {
+   "t": 1798807224274,
+   "n1": 1798807224274,
+   "l": [
+    "San Jose viene mejor: ganó cuatro de sus últimos cinco, aunque cerró con una paliza en contra. Macklin Celebrini no practicó el jueves, pero fue por cuidado y se espera que juegue. Michael Misa entrenó completo y podría volver después de tres juegos fuera; no está confirmado.",
+    "La duda grande es la portería. Yaroslav Askarov, el titular, sigue día a día por la mano izquierda, aunque ya hizo una práctica completa. Por ahora el que aparece es Alex Nedeljkovic, el suplente. En Philadelphia se espera a Joseph Woll, pero tampoco lo anunciaron. A los Flyers les falta Owen Tippett, un ala que ayuda en el ataque.",
+    "Son dos equipos a los que les cuesta meter goles. Philadelphia deja tirar un poco menos y defiende mejor que San Jose, pero de visita le ha ido mal. Me imagino un partido parejo, trabado y que se decide por poco. Lo que puede romperlo es una noche grande de Celebrini, que es quien mueve todo el ataque de los Sharks."
+   ],
+   "f": {
+    "l": [
+     [
+      "Yaroslav Askarov",
+      "en duda, mano izquierda"
+     ],
+     [
+      "Michael Misa",
+      "en duda, parte alta del cuerpo; podría volver"
+     ],
+     [
+      "Zack Ostapchuk",
+      "parte baja del cuerpo"
+     ]
+    ],
+    "v": [
+     [
+      "Owen Tippett",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Nikita Grebenkin",
+      "espalda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Celebrini faltó a la práctica por cuidado, pero se espera que juegue; Misa podría volver y Askarov sigue día a día.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/philadelphia-flyers-san-jose-sharks-game-preview-january-1-2027"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 4.5,
+    "t": "San Jose tiene uno de los ataques que menos anotan y enfrente una defensa de Philadelphia que concede pocos tiros; para fallar necesitaría cinco goles.",
+    "p": 0.778,
+    "c": 79,
+    "n": "Sharks menos de 4.5 goles"
+   }
+  },
+  "401893046": {
+   "t": 1798807224274,
+   "n1": 1798807224274,
+   "l": [
+    "Pittsburgh juega su segundo partido en dos días: el jueves perdió 6-3 en Ottawa, y Minnesota llega con cuatro días de descanso. Además, los Penguins vienen recibiendo muchísimos goles. Como Arturs Silovs jugó en Ottawa, lo más probable es que hoy salga Sergei Murashov, aunque no lo han confirmado.",
+    "Minnesota tiene a Kirill Kaprizov: faltó a la práctica del miércoles, pero entrenó completo el jueves y va a jugar. Con él, el Wild es de los buenos ataques de la liga y choca con una de las peores defensas. En la portería se espera a Jesper Wallstedt. Le falta Yakov Trenin, un centro de rotación, que no cambia mucho el plan.",
+    "A los Penguins les falta Rickard Rakell, que juega muchos minutos, y eso les puede quitar algo de gol al lado de sus figuras; Blake Lizotte sigue en la lista de lesionados. Aun así, Sidney Crosby y Evgeni Malkin aparecen en la alineación y el equipo ha seguido anotando. Me imagino al Wild tirando más y llevando el juego. Lo que no cuadra es que Minnesota también viene flojo atrás y perdió tres de sus últimos cinco."
+   ],
+   "f": {
+    "l": [
+     [
+      "Rickard Rakell",
+      "parte alta del cuerpo"
+     ],
+     [
+      "Blake Lizotte",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Egor Chinakhov",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Ryan Graves",
+      "rodilla"
+     ],
+     [
+      "Owen Pickering",
+      "fuera"
+     ]
+    ],
+    "v": [
+     [
+      "Yakov Trenin",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Zach Bogosian",
+      "parte baja del cuerpo"
+     ],
+     [
+      "Kirill Kaprizov",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Kaprizov va a jugar; faltó el miércoles a la práctica, pero el jueves la hizo completa.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/minnesota-wild-pittsburgh-penguins-game-preview-january-1-2027"
+    },
+    {
+     "t": "Murashov es el probable portero de Pittsburgh, porque Silovs jugó el jueves en la derrota 6-3 en Ottawa.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/minnesota-wild-pittsburgh-penguins-game-preview-january-1-2027"
+    }
+   ],
+   "p": {
+    "id": "GV",
+    "l": 2.5,
+    "t": "Kaprizov está confirmado y el Wild llega descansado contra una de las peores defensas de la liga, que jugó ayer y recibió seis goles.",
+    "p": 0.737,
+    "c": 75,
+    "n": "Wild más de 2.5 goles"
    }
   },
   "401910207": {
@@ -5331,7 +5388,74 @@
     "c": 76,
     "n": "Rockets más de 110.5 puntos"
    }
+  },
+  "401910240": {
+   "t": 1798807224274,
+   "n1": 1798807224274,
+   "l": [
+    "Boston llega en gran momento y con la mejor defensa de la liga. Lo que falta saber es si juega Jayson Tatum: está en duda por descanso, no por lesión, y mañana los Celtics vuelven a jugar, en Portland. Mitchell Robinson está igual. Si Tatum descansa, Boston pierde al que más anota y más reparte, y lo normal es que haga menos puntos, pero su defensa casi no cambia.",
+    "Utah es el que llega más golpeado. No tiene a Ace Bailey ni a Darryn Peterson, dos de los que más minutos juegan y más anotan, y por dentro tampoco están Jaxson Hayes ni Jusuf Nurkic. Le va a tocar a Keyonte George y a Lauri Markkanen cargar con el ataque; no encontré un aviso reciente que confirme a los dos. Sin esos centros, también puede sufrir cerca del aro.",
+    "Me imagino a Boston adelante desde temprano, aunque sin Tatum la cosa se aprieta. Lo que no cuadra es que Utah viene anotando bastante, y en Boston hace dos semanas metió 129. El otro peligro es que el juego se decida pronto y los suplentes anoten fácil al final."
+   ],
+   "f": {
+    "l": [
+     [
+      "Ace Bailey",
+      "cadera"
+     ],
+     [
+      "Darryn Peterson",
+      "aductor"
+     ],
+     [
+      "Josh Green",
+      "tobillo"
+     ],
+     [
+      "Jaxson Hayes",
+      "rodilla"
+     ],
+     [
+      "Jusuf Nurkic",
+      "pie"
+     ]
+    ],
+    "v": [
+     [
+      "Jayson Tatum",
+      "en duda, descanso"
+     ],
+     [
+      "Mitchell Robinson",
+      "en duda, descanso"
+     ],
+     [
+      "Devin Carter",
+      "en duda, muñeca; poco probable"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Jayson Tatum y Mitchell Robinson están en duda por descanso; Devin Carter difícilmente juega por la muñeca.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/boston-celtics-two-key-players-002827450.html"
+    },
+    {
+     "t": "Boston juega otra vez el sábado en Portland, y Utah ya descartó a Bailey, Green, Hayes y Nurkic.",
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/boston-celtics/celtics-jayson-tatum-injury-update-jazz/"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 114.5,
+    "t": "Utah juega sin Bailey ni Peterson, dos de sus principales anotadores, contra la mejor defensa de la liga, y eso vale juegue o no Tatum.",
+    "p": 0.702,
+    "c": 71,
+    "n": "Jazz menos de 114.5 puntos"
+   }
   }
  },
- "hecho": 1798803615349
+ "hecho": 1798807224274
 }
