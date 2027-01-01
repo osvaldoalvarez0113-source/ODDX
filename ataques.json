@@ -1120,27 +1120,27 @@
    ]
   },
   "401893044": {
-   "t": 1798801176672,
+   "t": 1798833569363,
    "n1": 1798801176672,
    "j": {
     "id": "UV",
     "l": 4.5
    },
    "v": "pasa",
-   "c": "Devils viene sin gol; ojo con el portero de Ducks",
-   "m": "Devils no llegó a cinco goles en sus últimos cinco juegos. El riesgo es que Ducks permite mucho y pondría a un portero recién subido.",
+   "c": "Devils viene sin gol, aunque recupera a Luke Hughes",
+   "m": "Devils no llegó a cinco goles en sus últimos cinco juegos. El riesgo es que los dos porteros de Ducks vienen flojos.",
    "d": [
     [
      "Portero de Ducks",
-     "La NHL dice que empieza Brossoit, subido el lunes por la lesión de Husso. Otro medio pone a Dostal: confírmalo."
+     "La NHL pone a Brossoit de titular. Dostal sale como suplente, y sus números este año son peores."
     ],
     [
      "Luke Hughes",
-     "Practicó el jueves y se espera que vuelva. Eso ayuda al ataque de Devils, en contra de esta jugada."
+     "Se espera que vuelva y juegue en la primera pareja. Eso le suma al ataque de Devils, en contra de esta jugada."
     ],
     [
-     "Defensa de Devils",
-     "Siguen fuera Pesce y Silaev, pero eso toca más lo que le anotan que lo que anota."
+     "Ataque de Devils",
+     "Hischier y Jack Hughes salen en la alineación probable. No falta ninguna figura de adelante."
     ]
    ],
    "n": [
@@ -1149,8 +1149,8 @@
      "u": "https://www.nhl.com/news/new-jersey-devils-anaheim-ducks-game-preview-january-1-2027"
     },
     {
-     "f": "NJ Hockey Now",
-     "u": "https://newjerseyhockeynow.com/devils-game-42-projected-lines-how-to-watch-vs-ducks/"
+     "f": "The Hockey Writers",
+     "u": "https://thehockeywriters.com/devils-gameday-preview-opening-2027-against-the-ducks/"
     }
    ]
   },
@@ -2266,11 +2266,11 @@
    ]
   },
   "401910237": {
-   "t": 1798801176672,
+   "t": 1798833569363,
    "n1": 1798801176672,
    "j": {
-    "id": "ML",
-    "l": 1.5
+    "id": "L",
+    "l": null
    },
    "v": "dato",
    "c": "Quickley y Poeltl siguen en duda",
@@ -2278,25 +2278,25 @@
    "d": [
     [
      "Quickley",
-     "En duda por un dedo. Es el que más reparte: sin él podría costarles más armar el ataque."
+     "Sigue en duda por un dedo de la mano derecha. Es el que más reparte: sin él podría costarles más armar el ataque."
     ],
     [
      "Poeltl",
-     "En duda por las costillas. Es el que más rebotea: sin él, el rival puede anotar más cerca del aro."
+     "Sigue en duda por las costillas. Es el que más rebotea: sin él, el rival puede anotar más."
     ],
     [
      "A favor",
-     "Clippers perdió anoche en Cleveland y repite hoy; Raptors descansó."
+     "Clippers jugó ayer y repite hoy, y OVA lo da sin Garland. Raptors descansó."
     ]
    ],
    "n": [
     {
-     "f": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/games/2027-01-01-lac-at-tor"
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/237701-nba-injury-report-flagg-tatum-listed-on-friday-january-1"
     },
     {
-     "f": "iHeartSports",
-     "u": "https://www.newsbreak.com/iheartsports-399562707/5101999772136-clippers-vs-raptors-injury-report-jan-1"
+     "f": "Raptors Republic",
+     "u": "https://raptorsrepublic.com/2027/01/01/gameday-clippers-raptors-january-1/"
     }
    ]
   },
@@ -2344,41 +2344,45 @@
    ]
   },
   "401910239": {
-   "t": 1798822759705,
+   "t": 1798833569363,
    "n1": 1798804755829,
    "j": {
-    "id": "GL",
-    "l": 110.5
+    "id": "GV",
+    "l": 97.5
    },
-   "v": "pasa",
-   "c": "Houston llega casi completo y a Dallas le faltan hombres grandes",
-   "m": "Durant descansó el miércoles y hoy no sale en la lista de bajas. Dallas puede quedarse sin Gafford ni Lively, y Houston vive de los rebotes en ataque.",
+   "v": "dato",
+   "c": "Flagg, el que más anota en Dallas, está muy dudoso",
+   "m": "La jugada pide puntos de Dallas y Flagg es su primer anotador y el que más reparte. Tampoco están Irving ni Washington.",
    "d": [
     [
-     "Quién juega en Houston",
-     "Sengun, Durant, Thompson y Smith no aparecen en la lista de lesionados. Solo Eason está en duda, por el muslo."
+     "Flagg",
+     "Muy dudoso por un golpe en el brazo derecho. Sin él, lo normal es que Dallas anote menos."
     ],
     [
-     "Quién falta en Dallas",
-     "Irving, Washington y Lively no juegan. Flagg y Gafford están muy dudosos. Sin los grandes, a Dallas le costaría más cerrar el rebote."
+     "Quién más falta",
+     "Irving, Washington y Lively no juegan. Gafford y Caleb Martin también están muy dudosos."
     ],
     [
-     "Lo que va en contra",
-     "Houston se quedó en 110 o menos en tres de sus últimos cinco partidos. En el último no estuvo Durant."
+     "A favor",
+     "Dallas pasó de 97 en sus últimos cinco partidos, y Irving ya llevaba fuera todos esos juegos."
     ],
     [
-     "El otro riesgo",
-     "Si Flagg no juega y Houston se va arriba temprano, los titulares podrían descansar al final. Es una posibilidad, no una noticia."
+     "Houston",
+     "Se espera que Durant juegue. Eason y Smart están en duda."
     ]
    ],
    "n": [
     {
-     "f": "IBTimes",
-     "u": "https://www.ibtimes.com.au/cooper-flagg-doubtful-mavericks-rockets-injury-1882617"
+     "f": "ClutchPoints",
+     "u": "https://clutchpoints.com/nba/dallas-mavericks/mavericks-rockets-injury-report-cooper-flagg-playing-tonight"
     },
     {
-     "f": "iHeart",
-     "u": "https://am1300thezone.iheart.com/content/2027-01-01-mavericks-vs-rockets-injury-report-jan-1/"
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/237701-nba-injury-report-flagg-tatum-listed-on-friday-january-1"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/years-day-mavs-rockets-preview-114346875.html"
     }
    ]
   },
@@ -2426,5 +2430,5 @@
    ]
   }
  },
- "hecho": 1798829938064
+ "hecho": 1798833569363
 }
