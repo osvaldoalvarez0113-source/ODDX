@@ -2165,44 +2165,48 @@
    ]
   },
   "401910234": {
-   "t": 1798761661966,
+   "t": 1798765147505,
    "n1": 1798750708119,
    "j": {
     "id": "PL",
     "l": 8.5
    },
    "v": "pasa",
-   "c": "Anunoby y Shamet fuera; Brunson en duda ayuda",
-   "m": "Lo mejor en contra: Brunson puede jugar y a Suns le falta Brooks. Aun con él, Knicks tendría que ganar por 9 fuera de casa y sin dos de sus anotadores.",
+   "c": "Brunson ya está confirmado, pero 9 de ventaja es mucho",
+   "m": "Lo mejor en contra: Brunson juega y Murray está en duda en Suns. Aun así, Knicks anota poco, va sin Anunoby y los dos jugaron anoche.",
    "d": [
     [
-     "Brunson",
-     "Está en duda por el cuello. Si no juega, a Knicks le costaría más anotar, y eso va a favor de la jugada."
+     "Brunson juega",
+     "Estaba en duda por el cuello y esta tarde pasó a disponible. Anoche en Utah jugó 39 minutos."
     ],
     [
-     "Otras bajas de Knicks",
-     "Fuera Anunoby, Shamet y McBride: menos gente para anotar y menos descanso para los titulares."
+     "Bajas de Knicks",
+     "Siguen fuera Anunoby, McBride, Shamet y Diawara. Sin ellos tiene menos banca y menos tiro para despegarse."
     ],
     [
-     "Suns",
-     "Booker sale en la alineación esperada, sin confirmar. Brooks y Mark Williams están fuera."
+     "Murray en duda",
+     "El base de Suns está enfermo y sin confirmar. Si falta, podría empezar Gillespie, que anoche metió 19."
     ],
     [
-     "Cansancio",
-     "Los dos jugaron ayer, así que por ahí nadie saca ventaja."
+     "Suns por dentro",
+     "Faltan Brooks, Mark Williams y Peat. Por ahí Towns puede sacar ventaja: es el riesgo de la jugada."
     ]
    ],
    "n": [
     {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/new-york-knicks/knicks-jalen-brunson-og-anunoby-injury-suns/"
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-31/jalen-brunson-neck-upgraded-to-available-vs-phx"
     },
     {
-     "f": "Statz",
-     "u": "https://statz.ai/nba/starting-lineups"
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-31/dejounte-murray-illness-questionable-thursday"
+    },
+    {
+     "f": "ClutchPoints",
+     "u": "https://clutchpoints.com/nba/new-york-knicks/is-jalen-brunson-playing-tonight-knicks-suns-injury-report"
     }
    ]
   }
  },
- "hecho": 1798761661966
+ "hecho": 1798765147505
 }
