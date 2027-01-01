@@ -1194,33 +1194,41 @@
    ]
   },
   "401893046": {
-   "t": 1798801176672,
+   "t": 1798815555463,
    "n1": 1798801176672,
    "j": {
-    "id": "GV",
-    "l": 2.5
+    "id": "V",
+    "l": null
    },
    "v": "pasa",
-   "c": "Kaprizov juega y Penguins jugó anoche",
-   "m": "La estrella de Wild está lista y Penguins llega de recibir seis goles ayer en Ottawa. No encontré una razón seria en contra.",
+   "c": "Kaprizov juega y Penguins viene de perder ayer en Ottawa",
+   "m": "Lo que sostiene la jugada es cierto: Wild llega descansado y con sus figuras, y Penguins jugó anoche. Falta confirmar el portero de Wild, pero no alcanza para tumbarla.",
    "d": [
     [
-     "Kaprizov",
-     "No practicó el miércoles, pero el jueves entrenó completo y va a jugar."
+     "Quién juega en Wild",
+     "Kaprizov faltó a la práctica del miércoles, volvió completo el jueves y la liga lo da para jugar. También están Boldy, Eriksson Ek, Hughes y Faber."
     ],
     [
-     "Portero de Penguins",
-     "Lo probable es Murashov, porque Silovs jugó anoche. Llega más fresco que el equipo."
+     "Penguins ayer",
+     "Perdió 6-3 en Ottawa el jueves y es su cuarta derrota seguida. Hoy repite, sin Rakell, Chinakhov ni Lizotte."
     ],
     [
-     "Bajas de Wild",
-     "Faltan Trenin y Bogosian, que no son los que cargan el ataque."
+     "Porteros",
+     "Por Penguins se espera a Murashov, porque Silovs jugó ayer. El de Wild no lo vi anunciado: puede ser Wallstedt o Gustavsson."
+    ],
+    [
+     "Lo que va en contra",
+     "Crosby, Malkin y Karlsson salen en la alineación prevista de Penguins. El precio de Penguins bajó y no encontré una noticia nueva que lo explique."
     ]
    ],
    "n": [
     {
      "f": "NHL.com",
      "u": "https://www.nhl.com/news/minnesota-wild-pittsburgh-penguins-game-preview-january-1-2027"
+    },
+    {
+     "f": "Willmar Radio",
+     "u": "https://www.willmarradio.com/sports/wild-prepping-for-matchup-in-pittsburg-versus-the-penguins-friday/article_f878b28d-eea2-47ad-9ef3-4e841b2555f3.html"
     }
    ]
   },
@@ -2387,5 +2395,5 @@
    ]
   }
  },
- "hecho": 1798808355899
+ "hecho": 1798815555463
 }
