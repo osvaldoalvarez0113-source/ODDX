@@ -2857,12 +2857,12 @@
    }
   },
   "401893042": {
-   "t": 1798803615349,
+   "t": 1798825163965,
    "n1": 1798803615349,
    "l": [
-    "Se vieron hace tres días en Florida y los Panthers ganaron por un gol. Hoy toca en Nashville, temprano, y todo apunta a otro juego cerrado: los dos tienen buen récord y sus números de ataque y defensa se parecen.",
-    "Florida tira más y deja tirar menos, con Barkov, Reinhart y los hermanos Tkachuk arriba, y se espera que repita a los mismos 18 patinadores del miércoles. Nashville se defiende con su portero y con el juego en desventaja, que es de lo mejor que tiene. A los Predators les falta Bourque, que va para semanas, y pierden una opción de ataque. Ross Colton está en duda, pero entrenó el jueves y podría jugar.",
-    "Se espera a Saros contra Markstrom, aunque ninguno está confirmado. Si Saros sale, me imagino un partido de uno o dos goles de diferencia hasta el final. Lo que lo complica es el gol a portería vacía: si Nashville va perdiendo por uno, ahí se puede estirar."
+    "Se vieron el lunes en Florida y los Panthers ganaron por un gol en tiempo extra. Hoy toca en Nashville, temprano, y todo apunta a otro juego cerrado: los dos tienen buen récord y sus números de ataque y defensa se parecen.",
+    "El cambio de hoy está en la portería de Florida: sale Schmid, el suplente, y Markstrom se guardaría para el juego de mañana. Schmid para menos que los porteros de Nashville, y por ahí los Predators tienen una puerta abierta. Aun así, Florida tira más y deja tirar menos, con Barkov, Reinhart y los hermanos Tkachuk arriba. Gudas volvería a su defensa según el club, aunque otras dos páginas lo tenían fuera.",
+    "En Nashville no está claro el portero: PuckPedia espera a Saros y Florida Hockey Now apunta a Annunen, el suplente. Bourque no juega y Colton sigue en duda: NHL.com lo pone en la alineación y Florida Hockey Now lo da por lesionado. Me imagino un partido apretado hasta el final. Lo que lo complica es el gol a portería vacía: si Nashville va perdiendo por uno, ahí se puede estirar."
    ],
    "f": {
     "l": [
@@ -2884,7 +2884,17 @@
    },
    "n": [
     {
-     "t": "Saros y Markstrom son los porteros esperados, sin confirmar; Bourque no juega y Colton podría volver.",
+     "t": "Schmid está confirmado en la portería de Florida; Saros es el esperado en Nashville, sin confirmar.",
+     "f": "PuckPedia",
+     "u": "https://depth-charts.puckpedia.com/starting-goalies"
+    },
+    {
+     "t": "Los Panthers anuncian a Schmid y el regreso de Gudas; Nashville decide entre Saros y Annunen.",
+     "f": "Florida Panthers",
+     "u": "https://www.nhl.com/panthers/news/preview-panthers-begin-2027-in-nashville"
+    },
+    {
+     "t": "Bourque no juega; Colton entrenó el jueves y podría volver.",
      "f": "NHL.com",
      "u": "https://www.nhl.com/news/florida-panthers-nashville-predators-game-preview-january-1-2027"
     }
@@ -2892,9 +2902,9 @@
    "p": {
     "id": "PL",
     "l": 1.5,
-    "t": "Hace tres días se decidió por un solo gol y ahora Nashville es local, con su primera línea de Stamkos, O'Reilly y Forsberg completa.",
-    "p": 0.675,
-    "c": 67,
+    "t": "Florida sale con Schmid, su portero suplente, y el lunes estos dos llegaron empatados al tiempo extra; ahora Nashville es local.",
+    "p": 0.645,
+    "c": 66,
     "n": "Predators +1.5"
    }
   },
@@ -5457,5 +5467,5 @@
    }
   }
  },
- "hecho": 1798807224274
+ "hecho": 1798825163965
 }
