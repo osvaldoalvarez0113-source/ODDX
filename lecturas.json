@@ -1177,6 +1177,86 @@
     "n": "Aston Villa o empate"
    }
   },
+  "401882750": {
+   "t": 1798847148657,
+   "n1": 1798847148657,
+   "l": [
+    "El Atlético llega tercero y con una noticia grande: Julián Álvarez vuelve después de perderse tres partidos por un golpe, y apunta a titular. Va a querer la pelota y atacar por fuera con Llorente y Grimaldo, contra una defensa del Rayo que recibe casi dos goles por partido.",
+    "No viene completo: faltan Baena, Sorloth, Lookman y Hjulmand. Sin Baena pierden a uno que mete y que pone pases de gol, así que le toca más a Lee, a Giuliano y a Álvarez. Con Hancko hay contradicción: unas fuentes lo ponen tocado, pero entró en la lista de convocados. Además el Atlético mete más de lo que crea, y eso no suele durar. El martes tiene Copa, aunque nadie ha hablado de guardar gente aquí.",
+    "El Rayo saca en su estadio casi todos sus puntos, y el año pasado le ganó ahí 3-0. Tiene arriba a Camello y De Frutos para hacer daño a la contra. Su duda es Lejeune: su técnico dijo que va mejor del muslo, pero que lo decidía en el último entrenamiento. Si no está, atrás quedan más flojos justo contra Álvarez. Me imagino un partido abierto, con goles y el Atlético un poco arriba."
+   ],
+   "f": {
+    "l": [
+     [
+      "Florian Lejeune",
+      "en duda, muslo"
+     ],
+     [
+      "Fran Pérez",
+      "en duda, gripe"
+     ],
+     [
+      "Augusto Batalla",
+      "en duda, vuelve de fractura de tibia"
+     ],
+     [
+      "Luiz Felipe",
+      "ligamento de la rodilla"
+     ]
+    ],
+    "v": [
+     [
+      "Álex Baena",
+      "lesión muscular"
+     ],
+     [
+      "Alexander Sorloth",
+      "lesión muscular"
+     ],
+     [
+      "Ademola Lookman",
+      "rodilla"
+     ],
+     [
+      "Morten Hjulmand",
+      "lesión muscular"
+     ],
+     [
+      "Dávid Hancko",
+      "en duda, molestias"
+     ],
+     [
+      "Julián Álvarez",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Álvarez vuelve a la lista; se quedan fuera Sorloth, Lookman, Baena y Hjulmand.",
+     "f": "Infobae / EFE",
+     "u": "https://www.infobae.com/america/agencias/2027/01/01/simeone-mantiene-las-bajas-de-sorloth-lookman-baena-y-hjulmand-ante-el-rayo/"
+    },
+    {
+     "t": "El técnico del Rayo ve mejor a Lejeune, pero esperaba al entrenamiento del viernes; Fran Pérez estuvo toda la semana con gripe.",
+     "f": "VAVEL",
+     "u": "https://www.vavel.com/es/futbol/2026/12/31/rayo-vallecano/1285699-benat-san-jose-simeone-esta-dentro-de-los-elegidos-en-la-historia.html"
+    },
+    {
+     "t": "El Rayo ha sacado 17 de sus 21 puntos en casa.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/soccer/articles/atl-tico-madrid-name-squad-201431721.html"
+    }
+   ],
+   "p": {
+    "id": "o15",
+    "l": null,
+    "t": "Vuelve Julián Álvarez contra una defensa que recibe casi dos goles por partido, y el Rayo tiene a Camello y De Frutos para contestar en su casa.",
+    "p": 0.787,
+    "c": 80,
+    "n": "Más de 1.5"
+   }
+  },
   "401891812": {
    "t": 1798753133810,
    "n1": 1798724406811,
@@ -1235,199 +1315,6 @@
     "p": 0.681,
     "c": 67,
     "n": "Avalanche más de 2.5 goles"
-   }
-  },
-  "401893013": {
-   "t": 1798501156261,
-   "n1": 1798454419171,
-   "l": [
-    "Buffalo está en su mejor momento: siete victorias seguidas, con Tage Thompson encendido. Pero llega con la enfermería llena: no están Norris, Samuelsson, Ostlund ni Luukkonen, su portero principal. Se espera a Colten Ellis en la portería, que ha parado menos de lo normal. Zucker y Kulich patinaron hoy y podrían volver.",
-    "Detroit deja tirar poco y mete menos de lo que valen sus ocasiones. Se espera otra vez a Michal Postava, que empezó de suplente y se ha ganado el puesto: casi todo lo que le tiran lo para. No juega Arvidsson, uno de los que más produce, y Chiarot aparece fuera de la alineación.",
-    "Me imagino a Buffalo mandando con Thompson y a Detroit aguantando atrás. Lo que no cuadra es que Buffalo viene de meter cuatro o cinco cada noche, y hoy choca con un portero en racha y un equipo que concede pocos tiros."
-   ],
-   "f": {
-    "l": [
-     [
-      "Josh Norris",
-      "fuera, se lastimó en el último juego"
-     ],
-     [
-      "Mattias Samuelsson",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Noah Ostlund",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Ukko-Pekka Luukkonen",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Matt Grzelcyk",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Jason Zucker",
-      "en duda, patinó hoy y podría volver"
-     ],
-     [
-      "Jiri Kulich",
-      "en duda, patinó hoy y podría volver"
-     ]
-    ],
-    "v": [
-     [
-      "Viktor Arvidsson",
-      "fuera, parte alta del cuerpo"
-     ],
-     [
-      "Ben Chiarot",
-      "fuera de la alineación esperada"
-     ],
-     [
-      "Mason Appleton",
-      "lista de lesionados"
-     ],
-     [
-      "Sam Montembeault",
-      "parte baja del cuerpo"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Se espera a Postava por Detroit, su séptimo juego de los últimos ocho; Zucker y Kulich podrían volver con Buffalo.",
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/detroit-red-wings-buffalo-sabres-game-preview-december-28-2026"
-    },
-    {
-     "t": "Se espera a Ellis en la portería de Buffalo; siguen fuera Norris, Samuelsson y Ostlund.",
-     "f": "The Hockey News",
-     "u": "https://thehockeynews.com/nhl/buffalo-sabres/game-day/buffalo-sabres-vs-detroit-red-wings---lineups-injury-updates-and-game-notes"
-    }
-   ],
-   "p": {
-    "id": "UL",
-    "l": 4.5,
-    "t": "Buffalo pierde a Norris y Ostlund en el centro y se espera enfrente a Postava, que casi no deja pasar nada, con un equipo que permite pocos tiros.",
-    "p": 0.749,
-    "c": 75,
-    "n": "Sabres menos de 4.5 goles"
-   }
-  },
-  "401893014": {
-   "t": 1798501156261,
-   "n1": 1798454419171,
-   "l": [
-    "Cambió lo más importante: hoy no salen los porteros titulares. Florida pone a Akira Schmid, que lleva unas dos semanas sin jugar, y Nashville a Justus Annunen en lugar de Juuse Saros. Una previa de la mañana todavía esperaba a Saros, pero el reporte más reciente da a Annunen.",
-    "Eso le pega más a Nashville. Es un equipo que deja tirar bastante y vivía de que Saros lo salvara; Annunen ha parado bastante menos este año. Tampoco juega Mavrik Bourque. Lo que sí tiene es una buena defensa cuando está con un hombre de menos.",
-    "Florida es fuerte en casa, tira mucho y tiene a los hermanos Tkachuk y a Barkov, que lleva nueve juegos seguidos con puntos. Me imagino un partido más abierto de lo que parecía, con Florida cargando y Nashville respondiendo, porque Schmid tampoco da mucha seguridad."
-   ],
-   "f": {
-    "l": [
-     [
-      "Jonah Gadjovich",
-      "lista de lesionados"
-     ]
-    ],
-    "v": [
-     [
-      "Mavrik Bourque",
-      "fuera, parte alta del cuerpo"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Juegan los dos suplentes en la portería, Schmid y Annunen, y Bourque queda fuera.",
-     "f": "Hockey.com",
-     "u": "https://www.hockey.com/nhl/scores/2026020621"
-    },
-    {
-     "t": "Schmid vuelve a la portería después de unas dos semanas; esta previa aún esperaba a Saros.",
-     "f": "Florida Hockey Now",
-     "u": "https://floridahockeynow.com/nashville-predators-at-florida-panthers-dec-28-2026-game-preview-how-to-watch-stream-lines-goalies-betting-odds/"
-    }
-   ],
-   "p": {
-    "id": "GL",
-    "l": 2.5,
-    "t": "Nashville juega con Annunen y no con Saros, y ese equipo deja tirar bastante contra uno de los mejores ataques, en su casa.",
-    "p": 0.708,
-    "c": 70,
-    "n": "Panthers más de 2.5 goles"
-   }
-  },
-  "401893015": {
-   "t": 1798501156261,
-   "n1": 1798458015819,
-   "l": [
-    "Edmonton ganó anoche en Columbus en tiempo extra y hoy juega otra vez, ya en Washington. No hizo práctica en la mañana. Los Capitals descansaron el domingo, después de meterle seis a ese mismo Columbus.",
-    "Por Edmonton se espera a Jarry, el suplente, porque Levi jugó anoche; siguen fuera Hyman, Frederic y Mukhamadullin. Por Washington se espera a Logan Thompson, su duodécimo juego seguido. Chychrun, su defensa de más minutos, apunta a volver tras perderse once juegos. Kyrou no juega y Matt Roy se decide a última hora.",
-    "Me imagino a Washington saliendo fuerte y tirando más, y a Edmonton viviendo de McDavid y Draisaitl, que hoy aparecen en la misma línea. El cansancio favorece a los Capitals, pero su portería deja pasar bastante y Edmonton casi no pierde fuera. Lo veo parejo y con goles de los dos."
-   ],
-   "f": {
-    "l": [
-     [
-      "Jakob Chychrun",
-      "en duda, todo apunta a que vuelve"
-     ],
-     [
-      "Matt Roy",
-      "en duda, se decide a última hora"
-     ],
-     [
-      "Jordan Kyrou",
-      "fuera, parte alta del cuerpo"
-     ],
-     [
-      "Boone Jenner",
-      "fuera, parte alta del cuerpo"
-     ]
-    ],
-    "v": [
-     [
-      "Zach Hyman",
-      "fuera, migraña"
-     ],
-     [
-      "Trent Frederic",
-      "fuera, parte alta del cuerpo"
-     ],
-     [
-      "Shakir Mukhamadullin",
-      "fuera"
-     ],
-     [
-      "Filip Hallander",
-      "fuera, rodilla"
-     ],
-     [
-      "Frederik Andersen",
-      "fuera, rodilla"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Chychrun apunta a volver, Kyrou no juega y Thompson va por su duodécimo juego seguido en la portería.",
-     "f": "RMNB",
-     "u": "https://russianmachineneverbreaks.com/2026/12/28/capitals-morning-skate-injury-updates-carbery-line-matching-mcdavid-thompson-starts-oilers/"
-    },
-    {
-     "t": "McDavid y Draisaitl aparecen juntos en la primera línea; Hyman y Mukhamadullin están fuera.",
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/edmonton-oilers-washington-capitals-game-preview-december-28-2026"
-    }
-   ],
-   "p": {
-    "id": "GV",
-    "l": 1.5,
-    "t": "McDavid y Draisaitl juegan y se esperan en la misma línea, contra una portería de Washington que ha parado poco este año.",
-    "p": 0.784,
-    "c": 78,
-    "n": "Oilers más de 1.5 goles"
    }
   },
   "401893018": {
@@ -3253,56 +3140,6 @@
     "p": 0.746,
     "c": 74,
     "n": "Wild más de 2.5 goles"
-   }
-  },
-  "401910207": {
-   "t": 1798501156261,
-   "n1": 1798454419171,
-   "l": [
-    "Toronto sigue sin Scottie Barnes, su mejor anotador, que no juega desde el 16 de diciembre por la rodilla. Tampoco están Kawhi Leonard, que casi no ha jugado este año, ni Trayce Jackson-Davis. Se espera que salgan Quickley, Barrett, Walter, Murray-Boyles y Poeltl. Sin Barnes les cuesta anotar: vienen de quedarse en 84 y perdieron los últimos tres.",
-    "New Orleans llega con cinco derrotas seguidas, pero con sus principales disponibles. Se esperan de titulares Zion Williamson, Porter Jr., Jalen Green y Fears. Su problema es atrás: es de las peores defensas de la liga y en el último cuarto se suele caer.",
-    "Me imagino un partido feo y parejo. Toronto es mejor equipo, juega en casa y agarra más rebotes, pero sin Barnes le cuesta despegarse. Lo que no cuadra para los Pelicans es que varias de sus últimas derrotas fueron por diez o más, así que si se les apaga el tiro se pueden ir lejos."
-   ],
-   "f": {
-    "l": [
-     [
-      "Scottie Barnes",
-      "rodilla"
-     ],
-     [
-      "Kawhi Leonard",
-      "rodilla"
-     ],
-     [
-      "Trayce Jackson-Davis",
-      "tobillo"
-     ],
-     [
-      "Jamison Battle",
-      "en duda, tobillo"
-     ]
-    ],
-    "v": []
-   },
-   "n": [
-    {
-     "t": "Barnes, Leonard y Jackson-Davis están fuera; Battle sigue en duda. Zion no aparece en la lista de lesionados.",
-     "f": "TalkBasket",
-     "u": "https://www.talkbasket.net/236832-nba-injury-report-leonard-barnes-listed-on-monday-december-28"
-    },
-    {
-     "t": "Alineaciones esperadas de los dos equipos, con Zion y Barrett de titulares.",
-     "f": "NBA Lineups",
-     "u": "https://nba-lineups.com/"
-    }
-   ],
-   "p": {
-    "id": "PV",
-    "l": 11.5,
-    "t": "Toronto juega sin Barnes, su mejor anotador, y New Orleans tiene a sus principales disponibles: cuesta verlo ganar por una paliza.",
-    "p": 0.718,
-    "c": 73,
-    "n": "Pelicans +11.5"
    }
   },
   "401910208": {
@@ -5254,11 +5091,11 @@
    }
   },
   "401910236": {
-   "t": 1798799982333,
+   "t": 1798847148657,
    "n1": 1798799982333,
    "l": [
     "Este pinta para partido de defensas. Las dos están entre las mejores cinco y los dos ataques están en la parte baja. Además a los dos les falta su estrella: Detroit no tiene a Cade Cunningham y Orlando no tiene a Franz Wagner ni a Paolo Banchero.",
-    "La diferencia es que Detroit ya jugó más de la mitad de sus partidos sin Cunningham, y ha ganado cuatro de los últimos cinco. A Orlando le duele más lo de Wagner: era el que más anotaba y el que más repartía, así que Bane y Suggs cargan con todo. Detroit roba muchos balones y corre con eso, justo lo que más le puede doler a un equipo sin su organizador.",
+    "La diferencia es que Detroit ya jugó más de la mitad de sus partidos sin Cunningham, y ha ganado cuatro de los últimos cinco. A Orlando le duele más lo de Wagner: era el que más anotaba y el que más repartía, así que Bane y Suggs cargan con todo. Detroit roba muchos balones y corre con eso, justo lo que más le puede doler a un equipo sin su organizador. Vuelve a estar disponible Jalen Duren, aunque con minutos limitados, y eso le da a Detroit más cuerpo debajo del aro.",
     "Lo que no cuadra es que el Magic fuera de casa ha sido muy bueno, ya ganó en Detroit en noviembre y anoche le metió 135 a Indiana sin sus figuras. Pero jugó anoche y los Pistons tienen dos días de descanso. Orlando agarra mejor los rebotes y cierra bien, así que lo veo peleado hasta el final, con Detroit un poco arriba."
    ],
    "f": {
@@ -5274,6 +5111,10 @@
      [
       "Taurean Prince",
       "rodilla"
+     ],
+     [
+      "Jalen Duren",
+      "disponible"
      ]
     ],
     "v": [
@@ -5300,6 +5141,10 @@
      [
       "Izaiyah Nelson",
       "tobillo"
+     ],
+     [
+      "Jase Richardson",
+      "disponible"
      ]
     ]
    },
@@ -5313,30 +5158,39 @@
      "t": "Orlando jugó anoche y le ganó 135-110 a Indiana.",
      "f": "ESPN",
      "u": "https://www.espn.com/nba/game/_/gameId/401910236/magic-pistons"
+    },
+    {
+     "t": "Duren está disponible con minutos limitados; por Orlando vuelve Jase Richardson tras una conmoción.",
+     "f": "Raw Chili",
+     "u": "https://www.rawchili.com/5188643/"
     }
    ],
    "p": {
     "id": "PL",
     "l": 1.5,
-    "t": "Orlando viene de jugar anoche y no tiene a Wagner ni a Banchero, contra un Detroit descansado y en su casa.",
-    "p": 0.742,
-    "c": 71,
+    "t": "Orlando jugó anoche y no tiene a Wagner ni a Banchero, contra un Detroit descansado, en casa y con Duren disponible.",
+    "p": 0.734,
+    "c": 72,
     "n": "Pistons +1.5"
    }
   },
   "401910237": {
-   "t": 1798799982333,
+   "t": 1798847148657,
    "n1": 1798799982333,
    "l": [
     "Los Clippers han ganado un solo juego fuera en toda la temporada y llegan a Toronto después de perder anoche en Cleveland. Su problema está debajo del aro: ahí les hacen mucho daño, y es justo por donde Toronto lastima, además de los balones que roba. Y en el último cuarto los Clippers se suelen caer.",
-    "Toronto tampoco está entero. Sigue sin Scottie Barnes, su mejor anotador, y están en duda Quickley por un dedo y Poeltl por las costillas. Sin Quickley, Shead tendría que llevar el juego; sin Poeltl, los rebotes ya no serían tan claros y a los Clippers les caerían más puntos fáciles. Lo bueno es que RJ Barrett metió 35 en el último, una victoria sobre Washington.",
-    "Del otro lado, Garland volvió anoche, metió 23 y no empezó la segunda mitad; una fuente dice que le molestaba el tobillo, aunque ESPN no lo pone como lesionado. Tampoco está seguro que Ingram juegue dos noches seguidas. Si los Clippers andan bien de tres pueden pelearlo, porque a Toronto le tiran bien de ahí. Aun así, veo a Toronto sacándolo en la segunda mitad."
+    "Toronto tampoco está entero. Sigue sin Scottie Barnes, su mejor anotador, y hoy tampoco juega Poeltl por las costillas: sin el que más rebotea, a los Clippers les pueden caer más puntos fáciles cerca del aro. La buena noticia es que Quickley ya quedó disponible, así que tienen quien lleve el juego junto a RJ Barrett, que metió 35 en el último.",
+    "Del otro lado, Garland no juega por el tobillo que le molestó anoche. Es el que más anota y el que más reparte, así que a los Clippers les va a costar armar buenos tiros. Ingram salía en duda por ser dos noches seguidas y no encontré confirmación. Si andan bien de tres pueden pelearlo, porque a Toronto le tiran bien de ahí, pero veo a Toronto sacándolo en la segunda mitad."
    ],
    "f": {
     "l": [
      [
       "Scottie Barnes",
       "rodilla"
+     ],
+     [
+      "Jakob Poeltl",
+      "costillas"
      ],
      [
       "Kawhi Leonard",
@@ -5348,14 +5202,18 @@
      ],
      [
       "Immanuel Quickley",
-      "en duda, dedo"
-     ],
-     [
-      "Jakob Poeltl",
-      "en duda, costillas"
+      "disponible"
      ]
     ],
     "v": [
+     [
+      "Darius Garland",
+      "tobillo"
+     ],
+     [
+      "Baba Miller",
+      "pie"
+     ],
      [
       "Bradley Beal",
       "rodilla"
@@ -5365,20 +5223,21 @@
       "hombro"
      ],
      [
-      "Darius Garland",
-      "en duda, tobillo"
-     ],
-     [
-      "Baba Miller",
-      "en duda, pie"
+      "Brandon Ingram",
+      "en duda, dos noches seguidas"
      ]
     ]
    },
    "n": [
     {
-     "t": "Garland jugó anoche con el tobillo tocado y no se sabe si repite; Quickley y Poeltl están en duda.",
-     "f": "IBTimes",
-     "u": "https://www.ibtimes.com.au/raptors-clippers-first-three-game-winning-streak-1882623"
+     "t": "Quickley, que tenía un dedo lastimado, quedó disponible para hoy.",
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2027-01-01/immanuel-quickley-finger-upgraded-to-available"
+    },
+    {
+     "t": "Ingram salía en duda en la previa por jugar dos noches seguidas.",
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/basketball/la-clippers/preview/los-angeles-clippers-vs-toronto-raptors-player-props-injury-report-and-prediction--nba_612287.html"
     },
     {
      "t": "Los Clippers perdieron 135-123 anoche en Cleveland.",
@@ -5389,18 +5248,18 @@
    "p": {
     "id": "PL",
     "l": 1.5,
-    "t": "Los Clippers ganaron 1 de 17 fuera y jugaron anoche en Cleveland; Toronto llega con dos días de descanso.",
-    "p": 0.778,
-    "c": 77,
+    "t": "Los Clippers pierden a Garland, su mejor anotador y pasador, y jugaron anoche; Toronto descansó y recupera a Quickley.",
+    "p": 0.803,
+    "c": 80,
     "n": "Raptors +1.5"
    }
   },
   "401910238": {
-   "t": 1798803615349,
+   "t": 1798847148657,
    "n1": 1798803615349,
    "l": [
-    "Milwaukee llega muy golpeado: jugó anoche en Atlanta, perdió por 17 y ya van 12 derrotas seguidas. Hoy siguen fuera Kuzma, Jaquez y Turner, o sea dos que anotan y el centro titular. Con Ryan Rollins hay contradicción: una fuente lo da fuera por la espalda y otras lo tienen en duda.",
-    "Philadelphia viene más descansado y choca con la peor defensa de la liga, así que debería encontrar tiros cómodos. Sus dudas son VJ Edgecombe, por la espalda, y Caldwell-Pope, por un dedo del pie. Si falta Edgecombe pierden piernas en el perímetro, pero les quedan Maxey, Brown, LeBron y Embiid, que no salen en el reporte.",
+    "Milwaukee llega muy golpeado: jugó anoche en Atlanta, perdió por 17 y ya van 12 derrotas seguidas. Hoy no están Kuzma, Jaquez, Turner ni Ryan Rollins, que ya quedó fuera por la espalda. Son tres de los que anotan y el centro titular, así que Herro tendrá que cargar con casi todo.",
+    "Philadelphia viene más descansado y choca con la peor defensa de la liga, así que debería encontrar tiros cómodos. Sus dudas siguen siendo VJ Edgecombe, por la espalda, y Caldwell-Pope, por un dedo del pie. Si falta Edgecombe pierden piernas en el perímetro, pero les quedan Maxey, Brown, LeBron y Embiid, que no salen en el reporte.",
     "A los Bucks les queda el triple y el rebote de ataque para no despegarse. Me imagino a los 76ers mandando sin correr demasiado y a Milwaukee batallando para anotar. Lo que lo complica: si los 76ers se relajan con ventaja, los Bucks pueden sumar puntos fáciles al final."
    ],
    "f": {
@@ -5419,7 +5278,7 @@
      ],
      [
       "Ryan Rollins",
-      "en duda, espalda"
+      "espalda"
      ]
     ],
     "v": [
@@ -5444,18 +5303,18 @@
      "u": "https://foxsports1070.iheart.com/content/2027-01-01-76ers-vs-bucks-injury-report-jan-1/"
     },
     {
-     "t": "Milwaukee juega en días seguidos y trae 12 derrotas al hilo; aquí Rollins sale como duda.",
-     "f": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/games/2027-01-01-phi-at-mil"
+     "t": "Edgecombe y Caldwell-Pope seguían en duda este mediodía; Edgecombe sí estuvo en la práctica de tiro, pero no parecía que fuera a participar.",
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/philadelphia-76ers/vj-edgecombe-injury-update-bucks/"
     }
    ],
    "p": {
     "id": "UL",
-    "l": 114.5,
-    "t": "Milwaukee jugó anoche y sigue sin Kuzma, Jaquez ni Turner, así que le faltan dos de sus anotadores.",
-    "p": 0.737,
-    "c": 75,
-    "n": "Bucks menos de 114.5 puntos"
+    "l": 116.5,
+    "t": "Milwaukee jugó anoche y le faltan Kuzma, Jaquez y Rollins, tres de sus anotadores, además de Turner.",
+    "p": 0.746,
+    "c": 77,
+    "n": "Bucks menos de 116.5 puntos"
    }
   },
   "401910239": {
@@ -5597,5 +5456,5 @@
    }
   }
  },
- "hecho": 1798843160933
+ "hecho": 1798847148657
 }
