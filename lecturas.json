@@ -260,12 +260,12 @@
    }
   },
   "401879182": {
-   "t": 1798799982333,
+   "t": 1798832360590,
    "n1": 1798799982333,
    "l": [
-    "Leeds en su estadio es otro equipo: todavía no pierde ahí y es donde más ocasiones fabrica. Everton llega con ocho partidos de liga sin ganar y fuera de casa solo ha ganado una vez. Lo que espero es a Leeds empujando y buscando a Calvert-Lewin, que ya lleva 10 goles, y a Everton cuidando el cero y saliendo cuando pueda.",
-    "Lo que lo complica: los dos jugaron hace tres días. En Leeds no está Aaronson, lastimado del pie, y hay varios por decidir a última hora: Stach por las costillas, Okafor, Gudmundsson, Rodon y Longstaff. Si Gudmundsson no sale, es posible que Leeds ataque menos por su lado. Everton pierde a Nørgaard, pero recupera a Grealish, que no podía jugar contra el City, y Armstrong está bien después de unos calambres.",
-    "Ojo con los goles de Leeds: la mitad de los últimos diez cayeron en una sola goleada. No lo veo paseándose, y Everton viene de sacarle un cero a cero al City. Me imagino un partido apretado, con Leeds más cerca de ganarlo y Everton conforme con el empate."
+    "Ya hay alineaciones. Leeds sale casi con lo que quería: Calvert-Lewin arriba, con Okafor acompañándolo, y Gudmundsson y Bogle subiendo por las bandas. Los tres que venían con dudas, Okafor, Gudmundsson y Longstaff, empiezan. Stach, Rodon y Harry Wilson se quedan en la banca. En su estadio Leeds todavía no pierde, y es donde más ocasiones fabrica.",
+    "Everton deja en la banca a Barry, su delantero de 7 goles, y también a Grealish. Arriba van Johnson, Alcaraz y Röhl. Sin Barry es posible que les falte alguien fijo en el área, justo contra una defensa que recibe muy poco. Lo que pueden hacer es cerrar atrás, salir rápido y guardar a Barry y a Grealish para el segundo tiempo.",
+    "Ojo con los goles de Leeds: la mitad de los últimos diez cayeron en una sola goleada, y los dos jugaron hace tres días. Everton viene de sacarle un cero a cero al City. Me imagino un partido apretado, con Leeds más cerca de ganarlo y Everton conforme con el empate."
    ],
    "f": {
     "l": [
@@ -275,23 +275,23 @@
      ],
      [
       "Anton Stach",
-      "en duda, costillas"
-     ],
-     [
-      "Noah Okafor",
-      "en duda, vuelve de lesión"
-     ],
-     [
-      "Gabriel Gudmundsson",
-      "en duda, lo están cuidando"
+      "disponible"
      ],
      [
       "Joe Rodon",
-      "en duda"
+      "disponible"
+     ],
+     [
+      "Noah Okafor",
+      "disponible"
+     ],
+     [
+      "Gabriel Gudmundsson",
+      "disponible"
      ],
      [
       "Sean Longstaff",
-      "en duda, carga de minutos"
+      "disponible"
      ]
     ],
     "v": [
@@ -311,21 +311,21 @@
    },
    "n": [
     {
-     "t": "Grealish vuelve a estar disponible y Armstrong está bien tras los calambres; Nørgaard sigue fuera.",
-     "f": "Premier League",
-     "u": "https://www.premierleague.com/en/news/4814880/everton-team-news-for-2027-opener-at-leeds"
+     "t": "Leeds confirma su once: Okafor, Gudmundsson y Longstaff empiezan; Stach, Rodon y Harry Wilson van a la banca.",
+     "f": "Inside Futbol",
+     "u": "https://insidefutbol.com/2027/01/01/harry-wilson-on-bench-leeds-united-team-vs-everton-confirmed/737063/"
     },
     {
-     "t": "Leeds decide a última hora con Stach, Okafor, Rodon, Gudmundsson y Longstaff.",
-     "f": "The Leeds Press",
-     "u": "https://www.theleedspress.com/leeds-united-vs-everton-team-news-as-3-out-5-face-late-calls-55143"
+     "t": "Everton empieza con Armstrong, Alcaraz, Röhl y Johnson; Barry y Grealish esperan en la banca.",
+     "f": "ToffeeWeb",
+     "u": "https://www.toffeeweb.com/season/26-27/news/leeds-utd-vs-everton-confirmed-team-lineups/"
     }
    ],
    "p": {
     "id": "LX",
     "l": null,
-    "t": "Leeds no ha perdido en su casa y Everton solo ganó 1 de 9 fuera; con el empate también me sirve.",
-    "p": 0.791,
+    "t": "Leeds no ha perdido en su casa y Everton, que solo ganó 1 de 9 fuera, deja en la banca a Barry, su delantero de 7 goles; con el empate también me sirve.",
+    "p": 0.802,
     "c": 80,
     "n": "Leeds o empate"
    }
@@ -2910,12 +2910,12 @@
    }
   },
   "401893044": {
-   "t": 1798807224274,
+   "t": 1798832360590,
    "n1": 1798807224274,
    "l": [
-    "New Jersey lleva cinco derrotas seguidas y en ninguna pasó de dos goles, algo raro en un equipo que en la temporada es de los que más anotan. La buena noticia es que se espera de vuelta a Luke Hughes: se perdió el último juego por una molestia en la parte baja del cuerpo, pero practicó el jueves con la primera pareja y con el primer grupo de ventaja numérica. El técnico Sheldon Keefe se mostró optimista, aunque lo iban a revisar el viernes en la mañana.",
-    "Anaheim tiene un lío en la portería. Ville Husso se lesionó y estará fuera más de un mes, así que subieron a Laurent Brossoit de las menores. NHL.com dice que él empieza; otros sitios todavía ponen a Lukas Dostal, así que no está cerrado. Por el otro lado se espera a Connor Hellebuyck, sin anuncio del equipo.",
-    "Los Ducks meten muchos goles y su ventaja numérica es peligrosa, pero atrás son de los que más reciben. Me imagino un juego abierto, con New Jersey tirando más. Lo que lo complica es que a los Devils les falta Brett Pesce en la defensa y que Jack Hughes no marca desde el 22 de diciembre."
+    "New Jersey lleva cinco derrotas seguidas y en ninguna pasó de dos goles, algo raro en un equipo que en la temporada es de los que más anotan. La buena noticia es que se espera de vuelta a Luke Hughes, el defensa que mejor saca la pelota de atrás: practicó el jueves con la primera pareja y el técnico Sheldon Keefe se mostró optimista. Faltaba la revisión del viernes y no encontré la confirmación.",
+    "En Anaheim empieza Laurent Brossoit: NHL.com y otros dos sitios de hoy lo dan como el portero. Subió de las menores por la lesión de Ville Husso y no empieza un juego de NHL desde el 1 de diciembre. Por el otro lado se espera a Connor Hellebuyck, pero el equipo no lo ha anunciado. Los Ducks también sientan al defensa Pavel Mintyukov.",
+    "Los Ducks meten muchos goles y su ventaja numérica es la mejor de la liga, pero atrás son de los que más reciben. Me imagino un juego abierto, con New Jersey tirando más. Lo que lo complica es que a los Devils les faltan Brett Pesce y Anton Silaev en la defensa, y que su ataque viene apagado."
    ],
    "f": {
     "l": [
@@ -2953,42 +2953,42 @@
    },
    "n": [
     {
-     "t": "Se espera que Luke Hughes vuelva y que Brossoit empiece en la portería de Anaheim, tras la lesión de Husso.",
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/new-jersey-devils-anaheim-ducks-game-preview-january-1-2027"
+     "t": "Brossoit empieza en la portería de Anaheim; es su primer juego de titular en la NHL desde el 1 de diciembre.",
+     "f": "The Spread",
+     "u": "https://thespread.com/nhl-articles/devils-vs-ducks-prediction-picks-01-01-2027"
     },
     {
-     "t": "Keefe es optimista con Luke Hughes, pero lo revisaban el viernes; las fuentes no coinciden en el portero de los Ducks.",
-     "f": "New Jersey Hockey Now",
-     "u": "https://newjerseyhockeynow.com/devils-game-42-projected-lines-how-to-watch-vs-ducks/"
+     "t": "Se espera que Luke Hughes vuelva; Mintyukov se queda fuera en los Ducks.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/new-jersey-devils-anaheim-ducks-game-preview-january-1-2027"
     }
    ],
    "p": {
     "id": "GV",
     "l": 2.5,
-    "t": "Anaheim es de las defensas que más goles recibe y los Devils esperan de vuelta a Luke Hughes; en contra, llevan cinco juegos sin pasar de dos goles.",
-    "p": 0.718,
-    "c": 71,
+    "t": "Anaheim recibe muchos goles y empieza Brossoit, recién subido de las menores; en contra, los Devils llevan cinco juegos sin pasar de dos.",
+    "p": 0.723,
+    "c": 72,
     "n": "Devils más de 2.5 goles"
    }
   },
   "401893045": {
-   "t": 1798807224274,
+   "t": 1798832360590,
    "n1": 1798807224274,
    "l": [
-    "San Jose viene mejor: ganó cuatro de sus últimos cinco, aunque cerró con una paliza en contra. Macklin Celebrini no practicó el jueves, pero fue por cuidado y se espera que juegue. Michael Misa entrenó completo y podría volver después de tres juegos fuera; no está confirmado.",
-    "La duda grande es la portería. Yaroslav Askarov, el titular, sigue día a día por la mano izquierda, aunque ya hizo una práctica completa. Por ahora el que aparece es Alex Nedeljkovic, el suplente. En Philadelphia se espera a Joseph Woll, pero tampoco lo anunciaron. A los Flyers les falta Owen Tippett, un ala que ayuda en el ataque.",
-    "Son dos equipos a los que les cuesta meter goles. Philadelphia deja tirar un poco menos y defiende mejor que San Jose, pero de visita le ha ido mal. Me imagino un partido parejo, trabado y que se decide por poco. Lo que puede romperlo es una noche grande de Celebrini, que es quien mueve todo el ataque de los Sharks."
+    "San Jose viene mejor: ganó cuatro de sus últimos cinco, aunque cerró con una paliza en contra. Macklin Celebrini no practicó el jueves, pero fue por cuidado y aparece en la primera línea. Michael Misa podría volver después de tres juegos fuera, y se decide a última hora.",
+    "En la portería, lo último que salió hoy es que empieza Alex Nedeljkovic, el suplente, porque Yaroslav Askarov sigue día a día por la mano izquierda. En Philadelphia se espera a Joseph Woll, sin anuncio del equipo. En la defensa de los Sharks entraría Nolan Allan por Michael Kesselring, según The Hockey News; NHL.com tenía a Allan fuera, pero su página es de ayer. A los Flyers les falta Owen Tippett, un ala que ayuda en el ataque.",
+    "Son dos equipos a los que les cuesta meter goles. Philadelphia defiende mejor que San Jose, pero de visita le ha ido mal. Me imagino un partido parejo, trabado y que se decide por poco. Lo que puede romperlo es una noche grande de Celebrini, que es quien mueve todo el ataque de los Sharks."
    ],
    "f": {
     "l": [
      [
       "Yaroslav Askarov",
-      "en duda, mano izquierda"
+      "mano izquierda"
      ],
      [
       "Michael Misa",
-      "en duda, parte alta del cuerpo; podría volver"
+      "en duda, parte alta del cuerpo; se decide a última hora"
      ],
      [
       "Zack Ostapchuk",
@@ -3008,7 +3008,12 @@
    },
    "n": [
     {
-     "t": "Celebrini faltó a la práctica por cuidado, pero se espera que juegue; Misa podría volver y Askarov sigue día a día.",
+     "t": "Nedeljkovic empieza con los Sharks, Misa se decide a última hora y Allan entraría por Kesselring.",
+     "f": "The Hockey News",
+     "u": "https://thehockeynews.com/nhl/san-jose-sharks/game-day/san-jose-sharks-vs-philadelphia-flyers-projected-lineups"
+    },
+    {
+     "t": "Celebrini faltó a la práctica por cuidado, pero se espera que juegue.",
      "f": "NHL.com",
      "u": "https://www.nhl.com/news/philadelphia-flyers-san-jose-sharks-game-preview-january-1-2027"
     }
@@ -3017,7 +3022,7 @@
     "id": "UL",
     "l": 4.5,
     "t": "San Jose tiene uno de los ataques que menos anotan y enfrente una defensa de Philadelphia que concede pocos tiros; para fallar necesitaría cinco goles.",
-    "p": 0.778,
+    "p": 0.761,
     "c": 79,
     "n": "Sharks menos de 4.5 goles"
    }
@@ -5410,5 +5415,5 @@
    }
   }
  },
- "hecho": 1798828764691
+ "hecho": 1798832360590
 }
