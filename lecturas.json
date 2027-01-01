@@ -268,6 +268,78 @@
     "n": "Cagliari o empate"
    }
   },
+  "401878728": {
+   "t": 1798843160933,
+   "n1": 1798843160933,
+   "l": [
+    "Brighton va a querer la pelota y empujar desde el principio, como hace siempre en su casa, donde ha ganado 6 de 8. Recupera a Boscagli, que faltó al último, y conserva a Gross y a De Cuyper, que son los que más pases de gol dan. El choque que decide es ese: el mejor ataque de la liga contra una defensa del United que recibe casi dos goles por partido.",
+    "Al United le falta Andrey Santos, suspendido, y Mount estará fuera unas semanas. Sin Santos, lo que esperan varios medios es que Tielemans baje a jugar junto a Mainoo; puede que así protejan menos el centro, justo por donde entra Gross. Cunha está en duda y Lisandro Martínez podría volver, aunque ninguna alineación probable lo pone de titular. Arriba siguen Bruno Fernandes, Mbeumo y Rashford, suficientes para hacer daño a la contra.",
+    "Lo que no cuadra: a Brighton le crean más de lo que le meten, así que su arco en cero engaña un poco. Además, su técnico avisó que Gross y Vuskovic van a necesitar descanso en algún momento, sin decir cuándo. Me imagino a Brighton mandando y al United con sus ratos, pero sufriendo para llevárselo: fuera de casa no ha ganado ninguno de 9. Las alineaciones todavía no salen."
+   ],
+   "f": {
+    "l": [
+     [
+      "Lewis Dunk",
+      "lesión; vuelve en enero"
+     ],
+     [
+      "Kaoru Mitoma",
+      "todavía no está listo"
+     ],
+     [
+      "Stefanos Tzimas",
+      "todavía es pronto para que vuelva"
+     ],
+     [
+      "Olivier Boscagli",
+      "disponible"
+     ]
+    ],
+    "v": [
+     [
+      "Andrey Santos",
+      "suspendido"
+     ],
+     [
+      "Mason Mount",
+      "lesión; fuera unas semanas"
+     ],
+     [
+      "Matheus Cunha",
+      "en duda"
+     ],
+     [
+      "Lisandro Martínez",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "El técnico de Brighton confirmó que Boscagli puede jugar, que Dunk sigue fuera y que Gross y Vuskovic necesitarán un descanso en algún momento.",
+     "f": "Brighton",
+     "u": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-manchester-united-press-conference"
+    },
+    {
+     "t": "Santos no juega por suspensión y se espera que Tielemans baje junto a Mainoo; Cunha solo sería titular si llega bien.",
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/soccer/articles/manchester-united-predicted-xi-brighton-170000011.html"
+    },
+    {
+     "t": "Mount estará fuera unas semanas en el United.",
+     "f": "Last Word on Sports",
+     "u": "https://lastwordonsports.com/football/2027/01/01/brighton-vs-manchester-united-predicted-lineups-jan/"
+    }
+   ],
+   "p": {
+    "id": "LX",
+    "l": null,
+    "t": "El United no ha ganado ninguno de 9 fuera y llega sin Santos, suspendido, ni Mount, a casa de un Brighton que recupera a Boscagli.",
+    "p": 0.766,
+    "c": 77,
+    "n": "Brighton o empate"
+   }
+  },
   "401878730": {
    "t": 1798656069319,
    "n1": 1798627205999,
@@ -5525,5 +5597,5 @@
    }
   }
  },
- "hecho": 1798839839528
+ "hecho": 1798843160933
 }
