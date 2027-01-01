@@ -2342,7 +2342,50 @@
      "u": "https://am1300thezone.iheart.com/content/2027-01-01-mavericks-vs-rockets-injury-report-jan-1/"
     }
    ]
+  },
+  "401910240": {
+   "t": 1798808355899,
+   "n1": 1798808355899,
+   "j": {
+    "id": "PV",
+    "l": 1.5
+   },
+   "v": "dato",
+   "c": "Tatum está en duda por descanso y sin él cambia el partido",
+   "m": "El reporte de esta mañana lo tiene en duda, igual que a Mitchell Robinson. Boston juega otra vez mañana, así que puede que lo guarden.",
+   "d": [
+    [
+     "Tatum",
+     "En duda por descanso, no por lesión nueva. Es el que más anota y el que más reparte en Boston: sin él les tocaría cargar a Paul George, Pritchard y White, que no salen en el reporte."
+    ],
+    [
+     "Robinson",
+     "También en duda por descanso. Si no juega, Queta carga con casi todo el trabajo cerca del aro."
+    ],
+    [
+     "Bajas de Jazz",
+     "Confirmadas para hoy: Bailey, Peterson, Hayes, Nurkic y Green no juegan. Esa parte de la jugada se sostiene."
+    ],
+    [
+     "Lo que le queda a Jazz",
+     "Markkanen, Keyonte George y Jaren Jackson Jr. no salen en la lista. Ante Nueva York remontaron una desventaja grande, aunque al final perdieron."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Yardbarker",
+     "u": "https://www.yardbarker.com/nba/articles/tatum_robinson_land_on_celtics_status_report_before_utah_game/s1_17810_44785371"
+    },
+    {
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/boston-celtics/celtics-jayson-tatum-injury-update-jazz/"
+    },
+    {
+     "f": "IBTimes",
+     "u": "https://www.ibtimes.com.au/tatum-questionable-celtics-jazz-game-1882615"
+    }
+   ]
   }
  },
- "hecho": 1798804755829
+ "hecho": 1798808355899
 }
