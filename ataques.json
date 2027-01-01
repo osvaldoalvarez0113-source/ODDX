@@ -1186,45 +1186,45 @@
    ]
   },
   "401893046": {
-   "t": 1798837160905,
+   "t": 1798840792013,
    "n1": 1798801176672,
    "j": {
     "id": "GL",
     "l": 1.5
    },
    "v": "pasa",
-   "c": "Crosby y Karlsson salen en la alineación; no hay baja nueva que la tumbe",
-   "m": "Penguins viene perdiendo y jugó ayer, pero siguió anotando: dos goles o más en sus últimos cinco. En contra: enfrente está el portero titular de Wild.",
+   "c": "Falta Malkin, pero siguen Crosby y Karlsson y solo pide dos goles",
+   "m": "Malkin queda fuera por faltar a una reunión y Penguins jugó ayer. Aun así ha hecho dos o más en sus últimos cinco, tres de ellos ayer en Ottawa.",
    "d": [
     [
-     "Quién juega",
-     "La alineación prevista de la NHL trae a Crosby, Karlsson, Rust y Letang. También a Malkin, que OVA tenía como baja: si juega, ayuda a la jugada."
+     "Malkin",
+     "La liga confirma que no juega hoy. Sin su centro de 33 puntos pierden un creador de jugadas, y también faltan Rakell, Chinakhov y Lizotte."
     ],
     [
-     "Lo que falta",
-     "Siguen fuera Rakell, Chinakhov, Lizotte y Graves. Rakell es el que más pesa: sin él, puede haber menos gol en las bandas."
+     "Los que quedan",
+     "Crosby y Karlsson salen en las alineaciones previstas. Crosby marcó ayer."
     ],
     [
-     "Lo más en contra",
-     "Wallstedt sale de titular con Wild, que permite pocos tiros y llega descansado. Lo de 4.2 goles permitidos no es de toda la temporada: ahí recibe 2.7."
+     "Porteros",
+     "Se espera a Wallstedt con Wild y a Murashov con Penguins; en lo que leí ninguno estaba confirmado."
     ],
     [
-     "El precio de Penguins",
-     "Bajó desde que abrió y no encontré una baja nueva que lo explique. Ayer perdió 3-6 en Ottawa y hoy repite."
+     "Lo que va en contra",
+     "Wild defiende de lo mejor de la liga y Penguins aprovecha poco sus ventajas numéricas, sobre todo en casa. El precio de Penguins bajó y la ausencia de Malkin puede ser parte de la razón."
     ]
    ],
    "n": [
     {
-     "f": "NHL.com",
+     "f": "NHL.com, reporte del día",
+     "u": "https://www.nhl.com/news/nhl-status-report-news-and-notes-janaury-1-2027"
+    },
+    {
+     "f": "NHL.com, previa",
      "u": "https://www.nhl.com/news/minnesota-wild-pittsburgh-penguins-game-preview-january-1-2027"
     },
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nhl/articles/game-preview-minnesota-wild-pittsburgh-120000025.html"
-    },
-    {
-     "f": "Action Network",
-     "u": "https://sports.yahoo.com/nhl/articles/wild-vs-penguins-prediction-pick-141910027.html"
+     "f": "Pittsburgh Hockey Now",
+     "u": "https://pittsburghhockeynow.com/pittsburgh-penguins-game-41-another-toughie-lines-notes-how-to-watch-vs-wild/"
     }
    ]
   },
@@ -2352,45 +2352,45 @@
    ]
   },
   "401910239": {
-   "t": 1798833569363,
+   "t": 1798840792013,
    "n1": 1798804755829,
    "j": {
-    "id": "GV",
-    "l": 97.5
+    "id": "GL",
+    "l": 110.5
    },
-   "v": "dato",
-   "c": "Flagg, el que más anota en Dallas, está muy dudoso",
-   "m": "La jugada pide puntos de Dallas y Flagg es su primer anotador y el que más reparte. Tampoco están Irving ni Washington.",
+   "v": "pasa",
+   "c": "Durant apunta a volver y a Dallas le faltan hombres altos",
+   "m": "Rockets viene anotando menos que en la temporada, pero Durant no sale en el reporte de bajas y Dallas llega sin Washington ni Lively, con Gafford casi descartado.",
    "d": [
     [
-     "Flagg",
-     "Muy dudoso por un golpe en el brazo derecho. Sin él, lo normal es que Dallas anote menos."
+     "Durant",
+     "Descansó el miércoles y hoy no aparece entre las bajas. Viene flojo en triples en sus últimos ocho juegos."
     ],
     [
-     "Quién más falta",
-     "Irving, Washington y Lively no juegan. Gafford y Caleb Martin también están muy dudosos."
+     "La pintura de Dallas",
+     "Lively y Washington están fuera y Gafford es muy dudoso. Rockets vive de los rebotes en ataque, y por ahí puede sacar segundas oportunidades."
     ],
     [
-     "A favor",
-     "Dallas pasó de 97 en sus últimos cinco partidos, y Irving ya llevaba fuera todos esos juegos."
+     "Dudas de Rockets",
+     "Smart y Eason siguen en duda. Ninguno es de los que más anotan, así que no alcanza para tumbarla."
     ],
     [
-     "Houston",
-     "Se espera que Durant juegue. Eason y Smart están en duda."
+     "Lo que va en contra",
+     "Solo pasó de 110 en dos de sus últimos cinco. Flagg es muy dudoso: si no juega y Rockets se va lejos, los titulares pueden descansar al final."
     ]
    ],
    "n": [
     {
-     "f": "ClutchPoints",
-     "u": "https://clutchpoints.com/nba/dallas-mavericks/mavericks-rockets-injury-report-cooper-flagg-playing-tonight"
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/nba/mavericks/onsi/cooper-flagg-headlines-5-dallas-mavericks-starters-injury-report-against-houston-rockets-"
     },
     {
-     "f": "TalkBasket",
-     "u": "https://www.talkbasket.net/237701-nba-injury-report-flagg-tatum-listed-on-friday-january-1"
+     "f": "IBTimes",
+     "u": "https://www.ibtimes.com.au/cooper-flagg-doubtful-mavericks-rockets-injury-1882617"
     },
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/years-day-mavs-rockets-preview-114346875.html"
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401910239/mavericks-rockets"
     }
    ]
   },
@@ -2438,5 +2438,5 @@
    ]
   }
  },
- "hecho": 1798837160905
+ "hecho": 1798840792013
 }
