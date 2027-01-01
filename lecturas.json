@@ -2979,6 +2979,106 @@
     "n": "Stars menos de 4.5 goles"
    }
   },
+  "401893042": {
+   "t": 1798803615349,
+   "n1": 1798803615349,
+   "l": [
+    "Se vieron hace tres días en Florida y los Panthers ganaron por un gol. Hoy toca en Nashville, temprano, y todo apunta a otro juego cerrado: los dos tienen buen récord y sus números de ataque y defensa se parecen.",
+    "Florida tira más y deja tirar menos, con Barkov, Reinhart y los hermanos Tkachuk arriba, y se espera que repita a los mismos 18 patinadores del miércoles. Nashville se defiende con su portero y con el juego en desventaja, que es de lo mejor que tiene. A los Predators les falta Bourque, que va para semanas, y pierden una opción de ataque. Ross Colton está en duda, pero entrenó el jueves y podría jugar.",
+    "Se espera a Saros contra Markstrom, aunque ninguno está confirmado. Si Saros sale, me imagino un partido de uno o dos goles de diferencia hasta el final. Lo que lo complica es el gol a portería vacía: si Nashville va perdiendo por uno, ahí se puede estirar."
+   ],
+   "f": {
+    "l": [
+     [
+      "Bourque",
+      "parte superior del cuerpo, semanas"
+     ],
+     [
+      "Ross Colton",
+      "en duda, parte superior del cuerpo"
+     ]
+    ],
+    "v": [
+     [
+      "Jonah Gadjovich",
+      "cuello"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Saros y Markstrom son los porteros esperados, sin confirmar; Bourque no juega y Colton podría volver.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/florida-panthers-nashville-predators-game-preview-january-1-2027"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 1.5,
+    "t": "Hace tres días se decidió por un solo gol y ahora Nashville es local, con su primera línea de Stamkos, O'Reilly y Forsberg completa.",
+    "p": 0.675,
+    "c": 67,
+    "n": "Predators +1.5"
+   }
+  },
+  "401893043": {
+   "t": 1798803615349,
+   "n1": 1798803615349,
+   "l": [
+    "Boston es mejor en casi todo, pero llega con la defensa rota: no están Hampus Lindholm, Zadorov ni Borgen, tres que jugaban mucho atrás. Tampoco está el centro Elias Lindholm, y por ahí pueden sufrir más en el medio. Arriba les queda Pastrnak para cargar el ataque.",
+    "Chicago sigue sin Bedard ni Byram, aunque lleva buena parte de la temporada sin ellos. Patrick Kane entrenó el jueves y podría volver; lo ponen en las líneas esperadas, pero no está confirmado. Su ataque es de los más flojos, y atrás conceden demasiado.",
+    "Ojo con las porterías. Los números apuntan a Swayman y Knight, pero NHL.com pone primero a DiPietro por Boston y dice que Commesso podría salir por Chicago. Ninguno está confirmado. Me imagino a Boston con más peligro, pero con espacios para que Chicago también meta los suyos. Lo que lo complicaría es otra tarde de pocos tiros de los Blackhawks."
+   ],
+   "f": {
+    "l": [
+     [
+      "Patrick Kane",
+      "en duda, podría volver"
+     ],
+     [
+      "Connor Bedard",
+      "hombro"
+     ],
+     [
+      "Bowen Byram",
+      "parte superior del cuerpo"
+     ]
+    ],
+    "v": [
+     [
+      "Hampus Lindholm",
+      "parte superior del cuerpo"
+     ],
+     [
+      "Nikita Zadorov",
+      "antebrazo"
+     ],
+     [
+      "Will Borgen",
+      "lesión sin detallar"
+     ],
+     [
+      "Elias Lindholm",
+      "mano o muñeca"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Boston sigue sin tres defensas; DiPietro y Commesso asoman como porteros, sin confirmar, y Kane podría regresar.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/boston-bruins-chicago-blackhawks-game-preview-january-1-2027"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 1.5,
+    "t": "A Boston le faltan tres defensas de muchos minutos: Hampus Lindholm, Zadorov y Borgen.",
+    "p": 0.795,
+    "c": 79,
+    "n": "Blackhawks más de 1.5 goles"
+   }
+  },
   "401910207": {
    "t": 1798501156261,
    "n1": 1798454419171,
@@ -5097,7 +5197,141 @@
     "c": 77,
     "n": "Raptors +1.5"
    }
+  },
+  "401910238": {
+   "t": 1798803615349,
+   "n1": 1798803615349,
+   "l": [
+    "Milwaukee llega muy golpeado: jugó anoche en Atlanta, perdió por 17 y ya van 12 derrotas seguidas. Hoy siguen fuera Kuzma, Jaquez y Turner, o sea dos que anotan y el centro titular. Con Ryan Rollins hay contradicción: una fuente lo da fuera por la espalda y otras lo tienen en duda.",
+    "Philadelphia viene más descansado y choca con la peor defensa de la liga, así que debería encontrar tiros cómodos. Sus dudas son VJ Edgecombe, por la espalda, y Caldwell-Pope, por un dedo del pie. Si falta Edgecombe pierden piernas en el perímetro, pero les quedan Maxey, Brown, LeBron y Embiid, que no salen en el reporte.",
+    "A los Bucks les queda el triple y el rebote de ataque para no despegarse. Me imagino a los 76ers mandando sin correr demasiado y a Milwaukee batallando para anotar. Lo que lo complica: si los 76ers se relajan con ventaja, los Bucks pueden sumar puntos fáciles al final."
+   ],
+   "f": {
+    "l": [
+     [
+      "Kyle Kuzma",
+      "abdomen"
+     ],
+     [
+      "Jaime Jaquez Jr.",
+      "tobillo"
+     ],
+     [
+      "Myles Turner",
+      "rodilla"
+     ],
+     [
+      "Ryan Rollins",
+      "en duda, espalda"
+     ]
+    ],
+    "v": [
+     [
+      "VJ Edgecombe",
+      "en duda, espalda"
+     ],
+     [
+      "Kentavious Caldwell-Pope",
+      "en duda, dedo del pie"
+     ],
+     [
+      "Ariel Hukporti",
+      "tendón de Aquiles"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Kuzma, Jaquez y Turner siguen fuera; a Rollins esta fuente también lo da por fuera.",
+     "f": "Fox Sports 1070",
+     "u": "https://foxsports1070.iheart.com/content/2027-01-01-76ers-vs-bucks-injury-report-jan-1/"
+    },
+    {
+     "t": "Milwaukee juega en días seguidos y trae 12 derrotas al hilo; aquí Rollins sale como duda.",
+     "f": "Hoops Nightly",
+     "u": "https://hoopsnightly.com/games/2027-01-01-phi-at-mil"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 114.5,
+    "t": "Milwaukee jugó anoche y sigue sin Kuzma, Jaquez ni Turner, así que le faltan dos de sus anotadores.",
+    "p": 0.737,
+    "c": 75,
+    "n": "Bucks menos de 114.5 puntos"
+   }
+  },
+  "401910239": {
+   "t": 1798803615349,
+   "n1": 1798803615349,
+   "l": [
+    "El partido gira en Cooper Flagg. Salió golpeado del brazo derecho ante Miami, después de hacer un triple-doble de 39 puntos, y está más fuera que dentro. Entrenó limitado el jueves y su técnico dice que va bien, pero nadie confirmó que juegue. Kyrie Irving y P.J. Washington no están, y Gafford y Caleb Martin también son muy dudosos.",
+    "Sin Flagg, Dallas pierde de golpe al que más anota, al que más reparte y al que más rebotea. Marshall, Christie y Risacher tendrían que cargar más. Sin Washington, y quizá sin Gafford, también quedan cortos de gente grande contra Sengun y un equipo que vive del rebote de ataque.",
+    "Houston viene de una mala racha, pero la última fue por un punto en Golden State y con Durant descansando; hoy Durant no sale en el reporte. En casa ha sido otro equipo y suele arrancar fuerte. Tari Eason está en duda. Lo que no cuadra es que Dallas ganó sus últimos cinco y cierra mejor los partidos: si Houston se confía al final, se puede apretar."
+   ],
+   "f": {
+    "l": [
+     [
+      "Tari Eason",
+      "en duda, pierna izquierda"
+     ]
+    ],
+    "v": [
+     [
+      "Cooper Flagg",
+      "en duda, brazo derecho; poco probable"
+     ],
+     [
+      "Daniel Gafford",
+      "en duda, rodilla; poco probable"
+     ],
+     [
+      "Caleb Martin",
+      "en duda, tobillo; poco probable"
+     ],
+     [
+      "Kyrie Irving",
+      "rodilla"
+     ],
+     [
+      "P.J. Washington",
+      "dedo de la mano"
+     ],
+     [
+      "Dereck Lively II",
+      "pie"
+     ],
+     [
+      "Tobi Lawal",
+      "tobillo"
+     ],
+     [
+      "Jett Howard",
+      "rodilla"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Flagg entrenó limitado el jueves y es muy dudoso; Irving no juega en Houston.",
+     "f": "Roundtable",
+     "u": "https://roundtable.io/sports/nba/mavericks/players/mavs-injury-updates-on-cooper-flagg-kyrie-irving-more-to-start-2027"
+    },
+    {
+     "t": "Durant descansó el miércoles y hoy no aparece en el reporte; Eason es duda.",
+     "f": "IBTimes Australia",
+     "u": "https://www.ibtimes.com.au/cooper-flagg-doubtful-mavericks-rockets-injury-1882617"
+    }
+   ],
+   "p": {
+    "id": "GL",
+    "l": 110.5,
+    "t": "Durant descansó el miércoles y no sale en el reporte, y Dallas llega sin Washington y con Gafford muy dudoso para cuidar la pintura.",
+    "p": 0.729,
+    "c": 76,
+    "n": "Rockets más de 110.5 puntos"
+   }
   }
  },
- "hecho": 1798799982333
+ "hecho": 1798803615349
 }
