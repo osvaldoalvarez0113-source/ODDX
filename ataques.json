@@ -118,45 +118,37 @@
    ]
   },
   "401879182": {
-   "t": 1798804755829,
+   "t": 1798829938064,
    "n1": 1798804755829,
    "j": {
     "id": "LX",
     "l": null
    },
    "v": "pasa",
-   "c": "Leeds no tiene lesionados nuevos y sigue sin perder en casa",
-   "m": "Everton recupera a Grealish y llega casi completo, pero no gana hace ocho de liga. A Leeds no le falta ninguno de sus hombres clave.",
+   "c": "Leeds sale con los suyos y Everton deja a su goleador en la banca",
+   "m": "Ya hay alineaciones: Leeds pone a todos sus hombres clave. Everton guarda a Barry y a Grealish, que pueden entrar más tarde.",
    "d": [
     [
-     "Leeds",
-     "Farke no reportó lesiones nuevas. Aaronson y Joseph siguen fuera. Trafford y Calvert-Lewin salen en las alineaciones probables."
+     "Alineación de Leeds",
+     "Juegan Trafford, la defensa de siempre y Calvert-Lewin. No falta ninguno de los que más pesan."
     ],
     [
-     "Dudas en Leeds",
-     "Okafor, Rodon, Stach y Gudmundsson vienen de molestias o de poco ritmo y se deciden tarde. Puede haber cambios en defensa."
+     "Alineación de Everton",
+     "Barry, su delantero con más goles, empieza en la banca, igual que Grealish. De entrada pueden tener menos gol."
     ],
     [
-     "Everton",
-     "Solo falta Nørgaard. Vuelve Grealish, que no podía jugar contra el City, y Armstrong está bien tras sus calambres."
-    ],
-    [
-     "Cómo llegan",
-     "Leeds ganó 5-0 en Hull y Everton empató 0-0 con el City, los dos el martes: el descanso es igual."
+     "Lo que la puede tumbar",
+     "Pickford, Tarkowski, Branthwaite y Dewsbury-Hall sí empiezan, y Everton tiene con qué cambiar el partido desde la banca."
     ]
    ],
    "n": [
     {
-     "f": "Premier League",
-     "u": "https://www.premierleague.com/en/news/4814880/everton-team-news-for-2027-opener-at-leeds"
+     "f": "Inside Futbol (Leeds)",
+     "u": "https://insidefutbol.com/2027/01/01/harry-wilson-on-bench-leeds-united-team-vs-everton-confirmed/737063/"
     },
     {
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/leeds-vs-everton-lineups-team-news-okafor-grealish-1-january.html"
-    },
-    {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/soccer/articles/leeds-united-predicted-xi-vs-073700381.html"
+     "f": "Inside Futbol (Everton)",
+     "u": "https://insidefutbol.com/2027/01/01/jack-grealish-on-bench-everton-team-vs-leeds-united-confirmed/737068/"
     }
    ]
   },
@@ -1194,37 +1186,37 @@
    ]
   },
   "401893046": {
-   "t": 1798826358327,
+   "t": 1798829938064,
    "n1": 1798801176672,
    "j": {
-    "id": "GL",
-    "l": 1.5
+    "id": "GV",
+    "l": 2.5
    },
    "v": "pasa",
-   "c": "Crosby, Malkin y Karlsson salen en la alineación prevista",
-   "m": "Penguins viene metiendo dos o más en sus últimos cinco y tiene a sus figuras. Wild defiende bien y llega descansado, pero no alcanza para tumbarla.",
+   "c": "Kaprizov está en la primera línea y Penguins jugó ayer",
+   "m": "Wild llega descansado y con sus figuras en la alineación prevista. Penguins perdió ayer en Ottawa y repite hoy.",
    "d": [
     [
-     "Quién juega",
-     "La NHL pone a Crosby, Malkin y Karlsson en la alineación prevista. Faltan Rakell, Chinakhov y Lizotte: menos gol en las alas."
+     "Kaprizov",
+     "Faltó a la práctica del miércoles, pero el jueves la hizo completa y sale previsto con Eriksson Ek y Boldy."
     ],
     [
-     "Portero de Wild",
-     "La NHL nombra a Wallstedt y a Gustavsson sin decir quién empieza. Queda sin confirmar."
+     "Portero de Penguins",
+     "Se espera a Murashov, porque Silovs jugó ayer. Todavía es lo previsto, no lo oficial."
     ],
     [
-     "Lo que va en contra",
-     "Wild recibe pocos goles en la temporada; lo mucho que le han metido es de sus últimos juegos. Su defensa titular sale completa en la alineación prevista."
-    ],
-    [
-     "Cansancio y precio",
-     "Penguins perdió 6-3 ayer en Ottawa y Wild llega descansado. El precio de Penguins bajó y no encontré una noticia que lo explique."
+     "El precio de Penguins",
+     "Se movió en su contra. No encontré una baja nueva que lo explique: Crosby, Malkin y Karlsson salen previstos. El movimiento no va contra esta jugada."
     ]
    ],
    "n": [
     {
-     "f": "NHL",
+     "f": "NHL.com",
      "u": "https://www.nhl.com/news/minnesota-wild-pittsburgh-penguins-game-preview-january-1-2027"
+    },
+    {
+     "f": "Pittsburgh Hockey Now",
+     "u": "https://pittsburghhockeynow.com/pittsburgh-penguins-game-41-another-toughie-lines-notes-how-to-watch-vs-wild/"
     }
    ]
   },
@@ -2434,5 +2426,5 @@
    ]
   }
  },
- "hecho": 1798826358327
+ "hecho": 1798829938064
 }
