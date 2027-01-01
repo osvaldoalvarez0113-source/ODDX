@@ -85,3 +85,4 @@
 {"e":"cambia","a":"2027-01-01T00:51:43Z","tipo":"p","key":"nfl/401873156","ts":"2027-01-01T01:15:00Z","dep":"nfl","liga":"NFL","par":"Ravens – Bengals","t":"Bengals gana por más de 4.5","lado":"ML","l":4.5,"p":0.716,"c":71,"kal":true,"dice":"si","ver":"9995ebd8a6","h":"adbd2ea1bf297959"}
 {"e":"retira","a":"2027-01-01T00:51:43Z","tipo":"h","key":"nba/401910233","ts":"2027-01-01T01:00:00Z","t":"Gana Heat","lado":"V","l":null,"por":"si","ver":"9995ebd8a6","h":"a1966835579a231c"}
 {"e":"retira","a":"2027-01-01T00:51:43Z","tipo":"h","key":"nba/401910234","ts":"2027-01-01T02:00:00Z","t":"Gana Suns","lado":"L","l":null,"por":"si","ver":"9995ebd8a6","h":"38da96c31b8f0134"}
+{"e":"cambia","a":"2027-01-01T01:21:36Z","tipo":"p","key":"nba/401910234","ts":"2027-01-01T02:00:00Z","dep":"nba","liga":"NBA","par":"Knicks – Suns","t":"Suns +8.5","lado":"PL","l":8.5,"p":0.719,"c":73,"kal":true,"dice":"si","ver":"9995ebd8a6","h":"0da0157d5c765340"}
