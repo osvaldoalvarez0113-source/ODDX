@@ -78,6 +78,49 @@
     }
    ]
   },
+  "401878728": {
+   "t": 1798844351341,
+   "n1": 1798844351341,
+   "j": {
+    "id": "LX",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "United mejoró, pero fuera no ha ganado y llega con más bajas",
+   "m": "Lo mejor en contra es que United ganó sus dos últimos sin recibir gol. No alcanza: fuera no gana en la liga y a Brighton le vuelve Boscagli.",
+   "d": [
+    [
+     "Brighton",
+     "Boscagli está disponible, dijo su técnico. Siguen fuera Dunk y Mitoma, que ya no venían jugando. Verbruggen y Gross salen en los onces probables."
+    ],
+    [
+     "United",
+     "Santos está suspendido y no estarían Mount ni Sesko. Cunha es duda. Sin ellos tiene menos de dónde escoger en el medio y arriba."
+    ],
+    [
+     "Rotación",
+     "El técnico de Brighton dijo que mirará quién está más fresco y que Gross y Vuskovic necesitarán un descanso en algún momento. No dijo que sea en este partido."
+    ],
+    [
+     "Precio",
+     "Se movió en contra de Brighton y no encontré una noticia que lo explique. Puede ser por la mejora de United, pero eso es idea mía."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Brighton",
+     "u": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-manchester-united-press-conference"
+    },
+    {
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/soccer/brighton-vs-man-utd-predicted-lineups-pochettino-navigates-suspension-makes-cunha-call/app/"
+    },
+    {
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/brighton-and-hove-albion/predicted-lineups/boscagli-hadjam-decision-brighton-predicted-xi-vs-man-united_612232.html"
+    }
+   ]
+  },
   "401878730": {
    "t": 1798657284866,
    "n1": 1798628481538,
@@ -2395,48 +2438,44 @@
    ]
   },
   "401910240": {
-   "t": 1798826358327,
+   "t": 1798844351341,
    "n1": 1798808355899,
    "j": {
-    "id": "PV",
-    "l": 1.5
+    "id": "V",
+    "l": null
    },
-   "v": "dato",
-   "c": "Tatum sigue en duda por descanso y Boston juega otra vez mañana",
-   "m": "Los reportes de hoy todavía lo tienen en duda y no hay decisión. Es quien más anota y reparte en Boston: conviene esperar a saber si juega.",
+   "v": "pasa",
+   "c": "Tatum no juega, ya es oficial, pero a Jazz le faltan cinco",
+   "m": "Boston confirmó que Tatum y Robinson descansan. Aun así llega con el resto de su grupo, y Jazz no tiene a dos de sus principales ni a dos centros.",
    "d": [
     [
      "Tatum",
-     "No está lesionado: sería descanso. Ya se sentó el 14 de diciembre, en el primero de dos juegos en días seguidos, igual que hoy."
+     "Fuera por descanso, confirmado hoy por el equipo. Boston pierde a quien más anota y reparte: puede anotar menos, pero la defensa suele quedar casi igual."
     ],
     [
-     "Qué pierde Boston",
-     "Sin él suele anotar menos, aunque la defensa queda casi igual. Mitchell Robinson también está en duda por descanso."
+     "Centros",
+     "Robinson también descansa. A Jazz le faltan Hayes y Nurkic, así que el hueco adentro es de los dos lados."
     ],
     [
      "Bajas de Jazz",
-     "Confirmadas: no juegan Peterson, Bailey, Green, Hayes ni Nurkic. Eso va a favor de la jugada."
+     "Siguen fuera Bailey, Peterson y Green. Sin los dos primeros pierde mucha anotación."
     ],
     [
-     "Los demás",
-     "Paul George, White y Pritchard no salen en el reporte de bajas de Boston. Markkanen y Jackson tampoco salen en el de Jazz."
+     "Sin confirmar",
+     "No hay alineaciones todavía. George, White y Pritchard no aparecen como baja en lo que revisé; tampoco Markkanen ni Keyonte George."
     ]
    ],
    "n": [
     {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/jayson-tatum-playing-tonight-celtics-150624270.html"
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/boston-celtics/celtics-jayson-tatum-injury-decision-jazz/"
     },
     {
-     "f": "TalkBasket",
-     "u": "https://www.talkbasket.net/237701-nba-injury-report-flagg-tatum-listed-on-friday-january-1"
-    },
-    {
-     "f": "Yardbarker",
-     "u": "https://yardbarker.com/nba/articles/tatum_robinson_land_on_celtics_status_report_before_utah_game/s1_17810_44785371"
+     "f": "FantasyPros",
+     "u": "https://www.fantasypros.com/nba/news/630410/jayson-tatum-rest-ruled-out-friday.php"
     }
    ]
   }
  },
- "hecho": 1798840792013
+ "hecho": 1798844351341
 }
