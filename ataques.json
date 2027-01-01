@@ -472,81 +472,38 @@
     }
    ]
   },
-  "401893015": {
-   "t": 1798498762586,
-   "n1": 1798455668186,
+  "401882750": {
+   "t": 1798847993268,
+   "n1": 1798847993268,
    "j": {
-    "id": "UL",
-    "l": 4.5
-   },
-   "v": "pasa",
-   "c": "Kyrou no juega y no hallé razón seria para tumbarla",
-   "m": "Lo mejor en contra: Edmonton jugó ayer con alargue y Chychrun, defensa que ayuda al ataque, puede volver. No basta para esperar cinco goles de Washington.",
-   "d": [
-    [
-     "Bajas de Washington",
-     "Kyrou y Jenner siguen fuera, dos delanteros menos. Matt Roy se decide a última hora."
-    ],
-    [
-     "Chychrun",
-     "Patinó en la mañana y puede volver, pero no juega desde el 28 de noviembre."
-    ],
-    [
-     "Cansancio",
-     "Edmonton ganó ayer en Columbus en el alargue y hoy no hizo práctica de la mañana."
-    ],
-    [
-     "Portero de Edmonton",
-     "Las páginas que leí nombran a Jarry y a Levi, sin confirmar cuál empieza."
-    ]
-   ],
-   "n": [
-    {
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/edmonton-oilers-washington-capitals-game-preview-december-28-2026"
-    },
-    {
-     "f": "RMNB",
-     "u": "https://russianmachineneverbreaks.com/2026/12/28/capitals-morning-skate-injury-updates-carbery-line-matching-mcdavid-thompson-starts-oilers/"
-    }
-   ]
-  },
-  "401893016": {
-   "t": 1798498762586,
-   "n1": 1798455668186,
-   "j": {
-    "id": "L",
+    "id": "h05",
     "l": null
    },
    "v": "pasa",
-   "c": "Carolina sale completa y con Kochetkov en la portería",
-   "m": "El equipo no reporta lesionados y espera a Kochetkov. La duda es Hagel, de Tampa: las fuentes no coinciden, pero aunque juegue no alcanza para tumbarla.",
+   "c": "Los delanteros de los dos apuntan a jugar; Baena es duda",
+   "m": "Rayo apunta a salir con Camello y De Frutos, y Atlético con Julián Álvarez y David. Baena puede faltar, pero no alcanza para tumbarla.",
    "d": [
     [
-     "Carolina",
-     "Aho, Svechnikov, Jarvis y Slavin están en la alineación prevista, sin lesionados en la lista."
+     "Ataque de Rayo",
+     "Camello, De Frutos y Álvaro García están en la alineación probable."
     ],
     [
-     "Portero",
-     "El equipo espera a Kochetkov, que viene de ganarle a Pittsburgh el sábado."
+     "Baena",
+     "Seguía fuera, con una última prueba el viernes. Sin él, Atlético puede crear menos."
     ],
     [
-     "Hagel",
-     "ESPN lo da fuera hoy; la previa de Raw Charge, escrita antes, lo ponía jugando. Queda sin confirmar."
+     "Lejeune",
+     "En duda por el muslo; ya entrenó con el grupo. Si falta, Rayo pierde un fijo atrás."
     ],
     [
-     "El precio",
-     "Se movió a favor de Carolina. No encontré una noticia que lo explique con seguridad."
+     "Sin confirmar",
+     "No encontré números de goles en el primer tiempo; la alineación sale mañana."
     ]
    ],
    "n": [
     {
-     "f": "Hurricanes",
-     "u": "https://www.nhl.com/hurricanes/news/projected-lineup-december-28-vs-tampa-bay"
-    },
-    {
-     "f": "Raw Charge",
-     "u": "https://www.rawcharge.com/tampa-bay-lightning-at-carolina-hurricanes-no-time-for-moral-victories-betting-odds-how-to-watch-starting-goaltenders/"
+     "f": "FútbolFantasy",
+     "u": "https://www.futbolfantasy.com/laliga/noticias/158669-posibles-alineaciones-y-previa-fantasy-del-rayo-atletico"
     }
    ]
   },
@@ -2282,115 +2239,107 @@
    ]
   },
   "401910236": {
-   "t": 1798801176672,
+   "t": 1798847993268,
    "n1": 1798801176672,
    "j": {
     "id": "PL",
     "l": 1.5
    },
    "v": "pasa",
-   "c": "Wagner y Banchero siguen fuera; Magic jugó ayer",
-   "m": "Las bajas de Magic se confirman y llega con juego de anoche. Pistons tampoco tiene a Cunningham, pero lleva tiempo jugando sin él.",
+   "c": "Magic sigue sin Wagner ni Banchero y jugó anoche",
+   "m": "Las bajas de Magic siguen en pie y viene de jugar anoche. A Pistons le volvió Duren, su centro. No encontré con qué tumbarla.",
    "d": [
     [
      "Bajas de Magic",
-     "Wagner y Banchero están fuera por el tobillo: faltan sus dos mejores anotadores."
+     "Wagner, Banchero, Isaac y Bitadze siguen fuera en las previas de hoy."
     ],
     [
-     "Cansancio",
-     "Magic ganó ayer en Indiana y hoy juega otra vez; Pistons no juega desde el miércoles."
+     "Pistons",
+     "Duren volvió el miércoles tras seis juegos fuera; puede que no juegue todos sus minutos. Cunningham y Collins siguen fuera."
     ],
     [
      "Lo que va en contra",
-     "A Pistons le faltan Cunningham y Collins, y Magic ya le ganó en Detroit en noviembre."
+     "Magic gana mucho de visita y anoche metió 20 triples. Además, saca ventaja en los rebotes."
+    ],
+    [
+     "Sin confirmar",
+     "Las alineaciones que vi eran probables, no confirmadas."
     ]
    ],
    "n": [
     {
-     "f": "Roundtable",
-     "u": "https://roundtable.io/sports/nba/magic/news/magic-vs-pistons-preview-tv-info-injury-reports-and-more"
+     "f": "Orlando Magic Daily",
+     "u": "https://orlandomagicdaily.com/orlando-magic-detroit-pistons-jan-1-2027-3-keys-odds-prediction-01012027"
     },
     {
-     "f": "96.9 The Game",
-     "u": "https://969thegame.iheart.com/content/2027-01-01-magic-vs-pistons-injury-report-jan-1/"
+     "f": "IBTimes",
+     "u": "https://www.ibtimes.com.au/jalen-duren-pistons-host-magic-eastern-conference-1882621"
     }
    ]
   },
   "401910237": {
-   "t": 1798833569363,
+   "t": 1798847993268,
    "n1": 1798801176672,
    "j": {
     "id": "L",
     "l": null
    },
-   "v": "dato",
-   "c": "Quickley y Poeltl siguen en duda",
-   "m": "Raptors ya no tiene a Barnes ni a Leonard. Si tampoco juegan Quickley y Poeltl, cambia mucho el equipo que tiene que ganar.",
+   "v": "pasa",
+   "c": "Quickley ya tiene permiso para jugar; falta Poeltl",
+   "m": "Quickley, que era la duda, aparece disponible. Poeltl no juega, pero Clippers tampoco tiene a Garland y jugó ayer.",
    "d": [
     [
      "Quickley",
-     "Sigue en duda por un dedo de la mano derecha. Es el que más reparte: sin él podría costarles más armar el ataque."
+     "Faltó el miércoles por un dedo y hoy sale como disponible."
     ],
     [
      "Poeltl",
-     "Sigue en duda por las costillas. Es el que más rebotea: sin él, el rival puede anotar más."
+     "Fuera por las costillas. Sin el que más rebotea, a Raptors le pueden anotar más cerca del aro."
     ],
     [
-     "A favor",
-     "Clippers jugó ayer y repite hoy, y OVA lo da sin Garland. Raptors descansó."
+     "Barrett",
+     "No aparece entre los lesionados y viene de un juego de 35 puntos."
+    ],
+    [
+     "Clippers",
+     "Garland, Beal y los dos Miller están fuera."
     ]
    ],
    "n": [
     {
-     "f": "TalkBasket",
-     "u": "https://www.talkbasket.net/237701-nba-injury-report-flagg-tatum-listed-on-friday-january-1"
-    },
-    {
-     "f": "Raptors Republic",
-     "u": "https://raptorsrepublic.com/2027/01/01/gameday-clippers-raptors-january-1/"
+     "f": "ClutchPoints",
+     "u": "https://clutchpoints.com/nba/toronto-raptors/are-jakob-poeltl-immanuel-quickley-playing-tonight-raptors-clippers-injury-report"
     }
    ]
   },
   "401910238": {
-   "t": 1798804755829,
+   "t": 1798847993268,
    "n1": 1798804755829,
    "j": {
-    "id": "MV",
-    "l": 7.5
+    "id": "UV",
+    "l": 127.5
    },
    "v": "pasa",
-   "c": "LeBron y Embiid salieron del reporte de lesionados",
-   "m": "Los dos faltaron el miércoles por descanso y ya no aparecen en la lista para hoy. Bucks sí jugó anoche y perdió. No encontré cómo tumbarla.",
+   "c": "76ers llega con sus figuras, pero 128 puntos son muchos",
+   "m": "Maxey, Embiid, LeBron y Brown no salen entre los lesionados. Aun así, 76ers casi nunca llega a 128. El riesgo es la mala defensa de Bucks.",
    "d": [
     [
-     "Las figuras de 76ers",
-     "LeBron y Embiid no salen en el reporte de hoy, aunque eso no garantiza que jueguen. Maxey y Brown tampoco tienen lesión anotada."
+     "Figuras de 76ers",
+     "Ninguna de las cuatro aparece en el reporte que publicó el equipo esta mañana."
     ],
     [
-     "Lo que sigue en duda",
-     "Edgecombe (espalda) y Caldwell-Pope (dedo del pie) están en duda en 76ers."
+     "En duda",
+     "Edgecombe y Caldwell-Pope estaban en duda. No vi la alineación confirmada."
     ],
     [
-     "Bajas de Bucks",
-     "Jaquez y Turner siguen fuera. Con Kuzma y Rollins las fuentes no coinciden: podrían volver, y eso haría más difícil ganar por mucho."
-    ],
-    [
-     "Cansancio",
-     "Bucks perdió anoche en Atlanta por 17 y repite hoy. 76ers descansó ayer, pero cierra una gira de cinco juegos."
+     "Lo que va en contra",
+     "76ers le hizo 127 y 132 a Bucks este año, y a Bucks le falta Turner, su centro."
     ]
    ],
    "n": [
     {
-     "f": "Yardbarker",
-     "u": "https://www.yardbarker.com/nba/articles/76ers_get_lebron_james_joel_embiid_news_for_road_trip_finale/s1_17810_44785411"
-    },
-    {
-     "f": "IBTimes",
-     "u": "https://www.ibtimes.com.au/76ers-bucks-preview-odds-injuries-january-1-1882619"
-    },
-    {
-     "f": "iHeart",
-     "u": "https://www.newsbreak.com/iheartsports-399562707/5101999765636-76ers-vs-bucks-injury-report-jan-1"
+     "f": "76ers",
+     "u": "https://www.nba.com/sixers/news/sixers-at-bucks-game-preview-injury-report-and-how-to-watch-01-01-27"
     }
    ]
   },
@@ -2477,5 +2426,5 @@
    ]
   }
  },
- "hecho": 1798844351341
+ "hecho": 1798847993268
 }
