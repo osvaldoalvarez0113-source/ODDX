@@ -1,0 +1,13 @@
+nfl: 241 mercados cerrados de moneyline
+nfl: 241 juegos terminados en ESPN
+nfl: 241 con línea de cierre
+nfl: 0 juegos con las tres cosas
+nhl: 636 mercados cerrados de moneyline
+nhl: 649 juegos terminados en ESPN
+nhl: 649 con línea de cierre
+nhl: 0 juegos con las tres cosas
+nba: 572 mercados cerrados de moneyline
+nba: 506 juegos terminados en ESPN
+nba: 506 con línea de cierre
+nba: 0 juegos con las tres cosas
+errores ESPN: 0
