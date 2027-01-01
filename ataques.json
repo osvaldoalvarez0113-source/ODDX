@@ -1186,27 +1186,31 @@
    ]
   },
   "401893046": {
-   "t": 1798829938064,
+   "t": 1798837160905,
    "n1": 1798801176672,
    "j": {
-    "id": "GV",
-    "l": 2.5
+    "id": "GL",
+    "l": 1.5
    },
    "v": "pasa",
-   "c": "Kaprizov está en la primera línea y Penguins jugó ayer",
-   "m": "Wild llega descansado y con sus figuras en la alineación prevista. Penguins perdió ayer en Ottawa y repite hoy.",
+   "c": "Crosby y Karlsson salen en la alineación; no hay baja nueva que la tumbe",
+   "m": "Penguins viene perdiendo y jugó ayer, pero siguió anotando: dos goles o más en sus últimos cinco. En contra: enfrente está el portero titular de Wild.",
    "d": [
     [
-     "Kaprizov",
-     "Faltó a la práctica del miércoles, pero el jueves la hizo completa y sale previsto con Eriksson Ek y Boldy."
+     "Quién juega",
+     "La alineación prevista de la NHL trae a Crosby, Karlsson, Rust y Letang. También a Malkin, que OVA tenía como baja: si juega, ayuda a la jugada."
     ],
     [
-     "Portero de Penguins",
-     "Se espera a Murashov, porque Silovs jugó ayer. Todavía es lo previsto, no lo oficial."
+     "Lo que falta",
+     "Siguen fuera Rakell, Chinakhov, Lizotte y Graves. Rakell es el que más pesa: sin él, puede haber menos gol en las bandas."
+    ],
+    [
+     "Lo más en contra",
+     "Wallstedt sale de titular con Wild, que permite pocos tiros y llega descansado. Lo de 4.2 goles permitidos no es de toda la temporada: ahí recibe 2.7."
     ],
     [
      "El precio de Penguins",
-     "Se movió en su contra. No encontré una baja nueva que lo explique: Crosby, Malkin y Karlsson salen previstos. El movimiento no va contra esta jugada."
+     "Bajó desde que abrió y no encontré una baja nueva que lo explique. Ayer perdió 3-6 en Ottawa y hoy repite."
     ]
    ],
    "n": [
@@ -1215,8 +1219,12 @@
      "u": "https://www.nhl.com/news/minnesota-wild-pittsburgh-penguins-game-preview-january-1-2027"
     },
     {
-     "f": "Pittsburgh Hockey Now",
-     "u": "https://pittsburghhockeynow.com/pittsburgh-penguins-game-41-another-toughie-lines-notes-how-to-watch-vs-wild/"
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nhl/articles/game-preview-minnesota-wild-pittsburgh-120000025.html"
+    },
+    {
+     "f": "Action Network",
+     "u": "https://sports.yahoo.com/nhl/articles/wild-vs-penguins-prediction-pick-141910027.html"
     }
    ]
   },
@@ -2430,5 +2438,5 @@
    ]
   }
  },
- "hecho": 1798833569363
+ "hecho": 1798837160905
 }
