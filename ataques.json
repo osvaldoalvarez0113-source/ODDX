@@ -1194,41 +1194,37 @@
    ]
   },
   "401893046": {
-   "t": 1798815555463,
+   "t": 1798826358327,
    "n1": 1798801176672,
    "j": {
-    "id": "V",
-    "l": null
+    "id": "GL",
+    "l": 1.5
    },
    "v": "pasa",
-   "c": "Kaprizov juega y Penguins viene de perder ayer en Ottawa",
-   "m": "Lo que sostiene la jugada es cierto: Wild llega descansado y con sus figuras, y Penguins jugó anoche. Falta confirmar el portero de Wild, pero no alcanza para tumbarla.",
+   "c": "Crosby, Malkin y Karlsson salen en la alineación prevista",
+   "m": "Penguins viene metiendo dos o más en sus últimos cinco y tiene a sus figuras. Wild defiende bien y llega descansado, pero no alcanza para tumbarla.",
    "d": [
     [
-     "Quién juega en Wild",
-     "Kaprizov faltó a la práctica del miércoles, volvió completo el jueves y la liga lo da para jugar. También están Boldy, Eriksson Ek, Hughes y Faber."
+     "Quién juega",
+     "La NHL pone a Crosby, Malkin y Karlsson en la alineación prevista. Faltan Rakell, Chinakhov y Lizotte: menos gol en las alas."
     ],
     [
-     "Penguins ayer",
-     "Perdió 6-3 en Ottawa el jueves y es su cuarta derrota seguida. Hoy repite, sin Rakell, Chinakhov ni Lizotte."
-    ],
-    [
-     "Porteros",
-     "Por Penguins se espera a Murashov, porque Silovs jugó ayer. El de Wild no lo vi anunciado: puede ser Wallstedt o Gustavsson."
+     "Portero de Wild",
+     "La NHL nombra a Wallstedt y a Gustavsson sin decir quién empieza. Queda sin confirmar."
     ],
     [
      "Lo que va en contra",
-     "Crosby, Malkin y Karlsson salen en la alineación prevista de Penguins. El precio de Penguins bajó y no encontré una noticia nueva que lo explique."
+     "Wild recibe pocos goles en la temporada; lo mucho que le han metido es de sus últimos juegos. Su defensa titular sale completa en la alineación prevista."
+    ],
+    [
+     "Cansancio y precio",
+     "Penguins perdió 6-3 ayer en Ottawa y Wild llega descansado. El precio de Penguins bajó y no encontré una noticia que lo explique."
     ]
    ],
    "n": [
     {
-     "f": "NHL.com",
+     "f": "NHL",
      "u": "https://www.nhl.com/news/minnesota-wild-pittsburgh-penguins-game-preview-january-1-2027"
-    },
-    {
-     "f": "Willmar Radio",
-     "u": "https://www.willmarradio.com/sports/wild-prepping-for-matchup-in-pittsburg-versus-the-penguins-friday/article_f878b28d-eea2-47ad-9ef3-4e841b2555f3.html"
     }
    ]
   },
@@ -2395,48 +2391,48 @@
    ]
   },
   "401910240": {
-   "t": 1798808355899,
+   "t": 1798826358327,
    "n1": 1798808355899,
    "j": {
     "id": "PV",
     "l": 1.5
    },
    "v": "dato",
-   "c": "Tatum está en duda por descanso y sin él cambia el partido",
-   "m": "El reporte de esta mañana lo tiene en duda, igual que a Mitchell Robinson. Boston juega otra vez mañana, así que puede que lo guarden.",
+   "c": "Tatum sigue en duda por descanso y Boston juega otra vez mañana",
+   "m": "Los reportes de hoy todavía lo tienen en duda y no hay decisión. Es quien más anota y reparte en Boston: conviene esperar a saber si juega.",
    "d": [
     [
      "Tatum",
-     "En duda por descanso, no por lesión nueva. Es el que más anota y el que más reparte en Boston: sin él les tocaría cargar a Paul George, Pritchard y White, que no salen en el reporte."
+     "No está lesionado: sería descanso. Ya se sentó el 14 de diciembre, en el primero de dos juegos en días seguidos, igual que hoy."
     ],
     [
-     "Robinson",
-     "También en duda por descanso. Si no juega, Queta carga con casi todo el trabajo cerca del aro."
+     "Qué pierde Boston",
+     "Sin él suele anotar menos, aunque la defensa queda casi igual. Mitchell Robinson también está en duda por descanso."
     ],
     [
      "Bajas de Jazz",
-     "Confirmadas para hoy: Bailey, Peterson, Hayes, Nurkic y Green no juegan. Esa parte de la jugada se sostiene."
+     "Confirmadas: no juegan Peterson, Bailey, Green, Hayes ni Nurkic. Eso va a favor de la jugada."
     ],
     [
-     "Lo que le queda a Jazz",
-     "Markkanen, Keyonte George y Jaren Jackson Jr. no salen en la lista. Ante Nueva York remontaron una desventaja grande, aunque al final perdieron."
+     "Los demás",
+     "Paul George, White y Pritchard no salen en el reporte de bajas de Boston. Markkanen y Jackson tampoco salen en el de Jazz."
     ]
    ],
    "n": [
     {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/jayson-tatum-playing-tonight-celtics-150624270.html"
+    },
+    {
+     "f": "TalkBasket",
+     "u": "https://www.talkbasket.net/237701-nba-injury-report-flagg-tatum-listed-on-friday-january-1"
+    },
+    {
      "f": "Yardbarker",
-     "u": "https://www.yardbarker.com/nba/articles/tatum_robinson_land_on_celtics_status_report_before_utah_game/s1_17810_44785371"
-    },
-    {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/boston-celtics/celtics-jayson-tatum-injury-update-jazz/"
-    },
-    {
-     "f": "IBTimes",
-     "u": "https://www.ibtimes.com.au/tatum-questionable-celtics-jazz-game-1882615"
+     "u": "https://yardbarker.com/nba/articles/tatum_robinson_land_on_celtics_status_report_before_utah_game/s1_17810_44785371"
     }
    ]
   }
  },
- "hecho": 1798822759705
+ "hecho": 1798826358327
 }
