@@ -88,3 +88,10 @@
 {"e":"cambia","a":"2027-01-01T01:21:36Z","tipo":"p","key":"nba/401910234","ts":"2027-01-01T02:00:00Z","dep":"nba","liga":"NBA","par":"Knicks – Suns","t":"Suns +8.5","lado":"PL","l":8.5,"p":0.719,"c":73,"kal":true,"dice":"si","ver":"9995ebd8a6","h":"0da0157d5c765340"}
 {"e":"resultado","a":"2027-01-01T01:51:48Z","tipo":"p","key":"nba/401910231","ts":"2026-12-31T23:00:00Z","t":"Nets +2.5","lado":"PV","l":2.5,"res":1,"fin":"129–105","h":"de814a79d4bd3423"}
 {"e":"motor","a":"2027-01-01T03:21:30Z","ver":"4d527d1ef6","commit":"496398ac0bbf51f7ace70c6fe68864e8af74461d","h":"84f85c46e2992c81"}
+{"e":"resultado","a":"2027-01-01T03:51:28Z","tipo":"p","key":"nba/401910232","ts":"2027-01-01T01:00:00Z","t":"Lakers menos de 125.5 puntos","lado":"UV","l":125.5,"res":1,"fin":"116–111","h":"5038a32bcab3630a"}
+{"e":"resultado","a":"2027-01-01T03:51:28Z","tipo":"p","key":"nba/401910233","ts":"2027-01-01T01:00:00Z","t":"Thunder +5.5","lado":"PL","l":5.5,"res":1,"fin":"109–114","h":"8a12e51ffd0c2dbf"}
+{"e":"resultado","a":"2027-01-01T03:51:28Z","tipo":"p","key":"nhl/401893040","ts":"2027-01-01T01:00:00Z","t":"Jets menos de 4.5 goles","lado":"UV","l":4.5,"res":1,"fin":"2–5","h":"53b7a2d84c7733bc"}
+{"e":"resultado","a":"2027-01-01T03:51:28Z","tipo":"h","key":"nhl/401893040","ts":"2027-01-01T01:00:00Z","t":"Gana Flames","lado":"L","l":null,"res":1,"fin":"2–5","h":"07a45b2bb9aba6f7"}
+{"e":"resultado","a":"2027-01-01T03:51:28Z","tipo":"p","key":"nba/401910232","ts":"2027-01-01T01:00:00Z","t":"Lakers gana por más de 6.5","lado":"MV","l":6.5,"res":0,"fin":"116–111","h":"161a7b684fb12f51"}
+{"e":"resultado","a":"2027-01-01T03:51:28Z","tipo":"p","key":"nba/401910232","ts":"2027-01-01T01:00:00Z","t":"Lakers gana por más de 7.5","lado":"MV","l":7.5,"res":0,"fin":"116–111","h":"aacabe72ec079282"}
+{"e":"resultado","a":"2027-01-01T03:51:28Z","tipo":"h","key":"nba/401910233","ts":"2027-01-01T01:00:00Z","t":"Gana Heat","lado":"V","l":null,"res":0,"fin":"109–114","h":"ca51e07e66b0b995"}
