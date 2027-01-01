@@ -79,41 +79,41 @@
    ]
   },
   "401873156": {
-   "t": 1798718431469,
+   "t": 1798761661966,
    "n1": 1798718431469,
    "j": {
     "id": "ML",
-    "l": 4.5
+    "l": 3.5
    },
    "v": "pasa",
-   "c": "Burrow juega y a Ravens le falta media defensa de atrás",
-   "m": "Burrow y Chase Brown practicaron completo. Ravens va con Brissett y sin Hamilton ni Humphrey, y Bengals gana la división si gana hoy.",
+   "c": "Burrow, Chase y Brown no están entre los inactivos",
+   "m": "Lo mejor en contra: a Bengals le faltan dos guardias y Ravens corre bien. Pero Ravens llega sin tres de su defensa de atrás, justo contra un equipo que vive del pase.",
    "d": [
     [
-     "Quién juega en Bengals",
-     "Burrow y Brown están sin restricción. Chase y Higgins no salen en el reporte. Faltan el esquinero Hill y el guardia Risner."
+     "Inactivos de hoy",
+     "La lista de Bengals trae siete y ninguno es Burrow, Chase, Higgins ni Chase Brown."
     ],
     [
      "Qué pierde Ravens",
-     "Sin Hamilton, Humphrey y Awuzie quedan flojos contra el pase, lo mejor de Bengals. También falta Stanley, que cuida al mariscal. Sobre Wiggins las fuentes no coinciden."
+     "Sin Hamilton, Humphrey ni Awuzie, por aire les pueden hacer más daño. Sin Stanley, el tacleador izquierdo es un suplente."
     ],
     [
-     "Por qué subió Bengals",
-     "Lo que encontré que lo explica: Lamar Jackson no juega más este año y Ravens perdió a varios de la defensa."
+     "Qué pierde Bengals",
+     "Sin los guardias Risner y Parker, y con bajas en la línea defensiva, Ravens podría correr más."
     ],
     [
-     "Lo que más preocupa",
-     "Ravens corre muy bien con Henry y a Bengals le corren mucho. Casi todas sus derrotas recientes fueron por 3 o menos."
+     "Qué se juegan",
+     "Bengals gana su división si gana hoy; Ravens ya está eliminado."
     ]
    ],
    "n": [
     {
      "f": "Bengals",
-     "u": "https://www.bengals.com/news/week-17-2026-injury-report-ravens-bengals"
+     "u": "https://www.bengals.com/news/bengals-ravens-inactives-week-17-2026"
     },
     {
-     "f": "Athlon",
-     "u": "https://athlonsports.com/nfl/predicting-ravens-starting-lineup-and-depth-chart-vs-bengals-for-nfl-week-17"
+     "f": "Lindy's Sports",
+     "u": "https://lindyssports.com/nfl/baltimore-ravens/ravens-vs-bengals-injury-report-kyle-hamilton-marlon-humphrey-ronnie-stanley-out-joe-burrow-chase-brown-cleared"
     }
    ]
   },
@@ -430,162 +430,6 @@
     {
      "f": "The False 9",
      "u": "https://thefalse9.com/2026/12/aston-villa-vs-liverpool-confirmed-lineups-30-december.html"
-    }
-   ]
-  },
-  "401893006": {
-   "t": 1798408897040,
-   "n1": 1798376497171,
-   "j": {
-    "id": "V",
-    "l": null
-   },
-   "v": "pasa",
-   "c": "Oilers con McDavid y Draisaitl; Columbus sin Fantilli",
-   "m": "Portero confirmado y las figuras de Oilers en la alineación prevista. En contra: mete más de lo que crea y vuelve de una semana parado.",
-   "d": [
-    [
-     "Porteros",
-     "Levi empieza por Oilers y Talbot por Columbus, que anoche usó a Greaves."
-    ],
-    [
-     "Oilers",
-     "McDavid, Draisaitl y Bouchard están en la alineación prevista; Hyman sigue fuera."
-    ],
-    [
-     "Columbus",
-     "Fantilli y Voronkov no están previstos y Garland quedó en duda por un golpe en la pierna anoche."
-    ]
-   ],
-   "n": [
-    {
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/edmonton-oilers-columbus-blue-jackets-game-preview-december-27-2026"
-    },
-    {
-     "f": "Oilers",
-     "u": "https://www.nhl.com/oilers/news/projected-lineup-oilers-at-blue-jackets"
-    }
-   ]
-  },
-  "401893009": {
-   "t": 1798412399066,
-   "n1": 1798380053359,
-   "j": {
-    "id": "L",
-    "l": null
-   },
-   "v": "opinion",
-   "c": "La baja de Swayman no debilita a Bruins y Devils va con su suplente",
-   "m": "DiPietro lleva mejor año que Swayman, y por Devils se espera a Allen, con números flojos. La ventaja en portería es de Boston.",
-   "d": [
-    [
-     "Porteros",
-     "Se espera a Allen contra DiPietro, sin anuncio oficial. Allen para 88 de cada 100 tiros y DiPietro 92; Swayman iba en 88."
-    ],
-    [
-     "Cansancio",
-     "Los dos jugaron ayer: Devils perdió 5-1 en Buffalo, su tercera derrota seguida, y Bruins ganó 5-2."
-    ],
-    [
-     "A favor de Devils",
-     "Les ganó a los Bruins las dos veces este año, la última con Allen, y es muy fuerte en casa."
-    ],
-    [
-     "Quién juega",
-     "Jack Hughes y Hischier están en las líneas probables. A Boston le faltan tres defensas y Elias Lindholm."
-    ]
-   ],
-   "n": [
-    {
-     "f": "NHL",
-     "u": "https://www.nhl.com/news/boston-bruins-new-jersey-devils-game-preview-december-27-2026"
-    },
-    {
-     "f": "New Jersey Hockey Now",
-     "u": "https://newjerseyhockeynow.com/devils-game-40-projected-lines-how-to-watch-vs-bruins/"
-    }
-   ]
-  },
-  "401893010": {
-   "t": 1798412399066,
-   "n1": 1798412399066,
-   "j": {
-    "id": "V",
-    "l": null
-   },
-   "v": "pasa",
-   "c": "Ullmark ataja por Senators y Sorokin casi seguro no está",
-   "m": "Los datos se sostienen: Islanders perdió anoche en Boston y su técnico ve dudoso a Sorokin. Lo único en contra es que Senators lleva una semana sin jugar tras volver de Alemania.",
-   "d": [
-    [
-     "Porteros",
-     "La NHL da a Ullmark como titular. Por Islanders se espera a Varlamov; Sorokin tiene un tirón y no está descartado del todo."
-    ],
-    [
-     "Descanso",
-     "Islanders perdió 5-2 anoche en Boston. Senators no juega desde el 20 de diciembre, así que puede salir frío."
-    ],
-    [
-     "Quién juega",
-     "Stutzle y Sanderson están en las líneas probables. A Islanders le falta Horvat, y Schaefer sí juega."
-    ],
-    [
-     "Lo peor de Senators",
-     "Es el equipo que menos aprovecha cuando tiene un jugador más en el hielo."
-    ]
-   ],
-   "n": [
-    {
-     "f": "NHL",
-     "u": "https://www.nhl.com/news/ottawa-senators-new-york-islanders-game-preview-december-27-2026"
-    },
-    {
-     "f": "The Hockey News",
-     "u": "https://sports.yahoo.com/nhl/articles/senators-return-action-against-islanders-173118259.html"
-    }
-   ]
-  },
-  "401893011": {
-   "t": 1798415980606,
-   "n1": 1798383635303,
-   "j": {
-    "id": "PL",
-    "l": 1.5
-   },
-   "v": "opinion",
-   "c": "MacKinnon ya volvió: la mala racha de Colorado fue sin él",
-   "m": "OVA se apoya en derrotas de cuando MacKinnon estaba lesionado. Hoy sale en la primera línea, y la portería de Anaheim viene floja, juegue quien juegue.",
-   "d": [
-    [
-     "MacKinnon",
-     "Regresó en el último juego, que Colorado ganó 5-4 en tiempo extra. Hoy va con Lehkonen y Necas; Makar también juega."
-    ],
-    [
-     "Porteros",
-     "Ninguno está confirmado. Se espera a Wedgewood por Colorado; por Anaheim, una fuente pone a Dostal y otra nombra primero a Husso."
-    ],
-    [
-     "Bajas",
-     "Es cierto que falta Blackwood, y Manson sigue fuera. En Anaheim no están Terry, Washe ni Malott."
-    ],
-    [
-     "A favor de la jugada",
-     "Colorado solo ha ganado una vez en tiempo normal desde el 5 de diciembre."
-    ]
-   ],
-   "n": [
-    {
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/colorado-avalanche-anaheim-ducks-game-preview-december-27-2026"
-    },
-    {
-     "f": "Colorado Hockey Now (Yahoo)",
-     "u": "https://sports.yahoo.com/nhl/articles/avalanche-game-37-anaheim-ducks-211717718.html"
-    },
-    {
-     "f": "Last Word on Sports",
-     "u": "https://lastwordonsports.com/hockey/2026/12/27/nhl-predictions-col-ana-sun/"
     }
    ]
   },
@@ -1249,37 +1093,37 @@
    ]
   },
   "401893040": {
-   "t": 1798743571101,
+   "t": 1798761661966,
    "n1": 1798718431469,
    "j": {
     "id": "UV",
     "l": 4.5
    },
    "v": "pasa",
-   "c": "Jets sigue sin Vilardi y Calgary saldría con Wolf",
-   "m": "Lo mejor en contra: a Calgary le han metido unos 4 goles por juego en sus últimos 10. Aun así, Jets necesita 5 y viene de quedarse en cero.",
+   "c": "Jets sigue sin Vilardi y necesitaría cinco goles",
+   "m": "Lo mejor en contra: a Calgary le crean mucho y Wolf no viene fino. Aun así, a Jets le falta uno de sus centros importantes y no ha llegado a 5 en sus últimos cinco.",
    "d": [
     [
      "Porteros",
-     "Wolf por Calgary y Skinner por Winnipeg son los que se esperan; no vi confirmado a ninguno."
+     "Se espera a Wolf con Calgary y a Skinner con Winnipeg; las previas los dan como probables, no confirmados."
     ],
     [
-     "Ataque de Jets",
-     "Vilardi sigue lesionado, así que falta un centro importante. Connor y Scheifele sí aparecen en la primera línea."
+     "Qué pierde Jets",
+     "Vilardi sigue fuera: es un centro que anota, así que podría faltarles gol."
     ],
     [
-     "Defensa de Calgary",
-     "Bahl no vuelve este año. Lleva fuera desde noviembre, así que no es una baja nueva."
+     "Calgary",
+     "Farabee sale en la segunda línea. Bahl, defensa de muchos minutos, no vuelve este año y eso ayuda al rival."
     ]
    ],
    "n": [
     {
-     "f": "Sportsnaut",
-     "u": "https://sportsnaut.com/nhl/winnipeg-jets/lines"
+     "f": "NHL",
+     "u": "https://www.nhl.com/news/winnipeg-jets-calgary-flames-game-preview-december-31-2026"
     },
     {
-     "f": "Covers",
-     "u": "https://www.covers.com/sport/hockey/nhl/matchup/382924"
+     "f": "FlamesNation",
+     "u": "https://flamesnation.ca/news/calgary-flames-winnipeg-jets-game-preview-lines-dec-31-2026"
     }
    ]
   },
@@ -1315,189 +1159,6 @@
     {
      "f": "Covers",
      "u": "https://www.covers.com/sport/hockey/nhl/matchup/382925"
-    }
-   ]
-  },
-  "401910196": {
-   "t": 1798408897040,
-   "n1": 1798372867598,
-   "j": {
-    "id": "ML",
-    "l": 2.5
-   },
-   "v": "opinion",
-   "c": "Se espera que vuelva Anthony Davis con Wizards",
-   "m": "Davis faltó a los dos últimos, incluida la derrota por 13 ante Cavaliers. Hoy no sale en el parte y se le espera de titular: es un rival más fuerte que el del 23.",
-   "d": [
-    [
-     "Davis",
-     "Venía con molestias de espalda; hoy no está en el parte de bajas y se espera que empiece junto a Sarr."
-    ],
-    [
-     "Precio",
-     "Se movió en contra de Cavaliers; el regreso de Davis puede ser la causa, aunque no lo vi confirmado."
-    ],
-    [
-     "Bajas de Wizards",
-     "Es cierto que George está fuera; Riley sigue en duda."
-    ],
-    [
-     "A favor",
-     "Mitchell, Harden, Mobley y Allen no salen en el parte, y Cavaliers llega descansado."
-    ]
-   ],
-   "n": [
-    {
-     "f": "ClutchPoints en Yahoo",
-     "u": "https://sports.yahoo.com/nba/articles/wizards-vs-cavs-injury-report-195031280.html"
-    },
-    {
-     "f": "Parte oficial NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_15PM.pdf"
-    }
-   ]
-  },
-  "401910197": {
-   "t": 1798408897040,
-   "n1": 1798376497171,
-   "j": {
-    "id": "ML",
-    "l": 6.5
-   },
-   "v": "pasa",
-   "c": "Hornets sin Reid, White ni Diabate, y Heat sin bajas",
-   "m": "Lo mejor en contra: Hornets ganó siete de sus últimos ocho y recupera a Grayson Allen. Pero pierde a Reid, que anoche hizo 31 puntos.",
-   "d": [
-    [
-     "Bajas de Hornets",
-     "Reid, White, Diabate y Knueppel están fuera en el parte oficial de hoy."
-    ],
-    [
-     "Heat",
-     "No tiene a nadie en el parte: ni Giannis ni Adebayo aparecen."
-    ],
-    [
-     "En contra",
-     "Allen vuelve tras perderse el juego de anoche, y Hornets ya le ganó a Heat en octubre."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Last Word on Sports",
-     "u": "https://lastwordonsports.com/basketball/2026/12/27/hornets-injury-report"
-    },
-    {
-     "f": "Parte oficial NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_15PM.pdf"
-    }
-   ]
-  },
-  "401910199": {
-   "t": 1798408897040,
-   "n1": 1798372867598,
-   "j": {
-    "id": "L",
-    "l": null
-   },
-   "v": "pasa",
-   "c": "Vuelve Herro, pero a Bucks le faltan tres importantes",
-   "m": "Lo mejor en contra: Magic jugó anoche y se espera que Herro vuelva con Bucks. Aun así, Bucks sigue sin Turner, Kuzma ni Jaquez.",
-   "d": [
-    [
-     "Bajas de Bucks",
-     "El parte oficial de hoy deja fuera a Turner, Kuzma, Jaquez y Dieng."
-    ],
-    [
-     "Herro",
-     "Faltó cuatro juegos por la espalda; hoy no sale en el parte y se espera que juegue."
-    ],
-    [
-     "Magic",
-     "Siguen fuera Banchero y Wagner; Porter Jr. está en duda. Bane, Suggs, Black y Carter no salen en el parte."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Parte oficial NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_01_15PM.pdf"
-    },
-    {
-     "f": "ClutchPoints en Yahoo",
-     "u": "https://sports.yahoo.com/nba/articles/bucks-vs-magic-injury-report-200629581.html"
-    }
-   ]
-  },
-  "401910202": {
-   "t": 1798412399066,
-   "n1": 1798380053359,
-   "j": {
-    "id": "PL",
-    "l": 3.5
-   },
-   "v": "pasa",
-   "c": "Spurs muy tocado, pero a Hawks también le falta mucho",
-   "m": "Sin Wembanyama y con Castle en duda, Spurs pierde fuerza. Aun así Hawks viene sin Jalen Johnson ni McCollum, jugó anoche y tendría que ganar fuera por 4 o más.",
-   "d": [
-    [
-     "Wembanyama",
-     "Una fuente lo da por descartado y otra solo como muy dudoso. Lo normal es que no juegue, y OVA ya lo cuenta."
-    ],
-    [
-     "Castle",
-     "Entró tarde en la lista por un golpe en el bíceps derecho y está en duda. Si no juega, a Spurs le faltarían Fox y él para llevar el balón."
-    ],
-    [
-     "Bajas de Hawks",
-     "Siguen fuera Jalen Johnson y McCollum. Daniels, Alexander-Walker, Okongwu, Flemings y Dort salen como titulares probables."
-    ],
-    [
-     "El precio",
-     "Spurs bajó bastante desde que abrió. Ninguna nota lo explica; lo que cuadra son sus bajas."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/nba/hawks/onsi/hawks-spurs-preview-injuries-score-prediction-odds-projected-starters-for-sunday-s-game-01maw2g601qj"
-    },
-    {
-     "f": "RotoWire",
-     "u": "https://www.rotowire.com/basketball/headlines/stephon-castle-injury-deemed-questionable-sunday-545756"
-    }
-   ]
-  },
-  "401910203": {
-   "t": 1798408897040,
-   "n1": 1798383635303,
-   "j": {
-    "id": "ML",
-    "l": 4.5
-   },
-   "v": "pasa",
-   "c": "Pacers sin Siakam, Haliburton ni Nesmith, y jugó anoche",
-   "m": "Las bajas son ciertas y Pacers juega en la altura un día después de otro partido. En contra: ganó cinco de sus últimos siete y Hachimura es dudoso en Denver.",
-   "d": [
-    [
-     "Bajas de Pacers",
-     "Siakam, Nesmith y Haliburton están fuera; McConnell y Furphy, en duda."
-    ],
-    [
-     "Haliburton",
-     "Lleva fuera casi todo el año, así que esa baja pesa menos que la de Siakam."
-    ],
-    [
-     "Nuggets",
-     "Jokic, Murray y Gordon no salen en el parte; DeRozan está fuera y Hachimura es dudoso."
-    ]
-   ],
-   "n": [
-    {
-     "f": "SI",
-     "u": "https://www.si.com/nba/pacers/onsi/pacers-will-be-severely-undermanned-against-jokic-nuggets-01mawjvscvr6"
-    },
-    {
-     "f": "TalkBasket",
-     "u": "https://www.talkbasket.net/236580-nba-injury-report-wembanyama-sga-listed-on-sunday-december-27"
     }
    ]
   },
@@ -2426,130 +2087,122 @@
    ]
   },
   "401910232": {
-   "t": 1798747285684,
+   "t": 1798761661966,
    "n1": 1798718431469,
    "j": {
-    "id": "UV",
-    "l": 125.5
+    "id": "MV",
+    "l": 6.5
    },
-   "v": "pasa",
-   "c": "Lakers ya les hizo 129 allí, pero necesita otra noche muy grande",
-   "m": "Lo mejor en contra: Doncic está de vuelta y la defensa de Pelicans es de las peores. No alcanza: Lakers solo pasó de 125 una vez en sus últimos cinco.",
+   "v": "dato",
+   "c": "No se sabe si vuelven Porter Jr. y Bey con Pelicans",
+   "m": "Los dos están en duda por enfermedad. Si vuelven, Pelicans recupera puntos justo cuando Lakers pierde a Kessler, y la jugada pide ganar por 7 o más.",
    "d": [
     [
-     "Doncic juega",
-     "No sale en el reporte de bajas. Volvió el martes con 40 puntos y Lakers hizo 131 contra Houston."
+     "Pelicans",
+     "Zion está fuera. Porter Jr., Bey y Herbert Jones siguen en duda; Porter Jr. y Bey no jugaron el miércoles."
     ],
     [
-     "Kessler en duda",
-     "Lo agregaron hoy por enfermedad. Es el que más rebotea: sin él, lo normal es que el rival anote más, no que Lakers anote más."
+     "Qué pierde Lakers",
+     "Kessler quedó fuera por enfermedad a última hora. Sin el que más rebotea, el rival puede tener más segundas oportunidades cerca del aro."
     ],
     [
-     "Pelicans, con bajas",
-     "Zion está fuera; Porter y Bey siguen en duda por enfermedad y ayer no jugaron en Detroit."
+     "A favor",
+     "Doncic y Reaves juegan, y Lakers llega más descansado."
     ],
     [
-     "La defensa de Pelicans",
-     "En sus últimos cinco permitió 109 por juego, pero en la temporada va por 118. El número reciente se ve mejor de lo que suele ser."
+     "Entre ellos",
+     "Este mes Lakers les ganó por 8 y por 6: el margen no sobra."
     ]
    ],
    "n": [
     {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/los-angeles-lakers/lakers-walker-kessler-injury-update-pelicans/"
+     "f": "NBC Sports",
+     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-31/saddiq-bey-herbert-jones-questionable-thursday"
     },
     {
-     "f": "Reporte de la NBA",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_06_30PM.pdf"
+     "f": "Hoops Nightly",
+     "u": "https://hoopsnightly.com/injuries/4542-michael-porter-jr-day-to-day"
     },
     {
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/basketball/la-lakers/preview/new-orleans-pelicans-vs-los-angeles-lakers-player-props-injury-report-and-prediction--nba_612163.html"
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/lakers-star-sits-eve-game-232207371.html"
     }
    ]
   },
   "401910233": {
-   "t": 1798718431469,
+   "t": 1798761661966,
    "n1": 1798718431469,
    "j": {
     "id": "PL",
     "l": 5.5
    },
    "v": "pasa",
-   "c": "Shai ya volvió y las bajas de Thunder son viejas",
-   "m": "Shai regresó el martes de un esguince de tobillo y no sale en el reporte. Las cinco bajas de Thunder son las que OVA ya contó.",
+   "c": "Shai y Hartenstein están disponibles",
+   "m": "Lo mejor en contra: Heat llega casi completo y a Thunder le faltan cinco. Pero esas bajas ya estaban contadas y Shai juega en casa.",
    "d": [
     [
-     "Quién juega en Thunder",
-     "Fuera Holmgren, Mitchell, Jalen Williams, Wallace y Sorber. Shai no aparece como baja ni en duda."
+     "Thunder",
+     "Shai, Hartenstein y Caruso están disponibles. Fuera Holmgren, Jalen Williams, Mitchell, Wallace y Sorber, los mismos que contó OVA."
     ],
     [
-     "Quién juega en Heat",
-     "Giannis y Adebayo no salen en el reporte. Solo faltan dos jugadores de contrato doble."
+     "Heat",
+     "Giannis y Adebayo no salen en el reporte y se les espera de titulares. Hardaway Jr. está en duda por enfermedad."
     ],
     [
-     "Lo que más preocupa",
-     "Heat tiene uno de los mejores ataques y ya le ganó a Thunder por 10 en noviembre, en Miami. Sin Holmgren, Thunder tiene menos altura para frenar a Giannis."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Dallas Sports Journal",
-     "u": "https://dallassportsjournal.com/thunder-injury-report-shai-gilgeous-alexander-heat/"
-    },
-    {
-     "f": "Yardbarker",
-     "u": "https://www.yardbarker.com/nba/articles/thunder_rule_out_five_players_before_thursdays_heat_game/s1_17810_44780079"
-    }
-   ]
-  },
-  "401910234": {
-   "t": 1798750708119,
-   "n1": 1798750708119,
-   "j": {
-    "id": "GV",
-    "l": 98.5
-   },
-   "v": "dato",
-   "c": "Brunson, el que más anota en los Knicks, está en duda por el cuello",
-   "m": "La jugada pide puntos de los Knicks y no se sabe si juega Brunson. Anunoby ya está descartado: podrían faltar dos de sus tres mejores anotadores.",
-   "d": [
-    [
-     "Brunson",
-     "Salió en duda en el reporte de hoy por una compresión en el cuello. Es el que más anota y el que más reparte; sin él, lo normal es que los Knicks anoten menos."
-    ],
-    [
-     "Anunoby",
-     "Confirmado fuera por el dedo del pie izquierdo. Anoche fue el mejor anotador del equipo en Utah."
-    ],
-    [
-     "Banca corta",
-     "Tampoco están Shamet ni McBride, y varias listas dan fuera a Clarkson. Si falta Brunson, Alvarado cargaría con el balón."
-    ],
-    [
-     "A favor",
-     "Los Suns tampoco tienen a Brooks, y a Gillespie lo dan fuera por el tobillo. Los dos equipos jugaron anoche."
+     "El choque",
+     "Heat tiene uno de los mejores ataques, pero fuera de casa le va mal y en el último cuarto se cae."
     ]
    ],
    "n": [
     {
      "f": "Sports Illustrated",
-     "u": "https://si.com/nba/suns/onsi/jalen-brunson-dillon-brooks-headlines-official-phoenox-suns-new-york-knicks-injury-report"
+     "u": "https://www.si.com/nba/heat/onsi/sga-hardaway-s-status-for-heat-thunder-injuries-odds-starters-how-to-watch-01mb6yptx796"
     },
+    {
+     "f": "Roundtable",
+     "u": "https://roundtable.io/sports/nba/heat/news/miami-heat-have-late-addition-to-injury-report-vs-oklahoma-city-thunder"
+    }
+   ]
+  },
+  "401910234": {
+   "t": 1798761661966,
+   "n1": 1798750708119,
+   "j": {
+    "id": "PL",
+    "l": 8.5
+   },
+   "v": "pasa",
+   "c": "Anunoby y Shamet fuera; Brunson en duda ayuda",
+   "m": "Lo mejor en contra: Brunson puede jugar y a Suns le falta Brooks. Aun con él, Knicks tendría que ganar por 9 fuera de casa y sin dos de sus anotadores.",
+   "d": [
+    [
+     "Brunson",
+     "Está en duda por el cuello. Si no juega, a Knicks le costaría más anotar, y eso va a favor de la jugada."
+    ],
+    [
+     "Otras bajas de Knicks",
+     "Fuera Anunoby, Shamet y McBride: menos gente para anotar y menos descanso para los titulares."
+    ],
+    [
+     "Suns",
+     "Booker sale en la alineación esperada, sin confirmar. Brooks y Mark Williams están fuera."
+    ],
+    [
+     "Cansancio",
+     "Los dos jugaron ayer, así que por ahí nadie saca ventaja."
+    ]
+   ],
+   "n": [
     {
      "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/new-york-knicks/knicks-jalen-brunson-og-anunoby-injury-suns"
+     "u": "https://heavy.com/sports/nba/new-york-knicks/knicks-jalen-brunson-og-anunoby-injury-suns/"
     },
     {
-     "f": "RotoWire",
-     "u": "https://rotowire.com/basketball/headlines/jalen-brunson-injury-questionable-thursday-546508"
-    },
-    {
-     "f": "Covers",
-     "u": "https://covers.com/nba/knicks-vs-suns-prediction-picks-dec-31-2026"
+     "f": "Statz",
+     "u": "https://statz.ai/nba/starting-lineups"
     }
    ]
   }
  },
- "hecho": 1798754396468
+ "hecho": 1798761661966
 }
