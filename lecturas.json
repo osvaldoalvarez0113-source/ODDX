@@ -1085,70 +1085,6 @@
     "n": "Avalanche más de 2.5 goles"
    }
   },
-  "401893012": {
-   "t": 1798483141214,
-   "n1": 1798454419171,
-   "l": [
-    "Minnesota juega en casa, donde casi no pierde, pero trae tres derrotas seguidas. En la portería sale Filip Gustavsson, el suplente, y no Jesper Wallstedt, que venía de un mal diciembre. Gustavsson ha jugado poco esta temporada y le han entrado muchos goles.",
-    "Vegas también viene mal, con una sola victoria en sus últimos cinco, aunque tres de esas cuatro derrotas fueron por un solo gol. No tendría a Victor Olofsson, Rasmus Andersson ni Brett Howden, pero Eichel, Stone y Marner aparecen en la alineación prevista. Su portero no está claro: unos esperan a Adin Hill y otros dicen que podría ser Carter Hart.",
-    "Me imagino a los Wild llevando el peso con Kaprizov y Boldy, y a Vegas cerca en el marcador hasta el final. Marcus Foligno se decide a última hora y Zach Bogosian no juega. Lo que lo complica para Vegas es que Minnesota deja tirar poco y que le faltan piezas de peso."
-   ],
-   "f": {
-    "l": [
-     [
-      "Yakov Trenin",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Zach Bogosian",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Marcus Foligno",
-      "en duda, se decide antes del juego"
-     ]
-    ],
-    "v": [
-     [
-      "Brett Howden",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Victor Olofsson",
-      "lesionado, no aparece en la alineación prevista"
-     ],
-     [
-      "Rasmus Andersson",
-      "parte baja del cuerpo"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Gustavsson está confirmado en la portería de los Wild; el de Vegas sigue sin confirmar y ahí esperan a Hill.",
-     "f": "Daily Faceoff",
-     "u": "https://www.dailyfaceoff.com/starting-goalies/2026-12-28"
-    },
-    {
-     "t": "Hart podría ser el portero de Vegas; Bogosian no juega y Marcus Foligno se decide a última hora.",
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/vegas-golden-knights-minnesota-wild-game-preview-december-28-2026"
-    },
-    {
-     "t": "Olofsson, Andersson y Howden son baja en Vegas.",
-     "f": "Inside The Rink",
-     "u": "https://insidetherink.com/marcus-foligno-injury-wild-golden-knights/"
-    }
-   ],
-   "p": {
-    "id": "PV",
-    "l": 1.5,
-    "t": "Minnesota sale con Gustavsson, el suplente, al que le han entrado muchos goles, y Vegas tiene a Eichel, Stone y Marner para no quedarse lejos.",
-    "p": 0.645,
-    "c": 65,
-    "n": "Golden Knights +1.5"
-   }
-  },
   "401893013": {
    "t": 1798501156261,
    "n1": 1798454419171,
@@ -2909,12 +2845,12 @@
    }
   },
   "401893043": {
-   "t": 1798803615349,
+   "t": 1798828764691,
    "n1": 1798803615349,
    "l": [
-    "Boston es mejor en casi todo, pero llega con la defensa rota: no están Hampus Lindholm, Zadorov ni Borgen, tres que jugaban mucho atrás. Tampoco está el centro Elias Lindholm, y por ahí pueden sufrir más en el medio. Arriba les queda Pastrnak para cargar el ataque.",
-    "Chicago sigue sin Bedard ni Byram, aunque lleva buena parte de la temporada sin ellos. Patrick Kane entrenó el jueves y podría volver; lo ponen en las líneas esperadas, pero no está confirmado. Su ataque es de los más flojos, y atrás conceden demasiado.",
-    "Ojo con las porterías. Los números apuntan a Swayman y Knight, pero NHL.com pone primero a DiPietro por Boston y dice que Commesso podría salir por Chicago. Ninguno está confirmado. Me imagino a Boston con más peligro, pero con espacios para que Chicago también meta los suyos. Lo que lo complicaría es otra tarde de pocos tiros de los Blackhawks."
+    "Boston es mejor en casi todo, pero sigue con la defensa rota: no están Hampus Lindholm, Zadorov ni Borgen, tres que jugaban mucho atrás. Tampoco está el centro Elias Lindholm, y por ahí pueden sufrir más en el medio. Arriba les queda Pastrnak, que sale en la primera línea, para cargar el ataque.",
+    "Chicago sigue sin Bedard ni Byram, aunque lleva buena parte de la temporada sin ellos. Patrick Kane entrenó el jueves y lo ponen en la tercera línea, pero no está confirmado: viene de una lesión y el martes lo dejaron descansar. Su ataque es de los más flojos, y atrás conceden demasiado.",
+    "Las porterías siguen sin anunciarse. El técnico de Boston dijo que va a repartir el fin de semana entre DiPietro, que salió en los últimos tres juegos, y Swayman, que se perdió dos. NHL.com apunta el regreso de Swayman para el sábado, lo que dejaría hoy a DiPietro, pero otros sitios todavía ponen a Swayman. En Chicago está entre Knight y Commesso. Me imagino a Boston con más peligro y a Chicago con algún espacio; lo que lo complica es justo no saber quién para."
    ],
    "f": {
     "l": [
@@ -2952,18 +2888,25 @@
    },
    "n": [
     {
-     "t": "Boston sigue sin tres defensas; DiPietro y Commesso asoman como porteros, sin confirmar, y Kane podría regresar.",
+     "t": "Boston repartirá la portería entre DiPietro y Swayman este fin de semana; el regreso de Swayman se apunta para el sábado.",
      "f": "NHL.com",
      "u": "https://www.nhl.com/news/boston-bruins-chicago-blackhawks-game-preview-january-1-2027"
+    },
+    {
+     "t": "Ninguno de los lesionados de Boston se reincorpora este fin de semana.",
+     "f": "Boston Hockey Now",
+     "u": "https://bostonhockeynow.com/2027-01-01-bruins-game-41-notes-lines-watch-blackhawks/"
+    },
+    {
+     "t": "Kane todavía no está confirmado para hoy con Chicago.",
+     "f": "Bleacher Nation",
+     "u": "https://www.bleachernation.com/blackhawks/2027/01/01/blackhawks-vs-bruins-lineups-broadcast-info-game-thread-4/"
     }
    ],
    "p": {
-    "id": "GL",
-    "l": 1.5,
-    "t": "A Boston le faltan tres defensas de muchos minutos: Hampus Lindholm, Zadorov y Borgen.",
-    "p": 0.795,
-    "c": 79,
-    "n": "Blackhawks más de 1.5 goles"
+    "id": "ninguna",
+    "l": null,
+    "t": "No hay portero confirmado en ninguno de los dos equipos, y a Boston le faltan tres defensas de muchos minutos."
    }
   },
   "401893044": {
@@ -5467,5 +5410,5 @@
    }
   }
  },
- "hecho": 1798825163965
+ "hecho": 1798828764691
 }
