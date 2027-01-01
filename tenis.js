@@ -199,15 +199,33 @@
   /* ---------- pintar: juegos ---------- */
   const horaTxt = m => m.hora ? new Date(m.ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'Por definir';
   function marcadorTxt(m) { if (!m.a.sets.length) return ''; return m.a.sets.map((s, i) => s + '-' + (m.b.sets[i] == null ? '' : m.b.sets[i])).join(' '); }
+  /* sets ganados por cada uno, sin contar el que se está jugando */
+  function setsDe(m) { let a = 0, b = 0; m.a.sets.forEach((x, i) => { const y = m.b.sets[i]; if (x == null || y == null) return; const g = Math.max(x, y), d = Math.abs(x - y); if (!((g >= 6 && d >= 2) || g >= 7)) return; if (x > y) a++; else b++; }); return [a, b]; }
   function chipHora(m) {
-    if (m.estado === 'in') return `<div class="hora vivo">🔴 ${esc(marcadorTxt(m))}<br><small>${esc(m.det)}</small></div>`;
-    if (m.estado === 'post') return `<div class="hora">${/WALKOVER/i.test(m.nombreEst) ? 'W.O.' : (/RETIRED/i.test(m.nombreEst) ? 'Retiro' : 'Final')}<br><small>${esc(marcadorTxt(m))}</small></div>`;
+    const M = window.OVAMarcador, s = setsDe(m), chico = marcadorTxt(m) ? `<small>${esc(marcadorTxt(m))}</small>` : '';
+    /* en vivo el punto rojo ya lo dice: debajo de los sets ganados van los games («6-4 3-2»), también con el partido abierto */
+    if (m.estado === 'in') { const par = /suspend|delay/i.test(m.nombreEst + ' ' + m.det), t = (par ? 'Detenido ' : '') + marcadorTxt(m) || 'En vivo'; return `<div class="hora vivo">${M ? M.html(s[0], s[1], { t, p: par }) : '🔴 ' + esc(t)}</div>`; }
+    if (m.estado === 'post') { const t = /WALKOVER/i.test(m.nombreEst) ? 'W.O.' : (/RETIRED/i.test(m.nombreEst) ? 'Retiro' : 'Final'); return `<div class="hora">${M && m.a.sets.length ? M.html(s[0], s[1], { t, p: true }) : t}<br>${chico}</div>`; }
     return `<div class="hora">${esc(horaTxt(m))}</div>`;
   }
   /* sin «#»: ESPN manda ahí el cabeza de serie del torneo (nunca pasa de 33), no el ranking mundial */
-  function filaJug(j, p, fav, gano) {
+  /* lo que solo enseña el diseño Noche (1-ene-2027, pedido por Osvaldo: «como en la NBA»): apellido, nombre y sus últimos 5 en bolitas */
+  function apCorto(e) { const PT = window.OVAPartidoTenis, ap = PT ? PT.apel(e) : apellido(e.nombre); return ap.length > 18 && !/^(van|von|de|del|di|da|la|le|el) /i.test(ap) ? ap.split(' ')[0] : ap; }
+  function extraJug(e, forma) {
+    const PT = window.OVAPartidoTenis, ap = PT ? PT.apel(e) : apellido(e.nombre), i = ap === e.nombre ? 0 : e.nombre.lastIndexOf(ap), pila = i > 0 ? e.nombre.slice(0, i).trim() : '', l = String(forma || '').split('').filter(x => x === 'V' || x === 'D').slice(-5);
+    return `<b class="ab">${esc(apCorto(e))}</b><small class="rc">${esc(pila)}</small>` + (l.length ? `<b class="fm" role="img" aria-label="Últimos ${l.length}: ${l.filter(x => x === 'V').length} ganados">${l.map(x => `<u class="${x.toLowerCase()}"></u>`).join('')}</b>` : '');
+  }
+  /* quién es el favorito y con qué %. Ya empezado, el precio de Kalshi se fue o es el de ahora: manda lo que quedó guardado antes del partido, y si no se guardó no se dice nada */
+  function favDe(m, an) {
+    if (m.estado === 'pre') return { a: an.favA, p: an.pFav, mer: an.conMercado };
+    const r = (regGet() || []).find(x => x.id === m.id); if (!r || !(r.p > 0) || (r.pickId !== m.a.id && r.pickId !== m.b.id)) return null;
+    return { a: r.pickId === m.a.id, p: r.p, mer: r.mer };
+  }
+  /* el % grande del medio, como lo pone ganadores.js en las otras apps */
+  function pctMedio(m, f) { return f ? `<div class="gnLp${f.mer ? '' : ' mo'}${m.estado === 'post' ? ' fin' : ''}"><b>${pct(f.p)}</b><small>${esc(apCorto(f.a ? m.a : m.b))}${f.mer ? '' : ' · mod.'}</small></div>` : ''; }
+  function filaJug(j, p, fav, gano, e) {
     const img = j.pais ? `<img src="${flagUrl(j.pais)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="sinBand"></span>';
-    return `<div class="eq${gano ? ' gano' : ''}">${img}<span class="n">${esc(j.nombre)}</span><span class="pj${fav ? ' fav' : ''}">${pct(p)}</span></div>`;
+    return `<div class="eq${gano ? ' gano' : ''}">${img}<span class="n">${esc(j.nombre)}</span><span class="pj${fav ? ' fav' : ''}">${pct(p)}</span>${extraJug(e, j.forma)}</div>`;
   }
   function pintarJuegos() {
     const box = $('juegos'), L = filtrados();
@@ -216,8 +234,8 @@
     box.innerHTML = Object.keys(grupos).map(k => {
       const ms = grupos[k], m0 = ms[0];
       return `<div class="diaHead">${m0.tour === 'a' ? 'ATP' : 'WTA'} · ${esc(torneoTxt(m0.ev.n))} <span class="supTag s${supDe(m0)}">${T.SUP_TXT[supDe(m0)]}</span></div>` + ms.map(m => {
-        const an = analisis(m);
-        return `<div class="game" data-id="${m.id}"><div class="head"><div class="crestpair">${filaJug(m.a.nombre ? Object.assign({}, an.A, { nombre: m.a.nombre, pais: m.a.pais || an.A.pais }) : an.A, an.pGana, an.favA, m.a.gano)}${filaJug(Object.assign({}, an.B, { nombre: m.b.nombre, pais: m.b.pais || an.B.pais }), 1 - an.pGana, !an.favA, m.b.gano)}<div class="ronda">${esc(rondaTxt(m.ronda))}${an.bestOf === 5 ? ' · a 5 sets' : ''}</div><span class="match" style="display:none"><small>${esc(rondaTxt(m.ronda))}${an.bestOf === 5 ? ' · a 5 sets' : ''}</small></span></div>${chipHora(m)}<div class="chev">⌄</div></div><div class="body">${kpiOculto(an)}</div></div>`;
+        const an = analisis(m), fv = favDe(m, an);
+        return `<div class="game" data-id="${m.id}"${fv ? ` data-fav="${fv.a ? 'i' : 'd'}" style="--fp:${Math.round(100 * fv.p)}%"` : ''}><div class="head"><div class="crestpair">${filaJug(m.a.nombre ? Object.assign({}, an.A, { nombre: m.a.nombre, pais: m.a.pais || an.A.pais }) : an.A, an.pGana, an.favA, m.a.gano, m.a)}${filaJug(Object.assign({}, an.B, { nombre: m.b.nombre, pais: m.b.pais || an.B.pais }), 1 - an.pGana, !an.favA, m.b.gano, m.b)}<div class="ronda">${esc(rondaTxt(m.ronda))}${an.bestOf === 5 ? ' · a 5 sets' : ''}</div><span class="match" style="display:none"><small>${esc(rondaTxt(m.ronda))}${an.bestOf === 5 ? ' · a 5 sets' : ''}</small></span></div>${pctMedio(m, fv)}${chipHora(m)}<div class="chev">⌄</div></div><div class="body">${kpiOculto(an)}</div></div>`;
       }).join('');
     }).join('');
     // lo mismo que dejan las otras apps en cada tarjeta: los diseños de adentro (Boleto, Duelo, Bento…) leen esto
@@ -540,7 +558,7 @@
       Object.values(mapa).forEach(n => { const m = PART.find(x => x.id === n.id); if (!m) return; if (m.estado !== n.estado || marcadorTxt(m) !== marcadorTxt(n) || m.det !== n.det) { Object.assign(m, { estado: n.estado, nombreEst: n.nombreEst, det: n.det, a: Object.assign(m.a, { sets: n.a.sets, gano: n.a.gano }), b: Object.assign(m.b, { sets: n.b.sets, gano: n.b.gano }) }); cambio = true; } });
       if (!cambio) return;
       registrar(PART);
-      PART.forEach(m => { const g = document.querySelector('#juegos .game[data-id="' + m.id + '"]'); if (!g) return; const h = g.querySelector('.hora'); if (h) h.outerHTML = chipHora(m); });
+      PART.forEach(m => { const g = document.querySelector('#juegos .game[data-id="' + m.id + '"]'); if (!g) return; const h = g.querySelector('.hora'); if (h) h.outerHTML = chipHora(m); g.querySelectorAll('.head .crestpair>.eq').forEach((q, i) => q.classList.toggle('gano', !!(i ? m.b : m.a).gano)); const c = g.querySelector('.head>.gnLp'); if (c) c.classList.toggle('fin', m.estado === 'post'); });
     } catch (e) { }
   }
   setInterval(enVivo, 30000);

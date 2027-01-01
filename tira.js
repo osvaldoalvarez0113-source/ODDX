@@ -22,6 +22,7 @@
   var st = doc.createElement('style');
   st.textContent = [
     '.agC{display:none}.agX{display:none}',
+    /* en los otros diseños las bolitas no tienen color y salían como una mancha negra (1-ene-2027) */ 'html:not([data-ui="noche"][data-col]) .agD svg{display:none}html:not([data-ui="noche"][data-col]) .agD b{margin:0 5px}',
     H + '{--ag:#F0CE6B}' + H + '[data-app="fut"]{--ag:#3DD68C}' + H + '[data-app="nba"]{--ag:#FF8A3D}' + H + '[data-app="nhl"]{--ag:#7FB7FF}' + H + '[data-app="nfl"]{--ag:#C98A5A}' + H + '[data-app="tenis"]{--ag:#D7F04A}',
     H + ' .agC{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:16px 4px 0}',
     H + ' .agC h2{all:unset;display:block;font-size:31px;font-weight:300!important;letter-spacing:-.025em;line-height:1.1;color:var(--txt)}' + H + ' .agC p{margin:4px 0 0;font-size:15px;line-height:1.35;color:var(--mut)}',

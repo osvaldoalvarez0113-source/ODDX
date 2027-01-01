@@ -23,7 +23,7 @@ Tiene: modelo propio con base larga, Kalshi (ganador), Veredicto en 4 pasos, for
 - [ ] El peligro en su contexto (saque y resto): ver si hay datos y medir
 - [ ] Bajas de hoy: retirados y tocados
 - [x] Diseño Noche color dentro del partido
-- [ ] Tarjeta con marcador nuevo (`marcador.js`)
+- [x] Tarjeta de la lista como las demás, con marcador nuevo (1-ene-2027, `filaJug`/`pctMedio`/`chipHora` en `tenis.js`, CSS en `interior.js`). Falta verla con un partido en vivo de verdad
 - [x] Su récord y su tarjeta en la portada, aparte del total (1-ene-2027, `scripts/tenis_registro.js`)
 - [ ] En Hoy sale solo el % del modelo; tampoco está en `tuspicks.js`
 - [ ] Reloj en vivo: no existe para tenis

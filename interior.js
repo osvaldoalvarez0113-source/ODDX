@@ -169,6 +169,25 @@ html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab):has(.mv)>.gn
 html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.mcN) .gnLp{border:0!important;flex-direction:column!important;gap:4px!important}
 html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.mcN):not(:has(.mv)) .gnLp b{font-size:40px!important;font-weight:250!important;letter-spacing:-.05em;line-height:.9}
 html[data-ui="noche"][data-col] .game:not(.open)>.head:has(.mcN) .gnLp small::before{content:"gana "}
+/* 1-ene-2027: tenis con la misma tarjeta que las demás (Osvaldo: «así como se ve en la NBA»). La bandera de ESPN trae aire arriba y abajo: se recorta en círculo y se agranda */
+html[data-app="tenis"][data-ui="noche"] .game>.head:has(.eq>.ab) .crestpair>.eq~.eq{grid-column:3;justify-self:end;align-items:flex-end;text-align:right}
+html[data-app="tenis"][data-ui="noche"] .game>.head:has(.eq>.ab)>.gnLp{display:flex;align-items:center;line-height:1.1}
+html[data-app="tenis"][data-ui="noche"] .game>.head:has(.eq>.ab)>.gnLp small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-app="tenis"][data-ui="noche"] .game>.head:has(.eq>.ab) .crestpair>.ronda{grid-column:1/-1;grid-row:3;justify-self:center;margin:0!important;font-size:12.5px!important;line-height:1.2;color:var(--mut)}
+html[data-app="tenis"][data-ui="noche"] .game>.head:has(.eq>.ab) .eq>img{object-fit:contain!important;clip-path:circle(28.5%);transform:scale(1.755);filter:none!important}
+html[data-app="tenis"][data-ui="noche"] .game>.head:has(.eq>.ab) .eq>.sinBand{display:block!important;order:0;width:52px!important;height:52px!important;margin:0 0 6px!important;border-radius:50%!important;background:#1F1C15!important;box-shadow:inset 0 0 0 1px var(--line2)}
+html[data-app="tenis"][data-ui="noche"] .game>.head .eq>.ab{letter-spacing:0!important}
+html[data-app="tenis"][data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab) .eq>.sinBand{width:56px!important;height:56px!important;margin:0 0 7px!important}
+html[data-app="tenis"][data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab) .crestpair>.eq{width:100%;max-width:132px}
+html[data-app="tenis"][data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab) .eq>.ab{max-width:100%;font-size:16.5px!important;line-height:1.15!important;text-wrap:balance;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+html[data-app="tenis"][data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab) .eq>.rc{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-app="tenis"][data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab) .crestpair>.ronda{margin-top:12px!important}
+html[data-app="tenis"][data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab) .crestpair:has(.gano)>.eq:not(.gano)>*{opacity:.5}
+html[data-app="tenis"][data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab)>.hora small{font-size:12.5px!important;font-weight:400!important;color:var(--mut)!important}
+html[data-app="tenis"][data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab)>.gnLp.fin small::before{content:"iba con "}
+html[data-app="tenis"][data-ui="noche"][data-col] .game.open>.head:has(.mv)>.hora small{display:none!important}
+html[data-app="tenis"][data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab)>.gnLp small{max-width:118px!important}
+html[data-app="tenis"][data-ui="noche"][data-col] .game:not(.open)>.head:has(.eq>.ab):has(.mv)>.gnLp{flex-direction:column!important;align-items:center!important;gap:1px!important;margin-top:7px!important}
 
 /* =========================================================== CRISTAL =========================================================== */
 html[data-ui="cristal"] body{background-attachment:fixed;background-image:radial-gradient(120% 55% at 10% -8%,rgba(80,120,255,.2),transparent 55%),radial-gradient(90% 45% at 100% 18%,rgba(170,90,255,.15),transparent 55%),radial-gradient(80% 40% at 50% 110%,rgba(34,211,238,.1),transparent 60%)}
