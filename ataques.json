@@ -2356,31 +2356,31 @@
    ]
   },
   "401910239": {
-   "t": 1798804755829,
+   "t": 1798822749238,
    "n1": 1798804755829,
    "j": {
-    "id": "PV",
-    "l": 21.5
+    "id": "GL",
+    "l": 110.5
    },
-   "v": "dato",
-   "c": "Flagg casi seguro no juega, y la racha de Dallas fue con él",
-   "m": "OVA se apoya en cinco triunfos seguidos de Mavericks, pero Flagg los encabezó y hoy es muy dudoso por el brazo. Conviene esperar a saber si juega.",
+   "v": "pasa",
+   "c": "Houston llega casi completo y a Dallas le faltan hombres grandes",
+   "m": "Durant descansó el miércoles y hoy no sale en la lista de bajas. Dallas puede quedarse sin Gafford ni Lively, y Houston vive de los rebotes en ataque.",
    "d": [
     [
-     "Cooper Flagg",
-     "Se golpeó el brazo derecho el martes, en un juego de 39 puntos. Hizo práctica limitada el jueves y sigue muy dudoso; no es definitivo."
+     "Quién juega en Houston",
+     "Sengun, Durant, Thompson y Smith no aparecen en la lista de lesionados. Solo Eason está en duda, por el muslo."
     ],
     [
-     "No falta solo él",
-     "Irving, Washington y Lively están fuera; Gafford y Martin son muy dudosos. Sin ellos hay pocos que anoten y poca gente para aguantar."
+     "Quién falta en Dallas",
+     "Irving, Washington y Lively no juegan. Flagg y Gafford están muy dudosos. Sin los grandes, a Dallas le costaría más cerrar el rebote."
     ],
     [
-     "Rockets llega casi completo",
-     "Solo Eason está en duda. Durant descansó el miércoles y no aparece en la lista de hoy."
+     "Lo que va en contra",
+     "Houston se quedó en 110 o menos en cuatro de sus últimos cinco partidos. En el último no estuvo Durant."
     ],
     [
-     "A favor de la jugada",
-     "Hace falta una paliza de 22 o más para perderla, y si Flagg juega queda mucho mejor."
+     "El otro riesgo",
+     "Si Flagg no juega y Houston se va arriba temprano, los titulares podrían descansar al final. Es una posibilidad, no una noticia."
     ]
    ],
    "n": [
@@ -2438,5 +2438,5 @@
    ]
   }
  },
- "hecho": 1798819255063
+ "hecho": 1798822749238
 }
