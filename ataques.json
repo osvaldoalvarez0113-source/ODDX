@@ -2199,6 +2199,49 @@
     }
    ]
   },
+  "401910235": {
+   "t": 1798819255063,
+   "n1": 1798819255063,
+   "j": {
+    "id": "MV",
+    "l": 8.5
+   },
+   "v": "dato",
+   "c": "Falta confirmar si Wembanyama juega dos noches seguidas",
+   "m": "Se torció el tobillo en Navidad, jugó anoche y Spurs no había sacado su reporte de hoy. Para ganar por tanto hace falta él.",
+   "d": [
+    [
+     "Wembanyama",
+     "Jugó 31 minutos anoche en Charlotte. Las previas lo esperan hoy, pero ninguna lo da por confirmado."
+    ],
+    [
+     "Si descansa",
+     "Spurs ya está sin Fox ni Keldon Johnson. Sin él perdería además a quien más anota y cuida el aro."
+    ],
+    [
+     "A favor de la jugada",
+     "Anthony Davis ya no está en Wizards: su cambio a Golden State se hizo oficial el jueves. Tampoco juegan George ni Green."
+    ],
+    [
+     "Otra duda en Wizards",
+     "Alex Sarr está en duda por el pulgar y Will Riley por migraña. Si faltan, le ayuda a Spurs."
+    ]
+   ],
+   "n": [
+    {
+     "f": "TheSpread",
+     "u": "https://www.thespread.com/nba-articles/spurs-vs-wizards-prediction-picks-01-01-2027/"
+    },
+    {
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/basketball/san-antonio-spurs/preview/san-antonio-spurs-vs-washington-wizards-player-props-injury-report-and-prediction--nba_612285.html"
+    },
+    {
+     "f": "NBC Sports",
+     "u": "https://nbcsports.com/fantasy/basketball/player-news/2026-12-31/victor-wembanyama-dominates-cha-to-close-out-2026"
+    }
+   ]
+  },
   "401910236": {
    "t": 1798801176672,
    "n1": 1798801176672,
@@ -2395,5 +2438,5 @@
    ]
   }
  },
- "hecho": 1798815555463
+ "hecho": 1798819255063
 }
