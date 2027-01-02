@@ -644,6 +644,81 @@
     "n": "Frosinone mete gol"
    }
   },
+  "401876360": {
+   "t": 1798911626077,
+   "n1": 1798911626077,
+   "l": [
+    "Rennes llega con más ataque y con Lepaul, su goleador, en la alineación probable. Va a querer la pelota y atacar a un Troyes que en casa también recibe bastante. Vuelve Thomasson al medio, después de cumplir una sanción en la copa.",
+    "Lo que lo complica es viajar: fuera solo ha ganado una vez y le meten mucho. Su técnico, Regragui, dijo que eso es justo lo que tienen que arreglar. Además sigue sin Samba, su portero, operado de la cadera; se espera a Belazzoug. Sin él, es posible que atrás les cueste un poco más. Troyes tiene de vuelta a Konaté en el arco y a Monfray en la defensa, según las alineaciones probables, pero le falta Boura.",
+    "Me lo imagino abierto: Rennes ataca mejor, y Troyes en casa tiene por dónde hacerle daño. Ojo, Troyes infló sus goles en un solo partido, así que no lo veo tan goleador como parece."
+   ],
+   "f": {
+    "l": [
+     [
+      "Ismael Boura",
+      "lesionado"
+     ],
+     [
+      "Titi",
+      "lesionado"
+     ],
+     [
+      "Koné",
+      "lesionado"
+     ],
+     [
+      "Le Douaron",
+      "lesionado"
+     ],
+     [
+      "Hillel Konaté",
+      "disponible"
+     ],
+     [
+      "Adrien Monfray",
+      "disponible"
+     ]
+    ],
+    "v": [
+     [
+      "Brice Samba",
+      "operado de la cadera"
+     ],
+     [
+      "Merlin",
+      "lesión en el aductor"
+     ],
+     [
+      "Do Marcolino",
+      "lesión de tobillo"
+     ],
+     [
+      "Adrien Thomasson",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Samba sigue fuera tras operarse de la cadera en diciembre, y Belazzoug apunta a seguir en el arco de Rennes.",
+     "f": "Befoot",
+     "u": "https://www.befoot.net/troyes-rennes-compos-probables-chaine-tv-heure/"
+    },
+    {
+     "t": "Regragui reconoció que Rennes tiene que rendir mejor fuera de casa; Camara vuelve y apunta al banco.",
+     "f": "Ouest-France",
+     "u": "https://www.ouest-france.fr/sport/football/stade-rennais/troyes-stade-rennais-la-prime-a-la-continuite-dans-les-choix-de-regragui-decouvrez-les-compositions-dequipes-probables-c9c9965c-05fd-11f2-8f3f-4b9fb244b22a"
+    }
+   ],
+   "p": {
+    "id": "h05",
+    "l": null,
+    "t": "Rennes sale con Lepaul arriba y sin Samba en el arco, y fuera de casa le crean muchas ocasiones, así que puede caer un gol temprano de cualquiera de los dos.",
+    "p": 0.77,
+    "c": 78,
+    "n": "Gol en el 1.er tiempo"
+   }
+  },
   "401876361": {
    "t": 1798904470559,
    "n1": 1798904464174,
@@ -4234,6 +4309,122 @@
     "n": "Wild más de 2.5 goles"
    }
   },
+  "401893047": {
+   "t": 1798911626077,
+   "n1": 1798911626077,
+   "l": [
+    "Edmonton es mejor equipo y fuera de casa casi no pierde. En las líneas previstas aparecen McDavid y Draisaitl juntos, y enfrente hay un Detroit al que le cuesta meter goles y que no ha sabido ganarles a los buenos.",
+    "Pero hay algo que no cuadra: Detroit tira más de lo que le tiran, y Edmonton ha ganado en buena parte por puntería, que no siempre acompaña. Detroit cambió de portero: Gibson salió del equipo y ahora apunta Postava, que ha parado muy bien en pocos juegos. Por Edmonton se espera a Levi, aunque no encontré confirmado a ninguno de los dos.",
+    "A Detroit le falta Arvidsson, un ala de los que aportan, y eso le puede quitar todavía más gol. Edmonton juega otra vez mañana. Lo veo con ventaja para los Oilers, pero más apretado de lo que dice la tabla."
+   ],
+   "f": {
+    "l": [
+     [
+      "Viktor Arvidsson",
+      "lesionado"
+     ],
+     [
+      "Mason Appleton",
+      "lesionado"
+     ]
+    ],
+    "v": [
+     [
+      "Zach Hyman",
+      "lesionado"
+     ],
+     [
+      "Shakir Mukhamadullin",
+      "lesionado"
+     ],
+     [
+      "Trent Frederic",
+      "lesionado"
+     ],
+     [
+      "Filip Hallander",
+      "lesión de rodilla"
+     ],
+     [
+      "Frederik Andersen",
+      "lesión de rodilla"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Postava aparece como titular previsto de Detroit, con Tarasov de suplente; no es una confirmación.",
+     "f": "Detroit Hockey Now",
+     "u": "https://detroithockeynow.com/detroit-red-wings-lines/"
+    },
+    {
+     "t": "Detroit puso a Gibson en waivers, y Edmonton vuelve a jugar el domingo contra Pittsburgh.",
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-edmonton-oilers-at-detroit-red-wings-with-line-combinations-01-02-2027/"
+    }
+   ],
+   "p": {
+    "id": "ninguna",
+    "l": null,
+    "t": "Los porteros no están confirmados, y Detroit tira más que su rival con un Postava que viene parando muy bien."
+   }
+  },
+  "401893048": {
+   "t": 1798911626077,
+   "n1": 1798911626077,
+   "l": [
+    "Florida va a querer hacer lo de siempre: tirar mucho y tener al rival encerrado. Montreal llega muy golpeado: no están Larkin, Slafkovsky, Demidov ni Guhle. Son dos de los que más cargan el ataque y un defensa de muchos minutos, así que le puede costar tanto meter como salir de su zona. Texier también está en duda.",
+    "Lo que complica a Florida es el cansancio: jugó anoche en Nashville, perdió en los penales y viajó a casa, mientras Montreal descansó ayer. A cambio, pone a Markstrom, que no jugó anoche. Por Montreal se espera a Fowler.",
+    "El precio se movió hacia Florida; las bajas de Montreal y el portero fresco pueden explicarlo, pero no encontré a nadie que lo confirme. Maurice, el técnico de Florida, quiere un arranque más cerrado que el de anoche. Me imagino a Florida con más tiros, y a Montreal metido en el juego si aprovecha las piernas cansadas."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jonah Gadjovich",
+      "lesión de cuello"
+     ]
+    ],
+    "v": [
+     [
+      "Dylan Larkin",
+      "lesionado"
+     ],
+     [
+      "Juraj Slafkovsky",
+      "lesionado"
+     ],
+     [
+      "Ivan Demidov",
+      "operado del tobillo"
+     ],
+     [
+      "Kaiden Guhle",
+      "lesionado"
+     ],
+     [
+      "Alexandre Texier",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Markstrom será el portero de Florida, después de que Schmid jugara anoche en Nashville; Guhle sigue fuera y Texier se decide a última hora.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/montreal-canadiens-florida-panthers-game-preview-january-2-2027"
+    },
+    {
+     "t": "Maurice pidió un juego más cerrado desde el arranque, tras los muchos goles del primer periodo de anoche.",
+     "f": "Florida Hockey Now",
+     "u": "https://floridahockeynow.com/montreal-canadiens-at-florida-panthers-jan-2-2027-sunrise-game-preview-how-to-watch-stream-lines-odds-starting-goalies/"
+    }
+   ],
+   "p": {
+    "id": "ninguna",
+    "l": null,
+    "t": "Las bajas de Montreal ayudan a Florida, pero Florida jugó y viajó anoche y el rival descansó: una cosa tapa a la otra."
+   }
+  },
   "401910211": {
    "t": 1798587663474,
    "n1": 1798540832385,
@@ -6590,7 +6781,94 @@
     "c": 73,
     "n": "Heat +1.5"
    }
+  },
+  "401910245": {
+   "t": 1798911626077,
+   "n1": 1798911626077,
+   "l": [
+    "Dallas viene de ganar anoche en Houston sin Flagg, Irving, Gafford, Martin ni Washington. Lo sacó con el banco, y eso dice que compite aunque le falte medio equipo. Hoy Flagg, Gafford y Martin siguen en duda. Con Irving las fuentes no coinciden: ESPN lo pone a decidir a última hora y otra página lo da por fuera. Washington y Lively no juegan.",
+    "Atlanta está en casa y más descansado, y sabe robar balones y correr, que es lo que más le duele a un equipo cansado. Pero tampoco está completo: sin Jalen Johnson pierde al que más reparte y al que más rebotea, y Dallas es fuerte en la pintura. Tampoco tiene a Wiggins ni a Landale.",
+    "Si Flagg no juega, a Dallas le costará más anotar. Aun así, me lo imagino peleado un buen rato, con Atlanta un poco arriba por las piernas. El peligro es que a Dallas se le acabe la gasolina al final."
+   ],
+   "f": {
+    "l": [
+     [
+      "Jalen Johnson",
+      "lesión de tobillo"
+     ],
+     [
+      "Aaron Wiggins",
+      "lesión en el tendón de Aquiles"
+     ],
+     [
+      "Jock Landale",
+      "lesión de rodilla"
+     ],
+     [
+      "Mouhamed Gueye",
+      "lesión de pie"
+     ],
+     [
+      "Asa Newell",
+      "operado del pie"
+     ],
+     [
+      "Henri Veesaar",
+      "fuera toda la temporada"
+     ]
+    ],
+    "v": [
+     [
+      "Cooper Flagg",
+      "en duda"
+     ],
+     [
+      "Kyrie Irving",
+      "en duda"
+     ],
+     [
+      "Daniel Gafford",
+      "en duda"
+     ],
+     [
+      "Caleb Martin",
+      "en duda"
+     ],
+     [
+      "Tobi Lawal",
+      "en duda"
+     ],
+     [
+      "P.J. Washington",
+      "lesión en un dedo"
+     ],
+     [
+      "Dereck Lively II",
+      "lesión de pie"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Flagg, Irving, Gafford y Martin se deciden a última hora; Jalen Johnson, Wiggins y Landale están fuera por Atlanta.",
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401910245/mavericks-hawks"
+    },
+    {
+     "t": "Dallas le ganó anoche a Houston sin varios de sus principales jugadores, con mucho aporte del banco.",
+     "f": "ByteWire",
+     "u": "https://bytewire.news/mavericks-beat-rockets-114-104-extend-winning-streak-6-games/"
+    }
+   ],
+   "p": {
+    "id": "PV",
+    "l": 14.5,
+    "t": "Dallas ganó anoche fuera sin Flagg ni Irving, y Atlanta no tiene a Jalen Johnson ni a Wiggins para abrir una paliza.",
+    "p": 0.744,
+    "c": 76,
+    "n": "Mavericks +14.5"
+   }
   }
  },
- "hecho": 1798908003808
+ "hecho": 1798911626077
 }
