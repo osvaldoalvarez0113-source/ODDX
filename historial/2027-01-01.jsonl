@@ -51,3 +51,4 @@
 {"e":"resultado","a":"2027-01-02T01:51:31Z","tipo":"p","key":"nhl/401893046","ts":"2027-01-01T23:00:00Z","t":"Wild más de 2.5 goles","lado":"GV","l":2.5,"res":1,"fin":"5–2","h":"6e9ed46129927f79"}
 {"e":"resultado","a":"2027-01-02T01:51:31Z","tipo":"p","key":"nhl/401893046","ts":"2027-01-01T23:00:00Z","t":"Penguins más de 1.5 goles","lado":"GL","l":1.5,"res":1,"fin":"5–2","h":"860c0684f9cce85e"}
 {"e":"retira","a":"2027-01-02T02:21:47Z","tipo":"p","key":"nba/401910240","ts":"2027-01-02T02:30:00Z","t":"Celtics gana por más de 1.5","lado":"MV","l":1.5,"por":"no","ver":"cf9a55bc5c","h":"e682f6bbc51f031a"}
+{"e":"motor","a":"2027-01-02T02:51:27Z","ver":"7a96f19585","commit":"6746d11d5d6b06101d9de88f02b7bb510338fbe9","h":"052800f82116386d"}
