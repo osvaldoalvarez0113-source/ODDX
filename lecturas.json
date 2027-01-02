@@ -1,89 +1,5 @@
 {
  "partidos": {
-  "401873155": {
-   "t": 1798504738097,
-   "n1": 1798458015819,
-   "l": [
-    "Detroit ya está en playoffs y quiere seguir vivo por su división; Nueva York puede amarrar la suya si gana y Washington no. Los dos tienen motivos para salir con todo.",
-    "Lo que cambió a última hora: St. Brown sí juega, aunque trae las costillas lastimadas desde la semana pasada. La sorpresa es que Isaac TeSlaa queda fuera sin haber salido en el reporte de lesiones, así que Detroit tiene un receptor menos. Tampoco está Pacheco, pero vuelve Vaki para darle descanso a Gibbs. A los Giants les faltan sus esquineros Adebo y Banks, y eso le abre la puerta a Goff. Su mejor respuesta es llegarle antes de que suelte el balón, porque la línea de Detroit está sin Sewell ni Miller.",
-    "Me imagino a Detroit corriendo mucho con Gibbs para no exponer a esa línea y buscando a Jameson Williams y a St. Brown contra los esquineros nuevos. Los Giants pueden aguantar un buen rato con Nabers y Skattebo, y suelen cerrar bien el último cuarto, pero pierden más balones que Detroit y en esa casa los Lions solo han caído una vez."
-   ],
-   "f": {
-    "l": [
-     [
-      "Amon-Ra St. Brown",
-      "disponible, juega con las costillas lastimadas"
-     ],
-     [
-      "Isaac TeSlaa",
-      "fuera, no lo explicaron"
-     ],
-     [
-      "Isiah Pacheco",
-      "fuera, tobillo"
-     ],
-     [
-      "Sione Vaki",
-      "disponible, vuelve de una conmoción"
-     ],
-     [
-      "Penei Sewell",
-      "fuera, rodilla"
-     ],
-     [
-      "Blake Miller",
-      "fuera, rodilla"
-     ]
-    ],
-    "v": [
-     [
-      "Paulson Adebo",
-      "fuera, hombro"
-     ],
-     [
-      "Deonte Banks",
-      "fuera, conmoción"
-     ],
-     [
-      "Greg Newsome II",
-      "fuera, en la lista de lesionados"
-     ],
-     [
-      "Darnell Mooney",
-      "fuera, rodilla"
-     ],
-     [
-      "Jon Runyan",
-      "fuera, rodilla"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "St. Brown está activo esta noche; Pacheco, Miller y TeSlaa están entre los inactivos de Detroit.",
-     "f": "Detroit Lions",
-     "u": "https://www.detroitlions.com/news/inactives-lions-vs-giants-stbrown-teslaa-vaki"
-    },
-    {
-     "t": "La ausencia de TeSlaa fue la sorpresa: no venía en el reporte final y el equipo no la ha explicado.",
-     "f": "Detroit Sports Nation",
-     "u": "https://detroitsportsnation.com/detroit-lions-inactives-list-monday-night-football/ddrysdale/detroit-lions/12/28/2026/519527/"
-    },
-    {
-     "t": "Los Giants llegan sin Adebo ni Banks y con Newsome en la lista de lesionados.",
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nfl/detroit-lions/lions-giants-monday-night-injury-update"
-    }
-   ],
-   "p": {
-    "id": "PL",
-    "l": 1.5,
-    "t": "St. Brown quedó confirmado y a los Giants les faltan sus dos esquineros titulares; para que falle tendrían que ganar en Detroit, y por dos o más.",
-    "p": 0.775,
-    "c": 77,
-    "n": "Lions +1.5"
-   }
-  },
   "401873156": {
    "t": 1798763991930,
    "n1": 1798717225364,
@@ -186,6 +102,146 @@
     "p": 0.766,
     "c": 78,
     "n": "Bengals más de 24.5 puntos"
+   }
+  },
+  "401875014": {
+   "t": 1798850376944,
+   "n1": 1798850376944,
+   "l": [
+    "Lazio llega de primero, sin perder en la liga y con la Supercopa recién ganada al Inter. Se espera casi su equipo de siempre: Mandas en el arco, Frattesi de vuelta en el medio y arriba Isaksen, Noslin y Zaccagni. Va a buscar a una Fiorentina que recibe muchos goles y que en su casa ha ganado un solo partido.",
+    "A Fiorentina le falta Oulaï, sancionado, y Fagioli apunta a ocupar su lugar. Puede que ahí pierda algo de fuerza en el medio, justo por donde entra Frattesi. Arriba se esperan Gnonto y Njie detrás de Pellegrino. Hay molestia de la afición después de perder con Bologna.",
+    "Lo que no cuadra: Lazio mete bastante más de lo que valen sus ocasiones, y a Fiorentina le meten más de lo que le crean. Además Lazio no le ganó en los últimos cinco cruces y en cuatro días recibe al Inter. En la defensa de Lazio, las fuentes no coinciden sobre Doekhi: unas lo dan tocado o fuera y otra convocado. Lazio ha subido mucho en las apuestas y no encontré una noticia que lo explique. Me lo imagino con Lazio mandando, pero con Fiorentina llegando también."
+   ],
+   "f": {
+    "l": [
+     [
+      "Oulaï",
+      "sancionado"
+     ]
+    ],
+    "v": [
+     [
+      "Sutalo",
+      "no disponible"
+     ],
+     [
+      "Doekhi",
+      "en duda, las fuentes no coinciden"
+     ],
+     [
+      "Rovella",
+      "en duda, golpe"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Oulaï está sancionado y Fagioli entraría por él.",
+     "f": "Noi Biancocelesti",
+     "u": "https://www.noibiancocelesti.com/news/368487861766/fiorentina-lazio-probabili-formazioni"
+    },
+    {
+     "t": "Frattesi vuelve al once probable de Lazio tras ser suplente antes de Navidad.",
+     "f": "Sky Sport",
+     "u": "https://sport.sky.it/calcio/serie-a/2027/01/01/fiorentina-lazio-probabili-formazioni-17-giornata"
+    },
+    {
+     "t": "Lazio viene de ganar la Supercopa contra el Inter.",
+     "f": "Tuttosport",
+     "u": "https://www.tuttosport.com/news/calcio/serie-a/2027/01/01-153613694/fiorentina-lazio_probabili_formazioni_e_diretta_dove_si_vede_in_tv_e_streaming"
+    }
+   ],
+   "p": {
+    "id": "XV",
+    "l": null,
+    "t": "Lazio va con casi todos sus titulares y no ha perdido en la liga, y a Fiorentina le falta Oulaï en el medio y ganó uno de ocho en casa.",
+    "p": 0.712,
+    "c": 73,
+    "n": "Lazio o empate"
+   }
+  },
+  "401875042": {
+   "t": 1798850376944,
+   "n1": 1798850376944,
+   "l": [
+    "Torino recibe a un Venezia que no ha ganado fuera y que casi siempre se queda sin meter cuando viaja. Se esperan Ché Adams y Simeone juntos arriba, y atrás vuelve Comuzzo, que ya cumplió su sanción. El plan parece claro: apretar en casa a una defensa que llega tocada.",
+    "A Venezia le falta Juan Jesus, sancionado, y también Sverko, lesionado. Son dos defensas menos, y por ahí Adams puede encontrar más espacio. Sohm está en duda por cansancio muscular: una fuente lo pone de titular y otra lo deja fuera del once. Yeboah y Pérez ya pasaron la gripe, pero Yeboah no es titular seguro.",
+    "Torino tampoco llega entero. No están Mandragora, que mete y reparte desde el medio, ni Ismajli, y Zapata es duda. Dos fuentes mandan a Vlasic al banco y otra lo pone de titular. Lo que no cuadra es que Venezia crea bastante más de lo que mete, así que un gol suyo no sería raro. Aun así, me lo imagino trabado y con Torino más cerca."
+   ],
+   "f": {
+    "l": [
+     [
+      "Rolando Mandragora",
+      "muslo"
+     ],
+     [
+      "Adrian Ismajli",
+      "muslo"
+     ],
+     [
+      "Belghali",
+      "hombro"
+     ],
+     [
+      "Duván Zapata",
+      "en duda, problema muscular"
+     ],
+     [
+      "Pietro Comuzzo",
+      "disponible"
+     ]
+    ],
+    "v": [
+     [
+      "Juan Jesus",
+      "sancionado"
+     ],
+     [
+      "Sverko",
+      "muslo"
+     ],
+     [
+      "Simon Sohm",
+      "en duda, cansancio muscular"
+     ],
+     [
+      "Franjic",
+      "en duda, hombro"
+     ],
+     [
+      "John Yeboah",
+      "disponible"
+     ],
+     [
+      "Enrique Perez",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Comuzzo vuelve tras su sanción y Juan Jesus no puede jugar por la suya.",
+     "f": "Sky Sport",
+     "u": "https://sport.sky.it/calcio/serie-a/2027/01/01/torino-venezia-probabili-formazioni-17-giornata"
+    },
+    {
+     "t": "Sohm es duda por cansancio muscular; Yeboah y Pérez se recuperaron de la gripe.",
+     "f": "Cuore Toro",
+     "u": "https://www.cuoretoro.it/news/217308368390/torino-venezia-probabili-formazioni-aggiornate"
+    },
+    {
+     "t": "Torino no tiene a Mandragora ni a Ismajli.",
+     "f": "365Scores",
+     "u": "https://www.365scores.com/it/news/serie-a/torino-venezia-abate-senza-tre-titolari-zapata-in-dubbio/"
+    }
+   ],
+   "p": {
+    "id": "LX",
+    "l": null,
+    "t": "Venezia no ha ganado fuera y viaja sin Juan Jesus ni Sverko atrás, mientras Torino recupera a Comuzzo y tiene a Adams.",
+    "p": 0.704,
+    "c": 72,
+    "n": "Torino o empate"
    }
   },
   "401875057": {
@@ -3142,58 +3198,6 @@
     "n": "Wild más de 2.5 goles"
    }
   },
-  "401910208": {
-   "t": 1798504738097,
-   "n1": 1798458015819,
-   "l": [
-    "Boston llega descansado, en casa y con once victorias seguidas; no juega desde el viernes, cuando le pasó por encima a Miami. Cleveland jugó anoche, le ganó a Washington y viajó para jugar otra vez hoy.",
-    "Los Cavaliers vienen mejor de lo que dice su marca: cuatro triunfos al hilo, con Mitchell y Harden metiendo mucho anoche. Lo que no cuadra con esa racha es su defensa: permiten muchos puntos y les tiran bien de tres, y Boston es de los que más triples mete. Además, fuera de casa Cleveland ha perdido más de lo que ha ganado.",
-    "Me imagino a Cleveland compitiendo la primera mitad con sus dos bases y a Boston separándose cuando pesen las piernas. A última hora no encontré que Cleveland descanse a nadie: Mitchell, Harden, Mobley y Allen salen en el quinteto publicado, y solo faltan Tyson y Tomlin. Por Boston salen Tatum, George, White y Queta, con Jordan Walsh de quinto. Esa página no aclara si los quintetos ya son oficiales."
-   ],
-   "f": {
-    "l": [
-     [
-      "Amari Williams",
-      "en duda, molestia dental; juega poco"
-     ]
-    ],
-    "v": [
-     [
-      "Jaylon Tyson",
-      "fuera, tobillo"
-     ],
-     [
-      "Nae'Qwan Tomlin",
-      "fuera, espalda"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Los quintetos publicados traen a Mitchell, Harden, Mobley y Allen por Cleveland, y a Tatum, George y White por Boston.",
-     "f": "FantasyData",
-     "u": "https://fantasydata.com/nba/starting-lineups"
-    },
-    {
-     "t": "Cleveland solo tiene fuera a Tyson y Tomlin; Boston no tiene a nadie en la lista de ESPN.",
-     "f": "ESPN",
-     "u": "https://www.espn.com/nba/game/_/gameId/401910208/cavaliers-celtics"
-    },
-    {
-     "t": "Cleveland jugó el domingo contra Washington y vuelve a jugar hoy; Boston descansa desde el viernes.",
-     "f": "Razón y Saber",
-     "u": "https://www.razonysaber.com/en/2026/nba/celtics-cavaliers-preview-tatum-harden-december-28-2026/"
-    }
-   ],
-   "p": {
-    "id": "PL",
-    "l": 1.5,
-    "t": "Cleveland jugó anoche y viajó, y Boston lo espera descansado y sin titulares en la lista de lesionados.",
-    "p": 0.805,
-    "c": 80,
-    "n": "Celtics +1.5"
-   }
-  },
   "401910209": {
    "t": 1798508353569,
    "n1": 1798461591297,
@@ -5318,15 +5322,19 @@
    }
   },
   "401910239": {
-   "t": 1798803615349,
+   "t": 1798850383486,
    "n1": 1798803615349,
    "l": [
-    "El partido gira en Cooper Flagg. Salió golpeado del brazo derecho ante Miami, después de hacer un triple-doble de 39 puntos, y está más fuera que dentro. Entrenó limitado el jueves y su técnico dice que va bien, pero nadie confirmó que juegue. Kyrie Irving y P.J. Washington no están, y Gafford y Caleb Martin también son muy dudosos.",
-    "Sin Flagg, Dallas pierde de golpe al que más anota, al que más reparte y al que más rebotea. Marshall, Christie y Risacher tendrían que cargar más. Sin Washington, y quizá sin Gafford, también quedan cortos de gente grande contra Sengun y un equipo que vive del rebote de ataque.",
-    "Houston viene de una mala racha, pero la última fue por un punto en Golden State y con Durant descansando; hoy Durant no sale en el reporte. En casa ha sido otro equipo y suele arrancar fuerte. Tari Eason está en duda. Lo que no cuadra es que Dallas ganó sus últimos cinco y cierra mejor los partidos: si Houston se confía al final, se puede apretar."
+    "Ya es oficial: Cooper Flagg no juega. Dallas lo sacó por el golpe en el brazo derecho, y tampoco están Gafford, Caleb Martin, Kyrie Irving, P.J. Washington ni Lively. Del quinteto que abrió ante Miami solo quedan Risacher y Morez Johnson Jr.",
+    "Sin Flagg, Dallas pierde de golpe al que más anota, al que más reparte y al que más rebotea. Marshall, Christie y Risacher tendrían que cargar más. Sin Washington ni Gafford también quedan cortos de gente grande contra Sengun y un equipo que vive del rebote de ataque.",
+    "Houston viene de una mala racha, pero Durant y Sengun no salen entre los lesionados y en casa ha sido otro equipo. Suele arrancar fuerte. Smart, por enfermedad, y Tari Eason estaban en duda. Lo que no cuadra es que Dallas ganó sus últimos cinco y cierra mejor los partidos, aunque hoy falta casi todo el que lo hizo posible. Si Houston se relaja al final, los suplentes de Dallas pueden sumar puntos de más."
    ],
    "f": {
     "l": [
+     [
+      "Marcus Smart",
+      "en duda, enfermedad"
+     ],
      [
       "Tari Eason",
       "en duda, pierna izquierda"
@@ -5335,27 +5343,27 @@
     "v": [
      [
       "Cooper Flagg",
-      "en duda, brazo derecho; poco probable"
-     ],
-     [
-      "Daniel Gafford",
-      "en duda, rodilla; poco probable"
-     ],
-     [
-      "Caleb Martin",
-      "en duda, tobillo; poco probable"
+      "golpe en el brazo derecho"
      ],
      [
       "Kyrie Irving",
-      "rodilla"
+      "cuidado de la rodilla"
      ],
      [
       "P.J. Washington",
-      "dedo de la mano"
+      "dedo"
+     ],
+     [
+      "Daniel Gafford",
+      "rodilla izquierda"
+     ],
+     [
+      "Caleb Martin",
+      "tobillo izquierdo"
      ],
      [
       "Dereck Lively II",
-      "pie"
+      "pie derecho"
      ],
      [
       "Tobi Lawal",
@@ -5369,22 +5377,22 @@
    },
    "n": [
     {
-     "t": "Flagg entrenó limitado el jueves y es muy dudoso; Irving no juega en Houston.",
-     "f": "Roundtable",
-     "u": "https://roundtable.io/sports/nba/mavericks/players/mavs-injury-updates-on-cooper-flagg-kyrie-irving-more-to-start-2027"
+     "t": "Dallas confirmó fuera a Flagg y a otros siete para el juego en Houston.",
+     "f": "Ahn Fire Digital",
+     "u": "https://ahnfiredigital.com/nba/dallas-mavericks/mavericks-rule-out-cooper-flagg-7-others-vs-rockets/"
     },
     {
-     "t": "Durant descansó el miércoles y hoy no aparece en el reporte; Eason es duda.",
-     "f": "IBTimes Australia",
-     "u": "https://www.ibtimes.com.au/cooper-flagg-doubtful-mavericks-rockets-injury-1882617"
+     "t": "Smart y Eason salían en duda por Houston.",
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/game/_/gameId/401910239/mavericks-rockets"
     }
    ],
    "p": {
     "id": "GL",
     "l": 110.5,
-    "t": "Durant descansó el miércoles y no sale en el reporte, y Dallas llega sin Washington y con Gafford muy dudoso para cuidar la pintura.",
-    "p": 0.729,
-    "c": 76,
+    "t": "Dallas confirmó fuera a Gafford, Washington y Lively, los que cuidan la pintura, y Durant y Sengun no salen entre los lesionados de Houston.",
+    "p": 0.701,
+    "c": 72,
     "n": "Rockets más de 110.5 puntos"
    }
   },
@@ -5456,5 +5464,5 @@
    }
   }
  },
- "hecho": 1798847148657
+ "hecho": 1798850383486
 }
