@@ -39,6 +39,45 @@
     }
    ]
   },
+  "401873160": {
+   "t": 1798891266707,
+   "n1": 1798891266707,
+   "j": {
+    "id": "L",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Lawrence está listo y a Washington le faltan dos safeties",
+   "m": "Lawrence no está en el reporte de lesiones. Daniels también juega, y es lo mejor que tiene Washington para dar la sorpresa.",
+   "d": [
+    [
+     "Mariscales",
+     "Lawrence volvió la semana pasada de una conmoción y ganó en Dallas. Daniels entrenó completo toda la semana."
+    ],
+    [
+     "Commanders",
+     "Fuera Quan Martin y Percy Butler, los dos safeties: por ahí les pueden pasar más. También falta Burks, y Diggs está en duda por enfermedad."
+    ],
+    [
+     "Jaguars",
+     "No juegan Brian Thomas ni Milum. Bates, Miller y Hunter están en duda. Si falta Bates, la defensa por aire pierde a uno importante."
+    ],
+    [
+     "Qué se juegan",
+     "Jaguars ya ganó su división, pero todavía puede ser primero de la conferencia. No vi que vayan a descansar titulares ni noticia que explique el movimiento del precio."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/nfl/commanders/onsi/commanders-jaguars-final-injury-report-week-17"
+    },
+    {
+     "f": "The Spread",
+     "u": "https://www.thespread.com/nfl-articles/commanders-vs-jaguars-odds-preview-january-2-2027/"
+    }
+   ]
+  },
   "401875014": {
    "t": 1798851648097,
    "n1": 1798851648097,
@@ -269,6 +308,41 @@
     }
    ]
   },
+  "401876364": {
+   "t": 1798891266707,
+   "n1": 1798891266707,
+   "j": {
+    "id": "L",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Lorient llega casi completo y Auxerre con varias dudas",
+   "m": "El portero Mvogo, Talbi y Avom salen en los onces probables. Lo que preocupa es que Lorient mete poco y puede quedarse en empate.",
+   "d": [
+    [
+     "Lorient",
+     "Mvogo, Talbi, Avom y Koné están en los onces probables de la prensa francesa. Baldé es baja y Adjei está en duda. La alineación oficial no ha salido."
+    ],
+    [
+     "Auxerre",
+     "Fofana y Dioussé no están. Namaso está en duda o fuera según la página, y con Faivre las fuentes no coinciden. Archer apunta a volver."
+    ],
+    [
+     "Lo mejor en contra",
+     "Auxerre viene de empatar cuatro de cinco y podría recuperar a Archer, su goleador. Lorient mete un gol por partido."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Kickfootball",
+     "u": "https://www.kickfootball.fr/ligue-1/lorient-auxerre-les-compos-probables-a-quelle-heure-et-sur-quelle-chaine-205189"
+    },
+    {
+     "f": "But Football Club",
+     "u": "https://www.butfootballclub.fr/1721373-pronostic-lorient-auxerre-02-01-prono-cotes-et-compos/"
+    }
+   ]
+  },
   "401876367": {
    "t": 1798858831550,
    "n1": 1798858831550,
@@ -317,45 +391,37 @@
    ]
   },
   "401878728": {
-   "t": 1798844351341,
+   "t": 1798891266707,
    "n1": 1798844351341,
    "j": {
-    "id": "LX",
+    "id": "L",
     "l": null
    },
    "v": "pasa",
-   "c": "United mejoró, pero fuera no ha ganado y llega con más bajas",
-   "m": "Lo mejor en contra es que United ganó sus dos últimos sin recibir gol. No alcanza: fuera no gana en la liga y a Brighton le vuelve Boscagli.",
+   "c": "A United le faltan Shaw y Cunha; Brighton sale fuerte",
+   "m": "Shaw está enfermo y Cunha no entró en la lista. A Brighton también le faltan Dunk y Mitoma, pero no encontré razón seria para no entrar.",
    "d": [
     [
+     "Bajas de United",
+     "Shaw no juega por enfermedad y Cunha no está en la lista, sin que expliquen por qué. Andrey Santos está suspendido y Mount tampoco está."
+    ],
+    [
+     "Lo mejor en contra",
+     "United sale con Mbeumo, Bruno Fernandes y Rashford, y ganó dos de sus últimos cinco. Con ellos puede sacar al menos un empate."
+    ],
+    [
      "Brighton",
-     "Boscagli está disponible, dijo su técnico. Siguen fuera Dunk y Mitoma, que ya no venían jugando. Verbruggen y Gross salen en los onces probables."
-    ],
-    [
-     "United",
-     "Santos está suspendido y no estarían Mount ni Sesko. Cunha es duda. Sin ellos tiene menos de dónde escoger en el medio y arriba."
-    ],
-    [
-     "Rotación",
-     "El técnico de Brighton dijo que mirará quién está más fresco y que Gross y Vuskovic necesitarán un descanso en algún momento. No dijo que sea en este partido."
-    ],
-    [
-     "Precio",
-     "Se movió en contra de Brighton y no encontré una noticia que lo explique. Puede ser por la mejora de United, pero eso es idea mía."
+     "No están Dunk, Mitoma, Yohanna ni Ferguson. Ayari empieza en la banca, pero salen Verbruggen y Gross."
     ]
    ],
    "n": [
     {
-     "f": "Brighton",
-     "u": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-manchester-united-press-conference"
+     "f": "The Peoples Person",
+     "u": "https://thepeoplesperson.com/2027/01/02/luke-shaw-out-as-man-united-confirm-xi-vs-brighton-hove-albion-326772/"
     },
     {
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/soccer/brighton-vs-man-utd-predicted-lineups-pochettino-navigates-suspension-makes-cunha-call/app/"
-    },
-    {
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/brighton-and-hove-albion/predicted-lineups/boscagli-hadjam-decision-brighton-predicted-xi-vs-man-united_612232.html"
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/soccer/articles/brighton-manchester-united-confirmed-xis-111900583.html"
     }
    ]
   },
@@ -898,37 +964,37 @@
    ]
   },
   "401882750": {
-   "t": 1798847993268,
+   "t": 1798891266707,
    "n1": 1798847993268,
    "j": {
     "id": "h05",
     "l": null
    },
    "v": "pasa",
-   "c": "Los delanteros de los dos apuntan a jugar; Baena es duda",
-   "m": "Rayo apunta a salir con Camello y De Frutos, y Atlético con Julián Álvarez y David. Baena puede faltar, pero no alcanza para tumbarla.",
+   "c": "Alineación confirmada: salen los que meten goles",
+   "m": "Julián Álvarez, David y Giuliano empiezan por Atlético; Camello y De Frutos por Rayo. Falta Baena, pero no alcanza para tumbarla.",
    "d": [
     [
-     "Ataque de Rayo",
-     "Camello, De Frutos y Álvaro García están en la alineación probable."
+     "Ataque de Atlético",
+     "Empiezan Julián Álvarez, que venía de un golpe en el pie, Jonathan David y Giuliano Simeone. También sale Grimaldo."
     ],
     [
-     "Baena",
-     "Seguía fuera, con una última prueba el viernes. Sin él, Atlético puede crear menos."
+     "Lo mejor en contra",
+     "Baena está lesionado y es de los que más goles lleva. Sin él, Atlético puede crear menos por el medio. Tampoco están Sørloth ni Lookman."
     ],
     [
-     "Lejeune",
-     "En duda por el muslo; ya entrenó con el grupo. Si falta, Rayo pierde un fijo atrás."
-    ],
-    [
-     "Sin confirmar",
-     "No encontré números de goles en el primer tiempo; la alineación sale mañana."
+     "Defensa de Rayo",
+     "Lejeune, titular toda la temporada, no está en el once; sale Kumbulla. Eso puede abrirle espacios a Atlético."
     ]
    ],
    "n": [
     {
-     "f": "FútbolFantasy",
-     "u": "https://www.futbolfantasy.com/laliga/noticias/158669-posibles-alineaciones-y-previa-fantasy-del-rayo-atletico"
+     "f": "Comuniate",
+     "u": "https://www.comuniate.com/noticias/40068/alineaciones-confirmadas-del-rayo-vallecano-atletico-de-madrid-de-la-jornada-18"
+    },
+    {
+     "f": "VAVEL",
+     "u": "https://www.vavel.com/es/futbol/2027/01/02/atletico-de-madrid/1285844-el-rayo-sera-el-primer-rival-del-atletico-de-madrid-en-2027.html"
     }
    ]
   },
@@ -1537,6 +1603,41 @@
     {
      "f": "Pittsburgh Hockey Now",
      "u": "https://pittsburghhockeynow.com/pittsburgh-penguins-game-41-another-toughie-lines-notes-how-to-watch-vs-wild/"
+    }
+   ]
+  },
+  "401893047": {
+   "t": 1798891266707,
+   "n1": 1798891266707,
+   "j": {
+    "id": "V",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "McDavid y Draisaitl están; falta confirmar porteros",
+   "m": "Los dos salen en la primera línea prevista. Hyman sigue fuera, pero Oilers lleva casi todo el año sin él.",
+   "d": [
+    [
+     "Oilers",
+     "La NHL pone a McDavid y Draisaitl juntos en la primera línea. Hyman (migraña) y Frederic siguen en la lista de lesionados."
+    ],
+    [
+     "Porteros",
+     "Levi aparece primero por Oilers, sin confirmar. En Detroit están Postava y Montembeault, que acaba de volver; Gibson fue puesto en waivers."
+    ],
+    [
+     "Red Wings",
+     "No están Arvidsson, Appleton ni Rasmussen. Sin Arvidsson pierden a uno de los que anotan. Raymond sí está previsto."
+    ],
+    [
+     "Lo mejor en contra",
+     "Detroit tira más de lo que le tiran, y Oilers mete más de lo que valen sus ocasiones. Solo eso no la tumba."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/edmonton-oilers-detroit-red-wings-game-preview-january-2-2027"
     }
    ]
   },
@@ -2617,5 +2718,5 @@
    ]
   }
  },
- "hecho": 1798887717292
+ "hecho": 1798891266707
 }
