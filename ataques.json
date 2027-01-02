@@ -117,6 +117,53 @@
     }
    ]
   },
+  "401876367": {
+   "t": 1798858831550,
+   "n1": 1798858831550,
+   "j": {
+    "id": "XV",
+    "l": null
+   },
+   "v": "opinion",
+   "c": "Marseille viaja el mismo día por la tormenta y Brest sí tiene a Ajorque",
+   "m": "Le cancelaron el vuelo del viernes y llega a Brest horas antes de jugar. Además le crean mucho peligro, y Brest en casa crea bastante.",
+   "d": [
+    [
+     "El viaje",
+     "La tormenta Éric dejó a Marseille sin vuelo el viernes. El plan es salir el sábado por la mañana, si el tiempo lo permite. Hasta el viernes por la tarde no se había anunciado un aplazamiento."
+    ],
+    [
+     "Ajorque",
+     "El goleador de Brest está disponible: faltó al último por una sanción de copa que ya cumplió. A Brest le faltan Diambou, lesionado, y Mboup, sancionado."
+    ],
+    [
+     "Marseille",
+     "Gouiri, De Lange, Aguerd y Højbjerg salen en los onces probables. Falta Cornelius y Ulisses Garcia está en duda; la banda izquierda de la defensa no está clara, porque Emerson viene de una lesión."
+    ],
+    [
+     "El peligro",
+     "Lo que OVA cuenta es cierto: Marseille llega mejor y va arriba en la tabla. Pero le crean 2.0 por partido y solo le meten 1.3, y Brest en casa crea 2.1."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Daily Mercato",
+     "u": "https://www.dailymercato.com/news/brest-om-vol-annule-tempete-eric"
+    },
+    {
+     "f": "Le Phocéen",
+     "u": "https://www.lephoceen.fr/infos-om/saison/brest-om-historique-dynamique-absents-tout-savoir-avant-brest-om-240638"
+    },
+    {
+     "f": "But! Football Club",
+     "u": "https://www.butfootballclub.fr/1721355-pronostic-brest-om-02-01-prono-cotes-et-compos/"
+    },
+    {
+     "f": "Football Club de Marseille",
+     "u": "https://www.footballclubdemarseille.fr/om-actualites/om-quel-onze-face-brest-genesio-2-janvier-2027.html"
+    }
+   ]
+  },
   "401878728": {
    "t": 1798844351341,
    "n1": 1798844351341,
@@ -1302,45 +1349,6 @@
     }
    ]
   },
-  "401910210": {
-   "t": 1798513189866,
-   "n1": 1798466354097,
-   "j": {
-    "id": "L",
-    "l": null
-   },
-   "v": "pasa",
-   "c": "Denver llega con sus figuras y Minnesota con seis bajas",
-   "m": "Las rachas y las bajas son ciertas. Le falta DeRozan a Denver y puede volver DiVincenzo con Minnesota, pero no alcanza para tumbarla.",
-   "d": [
-    [
-     "Quién juega en Denver",
-     "Jokic, Murray, Braun y Cam Johnson no salen en la lista de bajas. Falta DeRozan por asunto personal, baja que OVA no traía, y Hachimura está casi descartado por enfermedad."
-    ],
-    [
-     "Bajas de Minnesota",
-     "El reporte de hoy deja fuera a Edwards, Kuminga, Hyland, Clark, Shannon y Beringer. DiVincenzo no jugó el domingo, pero hoy se espera que esté; conviene confirmarlo."
-    ],
-    [
-     "Cansancio",
-     "Los dos jugaron el domingo. Denver durmió en casa; Minnesota perdió por un punto en Golden State y tuvo que viajar."
-    ],
-    [
-     "Lo que puede salir mal",
-     "El rebote es un punto flojo de Denver y Minnesota ha sido fuerte de visita. Aún no hallé publicadas las alineaciones titulares."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Nuggets (NBA.com)",
-     "u": "https://nba.com/nuggets/news/nuggets-play-timberwolves-on-back-to-back"
-    },
-    {
-     "f": "IBTimes",
-     "u": "https://www.ibtimes.com.au/nuggets-timberwolves-injury-report-time-tv-livestream-1882203"
-    }
-   ]
-  },
   "401910211": {
    "t": 1798585275682,
    "n1": 1798549237421,
@@ -2383,5 +2391,5 @@
    ]
   }
  },
- "hecho": 1798855228951
+ "hecho": 1798858831550
 }
