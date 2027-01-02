@@ -336,49 +336,45 @@
    ]
   },
   "401876367": {
-   "t": 1798858831550,
+   "t": 1798902298123,
    "n1": 1798858831550,
    "j": {
     "id": "XV",
     "l": null
    },
    "v": "opinion",
-   "c": "Marseille viaja el mismo día por la tormenta y Brest sí tiene a Ajorque",
-   "m": "Le cancelaron el vuelo del viernes y llega a Brest horas antes de jugar. Además le crean mucho peligro, y Brest en casa crea bastante.",
+   "c": "Marseille vuela el mismo día del partido y Brest en casa crea mucho",
+   "m": "La tormenta lo obligó a viajar hoy, unas seis horas antes de jugar. Lleva a sus figuras, pero le crean mucho peligro y Brest en casa aprieta.",
    "d": [
     [
      "El viaje",
-     "La tormenta Éric dejó a Marseille sin vuelo el viernes. El plan es salir el sábado por la mañana, si el tiempo lo permite. Hasta el viernes por la tarde no se había anunciado un aplazamiento."
+     "El vuelo del viernes se aplazó por la tormenta Éric y quedó para hoy a las 11 de la mañana de Francia. No encontré confirmación de la llegada."
     ],
     [
-     "Ajorque",
-     "El goleador de Brest está disponible: faltó al último por una sanción de copa que ya cumplió. A Brest le faltan Diambou, lesionado, y Mboup, sancionado."
+     "Quién va con Marseille",
+     "La lista salió hoy: están Gouiri, De Lange, Aguerd, Højbjerg y Emerson. Faltan Ulisses Garcia y Cornelius, los dos defensas."
     ],
     [
-     "Marseille",
-     "Gouiri, De Lange, Aguerd y Højbjerg salen en los onces probables. Falta Cornelius y Ulisses Garcia está en duda; la banda izquierda de la defensa no está clara, porque Emerson viene de una lesión."
+     "Brest",
+     "Ajorque, su goleador, sale en los onces probables. Faltan Mboup, sancionado, y Diambou, que viene de lesión. La alineación oficial no la encontré."
     ],
     [
-     "El peligro",
-     "Lo que OVA cuenta es cierto: Marseille llega mejor y va arriba en la tabla. Pero le crean 2.0 por partido y solo le meten 1.3, y Brest en casa crea 2.1."
+     "A favor de la jugada",
+     "Marseille llega mejor y va más arriba, y el empate también sirve."
     ]
    ],
    "n": [
     {
-     "f": "Daily Mercato",
-     "u": "https://www.dailymercato.com/news/brest-om-vol-annule-tempete-eric"
-    },
-    {
      "f": "Le Phocéen",
-     "u": "https://www.lephoceen.fr/infos-om/saison/brest-om-historique-dynamique-absents-tout-savoir-avant-brest-om-240638"
-    },
-    {
-     "f": "But! Football Club",
-     "u": "https://www.butfootballclub.fr/1721355-pronostic-brest-om-02-01-prono-cotes-et-compos/"
+     "u": "https://www.lephoceen.fr/infos-om/saison/brest-om-l-om-va-pouvoir-s-envoler-pour-brest-six-heures-avant-le-match-240715"
     },
     {
      "f": "Football Club de Marseille",
-     "u": "https://www.footballclubdemarseille.fr/om-actualites/om-quel-onze-face-brest-genesio-2-janvier-2027.html"
+     "u": "https://www.footballclubdemarseille.fr/om-actualites/brest-om-le-groupe-officiel-de-genesio-avec-emerson-et-plusieurs-minots.html"
+    },
+    {
+     "f": "Foot Mercato",
+     "u": "https://www.footmercato.net/a3140494810081627638-brest-om-les-compositions-probables"
     }
    ]
   },
@@ -418,37 +414,41 @@
    ]
   },
   "401878729": {
-   "t": 1798887717292,
+   "t": 1798902298123,
    "n1": 1798862432934,
    "j": {
-    "id": "o15",
+    "id": "XV",
     "l": null
    },
    "v": "pasa",
-   "c": "Los que meten goles apuntan a titulares",
-   "m": "Evanilson, Kluivert y Tavernier por un lado, y Jackson, Manzambi y Alysson por el otro, salen en las alineaciones probables. Las bajas pesan más atrás que adelante.",
+   "c": "Villa apunta a salir con sus goleadores y el empate también sirve",
+   "m": "Jackson, Manzambi, McGinn y Alysson salen en los onces probables. En contra: Bournemouth crea más de lo que mete y a Villa le faltan defensas.",
    "d": [
     [
-     "Ataques",
-     "Las dos previas revisadas ponen a los delanteros principales de ambos. La alineación oficial todavía no sale."
+     "Aston Villa",
+     "Mings está suspendido; Onana y Goretzka, lesionados, y Lindelöf llega justo. Harwood-Bellis apunta a la defensa, y una previa da de vuelta a Cash y Gomes."
     ],
     [
-     "Defensas tocadas",
-     "Villa no tiene a Mings, suspendido, y Lindelöf está mal del muslo. En Bournemouth, James Hill está en duda por un golpe en la cabeza."
+     "Bournemouth",
+     "Christie está suspendido y Hill en duda por un golpe en la cabeza. Truffert debería volver, aunque una previa todavía lo daba suspendido."
     ],
     [
      "Lo que va en contra",
-     "Faltan Christie, suspendido, y Onana y Goretzka, lesionados: son del medio, no los que más meten."
+     "Bournemouth en casa crea bastante y permite poco. Sin Mings, Villa puede sufrir más por arriba; eso es idea mía."
+    ],
+    [
+     "Sin confirmar",
+     "Todavía no encontré alineación oficial, y los dos jugaron hace 3 días."
     ]
    ],
    "n": [
     {
-     "f": "The Hard Tackle",
-     "u": "https://thehardtackle.com/round-up/2027/01/02/bournemouth-vs-aston-villa-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+     "f": "Football365",
+     "u": "https://www.football365.com/match-preview/bournemouth-vs-aston-villa-prediction-unai-emerys-side-to-bounce-back-with-a-win"
     },
     {
-     "f": "Khel Now",
-     "u": "https://khelnow.com/football/bournemouth-vs-aston-villa-preview-premier-league-202701"
+     "f": "FotMob",
+     "u": "https://www.fotmob.com/matches/afc-bournemouth-vs-aston-villa/2yooch"
     }
    ]
   },
@@ -1622,6 +1622,80 @@
     {
      "f": "NHL.com",
      "u": "https://www.nhl.com/news/edmonton-oilers-detroit-red-wings-game-preview-january-2-2027"
+    }
+   ]
+  },
+  "401893050": {
+   "t": 1798902298123,
+   "n1": 1798902298123,
+   "j": {
+    "id": "M",
+    "l": 5.5
+   },
+   "v": "pasa",
+   "c": "Los dos vienen de partidos con muchos goles y sin bajas grandes",
+   "m": "Washington metió ocho en su último juego y Ottawa seis. En contra: si sale Ullmark, es de los porteros que mejor están parando.",
+   "d": [
+    [
+     "Los últimos juegos",
+     "Comprobado: el 31 de diciembre Washington ganó 8-3 a Columbus y Ottawa 6-3 a Pittsburgh."
+    ],
+    [
+     "Los porteros",
+     "Se esperan Logan Thompson y Ullmark, pero ninguno estaba confirmado esta mañana. Ullmark es lo que más puede bajar los goles."
+    ],
+    [
+     "Las bajas",
+     "Jenner en Washington; Eklund y Foegele en Ottawa. Ninguno es de los que más anotan."
+    ]
+   ],
+   "n": [
+    {
+     "f": "ESPN",
+     "u": "https://www.espn.com/nhl/game/_/gameId/401893050/senators-capitals"
+    },
+    {
+     "f": "Last Word on Sports",
+     "u": "https://lastwordonsports.com/hockey/2027/01/02/nhl-predictions-sens-caps/"
+    }
+   ]
+  },
+  "401893051": {
+   "t": 1798902298123,
+   "n1": 1798902298123,
+   "j": {
+    "id": "ML",
+    "l": 1.5
+   },
+   "v": "pasa",
+   "c": "Carolina llega completo y descansado; Nashville jugó ayer",
+   "m": "Nashville ganó ayer en penales y hoy viaja a casa de un equipo sin bajas. En contra: Nashville suele jugar partidos cerrados.",
+   "d": [
+    [
+     "El cansancio",
+     "Nashville le ganó ayer 4-3 a Florida en la tanda de penales. Carolina no juega desde el 31 de diciembre."
+    ],
+    [
+     "Quién juega",
+     "Carolina no reporta bajas. En Nashville, O'Reilly no salió en la alineación de ayer y Bourque está lesionado."
+    ],
+    [
+     "Los porteros",
+     "Ninguno está confirmado. Annunen jugó ayer, así que Saros apunta a hoy, y es el titular habitual. En Carolina puede ser Kochetkov o Bussi."
+    ],
+    [
+     "Lo que va en contra",
+     "Cuatro de los últimos cinco de Nashville se decidieron por un gol, y ya le ganó a Carolina en noviembre."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Puckfeed",
+     "u": "https://www.puckfeed.com/team/NSH/lines"
+    },
+    {
+     "f": "Hockey.com",
+     "u": "https://www.hockey.com/nhl/teams/carolina-hurricanes"
     }
    ]
   },
@@ -2811,33 +2885,33 @@
    ]
   },
   "401910244": {
-   "t": 1798894950986,
+   "t": 1798902298123,
    "n1": 1798894950986,
    "j": {
-    "id": "UL",
-    "l": 119.5
+    "id": "UV",
+    "l": 126.5
    },
    "v": "pasa",
-   "c": "Porter en duda y Pelicans viene anotando poco",
-   "m": "Zion está probable, pero Porter sigue en duda por enfermedad. Lo que va en contra es que Miami viene dejando anotar mucho.",
+   "c": "Miami no ha llegado a 127 en sus últimos cinco juegos",
+   "m": "Los datos cuadran y no salió una baja que tumbe la jugada. En contra: Miami ataca muy bien y Pelicans defiende de lo peor de la liga.",
    "d": [
     [
+     "Quién juega en Miami",
+     "Giannis, Adebayo y Mitchell no salen en los reportes de lesiones. Larsson está probable y Hardaway Jr. sigue en duda."
+    ],
+    [
      "Quién juega en Pelicans",
-     "Zion y Bey están probables; Porter y Herbert Jones, en duda. Si falta Porter, se pierde a uno de los que más anotan."
+     "Zion y Bey están probables; Porter y Herbert Jones, en duda. Sin Porter, el que más rebotea, Miami podría anotar algo más."
     ],
     [
      "Lo que va en contra",
-     "La defensa de Miami es de las más flojas y sus últimos rivales han anotado mucho. Con Zion y Porter juntos, Pelicans tendría más con qué."
-    ],
-    [
-     "Cómo llegan",
-     "El 30 de diciembre Pelicans se quedó en 97 contra Detroit, con Zion en la cancha."
+     "Miami tiene uno de los mejores ataques y enfrente una de las defensas más flojas. Hace tres juegos se quedó en 123, cerca de la línea."
     ]
    ],
    "n": [
     {
      "f": "ESPN",
-     "u": "https://www.espn.com/nba/injuries"
+     "u": "https://www.espn.com.au/nba/game/_/gameId/401910244/heat-pelicans"
     },
     {
      "f": "FOX Sports 940",
@@ -2846,5 +2920,5 @@
    ]
   }
  },
- "hecho": 1798898530980
+ "hecho": 1798902298123
 }
