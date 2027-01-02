@@ -292,18 +292,18 @@
    }
   },
   "401874986": {
-   "t": 1798893604244,
+   "t": 1798915593149,
    "n1": 1798893604244,
    "l": [
-    "El Milan va a tener la pelota y a empujar con Gonçalo Ramos arriba y Modric repartiendo. Pero llega sin Rabiot, que tiene una lesión atrás del muslo: tres medios lo dan fuera y uno solo lo pone muy en duda. Es el que más goles y pases de gol junta en ese medio campo, así que sin él seguramente llega menos gente al área.",
-    "Tampoco es seguro que empiecen Pulisic y Moreira: Sky dice que no estuvieron en las últimas pruebas de titulares, y otros medios sí los ponen en el once. Fuera de casa el Milan mete bastante menos que en la suya, aunque no ha perdido ninguno. Atrás pierde a Gila por la rodilla, pero Maignan, Tomori, De Winter y Pavlovic apuntan a salir.",
-    "El Monza viene de ganar tres seguidos, con Varela en gran momento. Le entró casi todo con pocos tiros, y eso suele bajar, más contra una de las mejores defensas de la liga. Le faltan Birindelli, Ngonge y Folorunsho. Los dos vuelven a jugar en tres días. Me imagino al Milan con la pelota, al Monza esperando para correr, y un partido corto de goles."
+    "Ya salieron las alineaciones y el Milan cambia de dibujo: cuatro atrás y Gonçalo Ramos solo arriba, con Jashari por detrás. Pulisic y Moreira empiezan en la banca y Rabiot ni viajó, así que de arranque faltan tres de los que más goles y pases de gol le dan. Por ahí puede costarle más llegar al área.",
+    "Atrás está casi entero: Maignan en el arco, con Tomori, De Winter, Pavlovic y Bartesaghi. Falta Gila, que tiene una lesión seria. Fuera de casa el Milan mete bastante menos que en la suya, pero no ha perdido ninguno: gana o empata.",
+    "El Monza sale con Varela de punta y Robinson y Akinsanmiro detrás. Lucchesi y Birindelli no están en el once. Viene de ganar tres seguidos metiendo casi todo lo que tiró a puerta, y eso suele bajar. Me imagino al Milan con la pelota sin mucha prisa, al Monza esperando para correr, y un partido corto en el que al local le cuesta ganar."
    ],
    "f": {
     "l": [
      [
       "Samuele Birindelli",
-      "fuera, sin motivo publicado"
+      "no empieza, sin motivo publicado"
      ],
      [
       "Cyril Ngonge",
@@ -319,11 +319,11 @@
      ],
      [
       "Ebenezer Akinsanmiro",
-      "en duda"
+      "disponible"
      ],
      [
       "Lorenzo Lucchesi",
-      "en duda"
+      "no empieza, sin motivo publicado"
      ]
     ],
     "v": [
@@ -349,34 +349,34 @@
      ],
      [
       "Pervis Estupiñán",
-      "fuera, sin motivo publicado"
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "Rabiot se queda fuera por una lesión muscular atrás del muslo y Gila por la rodilla.",
-     "f": "Pianeta Milan",
-     "u": "https://www.pianetamilan.it/partite/dove-vedere-la-partita/dove-vedere-monza-milan-diretta-tv-streaming/"
+     "t": "Once oficial del Milan: Hutchinson y Jashari son titulares, con Gonçalo Ramos arriba.",
+     "f": "Gianluca Di Marzio",
+     "u": "https://www.gianlucadimarzio.com/news-calcio/monza-milan-formazioni-ufficiali-dove-vedere-serie-a-2026-2027-501432"
     },
     {
-     "t": "Pulisic y Moreira podrían no ser titulares: no estuvieron en las últimas pruebas del equipo.",
-     "f": "Sky Sport Italia",
-     "u": "https://sport.sky.it/calcio/serie-a/2027/01/01/monza-milan-probabili-formazioni-17-giornata"
+     "t": "Pulisic y Moreira no salen de inicio; Gila está fuera por una lesión seria.",
+     "f": "Radio Rossonera",
+     "u": "https://www.radiorossonera.it/news/249241701894/monza-milan-formazioni-ufficiali-serie-a-news"
     },
     {
-     "t": "Otro medio sí pone a Pulisic y a Moreira en el once.",
-     "f": "Tuttofantacalcio",
-     "u": "https://www.tuttofantacalcio.it/probabili-formazioni/serie-a-probabili-formazioni-monza-milan-out-rabiot-fantacalcio-35805"
+     "t": "Rabiot no fue convocado y Estupiñán vuelve a la lista.",
+     "f": "Radio Rossonera",
+     "u": "https://www.radiorossonera.it/news/214881963526/monza-milan-convocati-amorim-news"
     }
    ],
    "p": {
-    "id": "u35",
+    "id": "XV",
     "l": null,
-    "t": "Al Milan le falta Rabiot, que suma muchos goles y pases, y fuera de casa mete menos; atrás conserva a Maignan y concede poco.",
-    "p": 0.716,
-    "c": 72,
-    "n": "Menos de 3.5"
+    "t": "El Milan sale con Maignan y casi toda su defensa titular, y fuera de casa no ha perdido ninguno; el Monza vive de una puntería difícil de sostener.",
+    "p": 0.754,
+    "c": 78,
+    "n": "Milan o empate"
    }
   },
   "401875014": {
@@ -1658,97 +1658,6 @@
     "n": "Arsenal mete 2 o más"
    }
   },
-  "401879186": {
-   "t": 1798569560582,
-   "n1": 1798540832385,
-   "l": [
-    "Brighton llega como el equipo más completo de los dos: ataca mejor que nadie en la liga y casi no recibe goles. De Zerbi, que ahora dirige a los Spurs, se enfrenta a su antiguo club con un equipo al que le cuesta mucho meter.",
-    "Ya salió la alineación y los Spurs cambian a seis. Maddison, su goleador, empieza en la banca, igual que Solanke, y arriba salen Marmoush y Tel. Lo raro es que Tonali y Kudus ni están en la lista, cuando esta misma mañana los ponían de titulares; no encontré por qué. Kudus es el que más pases de gol da en este equipo, así que pesa, y puede tener que ver con lo que bajó el precio de los Spurs.",
-    "A Brighton le faltan Dunk y Mitoma, y tampoco está Boscagli, titular casi siempre atrás; tampoco vi el motivo. Fuera de casa además pierde algo de gol y le crean más de lo que dice su marcador. Me imagino a los Spurs apretando en casa y sacando muchos córners, pero con Brighton más peligroso cada vez que salga. Un empate no me sorprendería; que ganen los Spurs, sí."
-   ],
-   "f": {
-    "l": [
-     [
-      "James Maddison",
-      "en la banca, le cuidan los minutos"
-     ],
-     [
-      "Dominic Solanke",
-      "en la banca"
-     ],
-     [
-      "Mohammed Kudus",
-      "fuera, no está en la lista"
-     ],
-     [
-      "Sandro Tonali",
-      "fuera, no está en la lista"
-     ],
-     [
-      "Xavi Simons",
-      "fuera"
-     ],
-     [
-      "Wilson Odobert",
-      "fuera"
-     ],
-     [
-      "Mykhailo Mudryk",
-      "fuera"
-     ],
-     [
-      "Savio",
-      "fuera"
-     ],
-     [
-      "Omar Marmoush",
-      "disponible, es titular"
-     ]
-    ],
-    "v": [
-     [
-      "Lewis Dunk",
-      "fuera, lo esperan después de Año Nuevo"
-     ],
-     [
-      "Kaoru Mitoma",
-      "fuera, ya entrena pero no lo apuran"
-     ],
-     [
-      "Olivier Boscagli",
-      "fuera, no está en la lista"
-     ],
-     [
-      "Yasin Ayari",
-      "en la banca"
-     ],
-     [
-      "Evan Ferguson",
-      "fuera"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "De Zerbi hace seis cambios y Maddison sale del equipo titular.",
-     "f": "Spurs Web",
-     "u": "https://www.spurs-web.com/spurs-news/tottenham-xi-vs-brighton-confirmed-as-roberto-de-zerbi-makes-six-changes-and-drops-james-maddison/"
-    },
-    {
-     "t": "Mitoma no llega aunque ya entrenó dos veces, y a Dunk lo esperan después de Año Nuevo.",
-     "f": "Athlon Sports",
-     "u": "https://athlonsports.com/soccer/tottenham-hotspur-vs-brighton-lineups-confirmed-team-news"
-    }
-   ],
-   "p": {
-    "id": "XV",
-    "l": null,
-    "t": "Los Spurs empiezan sin Maddison, su goleador, y sin Kudus ni Tonali en la lista, justo contra la defensa que menos goles recibe.",
-    "p": 0.711,
-    "c": 73,
-    "n": "Brighton o empate"
-   }
-  },
   "401879187": {
    "t": 1798656069319,
    "n1": 1798630786247,
@@ -1984,86 +1893,6 @@
     "t": "João Pedro empieza en la banca y arriba debuta un chico de 18 años, contra un Ipswich que se quedó en cero en 4 de sus últimos 5.",
     "p": 0.696,
     "c": 70,
-    "n": "Menos de 3.5"
-   }
-  },
-  "401879190": {
-   "t": 1798569560582,
-   "n1": 1798540832385,
-   "l": [
-    "Ya salió la alineación y Hull llega tan parchado como se temía. McBurnie, su goleador, no está por el muslo y le quedan semanas fuera. Tampoco están Coyle, por el golpe en la cabeza, Mendy ni Stroud, y Norton-Cuffy y Gourna-Douath cumplen sanción. La buena para ellos: Giles sí empieza.",
-    "Leeds recupera a su capitán Ampadu y sale con Calvert-Lewin arriba. Gudmundsson, que era duda por el aductor, se queda en la banca. Su problema es otro: fuera de casa casi no mete, y se ha ido en blanco en más de la mitad de sus salidas.",
-    "Me lo imagino cerrado. Leeds con más pelota y Hull metido atrás, buscando una contra con Belloumi, pero sin el que las terminaba. Lo que no cuadra es la defensa de Hull: le crean bastante más de lo que le meten, y con tantos cambios atrás algún día lo paga. Aun así, a ninguno de los dos lo veo para una goleada."
-   ],
-   "f": {
-    "l": [
-     [
-      "Oliver McBurnie",
-      "fuera, muslo"
-     ],
-     [
-      "Lewie Coyle",
-      "fuera, golpe en la cabeza"
-     ],
-     [
-      "Nobel Mendy",
-      "fuera, no está en la lista; venía con molestia en el muslo"
-     ],
-     [
-      "Elliot Stroud",
-      "fuera, pantorrilla"
-     ],
-     [
-      "Brooke Norton-Cuffy",
-      "suspendido"
-     ],
-     [
-      "Lucas Gourna-Douath",
-      "suspendido"
-     ],
-     [
-      "Ryan Giles",
-      "disponible, es titular"
-     ]
-    ],
-    "v": [
-     [
-      "Gabriel Gudmundsson",
-      "en la banca, venía con molestia en el aductor"
-     ],
-     [
-      "Anton Stach",
-      "no es titular, golpe en las costillas"
-     ],
-     [
-      "Ethan Ampadu",
-      "disponible, es titular"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "McBurnie sigue fuera por el muslo y le quedan semanas; Coyle, por el golpe en la cabeza, y Stroud, por la pantorrilla, tampoco están.",
-     "f": "The Football Faithful",
-     "u": "https://thefootballfaithful.com/hull-city-vs-leeds-united/"
-    },
-    {
-     "t": "Norton-Cuffy y Gourna-Douath están suspendidos por acumular amarillas; Mendy salió tocado contra Liverpool.",
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/hull-city-vs-leeds-united-lineups-team-news-ampadu-norton-cuffy-29-december.html"
-    },
-    {
-     "t": "Ampadu vuelve tras un partido de sanción; Gudmundsson y Stach llegaban en duda.",
-     "f": "Leeds United",
-     "u": "https://www.leedsunited.com/en/news/hull-city-vs-leeds-united-team-news-key-stats-and-everything-you-need-to-know"
-    }
-   ],
-   "p": {
-    "id": "u35",
-    "l": null,
-    "t": "Hull juega sin McBurnie, su goleador, y Leeds se quedó sin meter en 5 de sus 9 salidas.",
-    "p": 0.736,
-    "c": 75,
     "n": "Menos de 3.5"
    }
   },
@@ -4423,6 +4252,159 @@
     "id": "ninguna",
     "l": null,
     "t": "Las bajas de Montreal ayudan a Florida, pero Florida jugó y viajó anoche y el rival descansó: una cosa tapa a la otra."
+   }
+  },
+  "401893050": {
+   "t": 1798915593149,
+   "n1": 1798915593149,
+   "l": [
+    "Aquí chocan uno de los ataques que más mete, el de Washington, y una de las defensas que menos recibe, la de Ottawa. Washington tira mucho más de lo que le tiran y viene de ganar cinco seguidos. Hoy tiene a Ovechkin con Strome en la primera línea, y a Tuch y Cole Hutson también en la alineación prevista.",
+    "Lo que lo frena es el portero. El sitio de los Senators dice que sale Ullmark, que está parando muchísimo este año. Otra página decía que estaba de permiso personal, pero ese texto trae varios errores. Por Washington se espera a Logan Thompson, sin anuncio oficial.",
+    "Ottawa descansa hoy a Giroux, que no se había perdido ningún juego, así que pierde un veterano de manos buenas. Stützle sí juega, entre Zetterlund y Cozens. Me imagino a Washington con más tiros, Ullmark sosteniendo a los suyos y un juego cerrado hasta el tercer periodo, que es donde Ottawa suele estar mejor."
+   ],
+   "f": {
+    "l": [
+     [
+      "Boone Jenner",
+      "parte de arriba del cuerpo"
+     ]
+    ],
+    "v": [
+     [
+      "Claude Giroux",
+      "descanso"
+     ],
+     [
+      "William Eklund",
+      "tobillo"
+     ],
+     [
+      "Warren Foegele",
+      "fractura de mandíbula"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Ullmark defiende el arco de Ottawa hoy en Washington, según un reportero del sitio del equipo.",
+     "f": "CBS Sports / RotoWire",
+     "u": "https://www.cbssports.com/fantasy/hockey/news/senators-linus-ullmark-dueling-caps/"
+    },
+    {
+     "t": "Giroux no juega por descanso; el técnico espera tenerlo el martes en Utah.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/ottawa-senators-washington-capitals-game-preview-january-2-2027"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 4.5,
+    "t": "Ullmark está anunciado en el arco de Ottawa y detrás de una de las defensas que menos recibe; a Washington le costaría llegar a cinco.",
+    "p": 0.789,
+    "c": 78,
+    "n": "Capitals menos de 4.5 goles"
+   }
+  },
+  "401893051": {
+   "t": 1798915593149,
+   "n1": 1798915593149,
+   "l": [
+    "Carolina es el equipo que más mete y el que menos deja tirar, y en su casa casi no pierde. Quiere encerrar a Nashville en su zona y no soltarla. Además llega descansado y no se esperan cambios en su alineación.",
+    "Nashville jugó ayer y ganó en penales contra Florida, con Annunen parando 35 tiros. Hoy le tocaría a Saros, según la prensa local, así que al menos el portero llega fresco. Por Carolina se espera a Kochetkov, que fue el primero en salir del hielo esta mañana; eso es una pista, no un anuncio.",
+    "La baja que pesa es Ryan O'Reilly. Faltó ayer por un asunto familiar y, aunque vuelve pronto, no lo esperan hoy. Es su centro principal, así que Nashville puede perder saques y juego en la primera línea. Nashville ya le ganó a Carolina en noviembre, en su casa. Hoy me lo imagino aguantando con Saros y tirando poco."
+   ],
+   "f": {
+    "l": [],
+    "v": [
+     [
+      "Ryan O'Reilly",
+      "asunto familiar, no lo esperan hoy"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "No esperan a O'Reilly esta noche; ponen a Saros en el arco y a Carolina sin cambios.",
+     "f": "Yahoo Sports / SB Nation",
+     "u": "https://sports.yahoo.com/nhl/articles/hurricanes-host-predators-looking-revenge-165243089.html"
+    },
+    {
+     "t": "Los Predators dicen que O'Reilly volverá pronto, sin dar fecha.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/nhl-status-report-news-and-notes-january-2-2027"
+    },
+    {
+     "t": "Nashville viene de ganarle ayer a Florida en penales, con Annunen en el arco.",
+     "f": "NHL.com",
+     "u": "https://www.nhl.com/news/florida-panthers-nashville-predators-game-recap-january-1-2027"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 3.5,
+    "t": "Nashville jugó ayer, no esperan a O'Reilly, su centro principal, y enfrenta al equipo que menos tiros permite.",
+    "p": 0.776,
+    "c": 79,
+    "n": "Predators menos de 3.5 goles"
+   }
+  },
+  "401893052": {
+   "t": 1798915593149,
+   "n1": 1798915593149,
+   "l": [
+    "Son dos equipos parejos en la tabla, pero llegan distinto. Boston perdió ayer en Chicago, con dos periodos que su técnico describió como dormidos, y hoy repite en otra ciudad. Columbus lleva dos días de descanso, aunque le cuesta meter: su ataque es de los más flojos de la liga.",
+    "Lo que abre la puerta es la defensa de Boston. Siguen fuera Hampus Lindholm, Zadorov y Borgen, tres de los que más minutos cargan atrás, así que McAvoy tiene que tapar mucho. También falta Elias Lindholm en el centro. Arriba sí están Pastrnak y Minten en las líneas previstas.",
+    "En los porteros hay dudas. Por Boston se espera a DiPietro, el suplente, que viene parando muy bien. Por Columbus dos medios ponen a Cam Talbot y los datos de OVA traían a Greaves; nadie lo ha confirmado. Me imagino a Columbus empujando con Werenski desde atrás, pero sin llenar la portería."
+   ],
+   "f": {
+    "l": [
+     [
+      "Dmitri Voronkov",
+      "parte de abajo del cuerpo"
+     ],
+     [
+      "Mathieu Olivier",
+      "parte de arriba del cuerpo"
+     ]
+    ],
+    "v": [
+     [
+      "Hampus Lindholm",
+      "parte de arriba del cuerpo"
+     ],
+     [
+      "Nikita Zadorov",
+      "antebrazo"
+     ],
+     [
+      "Will Borgen",
+      "lesión sin detallar"
+     ],
+     [
+      "Elias Lindholm",
+      "muñeca"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Boston sigue sin Hampus Lindholm, Zadorov, Borgen y Elias Lindholm; esperan a DiPietro y a Talbot en los arcos.",
+     "f": "Boston Hockey Now",
+     "u": "https://bostonhockeynow.com/2027-01-02-bruins-game-42-notes-lines-watch-blue-jackets/"
+    },
+    {
+     "t": "El técnico de Boston quiere repartir los dos juegos seguidos entre sus porteros; ayer salió Swayman.",
+     "f": "The Boston Globe",
+     "u": "https://www.bostonglobe.com/2027/01/02/sports/bruins-blue-jackets-january-2-preview/"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 4.5,
+    "t": "Columbus tiene uno de los ataques más flojos y no pasó de cuatro goles en sus últimos cinco; ni con las bajas de Boston lo veo llegando a cinco.",
+    "p": 0.717,
+    "c": 73,
+    "n": "Blue Jackets menos de 4.5 goles"
    }
   },
   "401910211": {
@@ -6870,5 +6852,5 @@
    }
   }
  },
- "hecho": 1798911626077
+ "hecho": 1798915593149
 }
