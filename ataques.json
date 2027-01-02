@@ -117,6 +117,45 @@
     }
    ]
   },
+  "401875076": {
+   "t": 1798862432934,
+   "n1": 1798862432934,
+   "j": {
+    "id": "bt",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Roma sin Mancini ni Hermoso; Frosinone ataca completo",
+   "m": "A Roma le faltan dos centrales habituales y Malen sale de inicio. El riesgo es que Roma suele cerrar bien su arco en casa, pero no alcanza para tumbarla.",
+   "d": [
+    [
+     "Defensa de Roma",
+     "Mancini y Hermoso no están y Ghilardi entra atrás. Puede dar más espacio a Frosinone."
+    ],
+    [
+     "Los que meten",
+     "Malen y Dybala apuntan a titulares en Roma; Calò, Schmid y Ghedjemis en Frosinone."
+    ],
+    [
+     "Frosinone atrás",
+     "Vuelve Monterisi, que cumplió sanción, y falta Oyono por lesión."
+    ],
+    [
+     "Lo que va en contra",
+     "Roma se quedó sin gol en 3 de sus últimos 5 y Frosinone mete menos fuera que en casa."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sky Sport Italia",
+     "u": "https://sport.sky.it/calcio/serie-a/2027/01/01/roma-frosinone-probabili-formazioni-17-giornata"
+    },
+    {
+     "f": "Tuttosport",
+     "u": "https://www.tuttosport.com/news/calcio/serie-a/2027/01/01-153614072/roma-frosinone_probabili_formazioni_e_diretta_dove_si_vede_in_tv_e_streaming"
+    }
+   ]
+  },
   "401876367": {
    "t": 1798858831550,
    "n1": 1798858831550,
@@ -204,6 +243,45 @@
     {
      "f": "Sports Mole",
      "u": "https://www.sportsmole.co.uk/football/brighton-and-hove-albion/predicted-lineups/boscagli-hadjam-decision-brighton-predicted-xi-vs-man-united_612232.html"
+    }
+   ]
+  },
+  "401878729": {
+   "t": 1798862432934,
+   "n1": 1798862432934,
+   "j": {
+    "id": "XV",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Villa llega con su ataque y no pierde fuera hace 7 de liga",
+   "m": "Jackson, McGinn y Manzambi apuntan a titulares. A Villa le faltan centrales y Bournemouth crea bastante, pero no alcanza para tumbarla.",
+   "d": [
+    [
+     "Ataque de Villa",
+     "Jackson, McGinn, Manzambi y Alysson salen en los onces probables. Alysson faltó contra Leeds por un asunto personal."
+    ],
+    [
+     "Defensa de Villa",
+     "Mings está sancionado y Lindelöf en duda. Por ahí Bournemouth puede encontrar espacio."
+    ],
+    [
+     "Bournemouth",
+     "Christie está sancionado, Hill es duda por un golpe en la cabeza y Truffert vuelve de sanción."
+    ],
+    [
+     "Cómo llegan",
+     "Bournemouth ganó 2-0 a Crystal Palace y cortó cinco de liga sin ganar. Villa perdió 5-2 en Liverpool con uno menos desde el minuto 40."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/bournemouth/preview/bournemouth-vs-aston-villa-prediction-team-news-lineups_612193.html"
+    },
+    {
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2026/12/bournemouth-vs-aston-villa-lineups-team-news-mings-hill-2-january.html"
     }
    ]
   },
@@ -668,6 +746,45 @@
     {
      "f": "The False 9",
      "u": "https://thefalse9.com/2026/12/aston-villa-vs-liverpool-confirmed-lineups-30-december.html"
+    }
+   ]
+  },
+  "401882748": {
+   "t": 1798862432934,
+   "n1": 1798862432934,
+   "j": {
+    "id": "Vg1",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Budimir está disponible y apunta a titular",
+   "m": "Osasuna pierde a Moncayola y Boyomo por sanción, pero conserva a su goleador y a los que lo surten. Real Sociedad recibe muchos goles.",
+   "d": [
+    [
+     "El goleador",
+     "Budimir, con 10 goles, sale en los onces probables y no aparece lesionado."
+    ],
+    [
+     "Baja que OVA no contó",
+     "Moncayola también está sancionado. Sin él podría costarle más sacar la pelota del medio; Torró apunta a entrar."
+    ],
+    [
+     "El precio",
+     "Subió Real Sociedad. Las dos sanciones de Osasuna podrían explicarlo, pero no vi una noticia que lo confirme."
+    ],
+    [
+     "Lo que va en contra",
+     "Osasuna perdió 0-5 en su última salida de liga, contra Real Madrid."
+    ]
+   ],
+   "n": [
+    {
+     "f": "OnceProbable",
+     "u": "https://onceprobable.com/equipo/osasuna"
+    },
+    {
+     "f": "The Hard Tackle",
+     "u": "https://thehardtackle.com/round-up/2027/01/01/real-sociedad-vs-osasuna-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
     }
    ]
   },
@@ -2391,5 +2508,5 @@
    ]
   }
  },
- "hecho": 1798858831550
+ "hecho": 1798862432934
 }
