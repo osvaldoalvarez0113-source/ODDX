@@ -324,6 +324,61 @@
     "n": "Cagliari o empate"
    }
   },
+  "401876367": {
+   "t": 1798857805751,
+   "n1": 1798857805751,
+   "l": [
+    "La noticia está fuera de la cancha: la tormenta Éric le canceló a Marseille el vuelo del viernes y el plan es viajar el mismo sábado por la mañana, si el tiempo deja. Hasta el viernes por la noche nadie había anunciado que se aplazara, pero conviene revisarlo antes de la hora.",
+    "Brest está acostumbrado a jugar con viento y su técnico dijo que lo toma en cuenta. Además se espera a Ajorque, su goleador, que faltó al último: con él tienen a quién buscar por arriba. En casa Brest crea mucho, y a Marseille le llegan bastante más de lo que dicen sus goles recibidos.",
+    "Marseille viene con 3 victorias seguidas y con Gouiri encendido, y fuera gana casi siempre. Le faltan Cornelius y Ulisses Garcia, así que Emerson apunta al lateral izquierdo. Me imagino un partido abierto, con Brest apretando al principio contra un rival que llega con el viaje encima. Lo que no cuadra: Marseille casi no ha recibido goles en sus últimos cinco, y un viento muy fuerte puede ensuciar todo."
+   ],
+   "f": {
+    "l": [
+     [
+      "Ludovic Ajorque",
+      "disponible"
+     ],
+     [
+      "Mamady Diambou",
+      "lesión"
+     ],
+     [
+      "Pathé Mboup",
+      "suspendido"
+     ]
+    ],
+    "v": [
+     [
+      "Derek Cornelius",
+      "cadera"
+     ],
+     [
+      "Ulisses Garcia",
+      "en recuperación"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "El vuelo de Marseille se canceló por la tormenta Éric y el equipo viajará el día del partido si el tiempo lo permite",
+     "f": "DailyMercato",
+     "u": "https://www.dailymercato.com/news/brest-om-vol-annule-tempete-eric"
+    },
+    {
+     "t": "Genesio confirmó que Cornelius y Ulisses Garcia no estarán",
+     "f": "FootMarseille",
+     "u": "https://www.footmarseille.com/170113-genesio-annonce-deux-forfaits-pour-brest"
+    }
+   ],
+   "p": {
+    "id": "Lg1",
+    "l": null,
+    "t": "Se espera de vuelta a Ajorque, su goleador, y Marseille viaja el mismo día tras cancelarse su vuelo.",
+    "p": 0.761,
+    "c": 78,
+    "n": "Brest mete gol"
+   }
+  },
   "401878728": {
    "t": 1798843160933,
    "n1": 1798843160933,
@@ -465,6 +520,140 @@
     "p": 0.782,
     "c": 80,
     "n": "Brentford o empate"
+   }
+  },
+  "401879178": {
+   "t": 1798857805751,
+   "n1": 1798857805751,
+   "l": [
+    "Sunderland recibe a un Hull que viene de llevarse cinco en casa contra Leeds y que tiene muchas bajas. La que más pesaría es la de McBurnie, su goleador: una fuente lo da por fuera por el muslo, aunque las otras que revisé no lo mencionan. Si no está, Hull pierde al que termina las jugadas, y es un equipo que ya crea poco y vive de meter casi todo lo que le cae.",
+    "Atrás, Hull tampoco tendría a Nobel Mendy, y con Coyle no hay acuerdo: unos dicen que sigue fuera por el golpe en la cabeza y otros que ya vuelve.",
+    "Sunderland tampoco está entero: faltan Xhaka, Brobbey y Diarra. Sin Xhaka puede costarle más ordenar el medio. Le Fée volvió desde la banca tras un mes parado y podría empezar, aunque otra página lo pone en duda. Me lo imagino cerrado, con Sunderland empujando más y Hull esperando una contra con Belloumi. Lo que no cuadra es que Hull va mejor en la tabla y Sunderland se atasca en su propia casa."
+   ],
+   "f": {
+    "l": [
+     [
+      "Granit Xhaka",
+      "pantorrilla"
+     ],
+     [
+      "Brian Brobbey",
+      "muslo"
+     ],
+     [
+      "Habib Diarra",
+      "golpe"
+     ],
+     [
+      "Enzo Le Fée",
+      "en duda: vuelve tras un mes fuera"
+     ],
+     [
+      "Thomas Meunier",
+      "en duda"
+     ]
+    ],
+    "v": [
+     [
+      "Oliver McBurnie",
+      "en duda: muslo, una fuente lo da por fuera"
+     ],
+     [
+      "Nobel Mendy",
+      "en duda: muslo, una fuente lo da por fuera"
+     ],
+     [
+      "Lewie Coyle",
+      "en duda: golpe en la cabeza, las fuentes no coinciden"
+     ],
+     [
+      "Hidemasa Morita",
+      "lesión muscular"
+     ],
+     [
+      "Tim Iroegbunam",
+      "muslo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Dan por fuera a McBurnie y a Nobel Mendy en Hull, y a Xhaka, Brobbey y Diarra en Sunderland",
+     "f": "The Hard Tackle",
+     "u": "https://thehardtackle.com/round-up/2027/01/02/sunderland-vs-hull-city-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+    },
+    {
+     "t": "Le Fée volvió desde la banca contra Man United tras un mes fuera y podría ser titular",
+     "f": "IBTimes",
+     "u": "https://www.ibtimes.com.au/sunderland-hull-city-premier-league-injuries-form-1882685"
+    }
+   ],
+   "p": {
+    "id": "LX",
+    "l": null,
+    "t": "Hull crea muy poco fuera de casa y llega con varias bajas, entre ellas quizá McBurnie, su goleador.",
+    "p": 0.769,
+    "c": 78,
+    "n": "Sunderland o empate"
+   }
+  },
+  "401879179": {
+   "t": 1798857805751,
+   "n1": 1798857805751,
+   "l": [
+    "Fulham llega en mal momento: perdió los últimos 4 y fuera solo ha ganado 1 de 9. Además viaja sin Bobb, King ni Sessegnon, que siguen sin entrenar con el grupo. Con menos gente para desbordar, le puede costar más llegar arriba, y ya era de los que menos meten.",
+    "Forest tampoco es una máquina: crea bastante y perdona, y en casa se quedó sin gol en 5 de 8. Aquí las fuentes no coinciden: una da a Ndoye por fuera por la cadera y otra lo pone de titular. Si no está, pierden a uno de sus delanteros de siempre y el peso cae más en Delap y Gibbs-White. Muñoz sigue en duda, y el técnico avisó que puede rotar porque juega otra vez el martes.",
+    "Me imagino a Fulham con la pelota y a Forest con las mejores llegadas. Lo que no cuadra es confiarse en que Forest gane: Fulham ha empatado 5 de sus 9 salidas, así que un empate trabado cabe perfectamente."
+   ],
+   "f": {
+    "l": [
+     [
+      "Dan Ndoye",
+      "en duda: cadera, las fuentes no coinciden"
+     ],
+     [
+      "Daniel Muñoz",
+      "en duda: golpe en la rodilla"
+     ],
+     [
+      "Nikola Milenkovic",
+      "en duda: tobillo"
+     ]
+    ],
+    "v": [
+     [
+      "Oscar Bobb",
+      "ingle"
+     ],
+     [
+      "Josh King",
+      "tobillo"
+     ],
+     [
+      "Ryan Sessegnon",
+      "lesión muscular"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Arbeloa dijo que Bobb, King y Sessegnon siguen recuperándose y no entrenan con el grupo",
+     "f": "Sports Mole (vía 1001rss)",
+     "u": "https://1001rss.com/article/4954843-fulham-injury-news-alvaro-arbeloa-issues-ryan-sessegnon-josh-king-oscar-bobb-updates-before-nottingham-forest-trip"
+    },
+    {
+     "t": "Glasner avisó que puede rotar un poco por el partido del día 5 contra Hull",
+     "f": "The Hard Tackle",
+     "u": "https://thehardtackle.com/round-up/2027/01/02/nottingham-forest-vs-fulham-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+    }
+   ],
+   "p": {
+    "id": "LX",
+    "l": null,
+    "t": "Fulham ganó solo 1 de 9 fuera y va sin Bobb, King ni Sessegnon, confirmado por su técnico.",
+    "p": 0.779,
+    "c": 80,
+    "n": "Nottm Forest o empate"
    }
   },
   "401879181": {
@@ -1535,6 +1724,73 @@
     "t": "Vuelve Julián Álvarez contra una defensa que recibe casi dos goles por partido, y el Rayo tiene a Camello y De Frutos para contestar en su casa.",
     "p": 0.787,
     "c": 80,
+    "n": "Más de 1.5"
+   }
+  },
+  "401882753": {
+   "t": 1798857805751,
+   "n1": 1798857805751,
+   "l": [
+    "Es el derbi de la ciudad y los dos lo necesitan: Levante está en descenso y lleva 8 sin ganar, y Valencia anda apenas por encima. Levante en casa es otro equipo: ahí ha metido 18 de sus 22 goles, pero también le meten más de dos por partido.",
+    "Levante no tiene a Nacho Pérez, expulsado en Getafe. Sin ese defensa de casi siempre le pueden llegar más por su lado. A cambio vuelve Requena, que ya cumplió su sanción, y siguen Brugué e Iván Romero, los que más gol traen. Oriol Rey apunta a estar, pero no para todo el partido, y Toljan es duda.",
+    "En Valencia la pregunta es Danjuma, su delantero de más peso, que tuvo molestias esta semana. Recupera a Hugo Duro, que estaba sancionado, así que arriba no se queda vacío. Me imagino a Levante saliendo a buscarlo y dejando espacios atrás. Lo que puede enfriarlo es el miedo a perder un derbi así, y que los dos llegan tras casi dos semanas sin jugar."
+   ],
+   "f": {
+    "l": [
+     [
+      "Nacho Pérez",
+      "suspendido"
+     ],
+     [
+      "Dani Requena",
+      "disponible"
+     ],
+     [
+      "Oriol Rey",
+      "en duda: vuelve de lesión muscular"
+     ],
+     [
+      "Jeremy Toljan",
+      "en duda: lesión muscular"
+     ]
+    ],
+    "v": [
+     [
+      "Arnaut Danjuma",
+      "en duda: molestias"
+     ],
+     [
+      "Hugo Duro",
+      "disponible"
+     ],
+     [
+      "Jesús Vázquez",
+      "lesión"
+     ],
+     [
+      "Aliou Dieng",
+      "lesión"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Nacho Pérez no juega por sanción, vuelve Requena, y Danjuma es duda por molestias",
+     "f": "Infobae / EFE",
+     "u": "https://www.infobae.com/espana/agencias/2027/01/01/urgencias-en-el-derbi-valenciano-para-empezar-2027/"
+    },
+    {
+     "t": "El técnico del Levante cree que Oriol Rey entrará en la lista, y espera tener inscrito al fichaje Prpić",
+     "f": "Deporte Valenciano",
+     "u": "https://www.deportevalenciano.com/2027/01/01/castro-apela-corazon-levante-frenar-valencia-derbi"
+    }
+   ],
+   "p": {
+    "id": "o15",
+    "l": null,
+    "t": "En casa de Levante casi siempre hay goles de los dos lados, le falta el defensa Nacho Pérez y recupera a Requena arriba.",
+    "p": 0.724,
+    "c": 73,
     "n": "Más de 1.5"
    }
   },
@@ -3345,90 +3601,6 @@
     "p": 0.746,
     "c": 74,
     "n": "Wild más de 2.5 goles"
-   }
-  },
-  "401910210": {
-   "t": 1798511965667,
-   "n1": 1798465214862,
-   "l": [
-    "Los dos jugaron anoche, pero llegan distinto. Denver se quedó en casa y le ganó cómodo a Indiana, con 38 de Murray y 24 puntos y 12 asistencias de Jokic, y ninguno de los dos sale en el reporte de bajas de hoy. Minnesota perdió por uno en San Francisco, dejó ir la ventaja en el último cuarto y tuvo que viajar a la altura de Denver.",
-    "El problema de los Timberwolves es quién anota. Ya es seguro que Kuminga no juega: tiene un esguince en el hombro derecho y se pierde de tres a cuatro semanas. El técnico Finch pone a Cody Williams en su lugar. Tampoco están Edwards, Shannon, Hyland, Clark ni Beringer. Una ayuda sería DiVincenzo, que volvió en Navidad: el reporte de hoy que publica Yahoo no lo pone fuera, aunque otras páginas todavía lo dan de baja. La carga cae en McDaniels, Dosunmu y LaMelo Ball.",
-    "Denver también cambió: Aaron Gordon ya no está, se fue a los Clippers a mitad de mes, y hoy dejaron ir a DeRozan. Hachimura sigue enfermo y Derrick Jones Jr. ha cubierto su lugar. Lo que no cuadra con una noche fácil es que Minnesota defiende mejor, manda más en la pintura y ha sido muy bueno de visita, mientras Denver apenas va parejo en casa. Me lo imagino peleado un buen rato, con Jokic y Murray mandando al final porque al otro lado quedan pocas manos."
-   ],
-   "f": {
-    "l": [
-     [
-      "Rui Hachimura",
-      "enfermo, fuera"
-     ],
-     [
-      "Spencer Jones",
-      "pulgar, fuera"
-     ],
-     [
-      "Trevon Brazile",
-      "pulgar, fuera"
-     ],
-     [
-      "DeMar DeRozan",
-      "ya no es del equipo, lo dejaron ir hoy"
-     ]
-    ],
-    "v": [
-     [
-      "Anthony Edwards",
-      "rodilla, vuelve en enero"
-     ],
-     [
-      "Jonathan Kuminga",
-      "hombro derecho, fuera de tres a cuatro semanas"
-     ],
-     [
-      "Terrence Shannon Jr.",
-      "muñeca, fuera"
-     ],
-     [
-      "Bones Hyland",
-      "tobillo, fuera"
-     ],
-     [
-      "Joan Beringer",
-      "rodilla, fuera"
-     ],
-     [
-      "Jaylen Clark",
-      "muslo, fuera"
-     ],
-     [
-      "Donte DiVincenzo",
-      "tendón de Aquiles, en duda: las fuentes no coinciden"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Kuminga estará fuera de tres a cuatro semanas por un esguince en el hombro derecho, y Cody Williams será titular, según el técnico Chris Finch.",
-     "f": "NBC Sports",
-     "u": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-28/cody-williams-to-start-with-jonathan-kuminga-out"
-    },
-    {
-     "t": "El reporte de hoy deja fuera a Edwards, Kuminga, Shannon, Hyland, Clark y Beringer por Minnesota, y a Jones y Brazile por Denver.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/denver-nuggets-injury-report-every-214524942.html"
-    },
-    {
-     "t": "Denver dejó ir a DeMar DeRozan este lunes, de común acuerdo; llevaba 26 juegos con el equipo.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/breaking-news/article/nuggets-to-reportedly-waive-demar-derozan-after-mutual-decision-to-part-ways-193341864.html"
-    }
-   ],
-   "p": {
-    "id": "L",
-    "l": null,
-    "t": "Kuminga ya está descartado y se suma a Edwards, Shannon y Hyland; Minnesota viajó anoche, y Denver tiene a Jokic y Murray y no se movió de casa.",
-    "p": 0.686,
-    "c": 70,
-    "n": "Gana Nuggets"
    }
   },
   "401910211": {
@@ -5533,5 +5705,5 @@
    }
   }
  },
- "hecho": 1798854078031
+ "hecho": 1798857805751
 }
