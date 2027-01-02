@@ -156,6 +156,119 @@
     }
    ]
   },
+  "401876360": {
+   "t": 1798887717292,
+   "n1": 1798887717292,
+   "j": {
+    "id": "XV",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Rennes sin su portero Samba, pero con Lepaul arriba",
+   "m": "Samba está lesionado y ataja Belazzoug. Es un riesgo porque Rennes sufre fuera, pero Troyes mete poco y el empate también sirve.",
+   "d": [
+    [
+     "El portero",
+     "Samba es baja y las previas ponen a Kilian Belazzoug. Por ahí Troyes puede encontrar más premio."
+    ],
+    [
+     "Rennes fuera",
+     "No gana de visita en la liga desde septiembre y allí recibe muchos goles. Es lo más serio en contra."
+    ],
+    [
+     "Quién sí está",
+     "Lepaul y Szymanski salen como titulares probables, y Thomasson vuelve de una suspensión."
+    ],
+    [
+     "Troyes",
+     "Le faltan Titi y Koné, y Le Douaron no llega bien. Konaté y Monfray apuntan a jugar."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Ouest-France",
+     "u": "https://www.ouest-france.fr/sport/football/stade-rennais/troyes-stade-rennais-la-prime-a-la-continuite-dans-les-choix-de-regragui-decouvrez-les-compositions-dequipes-probables-c9c9965c-05fd-11f2-8f3f-4b9fb244b22a"
+    },
+    {
+     "f": "Top Mercato",
+     "u": "https://www.topmercato.com/2165923-pronostic-troyes-vs-rennes-02-01-2027/"
+    }
+   ]
+  },
+  "401876361": {
+   "t": 1798887717292,
+   "n1": 1798887717292,
+   "j": {
+    "id": "L",
+    "l": null
+   },
+   "v": "opinion",
+   "c": "Toulouse pierde a dos centrales y el empate no sirve",
+   "m": "McKenzie, titular en todos los partidos, se acaba de ir a Philadelphia y Nicolaisen está lesionado. Además, Toulouse se queda muchas veces sin meter en casa.",
+   "d": [
+    [
+     "La defensa",
+     "Sin McKenzie ni Nicolaisen, la pareja del centro sería Koumbassa y Tapé. Pueden sufrir más por arriba y al salir jugando."
+    ],
+    [
+     "Necesita ganar",
+     "Toulouse se quedó sin meter en 4 de 7 en casa y ganó 1 de sus últimos 5. Un empate tumba la jugada."
+    ],
+    [
+     "Lo que va a favor",
+     "Angers tampoco tiene a sus centrales Lefort y Biumla, y es de los que menos meten. Por eso no es un no rotundo."
+    ],
+    [
+     "Los de arriba",
+     "Restes, Casseres, Jørgensen y Tengstedt sí apuntan a titulares."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Top Mercato",
+     "u": "https://www.topmercato.com/2165918-pronostic-toulouse-vs-angers-02-01-2027/"
+    },
+    {
+     "f": "Maxifoot",
+     "u": "https://m.maxifoot.fr/ligue-1/toulouse-angers-les-compos-probables-foot-470579.htm"
+    }
+   ]
+  },
+  "401876363": {
+   "t": 1798887717292,
+   "n1": 1798887717292,
+   "j": {
+    "id": "LX",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Monaco llega casi completo y el empate también sirve",
+   "m": "Hradecky, Zakaria, Camara y Abline apuntan a titulares. Nice recupera gente arriba, pero fuera de casa le cuesta meter.",
+   "d": [
+    [
+     "Bajas de Monaco",
+     "Falta el delantero Paris Brunner, lesionado, y Vanderson está en duda por la pantorrilla, aunque ya entrenó."
+    ],
+    [
+     "Lo que va en contra",
+     "Nice tendría a Wahi, Amoura y Diop juntos. Diop viene de una molestia en el tobillo."
+    ],
+    [
+     "Bajas de Nice",
+     "No están Mendy ni Abergel, y Boudaoui está en duda por la pantorrilla."
+    ]
+   ],
+   "n": [
+    {
+     "f": "But Football Club",
+     "u": "https://www.butfootballclub.fr/1721369-pronostic-as-monaco-ogc-nice-02-01-prono-cotes-et-compos/"
+    },
+    {
+     "f": "Top Mercato",
+     "u": "https://www.topmercato.com/2165913-pronostic-monaco-vs-nice-02-01-2027/"
+    }
+   ]
+  },
   "401876367": {
    "t": 1798858831550,
    "n1": 1798858831550,
@@ -247,41 +360,37 @@
    ]
   },
   "401878729": {
-   "t": 1798862432934,
+   "t": 1798887717292,
    "n1": 1798862432934,
    "j": {
-    "id": "XV",
+    "id": "o15",
     "l": null
    },
    "v": "pasa",
-   "c": "Villa llega con su ataque y no pierde fuera hace 7 de liga",
-   "m": "Jackson, McGinn y Manzambi apuntan a titulares. A Villa le faltan centrales y Bournemouth crea bastante, pero no alcanza para tumbarla.",
+   "c": "Los que meten goles apuntan a titulares",
+   "m": "Evanilson, Kluivert y Tavernier por un lado, y Jackson, Manzambi y Alysson por el otro, salen en las alineaciones probables. Las bajas pesan más atrás que adelante.",
    "d": [
     [
-     "Ataque de Villa",
-     "Jackson, McGinn, Manzambi y Alysson salen en los onces probables. Alysson faltó contra Leeds por un asunto personal."
+     "Ataques",
+     "Las dos previas revisadas ponen a los delanteros principales de ambos. La alineación oficial todavía no sale."
     ],
     [
-     "Defensa de Villa",
-     "Mings está sancionado y Lindelöf en duda. Por ahí Bournemouth puede encontrar espacio."
+     "Defensas tocadas",
+     "Villa no tiene a Mings, suspendido, y Lindelöf está mal del muslo. En Bournemouth, James Hill está en duda por un golpe en la cabeza."
     ],
     [
-     "Bournemouth",
-     "Christie está sancionado, Hill es duda por un golpe en la cabeza y Truffert vuelve de sanción."
-    ],
-    [
-     "Cómo llegan",
-     "Bournemouth ganó 2-0 a Crystal Palace y cortó cinco de liga sin ganar. Villa perdió 5-2 en Liverpool con uno menos desde el minuto 40."
+     "Lo que va en contra",
+     "Faltan Christie, suspendido, y Onana y Goretzka, lesionados: son del medio, no los que más meten."
     ]
    ],
    "n": [
     {
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/bournemouth/preview/bournemouth-vs-aston-villa-prediction-team-news-lineups_612193.html"
+     "f": "The Hard Tackle",
+     "u": "https://thehardtackle.com/round-up/2027/01/02/bournemouth-vs-aston-villa-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
     },
     {
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2026/12/bournemouth-vs-aston-villa-lineups-team-news-mings-hill-2-january.html"
+     "f": "Khel Now",
+     "u": "https://khelnow.com/football/bournemouth-vs-aston-villa-preview-premier-league-202701"
     }
    ]
   },
@@ -859,41 +968,6 @@
     {
      "f": "Daily Faceoff",
      "u": "https://www.dailyfaceoff.com/starting-goalies"
-    }
-   ]
-  },
-  "401893021": {
-   "t": 1798542022116,
-   "n1": 1798542022116,
-   "j": {
-    "id": "UV",
-    "l": 3.5
-   },
-   "v": "opinion",
-   "c": "Tampa va con portero suplente y defensa golpeada",
-   "m": "Sin Vasilevskiy se espera a Hildeby, que para menos. También falta D'Astous atrás, y a Tampa le hicieron 4 o más en 3 de sus últimos 5.",
-   "d": [
-    [
-     "Portero de Tampa",
-     "Vasilevskiy sale como baja y se espera a Hildeby. Es lo esperado, no lo vi confirmado por el equipo."
-    ],
-    [
-     "Bajas de Tampa",
-     "D'Astous y Guentzel se lastimaron el lunes en Carolina. Hagel también sale como baja."
-    ],
-    [
-     "Predators",
-     "Llega casi completo. Anota unos tres por juego y solo pasó de 3 en uno de sus últimos 5: eso va a favor de la jugada."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Fantasy Roundup",
-     "u": "https://www.fsroundup.com/nhl/game/predators-at-lightning-2026-12-29"
-    },
-    {
-     "f": "Pro Hockey Rumors",
-     "u": "https://www.prohockeyrumors.com/2026/12/lightnings-jake-guentzel-charle-edouard-dastous-sustain-injuries.html"
     }
    ]
   },
@@ -2506,7 +2580,42 @@
      "u": "https://www.si.com/nba/celtics/onsi/celtics-rest-two-key-players-vs-banged-up-jazz-3-things-that-matter-most-injury-report-01mb9q809cw1"
     }
    ]
+  },
+  "401910241": {
+   "t": 1798887717292,
+   "n1": 1798887717292,
+   "j": {
+    "id": "GL",
+    "l": 101.5
+   },
+   "v": "pasa",
+   "c": "Falta Coby White, pero los demás anotadores están",
+   "m": "El reporte oficial solo deja fuera a White y Knueppel entre los importantes de Hornets. Miller y Reid no aparecen, y Cavaliers permite muchos puntos.",
+   "d": [
+    [
+     "Bajas de Hornets",
+     "White sigue fuera por la ingle y Knueppel por el muslo. Knueppel casi no ha jugado este año, así que su baja no es nueva."
+    ],
+    [
+     "Qué pierde Hornets",
+     "Sin White falta el que más reparte: puede costarle más conseguir tiros fáciles."
+    ],
+    [
+     "Jarrett Allen",
+     "Está en duda por la rodilla. Si no juega, Cavaliers pierde a quien más rebotea y eso ayuda a esta jugada."
+    ]
+   ],
+   "n": [
+    {
+     "f": "NBA, reporte de lesiones",
+     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_08_00PM.pdf"
+    },
+    {
+     "f": "Cavaliers Nation",
+     "u": "https://cavaliersnation.com/2027/01/01/cavs-vs-hornets-injury-report-jarrett-allen-jaylon-tyson-questionable/"
+    }
+   ]
   }
  },
- "hecho": 1798862432934
+ "hecho": 1798887717292
 }
