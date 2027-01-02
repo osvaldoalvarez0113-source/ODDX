@@ -54,3 +54,5 @@
 {"e":"motor","a":"2027-01-02T02:51:27Z","ver":"7a96f19585","commit":"6746d11d5d6b06101d9de88f02b7bb510338fbe9","h":"052800f82116386d"}
 {"e":"resultado","a":"2027-01-02T03:21:24Z","tipo":"p","key":"nba/401910236","ts":"2027-01-02T00:30:00Z","t":"Pistons +1.5","lado":"PL","l":1.5,"res":1,"fin":"104–119","h":"2993eace014f6d0b"}
 {"e":"resultado","a":"2027-01-02T03:21:24Z","tipo":"p","key":"nba/401910237","ts":"2027-01-02T00:30:00Z","t":"Raptors gana por más de 5.5","lado":"ML","l":5.5,"res":1,"fin":"95–130","h":"4246feabe2aa4cb0"}
+{"e":"resultado","a":"2027-01-02T03:51:22Z","tipo":"p","key":"nba/401910238","ts":"2027-01-02T01:00:00Z","t":"76ers gana por más de 8.5","lado":"MV","l":8.5,"res":1,"fin":"113–101","h":"d14c548975591e9e"}
+{"e":"resultado","a":"2027-01-02T03:51:22Z","tipo":"p","key":"nba/401910238","ts":"2027-01-02T01:00:00Z","t":"76ers menos de 127.5 puntos","lado":"UV","l":127.5,"res":1,"fin":"113–101","h":"c15b84de79466d0a"}
