@@ -58,3 +58,5 @@
 {"e":"resultado","a":"2027-01-02T03:51:22Z","tipo":"p","key":"nba/401910238","ts":"2027-01-02T01:00:00Z","t":"76ers menos de 127.5 puntos","lado":"UV","l":127.5,"res":1,"fin":"113–101","h":"c15b84de79466d0a"}
 {"e":"resultado","a":"2027-01-02T04:21:56Z","tipo":"p","key":"nba/401910239","ts":"2027-01-02T01:30:00Z","t":"Mavericks más de 97.5 puntos","lado":"GV","l":97.5,"res":1,"fin":"114–104","h":"031914f21c1e4fd7"}
 {"e":"resultado","a":"2027-01-02T04:21:56Z","tipo":"p","key":"nba/401910239","ts":"2027-01-02T01:30:00Z","t":"Rockets más de 110.5 puntos","lado":"GL","l":110.5,"res":0,"fin":"114–104","h":"dc67eb7611b7dcca"}
+{"e":"resultado","a":"2027-01-02T05:13:43Z","tipo":"p","key":"nba/401910240","ts":"2027-01-02T02:30:00Z","t":"Celtics gana por más de 1.5","lado":"MV","l":1.5,"res":1,"fin":"121–107","h":"5ba448d845b081ef"}
+{"e":"resultado","a":"2027-01-02T05:13:43Z","tipo":"p","key":"nba/401910240","ts":"2027-01-02T02:30:00Z","t":"Gana Celtics","lado":"V","l":null,"res":1,"fin":"121–107","h":"949e61ddf70ae7b2"}
