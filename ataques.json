@@ -492,76 +492,72 @@
    ]
   },
   "401879179": {
-   "t": 1798855228951,
+   "t": 1798898530980,
    "n1": 1798855228951,
    "j": {
     "id": "LX",
     "l": null
    },
    "v": "pasa",
-   "c": "Forest pierde a Ndoye, pero Fulham llega con cuatro bajas",
-   "m": "Lo mejor en contra: Forest no tiene a Ndoye y mete poco en casa. Pero aquí el empate también sirve y Fulham perdió sus últimos cuatro.",
+   "c": "Forest sale casi completo; solo le falta Ndoye arriba",
+   "m": "La alineación ya salió: Sels, Murillo, Gibbs-White y Delap empiezan. Fulham también va con los suyos, pero llega con cuatro derrotas seguidas y aquí el empate sirve.",
    "d": [
     [
-     "Qué pierde Forest",
-     "Sin Ndoye, que lleva cuatro goles, ataca con menos. Gibbs-White, Delap y el portero Sels se esperan de inicio."
+     "Forest confirmado",
+     "Empiezan Sels, Murillo, Diomande, Gibbs-White, Igor Jesus y Delap. Muñoz está en la banca."
     ],
     [
-     "La defensa de Forest",
-     "Diomande, que estuvo enfermo, sale en las alineaciones probables. Daniel Muñoz sigue en duda."
+     "Quién falta en Forest",
+     "Ndoye se lesionó en el último juego y Milenkovic no está convocado. Sin Ndoye, que lleva 4 goles, atacan con menos; eso acerca más el empate que la derrota."
     ],
     [
-     "Fulham",
-     "Faltan Bobb, King, Sessegnon y el portero suplente Lecomte. Muniz, su delantero, sí se espera de inicio."
-    ],
-    [
-     "Cómo llegan",
-     "Forest sacó un 2-2 en Newcastle tras ir dos abajo. Fulham iba ganando y perdió 2-1 con Arsenal."
+     "Fulham confirmado",
+     "Empiezan Leno, Muniz, Iwobi y Cairney. Andersen entra por Tete. No tiene a Bobb, Sessegnon ni King."
     ]
    ],
    "n": [
     {
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/nottingham-forest/injury-news/team-news/nottingham-forest-vs-fulham-injury-suspension-list-predicted-xis_612268.html"
+     "f": "Dave",
+     "u": "https://dave.sport/news/nottingham-forest-v-fulham-confirmed-line-ups/"
     },
     {
-     "f": "The Hard Tackle",
-     "u": "https://thehardtackle.com/round-up/2027/01/02/nottingham-forest-vs-fulham-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2027/01/nottingham-forest-vs-fulham-lineups-team-news-ndoye-jesus-2-january.html"
     }
    ]
   },
   "401879181": {
-   "t": 1798855228951,
+   "t": 1798898530980,
    "n1": 1798855228951,
    "j": {
     "id": "o25",
     "l": null
    },
    "v": "pasa",
-   "c": "Isak, Wirtz y Szoboszlai salen en la alineación probable",
-   "m": "Lo mejor en contra: Coventry mete poco fuera y llega sin dos delanteros, así que Liverpool tendría que poner casi todos los goles. No alcanza para tumbarla.",
+   "c": "Liverpool sale con sus atacantes; Coventry mete poco fuera",
+   "m": "Ya salió la alineación: Isak, Wirtz, Szoboszlai y Barcola empiezan. Lo mejor en contra es que Coventry casi no mete fuera y Liverpool tendría que poner casi todos los goles.",
    "d": [
     [
-     "Liverpool",
-     "Falta Ekitike. Barcola, Gakpo y Muñoz están en duda, pero Isak y Wirtz se esperan de inicio."
+     "Liverpool confirmado",
+     "Empiezan Alisson, Isak, Wirtz, Szoboszlai, Mac Allister, Barcola y Ngumoha. Kerkez vuelve y Muñoz está en la banca."
     ],
     [
-     "La defensa de Liverpool",
-     "Van Dijk está en duda por la rodilla. Si falta, atrás podrían sufrir más."
+     "Falta atrás",
+     "Van Dijk no sale ni de titular ni en la banca. Sin él, Coventry podría encontrar algo más por arriba; es una posibilidad, no un hecho."
     ],
     [
-     "Qué pierde Coventry",
-     "No tiene a los delanteros Wright y Awoniyi, ni a Onyeka, suspendido. Ataca con menos."
-    ],
-    [
-     "Cómo llegan",
-     "Liverpool le ganó 5-2 a Aston Villa y Coventry perdió 3-1 con Brentford."
+     "Coventry confirmado",
+     "Empiezan Rushworth, Rudoni y Thomas-Asante. Pinnock y Grimes quedan en la banca."
     ]
    ],
    "n": [
     {
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/liverpool/injury-news/team-news/liverpool-vs-coventry-injury-suspension-list-predicted-xis_612266.html"
+     "f": "Liverpool FC",
+     "u": "https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-coventry-city"
+    },
+    {
+     "f": "101 Great Goals",
+     "u": "https://www.101greatgoals.com/football/premier-league/liverpool-v-coventry-confirmed-team-news-and-line-ups/"
     }
    ]
   },
@@ -601,41 +597,37 @@
    ]
   },
   "401879185": {
-   "t": 1798855228951,
+   "t": 1798898530980,
    "n1": 1798855228951,
    "j": {
     "id": "o25",
     "l": null
    },
    "v": "pasa",
-   "c": "Arsenal llega casi completo y a Ipswich le faltan dos medios",
-   "m": "Lo mejor en contra: Arsenal puede rotar en su tercer partido en seis días e Ipswich casi no mete fuera. Aun con cambios, tiene con qué anotar.",
+   "c": "Arsenal hizo 8 cambios, pero sale con ataque de sobra",
+   "m": "Arsenal rota: Havertz, Rice, Guimarães y Saka van a la banca. Aun así empiezan Gyökeres, Ødegaard y Eze, e Ipswich recibe muchos goles fuera.",
    "d": [
     [
-     "Arsenal",
-     "Saka está en duda y no se le espera de inicio. Ødegaard sale en las tres alineaciones probables que vi; arriba iría Havertz o Gyökeres."
+     "Arsenal confirmado",
+     "Ocho cambios. Arriba salen Gyökeres, Eze, Ødegaard y el joven Dowman. Saka vuelve de lesión y espera en la banca."
     ],
     [
-     "La rotación",
-     "La prensa espera cambios y Rice podría descansar, pero no vi a Arteta decirlo."
+     "Qué pierde Arsenal",
+     "Havertz es su goleador con 7 y Rice da 6 pases de gol. Sin ellos de inicio puede costar más abrir el partido."
     ],
     [
-     "Qué pierde Ipswich",
-     "Sin Lukic, en mucha duda, ni Palacios, le faltan dos medios que empiezan seguido. Por el centro lo pueden atacar más."
-    ],
-    [
-     "Cómo llegan",
-     "Arsenal ganó 2-1 en Fulham e Ipswich perdió 4-0 con Chelsea."
+     "Ipswich confirmado",
+     "Falta Lukic, que salió tocado del último juego; entra Florentino. Siguen Walton, Enciso y Davis."
     ]
    ],
    "n": [
     {
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/arsenal-vs-ipswich-injury-suspension-list-predicted-xis_612167.html"
+     "f": "Dave",
+     "u": "https://dave.sport/news/arsenal-v-ipswich-confirmed-line-ups/"
     },
     {
-     "f": "Evening Standard",
-     "u": "https://uk.sports.yahoo.com/news/arsenal-xi-vs-ipswich-confirmed-123116702.html"
+     "f": "101 Great Goals",
+     "u": "https://www.101greatgoals.com/football/premier-league/arsenal-v-ipswich-confirmed-team-news-line-ups/"
     }
    ]
   },
@@ -1630,6 +1622,45 @@
     {
      "f": "NHL.com",
      "u": "https://www.nhl.com/news/edmonton-oilers-detroit-red-wings-game-preview-january-2-2027"
+    }
+   ]
+  },
+  "401893052": {
+   "t": 1798898530980,
+   "n1": 1798898530980,
+   "j": {
+    "id": "L",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Bruins llega cansado y con 4 bajas, aunque con buen portero",
+   "m": "Es cierto: Bruins jugó ayer, perdió en Chicago y ganó solo 2 de sus últimos 8. Lo mejor en contra es que DiPietro viene parando mucho y Columbus recibe muchos goles.",
+   "d": [
+    [
+     "Bruins cansado",
+     "Perdió 3-2 en Chicago el viernes. Siguen fuera Elias Lindholm, Hampus Lindholm, Zadorov y Borgen: un centro clave y tres defensas."
+    ],
+    [
+     "Portero de Columbus",
+     "Sin confirmar: unos esperan a Greaves y otros a Talbot. Los dos paran casi lo mismo, así que no cambia el partido."
+    ],
+    [
+     "Portero de Bruins",
+     "Se espera a DiPietro, suplente solo de nombre: para 92 de cada 100. Es lo que más puede tumbar la jugada."
+    ],
+    [
+     "Columbus",
+     "Viene de perder 8-3 y no tiene a Olivier ni Voronkov. Werenski y Kent Johnson salen en la alineación esperada."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Boston Hockey Now",
+     "u": "https://bostonhockeynow.com/2027-01-02-bruins-game-42-notes-lines-watch-blue-jackets/"
+    },
+    {
+     "f": "Daily Faceoff",
+     "u": "https://www.dailyfaceoff.com/teams/columbus-blue-jackets/line-combinations"
     }
    ]
   },
@@ -2710,37 +2741,33 @@
    ]
   },
   "401910241": {
-   "t": 1798887717292,
+   "t": 1798898530980,
    "n1": 1798887717292,
    "j": {
-    "id": "GL",
-    "l": 101.5
+    "id": "GV",
+    "l": 102.5
    },
    "v": "pasa",
-   "c": "Falta Coby White, pero los demás anotadores están",
-   "m": "El reporte oficial solo deja fuera a White y Knueppel entre los importantes de Hornets. Miller y Reid no aparecen, y Cavaliers permite muchos puntos.",
+   "c": "Mitchell, Harden y Mobley no salen entre las bajas",
+   "m": "Los que anotan en Cavaliers no aparecen en la lista de bajas. Lo mejor en contra: Hornets defiende bien y viene en racha, pero la línea queda lejos de lo que suele anotar Cavaliers.",
    "d": [
     [
-     "Bajas de Hornets",
-     "White sigue fuera por la ingle y Knueppel por el muslo. Knueppel casi no ha jugado este año, así que su baja no es nueva."
+     "Cavaliers",
+     "Solo Jarrett Allen y Jaylon Tyson están en duda, los dos por cuidado de una molestia. Tomlin sigue fuera y no ha jugado este año."
     ],
     [
-     "Qué pierde Hornets",
-     "Sin White falta el que más reparte: puede costarle más conseguir tiros fáciles."
+     "Si falta Allen",
+     "Se pierde su rebote: lo normal es que el rival anote más, no que Cavaliers anote mucho menos."
     ],
     [
-     "Jarrett Allen",
-     "Está en duda por la rodilla. Si no juega, Cavaliers pierde a quien más rebotea y eso ayuda a esta jugada."
+     "Lo que va en contra",
+     "Hornets ganó 8 de sus últimos 10 y tiene una de las mejores defensas. Cavaliers juega peor fuera de casa."
     ]
    ],
    "n": [
     {
-     "f": "NBA, reporte de lesiones",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_08_00PM.pdf"
-    },
-    {
-     "f": "Cavaliers Nation",
-     "u": "https://cavaliersnation.com/2027/01/01/cavs-vs-hornets-injury-report-jarrett-allen-jaylon-tyson-questionable/"
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/cleveland-cavaliers/injury-report-vs-hornets-january-2/"
     }
    ]
   },
@@ -2819,5 +2846,5 @@
    ]
   }
  },
- "hecho": 1798894950986
+ "hecho": 1798898530980
 }
