@@ -467,6 +467,93 @@
     "n": "Brentford o empate"
    }
   },
+  "401879181": {
+   "t": 1798854078031,
+   "n1": 1798854078031,
+   "l": [
+    "Liverpool va a atacar desde temprano, con Florian Wirtz repartiendo y Alexander Isak de nueve. Coventry va a meterse atrás y a esperar una salida con Jack Rudoni, que volvió de una lesión y marcó en el último. Fuera de casa le cuesta mucho meter.",
+    "Coventry no tiene a Frank Onyeka, suspendido: es uno que ayuda a cortar en el medio, y sin él Wirtz puede encontrar más espacio. Liverpool tiene varias dudas. Con Milos Kerkez las fuentes no se ponen de acuerdo: una lo da de vuelta tras una sanción y otra lo pone en duda por enfermedad. Virgil van Dijk no parece listo por la rodilla, y Bradley Barcola, Cody Gakpo y Víctor Muñoz también están en duda.",
+    "Me imagino a Liverpool mandando y llegando mucho. Lo que no cuadra es que en casa se ha quedado sin meter en casi la mitad de sus partidos, aunque crea más de lo que mete. Si no abre el marcador pronto, se puede poner nervioso. Atrás, sin Van Dijk, Coventry podría encontrar alguna en un balón parado."
+   ],
+   "f": {
+    "l": [
+     [
+      "Virgil van Dijk",
+      "en duda, rodilla"
+     ],
+     [
+      "Milos Kerkez",
+      "en duda, enfermedad"
+     ],
+     [
+      "Bradley Barcola",
+      "en duda, calambres"
+     ],
+     [
+      "Cody Gakpo",
+      "en duda"
+     ],
+     [
+      "Víctor Muñoz",
+      "en duda, enfermedad"
+     ],
+     [
+      "Ryan Gravenberch",
+      "en duda, pie"
+     ],
+     [
+      "Wataru Endo",
+      "lesión muscular"
+     ],
+     [
+      "Conor Bradley",
+      "rodilla"
+     ],
+     [
+      "Hugo Ekitike",
+      "talón de Aquiles"
+     ]
+    ],
+    "v": [
+     [
+      "Frank Onyeka",
+      "suspendido"
+     ],
+     [
+      "Josh Eccles",
+      "tobillo"
+     ],
+     [
+      "Taiwo Awoniyi",
+      "tobillo"
+     ],
+     [
+      "Haji Wright",
+      "falta de ritmo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Coventry va sin Onyeka por sanción; Rudoni ya volvió y marcó contra Brentford.",
+     "f": "The False 9",
+     "u": "https://thefalse9.com/2027/01/liverpool-vs-coventry-city-lineups-team-news-kerkez-barcola-2-january.html"
+    },
+    {
+     "t": "Kerkez, Barcola, Gakpo y Muñoz están en duda en Liverpool, y Van Dijk sigue fuera.",
+     "f": "The Hard Tackle",
+     "u": "https://thehardtackle.com/round-up/2027/01/02/liverpool-vs-coventry-city-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+    }
+   ],
+   "p": {
+    "id": "Lg2",
+    "l": null,
+    "t": "Coventry pierde a Onyeka, que le ayuda a cortar en el medio, y es de las defensas más flojas; Wirtz e Isak se esperan de inicio.",
+    "p": 0.778,
+    "c": 80,
+    "n": "Liverpool mete 2 o más"
+   }
+  },
   "401879182": {
    "t": 1798832360590,
    "n1": 1798799982333,
@@ -536,6 +623,144 @@
     "p": 0.802,
     "c": 80,
     "n": "Leeds o empate"
+   }
+  },
+  "401879184": {
+   "t": 1798854078031,
+   "n1": 1798854078031,
+   "l": [
+    "Brentford en casa suele ir al frente, con Igor Thiago arriba, y le toca la peor defensa de la liga. Palace va a querer juntarse atrás y salir rápido con Yéremy Pino.",
+    "El problema de Palace es quién falta. Daichi Kamada, que había empezado todos los partidos, está suspendido, y era de los que más pases de gol daba. The Hard Tackle también da por fuera a Ismaïla Sarr y a Jean-Philippe Mateta. Así pierde al que conecta el medio con el ataque y a gente para hacer daño arriba. Brentford tampoco está entero: el club confirmó fuera a Nathan Collins, Rico Henry, Aaron Hickey y otros, pero casi todos los que vienen empezando están. Kevin Schade fue suplente en el último y puede repetir.",
+    "Me imagino a Brentford mandando sin arrasar. Lo que no cuadra es que le crean bastante más de lo que le meten, así que Palace puede tener sus ratos. Además los dos jugaron hace tres días, y las piernas pueden pesar al final."
+   ],
+   "f": {
+    "l": [
+     [
+      "Nathan Collins",
+      "rodilla"
+     ],
+     [
+      "Rico Henry",
+      "cadera y muslo"
+     ],
+     [
+      "Aaron Hickey",
+      "muslo"
+     ],
+     [
+      "Jannik Schuster",
+      "tobillo"
+     ],
+     [
+      "Callum Wilson",
+      "muslo"
+     ],
+     [
+      "Mathias Jensen",
+      "muslo"
+     ]
+    ],
+    "v": [
+     [
+      "Daichi Kamada",
+      "suspendido"
+     ],
+     [
+      "Ismaïla Sarr",
+      "ingle"
+     ],
+     [
+      "Jean-Philippe Mateta",
+      "muslo"
+     ],
+     [
+      "Cheick Doucouré",
+      "golpe"
+     ],
+     [
+      "Ben Chilwell",
+      "pantorrilla"
+     ],
+     [
+      "Honest Ahanor",
+      "muslo"
+     ],
+     [
+      "Quinten Timber",
+      "en duda, tobillo"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Brentford no suma lesionados nuevos; siguen fuera Collins, Henry, Hickey, Schuster y Wilson.",
+     "f": "Brentford FC",
+     "u": "https://www.brentfordfc.com/en/news/first-team-brentford-v-crystal-palace-premier-league-02-01-2027-team-news-fabio-carvalho"
+    },
+    {
+     "t": "Palace va sin Kamada por sanción y sin Sarr ni Mateta por lesión.",
+     "f": "The Hard Tackle",
+     "u": "https://thehardtackle.com/round-up/2027/01/02/brentford-vs-crystal-palace-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+    }
+   ],
+   "p": {
+    "id": "L",
+    "l": null,
+    "t": "Palace pierde a Kamada, que había empezado todos los partidos, y tampoco tendría a Sarr ni a Mateta, con la peor defensa de la liga y fuera de casa.",
+    "p": 0.607,
+    "c": 62,
+    "n": "Gana Brentford"
+   }
+  },
+  "401879185": {
+   "t": 1798854078031,
+   "n1": 1798854078031,
+   "l": [
+    "El primero contra el último, y en casa del primero. Arsenal va a tener la pelota y a empujar desde el arranque; en su cancha mete mucho más que fuera. Ipswich va a esperar atrás y a buscar una contra con Enciso o Fatawu.",
+    "A Ipswich le faltan Sasa Lukic y Exequiel Palacios, dos del medio que suelen empezar, según Sports Mole. Sin ellos le puede costar más cortar y salir jugando. Arsenal llega casi completo: Bukayo Saka está cerca de volver, pero sigue en duda. Lo que complica es el calendario: los dos jugaron hace tres días y Arsenal vuelve a jugar en tres, así que puede haber cambios, por ejemplo un descanso para Declan Rice.",
+    "Me imagino a Arsenal encerrándolo y metiendo el primero sin mucha demora. El riesgo es que, ya ganando, baje el ritmo pensando en el siguiente. En su último partido de liga en esta cancha, en 2024, apenas le ganó 1-0, aunque este Ipswich recibe más de dos goles por partido fuera."
+   ],
+   "f": {
+    "l": [
+     [
+      "Bukayo Saka",
+      "en duda, muslo"
+     ]
+    ],
+    "v": [
+     [
+      "Sasa Lukic",
+      "muslo"
+     ],
+     [
+      "Exequiel Palacios",
+      "muslo"
+     ],
+     [
+      "Darnell Furlong",
+      "rodilla"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Ipswich no tiene a Lukic, Palacios ni Furlong; en Arsenal la única duda es Saka.",
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/arsenal-vs-ipswich-injury-suspension-list-predicted-xis_612167.html"
+    },
+    {
+     "t": "Arteta ve a Saka muy cerca de volver si termina bien los entrenamientos.",
+     "f": "Fantasy Football Scout",
+     "u": "https://www.fantasyfootballscout.co.uk/2027/01/02/sakas-return-rices-fitness-artetas-fpl-gameweek-19-presser"
+    }
+   ],
+   "p": {
+    "id": "Lg2",
+    "l": null,
+    "t": "Arsenal llega casi completo y en casa, e Ipswich viene sin dos de sus mediocampistas y es de los que más goles recibe fuera.",
+    "p": 0.781,
+    "c": 80,
+    "n": "Arsenal mete 2 o más"
    }
   },
   "401879186": {
@@ -1371,82 +1596,6 @@
     "p": 0.681,
     "c": 67,
     "n": "Avalanche más de 2.5 goles"
-   }
-  },
-  "401893018": {
-   "t": 1798508353569,
-   "n1": 1798461591297,
-   "l": [
-    "Vancouver es el último de su división y está muy golpeado: no están Pettersson, su centro principal, ni DeBrusk, ni Chytil, ni Buium en la defensa, y ahora tampoco Bains. Ya era un equipo que tira poco, y sin ellos casi todo el ataque pasa por Boeser y Lekkerimaki, que sí están en la alineación prevista. El Pettersson que aparece ahí es el defensa, que se llama igual.",
-    "Los Kings vienen de ganarle 4-0 a Utah con dos goles de Kempe, que está en gran momento, y tienen a Panarin para crear. Van a querer el disco y meter tiros, porque a los Canucks les entran muchos. En la portería se espera a Forsberg, que viene de dejar en cero a Utah; Kuemper sigue lesionado. Atrás falta Mikey Anderson y entra Ceci. Haula se decide a última hora.",
-    "Lo que no cuadra es que Vancouver ya les ganó 3-2 en Los Ángeles este mes, con Forsberg en la portería, así que no es un paseo. Me imagino a los Kings mandando y a los Canucks aguantando, con pocas llegadas para hacer muchos goles. El portero de Vancouver no estaba confirmado en lo que leí."
-   ],
-   "f": {
-    "l": [
-     [
-      "Elias Pettersson",
-      "el centro, parte alta del cuerpo"
-     ],
-     [
-      "Jake DeBrusk",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Zeev Buium",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Filip Chytil",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Thatcher Demko",
-      "portero, cadera"
-     ],
-     [
-      "Arshdeep Bains",
-      "parte alta del cuerpo"
-     ]
-    ],
-    "v": [
-     [
-      "Darcy Kuemper",
-      "portero, lesionado"
-     ],
-     [
-      "Mikey Anderson",
-      "defensa, parte baja del cuerpo"
-     ],
-     [
-      "Erik Haula",
-      "en duda, se decide a última hora"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Bains también queda fuera de los Canucks y Fix-Wolansky entra en su lugar.",
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/los-angeles-kings-vancouver-canucks-game-preview-december-28-2026"
-    },
-    {
-     "t": "Se espera que Forsberg repita en la portería de los Kings; Haula se decide a última hora.",
-     "f": "LA Kings Insider",
-     "u": "https://lakingsinsider.com/2026/12/28/12-28-preview-anderson-to-ir-haula-ceci-to-play-revange-game-forsbergs-play-kempe-nhl-star/"
-    },
-    {
-     "t": "Mikey Anderson va a la lista de lesionados y Ceci vuelve a la defensa de los Kings.",
-     "f": "LA Kings Insider",
-     "u": "https://lakingsinsider.com/2026/12/28/12-28-preview-anderson-to-ir-haula-ceci-to-play-revange-game-forsbergs-play-kempe-nhl-star/"
-    }
-   ],
-   "p": {
-    "id": "UL",
-    "l": 3.5,
-    "t": "Los Canucks juegan sin Pettersson, DeBrusk, Chytil ni Bains y ya eran de los que menos tiran y menos goles hacen.",
-    "p": 0.733,
-    "c": 73,
-    "n": "Canucks menos de 3.5 goles"
    }
   },
   "401893019": {
@@ -3196,86 +3345,6 @@
     "p": 0.746,
     "c": 74,
     "n": "Wild más de 2.5 goles"
-   }
-  },
-  "401910209": {
-   "t": 1798508353569,
-   "n1": 1798461591297,
-   "l": [
-    "Golden State llega a Phoenix casi sin veteranos. Curry tiene un golpe en el hueso de la rodilla derecha: no juega hoy y van a ir viendo día a día. Tampoco van Draymond Green ni Horford, a los que cuidan por la espalda, ni Melton, por la rodilla. El peso queda en el novato Lendeborg, que viene de 28 puntos, y en Podziemski, con Brandon Williams, Gui Santos y Bassey como los otros titulares que se esperan. Además, jugaron anoche.",
-    "Phoenix va a buscar a Booker, que anda encendido y sale de titular junto a Bridges y Murray. Los otros dos puestos no están claros: una fuente pone a Dunn y Maluach, y otra a Kennard e Ighodaro. Sigue sin Dillon Brooks, que hace 17 puntos por juego, y por eso Lendeborg puede tener una buena noche.",
-    "Lo que no me deja tranquilo es que los Suns tampoco han sido sólidos: en Dallas perdieron una ventaja de 14 y en casa tienen marca perdedora. Aun así, me imagino a Phoenix sacando ventaja cuando a los Warriors se les acabe la banca y las piernas, más que un final apretado."
-   ],
-   "f": {
-    "l": [
-     [
-      "Dillon Brooks",
-      "rodilla izquierda, sigue semana a semana"
-     ],
-     [
-      "Koa Peat",
-      "tobillo"
-     ],
-     [
-      "Mark Williams",
-      "operado del hombro"
-     ]
-    ],
-    "v": [
-     [
-      "Stephen Curry",
-      "golpe en el hueso de la rodilla derecha"
-     ],
-     [
-      "Draymond Green",
-      "lo cuidan por la espalda"
-     ],
-     [
-      "Al Horford",
-      "lo cuidan por la espalda"
-     ],
-     [
-      "De'Anthony Melton",
-      "rodilla"
-     ],
-     [
-      "Jimmy Butler III",
-      "rodilla"
-     ],
-     [
-      "Moses Moody",
-      "rodilla"
-     ],
-     [
-      "Kristaps Porzingis",
-      "no está con el equipo"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Curry, Green, Horford y Melton están fuera; los Suns siguen sin Brooks, Peat ni Mark Williams.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/warriors-vs-suns-injury-report-203156099.html"
-    },
-    {
-     "t": "Booker, Bridges y Murray salen de titulares; Gillespie viene de la banca.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/warriors-vs-suns-injury-report-203156099.html"
-    },
-    {
-     "t": "Sin Curry, los Warriors han perdido sus siete juegos de visita, todos por 9 puntos o más.",
-     "f": "Squawka",
-     "u": "https://squawka.com/ca/news/nba/warriors-vs-suns-prediction-team-news"
-    }
-   ],
-   "p": {
-    "id": "L",
-    "l": null,
-    "t": "Los Warriors van sin Curry, Green, Horford ni Melton, jugaron anoche y han perdido los siete juegos de visita sin Curry.",
-    "p": 0.745,
-    "c": 75,
-    "n": "Gana Suns"
    }
   },
   "401910210": {
@@ -5397,12 +5466,12 @@
    }
   },
   "401910240": {
-   "t": 1798807224274,
+   "t": 1798854078031,
    "n1": 1798807224274,
    "l": [
-    "Boston llega en gran momento y con la mejor defensa de la liga. Lo que falta saber es si juega Jayson Tatum: está en duda por descanso, no por lesión, y mañana los Celtics vuelven a jugar, en Portland. Mitchell Robinson está igual. Si Tatum descansa, Boston pierde al que más anota y más reparte, y lo normal es que haga menos puntos, pero su defensa casi no cambia.",
-    "Utah es el que llega más golpeado. No tiene a Ace Bailey ni a Darryn Peterson, dos de los que más minutos juegan y más anotan, y por dentro tampoco están Jaxson Hayes ni Jusuf Nurkic. Le va a tocar a Keyonte George y a Lauri Markkanen cargar con el ataque; no encontré un aviso reciente que confirme a los dos. Sin esos centros, también puede sufrir cerca del aro.",
-    "Me imagino a Boston adelante desde temprano, aunque sin Tatum la cosa se aprieta. Lo que no cuadra es que Utah viene anotando bastante, y en Boston hace dos semanas metió 129. El otro peligro es que el juego se decida pronto y los suplentes anoten fácil al final."
+    "Ya es seguro: Jayson Tatum y Mitchell Robinson descansan hoy porque Boston vuelve a jugar mañana. Sin Tatum se va el que más anota y más reparte, así que lo normal es que los Celtics hagan menos puntos. Atrás no pierden tanto, y ahí es donde son los mejores de la liga. Derrick White y Paul George no salen en el reporte, y a Payton Pritchard le tocaría mover más la pelota.",
+    "Utah llega peor. No juegan Ace Bailey ni Darryn Peterson, dos de los que más anotan, y por dentro faltan Jaxson Hayes y Jusuf Nurkic. Keyonte George, Lauri Markkanen y Jaren Jackson Jr. no salen en el reporte y se espera que empiecen. Son los que van a cargar con todo contra una defensa que casi no regala tiros.",
+    "Me imagino a Boston adelante casi todo el juego, pero con menos puntos que otras noches. Lo que no cuadra es que Utah le metió 129 en Boston hace dos semanas y suele cerrar bien el último cuarto. Si se suelta con los triples, la cosa cambia."
    ],
    "f": {
     "l": [
@@ -5430,39 +5499,39 @@
     "v": [
      [
       "Jayson Tatum",
-      "en duda, descanso"
+      "descanso"
      ],
      [
       "Mitchell Robinson",
-      "en duda, descanso"
+      "descanso"
      ],
      [
       "Devin Carter",
-      "en duda, muñeca; poco probable"
+      "muñeca"
      ]
     ]
    },
    "n": [
     {
-     "t": "Jayson Tatum y Mitchell Robinson están en duda por descanso; Devin Carter difícilmente juega por la muñeca.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/boston-celtics-two-key-players-002827450.html"
+     "t": "Tatum y Robinson descansan hoy: es el primero de dos juegos en días seguidos.",
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/nba/celtics/onsi/celtics-rest-two-key-players-vs-banged-up-jazz-3-things-that-matter-most-injury-report-01mb9q809cw1"
     },
     {
-     "t": "Boston juega otra vez el sábado en Portland, y Utah ya descartó a Bailey, Green, Hayes y Nurkic.",
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/boston-celtics/celtics-jayson-tatum-injury-update-jazz/"
+     "t": "Utah no tiene a Bailey, Peterson, Green, Hayes ni Nurkic.",
+     "f": "Boston Sports Journal",
+     "u": "https://www.bostonsportsjournal.com/live/bsj-live-coverage-celtics-at-jazz-930-pm-a-short-handed-squad"
     }
    ],
    "p": {
     "id": "UL",
     "l": 114.5,
-    "t": "Utah juega sin Bailey ni Peterson, dos de sus principales anotadores, contra la mejor defensa de la liga, y eso vale juegue o no Tatum.",
-    "p": 0.702,
-    "c": 71,
+    "t": "Utah juega sin Bailey ni Peterson, dos de los que más anotan, contra la mejor defensa de la liga.",
+    "p": 0.732,
+    "c": 74,
     "n": "Jazz menos de 114.5 puntos"
    }
   }
  },
- "hecho": 1798850383486
+ "hecho": 1798854078031
 }
