@@ -79,80 +79,72 @@
    ]
   },
   "401875014": {
-   "t": 1798851648097,
+   "t": 1798894950986,
    "n1": 1798851648097,
    "j": {
     "id": "XV",
     "l": null
    },
    "v": "pasa",
-   "c": "Lazio apunta a salir con todos los suyos de arriba",
-   "m": "Zaccagni, Isaksen y Noslin salen en las alineaciones probables y Fiorentina pierde a Oulaï. En contra: Lazio mete bastante más de lo que crea.",
+   "c": "Lazio sale con todos sus titulares importantes",
+   "m": "La alineación oficial de Lazio trae a Zaccagni, Isaksen, Noslin y Frattesi. Fiorentina también sale completa, pero eso no alcanza para tumbarla.",
    "d": [
     [
-     "Lazio",
-     "Se espera casi el mismo equipo que le ganó la Supercopa a Inter. Faltan Doekhi y Sutalo en la defensa, y Rovella está tocado."
+     "Alineación de Lazio",
+     "Ya es oficial: Mandas en el arco y adelante Isaksen, Noslin y Zaccagni. No falta ninguno de los que más pesan."
     ],
     [
-     "Fiorentina",
-     "Oulaï está suspendido y entraría Fagioli. De Gea, Pellegrino y Njie apuntan a empezar; Gonçalves y João Mário están en duda."
-    ],
-    [
-     "El precio",
-     "Subió mucho hacia Lazio. No encontré una noticia que lo explique sola; puede ser la Supercopa y la suspensión de Oulaï."
+     "Alineación de Fiorentina",
+     "También oficial: De Gea, Jimenez, Pellegrino y Njie empiezan. Mastantuono no es titular."
     ],
     [
      "Lo que va en contra",
-     "Lazio no le ganó en los últimos cinco entre ellos, y Fiorentina defiende mejor de lo que dicen los goles que recibe."
+     "Lazio mete más de lo que valen sus ocasiones y en los cruces recientes Fiorentina le ha ganado varias veces."
     ]
    ],
    "n": [
     {
-     "f": "Sky Sport",
-     "u": "https://sport.sky.it/calcio/serie-a/2027/01/01/fiorentina-lazio-probabili-formazioni-17-giornata"
+     "f": "Viola News",
+     "u": "https://www.violanews.com/partite/formazioni-ufficiali/fiorentina-lazio-formazioni-ufficiali-mastantuono-out-ci-sono-dodo-e-fagioli/"
     },
     {
-     "f": "SerieANews",
-     "u": "https://www.serieanews.com/2027/01/01/fiorentina-lazio-gattuso-verso-gli-stessi-undici-della-supercoppa/"
+     "f": "Gianluca Di Marzio",
+     "u": "https://www.gianlucadimarzio.com/news-calcio/fiorentina-lazio-formazioni-ufficiali-17a-giornata-serie-a-news-501398"
     }
    ]
   },
   "401875042": {
-   "t": 1798851648097,
+   "t": 1798894950986,
    "n1": 1798851648097,
    "j": {
     "id": "LX",
     "l": null
    },
    "v": "pasa",
-   "c": "Torino recupera a Comuzzo y Venezia no ha ganado fuera",
-   "m": "A Torino le faltan Mandragora e Ismajli, pero Perri, Coco y Adams apuntan a empezar. Venezia pierde a Juan Jesus y casi no mete fuera.",
+   "c": "Venezia casi no mete y pierde a un central titular",
+   "m": "Juan Jesus está suspendido en Venezia. A Torino le faltan Ismajli y Mandragora, pero Perri, Coco y Adams salen en las alineaciones probables.",
    "d": [
     [
-     "Torino",
-     "Comuzzo vuelve de suspensión. Mandragora, Ismajli y Belghali están lesionados y Zapata es duda. Sin Mandragora pierde a un medio que también mete goles."
+     "Bajas de Torino",
+     "Ismajli y Mandragora están lesionados del muslo y Zapata está en duda. Sin Mandragora pierde algo de gol desde el medio."
     ],
     [
-     "Venezia",
-     "Juan Jesus está suspendido y entraría Bella-Kotchap o Moreno atrás. Sohm es duda; Yeboah y Perez ya se recuperaron de la gripe."
+     "Bajas de Venezia",
+     "Juan Jesus cumple suspensión y Sverko está lesionado. Sin su central habitual, atrás podría quedar más flojo."
     ],
     [
-     "Lo que va en contra",
-     "Venezia crea el doble de lo que mete y viene de ganarle a Monza. Torino solo ganó uno de sus últimos cinco."
+     "Sin confirmar",
+     "Al revisar solo encontré alineaciones probables, no las oficiales."
     ]
    ],
    "n": [
-    {
-     "f": "CuoreToro",
-     "u": "https://www.cuoretoro.it/news/217308368390/torino-venezia-probabili-formazioni-aggiornate"
-    },
     {
      "f": "365Scores",
      "u": "https://www.365scores.com/it/news/serie-a/torino-venezia-abate-senza-tre-titolari-zapata-in-dubbio/"
     },
     {
-     "f": "Sky Sport",
-     "u": "https://sport.sky.it/calcio/serie-a/2027/01/01/torino-venezia-probabili-formazioni-17-giornata"
+     "f": "Pazzi di Fanta",
+     "u": "https://www.pazzidifanta.com/news/torino-probabile-formazione-venezia-serie-a-news-2026-2027-461748"
     }
    ]
   },
@@ -1641,6 +1633,41 @@
     }
    ]
   },
+  "401893053": {
+   "t": 1798894950986,
+   "n1": 1798894950986,
+   "j": {
+    "id": "PV",
+    "l": 1.5
+   },
+   "v": "pasa",
+   "c": "Wild jugó ayer de visita y hoy puede salir el suplente",
+   "m": "Minnesota ganó anoche 5-2 en Pittsburgh y hoy repite en casa, mientras Blues descansó. Thomas y Snuggerud no salen con lesión.",
+   "d": [
+    [
+     "Cansancio",
+     "Es cierto: Wild jugó el viernes en Pittsburgh y viajó para jugar hoy en su casa."
+    ],
+    [
+     "Porteros",
+     "Sin confirmar. Wallstedt estaba previsto para ayer, así que hoy puede tocarle a Gustavsson. En Blues se espera a Binnington, que tampoco viene parando bien."
+    ],
+    [
+     "Lo que va en contra",
+     "Wild tira bastante más que sus rivales y Quinn Hughes metió dos goles anoche."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Inside The Rink",
+     "u": "https://insidetherink.com/nhl-game-preview-st-louis-blues-at-minnesota-wild-with-line-combinations-01-02-2027/"
+    },
+    {
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nhl/articles/game-preview-minnesota-wild-pittsburgh-120000025.html"
+    }
+   ]
+  },
   "401910211": {
    "t": 1798585275682,
    "n1": 1798549237421,
@@ -2716,7 +2743,81 @@
      "u": "https://cavaliersnation.com/2027/01/01/cavs-vs-hornets-injury-report-jarrett-allen-jaylon-tyson-questionable/"
     }
    ]
+  },
+  "401910242": {
+   "t": 1798894950986,
+   "n1": 1798894950986,
+   "j": {
+    "id": "PL",
+    "l": 2.5
+   },
+   "v": "pasa",
+   "c": "Jokic y Murray sin lesión; a Knicks también le faltan piezas",
+   "m": "A Denver le faltan Hachimura y Derrick Jones, pero Jokic y Murray no salen en la lista de lesionados. En Knicks, Anunoby está en duda y Shamet casi descartado.",
+   "d": [
+    [
+     "Bajas de Denver",
+     "Hachimura y Derrick Jones no juegan. Con menos aleros, Denver puede sufrir para defender por fuera y tener menos banca."
+    ],
+    [
+     "Bajas de Knicks",
+     "McBride y Clarkson están fuera, Shamet es dudoso y Anunoby está en duda por el dedo del pie. Si falta Anunoby, pierden a uno de sus mejores defensores."
+    ],
+    [
+     "Lo que va en contra",
+     "Brunson ya no sale con problema físico y Knicks suele ganar el último cuarto, donde Denver se cae."
+    ],
+    [
+     "Cómo llegan",
+     "Knicks perdió el jueves en Phoenix por 19. Ayer no jugó."
+    ]
+   ],
+   "n": [
+    {
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/injuries"
+    },
+    {
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/new-york-knicks/knicks-og-anunoby-injury-update-nuggets-nikola-jokic/"
+    }
+   ]
+  },
+  "401910244": {
+   "t": 1798894950986,
+   "n1": 1798894950986,
+   "j": {
+    "id": "UL",
+    "l": 119.5
+   },
+   "v": "pasa",
+   "c": "Porter en duda y Pelicans viene anotando poco",
+   "m": "Zion está probable, pero Porter sigue en duda por enfermedad. Lo que va en contra es que Miami viene dejando anotar mucho.",
+   "d": [
+    [
+     "Quién juega en Pelicans",
+     "Zion y Bey están probables; Porter y Herbert Jones, en duda. Si falta Porter, se pierde a uno de los que más anotan."
+    ],
+    [
+     "Lo que va en contra",
+     "La defensa de Miami es de las más flojas y sus últimos rivales han anotado mucho. Con Zion y Porter juntos, Pelicans tendría más con qué."
+    ],
+    [
+     "Cómo llegan",
+     "El 30 de diciembre Pelicans se quedó en 97 contra Detroit, con Zion en la cancha."
+    ]
+   ],
+   "n": [
+    {
+     "f": "ESPN",
+     "u": "https://www.espn.com/nba/injuries"
+    },
+    {
+     "f": "FOX Sports 940",
+     "u": "https://foxsports940.iheart.com/content/2027-01-02-heat-vs-pelicans-injury-report-jan-2/"
+    }
+   ]
   }
  },
- "hecho": 1798891266707
+ "hecho": 1798894950986
 }
