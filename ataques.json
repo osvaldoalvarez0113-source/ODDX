@@ -149,41 +149,37 @@
    ]
   },
   "401875076": {
-   "t": 1798862432934,
+   "t": 1798905757476,
    "n1": 1798862432934,
    "j": {
     "id": "bt",
     "l": null
    },
    "v": "pasa",
-   "c": "Roma sin Mancini ni Hermoso; Frosinone ataca completo",
-   "m": "A Roma le faltan dos centrales habituales y Malen sale de inicio. El riesgo es que Roma suele cerrar bien su arco en casa, pero no alcanza para tumbarla.",
+   "c": "Los dos salen con su ataque; a Roma le falta media defensa",
+   "m": "Malen empieza y Frosinone conserva a los de arriba. El riesgo es Roma, que se quedó sin gol en tres de sus últimos cinco.",
    "d": [
     [
-     "Defensa de Roma",
-     "Mancini y Hermoso no están y Ghilardi entra atrás. Puede dar más espacio a Frosinone."
+     "Bajas de Roma",
+     "Mancini, Hermoso y Molina no están en la lista. Sin esos defensas habituales, es posible que Frosinone encuentre más espacio."
     ],
     [
-     "Los que meten",
-     "Malen y Dybala apuntan a titulares en Roma; Calò, Schmid y Ghedjemis en Frosinone."
+     "Los que atacan",
+     "La prensa italiana pone a Malen con Soulé y Mora, y Dybala en la banca. En Frosinone van Ghedjemis, Schmid, Kvernadze y Raimondo."
     ],
     [
-     "Frosinone atrás",
-     "Vuelve Monterisi, que cumplió sanción, y falta Oyono por lesión."
-    ],
-    [
-     "Lo que va en contra",
-     "Roma se quedó sin gol en 3 de sus últimos 5 y Frosinone mete menos fuera que en casa."
+     "En contra",
+     "Svilar sigue en el arco y Roma dejó en cero al rival en 7 de 16. Frosinone mete bastante menos fuera."
     ]
    ],
    "n": [
     {
-     "f": "Sky Sport Italia",
-     "u": "https://sport.sky.it/calcio/serie-a/2027/01/01/roma-frosinone-probabili-formazioni-17-giornata"
+     "f": "Virgilio Sport",
+     "u": "https://www.virgilio.it/sport/roma-frosinone-formazioni-ufficiali-le-scelte-di-gasperini-su-dybala-e-wesley-986378"
     },
     {
-     "f": "Tuttosport",
-     "u": "https://www.tuttosport.com/news/calcio/serie-a/2027/01/01-153614072/roma-frosinone_probabili_formazioni_e_diretta_dove_si_vede_in_tv_e_streaming"
+     "f": "Napoli Magazine",
+     "u": "https://www.napolimagazine.com/calcio/articolo/roma-i-20-convocati-di-gasperini-per-il-match-contro-il-frosinone-02-01-2027"
     }
    ]
   },
@@ -909,41 +905,33 @@
    ]
   },
   "401882748": {
-   "t": 1798862432934,
+   "t": 1798905757476,
    "n1": 1798862432934,
    "j": {
-    "id": "Vg1",
+    "id": "h05",
     "l": null
    },
    "v": "pasa",
-   "c": "Budimir está disponible y apunta a titular",
-   "m": "Osasuna pierde a Moncayola y Boyomo por sanción, pero conserva a su goleador y a los que lo surten. Real Sociedad recibe muchos goles.",
+   "c": "Los goleadores apuntan a salir y Osasuna sufre atrás fuera",
+   "m": "Oyarzabal, Sucic y Budimir aparecen en el once probable. No encontré una razón seria para esperar un primer tiempo sin goles.",
    "d": [
     [
-     "El goleador",
-     "Budimir, con 10 goles, sale en los onces probables y no aparece lesionado."
+     "Quién juega",
+     "La alineación probable trae a Oyarzabal, Sucic, Kubo y Guedes por un lado y a Budimir por el otro. La oficial no la vi."
     ],
     [
-     "Baja que OVA no contó",
-     "Moncayola también está sancionado. Sin él podría costarle más sacar la pelota del medio; Torró apunta a entrar."
+     "Atrás",
+     "Osasuna no tiene a Boyomo, suspendido, y fuera recibe unos tres goles por partido."
     ],
     [
-     "El precio",
-     "Subió Real Sociedad. Las dos sanciones de Osasuna podrían explicarlo, pero no vi una noticia que lo confirme."
-    ],
-    [
-     "Lo que va en contra",
-     "Osasuna perdió 0-5 en su última salida de liga, contra Real Madrid."
+     "Lo que no pude ver",
+     "Los promedios de goles son del partido entero; no encontré cuántas veces llegan sin goles al descanso."
     ]
    ],
    "n": [
     {
-     "f": "OnceProbable",
-     "u": "https://onceprobable.com/equipo/osasuna"
-    },
-    {
-     "f": "The Hard Tackle",
-     "u": "https://thehardtackle.com/round-up/2027/01/01/real-sociedad-vs-osasuna-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+     "f": "Futeros",
+     "u": "https://futeros.com/real-sociedad-osasuna-alineaciones-probables-horario-y-donde-ver-el-partido/"
     }
    ]
   },
@@ -1770,6 +1758,45 @@
     {
      "f": "Yahoo Sports",
      "u": "https://sports.yahoo.com/nhl/articles/game-preview-minnesota-wild-pittsburgh-120000025.html"
+    }
+   ]
+  },
+  "401893056": {
+   "t": 1798905757476,
+   "n1": 1798905757476,
+   "j": {
+    "id": "L",
+    "l": null
+   },
+   "v": "dato",
+   "c": "No se sabe si juega Oettinger, el portero titular de Dallas",
+   "m": "Oettinger se sintió mal el jueves y no está confirmado para hoy. Sin él saldría DeSmith, y ya faltan Robertson y Rantanen.",
+   "d": [
+    [
+     "El portero",
+     "Estuvo enfermo y ni se sentó en la banca contra Rangers. Su técnico dijo que había que ver cómo seguía; no vi confirmación para hoy."
+    ],
+    [
+     "El suplente",
+     "DeSmith jugó ese partido y Dallas perdió recibiendo cinco goles."
+    ],
+    [
+     "El ataque",
+     "Robertson y Rantanen están en la lista de lesionados: faltan dos de los que más producen."
+    ],
+    [
+     "A favor de Dallas",
+     "Chicago es de los que menos anota y de los que más recibe, y jugó ayer. Si sale Oettinger, la jugada se ve mejor."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Dallas Sports Journal",
+     "u": "https://dallassportsjournal.com/jake-oettinger-arttu-hyry-status-stars-rangers/"
+    },
+    {
+     "f": "Hockey.com",
+     "u": "https://www.hockey.com/news/jake-oettinger-stays-off-stars-bench-against-rangers-xd0fwr"
     }
    ]
   },
@@ -2918,7 +2945,77 @@
      "u": "https://foxsports940.iheart.com/content/2027-01-02-heat-vs-pelicans-injury-report-jan-2/"
     }
    ]
+  },
+  "401910245": {
+   "t": 1798905757476,
+   "n1": 1798905757476,
+   "j": {
+    "id": "PV",
+    "l": 14.5
+   },
+   "v": "pasa",
+   "c": "Dallas ganó ayer sin Flagg y a Hawks le falta Johnson",
+   "m": "Flagg sigue en duda por el brazo, pero Dallas ganó ayer en Houston sin él. Atlanta tendría que ganar por mucho sin su mejor hombre.",
+   "d": [
+    [
+     "Flagg en duda",
+     "Pasó a día a día y el equipo no ha dicho si juega. Sin él Dallas pierde anotación, pero ayer ganó por 10 sin él."
+    ],
+    [
+     "Hawks",
+     "Jalen Johnson está fuera por el tobillo, y tampoco están Wiggins ni Landale. Falta el que más reparte y rebotea."
+    ],
+    [
+     "En contra",
+     "Dallas jugó ayer y Atlanta descansó. Irving, Gafford y Martin siguen sin confirmar, y Washington está fuera."
+    ]
+   ],
+   "n": [
+    {
+     "f": "IBTimes",
+     "u": "https://www.ibtimes.com.au/nba-injury-report-curry-davis-flagg-tatum-george-1882775"
+    },
+    {
+     "f": "iHeart",
+     "u": "https://am1300thezone.iheart.com/content/2027-01-02-mavericks-vs-hawks-injury-report-jan-2/"
+    }
+   ]
+  },
+  "401910246": {
+   "t": 1798905757476,
+   "n1": 1798905757476,
+   "j": {
+    "id": "PV",
+    "l": 1.5
+   },
+   "v": "pasa",
+   "c": "Doncic y Reaves no salen en la lista de lesionados",
+   "m": "Lakers llega con sus dos figuras y Chicago tiene en duda al que reparte el juego. La única duda que pesa en Lakers es Kessler.",
+   "d": [
+    [
+     "Lakers",
+     "Doncic y Reaves no aparecen en el reporte y Grimes está disponible. Kessler está en duda por enfermedad."
+    ],
+    [
+     "Si falta Kessler",
+     "Es el que más rebotea, y por ahí Chicago podría anotar más. Tampoco jugó el jueves y Lakers ganó."
+    ],
+    [
+     "Bulls",
+     "Giddey está en duda por la espalda y Jalen Smith sigue fuera por la pantorrilla."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Lakers Daily",
+     "u": "https://lakersdaily.com/walker-kessler-questionable-as-lakers-release-full-injury-report-vs-bulls/"
+    },
+    {
+     "f": "Heavy",
+     "u": "https://heavy.com/sports/nba/chicago-bulls/injury-report-vs-lakers-january-2/"
+    }
+   ]
   }
  },
- "hecho": 1798902298123
+ "hecho": 1798905757476
 }
