@@ -104,6 +104,89 @@
     "n": "Bengals más de 24.5 puntos"
    }
   },
+  "401873158": {
+   "t": 1798889996706,
+   "n1": 1798889996706,
+   "l": [
+    "Los Chiefs se juegan acercarse a los playoffs, y los Chargers ya no se juegan nada con 3 ganados y 12 perdidos. Mahomes entrenó completo toda la semana y salió sin aviso en el reporte; Herbert ni aparece en la lista de lesionados. Kansas City va a querer correr con Walker y dejar que su defensa, de las mejores de la liga, haga el resto.",
+    "El choque que decide es el ataque de los Chargers, de los peores, contra esa defensa. Tre' Harris está en duda por la espalda, y si falta, a Herbert le queda un receptor menos además de McConkey. Atrás no juegan Henley, que es de los que más taclean, ni Tart en la línea, así que por el centro les pueden correr más.",
+    "Lo que no cuadra: los Chiefs también llegan tocados y han perdido 3 de sus últimos 5, sin pasar de 20 puntos en ninguno. No tienen a Worthy ni a su pateador Butker, y no encontré quién patea por él; eso puede costarles puntos cerca de la zona. Sneed está en duda en la esquina. Me imagino un juego controlado por los Chiefs, más por su defensa que por una lluvia de puntos."
+   ],
+   "f": {
+    "l": [
+     [
+      "Daiyan Henley",
+      "rodilla"
+     ],
+     [
+      "Isaiah World",
+      "rodilla"
+     ],
+     [
+      "Teair Tart",
+      "muslo, lista de lesionados"
+     ],
+     [
+      "Tre' Harris",
+      "en duda"
+     ],
+     [
+      "Deane Leonard",
+      "en duda"
+     ]
+    ],
+    "v": [
+     [
+      "Xavier Worthy",
+      "hombro"
+     ],
+     [
+      "Harrison Butker",
+      "motivo personal"
+     ],
+     [
+      "Jadon Canady",
+      "hombro"
+     ],
+     [
+      "Felix Anudike-Uzomah",
+      "codo"
+     ],
+     [
+      "Bryson Eason",
+      "motivo personal"
+     ],
+     [
+      "L'Jarius Sneed",
+      "en duda"
+     ],
+     [
+      "R Mason Thomas",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Mahomes entrenó completo y no tiene aviso; Butker y Worthy no juegan",
+     "f": "Chiefs.com",
+     "u": "https://www.chiefs.com/news/week-17-injury-report-chiefs-vs-chargers-x3851"
+    },
+    {
+     "t": "Henley no juega; Tre' Harris y Leonard están en duda",
+     "f": "Chargers.com",
+     "u": "https://www.chargers.com/news/chiefs-injury-report-week-17-2026"
+    }
+   ],
+   "p": {
+    "id": "UL",
+    "l": 24.5,
+    "t": "Uno de los peores ataques de la liga, con Tre' Harris en duda, choca con una de las mejores defensas, y solo pasó de esa marca en 1 de sus últimos 5.",
+    "p": 0.765,
+    "c": 79,
+    "n": "Chargers menos de 24.5 puntos"
+   }
+  },
   "401873160": {
    "t": 1798886485111,
    "n1": 1798886485111,
@@ -428,6 +511,56 @@
     "n": "Cagliari o empate"
    }
   },
+  "401875076": {
+   "t": 1798889996706,
+   "n1": 1798889996706,
+   "l": [
+    "La Roma va a tener la pelota y a atacar por afuera, con Soulé cerca de Malen, que lleva 14 goles y sale de titular en todas las alineaciones probables. En su casa ha ganado 6 de 8 y enfrente tiene una defensa que fuera recibe más de dos goles por partido. Ahí tiene de dónde meter.",
+    "Lo que la complica es atrás. Molina no está, por un problema muscular en la pierna derecha, y Mancini y Hermoso están entre la duda y la baja: unos medios los dan por ausentes y otro todavía pone a Hermoso de titular. Con la defensa armada con lo que hay, puede que les lleguen más. Wesley vuelve de una lesión y tampoco coinciden en si arranca. Además, un medio dice que Gasperini está sancionado y no se sienta en la banca; otros lo ponen como técnico sin aclararlo.",
+    "Frosinone no viene a encerrarse: llega mucho y metió en sus últimos 5, con Calò y Schmid, que han sido titulares siempre. Ojo, que fuera de su casa mete bastante menos y en general mete más de lo que crea. La Roma perdió sus últimos 3 de liga, así que tampoco llega tranquila. Me imagino a la Roma arriba en el juego, pero con sustos."
+   ],
+   "f": {
+    "l": [
+     [
+      "Nahuel Molina",
+      "lesión muscular en la pierna derecha"
+     ],
+     [
+      "Gianluca Mancini",
+      "en duda"
+     ],
+     [
+      "Mario Hermoso",
+      "en duda"
+     ],
+     [
+      "Wesley",
+      "en duda"
+     ]
+    ],
+    "v": []
+   },
+   "n": [
+    {
+     "t": "Molina tiene una lesión muscular y Mancini y Hermoso llegan con problemas; Gasperini cumple sanción",
+     "f": "Romanews",
+     "u": "https://www.romanews.eu/roma-frosinone-le-probabili-formazioni-e-dove-vederla/"
+    },
+    {
+     "t": "Los diarios dan por ausentes a Molina, Mancini y Hermoso, y dudan entre Mora y Dybala",
+     "f": "Forzaroma",
+     "u": "https://www.forzaroma.info/news-as-roma/roma-frosinone-le-probabili-formazioni-dei-quotidiani-dubbio-difesa-in-avanti-mora-o-dybala/"
+    }
+   ],
+   "p": {
+    "id": "Vg1",
+    "l": null,
+    "t": "La Roma no tiene a Molina y puede salir sin Mancini ni Hermoso, contra un Frosinone que llega mucho y se espera con Calò, Schmid y sus atacantes.",
+    "p": 0.769,
+    "c": 76,
+    "n": "Frosinone mete gol"
+   }
+  },
   "401876367": {
    "t": 1798857805751,
    "n1": 1798857805751,
@@ -484,12 +617,12 @@
    }
   },
   "401878728": {
-   "t": 1798843160933,
+   "t": 1798890011068,
    "n1": 1798843160933,
    "l": [
-    "Brighton va a querer la pelota y empujar desde el principio, como hace siempre en su casa, donde ha ganado 6 de 8. Recupera a Boscagli, que faltó al último, y conserva a Gross y a De Cuyper, que son los que más pases de gol dan. El choque que decide es ese: el mejor ataque de la liga contra una defensa del United que recibe casi dos goles por partido.",
-    "Al United le falta Andrey Santos, suspendido, y Mount estará fuera unas semanas. Sin Santos, lo que esperan varios medios es que Tielemans baje a jugar junto a Mainoo; puede que así protejan menos el centro, justo por donde entra Gross. Cunha está en duda y Lisandro Martínez podría volver, aunque ninguna alineación probable lo pone de titular. Arriba siguen Bruno Fernandes, Mbeumo y Rashford, suficientes para hacer daño a la contra.",
-    "Lo que no cuadra: a Brighton le crean más de lo que le meten, así que su arco en cero engaña un poco. Además, su técnico avisó que Gross y Vuskovic van a necesitar descanso en algún momento, sin decir cuándo. Me imagino a Brighton mandando y al United con sus ratos, pero sufriendo para llevárselo: fuera de casa no ha ganado ninguno de 9. Las alineaciones todavía no salen."
+    "Ya salieron las alineaciones. Brighton va a querer la pelota y empujar desde el principio, como hace siempre en su casa, donde ha ganado 6 de 8. Juegan Gross, De Cuyper y Boscagli, que vuelve; Ayari, que suele ser titular, arranca en la banca. El choque que decide es ese: el mejor ataque de la liga contra una defensa del United que recibe casi dos goles por partido.",
+    "Al United se le cayó Luke Shaw a última hora, por enfermedad, y entran Dalot y Lisandro Martínez. Sin su lateral de siempre, puede que les duela más por ese lado. Tampoco están Cunha, Mount ni Andrey Santos, este por sanción, así que Tielemans juega junto a Mainoo y el centro puede quedar menos protegido, justo por donde entra Gross. Arriba siguen Bruno Fernandes, Mbeumo y Rashford, suficientes para hacer daño a la contra.",
+    "Lo que no cuadra: a Brighton le crean más de lo que le meten, así que su arco en cero engaña un poco. Me imagino a Brighton mandando y al United con sus ratos, pero sufriendo para llevárselo: fuera de casa no ha ganado ninguno de 9."
    ],
    "f": {
     "l": [
@@ -512,46 +645,45 @@
     ],
     "v": [
      [
+      "Luke Shaw",
+      "enfermo"
+     ],
+     [
+      "Matheus Cunha",
+      "fuera de la lista; un medio dice que lesionado"
+     ],
+     [
+      "Mason Mount",
+      "lesión"
+     ],
+     [
       "Andrey Santos",
       "suspendido"
      ],
      [
-      "Mason Mount",
-      "lesión; fuera unas semanas"
-     ],
-     [
-      "Matheus Cunha",
-      "en duda"
-     ],
-     [
       "Lisandro Martínez",
-      "en duda"
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "El técnico de Brighton confirmó que Boscagli puede jugar, que Dunk sigue fuera y que Gross y Vuskovic necesitarán un descanso en algún momento.",
-     "f": "Brighton",
-     "u": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-manchester-united-press-conference"
+     "t": "Luke Shaw se pierde el partido por enfermedad y Cunha tampoco está en la lista",
+     "f": "The Peoples Person",
+     "u": "https://thepeoplesperson.com/2027/01/02/luke-shaw-out-as-man-united-confirm-xi-vs-brighton-hove-albion-326772/"
     },
     {
-     "t": "Santos no juega por suspensión y se espera que Tielemans baje junto a Mainoo; Cunha solo sería titular si llega bien.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/soccer/articles/manchester-united-predicted-xi-brighton-170000011.html"
-    },
-    {
-     "t": "Mount estará fuera unas semanas en el United.",
-     "f": "Last Word on Sports",
-     "u": "https://lastwordonsports.com/football/2027/01/01/brighton-vs-manchester-united-predicted-lineups-jan/"
+     "t": "El United hace dos cambios: entran Dalot y Lisandro Martínez",
+     "f": "Man Utd News",
+     "u": "https://manutdnews.com/confirmed-man-united-xi-vs-brighton-pochettino-makes-two-changes-diallo-snubbed-again-shaw-out"
     }
    ],
    "p": {
     "id": "LX",
     "l": null,
-    "t": "El United no ha ganado ninguno de 9 fuera y llega sin Santos, suspendido, ni Mount, a casa de un Brighton que recupera a Boscagli.",
-    "p": 0.766,
-    "c": 77,
+    "t": "El United llega sin Shaw, Cunha ni Santos, no ha ganado fuera en 9 intentos, y Brighton sale con Gross y casi todo lo suyo.",
+    "p": 0.78,
+    "c": 79,
     "n": "Brighton o empate"
    }
   },
@@ -2038,6 +2170,73 @@
     "p": 0.724,
     "c": 73,
     "n": "Más de 1.5"
+   }
+  },
+  "401882754": {
+   "t": 1798889996706,
+   "n1": 1798889996706,
+   "l": [
+    "El Barcelona va a tener la pelota casi todo el rato y a meter al Espanyol en su área. La noticia es que Lamine Yamal vuelve después de perderse casi todo diciembre por una lesión muscular. Flick dijo que está para jugar, pero no aclaró si arranca. Raphinha, con 24 goles, sale de titular en todas las alineaciones probables.",
+    "Joan García puede jugar, con máscara por una fractura en la nariz. Falta Gerard Martín, suspendido, y lo esperado es que Cancelo cubra ese lado; como le gusta irse arriba, puede que ahí quede espacio para correr. Por ahí y con Roberto Fernández, que lleva 9 goles, es como el Espanyol puede hacer daño.",
+    "El Espanyol no tiene a Expósito, por el hombro, y se espera que salga con tres o cinco atrás. Lleva 7 sin perder y recibe poco, así que no va a ser un paseo desde el minuto uno. Pero en su casa solo ha ganado 1 de 8, y el Barcelona ganó sus 8 de visita. Me imagino al Espanyol aguantando un rato y al Barcelona abriéndolo después. Ojo: el Barcelona mete más de lo que crea, y eso suele bajar."
+   ],
+   "f": {
+    "l": [
+     [
+      "Edu Expósito",
+      "hombro"
+     ],
+     [
+      "Álex Calatrava",
+      "lesión"
+     ],
+     [
+      "Gabriel Moscardo",
+      "lesión"
+     ]
+    ],
+    "v": [
+     [
+      "Gerard Martín",
+      "suspendido"
+     ],
+     [
+      "Frenkie de Jong",
+      "no está para este partido"
+     ],
+     [
+      "Andreas Christensen",
+      "no está para este partido"
+     ],
+     [
+      "Lamine Yamal",
+      "disponible"
+     ],
+     [
+      "Joan García",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Flick confirmó que Yamal puede volver y que Joan García está disponible con máscara",
+     "f": "La Grada",
+     "u": "https://lagrada.org/espanyol-fc-barcelona-posibles-onces-alineaciones-derbi-sarabia-flick-2027/"
+    },
+    {
+     "t": "Expósito, Calatrava y Moscardo son baja en el Espanyol",
+     "f": "El Liberal",
+     "u": "https://www.elliberal.cat/2027/01/02/alineaciones-probables-para-el-rcd-espanyol-fc-barcelona/"
+    }
+   ],
+   "p": {
+    "id": "o25",
+    "l": null,
+    "t": "Vuelve Yamal y Raphinha se espera de titular en el mejor ataque de la liga, que fuera de casa ha ganado sus 8 partidos con mucha diferencia.",
+    "p": 0.764,
+    "c": 79,
+    "n": "Más de 2.5"
    }
   },
   "401891812": {
@@ -5951,5 +6150,5 @@
    }
   }
  },
- "hecho": 1798886485111
+ "hecho": 1798890011068
 }
