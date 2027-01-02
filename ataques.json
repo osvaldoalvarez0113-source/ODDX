@@ -1610,37 +1610,29 @@
    ]
   },
   "401893050": {
-   "t": 1798902298123,
+   "t": 1798913398715,
    "n1": 1798902298123,
    "j": {
-    "id": "M",
-    "l": 5.5
+    "id": "GL",
+    "l": 2.5
    },
    "v": "pasa",
-   "c": "Los dos vienen de partidos con muchos goles y sin bajas grandes",
-   "m": "Washington metió ocho en su último juego y Ottawa seis. En contra: si sale Ullmark, es de los porteros que mejor están parando.",
+   "c": "Ojo: ataja Ullmark, pero Capitals viene metiendo mucho",
+   "m": "Ottawa pone a Ullmark, que recibe menos de dos goles por juego. Es el mayor riesgo, pero Capitals tiene uno de los mejores ataques y ya le metió tres a Ottawa.",
    "d": [
     [
-     "Los últimos juegos",
-     "Comprobado: el 31 de diciembre Washington ganó 8-3 a Columbus y Ottawa 6-3 a Pittsburgh."
+     "El portero de Ottawa",
+     "El sitio oficial de Senators da a Ullmark como titular, según CBS. Es su portero de siempre, no una sorpresa."
     ],
     [
-     "Los porteros",
-     "Se esperan Logan Thompson y Ullmark, pero ninguno estaba confirmado esta mañana. Ullmark es lo que más puede bajar los goles."
-    ],
-    [
-     "Las bajas",
-     "Jenner en Washington; Eklund y Foegele en Ottawa. Ninguno es de los que más anotan."
+     "Capitals",
+     "Pasó de dos goles en sus últimos cinco juegos. No pude confirmar en otra fuente su alineación de hoy."
     ]
    ],
    "n": [
     {
-     "f": "ESPN",
-     "u": "https://www.espn.com/nhl/game/_/gameId/401893050/senators-capitals"
-    },
-    {
-     "f": "Last Word on Sports",
-     "u": "https://lastwordonsports.com/hockey/2027/01/02/nhl-predictions-sens-caps/"
+     "f": "CBS Sports",
+     "u": "https://www.cbssports.com/fantasy/hockey/news/senators-linus-ullmark-dueling-caps/"
     }
    ]
   },
@@ -1758,41 +1750,37 @@
    ]
   },
   "401893056": {
-   "t": 1798905757476,
+   "t": 1798913398715,
    "n1": 1798905757476,
    "j": {
-    "id": "L",
-    "l": null
+    "id": "GL",
+    "l": 2.5
    },
-   "v": "dato",
-   "c": "No se sabe si juega Oettinger, el portero titular de Dallas",
-   "m": "Oettinger se sintió mal el jueves y no está confirmado para hoy. Sin él saldría DeSmith, y ya faltan Robertson y Rantanen.",
+   "v": "opinion",
+   "c": "A Stars le faltan Robertson y Rantanen, dos que hacen goles",
+   "m": "El promedio de goles de Stars se hizo casi todo con ellos dos. Ahora faltan, tampoco está Duchene, y en dos de sus últimos tres juegos metió solo dos.",
    "d": [
     [
-     "El portero",
-     "Estuvo enfermo y ni se sentó en la banca contra Rangers. Su técnico dijo que había que ver cómo seguía; no vi confirmación para hoy."
+     "Quién falta",
+     "Rantanen y Duchene están en la lista de lesionados y Robertson no sale en la alineación esperada. Son dos de los que más puntos suman."
     ],
     [
-     "El suplente",
-     "DeSmith jugó ese partido y Dallas perdió recibiendo cinco goles."
+     "El portero de Chicago",
+     "Se espera a Knight, descansado: el viernes atajó Commesso."
     ],
     [
-     "El ataque",
-     "Robertson y Rantanen están en la lista de lesionados: faltan dos de los que más producen."
+     "A favor de la jugada",
+     "Chicago jugó ayer y viajó, y es de los que más goles permite. Wyatt Johnston sí sale en la alineación esperada."
     ],
     [
-     "A favor de Dallas",
-     "Chicago es de los que menos anota y de los que más recibe, y jugó ayer. Si sale Oettinger, la jugada se ve mejor."
+     "El precio",
+     "Stars bajó desde que abrió. Puede ser por Oettinger, su portero, que está lesionado."
     ]
    ],
    "n": [
     {
-     "f": "Dallas Sports Journal",
-     "u": "https://dallassportsjournal.com/jake-oettinger-arttu-hyry-status-stars-rangers/"
-    },
-    {
-     "f": "Hockey.com",
-     "u": "https://www.hockey.com/news/jake-oettinger-stays-off-stars-bench-against-rangers-xd0fwr"
+     "f": "Bleacher Nation",
+     "u": "https://www.bleachernation.com/blackhawks/2027/01/02/blackhawks-at-stars-lineups-broadcast-info-game-thread-7/"
     }
    ]
   },
@@ -2873,38 +2861,26 @@
    ]
   },
   "401910242": {
-   "t": 1798894950986,
+   "t": 1798913398715,
    "n1": 1798894950986,
    "j": {
-    "id": "PL",
-    "l": 2.5
+    "id": "L",
+    "l": null
    },
    "v": "pasa",
-   "c": "Jokic y Murray sin lesión; a Knicks también le faltan piezas",
-   "m": "A Denver le faltan Hachimura y Derrick Jones, pero Jokic y Murray no salen en la lista de lesionados. En Knicks, Anunoby está en duda y Shamet casi descartado.",
+   "c": "Jokic y Murray no salen como lesionados",
+   "m": "A Denver le faltan varios aleros, pero sus dos figuras no aparecen entre los lesionados. Knicks llega peor de bajas y de racha.",
    "d": [
     [
-     "Bajas de Denver",
-     "Hachimura y Derrick Jones no juegan. Con menos aleros, Denver puede sufrir para defender por fuera y tener menos banca."
-    ],
-    [
-     "Bajas de Knicks",
-     "McBride y Clarkson están fuera, Shamet es dudoso y Anunoby está en duda por el dedo del pie. Si falta Anunoby, pierden a uno de sus mejores defensores."
+     "Knicks",
+     "Siguen fuera McBride, Clarkson y Diawara. Shamet casi descartado y Anunoby en duda: se perdió el juego del jueves."
     ],
     [
      "Lo que va en contra",
-     "Brunson ya no sale con problema físico y Knicks suele ganar el último cuarto, donde Denver se cae."
-    ],
-    [
-     "Cómo llegan",
-     "Knicks perdió el jueves en Phoenix por 19. Ayer no jugó."
+     "Brunson ya no sale en la lista, y a Denver le faltan Hachimura, Derrick Jones y Dunn: tiene menos gente para defender por fuera."
     ]
    ],
    "n": [
-    {
-     "f": "ESPN",
-     "u": "https://www.espn.com/nba/injuries"
-    },
     {
      "f": "Heavy",
      "u": "https://heavy.com/sports/nba/new-york-knicks/knicks-og-anunoby-injury-update-nuggets-nikola-jokic/"
@@ -2912,37 +2888,33 @@
    ]
   },
   "401910244": {
-   "t": 1798909693569,
+   "t": 1798913398715,
    "n1": 1798894950986,
    "j": {
-    "id": "UL",
-    "l": 119.5
+    "id": "V",
+    "l": null
    },
    "v": "pasa",
-   "c": "Ni con Zion de vuelta hay razón seria para tumbarla",
-   "m": "Zion sale como probable y Porter Jr. en duda. Si falta alguno, Pelicans anotaría menos, y eso va a favor de la jugada.",
+   "c": "Giannis y Adebayo no salen entre los lesionados",
+   "m": "Heat viene muy mal, pero Pelicans también perdió sus últimos cinco y tiene más jugadores en duda.",
    "d": [
     [
-     "Zion Williamson",
-     "Probable por la espalda en el reporte más nuevo. Otra página lo daba fuera, pero es de un día antes."
+     "Heat",
+     "Larsson sale como probable y Hardaway Jr. en duda, los dos de rotación."
     ],
     [
-     "Porter Jr. y Jones",
-     "Los dos en duda: uno enfermo y el otro por el tobillo."
+     "Pelicans",
+     "Porter Jr. y Herbert Jones están en duda. Zion y Bey salen como probables."
     ],
     [
-     "Lo mejor en contra",
-     "Heat defiende de lo peor de la liga, y con Zion y Porter Jr. juntos Pelicans tiene de dónde anotar."
+     "Lo que va en contra",
+     "Heat lleva cinco derrotas seguidas, y en las dos anteriores a la última le anotaron muchísimo."
     ]
    ],
    "n": [
     {
-     "f": "TalkBasket",
-     "u": "https://www.talkbasket.net/237897-nba-injury-report-curry-zion-listed-on-saturday-january-2"
-    },
-    {
-     "f": "FanDuel Research",
-     "u": "https://www.fanduel.com/research/nba/player-news/injuries/zion-williamson-out-january-2-2027-against-heat-back"
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/miami-heat-orleans-pelicans-injury-135637542.html"
     }
    ]
   },
@@ -2982,37 +2954,33 @@
    ]
   },
   "401910246": {
-   "t": 1798905757476,
+   "t": 1798913398715,
    "n1": 1798905757476,
    "j": {
-    "id": "PV",
-    "l": 1.5
+    "id": "V",
+    "l": null
    },
    "v": "pasa",
-   "c": "Doncic y Reaves no salen en la lista de lesionados",
-   "m": "Lakers llega con sus dos figuras y Chicago tiene en duda al que reparte el juego. La única duda que pesa en Lakers es Kessler.",
+   "c": "Doncic y Reaves no salen entre los lesionados",
+   "m": "La única duda de peso en Lakers es Kessler, enfermo. Sin él sufren más debajo del aro, pero ganaron el jueves sin él.",
    "d": [
     [
      "Lakers",
-     "Doncic y Reaves no aparecen en el reporte y Grimes está disponible. Kessler está en duda por enfermedad."
-    ],
-    [
-     "Si falta Kessler",
-     "Es el que más rebotea, y por ahí Chicago podría anotar más. Tampoco jugó el jueves y Lakers ganó."
+     "Kessler está en duda; si no juega, podría empezar el novato Carson Cooper."
     ],
     [
      "Bulls",
-     "Giddey está en duda por la espalda y Jalen Smith sigue fuera por la pantorrilla."
+     "Jalen Smith está fuera y Giddey en duda por la espalda. Sin Giddey pierden al que más reparte."
+    ],
+    [
+     "Lo que va en contra",
+     "Chicago agarró muchos rebotes de ataque en su último juego, y Kessler es el que más rebotea en Lakers."
     ]
    ],
    "n": [
     {
      "f": "Lakers Daily",
      "u": "https://lakersdaily.com/walker-kessler-questionable-as-lakers-release-full-injury-report-vs-bulls/"
-    },
-    {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/chicago-bulls/injury-report-vs-lakers-january-2/"
     }
    ]
   },
@@ -3052,5 +3020,5 @@
    ]
   }
  },
- "hecho": 1798909693569
+ "hecho": 1798913398715
 }
