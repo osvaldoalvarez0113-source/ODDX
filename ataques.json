@@ -1,44 +1,5 @@
 {
  "partidos": {
-  "401873155": {
-   "t": 1798502414256,
-   "n1": 1798459170808,
-   "j": {
-    "id": "L",
-    "l": null
-   },
-   "v": "pasa",
-   "c": "St. Brown juega; a Giants le faltan Banks y Adebo",
-   "m": "Ya salió la lista oficial y St. Brown está activo. En contra: Lions pierde a última hora al receptor TeSlaa y sigue con bajas en la línea.",
-   "d": [
-    [
-     "St. Brown",
-     "Activo, aunque juega con una costilla rota y puede no estar al máximo."
-    ],
-    [
-     "La sorpresa",
-     "TeSlaa quedó fuera sin haber salido en el reporte de lesiones, y el equipo no explicó por qué. Pacheco tampoco juega."
-    ],
-    [
-     "Línea de Lions",
-     "Miller y Cochran no juegan y Sewell sigue lesionado: Goff tendrá suplentes protegiéndolo."
-    ],
-    [
-     "Bajas de Giants",
-     "Fuera los esquineros Banks y Adebo, el receptor Mooney y Runyan en la línea."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nfl/live/giants-lions-score-live-updates-highlights-stats-week-16-monday-night-football-235213555.html"
-    },
-    {
-     "f": "Detroit Sports Nation",
-     "u": "https://detroitsportsnation.com/detroit-lions-inactives-list-monday-night-football/ddrysdale/detroit-lions/12/28/2026/519527/"
-    }
-   ]
-  },
   "401873156": {
    "t": 1798761661966,
    "n1": 1798718431469,
@@ -75,6 +36,84 @@
     {
      "f": "Lindy's Sports",
      "u": "https://lindyssports.com/nfl/baltimore-ravens/ravens-vs-bengals-injury-report-kyle-hamilton-marlon-humphrey-ronnie-stanley-out-joe-burrow-chase-brown-cleared"
+    }
+   ]
+  },
+  "401875014": {
+   "t": 1798851648097,
+   "n1": 1798851648097,
+   "j": {
+    "id": "XV",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Lazio apunta a salir con todos los suyos de arriba",
+   "m": "Zaccagni, Isaksen y Noslin salen en las alineaciones probables y Fiorentina pierde a Oulaï. En contra: Lazio mete bastante más de lo que crea.",
+   "d": [
+    [
+     "Lazio",
+     "Se espera casi el mismo equipo que le ganó la Supercopa a Inter. Faltan Doekhi y Sutalo en la defensa, y Rovella está tocado."
+    ],
+    [
+     "Fiorentina",
+     "Oulaï está suspendido y entraría Fagioli. De Gea, Pellegrino y Njie apuntan a empezar; Gonçalves y João Mário están en duda."
+    ],
+    [
+     "El precio",
+     "Subió mucho hacia Lazio. No encontré una noticia que lo explique sola; puede ser la Supercopa y la suspensión de Oulaï."
+    ],
+    [
+     "Lo que va en contra",
+     "Lazio no le ganó en los últimos cinco entre ellos, y Fiorentina defiende mejor de lo que dicen los goles que recibe."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sky Sport",
+     "u": "https://sport.sky.it/calcio/serie-a/2027/01/01/fiorentina-lazio-probabili-formazioni-17-giornata"
+    },
+    {
+     "f": "SerieANews",
+     "u": "https://www.serieanews.com/2027/01/01/fiorentina-lazio-gattuso-verso-gli-stessi-undici-della-supercoppa/"
+    }
+   ]
+  },
+  "401875042": {
+   "t": 1798851648097,
+   "n1": 1798851648097,
+   "j": {
+    "id": "LX",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Torino recupera a Comuzzo y Venezia no ha ganado fuera",
+   "m": "A Torino le faltan Mandragora e Ismajli, pero Perri, Coco y Adams apuntan a empezar. Venezia pierde a Juan Jesus y casi no mete fuera.",
+   "d": [
+    [
+     "Torino",
+     "Comuzzo vuelve de suspensión. Mandragora, Ismajli y Belghali están lesionados y Zapata es duda. Sin Mandragora pierde a un medio que también mete goles."
+    ],
+    [
+     "Venezia",
+     "Juan Jesus está suspendido y entraría Bella-Kotchap o Moreno atrás. Sohm es duda; Yeboah y Perez ya se recuperaron de la gripe."
+    ],
+    [
+     "Lo que va en contra",
+     "Venezia crea el doble de lo que mete y viene de ganarle a Monza. Torino solo ganó uno de sus últimos cinco."
+    ]
+   ],
+   "n": [
+    {
+     "f": "CuoreToro",
+     "u": "https://www.cuoretoro.it/news/217308368390/torino-venezia-probabili-formazioni-aggiornate"
+    },
+    {
+     "f": "365Scores",
+     "u": "https://www.365scores.com/it/news/serie-a/torino-venezia-abate-senza-tre-titolari-zapata-in-dubbio/"
+    },
+    {
+     "f": "Sky Sport",
+     "u": "https://sport.sky.it/calcio/serie-a/2027/01/01/torino-venezia-probabili-formazioni-17-giornata"
     }
    ]
   },
@@ -504,41 +543,6 @@
     {
      "f": "FútbolFantasy",
      "u": "https://www.futbolfantasy.com/laliga/noticias/158669-posibles-alineaciones-y-previa-fantasy-del-rayo-atletico"
-    }
-   ]
-  },
-  "401893017": {
-   "t": 1798502414256,
-   "n1": 1798459170808,
-   "j": {
-    "id": "L",
-    "l": null
-   },
-   "v": "pasa",
-   "c": "Sigue fuera Askarov y no apareció ninguna baja nueva en Jets",
-   "m": "Se espera a Skinner contra el suplente Nedeljkovic, aunque ninguno está confirmado. En contra: Jets sigue sin Vilardi ni DeMelo.",
-   "d": [
-    [
-     "Porteros",
-     "Todas las fuentes esperan a Skinner y a Nedeljkovic, pero como proyección. Askarov sigue lesionado de la mano."
-    ],
-    [
-     "Alineación de Jets",
-     "Connor y Scheifele salen en la primera línea, con Björck en el puesto de Vilardi. Namestnikov aparece en la cuarta."
-    ],
-    [
-     "El peligro",
-     "Celebrini y Smith juegan juntos y llegan encendidos: 7 puntos y 5 goles en sus últimos cinco partidos."
-    ]
-   ],
-   "n": [
-    {
-     "f": "JetsNation",
-     "u": "https://jetsnation.ca/news/final-home-game-2026-san-jose-sharks-winnipeg-jets-game-day"
-    },
-    {
-     "f": "San Jose Hockey Now",
-     "u": "https://sanjosehockeynow.com/san-jose-sharks-lines/"
     }
    ]
   },
@@ -1225,123 +1229,6 @@
     {
      "f": "Pittsburgh Hockey Now",
      "u": "https://pittsburghhockeynow.com/pittsburgh-penguins-game-41-another-toughie-lines-notes-how-to-watch-vs-wild/"
-    }
-   ]
-  },
-  "401910207": {
-   "t": 1798502414256,
-   "n1": 1798455668186,
-   "j": {
-    "id": "UL",
-    "l": 120.5
-   },
-   "v": "pasa",
-   "c": "Sin Barnes, Raptors no ha pasado de 115 en sus últimos cinco",
-   "m": "Barnes y Leonard están fuera de este juego y Toronto anota poco. En contra: Pelicans es de las peores defensas en toda la temporada.",
-   "d": [
-    [
-     "Bajas de Raptors",
-     "Fuera Barnes, Leonard y Jackson-Davis. Barrett, Quickley y Poeltl están disponibles."
-    ],
-    [
-     "Lo que anota Toronto",
-     "Hizo 115, 108, 102, 104 y 84 en sus últimos cinco: necesitaría su mejor noche en semanas."
-    ],
-    [
-     "Lo que va en contra",
-     "Pelicans recibe 118.5 por juego en la temporada, más que los 111 de sus últimos cinco que usa OVA."
-    ],
-    [
-     "Movimiento del precio",
-     "Raptors bajó. No vi una noticia nueva que lo explique; la baja de Barnes encaja."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Squawka",
-     "u": "https://squawka.com/ca/news/nba/pelicans-vs-raptors-prediction-team-news"
-    },
-    {
-     "f": "NBA Lineups",
-     "u": "https://nba-lineups.com/"
-    }
-   ]
-  },
-  "401910208": {
-   "t": 1798502414256,
-   "n1": 1798459170808,
-   "j": {
-    "id": "GV",
-    "l": 102.5
-   },
-   "v": "pasa",
-   "c": "Cleveland sale con sus figuras aunque jugó anoche",
-   "m": "Ningún reporte sienta a Mitchell, Harden, Mobley o Allen. En contra: Boston es la defensa que menos permite y llega descansado.",
-   "d": [
-    [
-     "Quién juega en Cleveland",
-     "Los cuatro salen en la alineación esperada, que aún no es oficial. Solo faltan Tyson y Tomlin."
-    ],
-    [
-     "La defensa de Boston",
-     "En la temporada recibe unos 103 puntos por juego. Los 109.4 que usa OVA son de sus últimos cinco."
-    ],
-    [
-     "Cansancio",
-     "Cleveland le hizo 123 a Washington anoche y Mitchell jugó 37 minutos. Boston descansa desde el viernes."
-    ],
-    [
-     "Por qué la dejo pasar",
-     "Cleveland anota 115.6 por juego: aun con un ataque bastante más flojo que el normal llega a la línea."
-    ]
-   ],
-   "n": [
-    {
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/nba/celtics/onsi/celtics-go-for-12-straight-vs-donovan-mitchell-surging-cavs-3-keys-injury-report-prediction-01mazdecthnf"
-    },
-    {
-     "f": "NBA Lineups",
-     "u": "https://nba-lineups.com/"
-    }
-   ]
-  },
-  "401910209": {
-   "t": 1798505934446,
-   "n1": 1798462780463,
-   "j": {
-    "id": "L",
-    "l": null
-   },
-   "v": "pasa",
-   "c": "Curry, Green y Horford no juegan; Suns llega con Booker",
-   "m": "El reporte oficial de la NBA de esta tarde confirma las bajas de Warriors para este juego. A Suns no le apareció ninguna baja nueva y no encontré cómo tumbarla.",
-   "d": [
-    [
-     "Bajas de Warriors",
-     "Curry (rodilla), Draymond Green y Horford (espalda) y Melton (rodilla) están fuera hoy. Curry sí jugó ayer, así que su ausencia es de este juego."
-    ],
-    [
-     "Quién juega en Suns",
-     "Fuera solo Brooks, Peat y Mark Williams, que OVA ya contaba. Booker, Bridges, Murray, Green y Gillespie no salen en el reporte de lesionados."
-    ],
-    [
-     "Descanso",
-     "Warriors jugó ayer contra Minnesota y hoy repite de visita; Suns no juega desde el sábado."
-    ],
-    [
-     "Lo que va en contra",
-     "Suns perdió sus dos últimos y en casa ha perdido más de lo que ha ganado. Sin Brooks le falta defensa, pero no basta para frenarla."
-    ]
-   ],
-   "n": [
-    {
-     "f": "NBA, reporte oficial",
-     "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_05_45PM.pdf"
-    },
-    {
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/warriors-vs-suns-injury-report-203156099.html"
     }
    ]
   },
@@ -2344,45 +2231,45 @@
    ]
   },
   "401910239": {
-   "t": 1798840792013,
+   "t": 1798851648097,
    "n1": 1798804755829,
    "j": {
     "id": "GL",
     "l": 110.5
    },
    "v": "pasa",
-   "c": "Durant apunta a volver y a Dallas le faltan hombres altos",
-   "m": "Rockets viene anotando menos que en la temporada, pero Durant no sale en el reporte de bajas y Dallas llega sin Washington ni Lively, con Gafford casi descartado.",
+   "c": "Durant apunta a jugar y a Dallas le falta casi toda la pintura",
+   "m": "Dallas llega sin Flagg, Irving, Washington, Lively ni Gafford. En contra: Rockets perdió tres seguidos y viene metiendo menos que en la temporada.",
    "d": [
     [
      "Durant",
-     "Descansó el miércoles y hoy no aparece entre las bajas. Viene flojo en triples en sus últimos ocho juegos."
+     "Descansó el miércoles en Golden State. La prensa de hoy lo espera en la cancha y no sale entre las bajas; la alineación todavía no la vi confirmada."
     ],
     [
-     "La pintura de Dallas",
-     "Lively y Washington están fuera y Gafford es muy dudoso. Rockets vive de los rebotes en ataque, y por ahí puede sacar segundas oportunidades."
+     "Dallas sin altos",
+     "Sin Gafford, Lively ni Washington, Rockets puede sacar más rebotes en ataque y anotar cerca del aro."
     ],
     [
      "Dudas de Rockets",
-     "Smart y Eason siguen en duda. Ninguno es de los que más anotan, así que no alcanza para tumbarla."
+     "Smart no juega y Eason estaba en duda por el muslo. No son los que más anotan."
     ],
     [
      "Lo que va en contra",
-     "Solo pasó de 110 en dos de sus últimos cinco. Flagg es muy dudoso: si no juega y Rockets se va lejos, los titulares pueden descansar al final."
+     "Solo pasó de 110 en dos de sus últimos cinco. Y si se va muy arriba, los titulares pueden descansar al final."
     ]
    ],
    "n": [
     {
-     "f": "Sports Illustrated",
-     "u": "https://www.si.com/nba/mavericks/onsi/cooper-flagg-headlines-5-dallas-mavericks-starters-injury-report-against-houston-rockets-"
+     "f": "Yahoo Sports",
+     "u": "https://sports.yahoo.com/nba/articles/years-day-mavs-rockets-preview-114346875.html"
     },
     {
-     "f": "IBTimes",
-     "u": "https://www.ibtimes.com.au/cooper-flagg-doubtful-mavericks-rockets-injury-1882617"
+     "f": "SportsTalk 790",
+     "u": "https://sportstalk790.iheart.com/content/2027-01-01-mavericks-vs-rockets-time-tv-stream-jan-1/"
     },
     {
      "f": "ESPN",
-     "u": "https://www.espn.com/nba/game/_/gameId/401910239/mavericks-rockets"
+     "u": "https://www.espn.com/nba/preview?gameId=401910239"
     }
    ]
   },
@@ -2426,5 +2313,5 @@
    ]
   }
  },
- "hecho": 1798847993268
+ "hecho": 1798851648097
 }
