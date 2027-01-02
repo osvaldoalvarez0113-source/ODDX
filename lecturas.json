@@ -291,6 +291,94 @@
     "n": "Jaguars +1.5"
    }
   },
+  "401874986": {
+   "t": 1798893604244,
+   "n1": 1798893604244,
+   "l": [
+    "El Milan va a tener la pelota y a empujar con Gonçalo Ramos arriba y Modric repartiendo. Pero llega sin Rabiot, que tiene una lesión atrás del muslo: tres medios lo dan fuera y uno solo lo pone muy en duda. Es el que más goles y pases de gol junta en ese medio campo, así que sin él seguramente llega menos gente al área.",
+    "Tampoco es seguro que empiecen Pulisic y Moreira: Sky dice que no estuvieron en las últimas pruebas de titulares, y otros medios sí los ponen en el once. Fuera de casa el Milan mete bastante menos que en la suya, aunque no ha perdido ninguno. Atrás pierde a Gila por la rodilla, pero Maignan, Tomori, De Winter y Pavlovic apuntan a salir.",
+    "El Monza viene de ganar tres seguidos, con Varela en gran momento. Le entró casi todo con pocos tiros, y eso suele bajar, más contra una de las mejores defensas de la liga. Le faltan Birindelli, Ngonge y Folorunsho. Los dos vuelven a jugar en tres días. Me imagino al Milan con la pelota, al Monza esperando para correr, y un partido corto de goles."
+   ],
+   "f": {
+    "l": [
+     [
+      "Samuele Birindelli",
+      "fuera, sin motivo publicado"
+     ],
+     [
+      "Cyril Ngonge",
+      "fuera, sin motivo publicado"
+     ],
+     [
+      "Michael Folorunsho",
+      "no convocado"
+     ],
+     [
+      "Patrick Ciurria",
+      "fuera, sin motivo publicado"
+     ],
+     [
+      "Ebenezer Akinsanmiro",
+      "en duda"
+     ],
+     [
+      "Lorenzo Lucchesi",
+      "en duda"
+     ]
+    ],
+    "v": [
+     [
+      "Adrien Rabiot",
+      "lesión atrás del muslo"
+     ],
+     [
+      "Mario Gila",
+      "rodilla"
+     ],
+     [
+      "Matteo Gabbia",
+      "fuera, sin motivo publicado"
+     ],
+     [
+      "Alexis Saelemaekers",
+      "fuera, sin motivo publicado"
+     ],
+     [
+      "Samuel Chukwueze",
+      "fuera, sin motivo publicado"
+     ],
+     [
+      "Pervis Estupiñán",
+      "fuera, sin motivo publicado"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Rabiot se queda fuera por una lesión muscular atrás del muslo y Gila por la rodilla.",
+     "f": "Pianeta Milan",
+     "u": "https://www.pianetamilan.it/partite/dove-vedere-la-partita/dove-vedere-monza-milan-diretta-tv-streaming/"
+    },
+    {
+     "t": "Pulisic y Moreira podrían no ser titulares: no estuvieron en las últimas pruebas del equipo.",
+     "f": "Sky Sport Italia",
+     "u": "https://sport.sky.it/calcio/serie-a/2027/01/01/monza-milan-probabili-formazioni-17-giornata"
+    },
+    {
+     "t": "Otro medio sí pone a Pulisic y a Moreira en el once.",
+     "f": "Tuttofantacalcio",
+     "u": "https://www.tuttofantacalcio.it/probabili-formazioni/serie-a-probabili-formazioni-monza-milan-out-rabiot-fantacalcio-35805"
+    }
+   ],
+   "p": {
+    "id": "u35",
+    "l": null,
+    "t": "Al Milan le falta Rabiot, que suma muchos goles y pases, y fuera de casa mete menos; atrás conserva a Maignan y concede poco.",
+    "p": 0.716,
+    "c": 72,
+    "n": "Menos de 3.5"
+   }
+  },
   "401875014": {
    "t": 1798850376944,
    "n1": 1798850376944,
@@ -2026,18 +2114,18 @@
    }
   },
   "401882750": {
-   "t": 1798847148657,
+   "t": 1798893604244,
    "n1": 1798847148657,
    "l": [
-    "El Atlético llega tercero y con una noticia grande: Julián Álvarez vuelve después de perderse tres partidos por un golpe, y apunta a titular. Va a querer la pelota y atacar por fuera con Llorente y Grimaldo, contra una defensa del Rayo que recibe casi dos goles por partido.",
-    "No viene completo: faltan Baena, Sorloth, Lookman y Hjulmand. Sin Baena pierden a uno que mete y que pone pases de gol, así que le toca más a Lee, a Giuliano y a Álvarez. Con Hancko hay contradicción: unas fuentes lo ponen tocado, pero entró en la lista de convocados. Además el Atlético mete más de lo que crea, y eso no suele durar. El martes tiene Copa, aunque nadie ha hablado de guardar gente aquí.",
-    "El Rayo saca en su estadio casi todos sus puntos, y el año pasado le ganó ahí 3-0. Tiene arriba a Camello y De Frutos para hacer daño a la contra. Su duda es Lejeune: su técnico dijo que va mejor del muslo, pero que lo decidía en el último entrenamiento. Si no está, atrás quedan más flojos justo contra Álvarez. Me imagino un partido abierto, con goles y el Atlético un poco arriba."
+    "Ya hay alineaciones. El Atlético sale con Julián Álvarez, que vuelve después de tres partidos fuera por un golpe, y a su lado Jonathan David. Lee Kang-In empieza en la banca. Con Llorente y Grimaldo por fuera, va a querer la pelota y cargar contra una defensa del Rayo que recibe casi dos goles por partido.",
+    "Atrás cambia algo: Hancko, que venía con molestias, se queda en la banca y juega Pubill. Siguen fuera Baena, Sorloth, Lookman y Hjulmand. Sin Baena pierden a uno que mete y que pone pases de gol. Además el Atlético mete más de lo que crea, y eso no suele durar.",
+    "En el Rayo la noticia es que Lejeune, que había sido titular siempre que estuvo, empieza en la banca tras sus molestias en el muslo. Mujaid tampoco sale, así que la defensa es distinta a la de casi todo el año justo el día que vuelve Álvarez. A cambio tiene a Camello, De Frutos, Isi y Álvaro García juntos para correr a la contra en su casa. Me imagino un partido abierto, con goles y el Atlético un poco arriba."
    ],
    "f": {
     "l": [
      [
       "Florian Lejeune",
-      "en duda, muslo"
+      "disponible"
      ],
      [
       "Fran Pérez",
@@ -2045,7 +2133,7 @@
      ],
      [
       "Augusto Batalla",
-      "en duda, vuelve de fractura de tibia"
+      "vuelve de fractura de tibia"
      ],
      [
       "Luiz Felipe",
@@ -2055,7 +2143,7 @@
     "v": [
      [
       "Álex Baena",
-      "lesión muscular"
+      "lesión en la ingle"
      ],
      [
       "Alexander Sorloth",
@@ -2067,11 +2155,11 @@
      ],
      [
       "Morten Hjulmand",
-      "lesión muscular"
+      "lesión en el muslo"
      ],
      [
       "Dávid Hancko",
-      "en duda, molestias"
+      "disponible"
      ],
      [
       "Julián Álvarez",
@@ -2086,9 +2174,9 @@
      "u": "https://www.infobae.com/america/agencias/2027/01/01/simeone-mantiene-las-bajas-de-sorloth-lookman-baena-y-hjulmand-ante-el-rayo/"
     },
     {
-     "t": "El técnico del Rayo ve mejor a Lejeune, pero esperaba al entrenamiento del viernes; Fran Pérez estuvo toda la semana con gripe.",
-     "f": "VAVEL",
-     "u": "https://www.vavel.com/es/futbol/2026/12/31/rayo-vallecano/1285699-benat-san-jose-simeone-esta-dentro-de-los-elegidos-en-la-historia.html"
+     "t": "Ya se avisaba que Pathé Ciss podía ocupar el sitio de Lejeune y Pubill el de Hancko, y los dos salen de titulares.",
+     "f": "Infobae / EFE",
+     "u": "https://www.infobae.com/espana/agencias/2027/01/01/el-reinicio-de-julian-alvarez-y-la-encrucijada-del-rayo/"
     },
     {
      "t": "El Rayo ha sacado 17 de sus 21 puntos en casa.",
@@ -2099,8 +2187,8 @@
    "p": {
     "id": "o15",
     "l": null,
-    "t": "Vuelve Julián Álvarez contra una defensa que recibe casi dos goles por partido, y el Rayo tiene a Camello y De Frutos para contestar en su casa.",
-    "p": 0.787,
+    "t": "Álvarez es titular contra una defensa del Rayo sin Lejeune ni Mujaid de inicio, y el Rayo sale con Camello y De Frutos para contestar.",
+    "p": 0.795,
     "c": 80,
     "n": "Más de 1.5"
    }
@@ -6148,7 +6236,133 @@
     "c": 74,
     "n": "Jazz menos de 114.5 puntos"
    }
+  },
+  "401910241": {
+   "t": 1798893604244,
+   "n1": 1798893604244,
+   "l": [
+    "Cleveland tiene uno de los mejores ataques de la liga, con Mitchell, Harden y Mobley, y ninguno de los tres aparece en los reportes de lesionados que pude ver. Va a buscar la pintura, que es por donde más daño le hacen a Charlotte. Pero los Hornets defienden mucho mejor de lo que dice su récord, así que ahí chocan dos cosas fuertes.",
+    "El problema de Charlotte es anotar: es el peor ataque de la liga y le falta Coby White, el que más reparte. Le toca a Schroder armar el juego y a Brandon Miller meter. Su salida es el rebote en ataque y el triple. En noviembre le ganó a Cleveland justo así, con 17 rebotes ofensivos.",
+    "Por eso pesa la duda de Jarrett Allen, con la rodilla derecha: es el que más rebotea de los Cavaliers. Jugó casi 30 minutos el jueves, pero está en duda igual que Jaylon Tyson. Si no juega, Charlotte tendría más segundas oportunidades. Me imagino un juego apretado, con Cleveland un poco arriba; ojo con el final, porque Charlotte suele caerse en el último cuarto."
+   ],
+   "f": {
+    "l": [
+     [
+      "Coby White",
+      "ingle"
+     ],
+     [
+      "Kon Knueppel",
+      "muslo"
+     ]
+    ],
+    "v": [
+     [
+      "Jarrett Allen",
+      "en duda, rodilla derecha"
+     ],
+     [
+      "Jaylon Tyson",
+      "en duda, tobillo derecho"
+     ],
+     [
+      "Nae'Qwan Tomlin",
+      "espalda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Allen y Tyson están en duda; Tomlin, White y Knueppel no juegan.",
+     "f": "Yahoo Sports / Fear the Sword",
+     "u": "https://sports.yahoo.com/nba/articles/cavs-hornets-preview-watch-odds-023000613.html"
+    },
+    {
+     "t": "En el juego de noviembre, que ganó Charlotte 124-112, los Hornets agarraron 17 rebotes ofensivos.",
+     "f": "Cavaliers Nation",
+     "u": "https://cavaliersnation.com/2027/01/01/cavs-vs-hornets-injury-report-jarrett-allen-jaylon-tyson-questionable/"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 10.5,
+    "t": "Charlotte defiende bien y domina el rebote en ataque, con lo que ya le ganó a Cleveland en noviembre, y eso le ayuda a no quedarse lejos aunque Allen juegue.",
+    "p": 0.741,
+    "c": 74,
+    "n": "Hornets +10.5"
+   }
+  },
+  "401910242": {
+   "t": 1798893604244,
+   "n1": 1798893604244,
+   "l": [
+    "Denver va a jugar por Jokic y Murray, que no aparecen en ningún reporte de lesionados que pude ver. Murray viene de meter 32 en Minnesota. Enfrente está una de las mejores defensas de la liga, y de las que menos permite debajo del aro: ese choque es el partido.",
+    "A los Nuggets les faltan alas: Hachimura sigue enfermo, Derrick Jones Jr. tiene una molestia en el aductor, Dunn está suspendido y Spencer Jones tiene el pulgar lastimado. Sin Hachimura pierden puntos, y sin Dunn y Jones posiblemente presionan menos la pelota, que es de donde sacan muchos puntos fáciles. Además en casa no han sido tan fuertes como fuera.",
+    "Nueva York llega peor de cuerpo. No viajó McBride, Clarkson se lastimó el pie el jueves y Shamet es muy dudoso por el hombro. Con Anunoby hay contradicción: una página lo dio fuera, pero el reporte más nuevo lo pone en duda por el dedo del pie. Brunson sí puede jugar, aunque tuvo un diciembre flojo tirando, y Towns carga con el rebote. Su ataque ya era de los más bajos de la liga y viene con poca banca. Me imagino a Denver arriba, con los Knicks aguantando por defensa."
+   ],
+   "f": {
+    "l": [
+     [
+      "Rui Hachimura",
+      "enfermedad"
+     ],
+     [
+      "Derrick Jones Jr.",
+      "aductor"
+     ],
+     [
+      "Kris Dunn",
+      "suspendido"
+     ],
+     [
+      "Spencer Jones",
+      "pulgar"
+     ]
+    ],
+    "v": [
+     [
+      "OG Anunoby",
+      "en duda, dedo del pie"
+     ],
+     [
+      "Landry Shamet",
+      "en duda, hombro"
+     ],
+     [
+      "Jordan Clarkson",
+      "pie"
+     ],
+     [
+      "Miles McBride",
+      "ingle"
+     ],
+     [
+      "Mohamed Diawara",
+      "pantorrilla"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "El reporte del viernes pone a Anunoby en duda, a Shamet muy dudoso y fuera a Clarkson, McBride y Diawara; Brunson sale limpio.",
+     "f": "Yahoo Sports / HEAVY",
+     "u": "https://sports.yahoo.com/nba/articles/knicks-encouraging-og-anunoby-ahead-031521069.html"
+    },
+    {
+     "t": "Brunson viene de un diciembre flojo tirando, y Hachimura se ha perdido los últimos cuatro juegos por enfermedad.",
+     "f": "LV Fox Sports",
+     "u": "https://www.lvfoxsports.com/2027/01/01/struggling-jalen-brunson-knicks-continue-road-trip-vs-nuggets/"
+    }
+   ],
+   "p": {
+    "id": "UV",
+    "l": 118.5,
+    "t": "Los Knicks anotan poco y llegan sin Clarkson ni McBride, con Brunson tirando mal: les costaría llegar a tanto aunque vuelva Anunoby.",
+    "p": 0.747,
+    "c": 74,
+    "n": "Knicks menos de 118.5 puntos"
+   }
   }
  },
- "hecho": 1798890011068
+ "hecho": 1798893604244
 }
