@@ -104,6 +104,110 @@
     "n": "Bengals más de 24.5 puntos"
    }
   },
+  "401873160": {
+   "t": 1798886485111,
+   "n1": 1798886485111,
+   "l": [
+    "Jacksonville llega con tres triunfos seguidos y en su casa suele pasar por encima. Trevor Lawrence no aparece en el reporte de lesionados. No juega Brian Thomas Jr., pero el que más yardas lleva por aire es Parker Washington, y él no tiene aviso para el juego. Las dudas que pesan están atrás: Jessie Bates III, por conmoción, y Ventrell Miller, por la rodilla. Si faltan, el centro de la defensa queda más abierto.",
+    "Washington tiene sano a Jayden Daniels, que entrenó completo toda la semana, pero va corto a su alrededor. Están fuera Treylon Burks y los safeties Quan Martin y Percy Butler, y Deatrich Wise Jr. está en la lista de lesionados. Stefon Diggs, su receptor más usado, está en duda por enfermedad, y también dos de la línea que protege a Daniels: Lucas Patrick y Brandon Coleman. Sin sus safeties, los pases largos de Lawrence pueden hacerle más daño.",
+    "Me imagino a Jaguars saliendo fuerte, como casi siempre en la primera mitad, y a Commanders corriendo detrás contra una de las mejores defensas de la liga. Washington cuida bien la pelota y se está jugando seguir vivo, así que no se va a rendir. Lo que no cuadra: el precio se movió bastante hacia Jaguars y no encontré una noticia que lo explique por sí sola. Además, Jaguars anota más de lo que valen sus yardas."
+   ],
+   "f": {
+    "l": [
+     [
+      "Brian Thomas Jr.",
+      "lesión"
+     ],
+     [
+      "Wyatt Milum",
+      "lesión"
+     ],
+     [
+      "Zach Durfee",
+      "lesión"
+     ],
+     [
+      "Dennis Gardeck",
+      "lesión"
+     ],
+     [
+      "Jessie Bates III",
+      "en duda"
+     ],
+     [
+      "Ventrell Miller",
+      "en duda"
+     ],
+     [
+      "Travis Hunter",
+      "en duda"
+     ],
+     [
+      "LeQuint Allen Jr.",
+      "en duda"
+     ]
+    ],
+    "v": [
+     [
+      "Treylon Burks",
+      "lesión"
+     ],
+     [
+      "Quan Martin",
+      "lesión"
+     ],
+     [
+      "Percy Butler",
+      "lesión"
+     ],
+     [
+      "Deatrich Wise Jr.",
+      "lesión"
+     ],
+     [
+      "Stefon Diggs",
+      "en duda"
+     ],
+     [
+      "Charles Omenihu",
+      "en duda"
+     ],
+     [
+      "Lucas Patrick",
+      "en duda"
+     ],
+     [
+      "Brandon Coleman",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Burks, Martin y Butler están descartados; Daniels entrenó completo y no lleva aviso.",
+     "f": "Commanders.com",
+     "u": "https://www.commanders.com/news/commanders-vs-jaguars-week-17-injury-report"
+    },
+    {
+     "t": "Thomas, Milum y Durfee no juegan; Bates, Miller, Hunter y Allen están en duda.",
+     "f": "Jaguars.com",
+     "u": "https://www.jaguars.com/team/injury-report/"
+    },
+    {
+     "t": "Washington quedaría eliminado si pierde y los Giants ganan; Jaguars todavía pelea el primer lugar de la AFC.",
+     "f": "The Spread",
+     "u": "https://www.thespread.com/nfl-articles/commanders-vs-jaguars-odds-preview-january-2-2027/"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 1.5,
+    "t": "Washington va sin sus safeties Martin y Butler ni Burks, y enfrente tiene a una de las mejores defensas en su casa.",
+    "p": 0.76,
+    "c": 76,
+    "n": "Jaguars +1.5"
+   }
+  },
   "401875014": {
    "t": 1798850376944,
    "n1": 1798850376944,
@@ -245,12 +349,12 @@
    }
   },
   "401875057": {
-   "t": 1798839839528,
+   "t": 1798886485111,
    "n1": 1798839839528,
    "l": [
-    "Se juntan dos equipos en mala racha y con los mismos puntos. El Cagliari de Fabio Pisacane casi no mete y lleva cinco partidos de liga sin ganar, pero en casa pierde por poco. Recupera a Paul Mendy, que ya cumplió su sanción y apunta a ser el delantero. Yerry Mina y M'Bala Nzola no están convocados, y por eso se espera que Alessandro Deiola baje del medio a la defensa.",
-    "El Genoa de Daniele De Rossi sufre mucho fuera: crea poco y le marcan seguido. Tampoco tendría a Junior Messias; De Rossi habló de varias semanas, aunque otro medio todavía lo daba por evaluar. Sin él pierde a uno de los pocos que le dan gol, y queda más cargado en Milutin Osmajic. Tampoco está Lorenzo Colombo. La cara nueva es Lorenzo Lucca, recién llegado del Napoli, que podría estrenarse.",
-    "Me lo imagino trabado, con pocas ocasiones y mucho miedo a perder. Cagliari buscará a Mendy con Daniel Maldini cerca, y Genoa esperará una contra o una pelota parada. Lo que no cuadra es que Cagliari no le ganó en los últimos cinco entre ellos, y con una defensa retocada un solo error lo puede decidir."
+    "Ya salieron las alineaciones y hay cambios. En el Cagliari de Fabio Pisacane, Paul Mendy volvió de su sanción pero empieza en la banca, porque no estuvo al cien en la semana. Arriba van Daniel Maldini y Sugamele, con Fazzini cerca. Alessandro Deiola sí baja del medio a la defensa, y siguen fuera Yerry Mina y M'Bala Nzola.",
+    "El Genoa de Daniele De Rossi sale con dos delanteros: Lorenzo Lucca, recién llegado del Napoli, es titular junto a Milutin Osmajic. Vuelve Leo Østigard al centro de la defensa y Morten Frendrup se queda en la banca. Junior Messias no aparece ni entre los suplentes, así que pierde a uno de los pocos que le dan gol. Lucca le da más presencia por arriba, pero este equipo crea poco y fuera le marcan seguido.",
+    "Me lo imagino trabado, con pocas ocasiones y mucho miedo a perder. Cagliari no mete casi nada y hoy guarda a Mendy para más tarde; Genoa puede buscar a sus dos puntas con centros, justo contra una defensa retocada. Lo que no cuadra es que Cagliari no le ganó en los últimos cinco entre ellos, aunque en casa casi siempre compite hasta el final."
    ],
    "f": {
     "l": [
@@ -286,7 +390,7 @@
     "v": [
      [
       "Junior Messias",
-      "lesión"
+      "fuera de la lista de hoy"
      ],
      [
       "Lorenzo Colombo",
@@ -294,33 +398,33 @@
      ],
      [
       "Nuredini",
-      "en duda"
+      "fuera de la lista de hoy"
      ]
     ]
    },
    "n": [
     {
-     "t": "Mina, Nzola y Kevin Carlos se quedaron fuera de la lista de Cagliari; Mendy vuelve tras su sanción.",
-     "f": "Calcio Casteddu",
-     "u": "https://www.calciocasteddu.it/2027/01/01/cagliari-genoa-i-convocati-di-pisacane/"
+     "t": "Mendy empieza en la banca: no estuvo al cien durante la semana.",
+     "f": "SOS Fanta",
+     "u": "https://www.sosfanta.com/news/cagliari-genoa-formazioni-ufficiali/"
     },
     {
-     "t": "Deiola apunta a jugar de defensa y Mendy de delantero.",
-     "f": "TuttoCagliari",
-     "u": "https://www.tuttocagliari.net/rassegna-stampa/cagliari-genoa-pisacane-ritrova-mendy-arretra-deiola-probabili-formazioni-192176"
+     "t": "Lucca debuta de titular con Genoa, al lado de Osmajic.",
+     "f": "Gianluca Di Marzio",
+     "u": "https://www.gianlucadimarzio.com/news-calcio/cagliari-genoa-formazioni-ufficiali-17a-giornata-serie-a-news-501396"
     },
     {
-     "t": "Lucca ya está a disposición de Genoa, pero Osmajic sería el delantero titular.",
-     "f": "Calciomercato.it",
-     "u": "https://www.calciomercato.it/2027/01/01/cagliari-genoa-pisacane-aspetta-vitinha-ma-pensa-a-fermare-la-crisi/"
+     "t": "Messias no está ni entre los titulares ni entre los suplentes de Genoa.",
+     "f": "Buon Calcio a Tutti",
+     "u": "https://www.buoncalcioatutti.it/2027/01/02/cagliari-genoa-le-formazioni-ufficiali-8/"
     }
    ],
    "p": {
     "id": "LX",
     "l": null,
-    "t": "Genoa solo ganó dos de siete fuera y llega sin Colombo y, según De Rossi, sin Messias, mientras Cagliari recupera a Mendy.",
-    "p": 0.667,
-    "c": 67,
+    "t": "Genoa solo ganó dos de siete fuera y hoy no tiene a Messias ni a Colombo, aunque el estreno de Lucca le da más arriba.",
+    "p": 0.649,
+    "c": 68,
     "n": "Cagliari o empate"
    }
   },
@@ -449,6 +553,89 @@
     "p": 0.766,
     "c": 77,
     "n": "Brighton o empate"
+   }
+  },
+  "401878729": {
+   "t": 1798886485111,
+   "n1": 1798886485111,
+   "l": [
+    "Bournemouth, de Marco Rose, viene de ganarle a Crystal Palace y cortar siete juegos sin ganar. Crea bastante y perdona: Evanilson lleva seis partidos de liga sin meter ni dar un gol. Vuelve Adrien Truffert por la izquierda, pero Ryan Christie está sancionado y James Hill, fijo en la defensa, es duda tras salir por un golpe en la cabeza.",
+    "El Aston Villa de Unai Emery quiere reponerse de la goleada que le metió Liverpool, en un juego donde expulsaron a Tyrone Mings. Él no juega hoy y Victor Lindelöf también es duda, así que los centrales serían Pau Torres y Taylor Harwood-Bellis. Tampoco están Amadou Onana ni Leon Goretzka, aunque vuelve João Gomes. Arriba sí está completo: Nicolas Jackson, Johan Manzambi y Alysson, que ha metido en sus últimos cuatro de liga fuera.",
+    "Me lo imagino de ida y vuelta: Bournemouth apretando y llenando de córners a una defensa armada de emergencia, y Villa haciendo daño con pocas llegadas porque define muy bien. Los dos jugaron hace tres días y pueden cansarse al final, que es cuando Bournemouth más se cae. Lo que no cuadra es que Bournemouth le ganó bien en octubre, y que los goles de Villa están algo inflados por una sola goleada."
+   ],
+   "f": {
+    "l": [
+     [
+      "Ryan Christie",
+      "sancionado"
+     ],
+     [
+      "Juanlu Sánchez",
+      "lesión"
+     ],
+     [
+      "Alex Toth",
+      "lesión"
+     ],
+     [
+      "Julián Araujo",
+      "lesión"
+     ],
+     [
+      "Ben Gannon-Doak",
+      "conmoción"
+     ],
+     [
+      "James Hill",
+      "en duda"
+     ],
+     [
+      "Adrien Truffert",
+      "disponible"
+     ]
+    ],
+    "v": [
+     [
+      "Tyrone Mings",
+      "sancionado"
+     ],
+     [
+      "Amadou Onana",
+      "lesión"
+     ],
+     [
+      "Leon Goretzka",
+      "lesión"
+     ],
+     [
+      "Victor Lindelöf",
+      "en duda"
+     ],
+     [
+      "João Gomes",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Mings cumple sanción, João Gomes vuelve y Alysson ha marcado en sus últimos cuatro de liga fuera.",
+     "f": "Aston Villa",
+     "u": "https://www.avfc.co.uk/news/2027/january/02/prematch-2027-begins-on-the-south-coast/"
+    },
+    {
+     "t": "Christie está sancionado y Hill es duda por un golpe en la cabeza.",
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/bournemouth/injury-news/team-news/bournemouth-vs-aston-villa-injury-suspension-list-predicted-xis_612208.html"
+    }
+   ],
+   "p": {
+    "id": "Vg1",
+    "l": null,
+    "t": "Villa tendría a Jackson, Manzambi y Alysson, que marcó en sus últimos cuatro de liga fuera, contra una defensa que puede perder a Hill.",
+    "p": 0.737,
+    "c": 76,
+    "n": "Aston Villa mete gol"
    }
   },
   "401878730": {
@@ -1645,6 +1832,65 @@
     "p": 0.614,
     "c": 63,
     "n": "Aston Villa o empate"
+   }
+  },
+  "401882748": {
+   "t": 1798886485111,
+   "n1": 1798886485111,
+   "l": [
+    "La Real Sociedad de Pellegrino Matarazzo va a querer la pelota y atacar con Mikel Oyarzabal, Luka Sucic y Gonçalo Guedes, que apuntan a ser titulares. No tiene a Ander Barrenetxea. Carlos Soler tuvo molestias musculares y ya volvió al grupo, así que su puesto no es seguro, y Job Ochieng está en duda por el tobillo.",
+    "Osasuna, de Jagoba Arrasate, pierde por sanción a Enzo Boyomo en la defensa y a Jon Moncayola en el medio, que ha jugado casi todo. Entrarían Jorge Herrando y Lucas Torró. Sin Moncayola puede costarle más tapar por el centro, justo lo que peor lleva fuera, donde recibe goles en cantidad. A favor tiene a Ante Budimir, que mete más de la mitad de sus goles.",
+    "Me lo imagino abierto desde temprano: la Real empujando contra una defensa cambiada y Osasuna buscando a Budimir con centros y contras. Lo que no cuadra es que la Real tampoco es segura atrás: le marcan mucho y en casa pierde más de lo que uno pensaría. Ojo también con el parón, porque los dos llevan dos semanas sin jugar y podrían arrancar fríos."
+   ],
+   "f": {
+    "l": [
+     [
+      "Ander Barrenetxea",
+      "lesión"
+     ],
+     [
+      "Carlos Soler",
+      "en duda"
+     ],
+     [
+      "Job Ochieng",
+      "en duda"
+     ],
+     [
+      "Álvaro Odriozola",
+      "en duda"
+     ]
+    ],
+    "v": [
+     [
+      "Enzo Boyomo",
+      "sancionado"
+     ],
+     [
+      "Jon Moncayola",
+      "sancionado"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Boyomo y Moncayola no juegan por sanción; Herrando y Torró apuntan a entrar.",
+     "f": "FútbolFantasy",
+     "u": "https://www.futbolfantasy.com/laliga/noticias/158671-posibles-alineaciones-y-previa-fantasy-del-real-sociedad-osasuna"
+    },
+    {
+     "t": "Oyarzabal, Sucic y Guedes salen en la alineación probable; Barrenetxea es baja.",
+     "f": "Sportsgambler",
+     "u": "https://www.sportsgambler.com/betting-tips/football/real-sociedad-vs-osasuna-prediction-lineups-odds-2027-01-02/"
+    }
+   ],
+   "p": {
+    "id": "h05",
+    "l": null,
+    "t": "Osasuna pierde por sanción a Boyomo y a Moncayola, y ya era un equipo que fuera recibe goles en cantidad.",
+    "p": 0.743,
+    "c": 76,
+    "n": "Gol en el 1.er tiempo"
    }
   },
   "401882750": {
@@ -5705,5 +5951,5 @@
    }
   }
  },
- "hecho": 1798857805751
+ "hecho": 1798886485111
 }
