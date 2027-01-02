@@ -380,12 +380,12 @@
    }
   },
   "401875014": {
-   "t": 1798850376944,
+   "t": 1798897177605,
    "n1": 1798850376944,
    "l": [
-    "Lazio llega de primero, sin perder en la liga y con la Supercopa recién ganada al Inter. Se espera casi su equipo de siempre: Mandas en el arco, Frattesi de vuelta en el medio y arriba Isaksen, Noslin y Zaccagni. Va a buscar a una Fiorentina que recibe muchos goles y que en su casa ha ganado un solo partido.",
-    "A Fiorentina le falta Oulaï, sancionado, y Fagioli apunta a ocupar su lugar. Puede que ahí pierda algo de fuerza en el medio, justo por donde entra Frattesi. Arriba se esperan Gnonto y Njie detrás de Pellegrino. Hay molestia de la afición después de perder con Bologna.",
-    "Lo que no cuadra: Lazio mete bastante más de lo que valen sus ocasiones, y a Fiorentina le meten más de lo que le crean. Además Lazio no le ganó en los últimos cinco cruces y en cuatro días recibe al Inter. En la defensa de Lazio, las fuentes no coinciden sobre Doekhi: unas lo dan tocado o fuera y otra convocado. Lazio ha subido mucho en las apuestas y no encontré una noticia que lo explique. Me lo imagino con Lazio mandando, pero con Fiorentina llegando también."
+    "Ya salieron las alineaciones. Lazio, primero y sin perder en la liga, pone casi lo mejor: Mandas en el arco, Frattesi y Taylor en el medio, y arriba Isaksen, Noslin y Zaccagni. Va a buscar a una Fiorentina que recibe muchos goles y que en su casa ha ganado un solo partido.",
+    "La novedad está en Fiorentina: Mastantuono y Ndour, que casi siempre empiezan, se quedan fuera del once, y no encontré que explicaran por qué. Juegan Gnonto y Njie cerca de Pellegrino, con Fagioli y Atta en el medio. También falta Oulaï, sancionado. Puede que pierda algo de juego en el último pase, aunque Mastantuono queda para entrar después. Atrás, Viery empieza en lugar de Ranieri.",
+    "En Lazio, Doekhi no empieza y la pareja de centrales es Leite y Provstgaard. Lo que no cuadra: Lazio mete bastante más de lo que valen sus ocasiones, y a Fiorentina le meten más de lo que le crean. Además, Lazio no le ganó en los últimos cinco cruces. Me lo imagino con Lazio mandando, pero con Fiorentina llegando también."
    ],
    "f": {
     "l": [
@@ -401,7 +401,7 @@
      ],
      [
       "Doekhi",
-      "en duda, las fuentes no coinciden"
+      "no empieza, motivo sin confirmar"
      ],
      [
       "Rovella",
@@ -411,37 +411,32 @@
    },
    "n": [
     {
-     "t": "Oulaï está sancionado y Fagioli entraría por él.",
-     "f": "Noi Biancocelesti",
-     "u": "https://www.noibiancocelesti.com/news/368487861766/fiorentina-lazio-probabili-formazioni"
+     "t": "Mastantuono empieza en la banca en Fiorentina y Ndour tampoco es titular.",
+     "f": "SOS Fanta",
+     "u": "https://www.sosfanta.com/news/fiorentina-lazio-formazioni-ufficiali/"
     },
     {
-     "t": "Frattesi vuelve al once probable de Lazio tras ser suplente antes de Navidad.",
-     "f": "Sky Sport",
-     "u": "https://sport.sky.it/calcio/serie-a/2027/01/01/fiorentina-lazio-probabili-formazioni-17-giornata"
-    },
-    {
-     "t": "Lazio viene de ganar la Supercopa contra el Inter.",
-     "f": "Tuttosport",
-     "u": "https://www.tuttosport.com/news/calcio/serie-a/2027/01/01-153613694/fiorentina-lazio_probabili_formazioni_e_diretta_dove_si_vede_in_tv_e_streaming"
+     "t": "Lazio sale con Frattesi, Belahyane y Taylor en el medio, y Leite con Provstgaard atrás.",
+     "f": "Gianluca Di Marzio",
+     "u": "https://www.gianlucadimarzio.com/news-calcio/fiorentina-lazio-formazioni-ufficiali-17a-giornata-serie-a-news-501398"
     }
    ],
    "p": {
     "id": "XV",
     "l": null,
-    "t": "Lazio va con casi todos sus titulares y no ha perdido en la liga, y a Fiorentina le falta Oulaï en el medio y ganó uno de ocho en casa.",
-    "p": 0.712,
-    "c": 73,
+    "t": "Lazio sale con casi todos sus titulares y no ha perdido en la liga, y Fiorentina empieza sin Mastantuono, Ndour ni Oulaï.",
+    "p": 0.714,
+    "c": 74,
     "n": "Lazio o empate"
    }
   },
   "401875042": {
-   "t": 1798850376944,
+   "t": 1798897177605,
    "n1": 1798850376944,
    "l": [
-    "Torino recibe a un Venezia que no ha ganado fuera y que casi siempre se queda sin meter cuando viaja. Se esperan Ché Adams y Simeone juntos arriba, y atrás vuelve Comuzzo, que ya cumplió su sanción. El plan parece claro: apretar en casa a una defensa que llega tocada.",
-    "A Venezia le falta Juan Jesus, sancionado, y también Sverko, lesionado. Son dos defensas menos, y por ahí Adams puede encontrar más espacio. Sohm está en duda por cansancio muscular: una fuente lo pone de titular y otra lo deja fuera del once. Yeboah y Pérez ya pasaron la gripe, pero Yeboah no es titular seguro.",
-    "Torino tampoco llega entero. No están Mandragora, que mete y reparte desde el medio, ni Ismajli, y Zapata es duda. Dos fuentes mandan a Vlasic al banco y otra lo pone de titular. Lo que no cuadra es que Venezia crea bastante más de lo que mete, así que un gol suyo no sería raro. Aun así, me lo imagino trabado y con Torino más cerca."
+    "Ya hay alineaciones y Torino trae sorpresas: Simeone y Vlasic no empiezan, y Pellegri acompaña a Ché Adams arriba. No encontré el motivo. Torino pierde ahí a uno de sus goleadores de arranque, aunque podría usarlo después. El plan sigue siendo apretar en casa a un Venezia que no ha ganado fuera y que casi siempre se queda sin meter cuando viaja.",
+    "Atrás vuelve Comuzzo, pero Gineitis, que es mediocampista, juega de central. Por ese lado Yeboah y Akor Adams pueden encontrar espacio. Tampoco están Mandragora ni Ismajli. Zapata tampoco entró en la lista.",
+    "Venezia también llega con huecos en defensa: no tiene a Juan Jesus, sancionado, ni a Sverko, lesionado. Sohm no está en la lista y Busio no empieza; juega Dagasso. Lo que no cuadra es que Venezia crea bastante más de lo que mete, así que un gol suyo no sería raro. Me lo imagino trabado, con Torino un poco más cerca, pero con menos gol de arranque de lo que se esperaba."
    ],
    "f": {
     "l": [
@@ -459,7 +454,7 @@
      ],
      [
       "Duván Zapata",
-      "en duda, problema muscular"
+      "fuera de la convocatoria"
      ],
      [
       "Pietro Comuzzo",
@@ -477,7 +472,7 @@
      ],
      [
       "Simon Sohm",
-      "en duda, cansancio muscular"
+      "no está en la lista, venía con cansancio muscular"
      ],
      [
       "Franjic",
@@ -495,27 +490,22 @@
    },
    "n": [
     {
-     "t": "Comuzzo vuelve tras su sanción y Juan Jesus no puede jugar por la suya.",
-     "f": "Sky Sport",
-     "u": "https://sport.sky.it/calcio/serie-a/2027/01/01/torino-venezia-probabili-formazioni-17-giornata"
+     "t": "Pellegri empieza en lugar de Simeone y Gineitis juega en la defensa.",
+     "f": "TuttoMercatoWeb",
+     "u": "https://www.tuttomercatoweb.com/serie-a/torino-venezia-formazioni-ufficiali-gineitis-difesa-sorpresa-pellegri-simeone-2308974"
     },
     {
-     "t": "Sohm es duda por cansancio muscular; Yeboah y Pérez se recuperaron de la gripe.",
-     "f": "Cuore Toro",
-     "u": "https://www.cuoretoro.it/news/217308368390/torino-venezia-probabili-formazioni-aggiornate"
-    },
-    {
-     "t": "Torino no tiene a Mandragora ni a Ismajli.",
-     "f": "365Scores",
-     "u": "https://www.365scores.com/it/news/serie-a/torino-venezia-abate-senza-tre-titolari-zapata-in-dubbio/"
+     "t": "Vlasic tampoco es titular en Torino, y en Venezia juega Dagasso y no Busio.",
+     "f": "SOS Fanta",
+     "u": "https://www.sosfanta.com/news/formazioni-ufficiali-fiorentina-lazio-torino-venezia/"
     }
    ],
    "p": {
     "id": "LX",
     "l": null,
-    "t": "Venezia no ha ganado fuera y viaja sin Juan Jesus ni Sverko atrás, mientras Torino recupera a Comuzzo y tiene a Adams.",
-    "p": 0.704,
-    "c": 72,
+    "t": "Venezia no ha ganado fuera y juega sin Juan Jesus, Sverko ni Sohm, mientras Torino recupera a Comuzzo y mantiene a Ché Adams arriba.",
+    "p": 0.683,
+    "c": 71,
     "n": "Torino o empate"
    }
   },
@@ -2444,144 +2434,6 @@
     "p": 0.657,
     "c": 68,
     "n": "Blue Jackets +1.5"
-   }
-  },
-  "401893020": {
-   "t": 1798548025688,
-   "n1": 1798548025688,
-   "l": [
-    "A Dallas le faltan sus dos máximos anotadores: Jason Robertson, que el domingo cortó una racha de más de 400 juegos seguidos, y Mikko Rantanen, operado de la mano. Tampoco están Tyler Seguin, Radek Faksa ni Matt Duchene. Le toca cargar a Wyatt Johnston, que metió los dos goles en la derrota del domingo en Montreal.",
-    "Ottawa está casi completo, pero se le secó el gol: perdió cuatro de sus últimos cinco y en tres de esas derrotas metió uno o ninguno. Lo que sostiene al equipo es Linus Ullmark, esperado en la portería y con muy buen año. En casa casi no pierde.",
-    "Me lo imagino cerrado y de pocos goles. Dallas defiende muy bien y tiene a Jake Oettinger, así que puede aguantar, pero sin sus dos figuras le va a costar anotar varias veces. Su mejor salida es la ventaja numérica, aunque ahí también extrañará a los que faltan."
-   ],
-   "f": {
-    "l": [
-     [
-      "William Eklund",
-      "tobillo"
-     ],
-     [
-      "Warren Foegele",
-      "lesionado"
-     ]
-    ],
-    "v": [
-     [
-      "Jason Robertson",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Mikko Rantanen",
-      "operado de la mano"
-     ],
-     [
-      "Tyler Seguin",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Radek Faksa",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Matt Duchene",
-      "abdomen"
-     ],
-     [
-      "Casey DeSmith",
-      "asunto personal"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Robertson y Rantanen, los que más puntos llevan en Dallas, están fuera, igual que Seguin y Faksa.",
-     "f": "Dallas Sports Nation",
-     "u": "https://dalsportsnation.com/2026/12/29/stars-in-dire-desperation-with-injury-trouble/"
-    },
-    {
-     "t": "Se espera a Ullmark contra Oettinger; todavía no está confirmado.",
-     "f": "PuckCast",
-     "u": "https://puckcast.ai/matchup/2026020627"
-    }
-   ],
-   "p": {
-    "id": "UV",
-    "l": 3.5,
-    "t": "Dallas juega sin Robertson ni Rantanen, sus dos máximos anotadores, contra una de las mejores defensas.",
-    "p": 0.753,
-    "c": 72,
-    "n": "Stars menos de 3.5 goles"
-   }
-  },
-  "401893021": {
-   "t": 1798548025688,
-   "n1": 1798548025688,
-   "l": [
-    "Tampa Bay viene golpeado: anoche Carolina le metió seis. Jake Guentzel salió en el primer periodo por un disco en la cabeza y su técnico no cree tenerlo hoy; el defensa Charle-Edouard D'Astous tampoco terminó. Brandon Hagel faltó anoche y no pude confirmar si vuelve. Queda mucho peso sobre Nikita Kucherov, que viene sumando puntos en cada juego.",
-    "En la portería, a Andrei Vasilevskiy lo sacaron anoche tras recibir cuatro goles en muy pocos tiros. Para hoy aparece Dennis Hildeby, el suplente, que ha parado menos. Falta que el equipo lo confirme.",
-    "Nashville también jugó anoche y perdió en tiempo extra en Florida, así que el cansancio es parejo. Pero llega más entero, juega muy bien de visita y se espera a Juuse Saros. Tampa suele tirar más y en casa es fuerte, por eso no lo doy por muerto; aun así, a Nashville le veo con qué anotar."
-   ],
-   "f": {
-    "l": [
-     [
-      "Jake Guentzel",
-      "golpe en la cabeza"
-     ],
-     [
-      "Charle-Edouard D'Astous",
-      "lesionado anoche"
-     ],
-     [
-      "Brandon Hagel",
-      "en duda, parte baja del cuerpo"
-     ],
-     [
-      "Sam O'Reilly",
-      "parte alta del cuerpo"
-     ],
-     [
-      "Yanni Gourde",
-      "parte baja del cuerpo"
-     ],
-     [
-      "Pontus Holmberg",
-      "lesionado"
-     ],
-     [
-      "Emil Lilleberg",
-      "lesionado"
-     ],
-     [
-      "Conor Geekie",
-      "hombro"
-     ]
-    ],
-    "v": [
-     [
-      "Ross Colton",
-      "en duda"
-     ]
-    ]
-   },
-   "n": [
-    {
-     "t": "Carolina le ganó 6-2 a Tampa; Vasilevskiy salió tras recibir cuatro goles y entró Hildeby.",
-     "f": "NHL.com",
-     "u": "https://www.nhl.com/news/tampa-bay-lightning-carolina-hurricanes-game-recap-december-28-2026"
-    },
-    {
-     "t": "Guentzel y D'Astous se lesionaron y no terminaron el juego de anoche.",
-     "f": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nhl/articles/lightnings-jake-guentzel-leaves-being-025415308.html"
-    }
-   ],
-   "p": {
-    "id": "GV",
-    "l": 1.5,
-    "t": "Tampa pierde a D'Astous atrás y sus dos porteros recibieron goles anoche; Nashville llega casi completo.",
-    "p": 0.796,
-    "c": 78,
-    "n": "Predators más de 1.5 goles"
    }
   },
   "401893022": {
@@ -6362,7 +6214,137 @@
     "c": 74,
     "n": "Knicks menos de 118.5 puntos"
    }
+  },
+  "401910243": {
+   "t": 1798897177605,
+   "n1": 1798897177605,
+   "l": [
+    "Minnesota es mejor equipo y fuera de casa le ha ido muy bien, pero llega corto de gente que anota: no están Kuminga, Hyland ni Edwards, que casi no ha jugado esta temporada. Shannon es la duda: la NBA lo puso en duda por la muñeca y otro parte lo da por fuera. Si falta, queda todavía menos anotación desde la banca.",
+    "Sin ellos, Minnesota se apoya en LaMelo Ball, Dosunmu y McDaniels, y sobre todo en su defensa y en Gobert agarrando rebotes. Por ahí se le puede complicar a Indiana, que no tiene a Haliburton, el que más reparte. Él lleva casi toda la temporada fuera, así que el equipo ya está acostumbrado a jugar con Nembhard de armador.",
+    "Lo que no cuadra con el récord: Minnesota perdió seis de sus últimos ocho juegos de 2026. Indiana, en cambio, roba balones y suele cerrar bien el último cuarto, aunque viene de una paliza en Orlando y Siakam se quedó en 9 puntos. Me lo imagino con Minnesota arriba buena parte de la noche, pero con Indiana cerca al final."
+   ],
+   "f": {
+    "l": [
+     [
+      "Tyrese Haliburton",
+      "muslo"
+     ],
+     [
+      "Quenton Jackson",
+      "pie"
+     ],
+     [
+      "Ben Sheppard",
+      "rodilla"
+     ]
+    ],
+    "v": [
+     [
+      "Jonathan Kuminga",
+      "hombro"
+     ],
+     [
+      "Anthony Edwards",
+      "rodilla"
+     ],
+     [
+      "Bones Hyland",
+      "tobillo"
+     ],
+     [
+      "Jaylen Clark",
+      "muslo"
+     ],
+     [
+      "Joan Beringer",
+      "rodilla"
+     ],
+     [
+      "Terrence Shannon Jr.",
+      "en duda, muñeca"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Kuminga, Edwards, Hyland, Clark y Beringer están fuera en Minnesota; Shannon aparece en duda.",
+     "f": "NBA.com",
+     "u": "https://www.nba.com/pacers/news/preview-pacers-timberwolves-270102"
+    },
+    {
+     "t": "Otro parte da a Shannon por fuera, así que las fuentes no coinciden.",
+     "f": "KFAN",
+     "u": "https://kfan.iheart.com/content/2027-01-02-timberwolves-vs-pacers-injury-report-jan-2/"
+    }
+   ],
+   "p": {
+    "id": "PL",
+    "l": 10.5,
+    "t": "A Minnesota le faltan Kuminga, Hyland y Edwards, tres que anotan, y eso le hace más difícil despegarse de un Indiana que suele cerrar bien.",
+    "p": 0.741,
+    "c": 73,
+    "n": "Pacers +10.5"
+   }
+  },
+  "401910244": {
+   "t": 1798897177605,
+   "n1": 1798897177605,
+   "l": [
+    "Chocan dos equipos que llegan muy mal: los dos perdieron sus últimos cinco. Miami tiene uno de los mejores ataques de la liga, con Giannis y Adebayo, que no aparecen en el parte de lesionados que encontré. Va a atacar a una defensa de New Orleans que es de las que más puntos permite.",
+    "New Orleans depende de quién se recupere. Zion está tocado de la espalda y las fuentes no coinciden: una nota anterior lo daba por fuera y los datos más nuevos lo ponen probable. Es el que más anota, y sin él les costaría bastante más. Porter Jr., el que más rebotea, está en duda por enfermedad, y Herbert Jones por el tobillo. Si falta Porter, a Miami le podrían quedar más segundas oportunidades.",
+    "Lo que no cuadra es Miami: en sus últimos dos juegos le pasaron por encima, y su defensa también es de las flojas. New Orleans puede hacerle daño en la pintura, sobre todo si Zion juega. Pero los de casa suelen caerse en el último cuarto. Me lo imagino abierto y con puntos, con Miami sacándolo al final sin que le sobre mucho."
+   ],
+   "f": {
+    "l": [
+     [
+      "Zion Williamson",
+      "en duda, espalda"
+     ],
+     [
+      "Michael Porter Jr.",
+      "en duda, enfermedad"
+     ],
+     [
+      "Herbert Jones",
+      "en duda, tobillo"
+     ],
+     [
+      "Saddiq Bey",
+      "en duda, enfermedad, probable"
+     ]
+    ],
+    "v": [
+     [
+      "Pelle Larsson",
+      "en duda, tobillo, probable"
+     ],
+     [
+      "Tim Hardaway Jr.",
+      "en duda"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Zion, Porter Jr. y Herbert Jones siguen día a día; en Miami solo aparece Hardaway Jr.",
+     "f": "Fox Sports 940",
+     "u": "https://foxsports940.iheart.com/content/2027-01-02-heat-vs-pelicans-injury-report-jan-2/"
+    },
+    {
+     "t": "Una nota anterior daba a Zion por fuera por la espalda.",
+     "f": "FanDuel Research",
+     "u": "https://fanduel.com/research/nba/player-news/injuries/zion-williamson-out-january-2-2027-against-heat-back"
+    }
+   ],
+   "p": {
+    "id": "PV",
+    "l": 1.5,
+    "t": "Giannis y Adebayo no están en el parte de lesionados, y New Orleans, que se cae en el último cuarto, llega con Zion tocado y Porter Jr. en duda.",
+    "p": 0.748,
+    "c": 73,
+    "n": "Heat +1.5"
+   }
   }
  },
- "hecho": 1798893604244
+ "hecho": 1798897177605
 }
