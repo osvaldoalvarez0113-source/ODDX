@@ -590,12 +590,12 @@
    }
   },
   "401875076": {
-   "t": 1798889996706,
+   "t": 1798908003808,
    "n1": 1798889996706,
    "l": [
-    "La Roma va a tener la pelota y a atacar por afuera, con Soulé cerca de Malen, que lleva 14 goles y sale de titular en todas las alineaciones probables. En su casa ha ganado 6 de 8 y enfrente tiene una defensa que fuera recibe más de dos goles por partido. Ahí tiene de dónde meter.",
-    "Lo que la complica es atrás. Molina no está, por un problema muscular en la pierna derecha, y Mancini y Hermoso están entre la duda y la baja: unos medios los dan por ausentes y otro todavía pone a Hermoso de titular. Con la defensa armada con lo que hay, puede que les lleguen más. Wesley vuelve de una lesión y tampoco coinciden en si arranca. Además, un medio dice que Gasperini está sancionado y no se sienta en la banca; otros lo ponen como técnico sin aclararlo.",
-    "Frosinone no viene a encerrarse: llega mucho y metió en sus últimos 5, con Calò y Schmid, que han sido titulares siempre. Ojo, que fuera de su casa mete bastante menos y en general mete más de lo que crea. La Roma perdió sus últimos 3 de liga, así que tampoco llega tranquila. Me imagino a la Roma arriba en el juego, pero con sustos."
+    "La Roma va a tener la pelota y a atacar con Malen, que lleva 14 goles, y Soulé por detrás. La sorpresa es Pisilli en el ataque: Dybala, Mora y Koné empiezan en la banca, y en el medio juega De Roon. En su casa ha ganado 6 de 8 y enfrente tiene una defensa que fuera recibe más de dos goles por partido. Ahí tiene de dónde meter.",
+    "Lo que la complica es atrás, y ya está confirmado: no están Mancini, Hermoso ni Molina, los tres lesionados. Salen Ghilardi, Ndicka y Balerdi, con Rensch y Wesley por los lados; Wesley sí llegó. Mancini y Hermoso son de los que casi siempre juegan, así que por ahí les podrían llegar más.",
+    "Frosinone no viene a encerrarse: llega mucho y metió en sus últimos 5. Calò, Schmid, Ghedjemis y Raimondo son titulares; por la izquierda unas listas ponen a Zerbin y otras a Kvernadze. Le falta Oyono en la defensa, y fuera de su casa mete bastante menos. La Roma perdió sus últimos 3 de liga, así que tampoco llega tranquila. Me imagino a la Roma arriba en el juego, pero con sustos."
    ],
    "f": {
     "l": [
@@ -605,37 +605,42 @@
      ],
      [
       "Gianluca Mancini",
-      "en duda"
+      "lesión"
      ],
      [
       "Mario Hermoso",
-      "en duda"
+      "lesión"
      ],
      [
       "Wesley",
-      "en duda"
+      "disponible"
      ]
     ],
-    "v": []
+    "v": [
+     [
+      "Anthony Oyono",
+      "fuera de la lista"
+     ]
+    ]
    },
    "n": [
     {
-     "t": "Molina tiene una lesión muscular y Mancini y Hermoso llegan con problemas; Gasperini cumple sanción",
-     "f": "Romanews",
-     "u": "https://www.romanews.eu/roma-frosinone-le-probabili-formazioni-e-dove-vederla/"
+     "t": "Alineación oficial de la Roma: Pisilli y Soulé detrás de Malen; Dybala y Koné en la banca; faltan Mancini y Hermoso.",
+     "f": "Roma Forever",
+     "u": "https://www.romaforever.it/2027/01/02/roma-frosinone-formazione-ufficiale-sorpresa-pisilli-sulla-trequarti-dybala-e-kone-in-panchina/"
     },
     {
-     "t": "Los diarios dan por ausentes a Molina, Mancini y Hermoso, y dudan entre Mora y Dybala",
-     "f": "Forzaroma",
-     "u": "https://www.forzaroma.info/news-as-roma/roma-frosinone-le-probabili-formazioni-dei-quotidiani-dubbio-difesa-in-avanti-mora-o-dybala/"
+     "t": "Frosinone sale con Calò, Schmid, Ghedjemis y Raimondo; en la Roma no están Molina, Mancini ni Hermoso.",
+     "f": "Corriere Giallorosso",
+     "u": "https://www.corrieregiallorosso.com/ultime-notizie/live-roma-frosinone-le-formazioni-ufficiali-sorpresa-pisilli-in-panchina-mora-e-dybala/"
     }
    ],
    "p": {
     "id": "Vg1",
     "l": null,
-    "t": "La Roma no tiene a Molina y puede salir sin Mancini ni Hermoso, contra un Frosinone que llega mucho y se espera con Calò, Schmid y sus atacantes.",
-    "p": 0.769,
-    "c": 76,
+    "t": "Está confirmado que la Roma sale sin Mancini, Hermoso ni Molina atrás, y Frosinone sí tiene a Calò, Schmid, Ghedjemis y Raimondo de titulares.",
+    "p": 0.747,
+    "c": 74,
     "n": "Frosinone mete gol"
    }
   },
@@ -991,12 +996,12 @@
    }
   },
   "401878729": {
-   "t": 1798886485111,
+   "t": 1798908003808,
    "n1": 1798886485111,
    "l": [
-    "Bournemouth, de Marco Rose, viene de ganarle a Crystal Palace y cortar siete juegos sin ganar. Crea bastante y perdona: Evanilson lleva seis partidos de liga sin meter ni dar un gol. Vuelve Adrien Truffert por la izquierda, pero Ryan Christie está sancionado y James Hill, fijo en la defensa, es duda tras salir por un golpe en la cabeza.",
-    "El Aston Villa de Unai Emery quiere reponerse de la goleada que le metió Liverpool, en un juego donde expulsaron a Tyrone Mings. Él no juega hoy y Victor Lindelöf también es duda, así que los centrales serían Pau Torres y Taylor Harwood-Bellis. Tampoco están Amadou Onana ni Leon Goretzka, aunque vuelve João Gomes. Arriba sí está completo: Nicolas Jackson, Johan Manzambi y Alysson, que ha metido en sus últimos cuatro de liga fuera.",
-    "Me lo imagino de ida y vuelta: Bournemouth apretando y llenando de córners a una defensa armada de emergencia, y Villa haciendo daño con pocas llegadas porque define muy bien. Los dos jugaron hace tres días y pueden cansarse al final, que es cuando Bournemouth más se cae. Lo que no cuadra es que Bournemouth le ganó bien en octubre, y que los goles de Villa están algo inflados por una sola goleada."
+    "Bournemouth, de Marco Rose, sale con Evanilson arriba y Justin Kluivert, Marcus Tavernier y Rayan alrededor. Crea bastante y perdona. Vuelve Adrien Truffert por la izquierda, pero Ryan Christie está sancionado, y James Hill, que había sido titular en todos los juegos de liga, se queda en la banca después del golpe en la cabeza. Tyler Adams también empieza sentado, y sin él puede costarles más cortar jugadas en el medio.",
+    "El Aston Villa de Unai Emery cambió más de lo que se esperaba. Johan Manzambi, el que más pases de gol da, empieza en la banca y entra Emiliano Buendía; no encontré el motivo. Matty Cash, que se esperaba de titular, no está en la lista y tampoco vi explicación. Tyrone Mings cumple sanción y Victor Lindelöf, que era duda, sí juega. Arriba siguen Nicolas Jackson y Alysson, que ha metido en sus últimos cuatro de liga fuera.",
+    "Me lo imagino de ida y vuelta: Bournemouth apretando y sacando córners contra una defensa armada de emergencia, y Villa haciendo daño con pocas llegadas porque define bien. Sin Manzambi de inicio, Villa puede tener menos ideas, y eso es lo que más me frena. Los dos jugaron hace tres días y pueden cansarse al final, que es cuando Bournemouth más se cae."
    ],
    "f": {
     "l": [
@@ -1021,8 +1026,12 @@
       "conmoción"
      ],
      [
+      "Junior Kroupi",
+      "fuera de la lista"
+     ],
+     [
       "James Hill",
-      "en duda"
+      "disponible"
      ],
      [
       "Adrien Truffert",
@@ -1043,8 +1052,12 @@
       "lesión"
      ],
      [
+      "Matty Cash",
+      "fuera de la lista"
+     ],
+     [
       "Victor Lindelöf",
-      "en duda"
+      "disponible"
      ],
      [
       "João Gomes",
@@ -1054,22 +1067,22 @@
    },
    "n": [
     {
+     "t": "En las alineaciones, Lindelöf y Buendía son titulares en Villa, y Manzambi, Hill y Adams van a la banca.",
+     "f": "VAVEL",
+     "u": "https://www.vavel.com/en-us/soccer/2027/01/02/1285792-bournemouth-vs-aston-villa-live-score-premier-league.html"
+    },
+    {
      "t": "Mings cumple sanción, João Gomes vuelve y Alysson ha marcado en sus últimos cuatro de liga fuera.",
      "f": "Aston Villa",
      "u": "https://www.avfc.co.uk/news/2027/january/02/prematch-2027-begins-on-the-south-coast/"
-    },
-    {
-     "t": "Christie está sancionado y Hill es duda por un golpe en la cabeza.",
-     "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/bournemouth/injury-news/team-news/bournemouth-vs-aston-villa-injury-suspension-list-predicted-xis_612208.html"
     }
    ],
    "p": {
     "id": "Vg1",
     "l": null,
-    "t": "Villa tendría a Jackson, Manzambi y Alysson, que marcó en sus últimos cuatro de liga fuera, contra una defensa que puede perder a Hill.",
-    "p": 0.737,
-    "c": 76,
+    "t": "Jackson y Alysson, que marcó en sus últimos cuatro de liga fuera, son titulares contra una defensa que sale sin Hill, su central fijo.",
+    "p": 0.751,
+    "c": 77,
     "n": "Aston Villa mete gol"
    }
   },
@@ -2266,12 +2279,12 @@
    }
   },
   "401882748": {
-   "t": 1798886485111,
+   "t": 1798908003808,
    "n1": 1798886485111,
    "l": [
-    "La Real Sociedad de Pellegrino Matarazzo va a querer la pelota y atacar con Mikel Oyarzabal, Luka Sucic y Gonçalo Guedes, que apuntan a ser titulares. No tiene a Ander Barrenetxea. Carlos Soler tuvo molestias musculares y ya volvió al grupo, así que su puesto no es seguro, y Job Ochieng está en duda por el tobillo.",
-    "Osasuna, de Jagoba Arrasate, pierde por sanción a Enzo Boyomo en la defensa y a Jon Moncayola en el medio, que ha jugado casi todo. Entrarían Jorge Herrando y Lucas Torró. Sin Moncayola puede costarle más tapar por el centro, justo lo que peor lleva fuera, donde recibe goles en cantidad. A favor tiene a Ante Budimir, que mete más de la mitad de sus goles.",
-    "Me lo imagino abierto desde temprano: la Real empujando contra una defensa cambiada y Osasuna buscando a Budimir con centros y contras. Lo que no cuadra es que la Real tampoco es segura atrás: le marcan mucho y en casa pierde más de lo que uno pensaría. Ojo también con el parón, porque los dos llevan dos semanas sin jugar y podrían arrancar fríos."
+    "La Real Sociedad de Pellegrino Matarazzo sale con Mikel Oyarzabal y Orri Óskarsson arriba, más Takefusa Kubo y Luka Sucic para darles la pelota. Gonçalo Guedes empieza en la banca. Carlos Soler al final no entró en la lista: entrenaba con el grupo, pero todavía no está para competir, y sin él se pierde a uno de los que más pases de gol da. Tampoco están Ander Barrenetxea ni Job Ochieng.",
+    "Osasuna, de Jagoba Arrasate, no tiene por sanción a Enzo Boyomo en la defensa ni a Jon Moncayola en el medio. Entran Jorge Herrando y Lucas Torró, como se esperaba. Sin Moncayola puede costarle más tapar por el centro, y fuera de su casa ya recibía goles en cantidad. A favor tiene a Ante Budimir, que sí es titular.",
+    "Me lo imagino abierto desde temprano: la Real empujando con dos hombres de área contra una defensa cambiada, y Osasuna buscando a Budimir con centros y contras. Lo que no cuadra es que la Real tampoco es segura atrás, y Mamadou Sarr, que venía con gripe, empieza en la banca. Ojo también con el parón: los dos llevan dos semanas sin jugar y podrían arrancar fríos."
    ],
    "f": {
     "l": [
@@ -2281,15 +2294,15 @@
      ],
      [
       "Carlos Soler",
-      "en duda"
+      "fuera de la lista, aún no está para competir"
      ],
      [
       "Job Ochieng",
-      "en duda"
+      "fuera de la lista"
      ],
      [
       "Álvaro Odriozola",
-      "en duda"
+      "fuera de la lista"
      ]
     ],
     "v": [
@@ -2305,22 +2318,22 @@
    },
    "n": [
     {
-     "t": "Boyomo y Moncayola no juegan por sanción; Herrando y Torró apuntan a entrar.",
-     "f": "FútbolFantasy",
-     "u": "https://www.futbolfantasy.com/laliga/noticias/158671-posibles-alineaciones-y-previa-fantasy-del-real-sociedad-osasuna"
+     "t": "Alineaciones confirmadas: la Real sale con Oyarzabal y Óskarsson; en Osasuna entran Herrando y Torró.",
+     "f": "Comuniate",
+     "u": "https://www.comuniate.com/noticias/40079/alineaciones-confirmadas-del-real-sociedad-osasuna-de-la-jornada-18"
     },
     {
-     "t": "Oyarzabal, Sucic y Guedes salen en la alineación probable; Barrenetxea es baja.",
-     "f": "Sportsgambler",
-     "u": "https://www.sportsgambler.com/betting-tips/football/real-sociedad-vs-osasuna-prediction-lineups-odds-2027-01-02/"
+     "t": "Soler volvió a entrenar pero no entró en la lista; Sarr llegaba con gripe.",
+     "f": "Jornada Perfecta",
+     "u": "https://www.jornadaperfecta.com/blog/carlos-soler-estado-real-sociedad-j18/"
     }
    ],
    "p": {
     "id": "h05",
     "l": null,
-    "t": "Osasuna pierde por sanción a Boyomo y a Moncayola, y ya era un equipo que fuera recibe goles en cantidad.",
-    "p": 0.743,
-    "c": 76,
+    "t": "La Real sale con Oyarzabal y Óskarsson juntos contra un Osasuna que no tiene a Boyomo ni a Moncayola y que fuera recibe goles en cantidad.",
+    "p": 0.734,
+    "c": 75,
     "n": "Gol en el 1.er tiempo"
    }
   },
@@ -6323,12 +6336,12 @@
    }
   },
   "401910241": {
-   "t": 1798893604244,
+   "t": 1798908003808,
    "n1": 1798893604244,
    "l": [
     "Cleveland tiene uno de los mejores ataques de la liga, con Mitchell, Harden y Mobley, y ninguno de los tres aparece en los reportes de lesionados que pude ver. Va a buscar la pintura, que es por donde más daño le hacen a Charlotte. Pero los Hornets defienden mucho mejor de lo que dice su récord, así que ahí chocan dos cosas fuertes.",
     "El problema de Charlotte es anotar: es el peor ataque de la liga y le falta Coby White, el que más reparte. Le toca a Schroder armar el juego y a Brandon Miller meter. Su salida es el rebote en ataque y el triple. En noviembre le ganó a Cleveland justo así, con 17 rebotes ofensivos.",
-    "Por eso pesa la duda de Jarrett Allen, con la rodilla derecha: es el que más rebotea de los Cavaliers. Jugó casi 30 minutos el jueves, pero está en duda igual que Jaylon Tyson. Si no juega, Charlotte tendría más segundas oportunidades. Me imagino un juego apretado, con Cleveland un poco arriba; ojo con el final, porque Charlotte suele caerse en el último cuarto."
+    "La duda de Jarrett Allen, con la rodilla derecha, sigue abierta: es el que más rebotea de los Cavaliers y lo deciden antes del juego. Si no está, Charlotte tendría más segundas oportunidades. Jaylon Tyson también está en duda por el tobillo; sería su primer juego desde mediados de diciembre. Me imagino un juego apretado, con Cleveland un poco arriba; ojo con el final, porque Charlotte suele caerse en el último cuarto."
    ],
    "f": {
     "l": [
@@ -6358,9 +6371,9 @@
    },
    "n": [
     {
-     "t": "Allen y Tyson están en duda; Tomlin, White y Knueppel no juegan.",
-     "f": "Yahoo Sports / Fear the Sword",
-     "u": "https://sports.yahoo.com/nba/articles/cavs-hornets-preview-watch-odds-023000613.html"
+     "t": "Allen y Tyson siguen en duda y se evalúan antes del juego; Tomlin no juega.",
+     "f": "Yahoo Sports / Heavy",
+     "u": "https://sports.yahoo.com/nba/articles/cleveland-cavaliers-announce-injury-report-160158892.html"
     },
     {
      "t": "En el juego de noviembre, que ganó Charlotte 124-112, los Hornets agarraron 17 rebotes ofensivos.",
@@ -6370,11 +6383,11 @@
    ],
    "p": {
     "id": "PL",
-    "l": 10.5,
+    "l": 8.5,
     "t": "Charlotte defiende bien y domina el rebote en ataque, con lo que ya le ganó a Cleveland en noviembre, y eso le ayuda a no quedarse lejos aunque Allen juegue.",
-    "p": 0.741,
-    "c": 74,
-    "n": "Hornets +10.5"
+    "p": 0.716,
+    "c": 72,
+    "n": "Hornets +8.5"
    }
   },
   "401910242": {
@@ -6579,5 +6592,5 @@
    }
   }
  },
- "hecho": 1798904470559
+ "hecho": 1798908003808
 }
