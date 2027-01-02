@@ -18,8 +18,9 @@ nfl: 16 partidos vistos · 15 guardados/refrescados antes de empezar · ESPN 15
 mlb: 0 partidos vistos · 0 guardados/refrescados antes de empezar · ESPN 0
 futbol once: 2 partidos por empezar, 1 con alineación, sirven 1
 futbol: con modelo de afuera 32
-futbol: 37 partidos vistos · 37 guardados/refrescados antes de empezar · ESPN 0
+futbol: 37 partidos vistos · 36 guardados/refrescados antes de empezar · ESPN 0
 tenis: con modelo de afuera 101
 tenis: 212 partidos vistos · 64 guardados/refrescados antes de empezar · ESPN 0
+récord: 1 juegos sellados con el titular de ese momento
 avisos: tema privado sí · pendientes 0 · problemas del vigilante 0 · detective 0 grupos
 calificados ahora: 0 · ascensos: 0 · total guardados: 1526
