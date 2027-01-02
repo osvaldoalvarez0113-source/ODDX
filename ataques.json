@@ -199,6 +199,80 @@
     }
    ]
   },
+  "401879179": {
+   "t": 1798855228951,
+   "n1": 1798855228951,
+   "j": {
+    "id": "LX",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Forest pierde a Ndoye, pero Fulham llega con cuatro bajas",
+   "m": "Lo mejor en contra: Forest no tiene a Ndoye y mete poco en casa. Pero aquí el empate también sirve y Fulham perdió sus últimos cuatro.",
+   "d": [
+    [
+     "Qué pierde Forest",
+     "Sin Ndoye, que lleva cuatro goles, ataca con menos. Gibbs-White, Delap y el portero Sels se esperan de inicio."
+    ],
+    [
+     "La defensa de Forest",
+     "Diomande, que estuvo enfermo, sale en las alineaciones probables. Daniel Muñoz sigue en duda."
+    ],
+    [
+     "Fulham",
+     "Faltan Bobb, King, Sessegnon y el portero suplente Lecomte. Muniz, su delantero, sí se espera de inicio."
+    ],
+    [
+     "Cómo llegan",
+     "Forest sacó un 2-2 en Newcastle tras ir dos abajo. Fulham iba ganando y perdió 2-1 con Arsenal."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/nottingham-forest/injury-news/team-news/nottingham-forest-vs-fulham-injury-suspension-list-predicted-xis_612268.html"
+    },
+    {
+     "f": "The Hard Tackle",
+     "u": "https://thehardtackle.com/round-up/2027/01/02/nottingham-forest-vs-fulham-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+    }
+   ]
+  },
+  "401879181": {
+   "t": 1798855228951,
+   "n1": 1798855228951,
+   "j": {
+    "id": "o25",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Isak, Wirtz y Szoboszlai salen en la alineación probable",
+   "m": "Lo mejor en contra: Coventry mete poco fuera y llega sin dos delanteros, así que Liverpool tendría que poner casi todos los goles. No alcanza para tumbarla.",
+   "d": [
+    [
+     "Liverpool",
+     "Falta Ekitike. Barcola, Gakpo y Muñoz están en duda, pero Isak y Wirtz se esperan de inicio."
+    ],
+    [
+     "La defensa de Liverpool",
+     "Van Dijk está en duda por la rodilla. Si falta, atrás podrían sufrir más."
+    ],
+    [
+     "Qué pierde Coventry",
+     "No tiene a los delanteros Wright y Awoniyi, ni a Onyeka, suspendido. Ataca con menos."
+    ],
+    [
+     "Cómo llegan",
+     "Liverpool le ganó 5-2 a Aston Villa y Coventry perdió 3-1 con Brentford."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/liverpool/injury-news/team-news/liverpool-vs-coventry-injury-suspension-list-predicted-xis_612266.html"
+    }
+   ]
+  },
   "401879182": {
    "t": 1798829938064,
    "n1": 1798804755829,
@@ -231,6 +305,45 @@
     {
      "f": "Inside Futbol (Everton)",
      "u": "https://insidefutbol.com/2027/01/01/jack-grealish-on-bench-everton-team-vs-leeds-united-confirmed/737068/"
+    }
+   ]
+  },
+  "401879185": {
+   "t": 1798855228951,
+   "n1": 1798855228951,
+   "j": {
+    "id": "o25",
+    "l": null
+   },
+   "v": "pasa",
+   "c": "Arsenal llega casi completo y a Ipswich le faltan dos medios",
+   "m": "Lo mejor en contra: Arsenal puede rotar en su tercer partido en seis días e Ipswich casi no mete fuera. Aun con cambios, tiene con qué anotar.",
+   "d": [
+    [
+     "Arsenal",
+     "Saka está en duda y no se le espera de inicio. Ødegaard sale en las tres alineaciones probables que vi; arriba iría Havertz o Gyökeres."
+    ],
+    [
+     "La rotación",
+     "La prensa espera cambios y Rice podría descansar, pero no vi a Arteta decirlo."
+    ],
+    [
+     "Qué pierde Ipswich",
+     "Sin Lukic, en mucha duda, ni Palacios, le faltan dos medios que empiezan seguido. Por el centro lo pueden atacar más."
+    ],
+    [
+     "Cómo llegan",
+     "Arsenal ganó 2-1 en Fulham e Ipswich perdió 4-0 con Chelsea."
+    ]
+   ],
+   "n": [
+    {
+     "f": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/arsenal-vs-ipswich-injury-suspension-list-predicted-xis_612167.html"
+    },
+    {
+     "f": "Evening Standard",
+     "u": "https://uk.sports.yahoo.com/news/arsenal-xi-vs-ipswich-confirmed-123116702.html"
     }
    ]
   },
@@ -543,49 +656,6 @@
     {
      "f": "FútbolFantasy",
      "u": "https://www.futbolfantasy.com/laliga/noticias/158669-posibles-alineaciones-y-previa-fantasy-del-rayo-atletico"
-    }
-   ]
-  },
-  "401893018": {
-   "t": 1798509551959,
-   "n1": 1798462780463,
-   "j": {
-    "id": "V",
-    "l": null
-   },
-   "v": "pasa",
-   "c": "Kings llega con sus figuras y Forsberg en buen momento",
-   "m": "Los datos de OVA son ciertos y Canucks sigue con muchas bajas. Sin Kuemper ni Anderson, a Kings le queda equipo: no hallé razón seria para tumbarla.",
-   "d": [
-    [
-     "Portero de Kings",
-     "Se espera a Forsberg, aún sin confirmar. En sus cuatro salidas desde que cayó Kuemper, Kings ganó tres y dejó a Utah en cero."
-    ],
-    [
-     "Quién juega",
-     "Panarin y Laferriere salen en la alineación prevista y Ceci vuelve. Haula se decide a última hora; Anderson no está."
-    ],
-    [
-     "Canucks",
-     "Siguen fuera Demko, DeBrusk y Buium, y Bains tampoco va. Boeser y Lekkerimaki sí. Podría salir Lankinen, que lo está pasando mal."
-    ],
-    [
-     "Lo que va en contra",
-     "Canucks ya le ganó 3-2 a Kings este mes, y Forsberg tiene mal historial contra ellos. No basta para tumbarla."
-    ]
-   ],
-   "n": [
-    {
-     "f": "NHL",
-     "u": "https://www.nhl.com/news/los-angeles-kings-vancouver-canucks-game-preview-december-28-2026"
-    },
-    {
-     "f": "LA Kings Insider",
-     "u": "https://lakingsinsider.com/2026/12/28/12-28-preview-anderson-to-ir-haula-ceci-to-play-revange-game-forsbergs-play-kempe-nhl-star/"
-    },
-    {
-     "f": "Last Word on Sports",
-     "u": "https://lastwordonsports.com/hockey/2026/12/28/nhl-predictions-la-van/"
     }
    ]
   },
@@ -2274,44 +2344,44 @@
    ]
   },
   "401910240": {
-   "t": 1798844351341,
+   "t": 1798855228951,
    "n1": 1798808355899,
    "j": {
-    "id": "V",
-    "l": null
+    "id": "GL",
+    "l": 100.5
    },
    "v": "pasa",
-   "c": "Tatum no juega, ya es oficial, pero a Jazz le faltan cinco",
-   "m": "Boston confirmó que Tatum y Robinson descansan. Aun así llega con el resto de su grupo, y Jazz no tiene a dos de sus principales ni a dos centros.",
+   "c": "Keyonte George y Markkanen no salen en el reporte de bajas",
+   "m": "Lo mejor en contra: Boston es el equipo al que menos puntos le hacen y a Jazz le faltan dos que anotan. Pero siguen sus dos mejores anotadores.",
    "d": [
     [
-     "Tatum",
-     "Fuera por descanso, confirmado hoy por el equipo. Boston pierde a quien más anota y reparte: puede anotar menos, pero la defensa suele quedar casi igual."
+     "Quién juega en Jazz",
+     "George, Markkanen y Jaren Jackson Jr. aparecen como titulares probables y ninguno está entre las bajas."
     ],
     [
-     "Centros",
-     "Robinson también descansa. A Jazz le faltan Hayes y Nurkic, así que el hueco adentro es de los dos lados."
+     "Qué pierde Jazz",
+     "Sin Bailey ni Peterson le toca a la banca anotar más. Sin Hayes ni Nurkic le faltan centros."
     ],
     [
-     "Bajas de Jazz",
-     "Siguen fuera Bailey, Peterson y Green. Sin los dos primeros pierde mucha anotación."
+     "Boston",
+     "Descansan Tatum y Robinson. Sin Robinson hay menos tamaño adentro, y por ahí Jazz podría sacar puntos; eso es idea mía."
     ],
     [
-     "Sin confirmar",
-     "No hay alineaciones todavía. George, White y Pritchard no aparecen como baja en lo que revisé; tampoco Markkanen ni Keyonte George."
+     "En contra",
+     "Jazz pierde muchos balones y Boston defiende muy bien. Sports Illustrated ve a Jazz quedándose en 99."
     ]
    ],
    "n": [
     {
-     "f": "Heavy",
-     "u": "https://heavy.com/sports/nba/boston-celtics/celtics-jayson-tatum-injury-decision-jazz/"
+     "f": "Boston Globe",
+     "u": "https://www.bostonglobe.com/2027/01/01/sports/celtics-jazz-january-1-preview/"
     },
     {
-     "f": "FantasyPros",
-     "u": "https://www.fantasypros.com/nba/news/630410/jayson-tatum-rest-ruled-out-friday.php"
+     "f": "Sports Illustrated",
+     "u": "https://www.si.com/nba/celtics/onsi/celtics-rest-two-key-players-vs-banged-up-jazz-3-things-that-matter-most-injury-report-01mb9q809cw1"
     }
    ]
   }
  },
- "hecho": 1798851648097
+ "hecho": 1798855228951
 }
