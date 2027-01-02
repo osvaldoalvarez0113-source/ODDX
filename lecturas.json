@@ -920,12 +920,12 @@
    }
   },
   "401879178": {
-   "t": 1798857805751,
+   "t": 1798900892212,
    "n1": 1798857805751,
    "l": [
-    "Sunderland recibe a un Hull que viene de llevarse cinco en casa contra Leeds y que tiene muchas bajas. La que más pesaría es la de McBurnie, su goleador: una fuente lo da por fuera por el muslo, aunque las otras que revisé no lo mencionan. Si no está, Hull pierde al que termina las jugadas, y es un equipo que ya crea poco y vive de meter casi todo lo que le cae.",
-    "Atrás, Hull tampoco tendría a Nobel Mendy, y con Coyle no hay acuerdo: unos dicen que sigue fuera por el golpe en la cabeza y otros que ya vuelve.",
-    "Sunderland tampoco está entero: faltan Xhaka, Brobbey y Diarra. Sin Xhaka puede costarle más ordenar el medio. Le Fée volvió desde la banca tras un mes parado y podría empezar, aunque otra página lo pone en duda. Me lo imagino cerrado, con Sunderland empujando más y Hull esperando una contra con Belloumi. Lo que no cuadra es que Hull va mejor en la tabla y Sunderland se atasca en su propia casa."
+    "Sunderland recibe a un Hull que viene de llevarse cinco en casa contra Leeds. Y la baja que más pesaba se confirmó: McBurnie, su goleador, no está en la lista. Además Belloumi, el otro que más gol trae, empieza en la banca. Hull ya creaba poco y vivía de meter casi todo lo que le caía; sin esos dos de arranque, le toca a Cho y a Sorba Thomas.",
+    "Atrás, Hull tampoco tiene a Nobel Mendy, pero Coyle sí vuelve y es titular. Van con cinco defensas, según VAVEL, así que la idea parece ser aguantar.",
+    "Sunderland tampoco está entero: faltan Xhaka y Brobbey. Lo bueno es que Le Fée es titular, y es quien mejor puede mover la pelota sin Xhaka. Me lo imagino cerrado, con Sunderland empujando más y Hull esperando una contra. Lo que no cuadra es que Hull va mejor en la tabla y Sunderland se atasca en su propia casa."
    ],
    "f": {
     "l": [
@@ -943,25 +943,29 @@
      ],
      [
       "Enzo Le Fée",
-      "en duda: vuelve tras un mes fuera"
+      "disponible"
      ],
      [
       "Thomas Meunier",
-      "en duda"
+      "disponible"
      ]
     ],
     "v": [
      [
       "Oliver McBurnie",
-      "en duda: muslo, una fuente lo da por fuera"
+      "muslo"
      ],
      [
       "Nobel Mendy",
-      "en duda: muslo, una fuente lo da por fuera"
+      "muslo"
+     ],
+     [
+      "Elliot Stroud",
+      "fuera, sin motivo confirmado"
      ],
      [
       "Lewie Coyle",
-      "en duda: golpe en la cabeza, las fuentes no coinciden"
+      "disponible"
      ],
      [
       "Hidemasa Morita",
@@ -975,46 +979,46 @@
    },
    "n": [
     {
-     "t": "Dan por fuera a McBurnie y a Nobel Mendy en Hull, y a Xhaka, Brobbey y Diarra en Sunderland",
-     "f": "The Hard Tackle",
-     "u": "https://thehardtackle.com/round-up/2027/01/02/sunderland-vs-hull-city-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+     "t": "McBurnie, Mendy y Stroud no están en Hull; Xhaka y Brobbey tampoco en Sunderland.",
+     "f": "Last Word on Sports",
+     "u": "https://lastwordonsports.com/football/2027/01/02/sunderland-vs-hull-city-2/"
     },
     {
-     "t": "Le Fée volvió desde la banca contra Man United tras un mes fuera y podría ser titular",
-     "f": "IBTimes",
-     "u": "https://www.ibtimes.com.au/sunderland-hull-city-premier-league-injuries-form-1882685"
+     "t": "Le Fée y Coyle son titulares; Belloumi va a la banca.",
+     "f": "VAVEL",
+     "u": "https://www.vavel.com/en/football/2027/01/02/1285766-sunderland-vs-hull-city-live-latest-score-goals-and-premier-league-updates.html"
     }
    ],
    "p": {
     "id": "LX",
     "l": null,
-    "t": "Hull crea muy poco fuera de casa y llega con varias bajas, entre ellas quizá McBurnie, su goleador.",
-    "p": 0.769,
-    "c": 78,
+    "t": "Hull sale sin McBurnie, su goleador, y con Belloumi en la banca, y ya creaba muy poco fuera de casa.",
+    "p": 0.796,
+    "c": 80,
     "n": "Sunderland o empate"
    }
   },
   "401879179": {
-   "t": 1798857805751,
+   "t": 1798900892212,
    "n1": 1798857805751,
    "l": [
-    "Fulham llega en mal momento: perdió los últimos 4 y fuera solo ha ganado 1 de 9. Además viaja sin Bobb, King ni Sessegnon, que siguen sin entrenar con el grupo. Con menos gente para desbordar, le puede costar más llegar arriba, y ya era de los que menos meten.",
-    "Forest tampoco es una máquina: crea bastante y perdona, y en casa se quedó sin gol en 5 de 8. Aquí las fuentes no coinciden: una da a Ndoye por fuera por la cadera y otra lo pone de titular. Si no está, pierden a uno de sus delanteros de siempre y el peso cae más en Delap y Gibbs-White. Muñoz sigue en duda, y el técnico avisó que puede rotar porque juega otra vez el martes.",
+    "Fulham llega en mal momento: perdió los últimos 4 y fuera solo ha ganado 1 de 9. Tampoco están hoy Bobb, King ni Sessegnon. Con menos gente para desbordar, le puede costar más llegar arriba, y ya era de los que menos meten.",
+    "Forest tampoco es una máquina: crea bastante y perdona, y en casa se quedó sin gol en 5 de 8. Ya se aclaró la duda de Ndoye: se lesionó en el partido anterior y no está. Su lugar lo toma Igor Jesus, al lado de Delap y con Gibbs-White detrás, así que se pierde a uno de los que más gol traía. Milenkovic tampoco entró en la lista, y Muñoz vuelve, pero a la banca.",
     "Me imagino a Fulham con la pelota y a Forest con las mejores llegadas. Lo que no cuadra es confiarse en que Forest gane: Fulham ha empatado 5 de sus 9 salidas, así que un empate trabado cabe perfectamente."
    ],
    "f": {
     "l": [
      [
       "Dan Ndoye",
-      "en duda: cadera, las fuentes no coinciden"
-     ],
-     [
-      "Daniel Muñoz",
-      "en duda: golpe en la rodilla"
+      "lesionado, cadera según una fuente"
      ],
      [
       "Nikola Milenkovic",
-      "en duda: tobillo"
+      "fuera de la lista; venía tocado del tobillo"
+     ],
+     [
+      "Daniel Muñoz",
+      "disponible"
      ]
     ],
     "v": [
@@ -1034,70 +1038,54 @@
    },
    "n": [
     {
+     "t": "Ndoye se lesionó contra Newcastle y no está; Igor Jesus es titular y Muñoz vuelve a la banca.",
+     "f": "Dave.sport",
+     "u": "https://dave.sport/news/nottingham-forest-v-fulham-confirmed-line-ups/"
+    },
+    {
      "t": "Arbeloa dijo que Bobb, King y Sessegnon siguen recuperándose y no entrenan con el grupo",
      "f": "Sports Mole (vía 1001rss)",
      "u": "https://1001rss.com/article/4954843-fulham-injury-news-alvaro-arbeloa-issues-ryan-sessegnon-josh-king-oscar-bobb-updates-before-nottingham-forest-trip"
-    },
-    {
-     "t": "Glasner avisó que puede rotar un poco por el partido del día 5 contra Hull",
-     "f": "The Hard Tackle",
-     "u": "https://thehardtackle.com/round-up/2027/01/02/nottingham-forest-vs-fulham-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
     }
    ],
    "p": {
     "id": "LX",
     "l": null,
-    "t": "Fulham ganó solo 1 de 9 fuera y va sin Bobb, King ni Sessegnon, confirmado por su técnico.",
-    "p": 0.779,
-    "c": 80,
+    "t": "Fulham ganó solo 1 de 9 fuera y sale sin Bobb, King ni Sessegnon, con lo poco que ya metía.",
+    "p": 0.777,
+    "c": 79,
     "n": "Nottm Forest o empate"
    }
   },
   "401879181": {
-   "t": 1798854078031,
+   "t": 1798900892212,
    "n1": 1798854078031,
    "l": [
-    "Liverpool va a atacar desde temprano, con Florian Wirtz repartiendo y Alexander Isak de nueve. Coventry va a meterse atrás y a esperar una salida con Jack Rudoni, que volvió de una lesión y marcó en el último. Fuera de casa le cuesta mucho meter.",
-    "Coventry no tiene a Frank Onyeka, suspendido: es uno que ayuda a cortar en el medio, y sin él Wirtz puede encontrar más espacio. Liverpool tiene varias dudas. Con Milos Kerkez las fuentes no se ponen de acuerdo: una lo da de vuelta tras una sanción y otra lo pone en duda por enfermedad. Virgil van Dijk no parece listo por la rodilla, y Bradley Barcola, Cody Gakpo y Víctor Muñoz también están en duda.",
-    "Me imagino a Liverpool mandando y llegando mucho. Lo que no cuadra es que en casa se ha quedado sin meter en casi la mitad de sus partidos, aunque crea más de lo que mete. Si no abre el marcador pronto, se puede poner nervioso. Atrás, sin Van Dijk, Coventry podría encontrar alguna en un balón parado."
+    "Liverpool va a atacar desde temprano, con Florian Wirtz repartiendo y Alexander Isak de nueve. Coventry va a meterse atrás y a esperar una salida con Jack Rudoni o Thomas-Asante. Fuera de casa le cuesta mucho meter.",
+    "Las dudas ya se aclararon: Bradley Barcola y Milos Kerkez son titulares en Liverpool. Virgil van Dijk sigue fuera y Cody Gakpo tampoco está, así que atrás van Jacquet y Araujo. Coventry no tiene a Frank Onyeka, suspendido, y deja en la banca a Matt Grimes y a Ethan Pinnock: sin esos en el medio y atrás, Wirtz puede encontrar más espacio.",
+    "Me imagino a Liverpool mandando y llegando mucho. Lo que no cuadra es que en casa se ha quedado sin meter en casi la mitad de sus partidos, aunque crea más de lo que mete. Atrás, sin Van Dijk, Coventry podría encontrar alguna en un balón parado."
    ],
    "f": {
     "l": [
      [
       "Virgil van Dijk",
-      "en duda, rodilla"
-     ],
-     [
-      "Milos Kerkez",
-      "en duda, enfermedad"
-     ],
-     [
-      "Bradley Barcola",
-      "en duda, calambres"
-     ],
-     [
-      "Cody Gakpo",
-      "en duda"
-     ],
-     [
-      "Víctor Muñoz",
-      "en duda, enfermedad"
-     ],
-     [
-      "Ryan Gravenberch",
-      "en duda, pie"
-     ],
-     [
-      "Wataru Endo",
-      "lesión muscular"
-     ],
-     [
-      "Conor Bradley",
       "rodilla"
      ],
      [
-      "Hugo Ekitike",
-      "talón de Aquiles"
+      "Cody Gakpo",
+      "fuera, sin motivo confirmado"
+     ],
+     [
+      "Ryan Gravenberch",
+      "talón"
+     ],
+     [
+      "Bradley Barcola",
+      "disponible"
+     ],
+     [
+      "Milos Kerkez",
+      "disponible"
      ]
     ],
     "v": [
@@ -1121,23 +1109,23 @@
    },
    "n": [
     {
-     "t": "Coventry va sin Onyeka por sanción; Rudoni ya volvió y marcó contra Brentford.",
-     "f": "The False 9",
-     "u": "https://thefalse9.com/2027/01/liverpool-vs-coventry-city-lineups-team-news-kerkez-barcola-2-january.html"
+     "t": "Barcola es titular pese a salir cojeando en el partido anterior; Van Dijk y Gravenberch siguen fuera.",
+     "f": "Read Liverpool FC",
+     "u": "https://readliverpoolfc.com/news/liverpool-confirmed-team-news-vs-coventry-city-as-bradley-barcola-starts/"
     },
     {
-     "t": "Kerkez, Barcola, Gakpo y Muñoz están en duda en Liverpool, y Van Dijk sigue fuera.",
-     "f": "The Hard Tackle",
-     "u": "https://thehardtackle.com/round-up/2027/01/02/liverpool-vs-coventry-city-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+     "t": "Coventry va sin Onyeka, Eccles ni Awoniyi.",
+     "f": "Bolavip",
+     "u": "https://bolavip.com/en/premier-league/lineups-for-liverpool-vs-coventry-city-today-in-2026-27-premier-league-on-january-2"
     }
    ],
    "p": {
-    "id": "Lg2",
+    "id": "o25",
     "l": null,
-    "t": "Coventry pierde a Onyeka, que le ayuda a cortar en el medio, y es de las defensas más flojas; Wirtz e Isak se esperan de inicio.",
-    "p": 0.778,
-    "c": 80,
-    "n": "Liverpool mete 2 o más"
+    "t": "Wirtz, Isak y Barcola son titulares ante un Coventry sin Onyeka y con Pinnock en la banca, y a Liverpool le falta Van Dijk atrás.",
+    "p": 0.747,
+    "c": 75,
+    "n": "Más de 2.5"
    }
   },
   "401879182": {
@@ -1212,11 +1200,11 @@
    }
   },
   "401879184": {
-   "t": 1798854078031,
+   "t": 1798900892212,
    "n1": 1798854078031,
    "l": [
     "Brentford en casa suele ir al frente, con Igor Thiago arriba, y le toca la peor defensa de la liga. Palace va a querer juntarse atrás y salir rápido con Yéremy Pino.",
-    "El problema de Palace es quién falta. Daichi Kamada, que había empezado todos los partidos, está suspendido, y era de los que más pases de gol daba. The Hard Tackle también da por fuera a Ismaïla Sarr y a Jean-Philippe Mateta. Así pierde al que conecta el medio con el ataque y a gente para hacer daño arriba. Brentford tampoco está entero: el club confirmó fuera a Nathan Collins, Rico Henry, Aaron Hickey y otros, pero casi todos los que vienen empezando están. Kevin Schade fue suplente en el último y puede repetir.",
+    "La alineación confirma el problema de Palace: Daichi Kamada, que había empezado todos los partidos, está suspendido y entra Will Hughes. Se pierde al que conecta el medio con el ataque. Tampoco están Ismaïla Sarr ni Jean-Philippe Mateta, así que arriba va Strand Larsen. Son cuatro cambios, y uno pone a Jefferson Lerma, que es mediocampista, de central. Brentford solo cambia uno: Dango Ouattara entra por Kevin Schade, que va a la banca.",
     "Me imagino a Brentford mandando sin arrasar. Lo que no cuadra es que le crean bastante más de lo que le meten, así que Palace puede tener sus ratos. Además los dos jugaron hace tres días, y las piernas pueden pesar al final."
    ],
    "f": {
@@ -1279,38 +1267,42 @@
    },
    "n": [
     {
-     "t": "Brentford no suma lesionados nuevos; siguen fuera Collins, Henry, Hickey, Schuster y Wilson.",
-     "f": "Brentford FC",
-     "u": "https://www.brentfordfc.com/en/news/first-team-brentford-v-crystal-palace-premier-league-02-01-2027-team-news-fabio-carvalho"
+     "t": "Palace hace cuatro cambios: Kamada cumple sanción, entra Hughes y Lerma va de central.",
+     "f": "Crystal Palace",
+     "u": "https://www.cpfc.co.uk/news/first-team/team-news-crystal-palace-xi-to-face-brentford/"
     },
     {
-     "t": "Palace va sin Kamada por sanción y sin Sarr ni Mateta por lesión.",
-     "f": "The Hard Tackle",
-     "u": "https://thehardtackle.com/round-up/2027/01/02/brentford-vs-crystal-palace-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+     "t": "Brentford solo cambia a Schade por Ouattara.",
+     "f": "Dave.sport",
+     "u": "https://dave.sport/news/brentford-v-crystal-palace-confirmed-line-ups/"
     }
    ],
    "p": {
     "id": "L",
     "l": null,
-    "t": "Palace pierde a Kamada, que había empezado todos los partidos, y tampoco tendría a Sarr ni a Mateta, con la peor defensa de la liga y fuera de casa.",
-    "p": 0.607,
+    "t": "Palace sale sin Kamada, Sarr ni Mateta y con un mediocampista de central, mientras Brentford repite casi todo su equipo en casa.",
+    "p": 0.618,
     "c": 62,
     "n": "Gana Brentford"
    }
   },
   "401879185": {
-   "t": 1798854078031,
+   "t": 1798900892212,
    "n1": 1798854078031,
    "l": [
-    "El primero contra el último, y en casa del primero. Arsenal va a tener la pelota y a empujar desde el arranque; en su cancha mete mucho más que fuera. Ipswich va a esperar atrás y a buscar una contra con Enciso o Fatawu.",
-    "A Ipswich le faltan Sasa Lukic y Exequiel Palacios, dos del medio que suelen empezar, según Sports Mole. Sin ellos le puede costar más cortar y salir jugando. Arsenal llega casi completo: Bukayo Saka está cerca de volver, pero sigue en duda. Lo que complica es el calendario: los dos jugaron hace tres días y Arsenal vuelve a jugar en tres, así que puede haber cambios, por ejemplo un descanso para Declan Rice.",
-    "Me imagino a Arsenal encerrándolo y metiendo el primero sin mucha demora. El riesgo es que, ya ganando, baje el ritmo pensando en el siguiente. En su último partido de liga en esta cancha, en 2024, apenas le ganó 1-0, aunque este Ipswich recibe más de dos goles por partido fuera."
+    "El primero contra el último, y en casa del primero. Arsenal va a tener la pelota y a empujar desde el arranque. Ipswich va a esperar atrás y a buscar una contra con Enciso o Fatawu.",
+    "Ya salió la alineación y Arsenal rotó mucho: Sports Mole cuenta ocho cambios. Declan Rice, Kai Havertz y Bruno Guimarães van a la banca, y Bukayo Saka vuelve de su lesión, pero también de suplente. Adelante van Gyökeres, Eze, Ødegaard y el joven Max Dowman, así que hay con qué atacar; lo que puede faltar es costumbre de jugar juntos. Ipswich está peor: sin Sasa Lukic, Exequiel Palacios ni Ouattara, se queda corto en el medio y por un costado.",
+    "Me imagino a Arsenal encerrándolo y metiendo el primero sin mucha demora. El riesgo es que tanto cambio lo haga lento, o que baje el ritmo ya ganando. Si se atasca, tiene una banca muy fuerte para arreglarlo."
    ],
    "f": {
     "l": [
      [
+      "Piero Hincapié",
+      "fuera de la lista, sin motivo confirmado"
+     ],
+     [
       "Bukayo Saka",
-      "en duda, muslo"
+      "disponible"
      ]
     ],
     "v": [
@@ -1325,27 +1317,31 @@
      [
       "Darnell Furlong",
       "rodilla"
+     ],
+     [
+      "Abdoul Ouattara",
+      "fuera de la lista, sin motivo confirmado"
      ]
     ]
    },
    "n": [
     {
-     "t": "Ipswich no tiene a Lukic, Palacios ni Furlong; en Arsenal la única duda es Saka.",
+     "t": "Arsenal hace ocho cambios; Saka, Rice y Havertz empiezan en la banca.",
      "f": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/arsenal-vs-ipswich-injury-suspension-list-predicted-xis_612167.html"
+     "u": "https://www.sportsmole.co.uk/football/arsenal/news/saka-on-bench-no-mls-arsenal-ipswich-lineups-confirmed_612360.html"
     },
     {
-     "t": "Arteta ve a Saka muy cerca de volver si termina bien los entrenamientos.",
-     "f": "Fantasy Football Scout",
-     "u": "https://www.fantasyfootballscout.co.uk/2027/01/02/sakas-return-rices-fitness-artetas-fpl-gameweek-19-presser"
+     "t": "Gyökeres y Eze son titulares en Arsenal.",
+     "f": "Arseblog News",
+     "u": "https://arseblog.news/2027/01/gyokeres-and-eze-start-saka-makes-the-bench-arsenal-v-ipswich-team-news/"
     }
    ],
    "p": {
     "id": "Lg2",
     "l": null,
-    "t": "Arsenal llega casi completo y en casa, e Ipswich viene sin dos de sus mediocampistas y es de los que más goles recibe fuera.",
-    "p": 0.781,
-    "c": 80,
+    "t": "Aunque rota, Arsenal sale en casa con Gyökeres, Eze y Ødegaard, y a Ipswich le faltan Lukic, Palacios y Ouattara.",
+    "p": 0.745,
+    "c": 77,
     "n": "Arsenal mete 2 o más"
    }
   },
@@ -2184,12 +2180,12 @@
    }
   },
   "401882753": {
-   "t": 1798857805751,
+   "t": 1798900892212,
    "n1": 1798857805751,
    "l": [
     "Es el derbi de la ciudad y los dos lo necesitan: Levante está en descenso y lleva 8 sin ganar, y Valencia anda apenas por encima. Levante en casa es otro equipo: ahí ha metido 18 de sus 22 goles, pero también le meten más de dos por partido.",
-    "Levante no tiene a Nacho Pérez, expulsado en Getafe. Sin ese defensa de casi siempre le pueden llegar más por su lado. A cambio vuelve Requena, que ya cumplió su sanción, y siguen Brugué e Iván Romero, los que más gol traen. Oriol Rey apunta a estar, pero no para todo el partido, y Toljan es duda.",
-    "En Valencia la pregunta es Danjuma, su delantero de más peso, que tuvo molestias esta semana. Recupera a Hugo Duro, que estaba sancionado, así que arriba no se queda vacío. Me imagino a Levante saliendo a buscarlo y dejando espacios atrás. Lo que puede enfriarlo es el miedo a perder un derbi así, y que los dos llegan tras casi dos semanas sin jugar."
+    "Levante no tiene a Nacho Pérez, suspendido, ni a Manu Sánchez, lesionado de la rodilla. Sin dos defensas de los habituales, le pueden llegar más por ahí, y Prpic, recién llegado, sale de titular. Adelante sí salen los que más gol traen: Brugué, Iván Romero y Etta Eyong, con Oriol Rey y Requena en el medio.",
+    "En Valencia se confirmó la baja de Danjuma, su delantero de más peso, por molestias en un pie. Va Sadiq arriba con Raba y Rioja por fuera, y Hugo Duro no empieza. Me imagino a Levante saliendo a buscarlo y dejando espacios atrás. Lo que puede enfriarlo es el miedo a perder un derbi así, y que los dos llegan tras casi dos semanas sin jugar."
    ],
    "f": {
     "l": [
@@ -2198,12 +2194,16 @@
       "suspendido"
      ],
      [
+      "Manu Sánchez",
+      "ligamento de la rodilla"
+     ],
+     [
       "Dani Requena",
       "disponible"
      ],
      [
       "Oriol Rey",
-      "en duda: vuelve de lesión muscular"
+      "disponible"
      ],
      [
       "Jeremy Toljan",
@@ -2213,11 +2213,15 @@
     "v": [
      [
       "Arnaut Danjuma",
-      "en duda: molestias"
+      "molestias en el pie"
      ],
      [
       "Hugo Duro",
       "disponible"
+     ],
+     [
+      "Mouctar Diakhaby",
+      "fiebre"
      ],
      [
       "Jesús Vázquez",
@@ -2226,27 +2230,31 @@
      [
       "Aliou Dieng",
       "lesión"
+     ],
+     [
+      "Diego López",
+      "lesión"
      ]
     ]
    },
    "n": [
     {
-     "t": "Nacho Pérez no juega por sanción, vuelve Requena, y Danjuma es duda por molestias",
-     "f": "Infobae / EFE",
-     "u": "https://www.infobae.com/espana/agencias/2027/01/01/urgencias-en-el-derbi-valenciano-para-empezar-2027/"
+     "t": "Danjuma no juega por molestias en el pie; Manu Sánchez, del Levante, tiene roto el cruzado.",
+     "f": "El Gol Digital",
+     "u": "https://www.elgoldigital.com/futbol/valencia-cf/danjuma-baja-valencia-akhomach-once-derbi-levante"
     },
     {
-     "t": "El técnico del Levante cree que Oriol Rey entrará en la lista, y espera tener inscrito al fichaje Prpić",
-     "f": "Deporte Valenciano",
-     "u": "https://www.deportevalenciano.com/2027/01/01/castro-apela-corazon-levante-frenar-valencia-derbi"
+     "t": "Brugué, Iván Romero y Etta Eyong son titulares en Levante; en Valencia va Sadiq.",
+     "f": "Comuniate",
+     "u": "https://www.comuniate.com/noticias/40074/alineaciones-confirmadas-del-levante-valencia-de-la-jornada-18"
     }
    ],
    "p": {
     "id": "o15",
     "l": null,
-    "t": "En casa de Levante casi siempre hay goles de los dos lados, le falta el defensa Nacho Pérez y recupera a Requena arriba.",
-    "p": 0.724,
-    "c": 73,
+    "t": "Levante sale con Brugué, Romero y Etta Eyong en la cancha donde mete casi todo, y atrás le faltan Nacho Pérez y Manu Sánchez.",
+    "p": 0.715,
+    "c": 72,
     "n": "Más de 1.5"
    }
   },
@@ -6346,5 +6354,5 @@
    }
   }
  },
- "hecho": 1798897177605
+ "hecho": 1798900892212
 }
