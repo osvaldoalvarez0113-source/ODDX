@@ -639,59 +639,284 @@
     "n": "Frosinone mete gol"
    }
   },
-  "401876367": {
-   "t": 1798857805751,
-   "n1": 1798857805751,
+  "401876361": {
+   "t": 1798904470559,
+   "n1": 1798904464174,
    "l": [
-    "La noticia está fuera de la cancha: la tormenta Éric le canceló a Marseille el vuelo del viernes y el plan es viajar el mismo sábado por la mañana, si el tiempo deja. Hasta el viernes por la noche nadie había anunciado que se aplazara, pero conviene revisarlo antes de la hora.",
-    "Brest está acostumbrado a jugar con viento y su técnico dijo que lo toma en cuenta. Además se espera a Ajorque, su goleador, que faltó al último: con él tienen a quién buscar por arriba. En casa Brest crea mucho, y a Marseille le llegan bastante más de lo que dicen sus goles recibidos.",
-    "Marseille viene con 3 victorias seguidas y con Gouiri encendido, y fuera gana casi siempre. Le faltan Cornelius y Ulisses Garcia, así que Emerson apunta al lateral izquierdo. Me imagino un partido abierto, con Brest apretando al principio contra un rival que llega con el viaje encima. Lo que no cuadra: Marseille casi no ha recibido goles en sus últimos cinco, y un viento muy fuerte puede ensuciar todo."
+    "Angers llega con la defensa rota: su técnico descartó a Biumla, Lefort y Gernigon. Lefort es de los fijos atrás, y por ahí Toulouse puede encontrar huecos. Llegó prestado Formose Mendy y podría jugar enseguida, con muy poco tiempo para entenderse con los demás.",
+    "Toulouse también cambia su zaga: falta Nicolaisen, y McKenzie no sale en los onces probables; una fuente dice que ya se fue a la MLS. Arriba sí está lo importante, con Cásseres dando los pases y Tengstedt para terminar. Sigur, que faltó al último, apunta a titular.",
+    "Me imagino a Toulouse atacando desde el principio y a Angers aguantando con Lopes y saliendo con Sbaï y El Ouazzani. Con dos defensas remendadas, puede haber espacio pronto. Lo que no cuadra: Toulouse se ha quedado sin meter en varios juegos en su casa, aunque ahí crea bastante."
    ],
    "f": {
     "l": [
      [
-      "Ludovic Ajorque",
-      "disponible"
+      "Rasmus Nicolaisen",
+      "rodilla"
      ],
      [
-      "Mamady Diambou",
+      "Hidalgo",
       "lesión"
      ],
      [
-      "Pathé Mboup",
-      "suspendido"
+      "Mark McKenzie",
+      "en duda"
+     ],
+     [
+      "Niko Sigur",
+      "disponible"
      ]
     ],
     "v": [
      [
-      "Derek Cornelius",
+      "Emmanuel Biumla",
+      "muslo"
+     ],
+     [
+      "Jordan Lefort",
       "cadera"
      ],
      [
-      "Ulisses Garcia",
-      "en recuperación"
+      "Maël Gernigon",
+      "muslo"
+     ],
+     [
+      "Bané Diatta",
+      "tobillo"
+     ],
+     [
+      "Melvin Zinga",
+      "lesión"
+     ],
+     [
+      "Amine Sbaï",
+      "disponible"
      ]
     ]
    },
    "n": [
     {
-     "t": "El vuelo de Marseille se canceló por la tormenta Éric y el equipo viajará el día del partido si el tiempo lo permite",
-     "f": "DailyMercato",
-     "u": "https://www.dailymercato.com/news/brest-om-vol-annule-tempete-eric"
+     "t": "El técnico de Angers descartó a tres defensas: Gernigon, Biumla y Lefort; Formose Mendy sí viaja",
+     "f": "PenseBet",
+     "u": "https://pensebet.com/ligue-1-angers-toulouse-gernigon-biumla-lefort-forfaits-mendy"
     },
     {
-     "t": "Genesio confirmó que Cornelius y Ulisses Garcia no estarán",
-     "f": "FootMarseille",
-     "u": "https://www.footmarseille.com/170113-genesio-annonce-deux-forfaits-pour-brest"
+     "t": "Toulouse no tendrá a Nicolaisen; Sigur y Tengstedt salen en el once probable",
+     "f": "Ligue 1",
+     "u": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-ligue-1-2026-2027"
     }
    ],
    "p": {
-    "id": "Lg1",
+    "id": "h05",
     "l": null,
-    "t": "Se espera de vuelta a Ajorque, su goleador, y Marseille viaja el mismo día tras cancelarse su vuelo.",
-    "p": 0.761,
-    "c": 78,
-    "n": "Brest mete gol"
+    "t": "Angers juega sin tres defensas y Toulouse también tiene que rehacer su zaga, con Tengstedt y Cásseres disponibles.",
+    "p": 0.745,
+    "c": 76,
+    "n": "Gol en el 1.er tiempo"
+   }
+  },
+  "401876363": {
+   "t": 1798904470559,
+   "n1": 1798904464174,
+   "l": [
+    "Monaco llega casi completo: solo le falta Brunner. Golovin, que era duda por la pantorrilla, está en la lista, y Vanderson vuelve de su sanción. Con Balogun y Abline arriba va a querer mandar en su casa, donde no ha perdido esta temporada.",
+    "Nice también recupera gente: se espera de vuelta a Sofiane Diop y a Boudaoui, y las alineaciones probables ponen a Ndayishimiye atrás. Con Diop, Amoura y Wahi juntos tiene con qué correr. El problema es que fuera de casa casi no mete y permite muchas ocasiones.",
+    "Me imagino a Monaco con más llegada y a Nice esperando para salir rápido, con Clauss por la banda. Lo que no cuadra: Monaco empata mucho en casa, y este Nice con sus tres de arriba es más peligroso que el que se quedó seco fuera. El técnico de Monaco pidió mucha prudencia con ellos."
+   ],
+   "f": {
+    "l": [
+     [
+      "Paris Brunner",
+      "lesión"
+     ],
+     [
+      "Aleksandr Golovin",
+      "disponible"
+     ],
+     [
+      "Vanderson",
+      "disponible"
+     ]
+    ],
+    "v": [
+     [
+      "Moïse Bombito",
+      "lesión"
+     ],
+     [
+      "Antoine Mendy",
+      "rodilla"
+     ],
+     [
+      "Laurent Abergel",
+      "rodilla"
+     ],
+     [
+      "Sofiane Diop",
+      "disponible"
+     ],
+     [
+      "Hicham Boudaoui",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Monaco publicó su lista con Golovin, Vanderson, Abline y Balogun; Brunner sigue en recuperación",
+     "f": "AS Monaco",
+     "u": "https://www.asmonaco.com/fr/news/le-groupe-de-l-as-monaco-pour-le-111e-derby-en-ligue-1-face-a-nice"
+    },
+    {
+     "t": "En Nice se espera el regreso de Sofiane Diop y Boudaoui; faltan Bombito, Abergel y Mendy",
+     "f": "Ligue 1",
+     "u": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-ligue-1-2026-2027"
+    }
+   ],
+   "p": {
+    "id": "LX",
+    "l": null,
+    "t": "Monaco no ha perdido en casa y tiene a Golovin y Vanderson en la lista, contra un Nice que fuera casi no mete.",
+    "p": 0.723,
+    "c": 74,
+    "n": "Monaco o empate"
+   }
+  },
+  "401876364": {
+   "t": 1798904470559,
+   "n1": 1798904464174,
+   "l": [
+    "Lorient vive de su defensa, la que menos recibe de la liga, y hoy apunta a tenerla junta: Mvogo en el arco y Talbi atrás salen en las alineaciones probables, y Adjei ya volvió a entrenar. Solo falta Baldé, y Bamba está en duda.",
+    "Auxerre pierde a Namaso por el tobillo, y podría pasar por el quirófano. Era el que acompañaba a Archer, así que le queda un solo goleador claro, que sí está en la lista. Recupera a Tuanzebe, ya sin sanción, y a Faivre. Además, la tormenta Éric le retrasó el vuelo hasta la mañana del partido. Esas noticias podrían explicar que el mercado se haya movido hacia Lorient.",
+    "Me imagino a Lorient con más control, sin volverse loco, y a Auxerre metido atrás buscando a Archer en una contra. Lo que no cuadra: Auxerre recibe muchos goles de visita, pero Lorient crea más de lo que mete y su ataque es de los flojos de la liga."
+   ],
+   "f": {
+    "l": [
+     [
+      "Ibrahima Baldé",
+      "lesión"
+     ],
+     [
+      "Mohamed Bamba",
+      "en duda"
+     ],
+     [
+      "Yvon Mvogo",
+      "disponible"
+     ],
+     [
+      "Montassar Talbi",
+      "disponible"
+     ],
+     [
+      "Arthur Avom",
+      "disponible"
+     ],
+     [
+      "Nathaniel Adjei",
+      "disponible"
+     ]
+    ],
+    "v": [
+     [
+      "Danny Namaso",
+      "tobillo"
+     ],
+     [
+      "Lamine Sy",
+      "rodilla"
+     ],
+     [
+      "Assane Dioussé",
+      "rodilla"
+     ],
+     [
+      "Sekou Fofana",
+      "ingle"
+     ],
+     [
+      "Cameron Archer",
+      "disponible"
+     ],
+     [
+      "Romain Faivre",
+      "disponible"
+     ],
+     [
+      "Axel Tuanzebe",
+      "disponible"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Auxerre viaja sin Namaso, que podría operarse del tobillo; Archer y Faivre sí van",
+     "f": "BeFoot",
+     "u": "https://www.befoot.net/lorient-aj-auxerre-compos-probables-chaine-tv-heure/"
+    },
+    {
+     "t": "Mvogo, Talbi y Avom aparecen en el once probable de Lorient",
+     "f": "Ligue 1",
+     "u": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-ligue-1-2026-2027"
+    }
+   ],
+   "p": {
+    "id": "u35",
+    "l": null,
+    "t": "Auxerre pierde a Namaso y enfrente está la mejor defensa de la liga, con un Lorient al que le cuesta meter.",
+    "p": 0.746,
+    "c": 76,
+    "n": "Menos de 3.5"
+   }
+  },
+  "401876367": {
+   "t": 1798904470559,
+   "n1": 1798857805751,
+   "l": [
+    "Se juega: la tormenta Éric obligó a Marseille a viajar el mismo sábado, pero las alineaciones ya salieron y no hay aviso de aplazamiento. Brest confirma a Ajorque arriba, con Doumbia detrás, y deja fuera del once a Edjouma: entra Versini por la banda.",
+    "Brest pierde a Mboup, suspendido, que casi siempre es titular: una opción menos para correr al espacio. Aun así, en casa crea mucho, y a Marseille le llegan bastante más de lo que dicen sus goles recibidos.",
+    "Marseille recupera a Emerson en el lateral izquierdo, operado en noviembre, y arriba va Gouiri con Paixão. Me imagino a Brest apretando al principio a un rival con el viaje encima, y a Marseille haciendo daño cuando recupere. Lo que no cuadra: Marseille casi no ha recibido goles en sus últimos cinco."
+   ],
+   "f": {
+    "l": [
+     [
+      "Pathé Mboup",
+      "suspendido"
+     ],
+     [
+      "Mamady Diambou",
+      "golpe muscular"
+     ]
+    ],
+    "v": [
+     [
+      "Derek Cornelius",
+      "volviendo de lesión"
+     ],
+     [
+      "Ulisses Garcia",
+      "volviendo de lesión"
+     ]
+    ]
+   },
+   "n": [
+    {
+     "t": "Alineaciones: Ajorque es titular en Brest, Versini juega en lugar de Edjouma y Emerson vuelve en Marseille",
+     "f": "BeFoot",
+     "u": "https://www.befoot.net/brest-om-compos-officielles/"
+    },
+    {
+     "t": "El vuelo de Marseille se canceló por la tormenta Éric y el equipo viajó el día del partido",
+     "f": "DailyMercato",
+     "u": "https://www.dailymercato.com/news/brest-om-vol-annule-tempete-eric"
+    }
+   ],
+   "p": {
+    "id": "h05",
+    "l": null,
+    "t": "Ajorque y Gouiri son titulares confirmados, y Marseille permite muchas ocasiones y llega viajando el mismo día.",
+    "p": 0.735,
+    "c": 76,
+    "n": "Gol en el 1.er tiempo"
    }
   },
   "401878728": {
@@ -6354,5 +6579,5 @@
    }
   }
  },
- "hecho": 1798900892212
+ "hecho": 1798904470559
 }
